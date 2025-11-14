@@ -46,5 +46,6 @@ alwaysApply: false
 - يجب تحديث الحالة (`status`) بالتوازي مع `registry/SSOT_INDEX.json`.  
 - أي لوحة جديدة أو تغيير جذري يتطلب موافقة SSoT قبل إضافته هنا.  
 - عند وجود أسئلة مفتوحة حول تصميم لوحة ما، يتم توثيقها بـ `[TBD]` في هذا المستند وفي `docs/QUESTIONS_TBD.mdc`.
+- عند تعديل ظهور خدمة على الويب أو الويب-آب، يجب التأكد من أن جداول `web/webapp/SERVICES.md` و`web/website/SERVICES.md` محدثة ومتطابقة مع أوضاع APP-USER ومفاتيح التشغيل `VAR_WEBAPP_FEATURE_*`.
 
 ---
