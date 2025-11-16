@@ -1,4 +1,4 @@
-# SRV-KWD - Jobs Platform (KoWADER)
+﻿# SRV-KWD - Jobs Platform (KoWADER)
 
 ## 1. Overview
 
@@ -50,9 +50,9 @@ The **KWD** service (KoWADER) is a free job board platform for Yemen, connecting
 | APP-USER     | `app_user.kwd.search`  | Search job listings       | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-USER     | `app_user.kwd.create`  | Create job listing        | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-USER     | `app_user.kwd.details` | View listing details      | `apps/user/SCREENS_CATALOG.csv`          |
-| DASH-ADMIN   | `admin.kwd.review`     | Admin review queue        | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-ADMIN   | `admin.kwd.catalog`    | Skills catalog management | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-SUPPORT | `support.kwd.reports`  | Support reports inbox     | `dashboards/support/SCREENS_CATALOG.csv` |
+| DASH-ADMIN   | `admin.kwd.review`     | Admin review queue        | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-ADMIN   | `admin.kwd.catalog`    | Skills catalog management | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-SUPPORT | `support.kwd.reports`  | Support reports inbox     | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/kwd.generated.md`._
 
@@ -89,8 +89,8 @@ KWD integrates with the unified `RuntimeVariablesService` for:
 - **Runtime examples**:
   - Ranking weights (sponsored, freshness, proximity, text_score).
   - Retention periods (posts: 180 days, logs: 365 days).
-  - `VAR_SVC_KWD_ENABLED` — enable/disable KWD service globally.
-  - `VAR_WEBAPP_FEATURE_KWD_MODE` — KWD mode for web-app (default: "search_details_only").
+  - `VAR_SVC_KWD_ENABLED` â€” enable/disable KWD service globally.
+  - `VAR_WEBAPP_FEATURE_KWD_MODE` â€” KWD mode for web-app (default: "search_details_only").
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 7. Ranking Algorithm
@@ -153,7 +153,7 @@ npx mikro-orm migration:up
 1. **active_listings**: Count of published listings
 2. **admin_approval_time**: Average time to approve/reject (hours)
 3. **rejection_rate**: Rejected / (Approved + Rejected)
-4. **reports_per_100_listings**: (Total Reports / Active Listings) × 100
+4. **reports_per_100_listings**: (Total Reports / Active Listings) Ã— 100
 5. **weekly_new_listings**: New listings created in last 7 days
 6. **search_CTR**: Click-Through Rate on search results
 
@@ -167,3 +167,4 @@ npx mikro-orm migration:up
 ---
 
 **Source SHA256**: `[To be generated]`
+

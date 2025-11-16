@@ -1,39 +1,45 @@
 import { Module } from '@nestjs/common';
 import { CoreModule } from '../../core/core.module';
 import { SharedModule } from '../../shared/shared.module';
-import { WltAccountsController } from './controllers/wlt-accounts.controller';
-import { WltPaymentsController } from './controllers/wlt-payments.controller';
-import { WltSettlementsController } from './controllers/wlt-settlements.controller';
-import { WltConfigController } from './controllers/wlt-config.controller';
-import { WltSupportController } from './controllers/wlt-support.controller';
-import { WltCodController } from './controllers/wlt-cod.controller';
-import { WltExportsController } from './controllers/wlt-exports.controller';
-import { WltPartnersController } from './controllers/wlt-partners.controller';
-import { WltSubscriptionsController } from './controllers/wlt-subscriptions.controller';
-import { AccountService } from './services/account.service';
-import { SubscriptionService } from './services/subscription.service';
-import { CoaMappingService } from './services/coa-mapping.service';
-import { LedgerEngine } from './services/ledger-engine.service';
-import { TransferService } from './services/transfer.service';
-import { HoldService } from './services/hold.service';
-import { BalanceService } from './services/balance.service';
-import { SettlementService } from './services/settlement.service';
-import { ProvidersService } from './services/providers.service';
-import { ReconciliationService } from './services/reconciliation.service';
-import { CodPolicyService } from './services/cod-policy.service';
-import { ConfigService } from './services/config.service';
-import { ExportService } from './services/export.service';
-import { AuditLoggerService } from './services/audit-logger.service';
-import { MetricsAdapterService } from './services/metrics-adapter.service';
-import { IdempotencyService } from './services/idempotency.service';
-import { OpaGuardService } from './services/opa-guard.service';
-import { AccountRepository } from './repositories/account.repository';
-import { JournalEntryRepository } from './repositories/journal-entry.repository';
-import { HoldRepository } from './repositories/hold.repository';
-import { SettlementBatchRepository } from './repositories/settlement-batch.repository';
-import { IdempotencyRepository } from './repositories/idempotency.repository';
-import { RuntimeConfigRepository } from './repositories/runtime-config.repository';
-import { AuditLogRepository } from './repositories/audit-log.repository';
+import {
+  WltAccountsController,
+  WltPaymentsController,
+  WltSettlementsController,
+  WltConfigController,
+  WltSupportController,
+  WltCodController,
+  WltExportsController,
+  WltPartnersController,
+  WltSubscriptionsController,
+} from '../../../services/srv-wlt/src/interfaces/controllers';
+import {
+  AccountService,
+  SubscriptionService,
+  CoaMappingService,
+  LedgerEngine,
+  TransferService,
+  HoldService,
+  BalanceService,
+  SettlementService,
+  ProvidersService,
+  ReconciliationService,
+  CodPolicyService,
+  ConfigService,
+  ExportService,
+  AuditLoggerService,
+  MetricsAdapterService,
+  IdempotencyService,
+  OpaGuardService,
+} from '../../../services/srv-wlt/src/application/services';
+import {
+  AccountRepository,
+  JournalEntryRepository,
+  HoldRepository,
+  SettlementBatchRepository,
+  IdempotencyRepository,
+  RuntimeConfigRepository,
+  AuditLogRepository,
+} from '../../../services/srv-wlt/src/infrastructure/repositories';
 
 @Module({
   imports: [CoreModule, SharedModule],

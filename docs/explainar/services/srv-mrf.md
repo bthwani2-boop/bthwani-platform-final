@@ -1,4 +1,4 @@
-# SRV-MRF - Lost & Found
+﻿# SRV-MRF - Lost & Found
 
 ## 1. Overview
 
@@ -13,7 +13,7 @@ _To be documented as the service is developed._
 - **Idempotency-Key** will be enforced on all state-changing calls.
 - **Step-Up** will be required for critical approvals.
 - **Privacy**: PII masking and encryption will be applied.
-- **Webhooks**: all inbound endpoints will enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: all inbound endpoints will enforce HMAC signatures with â‰¤300s replay window.
 
 ## 4. Screens / APIs / Interfaces
 
@@ -52,8 +52,8 @@ MRF integrates with the unified `RuntimeVariablesService` for:
 - **Shared services**: `RuntimeVariablesService`.
 - **Applications**: `APP-USER`, dashboards (to be determined).
 - **Runtime examples**:
-  - `VAR_SVC_MRF_ENABLED` — enable/disable MRF service globally.
-  - `VAR_WEBAPP_FEATURE_MRF_MODE` — MRF mode for web-app (default: "full").
+  - `VAR_SVC_MRF_ENABLED` â€” enable/disable MRF service globally.
+  - `VAR_WEBAPP_FEATURE_MRF_MODE` â€” MRF mode for web-app (default: "full").
   - Runtime variables to be documented as the service is developed.
 
 ## 7. Database Migrations & Seeders
@@ -87,3 +87,4 @@ npx mikro-orm migration:up
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

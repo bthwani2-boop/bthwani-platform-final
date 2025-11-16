@@ -21,7 +21,7 @@
 | 6 | **Adapters** | ✅ Complete | 3 | ~400 |
 | 7 | **Controllers** | ✅ Complete | 3 | ~600 |
 | 8 | **Module** | ✅ Complete | 1 | ~100 |
-| 9 | **Tests** | ✅ Templates | 2 | ~500 |
+| 9 | **Tests** | ✅ Templates | 2 | ~500 |ا
 | 10 | **Dockerfile** | ✅ Complete | 1 | ~100 |
 | 11 | **Scripts** | ✅ Complete | 5 | ~800 |
 | 12 | **Documentation** | ✅ Complete | 2 | ~2,000 |

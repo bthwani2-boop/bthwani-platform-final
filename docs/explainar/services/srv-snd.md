@@ -1,8 +1,8 @@
-# SRV-SND - On-demand Services (سند)
+﻿# SRV-SND - On-demand Services (Ø³Ù†Ø¯)
 
 ## 1. Overview
 
-The **SND** service (سند) provides a unified service for two types of help requests: **Instant Help (مساعدة فورية)** with pricing, captain routing, and in-app completion with proof-of-close codes; and **Specialized Services (خدمات متخصصة)** with chat-only tracking and external payment processing.
+The **SND** service (Ø³Ù†Ø¯) provides a unified service for two types of help requests: **Instant Help (Ù…Ø³Ø§Ø¹Ø¯Ø© ÙÙˆØ±ÙŠØ©)** with pricing, captain routing, and in-app completion with proof-of-close codes; and **Specialized Services (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©)** with chat-only tracking and external payment processing.
 
 ## 2. Core Journeys
 
@@ -35,7 +35,7 @@ The **SND** service (سند) provides a unified service for two types of help re
 - **Idempotency-Key** enforced on all state-changing calls (requests, status updates, close codes).
 - **Step-Up** required for critical approvals (admin config changes, support actions).
 - **Privacy**: chat payloads encrypted (AES-256-GCM); phone numbers masked; no raw phones in logs.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Wallet**: ledger entries only for instant requests (no bank payouts); specialized services no in-app collection.
 
 ## 4. Screens / APIs / Interfaces
@@ -47,8 +47,8 @@ The **SND** service (سند) provides a unified service for two types of help re
 | APP-USER     | `app_user.snd.request`  | Create help request        | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-USER     | `app_user.snd.tracking` | Track request status       | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-CAPTAIN  | `captain.snd.requests`  | Captain request management | `apps/captain/SCREENS_CATALOG.csv`       |
-| DASH-ADMIN   | `admin.snd.config`      | SND configuration and KPIs | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-SUPPORT | `support.snd.cases`     | Support case management    | `dashboards/support/SCREENS_CATALOG.csv` |
+| DASH-ADMIN   | `admin.snd.config`      | SND configuration and KPIs | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-SUPPORT | `support.snd.cases`     | Support case management    | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/snd.generated.md`._
 
@@ -83,11 +83,11 @@ SND integrates with the unified `RuntimeVariablesService` for:
 - **Shared services**: `RuntimeVariablesService`.
 - **Applications**: `APP-USER`, `APP-CAPTAIN`, dashboards (`admin`, `support`).
 - **Runtime examples**:
-  - `VAR_SND_CHAT_ENCRYPTION_KEY` — chat encryption key (hex).
-  - `VAR_SND_CHAT_RETENTION_DAYS` — chat message retention (default: 30).
-  - `VAR_SND_PRICING_*` — pricing configuration variables.
-  - `VAR_SVC_SND_ENABLED` — enable/disable SND service globally.
-  - `VAR_WEBAPP_FEATURE_SND_MODE` — SND mode for web-app (default: "full").
+  - `VAR_SND_CHAT_ENCRYPTION_KEY` â€” chat encryption key (hex).
+  - `VAR_SND_CHAT_RETENTION_DAYS` â€” chat message retention (default: 30).
+  - `VAR_SND_PRICING_*` â€” pricing configuration variables.
+  - `VAR_SVC_SND_ENABLED` â€” enable/disable SND service globally.
+  - `VAR_WEBAPP_FEATURE_SND_MODE` â€” SND mode for web-app (default: "full").
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 7. Pricing Engine (Instant Only)
@@ -158,3 +158,4 @@ npx mikro-orm migration:up
 ---
 
 **Source SHA256**: `[To be generated]`
+

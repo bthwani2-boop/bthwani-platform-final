@@ -1,4 +1,4 @@
-# WEB-WEBSITE - Marketing Website
+﻿# WEB-WEBSITE - Marketing Website
 
 ## 1. Overview
 
@@ -25,7 +25,7 @@ The **WEB-WEBSITE** (`bthwani.com`) is the public marketing and SEO-focused webs
 1. User views service landing pages with CTAs.
 2. User clicks "Sign Up" or "Get Started" buttons.
 3. User is redirected to web app with UTM parameters.
-4. Analytics track conversion (site.service_click → webapp.deeplink_open).
+4. Analytics track conversion (site.service_click â†’ webapp.deeplink_open).
 
 ## 3. Guards & Policies
 
@@ -33,7 +33,7 @@ The **WEB-WEBSITE** (`bthwani.com`) is the public marketing and SEO-focused webs
 - **No Write Operations**: No POST/PUT/PATCH/DELETE calls from marketing site.
 - **Read-Only**: GET-only operations via cached/proxy endpoints.
 - **SEO Enabled**: Robots allow, sitemap + Schema.org structured data.
-- **Performance**: LCP ≤ 2000 ms, INP ≤ 150 ms, CLS ≤ 0.10.
+- **Performance**: LCP â‰¤ 2000 ms, INP â‰¤ 150 ms, CLS â‰¤ 0.10.
 - **Caching**: All DSH-derived data must use cached GETs with conservative TTL.
 - **Privacy**: PII masking where necessary in cached data.
 
@@ -143,7 +143,7 @@ WEB-WEBSITE integrates with all platform services for marketing:
 ### 7.4 Analytics & Tracking
 
 - **UTM Parameters**: UTM parameters on all CTAs
-- **Conversion Tracking**: site.service_click → webapp.deeplink_open
+- **Conversion Tracking**: site.service_click â†’ webapp.deeplink_open
 - **Event Logging**: Service exposure change events
 - **Performance Monitoring**: LCP, INP, CLS tracking
 
@@ -153,16 +153,16 @@ WEB-WEBSITE integrates with all platform services for marketing:
 - **Shared services**: `RuntimeVariablesService` (for service mode checks).
 - **Supporting services**: CMS/SSG (content management), edge cache (performance).
 - **Runtime examples**:
-  - `VAR_SITE_CANONICAL_HOST` — Canonical host (default: "bthwani.com").
-  - `VAR_WEBAPP_FEATURE_DSH_MODE` — DSH mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_KNZ_MODE` — KNZ mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_AMN_MODE` — AMN mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_KWD_MODE` — KWD mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_MRF_MODE` — MRF mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_ESF_MODE` — ESF mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_SND_MODE` — SND mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_ARB_MODE` — ARB mode (affects CTA behavior).
-  - `VAR_WEBAPP_FEATURE_WLT_MODE` — WLT mode (affects CTA behavior).
+  - `VAR_SITE_CANONICAL_HOST` â€” Canonical host (default: "bthwani.com").
+  - `VAR_WEBAPP_FEATURE_DSH_MODE` â€” DSH mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_KNZ_MODE` â€” KNZ mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_AMN_MODE` â€” AMN mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_KWD_MODE` â€” KWD mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_MRF_MODE` â€” MRF mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_ESF_MODE` â€” ESF mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_SND_MODE` â€” SND mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_ARB_MODE` â€” ARB mode (affects CTA behavior).
+  - `VAR_WEBAPP_FEATURE_WLT_MODE` â€” WLT mode (affects CTA behavior).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Service Exposure Matrix
@@ -207,7 +207,7 @@ WEB-WEBSITE integrates with all platform services for marketing:
 
 ### Governance Rules
 
-- **No Code Changes**: لا يتم تعديل ظهور الخدمات من خلال الكود؛ يتم التحكم به من لوحة التحكم عبر مفاتيح التشغيل `VAR_WEBAPP_FEATURE_*` لضمان التطابق مع واجهة APP-USER.
+- **No Code Changes**: Ù„Ø§ ÙŠØªÙ… ØªØ¹Ø¯ÙŠÙ„ Ø¸Ù‡ÙˆØ± Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„ÙƒÙˆØ¯Ø› ÙŠØªÙ… Ø§Ù„ØªØ­ÙƒÙ… Ø¨Ù‡ Ù…Ù† Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ… Ø¹Ø¨Ø± Ù…ÙØ§ØªÙŠØ­ Ø§Ù„ØªØ´ØºÙŠÙ„ `VAR_WEBAPP_FEATURE_*` Ù„Ø¶Ù…Ø§Ù† Ø§Ù„ØªØ·Ø§Ø¨Ù‚ Ù…Ø¹ ÙˆØ§Ø¬Ù‡Ø© APP-USER.
 - **Sync with Web App**: Updates to runtime modes should be reflected in this matrix alongside the web-app document to stay in sync.
 - **No Write Operations**: No POST/PUT/PATCH/DELETE calls from the marketing site.
 - **Cached Data Only**: Any data pulled from DSH must pass through cache/proxy with explicit TTL.
@@ -215,16 +215,16 @@ WEB-WEBSITE integrates with all platform services for marketing:
 ### Analytics Tracking
 
 - UTM parameters on all CTAs.
-- Conversion tracking: `site.service_click` → `webapp.deeplink_open`.
+- Conversion tracking: `site.service_click` â†’ `webapp.deeplink_open`.
 - Event logging for service exposure changes.
 
 ## 9. Performance & Architecture
 
 ### Performance Budgets
 
-- **LCP**: ≤ 2000 ms (Largest Contentful Paint).
-- **INP**: ≤ 150 ms (Interaction to Next Paint).
-- **CLS**: ≤ 0.10 (Cumulative Layout Shift).
+- **LCP**: â‰¤ 2000 ms (Largest Contentful Paint).
+- **INP**: â‰¤ 150 ms (Interaction to Next Paint).
+- **CLS**: â‰¤ 0.10 (Cumulative Layout Shift).
 
 ### Architecture
 
@@ -271,3 +271,4 @@ WEB-WEBSITE integrates with all platform services for marketing:
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

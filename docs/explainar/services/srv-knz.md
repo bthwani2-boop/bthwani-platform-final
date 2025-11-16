@@ -1,4 +1,4 @@
-# SRV-KNZ - Marketplace
+﻿# SRV-KNZ - Marketplace
 
 ## 1. Overview
 
@@ -45,10 +45,10 @@ The **KNZ** service handles marketplace listings, categories, orders, chat, fees
 
 | Surface      | screen_id                | Description             | Source                                   |
 | ------------ | ------------------------ | ----------------------- | ---------------------------------------- |
-| DASH-ADMIN   | `admin.knz.categories`   | Categories management   | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-ADMIN   | `admin.knz.fees`         | Fees configuration      | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-ADMIN   | `admin.knz.reporting`    | Reporting and analytics | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-SUPPORT | `support.knz.moderation` | Abuse moderation        | `dashboards/support/SCREENS_CATALOG.csv` |
+| DASH-ADMIN   | `admin.knz.categories`   | Categories management   | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-ADMIN   | `admin.knz.fees`         | Fees configuration      | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-ADMIN   | `admin.knz.reporting`    | Reporting and analytics | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-SUPPORT | `support.knz.moderation` | Abuse moderation        | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/knz.generated.md`._
 
@@ -158,9 +158,9 @@ The KNZ service supports dynamic banners via the Banner Service:
 - **Shared services**: `UnifiedSearchService`, `SmartEngineService`, `BannerService`, `RuntimeVariablesService`.
 - **Applications**: Dashboards (`admin`, `support`, `finance`, `marketing`).
 - **Runtime examples**:
-  - `VAR_SVC_KNZ_ENABLED` — enable/disable KNZ service globally.
-  - `VAR_UI_BANNER_KNZ_ENABLED` — enable KNZ banners.
-  - `VAR_WEBAPP_FEATURE_KNZ_MODE` — KNZ mode for web-app (default: "browse_only").
+  - `VAR_SVC_KNZ_ENABLED` â€” enable/disable KNZ service globally.
+  - `VAR_UI_BANNER_KNZ_ENABLED` â€” enable KNZ banners.
+  - `VAR_WEBAPP_FEATURE_KNZ_MODE` â€” KNZ mode for web-app (default: "browse_only").
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 10. Features
@@ -352,7 +352,7 @@ npx mikro-orm migration:up
 The KNZ service tracks the following metrics:
 
 - `active_listings` - Count of active listings
-- `reports_per_100_listings` - (Total Reports / Active Listings) × 100
+- `reports_per_100_listings` - (Total Reports / Active Listings) Ã— 100
 - `search_CTR` - Click-Through Rate on search results
 - `listing_view_count` - Total listing views
 - `listing_click_count` - Total listing clicks
@@ -365,3 +365,4 @@ The KNZ service tracks the following metrics:
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

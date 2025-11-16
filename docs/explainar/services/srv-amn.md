@@ -1,4 +1,4 @@
-# SRV-AMN - Safe Taxi
+﻿# SRV-AMN - Safe Taxi
 
 ## 1. Overview
 
@@ -31,7 +31,7 @@ The **AMN** service provides Safe Taxi functionality for passengers and captains
 - **Idempotency-Key** enforced on all state-changing calls (quotes, trips, offers).
 - **Step-Up** required for critical approvals (payment processing, SOS handling).
 - **Privacy**: trip data masked in logs; no raw location data in responses.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Payment**: integration with WLT service for charges and driver payouts.
 
 ## 4. Screens / APIs / Interfaces
@@ -44,7 +44,7 @@ The **AMN** service provides Safe Taxi functionality for passengers and captains
 | APP-USER    | `app_user.amn.trip`    | Trip tracking and management  | `apps/user/SCREENS_CATALOG.csv`        |
 | APP-CAPTAIN | `captain.amn.offers`   | Captain trip offers           | `apps/captain/SCREENS_CATALOG.csv`     |
 | APP-CAPTAIN | `captain.amn.trip`     | Captain trip execution        | `apps/captain/SCREENS_CATALOG.csv`     |
-| DASH-FLEET  | `fleet.amn.monitoring` | Fleet monitoring and dispatch | `dashboards/fleet/SCREENS_CATALOG.csv` |
+| DASH-FLEET  | `fleet.amn.monitoring` | Fleet monitoring and dispatch | `dashboards/dash-fleet/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/amn.generated.md`._
 
@@ -80,11 +80,11 @@ AMN integrates with the unified `RuntimeVariablesService` for:
 - **Shared services**: `RuntimeVariablesService`.
 - **Applications**: `APP-USER`, `APP-CAPTAIN`, dashboards (`fleet`, `ops`).
 - **Runtime examples**:
-  - `VAR_AMN_BASE_FARE_YER` — base fare in YER.
-  - `VAR_AMN_PER_KM_RATE_YER` — per kilometer rate.
-  - `VAR_AMN_MIN_FARE_YER` — minimum fare.
-  - `VAR_SVC_AMN_ENABLED` — enable/disable AMN service globally.
-  - `VAR_WEBAPP_FEATURE_AMN_MODE` — AMN mode for web-app (default: "info_only").
+  - `VAR_AMN_BASE_FARE_YER` â€” base fare in YER.
+  - `VAR_AMN_PER_KM_RATE_YER` â€” per kilometer rate.
+  - `VAR_AMN_MIN_FARE_YER` â€” minimum fare.
+  - `VAR_SVC_AMN_ENABLED` â€” enable/disable AMN service globally.
+  - `VAR_WEBAPP_FEATURE_AMN_MODE` â€” AMN mode for web-app (default: "info_only").
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 7. Trip Management
@@ -97,13 +97,13 @@ AMN integrates with the unified `RuntimeVariablesService` for:
 
 ### Trip States
 
-- `PENDING` — Quote accepted, waiting for captain.
-- `ASSIGNED` — Captain assigned.
-- `ARRIVED` — Captain arrived at pickup.
-- `STARTED` — Trip in progress.
-- `COMPLETED` — Trip completed.
-- `CANCELLED` — Trip cancelled.
-- `SOS` — Emergency situation.
+- `PENDING` â€” Quote accepted, waiting for captain.
+- `ASSIGNED` â€” Captain assigned.
+- `ARRIVED` â€” Captain arrived at pickup.
+- `STARTED` â€” Trip in progress.
+- `COMPLETED` â€” Trip completed.
+- `CANCELLED` â€” Trip cancelled.
+- `SOS` â€” Emergency situation.
 
 ## 8. Database Migrations & Seeders
 
@@ -225,3 +225,4 @@ npx mikro-orm migration:up
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

@@ -9,6 +9,8 @@ import { ArbModule } from './modules/arb/arb.module';
 import { KwdModule } from './modules/kwd/kwd.module';
 import { SndModule } from './modules/snd/snd.module';
 import { WltModule } from './modules/wlt/wlt.module';
+import { AmnModule } from './modules/amn/amn.module';
+import { MrfModule } from './modules/mrf/mrf.module';
 import { FieldModule } from './modules/field/field.module';
 import { PartnerModule } from './modules/partner/partner.module';
 import { CaptainModule } from './modules/captain/captain.module';
@@ -25,6 +27,8 @@ import { CaptainModule } from './modules/captain/captain.module';
     KwdModule,
     WltModule,
     SndModule,
+    AmnModule,
+    MrfModule,
     PartnerModule,
     FieldModule,
     CaptainModule,

@@ -1,4 +1,4 @@
-# DASH-SECURITY - Security Dashboard
+﻿# DASH-SECURITY - Security Dashboard
 
 ## 1. Overview
 
@@ -46,7 +46,7 @@ The **DASH-SECURITY** is the security dashboard for monitoring security incident
 | `DASH_SECURITY_WLT_CONTROLS`    | WLT     | Wallet security controls   | `/api/wlt/security`        |
 | `DASH_SECURITY_PRIVACY_EXPORTS` | GLOBAL  | Privacy export tracking    | `[TBD]` (G-PRIVACY-EXPORT) |
 
-_Full catalog available in `dashboards/security/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-sec/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -136,9 +136,9 @@ DASH-SECURITY integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`.
 - **Supporting services**: `IDENTITY` (authentication, Step-Up, RBAC), security monitoring tools.
 - **Runtime examples**:
-  - `VAR_SECURITY_INCIDENT_ALERT_THRESHOLD` — Incident alert threshold (default: HIGH severity).
-  - `VAR_SECURITY_EXPORT_AUDIT_RETENTION_DAYS` — Export audit retention (default: 365 days).
-  - `VAR_SECURITY_WLT_INVARIANT_CHECK_INTERVAL_SEC` — Wallet invariant check interval (default: 60 seconds).
+  - `VAR_SECURITY_INCIDENT_ALERT_THRESHOLD` â€” Incident alert threshold (default: HIGH severity).
+  - `VAR_SECURITY_EXPORT_AUDIT_RETENTION_DAYS` â€” Export audit retention (default: 365 days).
+  - `VAR_SECURITY_WLT_INVARIANT_CHECK_INTERVAL_SEC` â€” Wallet invariant check interval (default: 60 seconds).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Security Incident Management
@@ -235,8 +235,9 @@ The dashboard tracks compliance with privacy export policies:
 
 ## 11. References & Review
 
-- Sources: `dashboards/security/SCREENS_CATALOG.csv`, `oas/services/wlt/openapi.yaml`, `oas/services/esf/openapi.yaml`, `oas/services/mrf/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/security/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-sec/SCREENS_CATALOG.csv`, `oas/services/wlt/openapi.yaml`, `oas/services/esf/openapi.yaml`, `oas/services/mrf/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-sec/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

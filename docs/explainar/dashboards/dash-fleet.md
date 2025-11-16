@@ -1,4 +1,4 @@
-# DASH-FLEET - Fleet Dashboard
+﻿# DASH-FLEET - Fleet Dashboard
 
 ## 1. Overview
 
@@ -44,7 +44,7 @@ The **DASH-FLEET** is the fleet management dashboard for monitoring and managing
 | `DASH_FLEET_DSH_DELIVERIES` | DSH     | DSH delivery monitoring   | `/api/ops/dls/orders`  |
 | `DASH_FLEET_ALERTS`         | GLOBAL  | Fleet alerts              | `[TBD]` (G-ALERT-BIND) |
 
-_Full catalog available in `dashboards/fleet/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-fleet/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -125,9 +125,9 @@ DASH-FLEET integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `WLT` (captain earnings), `NOTIFICATIONS` (fleet alerts), `IDENTITY` (authentication, RBAC).
 - **Runtime examples**:
-  - `VAR_FLEET_CAPTAIN_AVAILABILITY_TIMEOUT_SEC` — Captain availability timeout (default: 300 seconds).
-  - `VAR_FLEET_DELIVERY_SLA_MIN` — Delivery SLA (default: 30 minutes).
-  - `VAR_FLEET_ALERT_ESCALATION_THRESHOLD_SEC` — Alert escalation threshold (default: 60 seconds).
+  - `VAR_FLEET_CAPTAIN_AVAILABILITY_TIMEOUT_SEC` â€” Captain availability timeout (default: 300 seconds).
+  - `VAR_FLEET_DELIVERY_SLA_MIN` â€” Delivery SLA (default: 30 minutes).
+  - `VAR_FLEET_ALERT_ESCALATION_THRESHOLD_SEC` â€” Alert escalation threshold (default: 60 seconds).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Captain Status Management
@@ -202,8 +202,9 @@ Fleet tracks:
 
 ## 10. References & Review
 
-- Sources: `dashboards/fleet/SCREENS_CATALOG.csv`, `oas/services/amn/openapi.yaml`, `oas/services/dsh/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/fleet/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-fleet/SCREENS_CATALOG.csv`, `oas/services/amn/openapi.yaml`, `oas/services/dsh/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-fleet/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

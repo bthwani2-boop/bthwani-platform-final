@@ -1,4 +1,4 @@
-# WEB-APP - Customer Web Application
+﻿# WEB-APP - Customer Web Application
 
 ## 1. Overview
 
@@ -45,7 +45,7 @@ The **WEB-APP** (`app.bthwani.com`) is the browser-based Progressive Web Applica
 - **Idempotency-Key**: Required on all POST/PATCH flows.
 - **Step-Up**: Required for sensitive actions (settlements, payouts, ARB bookings).
 - **Privacy**: All chat payloads encrypted (AES-GCM); phone numbers masked; no raw PII in logs.
-- **Webhooks**: All inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: All inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Payment**: All payments flow through WLT service with proper ledger entries.
 - **CORS**: Only allows `https://app.bthwani.com`.
 - **Sessions**: JWT (HttpOnly, SameSite=Lax) + CSRF token for non-GET operations.
@@ -161,17 +161,17 @@ WEB-APP integrates with all platform services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`, `UnifiedSearchService`, `BannerService`.
 - **Supporting services**: `IDENTITY` (authentication, profile), `NOTIFICATIONS` (push notifications).
 - **Runtime examples**:
-  - `VAR_WEBAPP_FEATURE_DSH_MODE` — DSH mode (default: "full").
-  - `VAR_WEBAPP_FEATURE_KNZ_MODE` — KNZ mode (default: "browse_only").
-  - `VAR_WEBAPP_FEATURE_AMN_MODE` — AMN mode (default: "info_only").
-  - `VAR_WEBAPP_FEATURE_KWD_MODE` — KWD mode (default: "search_details_only").
-  - `VAR_WEBAPP_FEATURE_MRF_MODE` — MRF mode (default: "full").
-  - `VAR_WEBAPP_FEATURE_ESF_MODE` — ESF mode (default: "full").
-  - `VAR_WEBAPP_FEATURE_SND_MODE` — SND mode (default: "full").
-  - `VAR_WEBAPP_FEATURE_ARB_MODE` — ARB mode (default: "full").
-  - `VAR_WEBAPP_FEATURE_WLT_MODE` — WLT mode (default: "embedded_only").
-  - `VAR_WEBAPP_ROBOTS_INDEX` — Robots indexing control (default: "noindex").
-  - `VAR_WEBAPP_DEEPLINKS_ENABLED` — Deep links enabled (default: true).
+  - `VAR_WEBAPP_FEATURE_DSH_MODE` â€” DSH mode (default: "full").
+  - `VAR_WEBAPP_FEATURE_KNZ_MODE` â€” KNZ mode (default: "browse_only").
+  - `VAR_WEBAPP_FEATURE_AMN_MODE` â€” AMN mode (default: "info_only").
+  - `VAR_WEBAPP_FEATURE_KWD_MODE` â€” KWD mode (default: "search_details_only").
+  - `VAR_WEBAPP_FEATURE_MRF_MODE` â€” MRF mode (default: "full").
+  - `VAR_WEBAPP_FEATURE_ESF_MODE` â€” ESF mode (default: "full").
+  - `VAR_WEBAPP_FEATURE_SND_MODE` â€” SND mode (default: "full").
+  - `VAR_WEBAPP_FEATURE_ARB_MODE` â€” ARB mode (default: "full").
+  - `VAR_WEBAPP_FEATURE_WLT_MODE` â€” WLT mode (default: "embedded_only").
+  - `VAR_WEBAPP_ROBOTS_INDEX` â€” Robots indexing control (default: "noindex").
+  - `VAR_WEBAPP_DEEPLINKS_ENABLED` â€” Deep links enabled (default: true).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Service Modes
@@ -180,7 +180,7 @@ The web app supports configurable service modes controlled via runtime variables
 
 ### Mode Types
 
-- **full**: Full interaction (create/update/track) — mirrors mobile app behavior.
+- **full**: Full interaction (create/update/track) â€” mirrors mobile app behavior.
 - **browse_only**: Read-only UI, browse and view details only.
 - **info_only**: Shows marketplace info screens, redirects to native app where needed.
 - **search_details_only**: Enables search + detail views, no CRUD actions.
@@ -208,7 +208,7 @@ The web app supports configurable service modes controlled via runtime variables
 - Operations flip runtime variables via the control panel.
 - PWA reads variables at boot to decide which components to expose.
 - Any change is logged via `webapp.service_mode_change` event.
-- **Governance rule**: لا يتم تعطيل أو تفعيل أي خدمة على الويب-آب من خلال الكود أو تعديل ثابت؛ كل التغييرات تتم حصريًا عبر مفاتيح التشغيل `VAR_WEBAPP_FEATURE_*` لضمان التوافق مع تطبيق المستخدم.
+- **Governance rule**: Ù„Ø§ ÙŠØªÙ… ØªØ¹Ø·ÙŠÙ„ Ø£Ùˆ ØªÙØ¹ÙŠÙ„ Ø£ÙŠ Ø®Ø¯Ù…Ø© Ø¹Ù„Ù‰ Ø§Ù„ÙˆÙŠØ¨-Ø¢Ø¨ Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„ÙƒÙˆØ¯ Ø£Ùˆ ØªØ¹Ø¯ÙŠÙ„ Ø«Ø§Ø¨ØªØ› ÙƒÙ„ Ø§Ù„ØªØºÙŠÙŠØ±Ø§Øª ØªØªÙ… Ø­ØµØ±ÙŠÙ‹Ø§ Ø¹Ø¨Ø± Ù…ÙØ§ØªÙŠØ­ Ø§Ù„ØªØ´ØºÙŠÙ„ `VAR_WEBAPP_FEATURE_*` Ù„Ø¶Ù…Ø§Ù† Ø§Ù„ØªÙˆØ§ÙÙ‚ Ù…Ø¹ ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù….
 
 ### Feature Parity
 
@@ -254,9 +254,9 @@ The web app maintains feature parity with APP-USER mobile application:
 
 ### Performance Budgets
 
-- LCP ≤ 2000 ms (Largest Contentful Paint).
-- INP ≤ 150 ms (Interaction to Next Paint).
-- CLS ≤ 0.10 (Cumulative Layout Shift).
+- LCP â‰¤ 2000 ms (Largest Contentful Paint).
+- INP â‰¤ 150 ms (Interaction to Next Paint).
+- CLS â‰¤ 0.10 (Cumulative Layout Shift).
 
 ### UX Features
 
@@ -282,3 +282,4 @@ The web app maintains feature parity with APP-USER mobile application:
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

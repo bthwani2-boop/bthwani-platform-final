@@ -1,4 +1,4 @@
-# DASH-PARTNER - Partner Dashboard
+﻿# DASH-PARTNER - Partner Dashboard
 
 ## 1. Overview
 
@@ -45,7 +45,7 @@ The **DASH-PARTNER** is the partner-facing web dashboard for viewing partner per
 | `DASH_PARTNER_DSH_ORDERS`   | DSH     | DSH order management       | `/api/dls/partner/orders`   |
 | `DASH_PARTNER_ARB_BOOKINGS` | ARB     | ARB booking management     | `/api/arb/partner/bookings` |
 
-_Full catalog available in `dashboards/partner/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-partner/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -135,9 +135,9 @@ DASH-PARTNER integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `WLT` (finance, settlements), `IDENTITY` (authentication, RBAC), `NOTIFICATIONS` (order notifications).
 - **Runtime examples**:
-  - `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` — Partner accept SLA (default: 4 minutes).
-  - `VAR_PARTNER_DASHBOARD_REFRESH_INTERVAL_SEC` — Dashboard refresh interval (default: 30 seconds).
-  - `VAR_PARTNER_EXPORT_MASKING_ENABLED` — Export masking flag (default: true).
+  - `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` â€” Partner accept SLA (default: 4 minutes).
+  - `VAR_PARTNER_DASHBOARD_REFRESH_INTERVAL_SEC` â€” Dashboard refresh interval (default: 30 seconds).
+  - `VAR_PARTNER_EXPORT_MASKING_ENABLED` â€” Export masking flag (default: true).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Partner Overview Dashboard
@@ -214,8 +214,9 @@ The dashboard maintains feature parity with APP-PARTNER:
 
 ## 10. References & Review
 
-- Sources: `dashboards/partner/SCREENS_CATALOG.csv`, `apps/partner/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/partner/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-partner/SCREENS_CATALOG.csv`, `apps/partner/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-partner/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

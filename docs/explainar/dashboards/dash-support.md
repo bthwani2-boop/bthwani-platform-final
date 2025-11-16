@@ -1,4 +1,4 @@
-# DASH-SUPPORT - Support Dashboard
+﻿# DASH-SUPPORT - Support Dashboard
 
 ## 1. Overview
 
@@ -46,7 +46,7 @@ The **DASH-SUPPORT** is the support dashboard for managing customer support tick
 | `DASH_SUPPORT_DSH_INCIDENTS`   | DSH     | Fleet incidents            | `/api/fleet/incidents` |
 | `DASH_SUPPORT_ARB_ESCALATIONS` | ARB     | ARB escalations            | `/api/arb/escalations` |
 
-_Full catalog available in `dashboards/support/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-support/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -133,9 +133,9 @@ DASH-SUPPORT integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`.
 - **Supporting services**: `IDENTITY` (authentication, RBAC), `NOTIFICATIONS` (ticket notifications).
 - **Runtime examples**:
-  - `VAR_SUPPORT_TICKET_SLA_HOURS` — Support ticket SLA (default: 24 hours).
-  - `VAR_SUPPORT_PII_MASKING_ENABLED` — PII masking flag (default: true).
-  - `VAR_SUPPORT_ESCALATION_THRESHOLD_HOURS` — Escalation threshold (default: 48 hours).
+  - `VAR_SUPPORT_TICKET_SLA_HOURS` â€” Support ticket SLA (default: 24 hours).
+  - `VAR_SUPPORT_PII_MASKING_ENABLED` â€” PII masking flag (default: true).
+  - `VAR_SUPPORT_ESCALATION_THRESHOLD_HOURS` â€” Escalation threshold (default: 48 hours).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Privacy & PII Masking
@@ -201,8 +201,9 @@ All support interfaces apply PII masking:
 
 ## 9. References & Review
 
-- Sources: `dashboards/support/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/amn/openapi.yaml`, `oas/services/arb/openapi.yaml`, `oas/services/esf/openapi.yaml`, `oas/services/mrf/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/support/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-support/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/amn/openapi.yaml`, `oas/services/arb/openapi.yaml`, `oas/services/esf/openapi.yaml`, `oas/services/mrf/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-support/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

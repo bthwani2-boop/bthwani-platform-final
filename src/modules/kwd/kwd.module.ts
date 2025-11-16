@@ -9,7 +9,7 @@ import {
   RankingConfigEntity,
   ModerationLogEntity,
   AuditLogEntity,
-} from './entities';
+} from '../../../services/srv-kwd/src/infrastructure/entities';
 
 // Repositories
 import {
@@ -19,7 +19,7 @@ import {
   RankingConfigRepository,
   ModerationLogRepository,
   AuditLogRepository,
-} from './repositories';
+} from '../../../services/srv-kwd/src/infrastructure/repositories';
 
 // Services
 import {
@@ -29,13 +29,17 @@ import {
   ModerationService,
   ReportService,
   CatalogService,
-} from './services';
+} from '../../../services/srv-kwd/src/application/services';
 
 // Adapters
 import { SearchIndexAdapter, AnalyticsAdapter, AuditLoggerAdapter } from './adapters';
 
 // Controllers
-import { KwdPublicController, KwdAdminController, KwdSupportController } from './controllers';
+import {
+  KwdPublicController,
+  KwdAdminController,
+  KwdSupportController,
+} from '../../../services/srv-kwd/src/interfaces/controllers';
 
 /**
  * KWD Module (KoWADER Jobs Service)

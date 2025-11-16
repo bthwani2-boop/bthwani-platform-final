@@ -81,21 +81,27 @@ npm run build
 
 ### Service Development
 
-Each service follows the NestJS structure under `src/modules/<service-code>/`:
+**Service implementations** are located in `services/srv-<code>/src/**` following a layered architecture:
 
+```text
+services/srv-<code>/src/
+  domain/              # Domain models and business rules
+  application/         # Application services (use cases)
+  infrastructure/      # Data access and external integrations
+    entities/          # MikroORM entities
+    repositories/      # Data repositories
+    adapters/          # External service adapters
+  interfaces/          # API layer
+    controllers/       # HTTP controllers
+    dto/              # Data Transfer Objects
+  config/              # Service-specific configuration
+  tests/               # Service-specific tests
 ```
-src/
-  core/            # Global pipes, filters, interceptors, guards, logger
-  shared/          # Cross-cutting services, adapters, utils
-  modules/
-    dsh/           # DSH service implementation
-      controllers/
-      services/
-      repositories/
-      entities/
-      dto/
-      mappers/
-```
+
+**Bridge modules** for NestJS compatibility are in `src/modules/<service-code>/<service-code>.module.ts`:
+- These modules import components from `services/srv-<code>/src/**`
+- They provide backward compatibility during migration
+- See `docs/STRUCTURE_GUIDE.md` for details
 
 See `docs/Guidancefiles/ReposiGOV.mdc` for governance rules and `docs/explainar/services/srv-dsh.md` for service documentation.
 

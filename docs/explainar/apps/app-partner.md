@@ -1,4 +1,4 @@
-# APP-PARTNER - Partner Mobile Application
+﻿# APP-PARTNER - Partner Mobile Application
 
 ## 1. Overview
 
@@ -52,7 +52,7 @@ The **APP-PARTNER** is the partner-facing mobile application for the BThwani pla
 - **Step-Up** required for critical approvals (bank updates, financial exports).
 - **Privacy**: All chat payloads encrypted (AES-GCM); phone numbers masked; no raw PII in logs.
 - **RBAC/ABAC**: Role-based access control (OWNER, MANAGER, CASHIER, MARKETER) with permission matrix.
-- **Webhooks**: All inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: All inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 
 ## 4. Screens / APIs / Interfaces
 
@@ -183,7 +183,7 @@ APP-PARTNER integrates with the following services:
 - **Push Notifications**: Real-time order notifications
 - **Reminders**: Automated reminders (T+4m for pending orders)
 - **In-App Notifications**: Notification center with unread counts
-- **Channel Priority**: WhatsApp → SMS → Push
+- **Channel Priority**: WhatsApp â†’ SMS â†’ Push
 
 ## 8. Integrations & Runtime Variables
 
@@ -191,12 +191,12 @@ APP-PARTNER integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `IDENTITY` (authentication, profile), `NOTIFICATIONS` (push notifications, reminders).
 - **Runtime examples**:
-  - `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` — Partner accept SLA (default: 4 minutes).
-  - `VAR_NOTIF_DEDUP_WINDOW_MIN` — Notification deduplication window (default: 10 minutes).
-  - `VAR_NOTIF_PARTNER_RATE_PER_15MIN` — Per-store rate ceiling.
-  - `VAR_SVC_DSH_ENABLED` — Enable/disable DSH service.
-  - `VAR_SVC_ARB_ENABLED` — Enable/disable ARB service.
-  - `VAR_SVC_WLT_ENABLED` — Enable/disable WLT service.
+  - `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` â€” Partner accept SLA (default: 4 minutes).
+  - `VAR_NOTIF_DEDUP_WINDOW_MIN` â€” Notification deduplication window (default: 10 minutes).
+  - `VAR_NOTIF_PARTNER_RATE_PER_15MIN` â€” Per-store rate ceiling.
+  - `VAR_SVC_DSH_ENABLED` â€” Enable/disable DSH service.
+  - `VAR_SVC_ARB_ENABLED` â€” Enable/disable ARB service.
+  - `VAR_SVC_WLT_ENABLED` â€” Enable/disable WLT service.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 9. RBAC/ABAC System
@@ -212,21 +212,21 @@ APP-PARTNER integrates with the following services:
 
 | Resource     | Action | Owner | Manager | Cashier | Marketer |
 | ------------ | ------ | ----- | ------- | ------- | -------- |
-| finance      | read   | ✓     | ✗       | ✓       | ✗        |
-| settlements  | read   | ✓     | ✗       | ✓       | ✗        |
-| subscription | read   | ✓     | ✗       | ✗       | ✓        |
-| store        | update | ✓     | ✓       | ✗       | ✗        |
-| orders       | read   | ✓     | ✓       | ✗       | ✗        |
-| orders       | update | ✓     | ✓       | ✗       | ✗        |
-| bookings     | read   | ✓     | ✓       | ✗       | ✗        |
-| bookings     | update | ✓     | ✓       | ✗       | ✗        |
-| exports      | create | ✓     | ✗       | ✓       | ✗        |
+| finance      | read   | âœ“     | âœ—       | âœ“       | âœ—        |
+| settlements  | read   | âœ“     | âœ—       | âœ“       | âœ—        |
+| subscription | read   | âœ“     | âœ—       | âœ—       | âœ“        |
+| store        | update | âœ“     | âœ“       | âœ—       | âœ—        |
+| orders       | read   | âœ“     | âœ“       | âœ—       | âœ—        |
+| orders       | update | âœ“     | âœ“       | âœ—       | âœ—        |
+| bookings     | read   | âœ“     | âœ“       | âœ—       | âœ—        |
+| bookings     | update | âœ“     | âœ“       | âœ—       | âœ—        |
+| exports      | create | âœ“     | âœ—       | âœ“       | âœ—        |
 
 ## 10. Partner Reminder Automation
 
 Partners receive automated reminders (T+4m) for pending orders:
 
-- WhatsApp → SMS → Push channel priority.
+- WhatsApp â†’ SMS â†’ Push channel priority.
 - Deduplication window: `VAR_NOTIF_DEDUP_WINDOW_MIN`.
 - Rate limiting: `VAR_NOTIF_PARTNER_RATE_PER_15MIN`.
 - Escalation to Ops at T+6m if no action.
@@ -238,3 +238,4 @@ Partners receive automated reminders (T+4m) for pending orders:
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

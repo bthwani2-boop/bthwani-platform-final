@@ -1,8 +1,8 @@
-# SRV-ARB - Escrow & Bookings
+﻿# SRV-ARB - Escrow & Bookings
 
 ## 1. Overview
 
-The **ARB** service (عربون) handles deposits and bookings for service offers with escrow management. It provides offer management with deposit rules, booking system with escrow holds, escrow engine (hold/release/refund/forfeit), encrypted chat between customers and partners, admin configuration and metrics, and support dispute resolution.
+The **ARB** service (Ø¹Ø±Ø¨ÙˆÙ†) handles deposits and bookings for service offers with escrow management. It provides offer management with deposit rules, booking system with escrow holds, escrow engine (hold/release/refund/forfeit), encrypted chat between customers and partners, admin configuration and metrics, and support dispute resolution.
 
 ## 2. Core Journeys
 
@@ -37,7 +37,7 @@ The **ARB** service (عربون) handles deposits and bookings for service offer
 - **Idempotency-Key** enforced on all state-changing calls (offers, bookings, amendments).
 - **Step-Up** required for critical approvals (admin config changes, dispute resolutions).
 - **Privacy**: chat payloads encrypted (AES-256-GCM); phone numbers masked; no raw phones in logs.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Escrow**: automatic hold/release/refund based on policies; integration with WLT service.
 
 ## 4. Screens / APIs / Interfaces
@@ -50,8 +50,8 @@ The **ARB** service (عربون) handles deposits and bookings for service offer
 | APP-USER     | `app_user.arb.bookings` | Customer bookings management | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-PARTNER  | `partner.arb.offers`    | Partner offer management     | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-PARTNER  | `partner.arb.bookings`  | Partner booking management   | `apps/partner/SCREENS_CATALOG.csv`       |
-| DASH-ADMIN   | `admin.arb.config`      | ARB configuration and KPIs   | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-SUPPORT | `support.arb.disputes`  | Dispute resolution           | `dashboards/support/SCREENS_CATALOG.csv` |
+| DASH-ADMIN   | `admin.arb.config`      | ARB configuration and KPIs   | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-SUPPORT | `support.arb.disputes`  | Dispute resolution           | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/arb.generated.md`._
 
@@ -170,14 +170,14 @@ The ARB service supports dynamic banners via the Banner Service:
 - **Shared services**: `UnifiedSearchService`, `SmartEngineService`, `BannerService`, `RuntimeVariablesService`.
 - **Applications**: `APP-USER`, `APP-PARTNER`, `APP-FIELD`, dashboards (`admin`, `support`).
 - **Runtime examples**:
-  - `VAR_ARB_RELEASE_DAYS` — default release days (configurable per scope).
-  - `VAR_ARB_NO_SHOW_KEEP_PCT` — no-show penalty percentage (default: 20).
-  - `VAR_ARB_NO_SHOW_CAP_YER` — no-show penalty cap in YER (default: 3000).
-  - `VAR_ARB_QUIET_HOURS` — quiet hours format: "HH:MM-HH:MM" (default: "22:00-08:00").
-  - `VAR_ARB_CHAT_RETENTION_DAYS` — chat message retention (default: 30).
-  - `VAR_ARB_CHAT_ENCRYPTION_KEY` — AES-GCM encryption key (hex format).
-  - `VAR_SVC_ARB_ENABLED` — enable/disable ARB service globally.
-  - `VAR_UI_BANNER_ARB_ENABLED` — enable ARB banners.
+  - `VAR_ARB_RELEASE_DAYS` â€” default release days (configurable per scope).
+  - `VAR_ARB_NO_SHOW_KEEP_PCT` â€” no-show penalty percentage (default: 20).
+  - `VAR_ARB_NO_SHOW_CAP_YER` â€” no-show penalty cap in YER (default: 3000).
+  - `VAR_ARB_QUIET_HOURS` â€” quiet hours format: "HH:MM-HH:MM" (default: "22:00-08:00").
+  - `VAR_ARB_CHAT_RETENTION_DAYS` â€” chat message retention (default: 30).
+  - `VAR_ARB_CHAT_ENCRYPTION_KEY` â€” AES-GCM encryption key (hex format).
+  - `VAR_SVC_ARB_ENABLED` â€” enable/disable ARB service globally.
+  - `VAR_UI_BANNER_ARB_ENABLED` â€” enable ARB banners.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 10. Escrow Policies
@@ -198,9 +198,9 @@ Configurable per scope (Subcategory > Category > Region > Global):
 
 ### Deposit Policies
 
-- `FULL_REFUND` — Full refund on cancellation
-- `PARTIAL_REFUND` — Partial refund based on policy
-- `NO_REFUND` — No refund (rare, for special cases)
+- `FULL_REFUND` â€” Full refund on cancellation
+- `PARTIAL_REFUND` â€” Partial refund based on policy
+- `NO_REFUND` â€” No refund (rare, for special cases)
 
 ## 11. Database Migrations & Seeders
 
@@ -374,3 +374,4 @@ The ARB service tracks the following metrics:
 ---
 
 **Source SHA256**: `[To be generated]`
+

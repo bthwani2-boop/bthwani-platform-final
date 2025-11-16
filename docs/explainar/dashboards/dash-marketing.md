@@ -1,4 +1,4 @@
-# DASH-MARKETING - Marketing Dashboard
+﻿# DASH-MARKETING - Marketing Dashboard
 
 ## 1. Overview
 
@@ -45,7 +45,7 @@ The **DASH-MARKETING** is the marketing dashboard for managing campaigns, promot
 | `DASH_MARKETING_DSHPARTNERS` | DSH     | DSH partner performance | `/api/dls/partners/pending` |
 | `DASH_MARKETING_ANALYTICS`   | GLOBAL  | Marketing analytics     | `[TBD]` (linked to BI)      |
 
-_Full catalog available in `dashboards/marketing/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-mkt/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -126,9 +126,9 @@ DASH-MARKETING integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`, `BannerService`.
 - **Supporting services**: `BI` (marketing analytics), `IDENTITY` (authentication, RBAC).
 - **Runtime examples**:
-  - `VAR_MARKETING_CAMPAIGN_BUDGET_MAX_YER` — Maximum campaign budget (default: 1,000,000 YER).
-  - `VAR_MARKETING_PARTNER_PROMO_RATE_PCT` — Partner promotion rate (default: 10%).
-  - `VAR_MARKETING_ANALYTICS_REFRESH_INTERVAL_SEC` — Analytics refresh interval (default: 300 seconds).
+  - `VAR_MARKETING_CAMPAIGN_BUDGET_MAX_YER` â€” Maximum campaign budget (default: 1,000,000 YER).
+  - `VAR_MARKETING_PARTNER_PROMO_RATE_PCT` â€” Partner promotion rate (default: 10%).
+  - `VAR_MARKETING_ANALYTICS_REFRESH_INTERVAL_SEC` â€” Analytics refresh interval (default: 300 seconds).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Campaign Management
@@ -195,8 +195,9 @@ Marketing can export:
 
 ## 9. References & Review
 
-- Sources: `dashboards/marketing/SCREENS_CATALOG.csv`, `oas/services/knz/openapi.yaml`, `oas/services/dsh/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/marketing/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-mkt/SCREENS_CATALOG.csv`, `oas/services/knz/openapi.yaml`, `oas/services/dsh/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-mkt/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

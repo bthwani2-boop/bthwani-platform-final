@@ -1,4 +1,4 @@
-# APP-USER - User Mobile Application
+﻿# APP-USER - User Mobile Application
 
 ## 1. Overview
 
@@ -81,7 +81,7 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 - **Idempotency-Key** enforced on all state-changing calls (orders, bookings, trips, requests).
 - **Step-Up** required for sensitive operations (payment confirmations, bank updates).
 - **Privacy**: All chat payloads encrypted (AES-GCM); phone numbers masked; no raw PII in logs.
-- **Webhooks**: All inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: All inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Payment**: All payments flow through WLT service with proper ledger entries.
 
 ## 4. Screens / APIs / Interfaces
@@ -156,13 +156,13 @@ The application integrates with all platform services. Refer to individual servi
 
 The application uses a three-tier service classification system powered by the Smart Engine:
 
-#### Primary Services (الخدمات الأساسية)
+#### Primary Services (Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ©)
 
 These are the core, high-frequency services prominently displayed on the home screen:
 
-- **DSH** (Delivery & Shopping) — Primary e-commerce and delivery service
-- **WLT** (Wallet & Ledger) — Primary payment and financial service
-- **KNZ** (Marketplace) — Primary marketplace service
+- **DSH** (Delivery & Shopping) â€” Primary e-commerce and delivery service
+- **WLT** (Wallet & Ledger) â€” Primary payment and financial service
+- **KNZ** (Marketplace) â€” Primary marketplace service
 
 **Characteristics**:
 
@@ -171,13 +171,13 @@ These are the core, high-frequency services prominently displayed on the home sc
 - High priority in search results
 - Full feature set enabled by default
 
-#### Secondary Services (الخدمات الثانوية)
+#### Secondary Services (Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø«Ø§Ù†ÙˆÙŠØ©)
 
 These are important but less frequently used services:
 
-- **AMN** (Safe Taxi) — Secondary transportation service
-- **ARB** (Escrow & Bookings) — Secondary booking service
-- **KWD** (Jobs Platform) — Secondary job board service
+- **AMN** (Safe Taxi) â€” Secondary transportation service
+- **ARB** (Escrow & Bookings) â€” Secondary booking service
+- **KWD** (Jobs Platform) â€” Secondary job board service
 
 **Characteristics**:
 
@@ -186,13 +186,13 @@ These are important but less frequently used services:
 - Moderate priority in search results
 - Configurable feature modes
 
-#### Rare Services (الخدمات النادرة)
+#### Rare Services (Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ù†Ø§Ø¯Ø±Ø©)
 
 These are specialized services accessed on-demand:
 
-- **SND** (On-demand Services) — Specialized help requests
-- **MRF** (Lost & Found) — Incident reporting
-- **ESF** (Blood Donation) — Emergency blood matching
+- **SND** (On-demand Services) â€” Specialized help requests
+- **MRF** (Lost & Found) â€” Incident reporting
+- **ESF** (Blood Donation) â€” Emergency blood matching
 
 **Characteristics**:
 
@@ -226,7 +226,7 @@ The Smart Engine (`SmartEngineService`) provides intelligent ranking and persona
 Services are organized and presented based on their classification:
 
 - **Home Screen**: Primary services prominently displayed with service cards
-- **Services Tab**: All services organized by classification (Primary → Secondary → Rare)
+- **Services Tab**: All services organized by classification (Primary â†’ Secondary â†’ Rare)
 - **Search Results**: Services ranked by classification and relevance
 - **Deep Links**: Direct navigation to any service regardless of classification
 
@@ -235,27 +235,27 @@ Services are organized and presented based on their classification:
 - **Primary services**: `DSH`, `KNZ`, `AMN`, `KWD`, `SND`, `MRF`, `ESF`, `ARB`, `WLT`.
 - **Supporting services**: `IDENTITY` (authentication, profile), `NOTIFICATIONS` (push notifications).
 - **Runtime examples**:
-  - `VAR_WEBAPP_FEATURE_DSH_MODE` — DSH mode (default: "full").
-  - `VAR_WEBAPP_FEATURE_KNZ_MODE` — KNZ mode (default: "browse_only").
-  - `VAR_WEBAPP_FEATURE_AMN_MODE` — AMN mode (default: "info_only").
-  - `VAR_WEBAPP_FEATURE_KWD_MODE` — KWD mode (default: "search_details_only").
-  - `VAR_UI_SMART_SUGGESTIONS_ENABLED` — Smart suggestions enabled.
-  - `VAR_UI_SMART_RESUME_ENABLED` — Smart resume enabled.
+  - `VAR_WEBAPP_FEATURE_DSH_MODE` â€” DSH mode (default: "full").
+  - `VAR_WEBAPP_FEATURE_KNZ_MODE` â€” KNZ mode (default: "browse_only").
+  - `VAR_WEBAPP_FEATURE_AMN_MODE` â€” AMN mode (default: "info_only").
+  - `VAR_WEBAPP_FEATURE_KWD_MODE` â€” KWD mode (default: "search_details_only").
+  - `VAR_UI_SMART_SUGGESTIONS_ENABLED` â€” Smart suggestions enabled.
+  - `VAR_UI_SMART_RESUME_ENABLED` â€” Smart resume enabled.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 7. Service Modes (Web App)
 
 The web app (`app.bthwani.com`) mirrors APP-USER functionality with configurable service modes:
 
-- **DSH**: `full` — Full checkout + tracking flows.
-- **KNZ**: `browse_only` — Catalog browse/details only.
-- **AMN**: `info_only` — Shows marketplace info screens.
-- **KWD**: `search_details_only` — Search + detail views, no CRUD.
-- **MRF**: `full` — Full incident filing and chat.
-- **ESF**: `full` — Full enablement (request + matching).
-- **SND**: `full` — Specialist assistance.
-- **ARB**: `full` — Booking + 6-digit lock workflows.
-- **WLT**: `embedded_only` — Only within DSH checkout flows.
+- **DSH**: `full` â€” Full checkout + tracking flows.
+- **KNZ**: `browse_only` â€” Catalog browse/details only.
+- **AMN**: `info_only` â€” Shows marketplace info screens.
+- **KWD**: `search_details_only` â€” Search + detail views, no CRUD.
+- **MRF**: `full` â€” Full incident filing and chat.
+- **ESF**: `full` â€” Full enablement (request + matching).
+- **SND**: `full` â€” Specialist assistance.
+- **ARB**: `full` â€” Booking + 6-digit lock workflows.
+- **WLT**: `embedded_only` â€” Only within DSH checkout flows.
 
 ## 8. Navigation & User Experience
 
@@ -265,11 +265,11 @@ The application features a bottom tab bar (`nav.user_bottom_tabs`) with the foll
 
 | Tab ID         | Icon       | Label (AR)   | Label (EN) | Description                            |
 | -------------- | ---------- | ------------ | ---------- | -------------------------------------- |
-| `tab.home`     | home       | الرئيسية     | Home       | Service discovery and quick access     |
-| `tab.orders`   | list-check | الطلبات      | Orders     | Active and historical transactions     |
-| `tab.wallet`   | wallet     | المحفظة      | Wallet     | Balance, transactions, payment methods |
-| `tab.services` | grid       | الخدمات      | Services   | All platform services access           |
-| `tab.profile`  | user       | الملف الشخصي | Profile    | User settings, preferences, support    |
+| `tab.home`     | home       | Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©     | Home       | Service discovery and quick access     |
+| `tab.orders`   | list-check | Ø§Ù„Ø·Ù„Ø¨Ø§Øª      | Orders     | Active and historical transactions     |
+| `tab.wallet`   | wallet     | Ø§Ù„Ù…Ø­ÙØ¸Ø©      | Wallet     | Balance, transactions, payment methods |
+| `tab.services` | grid       | Ø§Ù„Ø®Ø¯Ù…Ø§Øª      | Services   | All platform services access           |
+| `tab.profile`  | user       | Ø§Ù„Ù…Ù„Ù Ø§Ù„Ø´Ø®ØµÙŠ | Profile    | User settings, preferences, support    |
 
 ### 8.2 Top App Bar
 
@@ -375,28 +375,28 @@ Each service has dedicated flows accessible from:
 
 ### 9.1 Service Mode Variables
 
-- `VAR_WEBAPP_FEATURE_DSH_MODE` — DSH mode (default: "full")
-- `VAR_WEBAPP_FEATURE_KNZ_MODE` — KNZ mode (default: "browse_only")
-- `VAR_WEBAPP_FEATURE_AMN_MODE` — AMN mode (default: "info_only")
-- `VAR_WEBAPP_FEATURE_KWD_MODE` — KWD mode (default: "search_details_only")
-- `VAR_WEBAPP_FEATURE_MRF_MODE` — MRF mode (default: "full")
-- `VAR_WEBAPP_FEATURE_ESF_MODE` — ESF mode (default: "full")
-- `VAR_WEBAPP_FEATURE_SND_MODE` — SND mode (default: "full")
-- `VAR_WEBAPP_FEATURE_ARB_MODE` — ARB mode (default: "full")
-- `VAR_WEBAPP_FEATURE_WLT_MODE` — WLT mode (default: "embedded_only")
+- `VAR_WEBAPP_FEATURE_DSH_MODE` â€” DSH mode (default: "full")
+- `VAR_WEBAPP_FEATURE_KNZ_MODE` â€” KNZ mode (default: "browse_only")
+- `VAR_WEBAPP_FEATURE_AMN_MODE` â€” AMN mode (default: "info_only")
+- `VAR_WEBAPP_FEATURE_KWD_MODE` â€” KWD mode (default: "search_details_only")
+- `VAR_WEBAPP_FEATURE_MRF_MODE` â€” MRF mode (default: "full")
+- `VAR_WEBAPP_FEATURE_ESF_MODE` â€” ESF mode (default: "full")
+- `VAR_WEBAPP_FEATURE_SND_MODE` â€” SND mode (default: "full")
+- `VAR_WEBAPP_FEATURE_ARB_MODE` â€” ARB mode (default: "full")
+- `VAR_WEBAPP_FEATURE_WLT_MODE` â€” WLT mode (default: "embedded_only")
 
 ### 9.2 DSH-Specific Variables
 
-- `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` — Partner accept SLA (default: 4 minutes)
-- `VAR_DLS_DEFAULT_DELIVERY_MODE` — Default delivery mode
-- `VAR_CHAT_RETENTION_DAYS` — Chat retention period
-- `VAR_DSH_CAT_RESTAURANTS_ENABLED` — Restaurants category enabled
-- `VAR_DSH_CAT_QUICK_TASK_ENABLED` — Quick tasks category enabled
+- `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` â€” Partner accept SLA (default: 4 minutes)
+- `VAR_DLS_DEFAULT_DELIVERY_MODE` â€” Default delivery mode
+- `VAR_CHAT_RETENTION_DAYS` â€” Chat retention period
+- `VAR_DSH_CAT_RESTAURANTS_ENABLED` â€” Restaurants category enabled
+- `VAR_DSH_CAT_QUICK_TASK_ENABLED` â€” Quick tasks category enabled
 
 ### 9.3 Notification Variables
 
-- `VAR_NOTIF_DEDUP_WINDOW_MIN` — Notification deduplication window (default: 10 minutes)
-- `VAR_NOTIF_CHANNEL_PRIORITY` — Channel priority (default: ["wa","sms","push"])
+- `VAR_NOTIF_DEDUP_WINDOW_MIN` â€” Notification deduplication window (default: 10 minutes)
+- `VAR_NOTIF_CHANNEL_PRIORITY` â€” Channel priority (default: ["wa","sms","push"])
 
 All runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
@@ -408,3 +408,4 @@ All runtime keys managed through the control panel and documented in `runtime/RU
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

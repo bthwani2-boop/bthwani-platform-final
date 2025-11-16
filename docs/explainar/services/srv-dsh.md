@@ -51,8 +51,8 @@ The **DSH** service powers the end-to-end delivery and dark-store experience. It
 | APP-PARTNER  | `partner.orders.detail`  | Partner order management view       | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-CAPTAIN  | `captain.orders.detail`  | Captain execution dashboard         | `apps/captain/SCREENS_CATALOG.csv`       |
 | APP-FIELD    | `field.partner.intake`   | Field onboarding form for partners  | `apps/field/SCREENS_CATALOG.csv`         |
-| DASH-OPS     | `ops.orders.board`       | Operations monitoring board         | `dashboards/ops/SCREENS_CATALOG.csv`     |
-| DASH-FINANCE | `finance.settlements`    | Settlements and payout workflows    | `dashboards/finance/SCREENS_CATALOG.csv` |
+| DASH-OPS     | `ops.orders.board`       | Operations monitoring board         | `dashboards/dash-ops/SCREENS_CATALOG.csv`     |
+| DASH-FINANCE | `finance.settlements`    | Settlements and payout workflows    | `dashboards/dash-fin/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/dsh.generated.md`._
 
@@ -407,3 +407,4 @@ npm run seed:dsh-categories
 ---
 
 **Source SHA256**: `5f038d7e861808cc12f103eadeb02db539f069b1d22664757316fdf675ba54b6`
+

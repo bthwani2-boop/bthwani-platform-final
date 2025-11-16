@@ -1,10 +1,10 @@
-# APP-FIELD - Field Mobile Application
+﻿# APP-FIELD - Field Mobile Application
 
 ## 1. Overview
 
 The **APP-FIELD** is a mobile application for internal teams and contracted field agents to capture partner leads, conduct site surveys, collect KYC documents, capture consent/contract acknowledgments, and complete readiness checklists. The app focuses solely on partner acquisition and onboarding workflows, integrating with DSH (Delivery & Shopping) and ARB (Escrow & Bookings) services.
 
-**Scope Lock**: Partner acquisition → verification → onboarding → go-live readiness only. No links to DSH/ARB/WLT/DASHboards operational flows.
+**Scope Lock**: Partner acquisition â†’ verification â†’ onboarding â†’ go-live readiness only. No links to DSH/ARB/WLT/DASHboards operational flows.
 
 ## 2. Core Journeys
 
@@ -50,7 +50,7 @@ The **APP-FIELD** is a mobile application for internal teams and contracted fiel
 1. Agent navigates to `field.partner.review` screen.
 2. Agent submits for review via `POST /api/dls/partners/{partner_id}/submit-review` (Idempotency-Key required).
 3. Agent views pending queue via `field.partner.queue` screen (`GET /api/dls/partners/pending`).
-4. Agent approves partner via `field.partner.decision` screen (`POST /api/dls/partners/{partner_id}/approve` — Step-Up required).
+4. Agent approves partner via `field.partner.decision` screen (`POST /api/dls/partners/{partner_id}/approve` â€” Step-Up required).
 5. Agent rejects partner via `field.partner.decision` screen (`POST /api/dls/partners/{partner_id}/reject` with reason).
 
 ## 3. Guards & Policies
@@ -175,11 +175,11 @@ APP-FIELD integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `IDENTITY` (agent authentication, profile, zones), `TASK_ENGINE` (task management, route optimization), `MEDIA_STORE` (document storage), `NOTIFICATIONS` (task alerts).
 - **Runtime examples**:
-  - `VAR_FIELD_TASK_SLA_HOURS` — Task SLA in hours.
-  - `VAR_FIELD_DOCUMENT_MAX_SIZE_MB` — Maximum document size.
-  - `VAR_FIELD_AV_SCAN_ENABLED` — Enable antivirus scanning (default: true).
-  - `VAR_SVC_DSH_ENABLED` — Enable/disable DSH service.
-  - `VAR_SVC_ARB_ENABLED` — Enable/disable ARB service.
+  - `VAR_FIELD_TASK_SLA_HOURS` â€” Task SLA in hours.
+  - `VAR_FIELD_DOCUMENT_MAX_SIZE_MB` â€” Maximum document size.
+  - `VAR_FIELD_AV_SCAN_ENABLED` â€” Enable antivirus scanning (default: true).
+  - `VAR_SVC_DSH_ENABLED` â€” Enable/disable DSH service.
+  - `VAR_SVC_ARB_ENABLED` â€” Enable/disable ARB service.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Task Management
@@ -227,3 +227,4 @@ APP-FIELD integrates with the following services:
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

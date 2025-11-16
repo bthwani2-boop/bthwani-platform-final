@@ -1,8 +1,8 @@
-# SRV-ESF - Blood Donation (اسعِفني)
+﻿# SRV-ESF - Blood Donation (Ø§Ø³Ø¹ÙÙÙ†ÙŠ)
 
 ## 1. Overview
 
-The **ESF** service (اسعِفني) connects blood donation requesters with compatible donors in real-time. It handles ABO/Rh compatibility matching, donor availability management, secure encrypted chat between requesters and donors, real-time notifications, admin monitoring and configuration, and support moderation tools.
+The **ESF** service (Ø§Ø³Ø¹ÙÙÙ†ÙŠ) connects blood donation requesters with compatible donors in real-time. It handles ABO/Rh compatibility matching, donor availability management, secure encrypted chat between requesters and donors, real-time notifications, admin monitoring and configuration, and support moderation tools.
 
 ## 2. Core Journeys
 
@@ -32,7 +32,7 @@ The **ESF** service (اسعِفني) connects blood donation requesters with com
 - **Idempotency-Key** enforced on all state-changing calls (requests, availability updates).
 - **Step-Up** required for critical approvals (admin config changes, support actions).
 - **Privacy**: chat payloads encrypted (AES-256-GCM); phone numbers masked; no raw phones in logs.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Matching**: ABO/Rh compatibility strictly enforced; cooldown periods applied.
 
 ## 4. Screens / APIs / Interfaces
@@ -44,8 +44,8 @@ The **ESF** service (اسعِفني) connects blood donation requesters with com
 | APP-USER     | `app_user.esf.request`   | Create blood donation request | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-USER     | `app_user.esf.matches`   | View donor matches            | `apps/user/SCREENS_CATALOG.csv`          |
 | APP-USER     | `app_user.esf.chat`      | Chat with donors/requesters   | `apps/user/SCREENS_CATALOG.csv`          |
-| DASH-ADMIN   | `admin.esf.monitoring`   | Admin monitoring and config   | `dashboards/admin/SCREENS_CATALOG.csv`   |
-| DASH-SUPPORT | `support.esf.moderation` | Support moderation tools      | `dashboards/support/SCREENS_CATALOG.csv` |
+| DASH-ADMIN   | `admin.esf.monitoring`   | Admin monitoring and config   | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
+| DASH-SUPPORT | `support.esf.moderation` | Support moderation tools      | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 
 _Full catalog available in the generated reference `docs/explainar/generated/esf.generated.md`._
 
@@ -80,14 +80,14 @@ ESF integrates with the unified `RuntimeVariablesService` for:
 - **Shared services**: `RuntimeVariablesService`.
 - **Applications**: `APP-USER`, dashboards (`admin`, `support`).
 - **Runtime examples**:
-  - `VAR_ESF_MAX_RADIUS_KM` — maximum matching radius in km (default: 50).
-  - `VAR_ESF_MATCH_BATCH_SIZE` — number of matches per request (default: 10).
-  - `VAR_ESF_DONOR_COOLDOWN_DAYS` — cooldown period after donation (default: 90).
-  - `VAR_ESF_SLA_MATCH_MINUTES` — SLA target for matching (default: 30).
-  - `VAR_ESF_QUIET_HOURS` — quiet hours format: "HH:MM-HH:MM" (default: "22:00-08:00").
-  - `VAR_CHAT_RETENTION_DAYS` — chat message retention (default: 30).
-  - `VAR_SVC_ESF_ENABLED` — enable/disable ESF service globally.
-  - `VAR_WEBAPP_FEATURE_ESF_MODE` — ESF mode for web-app (default: "full").
+  - `VAR_ESF_MAX_RADIUS_KM` â€” maximum matching radius in km (default: 50).
+  - `VAR_ESF_MATCH_BATCH_SIZE` â€” number of matches per request (default: 10).
+  - `VAR_ESF_DONOR_COOLDOWN_DAYS` â€” cooldown period after donation (default: 90).
+  - `VAR_ESF_SLA_MATCH_MINUTES` â€” SLA target for matching (default: 30).
+  - `VAR_ESF_QUIET_HOURS` â€” quiet hours format: "HH:MM-HH:MM" (default: "22:00-08:00").
+  - `VAR_CHAT_RETENTION_DAYS` â€” chat message retention (default: 30).
+  - `VAR_SVC_ESF_ENABLED` â€” enable/disable ESF service globally.
+  - `VAR_WEBAPP_FEATURE_ESF_MODE` â€” ESF mode for web-app (default: "full").
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 7. Matching Engine
@@ -153,3 +153,4 @@ npx mikro-orm migration:up
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

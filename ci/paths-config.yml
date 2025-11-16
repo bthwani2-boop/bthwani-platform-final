@@ -1,0 +1,94 @@
+# ci/paths-config.yml
+# هذا الملف اختياري، يهدف لتعريف المسارات التي تُفعّل Jobs مختلفة في CI.
+# يفضّل توليد/تحديث هذا الملف آليًا مستقبلًا من:
+# - docs/STRUCTURE_GUIDE.md
+# - docs/SERVICES_MATRIX.md
+# - FILE_MAPPING.csv
+#
+# ملاحظة: هذا الملف لا يُستخدم حاليًا مباشرة في .github/workflows/gates.yml
+# ويمكن توصيله لاحقًا عبر سكربتات أو Jobs مخصصة.
+
+services:
+  dsh:
+    service_code: SRV-DSH-01
+    paths:
+      - "src/modules/dsh/**"
+      - "services/srv-dsh/src/**"
+      - "oas/services/dsh/**"
+      - "test/e2e/**"
+  kwd:
+    service_code: SRV-KWD-01
+    paths:
+      - "src/modules/kwd/**"
+      - "services/srv-kwd/src/**"
+      - "oas/services/kwd/**"
+      - "test/kwd/**"
+  wlt:
+    service_code: SRV-WLT-01
+    paths:
+      - "src/modules/wlt/**"
+      - "services/srv-wlt/src/**"
+      - "oas/services/wlt/**"
+  amn:
+    service_code: SRV-AMN-01
+    paths:
+      - "src/modules/amn/**"
+      - "services/srv-amn/src/**"
+      - "oas/services/amn/**"
+  arb:
+    service_code: SRV-ARB-01
+    paths:
+      - "src/modules/arb/**"
+      - "services/srv-arb/src/**"
+      - "oas/services/arb/**"
+  esf:
+    service_code: SRV-ESF-01
+    paths:
+      - "src/modules/esf/**"
+      - "services/srv-esf/src/**"
+      - "oas/services/esf/**"
+  knz:
+    service_code: SRV-KNZ-01
+    paths:
+      - "src/modules/knz/**"
+      - "services/srv-knz/src/**"
+      - "oas/services/knz/**"
+  snd:
+    service_code: SRV-SND-01
+    paths:
+      - "src/modules/snd/**"
+      - "services/srv-snd/src/**"
+      - "oas/services/snd/**"
+  mrf:
+    service_code: SRV-MRF-01
+    paths:
+      - "src/modules/mrf/**"
+      - "services/srv-mrf/src/**"
+      - "oas/services/mrf/**"
+
+apps:
+  app-user:
+    surface_code: APP-USER
+    paths:
+      - "apps/user/**"
+      - "apps/app-user/**"
+      - "test/playwright/**"
+  app-partner:
+    surface_code: APP-PARTNER
+    paths:
+      - "apps/partner/**"
+      - "test/playwright/**"
+
+dashboards:
+  dash-admin:
+    surface_code: DASH-ADMIN
+    paths:
+      - "dashboards/admin/**"
+      - "dashboards/guards/**"
+  dash-ops:
+    surface_code: DASH-OPS
+    paths:
+      - "dashboards/ops/**"
+      - "dashboards/guards/**"
+
+

@@ -1,4 +1,4 @@
-# DASH-ADMIN - Admin Dashboard
+﻿# DASH-ADMIN - Admin Dashboard
 
 ## 1. Overview
 
@@ -45,7 +45,7 @@ The **DASH-ADMIN** is the primary administrative dashboard for the BThwani platf
 | `DASH_ADMIN_DECISIONS` | GLOBAL  | Decision management         | `[TBD]`  |
 | `DASH_ADMIN_SERVICES`  | GLOBAL  | Service lifecycle matrix    | `[TBD]`  |
 
-_Full catalog available in `dashboards/admin/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-admin/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -131,10 +131,10 @@ DASH-ADMIN integrates with all platform services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`, `BannerService`.
 - **Supporting services**: `SSOT` (governance decisions), `IDENTITY` (authentication, RBAC).
 - **Runtime examples**:
-  - `VAR_ADMIN_DECISION_APPROVAL_WINDOW_MIN` — Decision approval window (default: 24 hours).
-  - `VAR_ADMIN_SERVICE_STATUS_REFRESH_INTERVAL_SEC` — Service status refresh interval (default: 60 seconds).
-  - `VAR_SVC_*_ENABLED` — Service enable/disable flags for all services.
-  - `VAR_UI_BANNER_*_ENABLED` — Banner enable flags (DSH, KNZ, ARB).
+  - `VAR_ADMIN_DECISION_APPROVAL_WINDOW_MIN` â€” Decision approval window (default: 24 hours).
+  - `VAR_ADMIN_SERVICE_STATUS_REFRESH_INTERVAL_SEC` â€” Service status refresh interval (default: 60 seconds).
+  - `VAR_SVC_*_ENABLED` â€” Service enable/disable flags for all services.
+  - `VAR_UI_BANNER_*_ENABLED` â€” Banner enable flags (DSH, KNZ, ARB).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 9. Service Lifecycle Management
@@ -204,8 +204,9 @@ All decisions must be linked to SSOT records for traceability and governance com
 
 ## 12. References & Review
 
-- Sources: `dashboards/admin/SCREENS_CATALOG.csv`, `registry/SSOT_INDEX.json`, `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`, runtime catalog VARs.
-- Screen catalog: `dashboards/admin/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-admin/SCREENS_CATALOG.csv`, `registry/SSOT_INDEX.json`, `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-admin/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

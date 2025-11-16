@@ -1,4 +1,4 @@
-# DASH-SSOT - SSOT Control Dashboard
+﻿# DASH-SSOT - SSOT Control Dashboard
 
 ## 1. Overview
 
@@ -45,7 +45,7 @@ The **DASH-SSOT** is the Single Source of Truth (SSOT) control dashboard for man
 | `DASH_SSOT_DECISIONS` | GLOBAL  | Pending decisions management | `/api/ssot/decisions`     |
 | `DASH_SSOT_GUARDS`    | GLOBAL  | Guard status monitoring      | `/api/ssot/guards/report` |
 
-_Full catalog available in `dashboards/ssot/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-ssot/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -131,9 +131,9 @@ DASH-SSOT integrates with all platform services:
 - **Shared services**: `RuntimeVariablesService`.
 - **Supporting services**: `IDENTITY` (authentication, Step-Up, RBAC).
 - **Runtime examples**:
-  - `VAR_SSOT_DECISION_APPROVAL_WINDOW_HOURS` — Decision approval window (default: 24 hours).
-  - `VAR_SSOT_GUARD_REFRESH_INTERVAL_SEC` — Guard status refresh interval (default: 60 seconds).
-  - `VAR_SSOT_COMPLIANCE_CHECK_INTERVAL_HOURS` — Compliance check interval (default: 24 hours).
+  - `VAR_SSOT_DECISION_APPROVAL_WINDOW_HOURS` â€” Decision approval window (default: 24 hours).
+  - `VAR_SSOT_GUARD_REFRESH_INTERVAL_SEC` â€” Guard status refresh interval (default: 60 seconds).
+  - `VAR_SSOT_COMPLIANCE_CHECK_INTERVAL_HOURS` â€” Compliance check interval (default: 24 hours).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. SSOT Index Management
@@ -165,7 +165,7 @@ Each service displays associated artifacts:
 
 ### Decision Types
 
-- **Service Approval**: Approval for service promotion (DRAFT → READY).
+- **Service Approval**: Approval for service promotion (DRAFT â†’ READY).
 - **Guard Policy**: Changes to guard policies and thresholds.
 - **Architecture**: Platform architecture and design decisions.
 - **Compliance**: Compliance and governance decisions.
@@ -226,8 +226,9 @@ Each service displays associated artifacts:
 
 ## 10. References & Review
 
-- Sources: `dashboards/ssot/SCREENS_CATALOG.csv`, `registry/SSOT_INDEX.json`, `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`, runtime catalog VARs.
-- Screen catalog: `dashboards/ssot/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-ssot/SCREENS_CATALOG.csv`, `registry/SSOT_INDEX.json`, `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-ssot/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

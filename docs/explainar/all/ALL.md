@@ -1,4 +1,4 @@
-# BThwani Platform - Complete Documentation
+﻿# BThwani Platform - Complete Documentation
 
 **Complete documentation index for all services, applications, dashboards, and web surfaces.**
 
@@ -79,7 +79,7 @@ The **DSH** service (Delivery & Shopping) is the core delivery and shopping plat
 - **Idempotency-Key**: Required on all state-changing calls.
 - **Step-Up**: Required for critical approvals (partner approval, financial operations).
 - **Privacy**: All chat payloads encrypted (AES-GCM); phone numbers masked.
-- **Webhooks**: HMAC signatures with ≤300s replay window.
+- **Webhooks**: HMAC signatures with â‰¤300s replay window.
 - **SLA Monitoring**: Partner accept SLA (default: 4 minutes).
 
 ## 4. Service Classification & Smart Engine
@@ -120,7 +120,7 @@ The **WLT** service is the core financial service providing unified wallet and l
 
 1. Payment intents created via `POST /pay/intents` for upstream orders.
 2. Provider charges executed via `POST /pay/providers/{provider_code}/charge`.
-3. Provider webhooks received with HMAC verification (≤300s replay window).
+3. Provider webhooks received with HMAC verification (â‰¤300s replay window).
 
 ### 2.3 Settlements
 
@@ -151,7 +151,7 @@ _See full documentation: [`docs/explainar/services/srv-arb.md`](../services/srv-
 
 ## 1. Overview
 
-The **ARB** service (عربون) handles deposits and bookings for service offers with escrow management. It provides offer management with deposit rules, booking system with escrow holds, escrow engine (hold/release/refund/forfeit), encrypted chat between customers and partners, admin configuration and metrics, and support dispute resolution.
+The **ARB** service (Ø¹Ø±Ø¨ÙˆÙ†) handles deposits and bookings for service offers with escrow management. It provides offer management with deposit rules, booking system with escrow holds, escrow engine (hold/release/refund/forfeit), encrypted chat between customers and partners, admin configuration and metrics, and support dispute resolution.
 
 ## 2. Core Journeys
 
@@ -179,7 +179,7 @@ The **ARB** service (عربون) handles deposits and bookings for service offer
 - **Idempotency-Key**: Required on all state-changing calls.
 - **Step-Up**: Required for critical approvals.
 - **Privacy**: Chat payloads encrypted (AES-256-GCM); phone numbers masked.
-- **Webhooks**: HMAC signatures with ≤300s replay window.
+- **Webhooks**: HMAC signatures with â‰¤300s replay window.
 
 ---
 
@@ -231,7 +231,7 @@ _See full documentation: [`docs/explainar/services/srv-amn.md`](../services/srv-
 
 ## 1. Overview
 
-The **AMN** service (أمن) provides safe taxi ride services with real-time tracking, SOS emergency features, and captain management. It handles ride quotes, trip creation, captain dispatch, real-time tracking, payment processing, and emergency response.
+The **AMN** service (Ø£Ù…Ù†) provides safe taxi ride services with real-time tracking, SOS emergency features, and captain management. It handles ride quotes, trip creation, captain dispatch, real-time tracking, payment processing, and emergency response.
 
 ## 2. Core Journeys
 
@@ -310,7 +310,7 @@ _See full documentation: [`docs/explainar/services/srv-snd.md`](../services/srv-
 
 ## 1. Overview
 
-The **SND** service (سند) provides on-demand services including instant requests and specialized service requests. It handles request creation, pricing calculation, routing to captains or specialized providers, encrypted chat, proof-of-close workflows, and wallet integration.
+The **SND** service (Ø³Ù†Ø¯) provides on-demand services including instant requests and specialized service requests. It handles request creation, pricing calculation, routing to captains or specialized providers, encrypted chat, proof-of-close workflows, and wallet integration.
 
 ## 2. Core Journeys
 
@@ -351,7 +351,7 @@ _See full documentation: [`docs/explainar/services/srv-mrf.md`](../services/srv-
 
 ## 1. Overview
 
-The **MRF** service (مفقودات) handles lost and found reports with matching algorithms, encrypted chat, and recovery workflows. It provides report creation, item matching, communication between finders and reporters, and recovery coordination.
+The **MRF** service (Ù…ÙÙ‚ÙˆØ¯Ø§Øª) handles lost and found reports with matching algorithms, encrypted chat, and recovery workflows. It provides report creation, item matching, communication between finders and reporters, and recovery coordination.
 
 ## 2. Core Journeys
 
@@ -390,7 +390,7 @@ _See full documentation: [`docs/explainar/services/srv-esf.md`](../services/srv-
 
 ## 1. Overview
 
-The **ESF** service (اسعِفني) is an emergency blood donation matching service that connects blood requesters with donors. It provides request creation, donor matching, communication workflows, and emergency escalation.
+The **ESF** service (Ø§Ø³Ø¹ÙÙÙ†ÙŠ) is an emergency blood donation matching service that connects blood requesters with donors. It provides request creation, donor matching, communication workflows, and emergency escalation.
 
 ## 2. Core Journeys
 
@@ -865,15 +865,15 @@ The **WEB-APP** (`app.bthwani.com`) is the browser-based Progressive Web Applica
 
 ## 3. Service Modes
 
-- **DSH**: full — Full checkout + tracking flows.
-- **KNZ**: browse_only — Catalog browse/details only.
-- **AMN**: info_only — Shows marketplace info screens.
-- **KWD**: search_details_only — Search + detail views, no CRUD.
-- **MRF**: full — Full incident filing and chat.
-- **ESF**: full — Full enablement (request + matching).
-- **SND**: full — Specialist assistance.
-- **ARB**: full — Booking + 6-digit lock workflows.
-- **WLT**: embedded_only — Only within DSH checkout flows.
+- **DSH**: full â€” Full checkout + tracking flows.
+- **KNZ**: browse_only â€” Catalog browse/details only.
+- **AMN**: info_only â€” Shows marketplace info screens.
+- **KWD**: search_details_only â€” Search + detail views, no CRUD.
+- **MRF**: full â€” Full incident filing and chat.
+- **ESF**: full â€” Full enablement (request + matching).
+- **SND**: full â€” Specialist assistance.
+- **ARB**: full â€” Booking + 6-digit lock workflows.
+- **WLT**: embedded_only â€” Only within DSH checkout flows.
 
 ## 4. Guards & Policies
 
@@ -903,22 +903,22 @@ The **WEB-WEBSITE** (`bthwani.com`) is the public marketing and SEO-focused webs
 
 ## 3. Service Exposure Matrix
 
-- **DSH**: Landing page + feature blocks → `https://app.bthwani.com/dsh`
-- **KNZ**: Category pages + SEO content → `https://app.bthwani.com/knz`
-- **AMN**: Info page with native-app CTA → `https://app.bthwani.com/amn`
-- **KWD**: Search teaser + knowledge base → `https://app.bthwani.com/kwd`
-- **MRF**: Incident management overview → `https://app.bthwani.com/mrf`
-- **ESF**: Enablement overview → `https://app.bthwani.com/esf`
-- **SND**: Support vertical story → `https://app.bthwani.com/snd`
-- **ARB**: Booking landing → `https://app.bthwani.com/arb`
-- **WLT**: Mentioned within pricing FAQ → `https://app.bthwani.com/wlt`
+- **DSH**: Landing page + feature blocks â†’ `https://app.bthwani.com/dsh`
+- **KNZ**: Category pages + SEO content â†’ `https://app.bthwani.com/knz`
+- **AMN**: Info page with native-app CTA â†’ `https://app.bthwani.com/amn`
+- **KWD**: Search teaser + knowledge base â†’ `https://app.bthwani.com/kwd`
+- **MRF**: Incident management overview â†’ `https://app.bthwani.com/mrf`
+- **ESF**: Enablement overview â†’ `https://app.bthwani.com/esf`
+- **SND**: Support vertical story â†’ `https://app.bthwani.com/snd`
+- **ARB**: Booking landing â†’ `https://app.bthwani.com/arb`
+- **WLT**: Mentioned within pricing FAQ â†’ `https://app.bthwani.com/wlt`
 
 ## 4. Guards & Policies
 
 - **No Authentication**: Public access, no user authentication required.
 - **No Write Operations**: No POST/PUT/PATCH/DELETE calls.
 - **SEO Enabled**: Robots allow, sitemap + Schema.org structured data.
-- **Performance**: LCP ≤ 2000 ms, INP ≤ 150 ms, CLS ≤ 0.10.
+- **Performance**: LCP â‰¤ 2000 ms, INP â‰¤ 150 ms, CLS â‰¤ 0.10.
 
 ---
 
@@ -963,3 +963,4 @@ This version includes comprehensive updates across all documentation files:
 - **Database Migrations**: Added detailed migration table descriptions for all services
 - **API Endpoints Summary**: Added consolidated API endpoints summaries for all services
 - **Runtime Variables**: Expanded runtime variables documentation with service-specific examples
+

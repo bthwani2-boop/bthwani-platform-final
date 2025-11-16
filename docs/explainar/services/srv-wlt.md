@@ -1,4 +1,4 @@
-# SRV-WLT - Wallet & Ledger
+﻿# SRV-WLT - Wallet & Ledger
 
 ## 1. Overview
 
@@ -18,7 +18,7 @@ The **WLT** service is the core financial service providing unified wallet and l
 2. Payment intent status polled via `GET /api/wlt/intents/{intent_id}` to check status and handle `requires_action`.
 3. Payment confirmed via `POST /api/wlt/intents/{intent_id}/confirm` with PSP callback payload and `Idempotency-Key`.
 4. Provider charges executed via `POST /pay/providers/{provider_code}/charge` with `Idempotency-Key`.
-5. Provider webhooks received at `POST /pay/providers/{provider_code}/webhook` with HMAC verification (≤300s replay window).
+5. Provider webhooks received at `POST /pay/providers/{provider_code}/webhook` with HMAC verification (â‰¤300s replay window).
 6. Payment confirmations processed via `POST /pay/confirm` after provider callbacks.
 
 ### 2.3 Escrow & Holds
@@ -61,7 +61,7 @@ The **WLT** service is the core financial service providing unified wallet and l
 - **Idempotency-Key** enforced on all state-changing calls (transfers, holds, charges, settlements).
 - **Step-Up** required for critical approvals (settlements, config updates, unmasked exports).
 - **Privacy**: No PAN or provider secrets in logs/exports; default masked exports; unmasked requires higher roles + Step-Up.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Ledger**: Wallet=Ledger invariants enforced; double-entry rules applied to all transactions.
 - **Dual-Sign Payouts**: All bank payouts require dual-sign (two distinct accounts).
 
@@ -80,8 +80,8 @@ The **WLT** service is the core financial service providing unified wallet and l
 | APP-PARTNER  | `partner.settlements`            | Partner settlement history       | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-PARTNER  | `partner.subscriptions.status`   | Subscription status              | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-PARTNER  | `partner.subscriptions.checkout` | Subscription checkout            | `apps/partner/SCREENS_CATALOG.csv`       |
-| DASH-FINANCE | `finance.settlements`            | Settlement batches and approvals | `dashboards/finance/SCREENS_CATALOG.csv` |
-| DASH-ADMIN   | `admin.wallet.config`            | Runtime VARs and configuration   | `dashboards/admin/SCREENS_CATALOG.csv`   |
+| DASH-FINANCE | `finance.settlements`            | Settlement batches and approvals | `dashboards/dash-fin/SCREENS_CATALOG.csv` |
+| DASH-ADMIN   | `admin.wallet.config`            | Runtime VARs and configuration   | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
 
 _Full catalog available in the generated reference `docs/explainar/generated/wlt.generated.md`._
 
@@ -118,17 +118,17 @@ WLT integrates with the unified `RuntimeVariablesService` for:
 - **Shared services**: `RuntimeVariablesService` for unified runtime configuration.
 - **Applications**: `APP-USER`, `APP-PARTNER`, `APP-CAPTAIN`, dashboards (`finance`, `admin`, `support`).
 - **Runtime examples**:
-  - `VAR_WLT_PROVIDER_PRIMARY` — primary payment provider (default: "kuraimi_epay").
-  - `VAR_COD_COVERAGE_RATIO` — COD coverage ratio for captains.
-  - `VAR_RIDER_COD_CAP` — maximum COD cap per rider.
-  - `VAR_COD_FLOAT_MIN` — minimum COD float requirement.
-  - `VAR_AML_SCREENING_ENABLED` — AML screening (default: false).
-  - `VAR_PAYROLL_CYCLE` — payroll cycle configuration.
-  - `VAR_PAYROLL_EXPORT_PRIVACY_LEVEL` — export privacy level (default: "masked").
-  - `VAR_IDEMPOTENCY_TTL_HOURS` — idempotency TTL (default: 24, non-editable).
-  - `VAR_WEBHOOK_REPLAY_WINDOW_SEC` — webhook replay window (default: 300, non-editable).
-  - `VAR_KEY_ROTATION_DAYS` — key rotation period (default: 30).
-  - `VAR_SVC_WLT_ENABLED` — enable/disable WLT service globally.
+  - `VAR_WLT_PROVIDER_PRIMARY` â€” primary payment provider (default: "kuraimi_epay").
+  - `VAR_COD_COVERAGE_RATIO` â€” COD coverage ratio for captains.
+  - `VAR_RIDER_COD_CAP` â€” maximum COD cap per rider.
+  - `VAR_COD_FLOAT_MIN` â€” minimum COD float requirement.
+  - `VAR_AML_SCREENING_ENABLED` â€” AML screening (default: false).
+  - `VAR_PAYROLL_CYCLE` â€” payroll cycle configuration.
+  - `VAR_PAYROLL_EXPORT_PRIVACY_LEVEL` â€” export privacy level (default: "masked").
+  - `VAR_IDEMPOTENCY_TTL_HOURS` â€” idempotency TTL (default: 24, non-editable).
+  - `VAR_WEBHOOK_REPLAY_WINDOW_SEC` â€” webhook replay window (default: 300, non-editable).
+  - `VAR_KEY_ROTATION_DAYS` â€” key rotation period (default: 30).
+  - `VAR_SVC_WLT_ENABLED` â€” enable/disable WLT service globally.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 7. Payment Intent Flow
@@ -170,7 +170,7 @@ WLT integrates with the unified `RuntimeVariablesService` for:
 1. **Wallet=Ledger**: Internal ledger is source of truth; all wallet balances must match ledger totals.
 2. **Dual-Sign Payouts**: All bank payouts require dual-sign (two distinct accounts).
 3. **Idempotency**: Idempotency-Key required on all POST/PATCH/DELETE (TTL 24h).
-4. **Webhook HMAC**: All webhooks HMAC-signed; replay window ≤300s.
+4. **Webhook HMAC**: All webhooks HMAC-signed; replay window â‰¤300s.
 5. **COD Controls**: Guardrails via `VAR_COD_COVERAGE_RATIO`, `VAR_RIDER_COD_CAP`, `VAR_COD_FLOAT_MIN`.
 
 ## 9. Scope Policies
@@ -320,7 +320,7 @@ npx mikro-orm migration:up
 ### Payments
 
 - `POST /pay/providers/{provider_code}/charge` - Charge via provider (Idempotency-Key required)
-- `POST /pay/providers/{provider_code}/webhook` - Provider webhook (HMAC-signed, ≤300s replay)
+- `POST /pay/providers/{provider_code}/webhook` - Provider webhook (HMAC-signed, â‰¤300s replay)
 
 ### COD
 
@@ -368,3 +368,4 @@ npx mikro-orm migration:up
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

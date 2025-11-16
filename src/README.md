@@ -8,14 +8,22 @@ This directory contains the runtime implementation of the BThwani platform servi
 src/
   core/            # Global pipes, filters, interceptors, guards, logger
   shared/          # Cross-cutting services, adapters, utils
-  modules/
-    dsh/           # DSH service implementation
-      controllers/
-      services/
-      repositories/
-      entities/
-      dto/
-      mappers/
+  modules/          # Bridge modules for NestJS compatibility
+    <service>/      # Bridge modules (e.g., dsh.module.ts, amn.module.ts)
+      <service>.module.ts  # Imports from services/srv-<code>/src/**
+      adapters/     # Bridge adapters (if needed)
+  config/          # Global configuration
+  app.module.ts    # Root NestJS module
+
+services/          # Service implementations (monorepo structure)
+  srv-<code>/      # Service code (e.g., srv-dsh, srv-amn)
+    src/
+      domain/      # Domain models and business rules
+      application/  # Application services (use cases)
+      infrastructure/  # Data access and external integrations
+      interfaces/   # API layer (controllers, DTOs)
+      config/       # Service-specific configuration
+      tests/        # Service-specific tests
 ```
 
 ## Core Module
@@ -34,16 +42,40 @@ The `shared/` module contains utilities and adapters used across services:
 - Mappers
 - Common utilities
 
-## Service Modules
+## Service Modules (Bridge Pattern)
 
-Each service (e.g., `dsh/`) follows NestJS best practices:
+**Important**: The actual service implementations are located in `services/srv-<code>/src/**`.
 
-- **Controllers**: Handle HTTP requests/responses
-- **Services**: Contain business logic
-- **Repositories**: Encapsulate data access
-- **Entities**: Domain models (MikroORM)
-- **DTOs**: Input/output validation schemas
-- **Mappers**: Convert between entities and DTOs
+The `src/modules/<service>/` directories contain **bridge modules** that:
+- Import components from `services/srv-<code>/src/**`
+- Provide NestJS module compatibility
+- Allow gradual migration without breaking existing code
+
+### Example Structure
+
+```
+services/srv-dsh/src/          # Actual service implementation
+  ├── domain/
+  ├── application/
+  ├── infrastructure/
+  ├── interfaces/
+  ├── config/
+  └── tests/
+
+src/modules/dsh/               # Bridge module
+  └── dsh.module.ts           # Imports from services/srv-dsh/src/**
+```
+
+### Service Implementation Structure
+
+Each service in `services/srv-<code>/src/` follows a layered architecture:
+
+- **Domain**: Domain models and business rules
+- **Application**: Application services (use cases)
+- **Infrastructure**: Data access (entities, repositories) and external integrations (adapters)
+- **Interfaces**: API layer (controllers, DTOs)
+- **Config**: Service-specific configuration
+- **Tests**: Service-specific unit tests
 
 ## Development
 

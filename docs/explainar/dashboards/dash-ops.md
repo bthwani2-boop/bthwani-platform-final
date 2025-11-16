@@ -1,4 +1,4 @@
-# DASH-OPS - Operations Dashboard
+﻿# DASH-OPS - Operations Dashboard
 
 ## 1. Overview
 
@@ -17,7 +17,7 @@ The **DASH-OPS** is the operations dashboard for monitoring and managing live or
 ### 2.2 Webhook & Inbound Monitoring
 
 1. Ops monitors webhook messages via `DASH_OPS_DSH_WEBHOOK_INBOUND` screen (`GET /api/dls/inbound/messages`).
-2. Ops verifies HMAC signatures and replay window (≤300s) compliance.
+2. Ops verifies HMAC signatures and replay window (â‰¤300s) compliance.
 3. Ops monitors partner status updates via `DASH_OPS_DSH_WEBHOOK_STATUS` screen.
 4. Ops reviews inbound pipeline via `DASH_OPS_DSH_INBOUND_PIPELINE` screen.
 
@@ -39,7 +39,7 @@ The **DASH-OPS** is the operations dashboard for monitoring and managing live or
 
 ## 3. Guards & Policies
 
-- **HMAC Verification**: All inbound webhooks must have valid HMAC signatures with ≤300s replay window.
+- **HMAC Verification**: All inbound webhooks must have valid HMAC signatures with â‰¤300s replay window.
 - **RBAC**: Role-based access control (ops role required for all screens).
 - **Privacy**: PII masked in audit logs and dispute screens.
 - **Audit Logging**: All operational actions logged with full context.
@@ -67,7 +67,7 @@ The **DASH-OPS** is the operations dashboard for monitoring and managing live or
 | `DASH_OPS_AMN_RIDES`             | AMN     | AMN rides monitoring            | `/api/amn/rides`                                   |
 | `DASH_OPS_SND_REQUESTS`          | SND     | SND requests monitoring         | `/api/snd/requests`                                |
 
-_Full catalog available in `dashboards/ops/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-ops/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -135,7 +135,7 @@ DASH-OPS integrates with the following services:
 
 - **Webhook Messages**: Inbound webhook message monitoring
 - **HMAC Verification**: HMAC signature verification status
-- **Replay Window**: Replay window compliance (≤300s)
+- **Replay Window**: Replay window compliance (â‰¤300s)
 - **Partner Status**: Partner status update monitoring
 - **Inbound Pipeline**: Inbound message pipeline tracking
 
@@ -158,10 +158,10 @@ DASH-OPS integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `NOTIFICATIONS` (partner reminders, escalations), `IDENTITY` (authentication, RBAC).
 - **Runtime examples**:
-  - `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` — Partner accept SLA (default: 4 minutes).
-  - `VAR_NOTIF_DEDUP_WINDOW_MIN` — Notification deduplication window (default: 10 minutes).
-  - `VAR_NOTIF_PARTNER_RATE_PER_15MIN` — Per-store rate ceiling.
-  - `VAR_OPS_WEBHOOK_REPLAY_WINDOW_SEC` — Webhook replay window (default: 300 seconds).
+  - `VAR_DLS_PARTNER_ACCEPT_SLA_MIN` â€” Partner accept SLA (default: 4 minutes).
+  - `VAR_NOTIF_DEDUP_WINDOW_MIN` â€” Notification deduplication window (default: 10 minutes).
+  - `VAR_NOTIF_PARTNER_RATE_PER_15MIN` â€” Per-store rate ceiling.
+  - `VAR_OPS_WEBHOOK_REPLAY_WINDOW_SEC` â€” Webhook replay window (default: 300 seconds).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. SLA Monitoring
@@ -177,7 +177,7 @@ The dashboard monitors SLA breaches for:
 
 ### Escalation Workflow
 
-- T+4m: Automated partner reminder (WhatsApp → SMS → Push).
+- T+4m: Automated partner reminder (WhatsApp â†’ SMS â†’ Push).
 - T+6m: Escalation to Ops dashboard.
 - T+10m: Manual intervention required.
 
@@ -188,7 +188,7 @@ The dashboard monitors SLA breaches for:
 All inbound webhooks must:
 
 - Include valid HMAC signature in header.
-- Have timestamp within replay window (≤300s).
+- Have timestamp within replay window (â‰¤300s).
 - Pass signature verification before processing.
 
 ### Replay Protection
@@ -201,8 +201,9 @@ Webhook messages are deduplicated based on:
 
 ## 8. References & Review
 
-- Sources: `dashboards/ops/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/amn/openapi.yaml`, `oas/services/snd/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/ops/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-ops/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/amn/openapi.yaml`, `oas/services/snd/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-ops/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

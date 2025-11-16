@@ -9,7 +9,7 @@ import {
   SndProofCloseEntity,
   SndConfigEntity,
   SndAuditLogEntity,
-} from './entities';
+} from '../../../services/srv-snd/src/infrastructure/entities';
 
 import {
   SndRequestRepository,
@@ -19,7 +19,7 @@ import {
   SndProofCloseRepository,
   SndConfigRepository,
   SndAuditLogRepository,
-} from './repositories';
+} from '../../../services/srv-snd/src/infrastructure/repositories';
 
 import {
   SndRequestCommandService,
@@ -30,7 +30,7 @@ import {
   SndProofCloseService,
   SndAuditLogger,
   SndMetricsCollectorService,
-} from './services';
+} from '../../../services/srv-snd/src/application/services';
 
 import { SndWalletAdapter, SndNotificationAdapter, SndIdentityAdapter } from './adapters';
 
@@ -39,7 +39,7 @@ import {
   SndCaptainController,
   SndAdminController,
   SndSupportController,
-} from './controllers';
+} from '../../../services/srv-snd/src/interfaces/controllers';
 
 /**
  * SND Module (سند)

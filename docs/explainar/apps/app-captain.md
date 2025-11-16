@@ -1,4 +1,4 @@
-# APP-CAPTAIN - Captain Mobile Application
+﻿# APP-CAPTAIN - Captain Mobile Application
 
 ## 1. Overview
 
@@ -26,7 +26,7 @@ The **APP-CAPTAIN** is the driver-facing mobile application for the BThwani plat
 
 1. Captain receives delivery offer via `screen.job_offer_dsh` (store/area, ETA, estimated earning, accept timer).
 2. Captain accepts offer via `POST /api/dls/captain/orders/{order_id}/accept` (Idempotency-Key required).
-3. Captain views job details via `screen.job_detail_dsh` (status header, store→customer segments, masked contact).
+3. Captain views job details via `screen.job_detail_dsh` (status header, storeâ†’customer segments, masked contact).
 4. Captain navigates via `screen.job_navigation` (in-app map, ETA & distance).
 5. Captain records arrival events (`arrived-store`, `arrived-customer`).
 6. Captain picks up items and confirms via `POST /api/dls/captain/orders/{order_id}/picked-up`.
@@ -56,7 +56,7 @@ The **APP-CAPTAIN** is the driver-facing mobile application for the BThwani plat
 - **Idempotency-Key** enforced on all state-changing calls (accept, status updates, PoD, close codes).
 - **Step-Up** required for sensitive operations (payout requests, profile updates).
 - **Privacy**: PoD images masked (faces and numbers); phone numbers masked in chat; no raw PII in logs.
-- **Webhooks**: All inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Webhooks**: All inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
 - **Ledger**: All earnings and payouts flow through WLT service with proper ledger entries.
 - **Service Eligibility**: AMN requires female captain eligibility; DSH available to all approved captains.
 
@@ -180,24 +180,24 @@ APP-CAPTAIN integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `IDENTITY` (authentication, profile, documents, eligibility), `ROUTING_DISPATCH` (availability, allocation, ETAs), `NOTIFICATIONS` (push notifications, alerts).
 - **Runtime examples**:
-  - `VAR_POD_RETENTION_DAYS` — PoD image retention (default: 180 days).
-  - `VAR_AMN_NEGOTIATION_ENABLED` — Enable fare negotiation (default: true).
-  - `VAR_WLT_PROVIDER_PRIMARY` — Wallet provider (default: kuraimi_epay).
-  - `VAR_NOTIF_DEDUP_WINDOW_MIN` — Notification deduplication (default: 10 minutes).
-  - `VAR_SVC_DSH_ENABLED` — Enable/disable DSH service.
-  - `VAR_SVC_AMN_ENABLED` — Enable/disable AMN service.
-  - `VAR_SVC_WLT_ENABLED` — Enable/disable WLT service.
+  - `VAR_POD_RETENTION_DAYS` â€” PoD image retention (default: 180 days).
+  - `VAR_AMN_NEGOTIATION_ENABLED` â€” Enable fare negotiation (default: true).
+  - `VAR_WLT_PROVIDER_PRIMARY` â€” Wallet provider (default: kuraimi_epay).
+  - `VAR_NOTIF_DEDUP_WINDOW_MIN` â€” Notification deduplication (default: 10 minutes).
+  - `VAR_SVC_DSH_ENABLED` â€” Enable/disable DSH service.
+  - `VAR_SVC_AMN_ENABLED` â€” Enable/disable AMN service.
+  - `VAR_SVC_WLT_ENABLED` â€” Enable/disable WLT service.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 9. Navigation Structure
 
 ### Bottom Tab Bar
 
-- **Home (الرئيسية)**: Status, availability, today summary.
-- **Jobs (المهام)**: Current offers and active jobs.
-- **Map (الخريطة)**: Navigation and location tracking.
-- **Earnings (الأرباح)**: Earnings overview and payout requests.
-- **More (المزيد)**: Profile, vehicle, documents, support, settings.
+- **Home (Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©)**: Status, availability, today summary.
+- **Jobs (Ø§Ù„Ù…Ù‡Ø§Ù…)**: Current offers and active jobs.
+- **Map (Ø§Ù„Ø®Ø±ÙŠØ·Ø©)**: Navigation and location tracking.
+- **Earnings (Ø§Ù„Ø£Ø±Ø¨Ø§Ø­)**: Earnings overview and payout requests.
+- **More (Ø§Ù„Ù…Ø²ÙŠØ¯)**: Profile, vehicle, documents, support, settings.
 
 ### Top App Bar
 
@@ -254,9 +254,9 @@ See `apps/captain/ERROR_CATALOG.json` for complete error catalog.
 
 ### SLOs
 
-- UI LCP p75 ≤ 2000ms
-- UI INP p75 ≤ 150ms
-- Job accept latency p75 ≤ 5000ms
+- UI LCP p75 â‰¤ 2000ms
+- UI INP p75 â‰¤ 150ms
+- Job accept latency p75 â‰¤ 5000ms
 
 ## 12. References & Review
 
@@ -266,3 +266,4 @@ See `apps/captain/ERROR_CATALOG.json` for complete error catalog.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

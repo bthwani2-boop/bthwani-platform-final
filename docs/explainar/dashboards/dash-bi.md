@@ -1,4 +1,4 @@
-# DASH-BI - Business Intelligence Dashboard
+﻿# DASH-BI - Business Intelligence Dashboard
 
 ## 1. Overview
 
@@ -45,7 +45,7 @@ The **DASH-BI** is the business intelligence dashboard providing advanced analyt
 | `DASH_BI_SERVICE_METRICS`    | GLOBAL  | Service-level KPIs          | `[TBD]`              |
 | `DASH_BI_FINANCIAL_OVERVIEW` | WLT     | Financial analytics         | `/api/wlt/analytics` |
 
-_Full catalog available in `dashboards/bi/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-bi/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -132,9 +132,9 @@ DASH-BI integrates with all platform services:
 - **Shared services**: `RuntimeVariablesService`, `SmartEngineService`.
 - **Supporting services**: `IDENTITY` (authentication, RBAC), data warehouse/ETL pipelines.
 - **Runtime examples**:
-  - `VAR_BI_DATA_REFRESH_INTERVAL_MIN` — Data refresh interval (default: 15 minutes).
-  - `VAR_BI_EXPORT_MASKING_ENABLED` — Export masking flag (default: true).
-  - `VAR_BI_RETENTION_DAYS` — Analytics data retention (default: 365 days).
+  - `VAR_BI_DATA_REFRESH_INTERVAL_MIN` â€” Data refresh interval (default: 15 minutes).
+  - `VAR_BI_EXPORT_MASKING_ENABLED` â€” Export masking flag (default: true).
+  - `VAR_BI_RETENTION_DAYS` â€” Analytics data retention (default: 365 days).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Executive Summary
@@ -242,8 +242,9 @@ DASH-BI integrates with all platform services:
 
 ## 11. References & Review
 
-- Sources: `dashboards/bi/SCREENS_CATALOG.csv`, `oas/services/*/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/bi/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-bi/SCREENS_CATALOG.csv`, `oas/services/*/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-bi/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+

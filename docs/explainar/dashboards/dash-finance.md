@@ -1,4 +1,4 @@
-# DASH-FINANCE - Finance Dashboard
+﻿# DASH-FINANCE - Finance Dashboard
 
 ## 1. Overview
 
@@ -46,7 +46,7 @@ The **DASH-FINANCE** is the financial dashboard for managing ledger operations, 
 | `DASH_FINANCE_SETTLEMENTS`     | WLT     | Settlement management | `/api/wlt/settlements` |
 | `DASH_FINANCE_PAYOUTS`         | WLT     | Payout management     | `/api/wlt/payouts`     |
 
-_Full catalog available in `dashboards/finance/SCREENS_CATALOG.csv`._
+_Full catalog available in `dashboards/dash-fin/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -128,9 +128,9 @@ DASH-FINANCE integrates with the following services:
 - **Shared services**: `RuntimeVariablesService`.
 - **Supporting services**: `IDENTITY` (authentication, Step-Up, dual-sign), `NOTIFICATIONS` (settlement notifications).
 - **Runtime examples**:
-  - `VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX` — Maximum settlement batch size (default: 1000 entries).
-  - `VAR_WLT_SETTLEMENT_APPROVAL_WINDOW_HOURS` — Settlement approval window (default: 24 hours).
-  - `VAR_WLT_PAYOUT_DUAL_SIGN_REQUIRED` — Dual-sign requirement flag (default: true).
+  - `VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX` â€” Maximum settlement batch size (default: 1000 entries).
+  - `VAR_WLT_SETTLEMENT_APPROVAL_WINDOW_HOURS` â€” Settlement approval window (default: 24 hours).
+  - `VAR_WLT_PAYOUT_DUAL_SIGN_REQUIRED` â€” Dual-sign requirement flag (default: true).
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
 ## 6. Settlement Workflow
@@ -203,8 +203,9 @@ All exports must:
 
 ## 10. References & Review
 
-- Sources: `dashboards/finance/SCREENS_CATALOG.csv`, `oas/services/wlt/openapi.yaml`, `oas/services/dsh/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `dashboards/finance/SCREENS_CATALOG.csv`.
+- Sources: `dashboards/dash-fin/SCREENS_CATALOG.csv`, `oas/services/wlt/openapi.yaml`, `oas/services/dsh/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `dashboards/dash-fin/SCREENS_CATALOG.csv`.
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`
+
