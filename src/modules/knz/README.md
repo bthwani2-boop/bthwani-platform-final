@@ -2,6 +2,22 @@
 
 Marketplace service for KNZ listings, search, chat, orders and escrow-related state.
 
+## Scope & Boundaries
+
+KNZ v1.1 is the **Marketplace** service for user-to-user listings with:
+
+- General categories + **sensitive categories (view-only)** — sensitive categories are browse-only and cannot complete orders through KNZ.
+- Mandatory integration with **ARB** for escrow/booking decisions and **WLT** for all monetary movements (Wallet = Ledger; no direct PSP calls from KNZ).
+- **Platform fees** applied via fee profiles and KNZ fee runtime variables.
+- **SEO policy** for indexable categories only (controlled via runtime variables).
+- **Auction module**: supported as a first-class capability and considered **enabled** (see `VAR_AUC_ENABLED` and related runtime configuration).
+
+**Out of scope for KNZ itself** (must go through other services/guards):
+
+- No direct bank payouts or PSP integration from KNZ (always via WLT/ARB).
+- No external shipping flows outside **DSH integration** (`DlsBridgeService`) for delivery.
+- No general-purpose coupons/incentives stack inside KNZ (those live in DSH incentives); KNZ transactions today are direct buyer ↔ seller marketplace flows.
+
 ## Structure
 
 ```

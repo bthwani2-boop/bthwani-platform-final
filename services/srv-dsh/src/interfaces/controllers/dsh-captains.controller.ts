@@ -68,4 +68,18 @@ export class DshCaptainsController {
   ): Promise<unknown> {
     return this.captainsService.deliverOrder(user.sub, orderId, body);
   }
+
+  @Patch('orders/:order_id/change-wallet')
+  @ApiOperation({
+    summary: 'Apply COD change via wallet (captain → user internal transfer)',
+    description:
+      'Used when the customer pays more cash than the invoice total and agrees to receive the difference as wallet balance instead of physical change. Only allowed for delivered COD orders.',
+  })
+  async applyWalletChange(
+    @CurrentUser() user: JwtPayload,
+    @Param('order_id') orderId: string,
+    @Body() body: { amountYer: number; reason?: string; idempotencyKey?: string },
+  ): Promise<unknown> {
+    return this.captainsService.applyWalletChange(user.sub, orderId, body);
+  }
 }

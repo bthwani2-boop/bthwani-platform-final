@@ -2,7 +2,31 @@
 
 ## 1. Overview
 
-The **KNZ** service handles marketplace listings, categories, orders, chat, fees, and moderation. It provides categories admin, fees admin, reporting query, export service, abuse moderation, and SSOT bridge functionality.
+The **KNZ** service handles marketplace listings, categories, orders, chat, fees, moderation, and escrow-related state. It provides categories admin, fees admin, reporting query, export service, abuse moderation, SSOT bridge functionality, and integrates with **ARB** (Escrow & Bookings) and **WLT** (Wallet & Ledger) for all financial and escrow operations.
+
+## 1.1 Scope & Boundaries
+
+- **Marketplace scope**:
+  - General categories with full journey (browse → chat → escrow → order → delivery/hand‑off).
+  - **Sensitive categories** that are **view-only** (browse/lead-gen only, no in-app order completion).
+- **Financial invariants**:
+  - All escrow holds, releases, forfeits, refunds, and settlements for KNZ **must go through WLT/ARB**.
+  - KNZ never talks directly to PSPs/banks; it only calls WLT/ARB APIs guarded by `G-LEDGER-INVARIANTS`, `G-IDEMPOTENCY`, and `G-WEBHOOK-HMAC≤300s`.
+- **Fees & pricing**:
+  - Platform fees controlled via KNZ fee profiles + runtime defaults (see section **4. Fees**).
+  - Baseline policy: percentage fee with optional flat component; overrides by region/category/subcategory.
+- **SEO**:
+  - Only a controlled subset of categories are indexable by external search engines (see **10. SEO & Indexable Categories**).
+- **Auction module**:
+  - KNZ supports an **Auction** flow for selected categories.
+  - Auction is considered **enabled** at the policy level (`VAR_AUC_ENABLED = true`), even if only partially implemented in code.
+  - Auction-specific flows must still respect ARB/WLT invariants and sensitive-category rules.
+
+**Out of scope for KNZ**:
+
+- Direct external shipping without going through DSH (`DlsBridgeService`).
+- Direct PSP integrations, bank payouts, or fee calculations outside WLT/ARB.
+- General-purpose incentive engine (subscriptions, coupons, rewards) — these remain in DSH; KNZ focuses on core marketplace flows between users.
 
 ## 2. Core Journeys
 
@@ -194,6 +218,27 @@ The KNZ service supports dynamic banners via the Banner Service:
 - Moderate listings (warn, hide, soft block, hard block, escalate).
 - Resolve abuse reports.
 - Full audit trail.
+
+### Favorites & UX
+
+- Per-user favorites (likes) for listings to improve discovery and personalization.
+- Favorites are internal to the platform (no external exposure of who favorited what).
+
+### Chat & Privacy
+
+- Encrypted chat messages between buyer and seller (`ChatMessageEntity.body_encrypted`).
+- Masking of phone numbers and links (`phone_masked`, `links_masked`) to prevent data leakage.
+- Chat retention governed by `VAR_CHAT_RETENTION_DAYS` (default: 30 days) with export limited to masked payloads only.
+
+### Moderation States
+
+Listings use `ListingStatus` to reflect moderation decisions:
+
+- `FLAGGED`: Listing under review after abuse reports or automated signals.
+- `SOFT_DISABLED`: Listing hidden/soft-blocked (e.g., HIDE or SOFT_BLOCK actions).
+- `HARD_DISABLED`: Listing permanently blocked for severe violations.
+
+All moderation actions are logged in `knz_audit_logs` with `action=moderate` or `update` on the related abuse report.
 
 ## 11. Database Migrations & Seeders
 

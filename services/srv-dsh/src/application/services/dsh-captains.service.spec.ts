@@ -2,12 +2,14 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { DshCaptainsService } from './dsh-captains.service';
 import { OrderRepository } from '../repositories/order.repository';
 import { LoggerService } from '../../../core/services/logger.service';
+import { WltService } from '../../../shared/services/wlt.service';
 import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../entities/order.entity';
 import { NotFoundException, ForbiddenException } from '@nestjs/common';
 
 describe('DshCaptainsService', () => {
   let service: DshCaptainsService;
   let orderRepository: jest.Mocked<OrderRepository>;
+  let wltService: jest.Mocked<WltService>;
 
   beforeEach(async () => {
     const mockOrderRepository = {
@@ -15,6 +17,18 @@ describe('DshCaptainsService', () => {
       findByStatus: jest.fn(),
       create: jest.fn(),
     };
+
+    const mockWltService: jest.Mocked<WltService> = {
+      authorizePayment: jest.fn(),
+      capturePayment: jest.fn(),
+      refundPayment: jest.fn(),
+      createInternalTransfer: jest.fn().mockResolvedValue({
+        transferId: 'itr_123',
+        status: 'completed',
+        amount: '500',
+        currency: 'YER',
+      }),
+    } as unknown as jest.Mocked<WltService>;
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -30,11 +44,16 @@ describe('DshCaptainsService', () => {
             error: jest.fn(),
           },
         },
+        {
+          provide: WltService,
+          useValue: mockWltService,
+        },
       ],
     }).compile();
 
     service = module.get<DshCaptainsService>(DshCaptainsService);
     orderRepository = module.get(OrderRepository);
+    wltService = module.get(WltService);
   });
 
   it('should be defined', () => {
@@ -249,6 +268,90 @@ describe('DshCaptainsService', () => {
       await expect(service.deliverOrder('captain-123', 'order', {})).rejects.toThrow(
         ForbiddenException,
       );
+    });
+  });
+
+  describe('applyWalletChange', () => {
+    const captainId = 'captain-123';
+    const orderId = 'order-123';
+    const customerId = 'customer-123';
+
+    beforeEach(() => {
+      process.env.VAR_DSH_WALLET_CHANGE_ENABLED = 'true';
+      process.env.VAR_DSH_WALLET_CHANGE_MAX_PER_ORDER_YER = '1000';
+    });
+
+    it('applies wallet change for delivered COD order within limits', async () => {
+      const mockOrder: OrderEntity = {
+        id: orderId,
+        customer_id: customerId,
+        captain_id: captainId,
+        status: OrderStatus.DELIVERED,
+        payment_method: PaymentMethod.CASH,
+        pricing: {
+          subtotal: { amount: '3500', currency: 'YER' },
+          total: { amount: '3500', currency: 'YER' },
+        },
+      } as unknown as OrderEntity;
+
+      orderRepository.findOne.mockResolvedValue(mockOrder);
+
+      const result = await service.applyWalletChange(captainId, orderId, {
+        amountYer: 500,
+        reason: 'change',
+      });
+
+      expect(result.order).toBe(mockOrder);
+      expect(result.transferId).toBeDefined();
+      expect(wltService.createInternalTransfer).toHaveBeenCalledWith(
+        expect.objectContaining({
+          fromAccountId: captainId,
+          toAccountId: customerId,
+          amount: '500',
+          currency: 'YER',
+        }),
+      );
+    });
+
+    it('rejects when amount exceeds per-order limit', async () => {
+      const mockOrder: OrderEntity = {
+        id: orderId,
+        customer_id: customerId,
+        captain_id: captainId,
+        status: OrderStatus.DELIVERED,
+        payment_method: PaymentMethod.CASH,
+        pricing: {
+          subtotal: { amount: '3500', currency: 'YER' },
+          total: { amount: '3500', currency: 'YER' },
+        },
+      } as unknown as OrderEntity;
+      orderRepository.findOne.mockResolvedValue(mockOrder);
+
+      await expect(
+        service.applyWalletChange(captainId, orderId, { amountYer: 5000 }),
+      ).rejects.toThrow();
+      expect(wltService.createInternalTransfer).not.toHaveBeenCalled();
+    });
+
+    it('rejects when feature is disabled', async () => {
+      process.env.VAR_DSH_WALLET_CHANGE_ENABLED = 'false';
+      const mockOrder: OrderEntity = {
+        id: orderId,
+        customer_id: customerId,
+        captain_id: captainId,
+        status: OrderStatus.DELIVERED,
+        payment_method: PaymentMethod.CASH,
+        pricing: {
+          subtotal: { amount: '3500', currency: 'YER' },
+          total: { amount: '3500', currency: 'YER' },
+        },
+      } as unknown as OrderEntity;
+      orderRepository.findOne.mockResolvedValue(mockOrder);
+
+      await expect(
+        service.applyWalletChange(captainId, orderId, { amountYer: 500 }),
+      ).rejects.toThrow();
+      expect(wltService.createInternalTransfer).not.toHaveBeenCalled();
     });
   });
 });

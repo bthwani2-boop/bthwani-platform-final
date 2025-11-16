@@ -46,6 +46,10 @@ export class PublicOrderService {
       throw new NotFoundException(`Listing ${createDto.listing_id} not found or not available`);
     }
 
+    if (listing.category?.is_sensitive) {
+      throw new ConflictException('Orders are not allowed for sensitive category listings');
+    }
+
     if (listing.seller_id === userId) {
       throw new BadRequestException('Cannot order own listing');
     }
@@ -61,18 +65,12 @@ export class PublicOrderService {
     const unitPrice = Number.parseFloat(listing.price.amount);
     const subtotal = unitPrice * createDto.quantity;
 
-    const feeProfile = await this.feesService.findByScope({
-      scope: 'category' as any,
+    const effectiveFee = await this.feesService.resolveEffectiveFeePercentage({
+      // Region can be wired from listing.location in future; currently only category is used.
       category_id: listing.category_id || undefined,
-      status: 'active' as any,
     });
 
-    let feePercentage = 5.0;
-    if (feeProfile.length > 0) {
-      feePercentage = Number.parseFloat(feeProfile[0].fee_percentage);
-    }
-
-    const fee = Math.round((subtotal * feePercentage) / 100);
+    const fee = Math.round((subtotal * effectiveFee.fee_percentage) / 100);
     const total = subtotal + fee;
 
     const order = new KnzOrderEntity();
@@ -97,7 +95,7 @@ export class PublicOrderService {
         amount: total.toString(),
         currency: listing.price.currency || 'YER',
       },
-      fee_profile_id: feeProfile[0]?.id,
+      fee_profile_id: effectiveFee.profile?.id,
     };
     order.status = KnzOrderStatus.PENDING;
     order.escrow_status = EscrowStatus.PENDING;

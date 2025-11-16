@@ -193,6 +193,18 @@ export class DshIncentivesService {
     let remainingDiscount = allowedValue;
     let pointsRedeemed = 0;
 
+    // Mass-redeem guard (per-transaction threshold only, daily limits handled upstream)
+    const massRedeemThreshold =
+      parseInt(process.env.VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER || '0', 10) || 0;
+    const isMassRedeem = massRedeemThreshold > 0 && allowedValue >= massRedeemThreshold;
+    if (isMassRedeem) {
+      this.logger.log('Mass rewards redeem threshold reached', {
+        pointsRequested: context.pointsToRedeem,
+        allowedDiscountYer: allowedValue,
+        thresholdYer: massRedeemThreshold,
+      });
+    }
+
     const applyToDeliveryFirst =
       limits.apply_to === 'delivery_fee_first_then_basket' ||
       limits.apply_to === 'delivery_fee_only';
@@ -206,6 +218,8 @@ export class DshIncentivesService {
         mode: 'discount',
         metadata: {
           pointsRequested: context.pointsToRedeem,
+          isMassRedeem,
+          massRedeemThreshold,
         },
       });
       remainingDiscount -= applied;
@@ -222,6 +236,8 @@ export class DshIncentivesService {
         mode: 'discount',
         metadata: {
           pointsRequested: context.pointsToRedeem,
+          isMassRedeem,
+          massRedeemThreshold,
         },
       });
       remainingDiscount -= applied;

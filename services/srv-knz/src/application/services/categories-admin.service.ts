@@ -46,8 +46,9 @@ export class CategoriesAdminService {
     category.description_en = createDto.description_en;
     category.parent_id = createDto.parent_id;
     category.sort_order = createDto.sort_order ?? 0;
-    category.is_sensitive = createDto.is_sensitive ?? false;
+    category.is_sensitive = this.resolveIsSensitiveFlag(createDto.code, createDto.is_sensitive);
     category.metadata = createDto.metadata;
+    this.applySeoMetadata(category);
     category.created_by = userId;
     category.updated_by = userId;
 
@@ -116,11 +117,12 @@ export class CategoriesAdminService {
       category.status = updateDto.status;
     }
     if (updateDto.is_sensitive !== undefined) {
-      category.is_sensitive = updateDto.is_sensitive;
+      category.is_sensitive = this.resolveIsSensitiveFlag(category.code, updateDto.is_sensitive);
     }
     if (updateDto.metadata !== undefined) {
       category.metadata = updateDto.metadata;
     }
+    this.applySeoMetadata(category);
     category.updated_by = userId;
 
     const updated = await this.categoryRepository.update(category);
@@ -160,6 +162,43 @@ export class CategoriesAdminService {
       limit: query.limit,
       offset: query.offset,
     });
+  }
+
+  private resolveIsSensitiveFlag(code: string, requested?: boolean): boolean {
+    const raw = process.env.VAR_SENSITIVE_CATEGORIES_VIEW_ONLY;
+    let sensitiveCodes: string[] = [];
+    if (raw) {
+      try {
+        sensitiveCodes = JSON.parse(raw);
+      } catch {
+        sensitiveCodes = [];
+      }
+    }
+    if (sensitiveCodes.includes(code)) {
+      return true;
+    }
+    return requested ?? false;
+  }
+
+  private applySeoMetadata(category: CategoryEntity): void {
+    const raw = process.env.VAR_SEO_INDEXABLE_CATEGORIES;
+    if (!raw) {
+      return;
+    }
+    let indexableCodes: string[] = [];
+    try {
+      indexableCodes = JSON.parse(raw);
+    } catch {
+      indexableCodes = [];
+    }
+    if (!indexableCodes.includes(category.code)) {
+      return;
+    }
+    const existingMetadata = category.metadata ?? {};
+    category.metadata = {
+      ...existingMetadata,
+      seo_indexable: true,
+    };
   }
 
   async enableCategory(

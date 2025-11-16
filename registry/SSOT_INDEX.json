@@ -83,7 +83,15 @@
       "code": "KNZ",
       "name": "Marketplace",
       "status": "DRAFT",
-      "owner": "Platform Guild"
+      "owner": "Platform Guild",
+      "notes": [
+        "SRV-KNZ-01 v1.1 — Marketplace service (policy-locked, implementation in progress)."
+      ],
+      "artifacts": {
+        "service_master_index": "docs/knz/KNZ-SERVICE-MASTER-INDEX.md",
+        "openapi": "oas/services/knz/openapi.yaml",
+        "parity": "dist/knz/PARITY.csv"
+      }
     },
     {
       "code": "AMN",

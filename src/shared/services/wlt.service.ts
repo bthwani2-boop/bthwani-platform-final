@@ -17,6 +17,23 @@ export interface PaymentResponse {
   currency: string;
 }
 
+export interface InternalTransferRequest {
+  fromAccountId: string;
+  toAccountId: string;
+  amount: string;
+  currency: string;
+  idempotencyKey: string;
+  reason?: string;
+  metadata?: Record<string, unknown>;
+}
+
+export interface InternalTransferResponse {
+  transferId: string;
+  status: 'pending' | 'completed' | 'failed';
+  amount: string;
+  currency: string;
+}
+
 @Injectable()
 export class WltService {
   private readonly wltApiUrl: string;
@@ -72,6 +89,34 @@ export class WltService {
       status: 'captured',
       amount: amount || '0',
       currency: 'YER',
+    };
+  }
+
+  /**
+   * Create an internal wallet transfer between two on-platform accounts.
+   * This is used for scenarios مثل "فكة بالمحفظة" بين الكابتن والعميل.
+   * NOTE: This is currently a mock implementation; replace with real HTTP call to WLT.
+   */
+  async createInternalTransfer(
+    request: InternalTransferRequest,
+  ): Promise<InternalTransferResponse> {
+    this.logger.log('Creating internal transfer via WLT', {
+      fromAccountId: request.fromAccountId,
+      toAccountId: request.toAccountId,
+      amount: request.amount,
+      currency: request.currency,
+      reason: request.reason,
+      metadata: request.metadata,
+    });
+
+    // TODO: Replace with actual HTTP call to WLT internal transfers endpoint:
+    // POST `${this.wltApiUrl}/internal-transfers`
+
+    return {
+      transferId: `itr_${Date.now()}`,
+      status: 'completed',
+      amount: request.amount,
+      currency: request.currency,
     };
   }
 }

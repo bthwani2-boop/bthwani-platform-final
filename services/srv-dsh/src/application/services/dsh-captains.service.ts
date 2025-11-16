@@ -1,13 +1,20 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+  BadRequestException,
+} from '@nestjs/common';
 import { OrderRepository } from '../repositories/order.repository';
-import { OrderEntity, OrderStatus } from '../entities/order.entity';
+import { OrderEntity, OrderStatus, PaymentMethod } from '../entities/order.entity';
 import { LoggerService } from '../../../core/services/logger.service';
+import { WltService } from '../../../shared/services/wlt.service';
 
 @Injectable()
 export class DshCaptainsService {
   constructor(
     private readonly orderRepository: OrderRepository,
     private readonly logger: LoggerService,
+    private readonly wltService: WltService,
   ) {}
 
   async getProfile(captainId: string): Promise<{ id: string; name?: string; status?: string }> {
@@ -107,5 +114,75 @@ export class DshCaptainsService {
 
     this.logger.log('Order delivered', { captainId, orderId, deliveryProof });
     return order;
+  }
+
+  /**
+   * Apply "change via wallet" for a delivered COD order.
+   * Captain has received more cash than the invoice total; the difference is sent to the user's wallet.
+   */
+  async applyWalletChange(
+    captainId: string,
+    orderId: string,
+    payload: { amountYer: number; reason?: string; idempotencyKey?: string },
+  ): Promise<{ order: OrderEntity; transferId: string }> {
+    const order = await this.getOrder(captainId, orderId);
+
+    if (order.status !== OrderStatus.DELIVERED) {
+      throw new ForbiddenException('Wallet change is only allowed for delivered orders');
+    }
+
+    if (order.payment_method !== PaymentMethod.CASH) {
+      throw new BadRequestException('Wallet change is only supported for COD (cash) orders');
+    }
+
+    if (!order.pricing || !order.pricing.total) {
+      throw new BadRequestException('Order pricing is missing for wallet change');
+    }
+
+    const changeAmountYer = payload.amountYer;
+    if (!Number.isFinite(changeAmountYer) || changeAmountYer <= 0) {
+      throw new BadRequestException('Change amount must be a positive number');
+    }
+
+    // Enforce per-order limit using runtime-like env var with safe default
+    const perOrderLimit =
+      parseInt(process.env.VAR_DSH_WALLET_CHANGE_MAX_PER_ORDER_YER || '1000', 10) || 1000;
+    if (changeAmountYer > perOrderLimit) {
+      throw new BadRequestException(
+        `Change amount exceeds per-order limit (${perOrderLimit} YER).`,
+      );
+    }
+
+    const enabled = (process.env.VAR_DSH_WALLET_CHANGE_ENABLED || 'false').toLowerCase() === 'true';
+    if (!enabled) {
+      throw new ForbiddenException('Wallet change feature is disabled');
+    }
+
+    const currency = order.pricing.total.currency || 'YER';
+    const idempotencyKey =
+      payload.idempotencyKey || `wallet_change:${order.id}:${order.customer_id}:${changeAmountYer}`;
+
+    const transfer = await this.wltService.createInternalTransfer({
+      fromAccountId: captainId,
+      toAccountId: order.customer_id,
+      amount: changeAmountYer.toString(),
+      currency,
+      idempotencyKey,
+      reason: payload.reason ?? 'DSH COD change via wallet',
+      metadata: {
+        orderId: order.id,
+        captainId,
+        changeType: 'COD_CHANGE',
+      },
+    });
+
+    this.logger.log('Wallet change applied via internal transfer', {
+      captainId,
+      orderId,
+      amountYer: changeAmountYer,
+      transferId: transfer.transferId,
+    });
+
+    return { order, transferId: transfer.transferId };
   }
 }

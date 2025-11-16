@@ -349,4 +349,32 @@ describe('DshIncentivesService', () => {
       userType: 'existing',
     });
   });
-});
+
+  it('flags mass redeem when allowed discount exceeds threshold', () => {
+    const originalEnv = process.env.VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER;
+    process.env.VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER = '2000';
+
+    try {
+      const result = service.applyIncentives({
+        baseSubtotalYer: 10000,
+        baseDeliveryFeeYer: 1000,
+        pointsToRedeem: 300,
+      });
+
+      const rewardsAdjustments = result.adjustments.filter(
+        (adj) => adj.source === 'rewards',
+      );
+      expect(rewardsAdjustments.length).toBeGreaterThan(0);
+      rewardsAdjustments.forEach((adj) => {
+        expect(adj.metadata?.isMassRedeem).toBe(true);
+        expect(adj.metadata?.massRedeemThreshold).toBe(2000);
+      });
+    } finally {
+      if (originalEnv !== undefined) {
+        process.env.VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER = originalEnv;
+      } else {
+        delete process.env.VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER;
+      }
+    }
+  });
+}

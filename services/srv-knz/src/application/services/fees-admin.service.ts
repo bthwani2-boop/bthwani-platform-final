@@ -159,6 +159,100 @@ export class FeesAdminService {
     return this.feeProfileRepository.findByScope(options);
   }
 
+  /**
+   * Resolve the effective fee percentage for a given KNZ context using
+   * the priority:
+   *
+   *   Subcategory > Category > Region > Global > Runtime defaults
+   *
+   * This mirrors the KNZ v1.1 control priority while keeping the logic
+   * centralized in one place.
+   */
+  async resolveEffectiveFeePercentage(context: {
+    region_code?: string;
+    category_id?: string;
+    subcategory_id?: string;
+  }): Promise<{
+    fee_percentage: number;
+    source: 'profile' | 'default';
+    profile?: FeeProfileEntity;
+  }> {
+    const activeStatus = FeeProfileStatus.ACTIVE;
+
+    // 1) Subcategory
+    if (context.subcategory_id) {
+      const subProfiles = await this.feeProfileRepository.findByScope({
+        scope: FeeProfileScope.SUBCATEGORY,
+        subcategory_id: context.subcategory_id,
+        status: activeStatus,
+      });
+      if (subProfiles.length > 0) {
+        const profile = subProfiles[0];
+        return {
+          fee_percentage: Number.parseFloat(profile.fee_percentage),
+          source: 'profile',
+          profile,
+        };
+      }
+    }
+
+    // 2) Category
+    if (context.category_id) {
+      const categoryProfiles = await this.feeProfileRepository.findByScope({
+        scope: FeeProfileScope.CATEGORY,
+        category_id: context.category_id,
+        status: activeStatus,
+      });
+      if (categoryProfiles.length > 0) {
+        const profile = categoryProfiles[0];
+        return {
+          fee_percentage: Number.parseFloat(profile.fee_percentage),
+          source: 'profile',
+          profile,
+        };
+      }
+    }
+
+    // 3) Region
+    if (context.region_code) {
+      const regionProfiles = await this.feeProfileRepository.findByScope({
+        scope: FeeProfileScope.REGION,
+        region_code: context.region_code,
+        status: activeStatus,
+      });
+      if (regionProfiles.length > 0) {
+        const profile = regionProfiles[0];
+        return {
+          fee_percentage: Number.parseFloat(profile.fee_percentage),
+          source: 'profile',
+          profile,
+        };
+      }
+    }
+
+    // 4) Global
+    const globalProfiles = await this.feeProfileRepository.findByScope({
+      scope: FeeProfileScope.GLOBAL,
+      status: activeStatus,
+    });
+    if (globalProfiles.length > 0) {
+      const profile = globalProfiles[0];
+      return {
+        fee_percentage: Number.parseFloat(profile.fee_percentage),
+        source: 'profile',
+        profile,
+      };
+    }
+
+    // 5) Runtime defaults (KNZ baseline)
+    const fallbackPct = Number.parseFloat(process.env.VAR_KNZ_FEE_PCT ?? '3');
+
+    return {
+      fee_percentage: Number.isFinite(fallbackPct) ? fallbackPct : 3,
+      source: 'default',
+    };
+  }
+
   private validateScope(dto: CreateFeeProfileDto): void {
     switch (dto.scope) {
       case FeeProfileScope.REGION:

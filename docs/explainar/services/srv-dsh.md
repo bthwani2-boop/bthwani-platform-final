@@ -12,7 +12,7 @@ The **DSH** service powers the end-to-end delivery and dark-store experience. It
 ### 1.1 Core Capabilities
 
 **Order Management**:
-- **Planned** multi-store order support (controlled via `VAR_DSH_MULTISTORE_ENABLED`, currently disabled) — current implementation uses single-store orders per `partner_id`
+- **Planned** multi-store order support (controlled via `VAR_DSH_MULTISTORE_ENABLED`, currently **disabled in v2.2**) — current implementation uses single-store orders per `partner_id` only
 - Dynamic pricing with scope-based hierarchy (global → region → category → category+region)
 - Proof-of-Delivery (PoD) with 6-digit codes and photo verification
 - COD (Cash on Delivery) payment processing via WLT integration
@@ -25,6 +25,12 @@ The **DSH** service powers the end-to-end delivery and dark-store experience. It
 - Integrated as DSH category `dsh_quick_task` under `/api/dls/thwani/*`
 - No in-app payment collection (Wallet=Ledger constraint only)
 - See [Thwani Overview](#75-thwani-instant-help-overview) for details
+
+**Shein Requests (External Shopping)**:
+- **Shein** category (`dsh_shein`) for requesting products from external websites (primarily Shein)
+- Manual, operations-driven workflow (no API integration)
+- Bthwani acts as merchant of record locally
+- See [Shein Requests Overview](#76-shein-requests-external-shopping-without-api-integration) for details
 
 **Note**: SND (SRV-SND) now focuses exclusively on specialized services without in-app payment collection, while instant help functionality is handled by DSH Thwani submodule.
 
@@ -69,17 +75,16 @@ See [Incentives & Loyalty Stack](#13-incentives--loyalty-stack) for detailed sta
 
 ### Multi-Store Orders
 
-**Current Status**: DSH currently supports **single-store orders** only. Each order is associated with one partner/store (`partner_id` in `OrderEntity`). 
+**Current Status (v2.2)**: DSH يدعم حاليًا **طلبات متجر واحد فقط**. كل طلب مرتبط بمتجر/شريك واحد (`partner_id` في `OrderEntity`). أي منطق Multi-Store يعتبر تصميمًا مستقبليًا لم يُنفَّذ بعد في v2.2.
 
-**Multi-Store Configuration** (for future implementation):
-- `VAR_DSH_MULTISTORE_ENABLED` (default: `false`) — enables multi-store order support
-- `VAR_DSH_MULTISTORE_RADIUS_M` (default: 5000 meters) — search radius for finding multiple stores within a single order
+**Multi-Store Configuration (Design-Only)**:
+- `VAR_DSH_MULTISTORE_ENABLED` (default: `false`) — MUST remain `false` في إصدار SRV-DSH-01 v2.2؛ تفعيلها يتطلب تصميم وتنفيذ كامل لمسار Multi-Store (Sub-Orders, Routing, Settlements).
+- `VAR_DSH_MULTISTORE_RADIUS_M` (default: 5000 meters) — محدِّد تصميمي لنصف قطر البحث عن المتاجر عند تفعيل Multi-Store مستقبلًا.
 
-**Future Consideration**: Multi-store order support (basket items from multiple stores in a single order) is not currently implemented but may be considered for future enhancements. When enabled, the system will:
-- Search for stores within the specified radius
-- Allow customers to add items from multiple stores to a single basket
-- Calculate combined delivery fees and optimize routing
-- Split orders across multiple captains if needed
+**Target Design (Not Implemented Yet)**: عند تنفيذ Multi-Store لاحقًا، سيكون المعنى:
+- طلب عميل واحد يمكن أن يحتوي على عناصر من عدة متاجر ضمن نصف قطر محدد.
+- يُحوَّل طلب العميل إلى عدّة Sub-Orders لكل متجر في Ledger والتسويات، مع الحفاظ على رقم طلب واحد للعميل.
+- تُحسب رسوم التوصيل مجمعة مع تحسين التوجيه وإسناد الكباتن.
 
 ### Delivery Modes & Curbside
 
@@ -155,6 +160,7 @@ Captains have a **maximum number of delivery attempts** per order before escalat
 2. Accepts or rejects and records arrival events (`arrived-store`, `arrived-customer`).
 3. Uses masked chat endpoints (`/chat/messages`) with customers/partners.
 4. Completes the order with proof-of-delivery `POST .../pod/verify` or pickup codes `POST .../pickup/close`.
+5. (Optional) Applies COD change via wallet when customer overpays cash and agrees to receive the difference as wallet balance (`PATCH /api/dls/captains/orders/{order_id}/change-wallet`).
 
 **Operational Constraints**:
 - **Order Stacking Limit**: `VAR_DSH_STACKING_MAX` (default: 2 orders) — maximum concurrent orders per captain
@@ -164,7 +170,7 @@ Captains have a **maximum number of delivery attempts** per order before escalat
 - **PoD Methods**: 6-digit code verification or photo proof
 - **COD Limits**: Enforced via WLT (`VAR_RIDER_COD_CAP`, `VAR_COD_FLOAT_MIN`)
 
-**See [Delivery Attempts Policy](#221-delivery-attempts-policy) and [Finance & COD via WLT](#11-finance--cod-via-wlt) for details.**
+**See [Delivery Attempts Policy](#221-delivery-attempts-policy), [Finance & COD via WLT](#11-finance--cod-via-wlt), and [Internal Wallet Transfers](#114-internal-wallet-transfers-on-platform-ledger-only) for details.**
 
 ### 2.4 Ops & Finance Journey
 
@@ -311,11 +317,28 @@ All SLA-related runtime variables are documented in `runtime/RUNTIME_VARS_CATALO
 
 ## 5. Guards & Policies
 
-- **Idempotency-Key** enforced on all state-changing calls (orders, payouts, VAR updates).
-- **Step-Up** required for critical approvals (settlements, unmasking, bank updates).
-- **Privacy**: chat payloads masked and encrypted (AES-GCM); unmask flows require dual approval.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
-- **Ledger**: every monetary movement flows through `WLT`, satisfying `G-LEDGER-INVARIANTS`.
+- **Idempotency-Key (`G-IDEMPOTENCY`)**: enforced on all state-changing calls (orders, payouts, VAR updates).  
+  - مفاتيح Idempotency تُخزَّن في مخزن مركزي (مثلاً Redis) مع TTL مضبوط عبر `VAR_IDEMPOTENCY_TTL_HOURS` (افتراضي 24 ساعة)، ولا يجوز إعادة استخدام نفس المفتاح بعد انتهاء النافذة.
+- **Step-Up Guard (`G-STEPUP-GUARD`)**: required for critical approvals (settlements, unmasking, bank updates، تغييرات حوافز كبيرة).  
+  - Step-Up يستدعي إرسال OTP (SMS/WhatsApp أو تطبيق مصادقة) صالح لمدة `VAR_STEPUP_SESSION_EXPIRY_MIN` (افتراضي 5 دقائق). بعد انتهاء المدة، يلزم إعادة التحقق قبل أي فعل حساس جديد. جميع عمليات Step-Up تُسجَّل في audit logs.
+- **Privacy & Masking (`G-PRIVACY-EXPORT`)**: chat payloads masked and encrypted (AES-GCM); unmask flows require dual approval.  
+  - صور PoD تخضع لسياسة إخفاء الوجوه والأرقام (masking) بحسب متغيرات الخصوصية (مثل `VAR_POD_MASK_FACES_NUMBERS` عند تفعيلها)؛ بيانات المستلم الحساسة (العنوان/الهاتف) لا تُعرض في الإشعارات إلا بشكل مموه.
+- **Webhooks (`G-WEBHOOK-HMAC≤300s`)**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.  
+  - نافذة إعادة التشغيل تُضبط عبر `VAR_WEBHOOK_REPLAY_WINDOW_SEC` (افتراضي 300 ثانية)، ويجب تضمين timestamp وnonce في التوقيع وتخزين معرف الطلب/الـnonce في جدول `webhook_requests` للتحقق من إعادة التشغيل.
+- **Ledger Invariants (`G-LEDGER-INVARIANTS`)**: every monetary movement flows through `WLT`.  
+  - التسويات تستخدم متغيرات مثل `VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN`, `VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX`, و `VAR_COD_COVERAGE_RATIO` لضبط السياسات (مثلاً مبالغ أقل من 10,000 YER يمكن تسويتها في أي وقت مع تحمل الشريك رسوم الإيداع من حسابه مع عرض ملاحظة صريحة له).
+
+### 5.1 Global Platform Guards
+
+- **Traceability (`G-TRACE=1.0`)**: جميع مسارات DSH يجب أن تكون متتبَّعة 1:1 إلى عمليات الخلفية؛ تُراقَب عبر `traces/TRACE_TABLE.csv`.
+- **Parity (`G-PARITY≥0.90`)**: تكافؤ بين واجهات الـFE وBE لسطوح DSH، مع هدف 0.95–1.0؛ تُراقَب عبر `dist/dsh/PARITY.csv` وحرس `enforce_dsh_hard_gates.py`.
+- **No Secrets (`G-NO-SECRETS`)**: يمنع الأسرار في الكود أو الكتالوج؛ التحقق يتم عبر سكربت حراس الأسرار (gitleaks أو بديله) في CI.
+- **RBAC/ABAC (`G-BAR-RBAC/ABAC`)**: جميع المسارات الحساسة محمية بحراس RBAC/ABAC على مستوى `JwtAuthGuard`, `RbacGuard`, و`AbacGuard`.
+- **Accessibility (`G-BAR-A11Y`)**: واجهات DSH الأساسية يجب أن تحقق معايير WCAG AA؛ تقارير A11y ترفق في حزمة الحراس.
+- **Performance (`G-BAR-PERF`)**: استعلامات الكتالوج والبحث تستهدف p75 ≤150ms, p95 ≤600ms؛ تُراقَب عبر نظام المراقبة وتُفحص في تقارير الأداء قبل GO.
+- **Rate Limits (`G-RATE-LIMIT`)**: معدلات الإرسال (مثل تذكيرات الشركاء) تضبط عبر متغيرات مثل `VAR_NOTIF_PARTNER_RATE_PER_15MIN`، وتُراقَب لضمان عدم تجاوز حدود المنصة.
+
+**See**: `dashboards/guards/hard_gates.yml`, `dist/dsh/DSH_GUARDS_REPORT.md`, `dist/dsh/PARITY.csv`, و`traces/TRACE_TABLE.csv` لتفاصيل الامتثال الفعلية.
 
 ### 5.1 Guards Implementation Map
 
@@ -454,7 +477,7 @@ The DSH Categories system (`DshCategoryEntity`) provides:
   - Availability can be limited via `available_regions` and `available_cities` on `DshCategoryEntity`.
 - **Featured Categories**: Categories can be marked as featured for prominent display
 - **Sort Order**: Customizable display ordering
-- **Status Management**: Categories support statuses (ACTIVE, INACTIVE, ARCHIVED)  
+- **Status Management**: Categories support statuses (ACTIVE, INACTIVE, ARCHIVED)
   - `ACTIVE`: Visible in all user-facing surfaces and search (subject to scope and runtime vars)  
   - `INACTIVE`: Hidden from end-users; visible only to Ops/Admin tools  
   - `ARCHIVED`: Fully hidden from all user-facing surfaces and search; retained for audit/history only
@@ -512,7 +535,8 @@ Geo-scoped behavior for categories follows a precedence model when resolving ava
 
 - All financial transactions are handled through the WLT service with **Wallet=Ledger constraint**
 - Ledger entries only; no direct bank payouts
-- Payment processing follows DSH patterns but without customer-facing payment collection
+- Payment processing follows DSH patterns but **without customer-facing payment collection or incentives layers** (no subscriptions, automatic discounts, coupons, rewards applied to `dsh_quick_task` in v2.2)
+- Thwani requests are **excluded** from DSH service fees and marketing incentives in v2.2; أي تغيير يتطلب قرار حوكمي مستقل وتعديل في `dsh_incentives.json` وWLT
 - See `docs/MIGRATION_SND_TO_DSH_THWANI.md` for migration details
 
 #### 7.5.3 DSH Category Integration
@@ -549,6 +573,195 @@ Geo-scoped behavior for categories follows a precedence model when resolving ava
 **Service Code**: `SRV-DSH-02` (Thwani submodule)
 
 **Migration Reference**: See `docs/MIGRATION_SND_TO_DSH_THWANI.md` for complete migration plan and architecture details.
+
+## 7.6 Shein Requests (External Shopping without API Integration)
+
+### 7.6.1 Overview
+
+**Shein Requests** is a DSH category (`dsh_shein`) that enables customers to request products from external websites (primarily Shein) without direct API integration. The entire flow is **manual and operations-driven**, with Bthwani acting as the merchant of record locally.
+
+**Key Characteristics**:
+- **No API Integration**: All product information, pricing, and purchase are handled manually by operations team
+- **Bthwani as Merchant**: Bthwani purchases products from Shein using its own account and resells to customers
+- **Manual Workflow**: Operations team reviews requests, contacts customers for confirmation, purchases products, tracks international shipping, and converts to regular DSH orders upon arrival
+- **Full DSH/WLT Governance**: All DSH guards (Idempotency, Ledger, Step-Up, Privacy) apply to Shein requests
+
+### 7.6.2 User Journey (APP-USER)
+
+**1. Create Request**:
+- User navigates to DSH → `Shein` category
+- Enters:
+  - **Product URL** (required, validated against `VAR_SHEIN_ALLOWED_DOMAINS`)
+  - **Quantity** (required)
+  - **Variant Info** (optional: size, color, notes)
+- Request is created with status `pending_ops_review`
+- User receives reference number and message: "We will contact you to confirm pricing and details before completing the order."
+
+**2. Request Status Tracking**:
+- User sees request in "My Orders" → "Shein Requests" section
+- Statuses:
+  - `pending_ops_review` - Under review by operations
+  - `awaiting_customer_confirmation` - Operations contacted customer, waiting for confirmation
+  - `confirmed_waiting_purchase` - Customer confirmed, operations will purchase
+  - `purchased_from_shein` - Product purchased from Shein
+  - `in_international_transit` - International shipping in progress
+  - `arrived_local_hub` - Arrived at Bthwani warehouse/hub
+  - `converted_to_dsh_order` - Converted to regular DSH order for last-mile delivery
+  - `delivered` - Completed
+  - `canceled_by_user_before_purchase` / `rejected_by_ops` / `canceled_supplier_issue` - Cancelled states
+
+**3. Customer Confirmation**:
+- Operations team contacts customer via phone
+- Confirms: product details (size/color), estimated total price, estimated lead time, payment method, return/cancellation policy
+- Customer confirms via app (`PATCH /api/dls/shein/requests/:id/confirm`) or rejects (`PATCH /api/dls/shein/requests/:id/cancel`)
+
+### 7.6.3 Operations Workflow (DASH-OPS)
+
+**1. Review Request** (`pending_ops_review`):
+- Operations dashboard shows list of pending requests
+- Operations staff:
+  - Opens product URL in browser
+  - Verifies product, size, color, price (foreign currency)
+  - Estimates shipping and customs costs
+  - Calculates total in YER (product + shipping + customs + service margin)
+  - Enters estimates into system (`updateOpsEstimates`)
+
+**2. Contact Customer**:
+- Status changes to `awaiting_customer_confirmation`
+- Operations calls customer to confirm details
+- If customer agrees → status → `confirmed_waiting_purchase`
+- If customer rejects → status → `canceled_by_user_before_purchase`
+
+**3. Purchase from Shein**:
+- Operations staff uses Bthwani's Shein account to place order
+- Records:
+  - `purchase_reference` (Shein order number)
+  - `intl_tracking_number` (international tracking)
+  - `actual_paid_amount_foreign` (in WLT/Finance with FX conversion)
+- Status → `purchased_from_shein`
+
+**4. Track International Shipping**:
+- Status → `in_international_transit`
+- Operations tracks using `intl_tracking_number`
+
+**5. Convert to DSH Order**:
+- When shipment arrives at local hub → status → `arrived_local_hub`
+- System automatically creates regular DSH order:
+  - `order_type = shein_last_mile`
+  - `pricing.delivery_fee` calculated via standard DSH pricing (distance/zone)
+  - Payment method:
+    - If customer paid full amount upfront → delivery fee only (or 0 if waived)
+    - If deposit was paid → remaining amount as COD
+  - Status → `converted_to_dsh_order`
+- Last-mile delivery follows standard DSH flow (Captain assignment, PoD, etc.)
+
+### 7.6.4 Data Model
+
+**Entity**: `SheinRequestEntity` (`shein_requests` table)
+
+**Key Fields**:
+- `id` (UUID)
+- `user_id` (UUID)
+- `region`, `city`, `address_snapshot` (JSONB)
+- `shein_product_url` (varchar 500)
+- `requested_qty` (integer, default 1)
+- `variant_info` (JSONB: size, color, notes)
+- `ops_estimated_price_yer` (integer, nullable)
+- `ops_estimated_shipping_yer` (integer, nullable)
+- `ops_service_fee_yer` (integer, nullable)
+- `ops_total_estimated_yer` (integer, nullable)
+- `confirmed_by_user` (boolean, default false)
+- `confirmed_at` (timestamp, nullable)
+- `purchase_reference` (varchar 255, nullable)
+- `intl_tracking_number` (varchar 255, nullable)
+- `dsh_order_id` (varchar 255, nullable) - Links to converted DSH order
+- `status` (enum: `SheinRequestStatus`)
+- `idempotency_key` (varchar 255, nullable)
+- `ops_notes` (varchar 500, nullable)
+- `created_at`, `updated_at` (timestamps)
+
+**Indexes**:
+- `user_id`, `status` (composite)
+- `status` (for ops dashboard queries)
+- `idempotency_key` (unique, for duplicate prevention)
+
+### 7.6.5 Pricing & Payment Policy
+
+**Pricing Components**:
+- `ops_estimated_price_yer` = (Product price + International shipping + Estimated customs) × FX rate
+- `ops_service_fee_yer` = max(`VAR_SHEIN_MARGIN_PCT` × product_total, `VAR_SHEIN_MIN_SERVICE_FEE_YER`)
+- `ops_total_estimated_yer` = `ops_estimated_price_yer` + `ops_estimated_shipping_yer` + `ops_service_fee_yer`
+
+**Payment Options** (controlled via `VAR_SHEIN_DEPOSIT_PCT` and `VAR_SHEIN_ALLOW_COD_REMAINDER`):
+- **Conservative (Lower Risk)**: Customer pays 100% upfront (Wallet or external transfer), delivery fee collected separately at last-mile
+- **Flexible**: Customer pays deposit (`VAR_SHEIN_DEPOSIT_PCT`%, default 50%), remainder as COD at delivery
+
+**Important**: All payments flow through WLT (Wallet = Ledger). External purchases from Shein are recorded as costs in Bthwani's ledger, matched by customer revenue upon collection.
+
+### 7.6.6 Runtime Variables
+
+All Shein-related configuration is managed via runtime variables:
+
+- `VAR_SHEIN_ENABLED` (DSH, default: `false`) — Master enable/disable flag
+- `VAR_SHEIN_MIN_ORDER_VALUE_YER` (DSH, default: `5000`) — Minimum order value
+- `VAR_SHEIN_MAX_ORDER_VALUE_YER` (DSH, default: `500000`) — Maximum order value (requires Step-Up)
+- `VAR_SHEIN_MARGIN_PCT` (DSH, default: `10`) — Service margin percentage
+- `VAR_SHEIN_MIN_SERVICE_FEE_YER` (DSH, default: `2000`) — Minimum service fee
+- `VAR_SHEIN_DEPOSIT_PCT` (DSH, default: `50`) — Required deposit percentage
+- `VAR_SHEIN_ALLOW_COD_REMAINDER` (DSH, default: `true`) — Allow COD for remainder
+- `VAR_SHEIN_MAX_ACTIVE_REQUESTS_PER_USER` (DSH, default: `5`) — Rate limit per user
+- `VAR_SHEIN_ALLOWED_DOMAINS` (DSH, default: `["shein.com", "m.shein.com"]`) — Allowed product URL domains
+- `VAR_SHEIN_DEFAULT_LEAD_TIME_DAYS` (DSH, default: `21`) — Estimated delivery time (days)
+
+**Governance**: Changes to Shein VARs require Step-Up approval and are logged in `audit_logs`.
+
+### 7.6.7 Guards & Compliance
+
+**G-IDEMPOTENCY**:
+- All request creation and status updates use `Idempotency-Key` headers
+- Duplicate requests within TTL window are rejected
+
+**G-RATE-LIMIT**:
+- `VAR_SHEIN_MAX_ACTIVE_REQUESTS_PER_USER` limits concurrent requests per user
+- Prevents abuse (spam requests)
+
+**G-LEDGER-INVARIANTS**:
+- All Shein purchases are recorded as costs in Bthwani's ledger
+- Customer payments are recorded as revenue
+- Conversion to DSH order maintains ledger consistency
+
+**G-STEPUP-GUARD**:
+- Large orders (≥ `VAR_SHEIN_MAX_ORDER_VALUE_YER`) require Step-Up approval
+- Operations staff must use Step-Up for large purchases
+
+**G-PRIVACY**:
+- No sensitive data (Shein account credentials) stored in logs
+- Customer PII masked in audit logs
+- Product URLs validated but not logged in full detail
+
+**G-TRACE & G-PARITY**:
+- All Shein request endpoints documented in OpenAPI
+- Traced to frontend screens in `TRACE_TABLE.csv`
+- Parity compliance maintained
+
+### 7.6.8 API Endpoints
+
+**User Endpoints** (`/api/dls/shein/requests`):
+- `POST /` - Create Shein request
+- `GET /` - List user requests (with cursor pagination, status filter)
+- `GET /:request_id` - Get request details
+- `PATCH /:request_id/confirm` - Confirm request after operations contact
+- `PATCH /:request_id/cancel` - Cancel request (before purchase)
+
+**Operations Endpoints** (internal, not exposed to users):
+- `PATCH /:request_id/ops/estimates` - Update pricing estimates
+- `PATCH /:request_id/ops/purchase` - Record purchase details
+- `PATCH /:request_id/ops/status` - Update status (transit, arrived, etc.)
+- `POST /:request_id/ops/convert-to-dsh` - Convert to DSH order
+
+**Service Code**: `SRV-DSH-01` (DSH category)
+
+**Note**: Shein requests are **excluded from DSH incentives/rewards/coupons** in v2.2, similar to Thwani. This is a manual, operations-driven service without promotional features.
 
 ## 8. Unified Search Integration
 
@@ -620,15 +833,15 @@ Compliance with these SLOs is enforced via platform-wide performance and accessi
 DSH categories are ranked using the Smart Engine:
 
 **Default Ranking Factors** (illustrative defaults from `SmartEngineService`):
-- User favorites (+100 points)
-- Recent usage (+50 points)
+  - User favorites (+100 points)
+  - Recent usage (+50 points)
 - Tags:
   - `TRENDING` +30
   - `NEW` +20
   - `SEASONAL` +15
   - `HIGH_VALUE` +25
-- Location (region/city popularity)
-- Featured status
+  - Location (region/city popularity)
+  - Featured status
 
 **Configuration & Governance**:
 - The above weights are **defaults only**; actual production weights are maintained in the central Smart Engine configuration (e.g., ranking config service) and can be adjusted by data/ML teams.
@@ -729,8 +942,103 @@ DSH integrates fully with the **WLT (Wallet & Ledger)** service for all financia
 - Partner settlements include commission splits based on `VAR_DSH_SUB_PARTNER_PRO_COMMISSION_PCT`
 - Captain settlements include delivery fee shares based on captain level (Bronze/Silver/Gold/Elite)
 - All settlements require dual-sign approval in WLT
+- Small-value settlements: مبالغ الشركاء التي تقل عن `VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN` (افتراضي 10,000 YER) يمكن تسويتها في أي وقت، مع تحمّل الشريك رسوم الإيداع من رصيده، وتُعرض له ملاحظة واضحة في واجهة التسوية توضح ذلك.
+- Large settlements: مبالغ الشركاء التي تساوي أو تتجاوز `VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN` يمكن أيضًا طلب تسويتها في أي وقت (On‑Demand)، لكن تُعامل كدفعات عالية القيمة تتطلب مسار موافقات مشدد (Dual‑Sign + Step‑Up)، مع تحمّل المنصة رسوم الإيداع كجزء من التسويات الدورية/الكبرى.
 
 **See**: `docs/explainar/services/srv-wlt.md` for detailed WLT documentation.
+
+### 11.3 Captain CoD Flow (Wallet = Ledger)
+
+من منظور الكابتن، CoD (Cash on Delivery) يعني أن أي مبلغ يستلمه نقدًا من العميل يصبح **ذمّة** عليه لصالح المنصة/الشريك حتى تتم التسوية. النظام يترجم هذا إلى قيود Ledger واضحة:
+
+- **عند استلام الكاش**:
+  - يزداد رصيد CoD على الكابتن (liability) في WLT.
+  - تسجَّل ذمة على المنصة/الشريك لصالح التاجر بقيمة الفاتورة ضمن دورة التسويات.
+
+#### 11.3.1 Pre-Assignment Checks
+
+قبل إسناد طلب CoD لكابتن معيّن، يقوم النظام بفحص:
+
+- إجمالي CoD الحالي على الكابتن (طلبات CoD المفتوحة وغير المسوّاة).
+- مقارنة هذا الإجمالي مع:
+  - `VAR_RIDER_COD_CAP` — الحد الأقصى المسموح به لمجموع CoD لكل كابتن.
+  - `VAR_COD_COVERAGE_RATIO` — نسبة تغطية بين حجم طلبات CoD والقدرة المالية الحالية (float/credit).
+  - `VAR_COD_FLOAT_MIN` — الحد الأدنى للـfloat المطلوب للكابتن لقبول طلبات CoD.
+
+إذا تجاوز الكابتن هذه الحدود:
+
+- يتم إيقاف أو تقليل إسناد طلبات CoD له.
+- يفضَّل إسناد طلبات مدفوعة مسبقًا أو تعليق الإسناد حتى يقوم بتسوية CoD الحالي.
+
+#### 11.3.2 Delivery & Confirmation
+
+- واجهة الكابتن (APP-CAPTAIN) تعرض بوضوح:
+  - طريقة الدفع: **CoD – نقدًا عند الاستلام**.
+  - المبلغ المطلوب تحصيله من العميل.
+- عند الضغط على "تم التسليم (CoD)":
+  - يتحوّل الطلب إلى حالة Paid via CoD في النظام.
+  - يضاف المبلغ إلى رصيد CoD على الكابتن في Ledger (liability).
+  - لا يتم تحويل الأموال فورًا للتاجر؛ تبقى كمبالغ محجوزة لحين التسوية البنكية/النقدية.
+
+#### 11.3.3 Reconciliation & Risk Management
+
+- في نهاية اليوم أو حسب السياسة:
+  - يقوم الكابتن بتسليم الكاش لنقطة التجميع/الحساب البنكي.
+  - شاشات التسوية (DASH-FIN/DASH-OPS) تعرض إجمالي CoD المستلم، المسلَّم، والمتبقي على كل كابتن.
+- عند تسجيل التسوية:
+  - يتم خصم رصيد CoD على الكابتن في WLT.
+  - تُضاف مستحقات التاجر/الشريك ضمن دفعات التسوية حسب جداول WLT وسياسات `VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN`، `VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX`.
+
+**Edge Cases**:
+
+- فشل التسليم (العميل غير موجود/رفض): لا يُسجَّل CoD على الكابتن لأن الكاش لم يُستلم فعليًا؛ فقط تُسجَّل محاولة فاشلة ضمن سياسة المحاولات.
+- إلغاء بعد خروج الكابتن: سياسات التعويض (رسوم الإلغاء/المصاريف) تُدار عبر تسعير DSH والحوافز، ولا تُحتسب كـCoD على الكابتن إلا إذا استلم الكاش.
+- فروقات بسيطة في المبلغ: تُدار عبر حقول فرق بسيط في التسوية وضمن حدود محددة حوكميًا؛ حالات الانحراف الكبيرة تُراجع من فريق المخاطر.
+
+### 11.4 Internal Wallet Transfers (On-Platform Ledger Only)
+
+محفظة بثواني (`WLT`) هي **دفتر ذمم داخلي** وليست محفظة بنكية رسمية. يمكن للمنصة دعم تحويلات داخلية بين أطراف النظام (مستخدم، شريك، كابتن، منصة) بشرط أن تبقى جميع الحركات داخل Ledger، وأن تمر عبر حوكمة واضحة وحراس مالية.
+
+#### 11.4.1 Supported Internal Transfer Types
+
+- User → User (اختياري): هدايا/تحويل رصيد بين المستخدمين (P2P) عند التفعيل. **غير مفعَّل في إصدار SRV-DSH-01 v2.2**؛ المتغير `VAR_WLT_P2P_TRANSFERS_ENABLED` يجب أن يبقى `false`.
+- User → Captain: إكراميات (Tips) أو “فكة إلكترونية” مرتبطة بطلب CoD.
+- User → Partner: دفعات مسبقة أو رصيد ولاء للشريك.
+- Partner → User: تعويضات/استرداد رصيد (In-wallet refunds).
+- Platform → User/Partner/Captain: حوافز، مكافآت، حملات.
+
+كل هذه التحويلات:
+
+- لا تمثل تحويلات بنكية مباشرة.
+- تُسجَّل كـقيود Ledger داخلية، مع تسويات بنكية مجمعة لاحقًا عبر WLT.
+
+#### 11.4.2 Change via Wallet (No Cash Change)
+
+سيناريو مدعوم في CoD:
+
+- إجمالي الفاتورة: 3,500 YER.
+- العميل يدفع 4,000 نقدًا.
+- الكابتن لا يملك فكة ورقية، ويوافق العميل على استلام الفرق في محفظته داخل بثواني.
+
+التدفق:
+
+1. يُسجَّل CoD للطلب بقيمة 3,500 في Ledger (كاش مع الكابتن + حق للشريك/المنصة).
+2. يُنشئ النظام عملية تحويل داخلية: من محفظة الكابتن إلى محفظة العميل بمبلغ 500 (Tagged كـ `wallet_change=true`).
+3. تُغلق “ذمة الفكة” على النظام بحيث:
+   - صافي أثر محفظة الكابتن = 0 (استبدل 500 رصيد بـ 500 كاش).
+   - محفظة العميل تزيد 500 كـرصيد قابل للاستخدام.
+
+- الحوكمة:
+
+- تفعيل السيناريو يتم عبر `VAR_DSH_WALLET_CHANGE_ENABLED` (default: `false`) ويقتصر في v2.2 على فكة الطلبات المرتبطة بـDSH CoD فقط.
+- السماح مشروط بموافقة صريحة من العميل في التطبيق.
+- سقف للفكة لكل طلب عبر `VAR_DSH_WALLET_CHANGE_MAX_PER_ORDER_YER`.
+- سقف يومي/شهري للكباتن عبر `VAR_RIDER_MAX_WALLET_CHANGE_PER_DAY_YER`.
+- جميع العمليات تمر عبر حراس:
+  - `G-LEDGER-INVARIANTS` (قيود مزدوجة واضحة).
+  - `G-IDEMPOTENCY` (Idempotency-Key لكل عملية تحويل).
+  - `G-TRACE` (تتبع عمليات `wallet_change`).
+  - اختياريًا `G-STEPUP-GUARD` عند تجاوز حدود معينة.
 
 ## 12. Unified Search Integration
 
@@ -795,7 +1103,16 @@ DSH Search Adapter follows the **same unified ranking engine** and rules as KNZ 
   - `VAR_UI_BANNER_DSH_ENABLED` — Enable DSH banners.
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
-### 13.1 Partner Reminder Automation (T+4m)
+### 13.1 Runtime Control Plane
+
+- جميع مفاتيح Runtime VARs تُدار عبر **لوحة تحكم تشغيلية** (Control Plane) وليس مباشرة من خلال تعديلات على الملفات.
+- أي تعديل على المتغيرات الحساسة (مثل خصومات الحوافز، حدود COD، أولوية قنوات الإشعار) يتطلب:
+  - طلب تغيير (Change Request) مع وصف واضح للأثر.
+  - موافقة مزدوجة (Step‑Up) من مالكي المجال (منتج + تقنية/مالية).
+  - تسجيل التغيير في `var_change_log` مع `old_value`, `new_value`, `changed_by`, `changed_at`.
+- قيم المتغيرات تُفسَّر مع الـscope عبر طبقة Runtime Config (Global/Service/City/Zone)، وليس عبر أعمدة إضافية في `RUNTIME_VARS_CATALOG.csv`، لضمان مرونة أعلى وعدم كسر الأدوات الحالية.
+
+### 13.2 Partner Reminder Automation (T+4m)
 
 - **Activation conditions**: DSH/Thwani orders only (not SND) with `state ∈ {NEW, PENDING_PARTNER_ACCEPT}` on channels `partner_delivery` أو `pickup`, مع عدم وجود إجراء قبول/رفض مسجل. يتم جدولة المؤقت لحظة الإسناد (`T+4` دقائق SLA).
 - **Pre-send checks (at T+4m)**: atomic verification that the order is still pending, store is available, reminder not sent within the dedup window, quiet hours (if enabled) allow it, and governance guards (rate limits, allowlists, privacy masking, audit immutability) all pass.
@@ -947,6 +1264,9 @@ DSH Search Adapter follows the **same unified ranking engine** and rules as KNZ 
 **Governance & Constraints**:
 - كسب النقاط يتم فقط بعد إكمال الطلب (`status=completed`)؛ الاسترداد يُلغى تلقائيًا عند عمليات الاسترداد/الإلغاء (revocation on refund).
 - عمليات الاسترداد الكبيرة أو الجماعية (mass redeem) تتطلب موافقة Step-Up، وتُسجَّل في `rewards_audit_log` مع ربطها بقيد Ledger لكل عملية.
+- عتبات Mass Redeem تُضبط عبر متغيرات Runtime:
+  - `VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER` — عتبة مبلغ الاسترداد الواحدة التي تستلزم Step-Up (مثال: أي استرداد نقاط ينتج خصم ≥ 20,000 YER).
+  - `VAR_DSH_REWARDS_MASS_REDEEM_DAILY_LIMIT_YER` — الحد الأقصى لإجمالي خصومات الاسترداد اليومية لكل مستخدم قبل فرض مراجعة إضافية/إشعار مخاطر.
 
 - **Profiles**:
   - _User plans_ (`sub_user_pro_monthly`, `sub_user_family_yearly`) define delivery-fee discounts, free-delivery quotas, support priority, and rewards multipliers.
@@ -962,7 +1282,7 @@ DSH Search Adapter follows the **same unified ranking engine** and rules as KNZ 
 - **Runtime levers**: every subscription/discount/coupon/reward artifact maps to VAR\_\* keys recorded in `runtime/RUNTIME_VARS_CATALOG.csv`, enabling control-plane toggles (e.g., `VAR_DSH_COUPONS_ENABLED`, `VAR_DSH_DISC_SUPERMARKET_WEEKEND_PCT`, `VAR_DSH_REWARDS_MAX_DISCOUNT_PCT_PER_ORDER`).
 - **Execution**:
   - `DshOrdersService` now calls the incentives engine before persisting orders, storing adjustment line items, coupon/subscription metadata, guardrail hits, and points redeemed in `order.pricing`.
-  - Wallet authorizations use the post-incentive total, ensuring ledger parity with invoice breakdown (basket, delivery, subscription discount, auto discount, coupon, rewards, guardrail rollbacks).  
+  - Wallet authorizations use the post-incentive total, ensuring ledger parity with invoice breakdown (basket, delivery, subscription discount, auto discount, coupon, rewards, guardrail rollbacks).
     - كل نوع حافز ينتج عنه خط Ledger مستقل (line item) مع حقل `funding_source` (منصة/شريك/طرف ثالث) لتسهيل التسويات ومراقبة G‑LEDGER‑INVARIANTS.
 
 ### 15.4 Stacking Policy & Captain Order Limits
@@ -1114,7 +1434,25 @@ npm run seed:dsh-categories
 - `dist/dsh/DSH_GUARDS_REPORT.md` — Guard status report
 - `dashboards/guards/hard_gates.yml` — Guard thresholds and enforcement rules
 
-## 18. References & Review
+## 18. Guard Compliance Snapshot
+
+| Guard | Description | Scope | Evidence | Notes |
+|-------|-------------|-------|----------|-------|
+| `G-IDEMPOTENCY` | Idempotent handling of state-changing operations | Global/DSH | `IdempotencyGuard`, `DSH_GUARDS_REPORT.md` | Uses `VAR_IDEMPOTENCY_TTL_HOURS` and central key store |
+| `G-LEDGER-INVARIANTS` | Ledger invariants for all monetary movements via WLT | Global/WLT/DSH | `srv-wlt.md`, WLT ledger reports | Applied to all DSH orders via WLT integration |
+| `G-WEBHOOK-HMAC≤300s` | HMAC with replay window ≤300s | Global | Webhook configs, `VAR_WEBHOOK_REPLAY_WINDOW_SEC` | Requires nonce/timestamp and replay checks |
+| `G-PRIVACY-EXPORT` | Privacy masking and export controls | Global/DSH | Chat/PoD masking code, `VAR_POD_RETENTION_DAYS` | Includes chat + PoD masking policies |
+| `G-TRACE=1.0` | Full traceability between screens and operations | DSH | `traces/TRACE_TABLE.csv` | Target: 1.0 trace coverage for DSH |
+| `G-PARITY≥0.90` | FE/BE parity for DSH surfaces | DSH | `dist/dsh/PARITY.csv` | Enforced via `enforce_dsh_hard_gates.py` |
+| `G-NO-SECRETS` | No secrets in code/config | Global | Secrets guard script (CI) | Covers repo scans (gitleaks/بدائلها) |
+| `G-BAR-A11Y` | Accessibility bar for primary flows | DSH | A11y reports (Lighthouse/axe) | Primary flows must meet WCAG AA |
+| `G-BAR-PERF` | Performance bar (p75/p95) | DSH | Metrics dashboards | Catalog/search APIs target p75 ≤150ms, p95 ≤600ms |
+| `G-BAR-RBAC/ABAC` | RBAC/ABAC enforcement | DSH | `JwtAuthGuard`, `RbacGuard`, `AbacGuard` | All sensitive routes guarded by roles/permissions |
+| `G-RATE-LIMIT` | Rate limiting for notifications and APIs | Global/DSH | Rate-limit configs, `VAR_NOTIF_PARTNER_RATE_PER_15MIN` | Prevents spam and abuse |
+
+> الحالة الدقيقة لكل حارس (PASS/WARN/FAIL) تُستمد من آخر تقرير في `dist/dsh/DSH_GUARDS_REPORT.md` وتقارير المراقبة؛ هذا الجدول يلخص نطاق الحراس وأدلة الامتثال المتوقعة.
+
+## 19. References & Review
 
 - **Sources**: `oas/services/dsh/openapi.yaml`, `apps/**/SCREENS_CATALOG.csv`, `dashboards/**/SCREENS_CATALOG.csv`, `registry/SSOT_INDEX.json`, `runtime/RUNTIME_VARS_CATALOG.csv`.
 - **Database**: DSH entities and migrations in `services/srv-dsh/src/infrastructure/entities/` and `migrations/`.

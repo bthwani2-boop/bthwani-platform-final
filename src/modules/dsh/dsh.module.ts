@@ -5,12 +5,14 @@ import {
   OrderChatMessageEntity,
   OrderNoteEntity,
   DshCategoryEntity,
+  SheinRequestEntity,
 } from '../../../services/srv-dsh/src/infrastructure/entities';
 import {
   OrderRepository,
   OrderChatMessageRepository,
   OrderNoteRepository,
   DshCategoryRepository,
+  SheinRequestRepository,
 } from '../../../services/srv-dsh/src/infrastructure/repositories';
 import {
   DshOrdersService,
@@ -21,6 +23,7 @@ import {
   DshOrderChatService,
   DshOrderNotesService,
   DshCategoryService,
+  SheinRequestService,
 } from '../../../services/srv-dsh/src/application/services';
 import {
   DshOrdersController,
@@ -30,6 +33,7 @@ import {
   DshOrderChatController,
   DshOrderNotesController,
   DshCategoriesController,
+  SheinRequestController,
 } from '../../../services/srv-dsh/src/interfaces/controllers';
 import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/thwani.module';
 
@@ -40,6 +44,7 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
       OrderChatMessageEntity,
       OrderNoteEntity,
       DshCategoryEntity,
+      SheinRequestEntity,
     ]),
     ThwaniModule,
   ],
@@ -51,6 +56,7 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
     DshOrderChatController,
     DshOrderNotesController,
     DshCategoriesController,
+    SheinRequestController,
   ],
   providers: [
     DshOrdersService,
@@ -61,10 +67,12 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
     DshOrderChatService,
     DshOrderNotesService,
     DshCategoryService,
+    SheinRequestService,
     OrderRepository,
     OrderChatMessageRepository,
     OrderNoteRepository,
     DshCategoryRepository,
+    SheinRequestRepository,
   ],
   exports: [
     DshOrdersService,
@@ -75,10 +83,12 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
     DshOrderChatService,
     DshOrderNotesService,
     DshCategoryService,
+    SheinRequestService,
     OrderRepository,
     OrderChatMessageRepository,
     OrderNoteRepository,
     DshCategoryRepository,
+    SheinRequestRepository,
   ],
 })
 export class DshModule {}
