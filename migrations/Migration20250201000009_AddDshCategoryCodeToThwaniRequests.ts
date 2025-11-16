@@ -1,5 +1,12 @@
 import { Migration } from '@mikro-orm/migrations';
 
+/**
+ * Migration20250201000009_AddDshCategoryCodeToThwaniRequests
+ *
+ * Idempotent migration that links Thwani requests to DSH category `dsh_quick_task`.
+ * Part of the SRV-SND → SRV-DSH Thwani migration plan and should be executed
+ * in the same rollout as Thwani activation, via CI/CD with dual-step approval.
+ */
 export class Migration20250201000009_AddDshCategoryCodeToThwaniRequests extends Migration {
   async up(): Promise<void> {
     this.addSql(`

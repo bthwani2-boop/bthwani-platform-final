@@ -72,17 +72,37 @@ def parse_guard_statuses(text: str) -> dict[str, str]:
 
 
 def check_guards() -> list[str]:
+    issues: list[str] = []
     if not GUARDS_REPORT_PATH.exists():
         return ["Guard report missing: dist/dsh/DSH_GUARDS_REPORT.md"]
     text = GUARDS_REPORT_PATH.read_text(encoding="utf-8")
     statuses = parse_guard_statuses(text)
     failing = {name: status for name, status in statuses.items() if "✅" not in status}
     if failing:
-        return [
+        issues.append(
             "Non-pass guard statuses detected: "
             + ", ".join(f"{name} -> {status}" for name, status in failing.items())
-        ]
-    return []
+        )
+    
+    # Check for expected global guards (even if not in report)
+    expected_guards = [
+        "G-IDEMPOTENCY",
+        "G-WEBHOOK-HMAC",
+        "G-LEDGER-INVARIANTS",
+        "G-PRIVACY-EXPORT",
+        "G-AUDIT-IMMUTABLE",
+        "G-RATE-LIMIT",
+        "G-PARITY",
+        "G-TRACE",
+    ]
+    missing_guards = [g for g in expected_guards if g not in statuses]
+    if missing_guards:
+        issues.append(
+            f"Expected guards not found in report: {', '.join(missing_guards)}. "
+            "These should be documented even if not explicitly checked."
+        )
+    
+    return issues
 
 
 def main() -> int:

@@ -1,5 +1,13 @@
 import { Migration } from '@mikro-orm/migrations';
 
+/**
+ * Migration20250201000008_CreateDshCategoriesTable
+ *
+ * Idempotent migration to create core DSH categories table.
+ * This migration is expected to be executed via the deployment pipeline only
+ * (not manually in production) and recorded in the DB migrations history
+ * under guard `G-DB-MIGRATIONS-IDEMPOTENT`.
+ */
 export class Migration20250201000008_CreateDshCategoriesTable extends Migration {
   async up(): Promise<void> {
     this.addSql(`

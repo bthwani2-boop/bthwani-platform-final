@@ -89,6 +89,8 @@ export class DshCategoryService {
     region?: string;
     city?: string;
     tags?: string[];
+    limit?: number;
+    offset?: number;
   }): Promise<DshCategoryEntity[]> {
     return this.categoryRepository.findActive(options);
   }
@@ -107,11 +109,17 @@ export class DshCategoryService {
     userId?: string;
     region?: string;
     city?: string;
+    tags?: string[];
+    limit?: number;
+    offset?: number;
     includeThwani?: boolean;
   }): Promise<DshCategoryEntity[]> {
     const categories = await this.findActive({
       region: options?.region,
       city: options?.city,
+      tags: options?.tags,
+      limit: options?.limit,
+      offset: options?.offset,
     });
 
     // Filter out Thwani if not requested

@@ -24,10 +24,40 @@ This guide captures the local workflow to keep the DSH specification and dataset
 
 Outputs a timestamped directory under uild/ plus an ARTIFACTS.zip with SHA-256 hashes for traceability.
 
-## 3. CI Wiring Checklist
+## 3. Master OpenAPI Integration
+
+**Important**: DSH OpenAPI specification (`oas/services/dsh/openapi.yaml`) is automatically merged into the **Master OpenAPI** contract (`oas/master/Master_OpenAPI.yaml`) during the build process.
+
+### 3.1 Master OpenAPI Build
+
+The master OpenAPI contract is built by `scripts/build-master-openapi.js`, which:
+- Reads `oas/master/Master_OpenAPI.yaml` and inspects the `x-built-from` list
+- Merges paths/components/tags from all service specifications (including DSH)
+- Validates consistency and rewrites the master file
+- Run with `npm run build:openapi` or `node scripts/build-master-openapi.js`
+
+### 3.2 CI/CD Integration
+
+**Final Approval**: All guard checks and validations must pass on the **Master OpenAPI** contract, not just the per-service spec. This ensures:
+- Cross-service consistency
+- No path conflicts
+- Unified tag management
+- Consistent error schemas
+
+**Workflow**:
+1. Generate/update `oas/services/dsh/openapi.yaml` (per-service pipeline)
+2. Run Spectral and openapi-diff on DSH spec
+3. Build Master OpenAPI: `npm run build:openapi`
+4. Run guards on Master OpenAPI (not just DSH spec)
+5. Final approval requires Master OpenAPI validation
+
+**See**: `scripts/build-master-openapi.js` for master contract build details.
+
+## 4. CI Wiring Checklist
 
 - [ ] Add the commands above to nightly/pre-merge pipelines so drift between CSVs and OAS is detected quickly.
 - [ ] Run Spectral and openapi-diff against the previous published spec to flag breaking changes before deploy.
+- [ ] **Build Master OpenAPI** and validate guards on master contract (not just per-service).
 - [ ] Publish uild/\*\*/BUILD_SUMMARY.json as an artifact to simplify release reviews.
 - [ ] Export curated CSVs to data/dsh/ within the repo; the commands assume that path.
 

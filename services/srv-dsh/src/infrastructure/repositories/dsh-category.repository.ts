@@ -79,6 +79,8 @@ export class DshCategoryRepository {
     region?: string;
     city?: string;
     tags?: string[];
+    limit?: number;
+    offset?: number;
   }): Promise<DshCategoryEntity[]> {
     return this.findAll({
       status: DshCategoryStatus.ACTIVE,

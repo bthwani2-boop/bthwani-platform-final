@@ -23,13 +23,26 @@ export class DshCategoriesController {
   async listCategories(
     @Query('region') region?: string,
     @Query('city') city?: string,
+    @Query('tags') tags?: string,
+    @Query('limit') limit?: number,
+    @Query('offset') offset?: number,
     @Query('include_thwani') includeThwani?: boolean,
     @CurrentUser() user?: JwtPayload,
   ) {
+    const parsedTags = tags
+      ? tags
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter((tag) => tag.length > 0)
+      : undefined;
+
     return this.categoryService.getCategoriesForUser({
       userId: user?.sub,
       region,
       city,
+      tags: parsedTags,
+      limit,
+      offset,
       includeThwani: includeThwani === true,
     });
   }

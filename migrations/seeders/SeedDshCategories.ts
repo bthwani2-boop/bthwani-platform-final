@@ -7,8 +7,15 @@ import {
 /**
  * Seed DSH Categories
  *
- * Creates default DSH categories including Thwani (dsh_quick_task)
- * This seeder is idempotent: it only creates categories that don't already exist.
+ * Creates default DSH categories including Thwani (dsh_quick_task).
+ *
+ * Idempotency:
+ * - This seeder is idempotent: it only creates categories that don't already exist.
+ *
+ * Governance:
+ * - Intended for initial environment bootstrap (dev/stage) or catalog rebuilds.
+ * - Should not be run directly in production without going through the deployment
+ *   pipeline and recording execution in deployment/audit logs.
  */
 export async function seedDshCategories(em: EntityManager): Promise<void> {
   const categories: Array<Partial<DshCategoryEntity>> = [

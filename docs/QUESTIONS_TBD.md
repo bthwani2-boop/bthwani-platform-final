@@ -1,6 +1,6 @@
 # النقاط المفتوحة غير المحسومة [TBD]
 
-**آخر تحديث**: 2025-02-01  
+**آخر تحديث**: 2025-02-15  
 **الحالة**: قيد المراجعة
 
 ---
@@ -164,14 +164,16 @@
 - [x] `scripts/guard_openapi.mjs` — فحص OpenAPI (تم إنشاؤه)
 - [x] `scripts/guard_secrets.mjs` — فحص الأسرار (تم إنشاؤه - basic check)
 - [x] `scripts/guard_routes_parity.mjs` — فحص Parity (تم إنشاؤه)
-- [ ] ربطها بـ `.github/workflows/gates.yml` (يحتاج إعداد CI/CD)
+- [x] ربطها بـ `.github/workflows/gates.yml` (تم الربط)
+  - `guard_openapi.mjs` و `guard_routes_parity.mjs` مربوطة بـ `gates_contracts`
+  - `guard_secrets.mjs` مربوطة بـ `guard_no_secrets`
 - [ ] سكربتات أخرى حسب الحاجة
 
 ### 7.2 GitHub Actions
 
-- [ ] ربط سكربتات الحُرّاس بـ `.github/workflows/gates.yml`
-- [ ] تفعيل جميع الحُرّاس العالمية
-- [ ] إعداد Release Gate
+- [x] ربط سكربتات الحُرّاس بـ `.github/workflows/gates.yml` (تم الربط)
+- [ ] تفعيل جميع الحُرّاس العالمية (قيد التنفيذ)
+- [x] إعداد Release Gate (موجود في gates.yml)
 
 ---
 
@@ -179,9 +181,10 @@
 
 ### 8.1 بناء Master OpenAPI
 
-- [ ] بناء `oas/master/Master_OpenAPI.yaml` من ملفات الخدمات
-- [ ] التأكد من Skeleton العام (info, tags, securitySchemes)
-- [ ] التأكد من أن المسارات (paths) تأتي من per-service
+- [x] بناء `oas/master/Master_OpenAPI.yaml` من ملفات الخدمات (موجود: `scripts/build-master-openapi.js`)
+- [x] التأكد من Skeleton العام (info, tags, securitySchemes) (موجود في build script)
+- [x] التأكد من أن المسارات (paths) تأتي من per-service (موجود في build script)
+- [x] ربط بـ CI/CD (موجود في `gates_contracts` كـ `check:openapi`)
 
 ### 8.2 Source Kit
 
