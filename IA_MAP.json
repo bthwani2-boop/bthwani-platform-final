@@ -1,0 +1,325 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2025-02-17T00:00:00.000Z",
+  "structure": {
+    "hubs": [
+      {
+        "hub_id": "HUB_ORDERS",
+        "name_ar": "الطلبات",
+        "name_en": "Orders",
+        "icon": "shopping-cart",
+        "tabs": [
+          {
+            "tab_id": "TAB_ORDERS_DSH",
+            "name_ar": "طلبات التوصيل",
+            "name_en": "Delivery Orders",
+            "service": "DSH",
+            "screens": [
+              "APP_USER_DSH_ORDERS",
+              "APP_USER_DSH_ORDER_DETAILS",
+              "APP_USER_DSH_ORDER_TRACKING",
+              "APP_USER_DSH_ORDER_RECEIPT"
+            ],
+            "sub_tabs": [
+              {
+                "sub_tab_id": "SUBTAB_ORDERS_ACTIVE",
+                "name_ar": "نشطة",
+                "name_en": "Active",
+                "screens": ["APP_USER_DSH_ORDERS"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_ORDERS_COMPLETED",
+                "name_ar": "مكتملة",
+                "name_en": "Completed",
+                "screens": ["APP_USER_DSH_ORDERS"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_ORDERS_CANCELLED",
+                "name_ar": "ملغاة",
+                "name_en": "Cancelled",
+                "screens": ["APP_USER_DSH_ORDERS"]
+              }
+            ]
+          },
+          {
+            "tab_id": "TAB_ORDERS_AMN",
+            "name_ar": "رحلات أماني",
+            "name_en": "AMN Trips",
+            "service": "AMN",
+            "screens": [
+              "APP_USER_AMN_RIDES",
+              "APP_USER_AMN_TRIP_DETAILS",
+              "APP_USER_AMN_TRIP_TRACKING"
+            ]
+          },
+          {
+            "tab_id": "TAB_ORDERS_ARB",
+            "name_ar": "حجوزات العربون",
+            "name_en": "Escrow Bookings",
+            "service": "ARB",
+            "screens": [
+              "APP_USER_ARB_BOOKINGS",
+              "APP_USER_ARB_BOOKING_DETAILS"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_SERVICES",
+        "name_ar": "الخدمات",
+        "name_en": "Services",
+        "icon": "services",
+        "tabs": [
+          {
+            "tab_id": "TAB_SERVICES_ESF",
+            "name_ar": "اسعِفني",
+            "name_en": "Blood Donation",
+            "service": "ESF",
+            "screens": [
+              "APP_USER_ESF_REQUEST",
+              "APP_USER_ESF_MATCHES",
+              "APP_USER_ESF_CHAT"
+            ]
+          },
+          {
+            "tab_id": "TAB_SERVICES_MRF",
+            "name_ar": "معروف",
+            "name_en": "Lost & Found",
+            "service": "MRF",
+            "screens": [
+              "APP_USER_MRF_REPORT_CREATE",
+              "APP_USER_MRF_REPORTS_LIST",
+              "APP_USER_MRF_MATCHES_LIST"
+            ]
+          },
+          {
+            "tab_id": "TAB_SERVICES_SND",
+            "name_ar": "خدمات فورية",
+            "name_en": "On-demand Services",
+            "service": "SND",
+            "screens": [
+              "APP_USER_SND_REQUEST",
+              "APP_USER_SND_TRACKING"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_MARKETPLACE",
+        "name_ar": "السوق",
+        "name_en": "Marketplace",
+        "icon": "store",
+        "tabs": [
+          {
+            "tab_id": "TAB_MARKETPLACE_KNZ",
+            "name_ar": "كنز",
+            "name_en": "KNZ Marketplace",
+            "service": "KNZ",
+            "screens": [
+              "APP_USER_KNZ_HOME",
+              "APP_USER_KNZ_CATEGORIES",
+              "APP_USER_KNZ_SEARCH",
+              "APP_USER_KNZ_LISTING_DETAILS",
+              "APP_USER_KNZ_CREATE_ORDER"
+            ],
+            "sub_tabs": [
+              {
+                "sub_tab_id": "SUBTAB_KNZ_BROWSE",
+                "name_ar": "تصفح",
+                "name_en": "Browse",
+                "screens": ["APP_USER_KNZ_HOME", "APP_USER_KNZ_CATEGORIES"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_KNZ_SEARCH",
+                "name_ar": "بحث",
+                "name_en": "Search",
+                "screens": ["APP_USER_KNZ_SEARCH"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_KNZ_MY_LISTINGS",
+                "name_ar": "قوائمي",
+                "name_en": "My Listings",
+                "screens": ["APP_USER_KNZ_MY_LISTINGS"]
+              }
+            ]
+          },
+          {
+            "tab_id": "TAB_MARKETPLACE_KWD",
+            "name_ar": "كادر",
+            "name_en": "Jobs",
+            "service": "KWD",
+            "screens": [
+              "APP_USER_KWD_SEARCH",
+              "APP_USER_KWD_DETAILS",
+              "APP_USER_KWD_CREATE"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_WALLET",
+        "name_ar": "المحفظة",
+        "name_en": "Wallet",
+        "icon": "wallet",
+        "service": "WLT",
+        "tabs": [
+          {
+            "tab_id": "TAB_WALLET_BALANCE",
+            "name_ar": "الرصيد",
+            "name_en": "Balance",
+            "screens": [
+              "APP_USER_WLT_WALLET",
+              "APP_USER_WLT_BALANCE"
+            ]
+          },
+          {
+            "tab_id": "TAB_WALLET_TRANSACTIONS",
+            "name_ar": "الحركات",
+            "name_en": "Transactions",
+            "screens": [
+              "APP_USER_WLT_TRANSACTIONS"
+            ]
+          },
+          {
+            "tab_id": "TAB_WALLET_PAYMENT_METHODS",
+            "name_ar": "طرق الدفع",
+            "name_en": "Payment Methods",
+            "screens": [
+              "APP_USER_WLT_PAYMENT_METHODS"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_PROFILE",
+        "name_ar": "الملف الشخصي",
+        "name_en": "Profile",
+        "icon": "user",
+        "tabs": [
+          {
+            "tab_id": "TAB_PROFILE_INFO",
+            "name_ar": "المعلومات",
+            "name_en": "Information",
+            "screens": [
+              "APP_USER_PROFILE",
+              "APP_USER_ADDRESSES"
+            ]
+          },
+          {
+            "tab_id": "TAB_PROFILE_SETTINGS",
+            "name_ar": "الإعدادات",
+            "name_en": "Settings",
+            "screens": [
+              "APP_USER_SETTINGS",
+              "APP_USER_NOTIFICATION_SETTINGS"
+            ]
+          },
+          {
+            "tab_id": "TAB_PROFILE_SUPPORT",
+            "name_ar": "الدعم",
+            "name_en": "Support",
+            "screens": [
+              "APP_USER_SUPPORT"
+            ]
+          }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "hub_id": "HUB_DASH_ADMIN",
+        "name_ar": "لوحة الإدارة",
+        "name_en": "Admin Dashboard",
+        "icon": "shield",
+        "tabs": [
+          {
+            "tab_id": "TAB_ADMIN_OVERVIEW",
+            "name_ar": "نظرة عامة",
+            "name_en": "Overview",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_SERVICES",
+            "name_ar": "الخدمات",
+            "name_en": "Services",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_USERS",
+            "name_ar": "المستخدمون",
+            "name_en": "Users",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_SECURITY",
+            "name_ar": "الأمان",
+            "name_en": "Security",
+            "screens": ["DASH_ADMIN_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_OPS",
+        "name_ar": "لوحة العمليات",
+        "name_en": "Operations Dashboard",
+        "icon": "operations",
+        "tabs": [
+          {
+            "tab_id": "TAB_OPS_DSH",
+            "name_ar": "التوصيل",
+            "name_en": "Delivery",
+            "service": "DSH",
+            "screens": [
+              "DASH_OPS_DSH_LIVE_ORDERS",
+              "DASH_OPS_DSH_DISPATCH_ASSIGN",
+              "DASH_OPS_DSH_DISPUTES"
+            ]
+          },
+          {
+            "tab_id": "TAB_OPS_AMN",
+            "name_ar": "أماني",
+            "name_en": "AMN",
+            "service": "AMN",
+            "screens": [
+              "ops.amn.trip_details",
+              "ops.amn.sos_events"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_FINANCE",
+        "name_ar": "لوحة المالية",
+        "name_en": "Finance Dashboard",
+        "icon": "dollar",
+        "service": "WLT",
+        "tabs": [
+          {
+            "tab_id": "TAB_FIN_OVERVIEW",
+            "name_ar": "نظرة عامة",
+            "name_en": "Overview",
+            "screens": ["DASH_FIN_*"]
+          },
+          {
+            "tab_id": "TAB_FIN_LEDGER",
+            "name_ar": "دفتر الأستاذ",
+            "name_en": "Ledger",
+            "screens": ["DASH_FIN_*"]
+          },
+          {
+            "tab_id": "TAB_FIN_SETTLEMENTS",
+            "name_ar": "التسويات",
+            "name_en": "Settlements",
+            "screens": ["DASH_FIN_*"]
+          }
+        ]
+      }
+    ]
+  },
+  "navigation_rules": {
+    "max_depth": 4,
+    "breadcrumbs_enabled": true,
+    "back_button_enabled": true
+  }
+}
+
