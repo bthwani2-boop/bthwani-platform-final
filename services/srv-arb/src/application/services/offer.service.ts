@@ -4,7 +4,7 @@ import { OfferEntity, OfferStatus, DepositPolicy } from '../entities/offer.entit
 import { CreateOfferDto } from '../dto/offers/create-offer.dto';
 import { UpdateOfferDto } from '../dto/offers/update-offer.dto';
 import { SearchOffersDto } from '../dto/offers/search-offers.dto';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ArbAuditLogger } from './audit-logger.service';
 import { Request } from 'express';
 

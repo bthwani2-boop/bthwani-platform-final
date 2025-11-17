@@ -4,7 +4,7 @@ import { BookingRepository } from '../../infrastructure/repositories/booking.rep
 import { BookingChatMessageRepository } from '../../infrastructure/repositories/booking-chat-message.repository';
 import { EscrowEngineService } from '../services/escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
 import { ConfigService } from '@nestjs/config';
 

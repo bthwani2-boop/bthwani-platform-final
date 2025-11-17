@@ -17,7 +17,7 @@ import { CreateAmendmentDto } from '../../interfaces/dto/amendments/create-amend
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { ArbAuditLogger } from './audit-logger.service';
 import { EscrowEngineService } from './escrow-engine.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { Request } from 'express';
 
 @Injectable()
@@ -149,9 +149,9 @@ export class BookingAmendmentService {
 
     if (createDto.type === AmendmentType.SCHEDULE_CHANGE && createDto.schedule_change) {
       amendment.schedule_change = {
-        old_slot: booking.slot,
         new_slot: createDto.schedule_change.new_slot,
-        reason: createDto.schedule_change.reason,
+        ...(booking.slot !== undefined && { old_slot: booking.slot }),
+        ...(createDto.schedule_change.reason !== undefined && { reason: createDto.schedule_change.reason }),
       };
     }
 

@@ -47,16 +47,26 @@ export class ArbAmendmentsController {
   @UseGuards(JwtAuthGuard)
   async listAmendments(
     @Param('booking_id') bookingId: string,
+    @CurrentUser() user: JwtPayload,
     @Query('status') status?: AmendmentStatus,
     @Query('cursor') cursor?: string,
     @Query('limit') limit?: number,
-    @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.amendmentService.getAmendments(bookingId, user.sub, {
-      status,
-      cursor,
-      limit: limit ? parseInt(limit.toString(), 10) : undefined,
-    });
+    const queryOptions: {
+      status?: AmendmentStatus;
+      cursor?: string;
+      limit?: number;
+    } = {};
+    if (status !== undefined) {
+      queryOptions.status = status;
+    }
+    if (cursor !== undefined) {
+      queryOptions.cursor = cursor;
+    }
+    if (limit !== undefined) {
+      queryOptions.limit = parseInt(limit.toString(), 10);
+    }
+    return this.amendmentService.getAmendments(bookingId, user.sub, queryOptions);
   }
 
   @Post(':amendment_id/accept')
