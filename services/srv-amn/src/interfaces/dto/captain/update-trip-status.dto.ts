@@ -3,11 +3,14 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export enum TripStatus {
   PENDING = 'PENDING',
-  ASSIGNED = 'ASSIGNED',
+  SEARCHING = 'SEARCHING',
+  ACCEPTED = 'ACCEPTED',
   ARRIVED = 'ARRIVED',
-  STARTED = 'STARTED',
+  ONBOARD = 'ONBOARD',
+  IN_TRIP = 'IN_TRIP',
   COMPLETED = 'COMPLETED',
   CANCELLED = 'CANCELLED',
+  DISPUTED = 'DISPUTED',
   SOS = 'SOS',
 }
 

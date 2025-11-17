@@ -27,6 +27,7 @@ export enum RhFactor {
 @Index({ properties: ['city', 'status', 'created_at'] })
 @Index({ properties: ['abo_type', 'rh_factor', 'status'] })
 @Index({ properties: ['idempotency_key'] })
+@Index({ properties: ['status', 'created_at'] })
 export class EsfRequestEntity {
   @PrimaryKey({ type: 'uuid' })
   id: string = randomUUID();

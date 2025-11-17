@@ -1,0 +1,196 @@
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+  RefreshControl,
+} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {useArbStore} from '../../store/arbStore';
+import {ArbBooking} from '../../types/arb';
+import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import {ErrorView} from '../../components/common/ErrorView';
+import {EmptyState} from '../../components/common/EmptyState';
+
+export const ArbBookingsScreen: React.FC = () => {
+  const navigation = useNavigation<any>();
+  const {bookings, bookingsLoading, bookingsError, fetchBookings} =
+    useArbStore();
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    fetchBookings();
+  }, [fetchBookings]);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchBookings();
+    setRefreshing(false);
+  };
+
+  const handleBookingPress = (booking: ArbBooking) => {
+    navigation.navigate('ArbBookingDetails', {bookingId: booking.id});
+  };
+
+  const getStatusText = (status: string): string => {
+    const statusMap: Record<string, string> = {
+      pending: 'قيد الانتظار',
+      confirmed: 'مؤكد',
+      in_progress: 'قيد التنفيذ',
+      completed: 'مكتمل',
+      cancelled: 'ملغى',
+      disputed: 'نزاع',
+    };
+    return statusMap[status] || status;
+  };
+
+  const renderBooking = ({item}: {item: ArbBooking}) => (
+    <TouchableOpacity
+      style={styles.bookingCard}
+      onPress={() => handleBookingPress(item)}>
+      <View style={styles.bookingInfo}>
+        <Text style={styles.bookingNumber}>
+          حجز #{item.bookingNumber}
+        </Text>
+        <Text style={styles.bookingTitle} numberOfLines={2}>
+          {item.offerTitleAr}
+        </Text>
+        <Text style={styles.bookingProvider}>
+          {item.providerNameAr}
+        </Text>
+        <View style={styles.bookingFooter}>
+          <Text style={styles.bookingPrice}>
+            {item.price.toFixed(2)} {item.currency}
+          </Text>
+          <View
+            style={[
+              styles.statusBadge,
+              item.status === 'completed' && styles.statusBadgeCompleted,
+              item.status === 'cancelled' && styles.statusBadgeCancelled,
+            ]}>
+            <Text
+              style={[
+                styles.statusText,
+                item.status === 'completed' && styles.statusTextCompleted,
+                item.status === 'cancelled' && styles.statusTextCancelled,
+              ]}>
+              {getStatusText(item.status)}
+            </Text>
+          </View>
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+
+  if (bookingsLoading && bookings.length === 0) {
+    return <LoadingSpinner message="جاري تحميل الحجوزات..." />;
+  }
+
+  if (bookingsError && bookings.length === 0) {
+    return <ErrorView message={bookingsError} onRetry={fetchBookings} />;
+  }
+
+  if (bookings.length === 0) {
+    return (
+      <View style={styles.container}>
+        <EmptyState
+          title="لا توجد حجوزات"
+          message="لم تقم بإنشاء أي حجوزات بعد"
+        />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={bookings}
+        renderItem={renderBooking}
+        keyExtractor={item => item.id}
+        contentContainerStyle={styles.listContainer}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+        }
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  listContainer: {
+    padding: 16,
+  },
+  bookingCard: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  bookingInfo: {
+    flex: 1,
+  },
+  bookingNumber: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 4,
+    textAlign: 'right',
+  },
+  bookingTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 4,
+    textAlign: 'right',
+  },
+  bookingProvider: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  bookingFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  bookingPrice: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#0066CC',
+  },
+  statusBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    backgroundColor: '#f0f0f0',
+  },
+  statusBadgeCompleted: {
+    backgroundColor: '#E8F5E9',
+  },
+  statusBadgeCancelled: {
+    backgroundColor: '#FFEBEE',
+  },
+  statusText: {
+    fontSize: 12,
+    color: '#666',
+    fontWeight: '600',
+  },
+  statusTextCompleted: {
+    color: '#00AA00',
+  },
+  statusTextCancelled: {
+    color: '#ff4444',
+  },
+});
+

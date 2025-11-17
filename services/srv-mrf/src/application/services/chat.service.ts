@@ -2,8 +2,13 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { LoggerService } from '../../../core/services/logger.service';
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { ChatMessageRepository } from '../../infrastructure/repositories/chat-message.repository';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
 import { ChatMessageEntity } from '../../infrastructure/entities/chat-message.entity';
 import { CreateMessageDto } from '../../interfaces/dto/chat/create-message.dto';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
+import { MRF_CONFIG } from '../../config/mrf.config';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
 import * as crypto from 'crypto';
 
 @Injectable()
@@ -13,10 +18,13 @@ export class ChatService {
   constructor(
     private readonly matchRepository: MatchRepository,
     private readonly chatMessageRepository: ChatMessageRepository,
+    private readonly reportRepository: ReportRepository,
     private readonly logger: LoggerService,
+    private readonly notificationAdapter: MrfNotificationAdapter,
+    private readonly auditLogger: MrfAuditLogger,
   ) {
-    // TODO: Get encryption key from environment or key management service
-    const keyHex = process.env.VAR_MRF_CHAT_ENCRYPTION_KEY || '0'.repeat(64);
+    // Use MRF_CONFIG which validates the key format
+    const keyHex = MRF_CONFIG.CHAT_ENCRYPTION_KEY;
     if (keyHex.length !== 64) {
       throw new Error('Encryption key must be 64 hex characters (32 bytes)');
     }
@@ -52,6 +60,39 @@ export class ChatService {
     message.content_hash = contentHash;
 
     const savedMessage = await this.chatMessageRepository.create(message);
+
+    // Audit log
+    this.auditLogger
+      .log({
+        entityType: MrfAuditEntityType.CHAT_MESSAGE,
+        entityId: savedMessage.id,
+        action: MrfAuditAction.CREATE_MESSAGE,
+        userId,
+        newValues: {
+          match_id: matchId,
+        },
+      })
+      .catch((error) => {
+        this.logger.error('Error logging audit', { error, messageId: savedMessage.id });
+      });
+
+    // Get match to find recipient
+    const match = await this.matchRepository.findOne(matchId);
+    if (match) {
+      const lostReport = await this.reportRepository.findOne(match.lost_report_id);
+      const foundReport = await this.reportRepository.findOne(match.found_report_id);
+      if (lostReport && foundReport) {
+        const recipientId = lostReport.user_id === userId ? foundReport.user_id : lostReport.user_id;
+        this.notificationAdapter
+          .notifyNewMessage(recipientId, matchId, savedMessage.id)
+          .catch((error) => {
+            this.logger.error('Error sending new message notification', {
+              error: error instanceof Error ? error.message : String(error),
+              messageId: savedMessage.id,
+            });
+          });
+      }
+    }
 
     this.logger.log('Chat message sent', {
       messageId: savedMessage.id,

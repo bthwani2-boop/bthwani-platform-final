@@ -1,0 +1,172 @@
+import React, {useEffect} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {useMrfStore} from '../../store/mrfStore';
+import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import {ErrorView} from '../../components/common/ErrorView';
+
+export const MrfMatchDetailsScreen: React.FC = () => {
+  const navigation = useNavigation<any>();
+  const route = useRoute();
+  const {matchId} = route.params as {matchId: string};
+  const {
+    selectedMatch,
+    matchesLoading,
+    fetchMatchDetails,
+    createClaim,
+  } = useMrfStore();
+
+  useEffect(() => {
+    fetchMatchDetails(matchId);
+  }, [matchId, fetchMatchDetails]);
+
+  const handleCreateClaim = () => {
+    Alert.prompt(
+      'إنشاء مطالبة',
+      'هل تريد المطالبة بهذا العنصر؟',
+      [
+        {text: 'إلغاء', style: 'cancel'},
+        {
+          text: 'نعم',
+          onPress: async () => {
+            try {
+              await createClaim(matchId, {});
+              Alert.alert('نجح', 'تم إنشاء المطالبة بنجاح');
+              navigation.goBack();
+            } catch (error: any) {
+              Alert.alert('خطأ', error.message || 'فشل إنشاء المطالبة');
+            }
+          },
+        },
+      ],
+    );
+  };
+
+  const handleChat = () => {
+    navigation.navigate('MrfChat', {matchId});
+  };
+
+  if (matchesLoading && !selectedMatch) {
+    return <LoadingSpinner message="جاري التحميل..." />;
+  }
+
+  if (!selectedMatch) {
+    return null;
+  }
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>التطابق</Text>
+        {selectedMatch.confidence && (
+          <Text style={styles.confidenceText}>
+            نسبة التطابق: {Math.round(selectedMatch.confidence * 100)}%
+          </Text>
+        )}
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>البلاغ المطابق</Text>
+        <Text style={styles.matchTitle}>
+          {selectedMatch.matchedReport.titleAr}
+        </Text>
+        <Text style={styles.matchDescription}>
+          {selectedMatch.matchedReport.descriptionAr}
+        </Text>
+        {selectedMatch.matchedReport.location && (
+          <Text style={styles.matchLocation}>
+            {selectedMatch.matchedReport.location.city}
+            {selectedMatch.matchedReport.location.region &&
+              `, ${selectedMatch.matchedReport.location.region}`}
+          </Text>
+        )}
+      </View>
+
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={[styles.button, styles.claimButton]}
+          onPress={handleCreateClaim}>
+          <Text style={styles.buttonText}>المطالبة بالعنصر</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.button, styles.chatButton]}
+          onPress={handleChat}>
+          <Text style={styles.buttonText}>المحادثة</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  section: {
+    backgroundColor: '#fff',
+    padding: 16,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 16,
+    textAlign: 'right',
+  },
+  confidenceText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#0066CC',
+    textAlign: 'right',
+  },
+  matchTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  matchDescription: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 22,
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  matchLocation: {
+    fontSize: 12,
+    color: '#999',
+    textAlign: 'right',
+  },
+  actions: {
+    padding: 16,
+    paddingBottom: 32,
+    gap: 12,
+  },
+  button: {
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  claimButton: {
+    backgroundColor: '#0066CC',
+  },
+  chatButton: {
+    backgroundColor: '#00AA00',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
+

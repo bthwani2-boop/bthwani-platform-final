@@ -18,8 +18,8 @@ The **WLT** service is the core financial service providing unified wallet and l
 2. Payment intent status polled via `GET /api/wlt/intents/{intent_id}` to check status and handle `requires_action`.
 3. Payment confirmed via `POST /api/wlt/intents/{intent_id}/confirm` with PSP callback payload and `Idempotency-Key`.
 4. Provider charges executed via `POST /pay/providers/{provider_code}/charge` with `Idempotency-Key`.
-5. Provider webhooks received at `POST /pay/providers/{provider_code}/webhook` with HMAC verification (â‰¤300s replay window).
-6. Payment confirmations processed via `POST /pay/confirm` after provider callbacks.
+5. Provider webhooks received at `POST /pay/providers/{provider_code}/webhook` with HMAC verification (≤300s replay window).
+6. Payment confirmations processed via `POST /api/wlt/intents/{intent_id}/confirm` after provider callbacks.
 
 ### 2.3 Escrow & Holds
 
@@ -71,10 +71,10 @@ The **WLT** service is the core financial service providing unified wallet and l
 
 | Surface      | screen_id                        | Description                      | Source                                   |
 | ------------ | -------------------------------- | -------------------------------- | ---------------------------------------- |
-| APP-USER     | `app_user.wlt.payment_intent`    | Create payment intent            | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.wlt.payment_status`    | Poll payment status              | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.wlt.payment_confirm`   | Confirm payment                  | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.wlt.wallet`            | Wallet balance and transactions  | `apps/user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.wlt.payment_intent`    | Create payment intent            | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.wlt.payment_status`    | Poll payment status              | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.wlt.payment_confirm`   | Confirm payment                  | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.wlt.wallet`            | Wallet balance and transactions  | `apps/app-user/SCREENS_CATALOG.csv`          |
 | APP-PARTNER  | `partner.finance.overview`       | Partner finance overview         | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-PARTNER  | `partner.ledger`                 | Partner ledger transactions      | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-PARTNER  | `partner.settlements`            | Partner settlement history       | `apps/partner/SCREENS_CATALOG.csv`       |
@@ -136,26 +136,34 @@ WLT integrates with the unified `RuntimeVariablesService` for:
 ### 7.1 Payment Intent Creation
 
 1. **Request**: `POST /api/wlt/intents` with:
-   - `order_id` (DSH/ARB/AMN order reference)
-   - `amount_yer` (amount in YER minor units)
+   - `order_reference` (DSH/ARB/AMN order reference)
+   - `amount` (amount in YER minor units)
    - `currency` (default: "YER")
-   - `payment_method` (provider selection)
+   - `customer_id` (optional, user identifier)
+   - `metadata` (optional, additional integration fields)
    - `Idempotency-Key` (required)
 
 2. **Response**: PaymentIntent with:
-   - `intent_id` (unique identifier)
-   - `status` (`pending`, `processing`, `requires_action`, `succeeded`, `failed`)
-   - `client_secret` (for frontend integration)
-   - `next_action` (if requires_action)
+   - `id` (unique identifier, intent_id)
+   - `status` (`requires_payment_method`, `requires_action`, `processing`, `succeeded`, `failed`, `canceled`)
+   - `order_reference` (reference to source order)
+   - `amount` (amount in smallest currency unit)
+   - `currency` (ISO-4217 currency code)
+   - `created_at` (creation timestamp)
+   - `updated_at` (last update timestamp)
+   - `metadata` (provider metadata)
 
 ### 7.2 Payment Status Polling
 
 1. **Request**: `GET /api/wlt/intents/{intent_id}`
 2. **Response**: Current PaymentIntent status
 3. **Handling**:
+   - If `status = requires_payment_method`: Request payment method selection
    - If `status = requires_action`: Show action UI (3DS, OTP, etc.)
+   - If `status = processing`: Payment is being processed
    - If `status = succeeded`: Proceed to order confirmation
    - If `status = failed`: Show error and allow retry
+   - If `status = canceled`: Payment intent was canceled
 
 ### 7.3 Payment Confirmation
 

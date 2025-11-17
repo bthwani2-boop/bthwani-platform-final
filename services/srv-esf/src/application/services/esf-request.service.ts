@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfRequestEntity, EsfRequestStatus } from '../entities/esf-request.entity';
 import { CreateRequestDto } from '../dto/create-request.dto';
@@ -29,6 +29,24 @@ export class EsfRequestService {
         requestId: existing.id,
       });
       return existing;
+    }
+
+    // Validate location if provided
+    if (createDto.location) {
+      if (
+        createDto.location.lat < -90 ||
+        createDto.location.lat > 90 ||
+        createDto.location.lon < -180 ||
+        createDto.location.lon > 180
+      ) {
+        throw new BadRequestException({
+          type: 'https://errors.bthwani.com/esf/invalid_location',
+          title: 'Invalid Location',
+          status: 400,
+          code: 'ESF-400-INVALID-LOCATION',
+          detail: 'Latitude must be between -90 and 90, longitude must be between -180 and 180',
+        });
+      }
     }
 
     const request = new EsfRequestEntity();

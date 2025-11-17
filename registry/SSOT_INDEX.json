@@ -96,8 +96,22 @@
     {
       "code": "AMN",
       "name": "Safe Taxi",
-      "status": "DRAFT",
-      "owner": "Platform Guild"
+      "status": "READY",
+      "owner": "Platform Guild",
+      "notes": [
+        "SRV-AMN-01 v1.0 — Safe Taxi service (Amani). All waves completed (Wave-1 through Wave-5)."
+      ],
+      "version": "1.0.0",
+      "artifacts": {
+        "gaps_and_action_plan": "docs/explainar/AMN_GAPS_AND_ACTION_PLAN.md",
+        "service_docs": "docs/explainar/services/srv-amn.md",
+        "openapi": "oas/services/amn/openapi.yaml",
+        "parity": "dist/amn/PARITY.csv",
+        "guards_report": "dist/amn/AMN_GUARDS_REPORT.md",
+        "error_catalog": "dist/amn/ERROR_CATALOG.json",
+        "hard_gates": "dashboards/guards/hard_gates_amn.yml",
+        "traceability": "traces/TRACE_TABLE.csv"
+      }
     },
     {
       "code": "SND",

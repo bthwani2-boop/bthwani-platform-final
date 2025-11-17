@@ -6,6 +6,7 @@ import {
   OrderNoteEntity,
   DshCategoryEntity,
   SheinRequestEntity,
+  StoreEntity,
 } from '../../../services/srv-dsh/src/infrastructure/entities';
 import {
   OrderRepository,
@@ -13,6 +14,7 @@ import {
   OrderNoteRepository,
   DshCategoryRepository,
   SheinRequestRepository,
+  StoreRepository,
 } from '../../../services/srv-dsh/src/infrastructure/repositories';
 import {
   DshOrdersService,
@@ -24,6 +26,7 @@ import {
   DshOrderNotesService,
   DshCategoryService,
   SheinRequestService,
+  DshStoreService,
 } from '../../../services/srv-dsh/src/application/services';
 import {
   DshOrdersController,
@@ -45,6 +48,7 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
       OrderNoteEntity,
       DshCategoryEntity,
       SheinRequestEntity,
+      StoreEntity,
     ]),
     ThwaniModule,
   ],
@@ -68,11 +72,13 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
     DshOrderNotesService,
     DshCategoryService,
     SheinRequestService,
+    DshStoreService,
     OrderRepository,
     OrderChatMessageRepository,
     OrderNoteRepository,
     DshCategoryRepository,
     SheinRequestRepository,
+    StoreRepository,
   ],
   exports: [
     DshOrdersService,
@@ -84,11 +90,13 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
     DshOrderNotesService,
     DshCategoryService,
     SheinRequestService,
+    DshStoreService,
     OrderRepository,
     OrderChatMessageRepository,
     OrderNoteRepository,
     DshCategoryRepository,
     SheinRequestRepository,
+    StoreRepository,
   ],
 })
 export class DshModule {}

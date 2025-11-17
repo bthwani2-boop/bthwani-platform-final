@@ -147,4 +147,30 @@ export class EsfRequestRepository {
       ...(options?.limit !== undefined && { limit: options.limit + 1 }),
     });
   }
+
+  async findExpiredRequests(expiryHours: number): Promise<EsfRequestEntity[]> {
+    const expiryDate = new Date();
+    expiryDate.setHours(expiryDate.getHours() - expiryHours);
+
+    return this.repository.find(
+      {
+        status: { $in: [EsfRequestStatus.PENDING, EsfRequestStatus.MATCHED] },
+        created_at: { $lt: expiryDate },
+      },
+      {
+        orderBy: { created_at: 'ASC' },
+      },
+    );
+  }
+
+  async closeRequest(requestId: string): Promise<void> {
+    const request = await this.findOne(requestId);
+    if (!request) {
+      return;
+    }
+
+    request.status = EsfRequestStatus.CLOSED;
+    request.closed_at = new Date();
+    await this.create(request);
+  }
 }

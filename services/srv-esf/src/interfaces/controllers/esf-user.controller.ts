@@ -111,4 +111,24 @@ export class EsfUserController {
   ): Promise<unknown> {
     return this.chatService.createMessage(params.request_id, user.sub, createDto, idempotencyKey);
   }
+
+  @Patch('matches/:match_id/accept')
+  @HttpCode(HttpStatus.OK)
+  @RateLimit({ ttl: 60, limit: 10 })
+  async acceptMatch(
+    @Param('match_id') matchId: string,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.matchingService.acceptMatch(matchId, user.sub);
+  }
+
+  @Patch('matches/:match_id/decline')
+  @HttpCode(HttpStatus.OK)
+  @RateLimit({ ttl: 60, limit: 10 })
+  async declineMatch(
+    @Param('match_id') matchId: string,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.matchingService.declineMatch(matchId, user.sub);
+  }
 }

@@ -1,0 +1,251 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  Modal,
+  TouchableOpacity,
+  StyleSheet,
+  FlatList,
+  TextInput,
+  ActivityIndicator,
+} from 'react-native';
+import {DshCancelReason} from '../../types/dsh';
+
+interface CancelOrderModalProps {
+  visible: boolean;
+  onClose: () => void;
+  onConfirm: (reasonId: string, note?: string) => Promise<void>;
+  reasons: DshCancelReason[];
+  loading?: boolean;
+}
+
+export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
+  visible,
+  onClose,
+  onConfirm,
+  reasons,
+  loading = false,
+}) => {
+  const [selectedReason, setSelectedReason] = useState<DshCancelReason | null>(
+    null,
+  );
+  const [note, setNote] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleConfirm = async () => {
+    if (!selectedReason) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await onConfirm(
+        selectedReason.id,
+        selectedReason.requiresNote ? note.trim() : undefined,
+      );
+      // Reset on success
+      setSelectedReason(null);
+      setNote('');
+      onClose();
+    } catch (error) {
+      // Error handled by parent
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleClose = () => {
+    setSelectedReason(null);
+    setNote('');
+    onClose();
+  };
+
+  return (
+    <Modal
+      visible={visible}
+      animationType="slide"
+      transparent={true}
+      onRequestClose={handleClose}>
+      <View style={styles.overlay}>
+        <View style={styles.modalContent}>
+          <Text style={styles.title}>إلغاء الطلب</Text>
+          <Text style={styles.subtitle}>
+            الرجاء اختيار سبب الإلغاء
+          </Text>
+
+          {loading && (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="small" color="#0066CC" />
+            </View>
+          )}
+
+          {!loading && (
+            <FlatList
+              data={reasons}
+              renderItem={({item}) => (
+                <TouchableOpacity
+                  style={[
+                    styles.reasonCard,
+                    selectedReason?.id === item.id && styles.reasonCardSelected,
+                  ]}
+                  onPress={() => setSelectedReason(item)}>
+                  <Text style={styles.reasonText}>{item.labelAr}</Text>
+                </TouchableOpacity>
+              )}
+              keyExtractor={item => item.id}
+              style={styles.reasonsList}
+            />
+          )}
+
+          {selectedReason?.requiresNote && (
+            <View style={styles.noteSection}>
+              <Text style={styles.noteLabel}>ملاحظة (مطلوبة)</Text>
+              <TextInput
+                style={styles.noteInput}
+                placeholder="اكتب ملاحظتك..."
+                placeholderTextColor="#999"
+                value={note}
+                onChangeText={setNote}
+                multiline
+                numberOfLines={3}
+                textAlign="right"
+                textAlignVertical="top"
+              />
+            </View>
+          )}
+
+          <View style={styles.actions}>
+            <TouchableOpacity
+              style={[styles.button, styles.cancelButton]}
+              onPress={handleClose}>
+              <Text style={styles.cancelButtonText}>إلغاء</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.button,
+                styles.confirmButton,
+                (!selectedReason ||
+                  (selectedReason.requiresNote && !note.trim()) ||
+                  submitting) &&
+                  styles.buttonDisabled,
+              ]}
+              onPress={handleConfirm}
+              disabled={
+                !selectedReason ||
+                (selectedReason.requiresNote && !note.trim()) ||
+                submitting
+              }>
+              {submitting ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.confirmButtonText}>تأكيد الإلغاء</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 24,
+    maxHeight: '80%',
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 16,
+    textAlign: 'right',
+  },
+  loadingContainer: {
+    padding: 32,
+    alignItems: 'center',
+  },
+  reasonsList: {
+    maxHeight: 300,
+    marginBottom: 16,
+  },
+  reasonCard: {
+    padding: 16,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    backgroundColor: '#f9f9f9',
+  },
+  reasonCardSelected: {
+    borderColor: '#0066CC',
+    backgroundColor: '#E6F2FF',
+  },
+  reasonText: {
+    fontSize: 14,
+    color: '#000',
+    textAlign: 'right',
+  },
+  noteSection: {
+    marginBottom: 16,
+  },
+  noteLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  noteInput: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    padding: 12,
+    fontSize: 14,
+    minHeight: 80,
+    textAlign: 'right',
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  button: {
+    flex: 1,
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  cancelButton: {
+    backgroundColor: '#f5f5f5',
+  },
+  cancelButtonText: {
+    color: '#666',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  confirmButton: {
+    backgroundColor: '#ff4444',
+  },
+  confirmButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+});
+

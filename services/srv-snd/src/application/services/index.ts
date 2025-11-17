@@ -6,3 +6,5 @@ export * from './chat.service';
 export * from './proof-close.service';
 export * from './audit-logger.service';
 export * from './metrics-collector.service';
+export * from './provider.service';
+export * from './completion.service';

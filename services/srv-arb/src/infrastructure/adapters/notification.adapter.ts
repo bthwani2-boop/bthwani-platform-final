@@ -119,6 +119,50 @@ export class ArbNotificationAdapter {
     });
   }
 
+  async notifyAmendmentCreated(
+    recipientId: string,
+    bookingId: string,
+    amendmentId: string,
+    amendmentType: string,
+  ): Promise<void> {
+    await this.sendPushNotification(recipientId, {
+      type: 'arb_amendment_created',
+      booking_id: bookingId,
+      amendment_id: amendmentId,
+      amendment_type: amendmentType,
+      title: 'طلب تعديل جديد',
+      body: `تم إنشاء طلب تعديل جديد على الحجز (${amendmentType === 'price_quote' ? 'تعديل السعر' : 'تعديل الموعد'})`,
+    });
+  }
+
+  async notifyAmendmentAccepted(
+    recipientId: string,
+    bookingId: string,
+    amendmentId: string,
+  ): Promise<void> {
+    await this.sendPushNotification(recipientId, {
+      type: 'arb_amendment_accepted',
+      booking_id: bookingId,
+      amendment_id: amendmentId,
+      title: 'تم قبول التعديل',
+      body: 'تم قبول طلب التعديل بنجاح',
+    });
+  }
+
+  async notifyAmendmentRejected(
+    recipientId: string,
+    bookingId: string,
+    amendmentId: string,
+  ): Promise<void> {
+    await this.sendPushNotification(recipientId, {
+      type: 'arb_amendment_rejected',
+      booking_id: bookingId,
+      amendment_id: amendmentId,
+      title: 'تم رفض التعديل',
+      body: 'تم رفض طلب التعديل',
+    });
+  }
+
   private async sendPushNotification(
     userId: string,
     payload: Record<string, unknown>,

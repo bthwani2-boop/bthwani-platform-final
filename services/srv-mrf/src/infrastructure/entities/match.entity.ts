@@ -49,4 +49,3 @@ export class MatchEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

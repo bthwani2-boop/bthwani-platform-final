@@ -194,6 +194,8 @@ export class DshIncentivesService {
     let pointsRedeemed = 0;
 
     // Mass-redeem guard (per-transaction threshold only, daily limits handled upstream)
+    // Note: This uses process.env directly as it's a per-transaction check, not a service-wide config
+    // Consider moving to DSH_CONFIG if this becomes a frequently accessed value
     const massRedeemThreshold =
       parseInt(process.env.VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER || '0', 10) || 0;
     const isMassRedeem = massRedeemThreshold > 0 && allowedValue >= massRedeemThreshold;

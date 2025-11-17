@@ -59,4 +59,30 @@ export class EsfMatchRepository {
       { orderBy: { created_at: 'DESC' } },
     );
   }
+
+  async findExpiredMatches(expiryHours: number): Promise<EsfMatchEntity[]> {
+    const expiryDate = new Date();
+    expiryDate.setHours(expiryDate.getHours() - expiryHours);
+
+    return this.repository.find(
+      {
+        status: EsfMatchStatus.PENDING,
+        created_at: { $lt: expiryDate },
+      },
+      {
+        orderBy: { created_at: 'ASC' },
+      },
+    );
+  }
+
+  async expireMatch(matchId: string): Promise<void> {
+    const match = await this.findOne(matchId);
+    if (!match) {
+      return;
+    }
+
+    match.status = EsfMatchStatus.EXPIRED;
+    match.expired_at = new Date();
+    await this.create(match);
+  }
 }

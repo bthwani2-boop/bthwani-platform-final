@@ -1,0 +1,190 @@
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import {useRoute} from '@react-navigation/native';
+import {useDshStore} from '../../store/dshStore';
+import {DshChatMessage} from '../../types/dsh';
+import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import {useAuthStore} from '../../store/authStore';
+
+export const DshChatScreen: React.FC = () => {
+  const route = useRoute();
+  const {orderId} = route.params as {orderId: string};
+  const {user} = useAuthStore();
+  const {
+    chatMessages,
+    chatLoading,
+    fetchChatMessages,
+    sendChatMessage,
+    markChatAsRead,
+  } = useDshStore();
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    fetchChatMessages(orderId);
+    markChatAsRead(orderId);
+    
+    // Poll for new messages every 5 seconds
+    const interval = setInterval(() => {
+      fetchChatMessages(orderId);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [orderId, fetchChatMessages, markChatAsRead]);
+
+  const handleSend = async () => {
+    if (!message.trim()) {
+      return;
+    }
+
+    try {
+      await sendChatMessage(orderId, message.trim());
+      setMessage('');
+    } catch (error: any) {
+      console.error('Send message error:', error);
+    }
+  };
+
+  const renderMessage = ({item}: {item: DshChatMessage}) => {
+    const isUser = item.senderType === 'user';
+    const isCurrentUser = item.senderId === user?.id;
+
+    return (
+      <View
+        style={[
+          styles.messageContainer,
+          isCurrentUser ? styles.userMessage : styles.otherMessage,
+        ]}>
+        {!isCurrentUser && item.senderName && (
+          <Text style={styles.senderName}>{item.senderName}</Text>
+        )}
+        <Text style={styles.messageText}>{item.message}</Text>
+        <Text style={styles.messageTime}>
+          {new Date(item.timestamp).toLocaleTimeString('ar-YE', {
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
+        </Text>
+      </View>
+    );
+  };
+
+  if (chatLoading && chatMessages.length === 0) {
+    return <LoadingSpinner />;
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      keyboardVerticalOffset={90}>
+      <FlatList
+        data={chatMessages}
+        renderItem={renderMessage}
+        keyExtractor={item => item.id}
+        contentContainerStyle={styles.messagesList}
+        inverted={false}
+      />
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.input}
+          placeholder="اكتب رسالة..."
+          placeholderTextColor="#999"
+          value={message}
+          onChangeText={setMessage}
+          multiline
+          textAlign="right"
+        />
+        <TouchableOpacity
+          style={[styles.sendButton, !message.trim() && styles.sendButtonDisabled]}
+          onPress={handleSend}
+          disabled={!message.trim()}>
+          <Text style={styles.sendButtonText}>إرسال</Text>
+        </TouchableOpacity>
+      </View>
+    </KeyboardAvoidingView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  messagesList: {
+    padding: 16,
+  },
+  messageContainer: {
+    padding: 12,
+    borderRadius: 12,
+    marginBottom: 8,
+    maxWidth: '80%',
+  },
+  userMessage: {
+    backgroundColor: '#0066CC',
+    alignSelf: 'flex-end',
+  },
+  otherMessage: {
+    backgroundColor: '#fff',
+    alignSelf: 'flex-start',
+  },
+  senderName: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 4,
+    fontWeight: '600',
+  },
+  messageText: {
+    fontSize: 14,
+    color: '#000',
+    marginBottom: 4,
+    textAlign: 'right',
+  },
+  messageTime: {
+    fontSize: 10,
+    color: '#999',
+    textAlign: 'right',
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    padding: 12,
+    backgroundColor: '#fff',
+    borderTopWidth: 1,
+    borderTopColor: '#eee',
+    alignItems: 'flex-end',
+  },
+  input: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    marginRight: 8,
+    maxHeight: 100,
+    textAlign: 'right',
+  },
+  sendButton: {
+    backgroundColor: '#0066CC',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 20,
+  },
+  sendButtonDisabled: {
+    opacity: 0.5,
+  },
+  sendButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+});
+

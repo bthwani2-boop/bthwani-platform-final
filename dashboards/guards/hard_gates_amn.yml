@@ -1,0 +1,41 @@
+service: SRV-AMN-01
+wave: WAVE-AMN/05
+updated_at: 2025-02-16T00:00:00+03:00
+thresholds:
+  parity:
+    target: 0.95
+    artifact: dist/amn/PARITY.csv
+    description: AMN backend operations must have mapped FE screens (≥95%).
+  trace:
+    target: 1.0
+    artifact: traces/TRACE_TABLE.csv
+    description: TRACE table must cover all AMN screens and operations.
+  orphan_be:
+    allowed: 0
+    artifact: dist/amn/PARITY.csv
+    description: No backend-only endpoints under /api/amn/*.
+  orphan_fe:
+    allowed: 5
+    artifact: dist/amn/PARITY.csv
+    description: Maximum 5 front-end screens without matching operations (documentation/landing pages).
+  guards:
+    required_status: pass
+    artifact: dist/amn/AMN_GUARDS_REPORT.md
+    description: All guard status entries must be PASS/✅.
+  guards_list:
+    - G-IDEMPOTENCY
+    - G-LEDGER-INVARIANTS
+    - G-WEBHOOK-HMAC≤300s
+    - G-PRIVACY-EXPORT
+    - G-NO-SECRETS
+    - G-AMN-FEMALE-ONLY
+    - G-AMN-REGION-RESTRICTION
+    - G-AMN-FAMILY-MAHRAM
+    - G-AMN-NEGOTIATION
+    - G-AMN-PRICING
+    - G-AMN-VARS
+    - G-AMN-SAFETY
+notes:
+  - Enforced by scripts/enforce_amn_hard_gates.py (to be created).
+  - AMN-specific guards: Female-only captains, Region restrictions, Family/Mahram validation, Negotiation FSM.
+

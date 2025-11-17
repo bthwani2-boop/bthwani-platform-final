@@ -2,6 +2,10 @@ import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/
 import { LoggerService } from '../../../core/services/logger.service';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
+import { PartnerIdentityAdapter } from '../adapters/partner-identity.adapter';
+import { PartnerRepository } from '../repositories/partner.repository';
+import { PartnerBranchRepository } from '../repositories/partner-branch.repository';
+import { PartnerStatus } from '../entities/partner.entity';
 
 export interface PartnerLoginRequest {
   phone: string;
@@ -31,31 +35,57 @@ export class PartnerAuthService {
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
     private readonly logger: LoggerService,
+    private readonly identityAdapter: PartnerIdentityAdapter,
+    private readonly partnerRepository: PartnerRepository,
+    private readonly branchRepository: PartnerBranchRepository,
   ) {}
 
   async login(request: PartnerLoginRequest): Promise<PartnerLoginResponse> {
     const { phone, otp } = request;
 
-    // TODO: Verify OTP with Identity service
-    // For now, accept any OTP in dev mode
-    if (!otp || otp.length < 4) {
-      throw new BadRequestException('Invalid OTP');
+    // Verify OTP with Identity service
+    const authResult = await this.identityAdapter.verifyOtp(phone, otp);
+
+    if (!authResult.authenticated) {
+      throw new UnauthorizedException({
+        type: 'https://errors.bthwani.com/partner/invalid_otp',
+        title: 'Invalid OTP',
+        status: 401,
+        code: 'PARTNER-OTP-INVALID',
+        detail: 'رمز التحقق غير صحيح',
+      });
     }
 
-    // TODO: Fetch partner from Identity/Partner repository
-    const partnerId = `partner_${phone}`;
-    const partner = {
-      id: partnerId,
-      name: 'Partner Name',
-      store_name: 'Store Name',
-      status: 'approved',
-      roles: ['partner', 'owner'], // TODO: Fetch from partner entity
-    };
+    // Fetch partner from repository
+    const partner = await this.partnerRepository.findByIdentityUserId(
+      authResult.partner_id,
+    );
 
+    if (!partner) {
+      throw new UnauthorizedException({
+        type: 'https://errors.bthwani.com/partner/not_found',
+        title: 'Partner not found',
+        status: 404,
+        code: 'PARTNER-NOT-FOUND',
+        detail: 'الشريك غير موجود',
+      });
+    }
+
+    if (partner.status !== PartnerStatus.ACTIVE) {
+      throw new UnauthorizedException({
+        type: 'https://errors.bthwani.com/partner/inactive',
+        title: 'Partner account is not active',
+        status: 403,
+        code: 'PARTNER-INACTIVE',
+        detail: 'حساب الشريك غير نشط',
+      });
+    }
+
+    const roles = partner.roles || ['partner', 'owner'];
     const payload = {
-      sub: partnerId,
-      phone,
-      roles: partner.roles,
+      sub: partner.id,
+      phone: partner.phone,
+      roles,
       type: 'partner',
     };
 
@@ -64,19 +94,25 @@ export class PartnerAuthService {
     });
 
     const refreshToken = this.jwtService.sign(
-      { sub: partnerId, type: 'refresh' },
+      { sub: partner.id, type: 'refresh' },
       {
         expiresIn: '7d',
       },
     );
 
-    this.logger.log('Partner login successful', { partnerId, phone });
+    this.logger.log('Partner login successful', { partnerId: partner.id, phone });
 
     return {
       access_token: accessToken,
       refresh_token: refreshToken,
       expires_in: 86400, // 24 hours
-      partner,
+      partner: {
+        id: partner.id,
+        ...(partner.name ? { name: partner.name } : {}),
+        ...(partner.store_name ? { store_name: partner.store_name } : {}),
+        status: partner.status,
+        roles,
+      },
     };
   }
 
@@ -84,24 +120,26 @@ export class PartnerAuthService {
     const { refresh_token } = request;
 
     try {
+      // Try to refresh via Identity service first
+      const refreshResult = await this.identityAdapter.refreshToken(refresh_token);
+
+      // Verify the token to get partner ID
       const payload = this.jwtService.verify(refresh_token);
       if (payload.type !== 'refresh') {
         throw new UnauthorizedException('Invalid refresh token');
       }
 
-      // TODO: Fetch partner from Identity/Partner repository
-      const partnerId = payload.sub;
-      const partner = {
-        id: partnerId,
-        name: 'Partner Name',
-        store_name: 'Store Name',
-        status: 'approved',
-        roles: ['partner', 'owner'], // TODO: Fetch from partner entity
-      };
+      // Fetch partner from repository
+      const partner = await this.partnerRepository.findById(payload.sub);
 
+      if (!partner || partner.status !== PartnerStatus.ACTIVE) {
+        throw new UnauthorizedException('Partner not found or inactive');
+      }
+
+      const roles = partner.roles || ['partner', 'owner'];
       const newPayload = {
-        sub: partnerId,
-        roles: partner.roles,
+        sub: partner.id,
+        roles,
         type: 'partner',
       };
 
@@ -110,19 +148,25 @@ export class PartnerAuthService {
       });
 
       const newRefreshToken = this.jwtService.sign(
-        { sub: partnerId, type: 'refresh' },
+        { sub: partner.id, type: 'refresh' },
         {
           expiresIn: '7d',
         },
       );
 
-      this.logger.log('Partner token refreshed', { partnerId });
+      this.logger.log('Partner token refreshed', { partnerId: partner.id });
 
       return {
         access_token: accessToken,
         refresh_token: newRefreshToken,
         expires_in: 86400,
-        partner,
+        partner: {
+          id: partner.id,
+          ...(partner.name ? { name: partner.name } : {}),
+          ...(partner.store_name ? { store_name: partner.store_name } : {}),
+          status: partner.status,
+          roles,
+        },
       };
     } catch (error) {
       throw new UnauthorizedException('Invalid or expired refresh token');
@@ -137,17 +181,26 @@ export class PartnerAuthService {
     services: string[];
     branches?: Array<{ id: string; name: string; address?: string }>;
   }> {
-    // TODO: Fetch from partner entity/repository
+    const partner = await this.partnerRepository.findById(partnerId);
+
+    if (!partner) {
+      throw new BadRequestException('Partner not found');
+    }
+
+    // Fetch branches
+    const branches = await this.branchRepository.findActiveByPartnerId(partnerId);
+
     return {
-      id: partnerId,
-      name: 'Partner Name',
-      store_name: 'Store Name',
-      status: 'approved',
-      services: ['DSH', 'ARB'],
-      branches: [
-        { id: 'branch_1', name: 'Main Branch', address: 'Address 1' },
-        { id: 'branch_2', name: 'Branch 2', address: 'Address 2' },
-      ],
+      id: partner.id,
+      ...(partner.name ? { name: partner.name } : {}),
+      ...(partner.store_name ? { store_name: partner.store_name } : {}),
+      status: partner.status,
+      services: partner.services || ['DSH', 'ARB'],
+      branches: branches.map((b: any) => ({
+        id: b.id,
+        name: b.name,
+        ...(b.address ? { address: b.address } : {}),
+      })),
     };
   }
 }

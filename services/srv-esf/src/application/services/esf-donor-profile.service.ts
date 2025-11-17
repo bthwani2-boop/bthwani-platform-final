@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, BadRequestException } from '@nestjs/common';
 import { EsfDonorProfileRepository } from '../repositories/esf-donor-profile.repository';
 import { EsfDonorProfileEntity } from '../entities/esf-donor-profile.entity';
 import { UpdateAvailabilityDto } from '../dto/update-availability.dto';
@@ -73,6 +73,21 @@ export class EsfDonorProfileService {
       profile.rh_factor = updateDto.rh_factor;
     }
 
+    // Validation: If setting is_available to true, abo_type and rh_factor must be present
+    const finalIsAvailable = updateDto.is_available !== undefined ? updateDto.is_available : profile.is_available;
+    const finalAboType = updateDto.abo_type !== undefined ? updateDto.abo_type : profile.abo_type;
+    const finalRhFactor = updateDto.rh_factor !== undefined ? updateDto.rh_factor : profile.rh_factor;
+
+    if (finalIsAvailable && (!finalAboType || !finalRhFactor)) {
+      throw new BadRequestException({
+        type: 'https://errors.bthwani.com/esf/missing_blood_type',
+        title: 'Missing Blood Type Information',
+        status: 400,
+        code: 'ESF-400-MISSING-BLOOD-TYPE',
+        detail: 'Blood type (abo_type) and Rh factor (rh_factor) are required when setting is_available to true',
+      });
+    }
+
     if (updateDto.city !== undefined) {
       profile.city = updateDto.city;
     }
@@ -82,6 +97,21 @@ export class EsfDonorProfileService {
     }
 
     if (updateDto.location !== undefined) {
+      // Validate location if provided
+      if (
+        updateDto.location.lat < -90 ||
+        updateDto.location.lat > 90 ||
+        updateDto.location.lon < -180 ||
+        updateDto.location.lon > 180
+      ) {
+        throw new BadRequestException({
+          type: 'https://errors.bthwani.com/esf/invalid_location',
+          title: 'Invalid Location',
+          status: 400,
+          code: 'ESF-400-INVALID-LOCATION',
+          detail: 'Latitude must be between -90 and 90, longitude must be between -180 and 180',
+        });
+      }
       profile.location = updateDto.location;
     }
 

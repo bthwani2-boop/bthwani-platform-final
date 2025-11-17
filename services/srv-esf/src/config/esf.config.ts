@@ -6,7 +6,7 @@
 
 export const ESF_CONFIG = {
   // Matching configuration
-  MAX_RADIUS_KM: parseInt(process.env.VAR_ESF_MAX_RADIUS_KM || '90', 10),
+  MAX_RADIUS_KM: parseInt(process.env.VAR_ESF_MAX_RADIUS_KM || '50', 10),
   MATCH_BATCH_SIZE: parseInt(process.env.VAR_ESF_MATCH_BATCH_SIZE || '10', 10),
 
   // Request configuration

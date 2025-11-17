@@ -1,4 +1,4 @@
-import { IsNumber, Min, Max } from 'class-validator';
+import { IsNumber, Min, Max, IsOptional, IsString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class GeoPointDto {
@@ -13,5 +13,15 @@ export class GeoPointDto {
   @Min(-180)
   @Max(180)
   lng!: number;
+
+  @ApiProperty({ description: 'City code', example: 'SANA', required: false })
+  @IsOptional()
+  @IsString()
+  city?: string;
+
+  @ApiProperty({ description: 'Region code', example: 'SANA_REGION', required: false })
+  @IsOptional()
+  @IsString()
+  region?: string;
 }
 

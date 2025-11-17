@@ -80,4 +80,3 @@ export class ReportEntity {
   @Property({ type: 'timestamp', nullable: true })
   expired_at?: Date;
 }
-

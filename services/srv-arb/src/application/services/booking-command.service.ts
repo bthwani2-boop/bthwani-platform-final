@@ -233,27 +233,134 @@ export class BookingCommandService {
 
   private async handleCancelled(booking: BookingEntity): Promise<void> {
     if (booking.escrow_status === EscrowStatus.HOLD) {
-      await this.escrowEngine.refundEscrow(booking, 'cancelled');
-      booking.escrow_status = EscrowStatus.REFUNDED;
+      // Get offer to check deposit policy
+      const offer = await this.offerRepository.findOne(booking.offer_id);
+      if (!offer) {
+        // If offer not found, default to full refund for safety
+        await this.escrowEngine.refundEscrow(booking, 'cancelled');
+        booking.escrow_status = EscrowStatus.REFUNDED;
+        await this.notificationAdapter.notifyEscrowRefunded(
+          booking.customer_id,
+          booking.id,
+          booking.deposit_amount.amount,
+        );
+        return;
+      }
 
-      await this.notificationAdapter.notifyEscrowRefunded(
-        booking.customer_id,
-        booking.id,
-        booking.deposit_amount.amount,
-      );
+      // Apply deposit policy
+      switch (offer.deposit_policy) {
+        case 'full_refund':
+          // Full refund
+          await this.escrowEngine.refundEscrow(booking, 'cancelled');
+          booking.escrow_status = EscrowStatus.REFUNDED;
+          await this.notificationAdapter.notifyEscrowRefunded(
+            booking.customer_id,
+            booking.id,
+            booking.deposit_amount.amount,
+          );
+          break;
+
+        case 'partial_refund':
+          // Partial refund - calculate based on policy
+          // Default: 50% refund (can be configured per offer)
+          const depositAmount = parseInt(booking.deposit_amount.amount, 10);
+          const refundAmount = Math.floor(depositAmount * 0.5); // 50% refund
+          const keepAmount = depositAmount - refundAmount;
+
+          if (refundAmount > 0) {
+            await this.escrowEngine.refundEscrow(booking, 'cancelled', refundAmount);
+          }
+          if (keepAmount > 0) {
+            await this.escrowEngine.captureEscrow(booking, keepAmount);
+          }
+          booking.escrow_status = EscrowStatus.PARTIAL_RELEASE;
+          await this.notificationAdapter.notifyEscrowRefunded(
+            booking.customer_id,
+            booking.id,
+            refundAmount.toString(),
+          );
+          break;
+
+        case 'no_refund':
+          // No refund - capture entire deposit
+          const fullAmount = parseInt(booking.deposit_amount.amount, 10);
+          await this.escrowEngine.captureEscrow(booking, fullAmount);
+          booking.escrow_status = EscrowStatus.CAPTURED;
+          // No notification for no refund (or send different notification)
+          this.logger.log('Booking cancelled with no refund policy', {
+            bookingId: booking.id,
+            amount: fullAmount,
+          });
+          break;
+
+        default:
+          // Default to full refund for safety
+          await this.escrowEngine.refundEscrow(booking, 'cancelled');
+          booking.escrow_status = EscrowStatus.REFUNDED;
+          await this.notificationAdapter.notifyEscrowRefunded(
+            booking.customer_id,
+            booking.id,
+            booking.deposit_amount.amount,
+          );
+      }
     }
   }
 
   private async handleCompleted(booking: BookingEntity): Promise<void> {
     if (booking.escrow_status === EscrowStatus.HOLD) {
-      await this.escrowEngine.releaseEscrow(booking, 'completed');
-      booking.escrow_status = EscrowStatus.RELEASED;
+      // Get offer to check release days policy
+      const offer = await this.offerRepository.findOne(booking.offer_id);
+      if (!offer) {
+        // If offer not found, release immediately for safety
+        await this.escrowEngine.releaseEscrow(booking, 'completed');
+        booking.escrow_status = EscrowStatus.RELEASED;
+        await this.notificationAdapter.notifyEscrowReleased(
+          booking.customer_id,
+          booking.id,
+          booking.deposit_amount.amount,
+        );
+        return;
+      }
 
-      await this.notificationAdapter.notifyEscrowReleased(
-        booking.customer_id,
-        booking.id,
-        booking.deposit_amount.amount,
-      );
+      // Get effective config for release days
+      const config = await this.escrowEngine.getEffectiveConfig(offer);
+      const releaseDays = config?.release_days ?? offer.release_days ?? 3; // Default 3 days
+
+      if (releaseDays === 0) {
+        // Immediate release
+        await this.escrowEngine.releaseEscrow(booking, 'completed');
+        booking.escrow_status = EscrowStatus.RELEASED;
+        await this.notificationAdapter.notifyEscrowReleased(
+          booking.customer_id,
+          booking.id,
+          booking.deposit_amount.amount,
+        );
+      } else {
+        // Schedule release after release days
+        // Set status to indicate pending release (we'll use metadata to track)
+        booking.metadata = {
+          ...booking.metadata,
+          pending_release: true,
+          release_scheduled_at: new Date(
+            Date.now() + releaseDays * 24 * 60 * 60 * 1000,
+          ).toISOString(),
+          release_days: releaseDays,
+        };
+        // Keep escrow in HOLD status until scheduled release
+        // A scheduled job will process the release after releaseDays
+        this.logger.log('Booking completed, release scheduled', {
+          bookingId: booking.id,
+          releaseDays,
+          scheduledReleaseAt: booking.metadata.release_scheduled_at,
+        });
+        // Notify customer about scheduled release
+        await this.notificationAdapter.notifyBookingStatusChange(
+          booking.customer_id,
+          booking.partner_id,
+          booking.id,
+          'completed',
+        );
+      }
     }
   }
 }

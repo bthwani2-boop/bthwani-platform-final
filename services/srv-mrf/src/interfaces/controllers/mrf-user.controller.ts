@@ -26,8 +26,12 @@ import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { UseInterceptors } from '@nestjs/common';
+import { PiiMaskInterceptor } from '../interceptors/pii-mask.interceptor';
+import { RateLimit, RateLimitGuard } from '../../../core/guards/rate-limit.guard';
 
 @Controller('api/mrf')
+@UseInterceptors(PiiMaskInterceptor)
 export class MrfUserController {
   constructor(
     private readonly reportCommandService: ReportCommandService,
@@ -38,7 +42,8 @@ export class MrfUserController {
   ) {}
 
   @Post('reports')
-  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard, RateLimitGuard)
+  @RateLimit({ ttl: 86400, limit: 10 }) // 10 reports per day
   @HttpCode(HttpStatus.CREATED)
   async createReport(
     @Body() createDto: CreateReportDto,
@@ -97,7 +102,8 @@ export class MrfUserController {
   }
 
   @Post('matches/:id/messages')
-  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @UseGuards(JwtAuthGuard, IdempotencyGuard, RateLimitGuard)
+  @RateLimit({ ttl: 3600, limit: 50 }) // 50 messages per hour
   @HttpCode(HttpStatus.CREATED)
   async sendMessage(
     @Param() params: IdParamDto,

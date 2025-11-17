@@ -5,12 +5,14 @@ import {
   MatchEntity,
   ClaimEntity,
   ChatMessageEntity,
+  MrfAuditLogEntity,
 } from '../../../services/srv-mrf/src/infrastructure/entities';
 import {
   ReportRepository,
   MatchRepository,
   ClaimRepository,
   ChatMessageRepository,
+  MrfAuditLogRepository,
 } from '../../../services/srv-mrf/src/infrastructure/repositories';
 import {
   ReportCommandService,
@@ -19,7 +21,9 @@ import {
   MatchCommandService,
   ClaimService,
   ChatService,
+  MrfAuditLogger,
 } from '../../../services/srv-mrf/src/application/services';
+import { MrfNotificationAdapter } from '../../../services/srv-mrf/src/infrastructure/adapters/mrf-notification.adapter';
 import {
   MrfUserController,
   MrfAdminController,
@@ -36,7 +40,13 @@ import {
  */
 @Module({
   imports: [
-    MikroOrmModule.forFeature([ReportEntity, MatchEntity, ClaimEntity, ChatMessageEntity]),
+    MikroOrmModule.forFeature([
+      ReportEntity,
+      MatchEntity,
+      ClaimEntity,
+      ChatMessageEntity,
+      MrfAuditLogEntity,
+    ]),
   ],
   controllers: [MrfUserController, MrfAdminController, MrfSupportController],
   providers: [
@@ -45,6 +55,9 @@ import {
     MatchRepository,
     ClaimRepository,
     ChatMessageRepository,
+    MrfAuditLogRepository,
+    // Adapters
+    MrfNotificationAdapter,
     // Services
     ReportCommandService,
     ReportQueryService,
@@ -52,6 +65,7 @@ import {
     MatchCommandService,
     ClaimService,
     ChatService,
+    MrfAuditLogger,
   ],
   exports: [
     ReportQueryService,

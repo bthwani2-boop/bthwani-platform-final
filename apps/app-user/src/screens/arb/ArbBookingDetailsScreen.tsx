@@ -1,0 +1,225 @@
+import React, {useEffect} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {useArbStore} from '../../store/arbStore';
+import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import {ErrorView} from '../../components/common/ErrorView';
+
+export const ArbBookingDetailsScreen: React.FC = () => {
+  const navigation = useNavigation<any>();
+  const route = useRoute();
+  const {bookingId} = route.params as {bookingId: string};
+  const {
+    selectedBooking,
+    bookingsLoading,
+    bookingsError,
+    fetchBookingDetails,
+    cancelBooking,
+    fetchEscrowStatus,
+  } = useArbStore();
+
+  useEffect(() => {
+    fetchBookingDetails(bookingId);
+    fetchEscrowStatus(bookingId);
+  }, [bookingId, fetchBookingDetails, fetchEscrowStatus]);
+
+  const handleChat = () => {
+    navigation.navigate('ArbChat', {bookingId});
+  };
+
+  const handleEscrowStatus = () => {
+    navigation.navigate('ArbEscrowStatus', {bookingId});
+  };
+
+  const handleCancel = () => {
+    Alert.alert('إلغاء الحجز', 'هل تريد إلغاء هذا الحجز؟', [
+      {text: 'لا', style: 'cancel'},
+      {
+        text: 'نعم',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await cancelBooking(bookingId);
+            Alert.alert('نجح', 'تم إلغاء الحجز');
+            navigation.goBack();
+          } catch (error: any) {
+            Alert.alert('خطأ', error.message || 'فشل إلغاء الحجز');
+          }
+        },
+      },
+    ]);
+  };
+
+  if (bookingsLoading && !selectedBooking) {
+    return <LoadingSpinner message="جاري التحميل..." />;
+  }
+
+  if (bookingsError) {
+    return (
+      <ErrorView
+        message={bookingsError}
+        onRetry={() => fetchBookingDetails(bookingId)}
+      />
+    );
+  }
+
+  if (!selectedBooking) {
+    return null;
+  }
+
+  const getEscrowStatusText = (status: string): string => {
+    const statusMap: Record<string, string> = {
+      pending: 'قيد الانتظار',
+      held: 'محجوز',
+      released: 'مفرج عنه',
+      refunded: 'مسترد',
+    };
+    return statusMap[status] || status;
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>تفاصيل الحجز</Text>
+        <Text style={styles.bookingNumber}>
+          حجز #{selectedBooking.bookingNumber}
+        </Text>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>العرض</Text>
+        <Text style={styles.offerTitle}>{selectedBooking.offerTitleAr}</Text>
+        <Text style={styles.providerName}>
+          {selectedBooking.providerNameAr}
+        </Text>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>المعلومات المالية</Text>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>السعر:</Text>
+          <Text style={styles.infoValue}>
+            {selectedBooking.price.toFixed(2)} {selectedBooking.currency}
+          </Text>
+        </View>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>العربون:</Text>
+          <Text style={styles.infoValue}>
+            {selectedBooking.depositAmount.toFixed(2)}{' '}
+            {selectedBooking.currency}
+          </Text>
+        </View>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>حالة العربون:</Text>
+          <Text style={styles.infoValue}>
+            {getEscrowStatusText(selectedBooking.escrowStatus)}
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={[styles.button, styles.chatButton]}
+          onPress={handleChat}>
+          <Text style={styles.buttonText}>المحادثة</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.button, styles.escrowButton]}
+          onPress={handleEscrowStatus}>
+          <Text style={styles.buttonText}>حالة العربون</Text>
+        </TouchableOpacity>
+        {selectedBooking.status === 'pending' && (
+          <TouchableOpacity
+            style={[styles.button, styles.cancelButton]}
+            onPress={handleCancel}>
+            <Text style={styles.buttonText}>إلغاء الحجز</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  section: {
+    backgroundColor: '#fff',
+    padding: 16,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 16,
+    textAlign: 'right',
+  },
+  bookingNumber: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  offerTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 4,
+    textAlign: 'right',
+  },
+  providerName: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  infoLabel: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  infoValue: {
+    fontSize: 14,
+    color: '#000',
+    fontWeight: '600',
+    textAlign: 'right',
+  },
+  actions: {
+    padding: 16,
+    paddingBottom: 32,
+    gap: 12,
+  },
+  button: {
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  chatButton: {
+    backgroundColor: '#0066CC',
+  },
+  escrowButton: {
+    backgroundColor: '#9C27B0',
+  },
+  cancelButton: {
+    backgroundColor: '#ff4444',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
+

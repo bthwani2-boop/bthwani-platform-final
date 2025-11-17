@@ -14,6 +14,7 @@ import { MrfModule } from './modules/mrf/mrf.module';
 import { FieldModule } from './modules/field/field.module';
 import { PartnerModule } from './modules/partner/partner.module';
 import { CaptainModule } from './modules/captain/captain.module';
+import { HeatmapModule } from './modules/heatmap/heatmap.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { CaptainModule } from './modules/captain/captain.module';
     PartnerModule,
     FieldModule,
     CaptainModule,
+    HeatmapModule,
   ],
 })
 export class AppModule {}

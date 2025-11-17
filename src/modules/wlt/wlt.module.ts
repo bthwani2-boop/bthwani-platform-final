@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ScheduleModule } from '@nestjs/schedule';
 import { CoreModule } from '../../core/core.module';
 import { SharedModule } from '../../shared/shared.module';
 import {
@@ -11,10 +12,12 @@ import {
   WltExportsController,
   WltPartnersController,
   WltSubscriptionsController,
+  WltPaymentIntentsController,
 } from '../../../services/srv-wlt/src/interfaces/controllers';
 import {
   AccountService,
   SubscriptionService,
+  SubscriptionBillingService,
   CoaMappingService,
   LedgerEngine,
   TransferService,
@@ -30,6 +33,7 @@ import {
   MetricsAdapterService,
   IdempotencyService,
   OpaGuardService,
+  PaymentIntentService,
 } from '../../../services/srv-wlt/src/application/services';
 import {
   AccountRepository,
@@ -39,13 +43,17 @@ import {
   IdempotencyRepository,
   RuntimeConfigRepository,
   AuditLogRepository,
+  PaymentIntentRepository,
+  SubscriptionRepository,
+  SubscriptionInvoiceRepository,
 } from '../../../services/srv-wlt/src/infrastructure/repositories';
 
 @Module({
-  imports: [CoreModule, SharedModule],
+  imports: [CoreModule, SharedModule, ScheduleModule.forRoot()],
   controllers: [
     WltAccountsController,
     WltPaymentsController,
+    WltPaymentIntentsController,
     WltSettlementsController,
     WltConfigController,
     WltSupportController,
@@ -72,7 +80,9 @@ import {
     IdempotencyService,
     OpaGuardService,
     SubscriptionService,
+    SubscriptionBillingService,
     CoaMappingService,
+    PaymentIntentService,
     // Repositories
     AccountRepository,
     JournalEntryRepository,
@@ -81,6 +91,9 @@ import {
     IdempotencyRepository,
     RuntimeConfigRepository,
     AuditLogRepository,
+    PaymentIntentRepository,
+    SubscriptionRepository,
+    SubscriptionInvoiceRepository,
   ],
   exports: [
     AccountService,
@@ -93,6 +106,7 @@ import {
     LedgerEngine,
     SubscriptionService,
     CoaMappingService,
+    PaymentIntentService,
   ],
 })
 export class WltModule {}

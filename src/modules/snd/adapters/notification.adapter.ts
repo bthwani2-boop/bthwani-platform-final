@@ -142,4 +142,23 @@ export class SndNotificationAdapter {
       );
     }
   }
+
+  async notifyProviderRequestAssigned(request: SndRequestEntity, providerId: string): Promise<void> {
+    try {
+      await this.httpClient.post(
+        `${this.notificationsApiUrl}/api/notifications/snd/provider/request/assigned`,
+        {
+          request_id: request.id,
+          provider_id: providerId,
+          requester_id: request.requester_id,
+        },
+      );
+    } catch (error) {
+      this.logger.error(
+        'Failed to send provider request assigned notification',
+        error instanceof Error ? error.stack : String(error),
+        { requestId: request.id, providerId },
+      );
+    }
+  }
 }

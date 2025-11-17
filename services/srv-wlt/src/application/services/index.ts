@@ -14,5 +14,7 @@ export * from './metrics-adapter.service';
 export * from './idempotency.service';
 export * from './opa-guard.service';
 export * from './subscription.service';
+export * from './subscription-billing.service';
 export * from './coa-mapping.service';
+export * from './payment-intent.service';
 

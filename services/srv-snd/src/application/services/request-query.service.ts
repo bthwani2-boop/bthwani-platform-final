@@ -30,10 +30,9 @@ export class SndRequestQueryService {
     }
 
     const isRequester = request.requester_id === userId;
-    const isCaptain = request.assigned_captain_id === userId;
     const isProvider = request.assigned_provider_id === userId;
 
-    if (!isRequester && !isCaptain && !isProvider) {
+    if (!isRequester && !isProvider) {
       throw new ForbiddenException({
         type: 'https://errors.bthwani.com/snd/unauthorized',
         title: 'Unauthorized',
@@ -80,8 +79,8 @@ export class SndRequestQueryService {
     };
   }
 
-  async findRequestsByCaptain(
-    captainId: string,
+  async findRequestsByProvider(
+    providerId: string,
     query: ListRequestsDto,
   ): Promise<RequestListResult> {
     const requestOptions: {
@@ -97,7 +96,7 @@ export class SndRequestQueryService {
     if (query.cursor !== undefined) {
       requestOptions.cursor = query.cursor;
     }
-    const requests = await this.requestRepository.findByCaptain(captainId, requestOptions);
+    const requests = await this.requestRepository.findByProvider(providerId, requestOptions);
 
     const hasMore = query.limit && requests.length > query.limit;
     const items = hasMore ? requests.slice(0, query.limit) : requests;
@@ -110,7 +109,7 @@ export class SndRequestQueryService {
     };
   }
 
-  async findPendingInstantRequests(query: {
+  async findPendingSpecializedRequests(query: {
     categoryId?: string;
     cursor?: string;
     limit?: number;
@@ -128,7 +127,7 @@ export class SndRequestQueryService {
     if (query.cursor !== undefined) {
       requestOptions.cursor = query.cursor;
     }
-    const requests = await this.requestRepository.findPendingInstantRequests(requestOptions);
+    const requests = await this.requestRepository.findPendingSpecializedRequests(requestOptions);
 
     const hasMore = query.limit && requests.length > query.limit;
     const items = hasMore ? requests.slice(0, query.limit) : requests;

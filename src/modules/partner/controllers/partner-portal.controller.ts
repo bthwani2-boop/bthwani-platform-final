@@ -17,17 +17,24 @@ import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
 import { Roles } from '../../../core/guards/rbac.guard';
 import { PartnerRoleService } from '../services/partner-role.service';
-import { DshPartnersService } from '../../dsh/services/dsh-partners.service';
-import { BookingQueryService } from '../../arb/services/booking-query.service';
-import { BookingCommandService } from '../../arb/services/booking-command.service';
-import { BalanceService } from '../../wlt/services/balance.service';
-import { SettlementService } from '../../wlt/services/settlement.service';
-import { ExportService } from '../../wlt/services/export.service';
-import { AccountService } from '../../wlt/services/account.service';
-import { SubscriptionService } from '../../wlt/services/subscription.service';
-import { CoaMappingService } from '../../wlt/services/coa-mapping.service';
-import { AccountType } from '../../wlt/entities/account.entity';
-import { EntryCategory } from '../../wlt/entities/journal-entry.entity';
+import { PartnerBranchRepository } from '../repositories/partner-branch.repository';
+// Import services - using relative paths from controller location
+// From: src/modules/partner/controllers/
+// To: services/srv-*/src/application/services/
+import { DshPartnersService } from '../../../../services/srv-dsh/src/application/services/dsh-partners.service';
+import { DshStoreService } from '../../../../services/srv-dsh/src/application/services/dsh-store.service';
+import { BookingQueryService } from '../../../../services/srv-arb/src/application/services/booking-query.service';
+import { BookingCommandService } from '../../../../services/srv-arb/src/application/services/booking-command.service';
+import { BalanceService } from '../../../../services/srv-wlt/src/application/services/balance.service';
+import { SettlementService } from '../../../../services/srv-wlt/src/application/services/settlement.service';
+import { ExportService } from '../../../../services/srv-wlt/src/application/services/export.service';
+import { AccountService } from '../../../../services/srv-wlt/src/application/services/account.service';
+import { SubscriptionService } from '../../../../services/srv-wlt/src/application/services/subscription.service';
+import { CoaMappingService } from '../../../../services/srv-wlt/src/application/services/coa-mapping.service';
+// Import entities/types
+import { AccountType } from '../../../../services/srv-wlt/src/infrastructure/entities/account.entity';
+import { EntryCategory } from '../../../../services/srv-wlt/src/infrastructure/entities/journal-entry.entity';
+import { OrderStatus } from '../../../../services/srv-dsh/src/infrastructure/entities/order.entity';
 
 /**
  * Partner Portal Controller (WEB-PARTNER)
@@ -49,6 +56,7 @@ export class PartnerPortalController {
   constructor(
     private readonly roleService: PartnerRoleService,
     private readonly dshPartnersService: DshPartnersService,
+    private readonly dshStoreService: DshStoreService,
     private readonly bookingQueryService: BookingQueryService,
     private readonly bookingCommandService: BookingCommandService,
     private readonly balanceService: BalanceService,
@@ -57,6 +65,7 @@ export class PartnerPortalController {
     private readonly accountService: AccountService,
     private readonly subscriptionService: SubscriptionService,
     private readonly coaMappingService: CoaMappingService,
+    private readonly partnerBranchRepository: PartnerBranchRepository,
   ) {}
 
   // ==================== Dashboard ====================
@@ -80,26 +89,60 @@ export class PartnerPortalController {
       limit: 100,
     });
 
-    // Get finance overview
+    // Get store status
+    const storeStatus = await this.dshStoreService.getStoreStatus(user.sub);
+
+    // Calculate cancellations (today)
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const cancellations = orders.items.filter(
+      (order: any) =>
+        order.status === OrderStatus.CANCELLED &&
+        order.cancelled_at &&
+        new Date(order.cancelled_at) >= today,
+    ).length;
+
+    // Calculate revenue today
     const balance = account
       ? await this.balanceService.getBalance(account.id)
       : { balance: 0, currency: 'YER' };
 
+    // Get alerts
+    const alerts: Array<{ type: string; message: string; severity: string }> = [];
+    
+    // Check for pending orders
+    const pendingOrders = orders.items.filter(
+      (order: any) => order.status === OrderStatus.PENDING,
+    );
+    if (pendingOrders.length > 0) {
+      alerts.push({
+        type: 'pending_orders',
+        message: `لديك ${pendingOrders.length} طلب في انتظار القبول`,
+        severity: 'warning',
+      });
+    }
+
+    // Check for low balance
+    if (account && balance.balance < 1000) {
+      alerts.push({
+        type: 'low_balance',
+        message: 'رصيدك منخفض',
+        severity: 'info',
+      });
+    }
+
     return {
-      store_status: {
-        is_open: true, // TODO: Get from store entity
-        updated_at: new Date().toISOString(),
-      },
+      store_status: storeStatus,
       today: {
         orders_count: orders.items.length,
         bookings_count: (bookings as any).items?.length || 0,
-        cancellations: 0, // TODO: Calculate
+        cancellations,
       },
       revenue_today: {
-        amount: '0',
-        currency: 'YER',
+        amount: balance.balance.toString(),
+        currency: balance.currency,
       },
-      alerts: [], // TODO: Add alerts
+      alerts,
     };
   }
 
@@ -309,7 +352,7 @@ export class PartnerPortalController {
     let totalCommissionsDsh = 0;
     let totalCommissionsArb = 0;
 
-    transactions.items.forEach((tx) => {
+    transactions.items.forEach((tx: any) => {
       if (tx.serviceRef === 'DSH') {
         if (tx.category === 'sale' && tx.entryType === 'CREDIT') {
           totalSalesDsh += tx.amount;
@@ -342,7 +385,49 @@ export class PartnerPortalController {
       },
       net_payable: { amount: netPayable.toString(), currency: 'YER' },
       pending_balance: { amount: balance.balance.toString(), currency: balance.currency },
-      next_settlement: null,
+      next_settlement: await this.calculateNextSettlementDate(user.sub),
+    };
+  }
+
+  private async calculateNextSettlementDate(partnerId: string): Promise<{
+    date: string;
+    amount: { amount: string; currency: string };
+  } | null> {
+    // Get last settlement
+    const settlements = await this.settlementService.listBatches({
+      partnerId,
+      limit: 1,
+    });
+
+    const lastSettlement = (settlements as any).items?.[0];
+    
+    if (!lastSettlement) {
+      // Default to next week if no settlements
+      const nextDate = new Date();
+      nextDate.setDate(nextDate.getDate() + 7);
+      const dateStr = nextDate.toISOString().split('T')[0];
+      if (!dateStr) {
+        return null;
+      }
+      return {
+        date: dateStr,
+        amount: { amount: '0', currency: 'YER' },
+      };
+    }
+
+    // Calculate next settlement date (weekly cycle)
+    const lastDate = new Date(lastSettlement.period_end);
+    const nextDate = new Date(lastDate);
+    nextDate.setDate(nextDate.getDate() + 7); // Weekly settlement cycle
+
+    const dateStr = nextDate.toISOString().split('T')[0];
+    if (!dateStr) {
+      return null;
+    }
+
+    return {
+      date: dateStr,
+      amount: { amount: '0', currency: 'YER' }, // Amount will be calculated when settlement is created
     };
   }
 
@@ -371,7 +456,7 @@ export class PartnerPortalController {
       ...(service ? { serviceRef: service } : {}),
     });
 
-    const items = transactions.items.map((tx) => ({
+    const items = transactions.items.map((tx: any) => ({
       id: tx.id,
       date: tx.createdAt.toISOString(),
       reference: tx.transactionRef,
@@ -482,13 +567,13 @@ export class PartnerPortalController {
   @ApiOperation({ summary: 'Get subscription status' })
   async getSubscriptionStatus(@CurrentUser() user: JwtPayload): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'subscription', 'read');
-    const status = await this.subscriptionService.getStatus(user.sub);
+    const status = await this.subscriptionService.getStatus(user.sub) as any;
     return {
       plan_code: status.plan_code,
       plan_name: status.plan_name,
       status: status.status,
-      start_date: status.start_date.toISOString().split('T')[0],
-      end_date: status.end_date?.toISOString().split('T')[0] || null,
+      start_date: status.start_date instanceof Date ? status.start_date.toISOString().split('T')[0] : status.start_date,
+      end_date: status.end_date instanceof Date ? status.end_date.toISOString().split('T')[0] : (status.end_date || null),
       commission_effect: status.commission_effect,
     };
   }
@@ -498,7 +583,7 @@ export class PartnerPortalController {
   async getSubscriptionPlans(): Promise<unknown> {
     const plans = await this.subscriptionService.getPlans();
     return {
-      plans: plans.map((plan) => ({
+      plans: plans.map((plan: any) => ({
         code: plan.code,
         name: plan.name,
         name_ar: plan.name_ar,
@@ -534,14 +619,14 @@ export class PartnerPortalController {
         payment_method: body.payment_method || 'settlement_deduction',
       },
       idempotencyKey,
-    );
+    ) as any;
 
     return {
       plan_code: status.plan_code,
       plan_name: status.plan_name,
       status: status.status,
-      start_date: status.start_date.toISOString().split('T')[0],
-      end_date: status.end_date?.toISOString().split('T')[0] || null,
+      start_date: status.start_date instanceof Date ? status.start_date.toISOString().split('T')[0] : status.start_date,
+      end_date: status.end_date instanceof Date ? status.end_date.toISOString().split('T')[0] : (status.end_date || null),
       commission_effect: status.commission_effect,
     };
   }
@@ -559,22 +644,35 @@ export class PartnerPortalController {
     @Body() body: { is_open: boolean },
   ): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'store', 'toggle');
-    // TODO: Implement store toggle
+    
+    const store = await this.dshStoreService.toggleStoreStatus(
+      user.sub,
+      body.is_open,
+      idempotencyKey,
+    );
+
     return {
-      is_open: body.is_open,
-      updated_at: new Date().toISOString(),
+      is_open: store.is_open,
+      updated_at: store.updated_at.toISOString(),
     };
   }
 
   @Get('branches')
   @ApiOperation({ summary: 'List partner branches' })
   async listBranches(@CurrentUser() user: JwtPayload): Promise<unknown> {
-    // TODO: Fetch from partner entity
+    const branches = await this.partnerBranchRepository.findActiveByPartnerId(user.sub);
+
     return {
-      items: [
-        { id: 'branch_1', name: 'Main Branch', address: 'Address 1' },
-        { id: 'branch_2', name: 'Branch 2', address: 'Address 2' },
-      ],
+      items: branches.map((branch) => ({
+        id: branch.id,
+        name: branch.name,
+        name_ar: branch.name_ar,
+        address: branch.address,
+        city: branch.city,
+        district: branch.district,
+        phone: branch.phone,
+        store_id: branch.store_id,
+      })),
     };
   }
 

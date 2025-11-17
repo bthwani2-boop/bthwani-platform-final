@@ -4,6 +4,10 @@ import { ReportRepository } from '../../infrastructure/repositories/report.repos
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { ReportEntity, ReportType } from '../../infrastructure/entities/report.entity';
 import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.entity';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
+import { MRF_CONFIG } from '../../config/mrf.config';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
 
 @Injectable()
 export class MatchingService {
@@ -11,6 +15,8 @@ export class MatchingService {
     private readonly reportRepository: ReportRepository,
     private readonly matchRepository: MatchRepository,
     private readonly logger: LoggerService,
+    private readonly notificationAdapter: MrfNotificationAdapter,
+    private readonly auditLogger: MrfAuditLogger,
   ) {}
 
   async findMatches(reportId: string): Promise<MatchEntity[]> {
@@ -23,8 +29,8 @@ export class MatchingService {
     const oppositeType = report.type === ReportType.LOST ? ReportType.FOUND : ReportType.LOST;
     const candidateReports = await this.reportRepository.findForMatching(oppositeType, {
       excludeReportIds: [reportId],
-      maxAgeDays: 90, // Match within 90 days
-      limit: 50,
+      maxAgeDays: MRF_CONFIG.MAX_MATCH_AGE_DAYS,
+      limit: MRF_CONFIG.MAX_MATCH_CANDIDATES,
     });
 
     const matches: MatchEntity[] = [];
@@ -44,8 +50,7 @@ export class MatchingService {
       const similarityScore = this.calculateSimilarity(report, candidate);
 
       // Only create match if similarity is above threshold
-      const threshold = parseFloat(process.env.VAR_MRF_MATCH_THRESHOLD || '0.6');
-      if (similarityScore >= threshold) {
+      if (similarityScore >= MRF_CONFIG.MATCH_THRESHOLD) {
         const match = new MatchEntity();
         if (report.type === ReportType.LOST) {
           match.lost_report_id = reportId;
@@ -69,6 +74,41 @@ export class MatchingService {
 
         const savedMatch = await this.matchRepository.create(match);
         matches.push(savedMatch);
+
+        // Audit log
+        this.auditLogger
+          .log({
+            entityType: MrfAuditEntityType.MATCH,
+            entityId: savedMatch.id,
+            action: MrfAuditAction.CREATE_MATCH,
+            newValues: {
+              lost_report_id: savedMatch.lost_report_id,
+              found_report_id: savedMatch.found_report_id,
+              similarity_score: savedMatch.similarity_score,
+              distance_km: savedMatch.distance_km,
+            },
+          })
+          .catch((error) => {
+            this.logger.error('Error logging audit', { error, matchId: savedMatch.id });
+          });
+
+        // Send notifications to both parties
+        const lostReport = report.type === ReportType.LOST ? report : candidate;
+        const foundReport = report.type === ReportType.FOUND ? report : candidate;
+
+        this.notificationAdapter
+          .notifyMatchCreated(
+            lostReport.user_id,
+            foundReport.user_id,
+            savedMatch.id,
+            reportId,
+          )
+          .catch((error) => {
+            this.logger.error('Error sending match notification', {
+              error: error instanceof Error ? error.message : String(error),
+              matchId: savedMatch.id,
+            });
+          });
       }
     }
 

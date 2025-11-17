@@ -249,6 +249,33 @@ export class AuditLoggerService {
     await this.auditLogRepository.create(log);
   }
 
+  async logPaymentIntent(params: {
+    intentId: string;
+    orderReference: string;
+    amount: number;
+    status: string;
+    userId?: string;
+    traceId?: string;
+  }): Promise<void> {
+    const log = new AuditLogEntity();
+    log.entity_type = 'payment_intent';
+    log.entity_id = params.intentId;
+    log.action = 'payment_intent';
+    if (params.userId !== undefined) {
+      log.user_id = params.userId;
+    }
+    log.after_state = {
+      intent_id: params.intentId,
+      order_reference: params.orderReference,
+      amount: params.amount,
+      status: params.status,
+    };
+    log.trace_id = params.traceId || randomUUID();
+    log.hash = this.computeHash(log);
+
+    await this.auditLogRepository.create(log);
+  }
+
   async logSettlementApproval(params: {
     batchId: string;
     approverId: string;

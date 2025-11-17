@@ -27,6 +27,13 @@ The **DASH-FLEET** is the fleet management dashboard for monitoring and managing
 3. Fleet responds to alerts and escalates as needed.
 4. Fleet tracks alert resolution and follow-up actions.
 
+### 2.4 Heatmap Analysis
+
+1. Fleet views heatmap via `DASH_FLEET_HEATMAP` screen (`GET /api/ops/heatmap`).
+2. Fleet selects heatmap type (demand/supply/balance), time bucket, and service filter.
+3. Fleet identifies captain distribution gaps and optimization opportunities.
+4. Fleet makes decisions: redirect captains, adjust coverage, optimize fleet allocation.
+
 ## 3. Guards & Policies
 
 - **RBAC**: Role-based access control (fleet role required for all screens).
@@ -43,6 +50,7 @@ The **DASH-FLEET** is the fleet management dashboard for monitoring and managing
 | `DASH_FLEET_CAPTAIN_STATUS` | AMN     | Captain status monitoring | `/api/amn/captains`    |
 | `DASH_FLEET_DSH_DELIVERIES` | DSH     | DSH delivery monitoring   | `/api/ops/dls/orders`  |
 | `DASH_FLEET_ALERTS`         | GLOBAL  | Fleet alerts              | `[TBD]` (G-ALERT-BIND) |
+| `DASH_FLEET_HEATMAP`        | GLOBAL  | Fleet heatmap analysis    | `/api/ops/heatmap`     |
 
 _Full catalog available in `dashboards/dash-fleet/SCREENS_CATALOG.csv`._
 

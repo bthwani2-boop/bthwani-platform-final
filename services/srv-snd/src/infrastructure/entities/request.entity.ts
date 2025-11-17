@@ -2,13 +2,14 @@ import { Entity, PrimaryKey, Property, Enum, Index } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 
 export enum SndRequestType {
-  INSTANT = 'instant',
+  // INSTANT requests have been migrated to DSH Thwani
+  // Only SPECIALIZED requests are supported in SND now
   SPECIALIZED = 'specialized',
 }
 
 export enum SndRequestStatus {
   PENDING = 'pending',
-  PRICING_REVIEW = 'pricing_review',
+  // PRICING_REVIEW removed - pricing migrated to DSH Thwani
   ROUTED = 'routed',
   ACCEPTED = 'accepted',
   IN_PROGRESS = 'in_progress',
@@ -16,11 +17,12 @@ export enum SndRequestStatus {
   CANCELLED = 'cancelled',
   ESCALATED = 'escalated',
   DISPUTED = 'disputed',
-  CLOSED = 'closed',
+  // CLOSED removed - proof-of-close migrated to DSH Thwani
 }
 
 export enum SndRoutingType {
-  CAPTAIN = 'captain',
+  // CAPTAIN routing has been migrated to DSH Thwani
+  // Only SPECIALIZED_PROVIDER and MANUAL_QUEUE are supported in SND now
   SPECIALIZED_PROVIDER = 'specialized_provider',
   MANUAL_QUEUE = 'manual_queue',
 }
@@ -30,10 +32,8 @@ export enum SndRoutingType {
 @Index({ properties: ['type', 'status', 'created_at'] })
 @Index({ properties: ['category_id', 'status'] })
 @Index({ properties: ['routing_type', 'status'] })
-@Index({ properties: ['assigned_captain_id', 'status'] })
 @Index({ properties: ['assigned_provider_id', 'status'] })
 @Index({ properties: ['idempotency_key'] })
-@Index({ properties: ['ledger_transaction_id'] })
 export class SndRequestEntity {
   @PrimaryKey({ type: 'uuid' })
   id: string = randomUUID();
@@ -68,46 +68,14 @@ export class SndRequestEntity {
   @Property({ type: 'varchar', length: 50, nullable: true })
   routing_type?: SndRoutingType;
 
-  @Property({ type: 'varchar', length: 255, nullable: true })
-  assigned_captain_id?: string;
+  // assigned_captain_id removed - captain routing migrated to DSH Thwani
 
   @Property({ type: 'varchar', length: 255, nullable: true })
   assigned_provider_id?: string;
 
-  // Pricing (instant only)
-  @Property({ type: 'integer', nullable: true })
-  price_min_yer?: number;
-
-  @Property({ type: 'integer', nullable: true })
-  price_max_yer?: number;
-
-  @Property({ type: 'integer', nullable: true })
-  price_final_yer?: number;
-
-  @Property({ type: 'boolean', default: false })
-  pricing_requires_review: boolean = false;
-
-  // Proof of close (instant only)
-  @Property({ type: 'varchar', length: 6, nullable: true })
-  close_code?: string;
-
-  @Property({ type: 'varchar', length: 255, nullable: true })
-  close_recipient_name?: string;
-
-  @Property({ type: 'timestamp', nullable: true })
-  closed_at?: Date;
-
-  // Ledger integration (instant only)
-  @Property({ type: 'uuid', nullable: true })
-  ledger_transaction_id?: string;
-
-  @Property({ type: 'varchar', length: 255, nullable: true })
-  ledger_entry_type?: string;
+  // Payment is handled externally - no in-app payment integration
 
   // Timestamps
-  @Property({ type: 'timestamp', nullable: true })
-  priced_at?: Date;
-
   @Property({ type: 'timestamp', nullable: true })
   routed_at?: Date;
 

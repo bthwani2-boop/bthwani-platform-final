@@ -403,8 +403,8 @@ DSH integrates across multiple surfaces (mobile apps and dashboards) with compre
 
 | Surface      | screen_id                | Description                         | Source                                   |
 | ------------ | ------------------------ | ----------------------------------- | ---------------------------------------- |
-| APP-USER     | `app_user.checkout`      | Checkout flow and payment selection | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.order.details` | Order detail and tracking screen    | `apps/user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.checkout`      | Checkout flow and payment selection | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.order.details` | Order detail and tracking screen    | `apps/app-user/SCREENS_CATALOG.csv`          |
 | APP-PARTNER  | `partner.orders.detail`  | Partner order management view       | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-CAPTAIN  | `captain.orders.detail`  | Captain execution dashboard         | `apps/captain/SCREENS_CATALOG.csv`       |
 | APP-FIELD    | `field.partner.intake`   | Field onboarding form for partners  | `apps/field/SCREENS_CATALOG.csv`         |

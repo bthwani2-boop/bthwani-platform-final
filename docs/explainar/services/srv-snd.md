@@ -2,41 +2,35 @@
 
 ## 1. Overview
 
-The **SND** service (Ø³Ù†Ø¯) provides a unified service for two types of help requests: **Instant Help (Ù…Ø³Ø§Ø¹Ø¯Ø© ÙÙˆØ±ÙŠØ©)** with pricing, captain routing, and in-app completion with proof-of-close codes; and **Specialized Services (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©)** with chat-only tracking and external payment processing.
+The **SND** service (Ø³Ù†Ø¯) provides specialized services (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©) with chat-only tracking. **Note**: Instant Help requests have been migrated to DSH Thwani submodule.
 
 ## 2. Core Journeys
 
-### 2.1 Instant Help Request (User)
-
-1. User creates instant request via `POST /api/snd/requests` with category and description.
-2. Pricing engine calculates price range (category > region > global).
-3. Routing engine assigns to captain or specialized provider.
-4. User communicates via encrypted chat.
-5. Captain generates 6-digit close code.
-6. User verifies close code and request status updates to `CLOSED`.
-
-### 2.2 Specialized Service Request (User)
+### 2.1 Specialized Service Request (User)
 
 1. User creates specialized request via `POST /api/snd/requests` with type `specialized`.
-2. Request routed to specialized provider (no pricing, no captain routing).
-3. User communicates via encrypted chat.
-4. External payment processing (no WLT integration).
+2. Request routed to specialized provider or manual queue.
+3. Provider accepts request via `POST /api/snd/provider/requests/:request_id/accept`.
+4. Provider updates status to `IN_PROGRESS` when starting work.
+5. User and provider communicate via encrypted chat.
+6. Provider or user completes request (status `COMPLETED`).
+7. Payment handled externally (no in-app payment integration).
 
-### 2.3 Captain Journey
+### 2.2 Provider Journey
 
-1. Captain receives instant requests via `GET /api/snd/captain/requests`.
-2. Captain accepts request via `POST /api/snd/captain/requests/:request_id/accept`.
-3. Captain updates status and communicates via chat.
-4. Captain generates close code via `POST /api/snd/captain/requests/:request_id/close-code`.
-5. Request closes and ledger entry created via WLT.
+1. Provider receives available requests via `GET /api/snd/provider/requests`.
+2. Provider accepts request via `POST /api/snd/provider/requests/:request_id/accept`.
+3. Provider updates status to `IN_PROGRESS` when starting work.
+4. Provider communicates via encrypted chat.
+5. Provider completes request via `POST /api/snd/provider/requests/:request_id/complete`.
 
 ## 3. Guards & Policies
 
-- **Idempotency-Key** enforced on all state-changing calls (requests, status updates, close codes).
+- **Idempotency-Key** enforced on all state-changing calls (requests, status updates).
 - **Step-Up** required for critical approvals (admin config changes, support actions).
 - **Privacy**: chat payloads encrypted (AES-256-GCM); phone numbers masked; no raw phones in logs.
-- **Webhooks**: all inbound endpoints enforce HMAC signatures with â‰¤300s replay window.
-- **Wallet**: ledger entries only for instant requests (no bank payouts); specialized services no in-app collection.
+- **Webhooks**: all inbound endpoints enforce HMAC signatures with ≤300s replay window.
+- **Payment**: External payment processing only (no in-app payment integration).
 
 ## 4. Screens / APIs / Interfaces
 
@@ -44,9 +38,9 @@ The **SND** service (Ø³Ù†Ø¯) provides a unified service for two types of 
 
 | Surface      | screen_id               | Description                | Source                                   |
 | ------------ | ----------------------- | -------------------------- | ---------------------------------------- |
-| APP-USER     | `app_user.snd.request`  | Create help request        | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.snd.tracking` | Track request status       | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-CAPTAIN  | `captain.snd.requests`  | Captain request management | `apps/captain/SCREENS_CATALOG.csv`       |
+| APP-USER     | `app_user.snd.request`  | Create specialized service request | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.snd.tracking` | Track request status       | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-PROVIDER | `provider.snd.requests` | Provider request management | `apps/provider/SCREENS_CATALOG.csv`       |
 | DASH-ADMIN   | `admin.snd.config`      | SND configuration and KPIs | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
 | DASH-SUPPORT | `support.snd.cases`     | Support case management    | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 
@@ -79,41 +73,39 @@ SND integrates with the unified `RuntimeVariablesService` for:
 
 ## 6. Integrations & Runtime Variables
 
-- **Dependent services**: `WLT` (ledger entries for instant requests only), `NOTIFICATIONS` (push notifications), `IDENTITY` (masked contacts).
+- **Dependent services**: `NOTIFICATIONS` (push notifications), `IDENTITY` (masked contacts).
 - **Shared services**: `RuntimeVariablesService`.
-- **Applications**: `APP-USER`, `APP-CAPTAIN`, dashboards (`admin`, `support`).
+- **Applications**: `APP-USER`, `APP-PROVIDER`, dashboards (`admin`, `support`).
 - **Runtime examples**:
-  - `VAR_SND_CHAT_ENCRYPTION_KEY` â€” chat encryption key (hex).
-  - `VAR_SND_CHAT_RETENTION_DAYS` â€” chat message retention (default: 30).
-  - `VAR_SND_PRICING_*` â€” pricing configuration variables.
-  - `VAR_SVC_SND_ENABLED` â€” enable/disable SND service globally.
-  - `VAR_WEBAPP_FEATURE_SND_MODE` â€” SND mode for web-app (default: "full").
+  - `VAR_SND_CHAT_ENCRYPTION_KEY` — chat encryption key (hex).
+  - `VAR_SND_CHAT_RETENTION_DAYS` — chat message retention (default: 30).
+  - `VAR_SND_REQUEST_EXPIRY_HOURS` — request expiry timeout (default: 48 hours).
+  - `VAR_SVC_SND_ENABLED` — enable/disable SND service globally.
+  - `VAR_WEBAPP_FEATURE_SND_MODE` — SND mode for web-app (default: "full").
   - Runtime keys managed through the control panel and documented in `runtime/RUNTIME_VARS_CATALOG.csv`.
 
-## 7. Pricing Engine (Instant Only)
+## 7. Routing Engine
 
-### Pricing Calculation
+### Routing Types
 
-- Price ranges (min/max in YER minor units).
-- Category-specific profiles.
-- Region-specific overrides.
-- Scope precedence: Category > Region > Global.
-- Review flags for unclear requests.
+- **Specialized Provider**: Auto-routing to available specialized providers based on category.
+- **Manual Queue**: Admin-controlled assignment when auto-routing is disabled.
 
-### Routing
+### Provider Assignment
 
-- **Captain**: Auto-routing to available captains for instant requests.
-- **Specialized Provider**: Assignment to specialized service providers.
-- **Manual Queue**: Admin-controlled assignment.
+- Providers can accept requests via `POST /api/snd/provider/requests/:request_id/accept`.
+- Admin can manually assign providers via `POST /api/snd/admin/providers/:provider_id/assign`.
+- Provider validation ensures active and verified providers only.
 
-## 8. Proof-of-Close (Instant Only)
+## 8. Completion Workflow
 
-### Workflow
+### Specialized Services Completion
 
-1. Captain generates 6-digit code via `POST /api/snd/captain/requests/:request_id/close-code`.
-2. User verifies code with recipient name via `POST /api/snd/requests/:request_id/close`.
-3. Automatic ledger entry creation via WLT adapter.
-4. Request status updates to `CLOSED`.
+1. Provider marks request as `IN_PROGRESS` when starting work.
+2. Provider or requester can complete request (status `COMPLETED`).
+3. Provider can complete from `ACCEPTED` or `IN_PROGRESS` status.
+4. Requester can complete only from `IN_PROGRESS` status.
+5. Payment handled externally (no in-app payment integration).
 
 ## 9. Database Migrations & Seeders
 
@@ -123,11 +115,10 @@ The SND service includes database migrations for core entities:
 
 #### Core Tables
 
-- **SndRequestEntity** (`snd_requests`): Main request entity supporting both instant and specialized types.
-- **SndCategoryEntity** (`snd_categories`): Request categories (instant-only, specialized-only, or both).
-- **SndPricingProfileEntity** (`snd_pricing_profiles`): Pricing ranges and caps for instant requests.
+- **SndRequestEntity** (`snd_requests`): Main request entity for specialized services only.
+- **SndCategoryEntity** (`snd_categories`): Request categories (specialized-only).
+- **SndProviderEntity** (`snd_providers`): Specialized service providers.
 - **SndChatMessageEntity** (`snd_chat_messages`): Encrypted chat messages with phone masking.
-- **SndProofCloseEntity** (`snd_proof_closes`): 6-digit close codes for instant request completion.
 - **SndConfigEntity** (`snd_configs`): Service configuration by scope.
 - **SndAuditLogEntity** (`snd_audit_logs`): Immutable audit trail.
 

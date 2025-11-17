@@ -24,15 +24,30 @@
 - Should follow GOV-02 design system rules (designsystem/).
 - SEO and security headers should be aligned with templates in security_headers/.
 
-## 5. Open Questions / TBD
+## 5. Tech Stack & Configuration
 
-- Exact tech stack (static site vs Next.js app).
-- Localization strategy (ar/en) and routing (/ar, /en).
-- Analytics and tracking (privacy-compliant).
+- **Tech Stack**: Next.js 14 (App Router) with Static Export (SSG)
+- **Localization**: `next-intl` with `/ar` and `/en` subpaths (default: Arabic RTL)
+- **Analytics**: Plausible (privacy-focused, GDPR compliant)
+- **See**: `TECH_STACK.md`, `I18N_STRATEGY.md`, `ERROR_CATALOG.md`
 
-## 6. Next Steps
+## 6. Implementation Status
 
-1. Finalize sitemap (WEB_SITE_SITEMAP.md).
-2. Choose stack and bootstrap project under web/website/.
-3. Wire to design system and shared UI components.
-4. Add entries to docs/SERVICES_MATRIX.md for WEB-SITE where applicable.
+✅ **Completed**:
+- Tech stack defined (Next.js 14 with SSG)
+- Localization strategy implemented (`next-intl` with `/ar` and `/en`)
+- Project structure created
+- Design system integration ready
+- Error catalog created
+- Accessibility checklist created
+
+⏳ **In Progress**:
+- Content pages implementation
+- Analytics integration
+- SEO optimization
+
+📝 **Next Steps**:
+1. Implement service landing pages
+2. Add structured data (Schema.org)
+3. Integrate analytics (Plausible)
+4. Add entries to `traces/TRACE_TABLE.csv` for routes

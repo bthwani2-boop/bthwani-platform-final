@@ -1,56 +1,54 @@
 import { Module } from '@nestjs/common';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
+import { ScheduleModule } from '@nestjs/schedule';
 
 import {
   SndRequestEntity,
   SndCategoryEntity,
-  SndPricingProfileEntity,
   SndChatMessageEntity,
-  SndProofCloseEntity,
   SndConfigEntity,
   SndAuditLogEntity,
+  SndProviderEntity,
 } from '../../../services/srv-snd/src/infrastructure/entities';
 
 import {
   SndRequestRepository,
   SndCategoryRepository,
-  SndPricingProfileRepository,
   SndChatMessageRepository,
-  SndProofCloseRepository,
   SndConfigRepository,
   SndAuditLogRepository,
+  SndProviderRepository,
 } from '../../../services/srv-snd/src/infrastructure/repositories';
 
 import {
   SndRequestCommandService,
   SndRequestQueryService,
-  PricingEngineService,
   RoutingEngineService,
   SndChatService,
-  SndProofCloseService,
   SndAuditLogger,
   SndMetricsCollectorService,
+  SndProviderService,
+  SndCompletionService,
 } from '../../../services/srv-snd/src/application/services';
+import { SndScheduledJobsService } from '../../../services/srv-snd/src/application/jobs/snd-scheduled-jobs.service';
 
-import { SndWalletAdapter, SndNotificationAdapter, SndIdentityAdapter } from './adapters';
+import { SndNotificationAdapter, SndIdentityAdapter } from './adapters';
 
 import {
   SndUserController,
-  SndCaptainController,
   SndAdminController,
   SndSupportController,
+  SndProviderController,
 } from '../../../services/srv-snd/src/interfaces/controllers';
 
 /**
  * SND Module (سند)
  *
- * Service for instant help requests and specialized services:
- * - Request creation (instant|specialized)
- * - Pricing engine (instant only)
- * - Routing engine (captain/specialized/manual)
+ * Service for specialized services only (instant help requests migrated to DSH Thwani):
+ * - Request creation (specialized only)
+ * - Routing engine (specialized provider/manual queue)
  * - Chat service with phone masking
- * - Proof-of-close with 6-digit code
- * - Wallet integration (ledger entries only, no bank payouts)
+ * - External payment processing (no in-app collection)
  * - Admin/Support dashboards
  * - Audit logging
  *
@@ -58,37 +56,42 @@ import {
  */
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     MikroOrmModule.forFeature([
       SndRequestEntity,
       SndCategoryEntity,
-      SndPricingProfileEntity,
       SndChatMessageEntity,
-      SndProofCloseEntity,
       SndConfigEntity,
       SndAuditLogEntity,
+      SndProviderEntity,
     ]),
   ],
-  controllers: [SndUserController, SndCaptainController, SndAdminController, SndSupportController],
+  controllers: [
+    SndUserController,
+    SndAdminController,
+    SndSupportController,
+    SndProviderController,
+  ],
   providers: [
     // Repositories
     SndRequestRepository,
     SndCategoryRepository,
-    SndPricingProfileRepository,
     SndChatMessageRepository,
-    SndProofCloseRepository,
     SndConfigRepository,
     SndAuditLogRepository,
+    SndProviderRepository,
     // Services
     SndRequestCommandService,
     SndRequestQueryService,
-    PricingEngineService,
     RoutingEngineService,
     SndChatService,
-    SndProofCloseService,
     SndAuditLogger,
     SndMetricsCollectorService,
+    SndProviderService,
+    SndCompletionService,
+    // Scheduled Jobs
+    SndScheduledJobsService,
     // Adapters
-    SndWalletAdapter,
     SndNotificationAdapter,
     SndIdentityAdapter,
   ],

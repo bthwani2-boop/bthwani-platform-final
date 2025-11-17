@@ -4,6 +4,10 @@ import { ReportRepository } from '../../infrastructure/repositories/report.repos
 import { MatchingService } from './matching.service';
 import { ReportEntity, ReportType, ReportStatus } from '../../infrastructure/entities/report.entity';
 import { CreateReportDto } from '../../interfaces/dto/reports/create-report.dto';
+import { PiiMasker } from '../../infrastructure/utils/pii-masker.util';
+import { MRF_CONFIG } from '../../config/mrf.config';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
 
 @Injectable()
 export class ReportCommandService {
@@ -11,6 +15,7 @@ export class ReportCommandService {
     private readonly reportRepository: ReportRepository,
     private readonly matchingService: MatchingService,
     private readonly logger: LoggerService,
+    private readonly auditLogger: MrfAuditLogger,
   ) {}
 
   async createReport(userId: string, createDto: CreateReportDto): Promise<ReportEntity> {
@@ -44,11 +49,28 @@ export class ReportCommandService {
       report.lost_or_found_date = new Date(createDto.lost_or_found_date);
     }
 
-    // Set expiration (90 days)
+    // Set expiration using config
     report.expired_at = new Date();
-    report.expired_at.setDate(report.expired_at.getDate() + 90);
+    report.expired_at.setDate(report.expired_at.getDate() + MRF_CONFIG.REPORT_EXPIRY_DAYS);
 
     const savedReport = await this.reportRepository.create(report);
+
+    // Audit log
+    this.auditLogger
+      .log({
+        entityType: MrfAuditEntityType.REPORT,
+        entityId: savedReport.id,
+        action: MrfAuditAction.CREATE_REPORT,
+        userId,
+        newValues: {
+          type: savedReport.type,
+          status: savedReport.status,
+          item_description: savedReport.item_description,
+        },
+      })
+      .catch((error) => {
+        this.logger.error('Error logging audit', { error, reportId: savedReport.id });
+      });
 
     // Find matches asynchronously
     this.matchingService.findMatches(savedReport.id).catch((error) => {
@@ -59,6 +81,7 @@ export class ReportCommandService {
       reportId: savedReport.id,
       userId,
       type: createDto.type,
+      ...PiiMasker.maskReportForLog(savedReport),
     });
 
     return savedReport;
@@ -90,6 +113,7 @@ export class ReportCommandService {
       });
     }
 
+    const oldStatus = report.status;
     report.status = status;
     if (status === ReportStatus.MATCHED) {
       report.matched_at = new Date();
@@ -101,10 +125,25 @@ export class ReportCommandService {
 
     await this.reportRepository.update(report);
 
+    // Audit log
+    this.auditLogger
+      .log({
+        entityType: MrfAuditEntityType.REPORT,
+        entityId: reportId,
+        action: status === ReportStatus.CLOSED ? MrfAuditAction.CLOSE_REPORT : MrfAuditAction.UPDATE_REPORT,
+        userId,
+        oldValues: { status: oldStatus },
+        newValues: { status },
+      })
+      .catch((error) => {
+        this.logger.error('Error logging audit', { error, reportId });
+      });
+
     this.logger.log('Report status updated', {
       reportId,
       userId,
       status,
+      ...PiiMasker.maskReportForLog(report),
     });
 
     return report;

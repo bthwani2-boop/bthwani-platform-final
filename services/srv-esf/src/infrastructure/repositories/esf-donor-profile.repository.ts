@@ -3,6 +3,7 @@ import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
 import { EsfDonorProfileEntity } from '../entities/esf-donor-profile.entity';
 import { BloodType, RhFactor } from '../entities/esf-request.entity';
+import { canDonateTo } from '../../domain/esf.types';
 
 @Injectable()
 export class EsfDonorProfileRepository {
@@ -28,19 +29,23 @@ export class EsfDonorProfileRepository {
   }
 
   async findAvailableDonors(
-    aboType: BloodType,
-    rhFactor: RhFactor,
+    requesterAboType: BloodType,
+    requesterRhFactor: RhFactor,
     city?: string,
+    district?: string,
     options?: { excludeUserIds?: string[]; limit?: number },
   ): Promise<EsfDonorProfileEntity[]> {
+    // Fetch all available donors (we'll filter by compatibility in memory)
     const where: Record<string, unknown> = {
       is_available: true,
-      abo_type: aboType,
-      rh_factor: rhFactor,
     };
 
     if (city) {
       where.city = city;
+    }
+
+    if (district) {
+      where.district = district;
     }
 
     if (options?.excludeUserIds && options.excludeUserIds.length > 0) {
@@ -52,11 +57,25 @@ export class EsfDonorProfileRepository {
       orderBy: { last_donation_at: 'ASC' },
     });
 
+    // Filter by cooldown and ABO/Rh compatibility
     const filtered = donors.filter((donor) => {
+      // Check cooldown
       if (donor.cooldown_until && donor.cooldown_until > now) {
         return false;
       }
-      return true;
+
+      // Check if donor has blood type info
+      if (!donor.abo_type || !donor.rh_factor) {
+        return false;
+      }
+
+      // Check ABO/Rh compatibility
+      return canDonateTo(
+        donor.abo_type,
+        donor.rh_factor,
+        requesterAboType,
+        requesterRhFactor,
+      );
     });
 
     if (options?.limit) {
@@ -67,17 +86,16 @@ export class EsfDonorProfileRepository {
   }
 
   async findAvailableDonorsInRadius(
-    aboType: BloodType,
-    rhFactor: RhFactor,
+    requesterAboType: BloodType,
+    requesterRhFactor: RhFactor,
     centerLat: number,
     centerLon: number,
     radiusKm: number,
     options?: { excludeUserIds?: string[]; limit?: number },
   ): Promise<EsfDonorProfileEntity[]> {
+    // Fetch all available donors with location (we'll filter by compatibility and radius in memory)
     const where: Record<string, unknown> = {
       is_available: true,
-      abo_type: aboType,
-      rh_factor: rhFactor,
     };
 
     if (options?.excludeUserIds && options.excludeUserIds.length > 0) {
@@ -90,10 +108,32 @@ export class EsfDonorProfileRepository {
 
     const now = new Date();
     const filtered = donors.filter((donor) => {
+      // Check cooldown
       if (donor.cooldown_until && donor.cooldown_until > now) {
         return false;
       }
+
+      // Check if donor has location
       if (!donor.location) return false;
+
+      // Check if donor has blood type info
+      if (!donor.abo_type || !donor.rh_factor) {
+        return false;
+      }
+
+      // Check ABO/Rh compatibility
+      if (
+        !canDonateTo(
+          donor.abo_type,
+          donor.rh_factor,
+          requesterAboType,
+          requesterRhFactor,
+        )
+      ) {
+        return false;
+      }
+
+      // Check radius
       const distance = this.calculateDistance(
         centerLat,
         centerLon,
@@ -103,7 +143,29 @@ export class EsfDonorProfileRepository {
       return distance <= radiusKm;
     });
 
+    // Sort by distance (closest first), then by last donation date
     filtered.sort((a, b) => {
+      if (!a.location || !b.location) return 0;
+
+      const distanceA = this.calculateDistance(
+        centerLat,
+        centerLon,
+        a.location.lat,
+        a.location.lon,
+      );
+      const distanceB = this.calculateDistance(
+        centerLat,
+        centerLon,
+        b.location.lat,
+        b.location.lon,
+      );
+
+      // First sort by distance
+      if (Math.abs(distanceA - distanceB) > 0.1) {
+        return distanceA - distanceB;
+      }
+
+      // Then sort by last donation date (older first)
       if (!a.last_donation_at && !b.last_donation_at) return 0;
       if (!a.last_donation_at) return -1;
       if (!b.last_donation_at) return 1;

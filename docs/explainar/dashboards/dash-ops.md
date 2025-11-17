@@ -37,6 +37,13 @@ The **DASH-OPS** is the operations dashboard for monitoring and managing live or
 1. Ops monitors AMN rides via `DASH_OPS_AMN_RIDES` screen (`GET /api/amn/rides`).
 2. Ops tracks SND requests via `DASH_OPS_SND_REQUESTS` screen (`GET /api/snd/requests`).
 
+### 2.6 Heatmap Analysis
+
+1. Ops views heatmap via `DASH_OPS_HEATMAP` screen (`GET /api/ops/heatmap`).
+2. Ops selects heatmap type (demand/supply/balance), time bucket (now/15m/1h/today/week), and service filter (DSH/AMN/all).
+3. Ops identifies hot zones (demand > supply) and cold zones (supply > demand).
+4. Ops makes decisions: move incentives, adjust zones, optimize captain distribution.
+
 ## 3. Guards & Policies
 
 - **HMAC Verification**: All inbound webhooks must have valid HMAC signatures with â‰¤300s replay window.
@@ -66,6 +73,7 @@ The **DASH-OPS** is the operations dashboard for monitoring and managing live or
 | `DASH_OPS_DSH_SLOT_OVERRIDE`     | DSH     | Slot override management        | `/api/ops/dls/slots/{slot_id}`                     |
 | `DASH_OPS_AMN_RIDES`             | AMN     | AMN rides monitoring            | `/api/amn/rides`                                   |
 | `DASH_OPS_SND_REQUESTS`          | SND     | SND requests monitoring         | `/api/snd/requests`                                |
+| `DASH_OPS_HEATMAP`               | GLOBAL  | Heatmap for orders & captains  | `/api/ops/heatmap`                                 |
 
 _Full catalog available in `dashboards/dash-ops/SCREENS_CATALOG.csv`._
 

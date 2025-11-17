@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { TripRepository } from '../../infrastructure/repositories/trip.repository';
 import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
 import { UpdateTripStatusDto, TripStatus } from '../../interfaces/dto/captain/update-trip-status.dto';
-import { RespondOfferDto } from '../../interfaces/dto/captain/respond-offer.dto';
+import { CaptainRespondOfferDto } from '../../interfaces/dto/captain/respond-offer.dto';
 import { TripEntity, TripStatus as TripStatusEnum } from '../../infrastructure/entities/trip.entity';
 import { AmnOfferEntity, OfferStatus } from '../../infrastructure/entities/offer.entity';
 
@@ -18,7 +18,7 @@ export class CaptainCommandService {
   async acceptOffer(
     captainId: string,
     offerId: string,
-    respondDto: RespondOfferDto,
+    respondDto: CaptainRespondOfferDto,
   ): Promise<TripEntity> {
     // Check idempotency
     const existing = await this.offerRepository.findByIdempotencyKey(respondDto.idempotency_key);
@@ -91,9 +91,15 @@ export class CaptainCommandService {
       offer.idempotency_key = respondDto.idempotency_key;
       await this.offerRepository.update(offer);
 
-      // Update trip
+      // Update trip (use ACCEPTED instead of ASSIGNED to match unified enum)
       trip.captain_id = captainId;
-      trip.status = TripStatusEnum.ASSIGNED;
+      trip.status = TripStatusEnum.ACCEPTED;
+      
+      // If offer has negotiated fare, update trip fare
+      if (offer.negotiated_fare_yer) {
+        trip.fare_yer = offer.negotiated_fare_yer;
+      }
+      
       await this.tripRepository.update(trip);
 
       // Reject other offers for this trip
@@ -171,7 +177,7 @@ export class CaptainCommandService {
     }
 
     // Validate status transition
-    this.validateStatusTransition(trip.status, updateDto.status);
+    this.validateStatusTransition(trip.status, updateDto.status as TripStatusEnum);
 
     // Update trip
     trip.status = updateDto.status as TripStatusEnum;
@@ -190,13 +196,16 @@ export class CaptainCommandService {
 
   private validateStatusTransition(currentStatus: TripStatusEnum, newStatus: TripStatus): void {
     const validTransitions: Record<TripStatusEnum, TripStatus[]> = {
-      [TripStatusEnum.PENDING]: [TripStatus.ASSIGNED, TripStatus.CANCELLED],
-      [TripStatusEnum.ASSIGNED]: [TripStatus.ARRIVED, TripStatus.CANCELLED],
-      [TripStatusEnum.ARRIVED]: [TripStatus.STARTED, TripStatus.CANCELLED],
-      [TripStatusEnum.STARTED]: [TripStatus.COMPLETED, TripStatus.SOS],
+      [TripStatusEnum.PENDING]: [TripStatus.SEARCHING, TripStatus.ACCEPTED, TripStatus.CANCELLED],
+      [TripStatusEnum.SEARCHING]: [TripStatus.ACCEPTED, TripStatus.CANCELLED],
+      [TripStatusEnum.ACCEPTED]: [TripStatus.ARRIVED, TripStatus.CANCELLED, TripStatus.SOS],
+      [TripStatusEnum.ARRIVED]: [TripStatus.ONBOARD, TripStatus.CANCELLED, TripStatus.SOS],
+      [TripStatusEnum.ONBOARD]: [TripStatus.IN_TRIP, TripStatus.CANCELLED, TripStatus.SOS],
+      [TripStatusEnum.IN_TRIP]: [TripStatus.COMPLETED, TripStatus.SOS, TripStatus.DISPUTED],
       [TripStatusEnum.COMPLETED]: [],
       [TripStatusEnum.CANCELLED]: [],
-      [TripStatusEnum.SOS]: [TripStatus.COMPLETED],
+      [TripStatusEnum.DISPUTED]: [TripStatus.COMPLETED, TripStatus.CANCELLED],
+      [TripStatusEnum.SOS]: [TripStatus.COMPLETED, TripStatus.CANCELLED],
     };
 
     const allowed = validTransitions[currentStatus] || [];

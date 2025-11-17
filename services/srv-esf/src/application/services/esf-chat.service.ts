@@ -22,11 +22,19 @@ export class EsfChatService {
     private readonly notificationAdapter: EsfNotificationAdapter,
     private readonly logger: LoggerService,
   ) {
+    // Use ESF-specific encryption key, fail if not set
     this.encryptionKey =
+      process.env.VAR_ESF_CHAT_ENCRYPTION_KEY ||
       process.env.VAR_MSG_FIELD_ENCRYPTION_KEY ||
-      process.env.CHAT_ENCRYPTION_KEY ||
-      'default-key-change-in-production';
-    this.retentionDays = parseInt(process.env.VAR_CHAT_RETENTION_DAYS || '30', 10);
+      process.env.CHAT_ENCRYPTION_KEY;
+
+    if (!this.encryptionKey) {
+      throw new Error(
+        'VAR_ESF_CHAT_ENCRYPTION_KEY or VAR_MSG_FIELD_ENCRYPTION_KEY must be set. Chat encryption key is required for ESF service.',
+      );
+    }
+
+    this.retentionDays = parseInt(process.env.VAR_ESF_CHAT_RETENTION_DAYS || process.env.VAR_CHAT_RETENTION_DAYS || '30', 10);
   }
 
   async getMessages(

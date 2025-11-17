@@ -125,4 +125,8 @@ export class BookingRepository {
   async countByEscrowStatus(escrowStatus: EscrowStatus): Promise<number> {
     return this.repository.count({ escrow_status: escrowStatus });
   }
+
+  async find(where: Record<string, unknown>): Promise<BookingEntity[]> {
+    return this.repository.find(where, { populate: ['offer'] });
+  }
 }

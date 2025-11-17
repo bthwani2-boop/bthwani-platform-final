@@ -129,8 +129,14 @@ This document provides a comprehensive matrix of all services, applications, and
 **Key Features:**
 - Job posting
 - Job search & filters
-- Application management
-- Employer profiles
+- Admin approval workflow
+- Support moderation & reporting
+- Skills catalog management
+- Configurable ranking algorithm
+
+**Planned Features:**
+- Application management (future release)
+- Employer profiles (future release)
 
 **Primary Apps:** APP-USER
 
@@ -299,10 +305,10 @@ This document provides a comprehensive matrix of all services, applications, and
 - Notifications
 
 **Artifacts:**
-- Specs: `apps/user/` or `apps/app-user/`
-- Screens: `apps/user/SCREENS_CATALOG.csv`
+- Specs: `apps/app-user/`
+- Screens: `apps/app-user/SCREENS_CATALOG.csv`
 - Tests: `test/playwright/` (app-user project)
-- Docs: `apps/user/APP_USER_*.md`
+- Docs: `apps/app-user/APP_USER_*.md`
 
 ---
 

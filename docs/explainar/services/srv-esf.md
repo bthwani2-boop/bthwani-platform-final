@@ -41,9 +41,9 @@ The **ESF** service (Ø§Ø³Ø¹ÙÙÙ†ÙŠ) connects blood donation requ
 
 | Surface      | screen_id                | Description                   | Source                                   |
 | ------------ | ------------------------ | ----------------------------- | ---------------------------------------- |
-| APP-USER     | `app_user.esf.request`   | Create blood donation request | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.esf.matches`   | View donor matches            | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.esf.chat`      | Chat with donors/requesters   | `apps/user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.esf.request`   | Create blood donation request | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.esf.matches`   | View donor matches            | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.esf.chat`      | Chat with donors/requesters   | `apps/app-user/SCREENS_CATALOG.csv`          |
 | DASH-ADMIN   | `admin.esf.monitoring`   | Admin monitoring and config   | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |
 | DASH-SUPPORT | `support.esf.moderation` | Support moderation tools      | `dashboards/dash-support/SCREENS_CATALOG.csv` |
 

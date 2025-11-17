@@ -5,4 +5,5 @@ export * from './captain-availability.entity';
 export * from './pricing-profile.entity';
 export * from './sos-event.entity';
 export * from './zone.entity';
+export * from './negotiation-session.entity';
 

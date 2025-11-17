@@ -46,8 +46,8 @@ The **ARB** service (Ø¹Ø±Ø¨ÙˆÙ†) handles deposits and bookings for se
 
 | Surface      | screen_id               | Description                  | Source                                   |
 | ------------ | ----------------------- | ---------------------------- | ---------------------------------------- |
-| APP-USER     | `app_user.arb.offers`   | Browse and search offers     | `apps/user/SCREENS_CATALOG.csv`          |
-| APP-USER     | `app_user.arb.bookings` | Customer bookings management | `apps/user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.arb.offers`   | Browse and search offers     | `apps/app-user/SCREENS_CATALOG.csv`          |
+| APP-USER     | `app_user.arb.bookings` | Customer bookings management | `apps/app-user/SCREENS_CATALOG.csv`          |
 | APP-PARTNER  | `partner.arb.offers`    | Partner offer management     | `apps/partner/SCREENS_CATALOG.csv`       |
 | APP-PARTNER  | `partner.arb.bookings`  | Partner booking management   | `apps/partner/SCREENS_CATALOG.csv`       |
 | DASH-ADMIN   | `admin.arb.config`      | ARB configuration and KPIs   | `dashboards/dash-admin/SCREENS_CATALOG.csv`   |

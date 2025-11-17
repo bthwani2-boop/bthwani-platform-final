@@ -18,6 +18,9 @@ export class CaptainAvailabilityEntity {
   @Property({ type: 'boolean', default: true })
   is_available: boolean = true;
 
+  @Property({ type: 'jsonb', nullable: true })
+  location?: { lat: number; lng: number }; // Current captain location
+
   @Property({ type: 'timestamp', default: 'now()' })
   created_at: Date = new Date();
 

@@ -68,13 +68,64 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 4. User manages booking and communicates via encrypted chat.
 5. User tracks escrow status and receives refunds based on policies.
 
-### 2.4 Other Services
+### 2.4 KWD (Jobs Platform) Journey
 
-- **KWD**: Search and view job listings via `GET /api/kawader/search`, create listings via `POST /api/kawader`, report abuse via `POST /api/kawader/{id}/report`.
-- **SND**: Create instant help or specialized service requests via `POST /api/snd/requests`.
-- **MRF**: File lost and found reports via `POST /api/mrf/reports`.
-- **ESF**: Create blood donation requests via `POST /api/esf/requests` and match with donors.
-- **KNZ**: Browse marketplace listings via `GET /api/knz/listings` (read-only on web, full CRUD on mobile).
+1. User searches job listings via `GET /api/kawader/search` (`APP_USER_KWD_SEARCH`).
+2. User views listing details via `GET /api/kawader/{id}` (`APP_USER_KWD_DETAILS`).
+3. User creates job listing via `POST /api/kawader` (`APP_USER_KWD_CREATE`) with `Idempotency-Key`.
+4. User reports abuse via `POST /api/kawader/{id}/report` (`APP_USER_KWD_REPORT`).
+
+### 2.5 MRF (Lost & Found) Journey
+
+1. User creates report via `POST /api/mrf/reports` (`APP_USER_MRF_REPORT_CREATE`) with `Idempotency-Key`.
+2. User views reports list via `GET /api/mrf/reports` (`APP_USER_MRF_REPORTS_LIST`).
+3. User views report details via `GET /api/mrf/reports/{id}` (`APP_USER_MRF_REPORT_DETAILS`).
+4. User views matches via `GET /api/mrf/reports/{id}/matches` (`APP_USER_MRF_MATCHES_LIST`).
+5. User views match details via `GET /api/mrf/matches/{id}` (`APP_USER_MRF_MATCH_DETAILS`).
+6. User creates claim via `POST /api/mrf/matches/{id}/claims` (`APP_USER_MRF_CLAIM_CREATE`).
+7. User communicates via encrypted chat (`APP_USER_MRF_CHAT`).
+
+### 2.6 ESF (Blood Donation) Journey
+
+1. User creates blood request via `POST /api/esf/requests` (`APP_USER_ESF_REQUEST`) with `Idempotency-Key`.
+2. User views matches via `GET /api/esf/matches/inbox` (`APP_USER_ESF_MATCHES`).
+3. User communicates with donors via encrypted chat (`APP_USER_ESF_CHAT`).
+4. User sets donor availability via `PATCH /api/esf/me/availability` (`APP_USER_ESF_AVAILABILITY`).
+
+### 2.7 SND (On-demand Services) Journey
+
+1. User creates service request via `POST /api/snd/requests` (`APP_USER_SND_REQUEST`) with `Idempotency-Key`.
+2. User tracks request status via `GET /api/snd/requests/{id}` (`APP_USER_SND_TRACKING`).
+
+### 2.8 KNZ (Marketplace) Journey
+
+1. User browses listings via `GET /api/knz/listings` (`APP_USER_KNZ_HOME`).
+2. User views categories via `GET /api/knz/categories` (`APP_USER_KNZ_CATEGORIES`).
+3. User searches listings via `GET /api/knz/listings/search` (`APP_USER_KNZ_SEARCH`).
+4. User views listing details via `GET /api/knz/listings/{listing_id}` (`APP_USER_KNZ_LISTING_DETAILS`).
+5. User creates order via `POST /api/knz/orders` (`APP_USER_KNZ_CREATE_ORDER`) with `Idempotency-Key`.
+6. User views orders via `GET /api/knz/orders` (`APP_USER_KNZ_ORDERS`).
+7. User communicates via encrypted chat (`APP_USER_KNZ_CHAT_THREAD`).
+8. User manages favorites via `GET /api/knz/favorites` (`APP_USER_KNZ_FAVORITES`).
+9. User reports abuse via `POST /api/knz/listings/{listing_id}/report` (`APP_USER_KNZ_REPORT_ABUSE`).
+10. **Seller flows**: Create listing (`APP_USER_KNZ_CREATE_LISTING`), My listings (`APP_USER_KNZ_MY_LISTINGS`), Edit listing (`APP_USER_KNZ_EDIT_LISTING`), Seller orders (`APP_USER_KNZ_SELLER_ORDERS`), Seller messages (`APP_USER_KNZ_SELLER_MESSAGES`).
+
+### 2.9 Authentication & Profile Journey
+
+1. User logs in via `POST /api/user/auth/login` (`APP_USER_AUTH_LOGIN`) with phone number.
+2. User verifies OTP via `POST /api/user/auth/verify` (`APP_USER_AUTH_VERIFY`).
+3. User views profile via `GET /api/user/auth/me` (`APP_USER_AUTH_PROFILE`).
+4. User refreshes token via `POST /api/user/auth/refresh` (`APP_USER_AUTH_REFRESH`).
+5. User manages profile via `GET/PATCH /api/user/profile` (`APP_USER_PROFILE`).
+6. User manages settings via `GET/PATCH /api/user/settings` (`APP_USER_SETTINGS`).
+7. User manages addresses via `/api/user/addresses` (`APP_USER_ADDRESSES`).
+8. User accesses support via `/api/support` (`APP_USER_SUPPORT`).
+
+### 2.10 Notifications Journey
+
+1. User views notifications center via `GET /api/notifications` (`APP_USER_NOTIFICATIONS_CENTER`).
+2. User views notification details via `GET /api/notifications/{id}` (`APP_USER_NOTIFICATION_DETAILS`).
+3. User manages notification settings via `GET/PATCH /api/notifications/settings` (`APP_USER_NOTIFICATION_SETTINGS`).
 
 ## 3. Guards & Policies
 
@@ -92,7 +143,7 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 
 | Screen ID       | Service | Description      | Endpoint |
 | --------------- | ------- | ---------------- | -------- |
-| `APP_USER_HOME` | GLOBAL  | Main home screen | `[TBD]`  |
+| `APP_USER_HOME` | GLOBAL  | Main home screen | `/api/user/home`  |
 
 #### 4.1.2 DSH (Delivery & Shopping) Screens
 
@@ -130,7 +181,10 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 | `APP_USER_WLT_PAYMENT_INTENT`  | WLT     | Payment intent creation | `/api/wlt/intents`                     |
 | `APP_USER_WLT_PAYMENT_STATUS`  | WLT     | Payment status polling  | `/api/wlt/intents/{intent_id}`         |
 | `APP_USER_WLT_PAYMENT_CONFIRM` | WLT     | Payment confirmation    | `/api/wlt/intents/{intent_id}/confirm` |
-| `APP_USER_WLT_WALLET`          | WLT     | Wallet and payments     | `[TBD]`                                |
+| `APP_USER_WLT_WALLET`          | WLT     | Wallet and payments     | `/api/wlt/wallet`                      |
+| `APP_USER_WLT_BALANCE`         | WLT     | Wallet balance           | `/api/wlt/wallet/balance`              |
+| `APP_USER_WLT_TRANSACTIONS`    | WLT     | Transaction history      | `/api/wlt/wallet/transactions`         |
+| `APP_USER_WLT_PAYMENT_METHODS` | WLT     | Payment methods          | `/api/wlt/wallet/payment-methods`      |
 
 #### 4.1.4 AMN (Safe Taxi) Screens
 
@@ -140,11 +194,112 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 
 #### 4.1.5 ARB (Escrow & Bookings) Screens
 
-| Screen ID               | Service | Description     | Endpoint            |
-| ----------------------- | ------- | --------------- | ------------------- |
-| `APP_USER_ARB_BOOKINGS` | ARB     | Escrow bookings | `/api/arb/bookings` |
+| Screen ID                  | Service | Description              | Endpoint                            |
+| -------------------------- | ------- | ------------------------ | ----------------------------------- |
+| `APP_USER_ARB_OFFERS`      | ARB     | Browse and search offers | `/api/arb/offers`                   |
+| `APP_USER_ARB_BOOKINGS`    | ARB     | Escrow bookings          | `/api/arb/bookings`                 |
+| `APP_USER_ARB_BOOKING_DETAILS` | ARB  | Booking details          | `/api/arb/bookings/{id}`            |
+| `APP_USER_ARB_CHAT`        | ARB     | Encrypted chat           | `/api/arb/bookings/{id}/chat/messages` |
+| `APP_USER_ARB_ESCROW_STATUS` | ARB   | Escrow status            | `/api/arb/bookings/{id}/escrow`     |
 
-_Full catalog available in `apps/user/SCREENS_CATALOG.csv`._
+#### 4.1.6 AMN (Safe Taxi) Screens
+
+| Screen ID                  | Service | Description              | Endpoint                            |
+| -------------------------- | ------- | ------------------------ | ----------------------------------- |
+| `APP_USER_AMN_RIDES`       | AMN     | Safe taxi rides          | `/api/amn/rides`                    |
+| `APP_USER_AMN_QUOTE`       | AMN     | Request taxi quote       | `/api/amn/quotes`                   |
+| `APP_USER_AMN_TRIP_DETAILS` | AMN   | Trip details             | `/api/amn/trips/{trip_id}`          |
+| `APP_USER_AMN_TRIP_TRACKING` | AMN  | Trip tracking            | `/api/amn/trips/{trip_id}/tracking` |
+| `APP_USER_AMN_TRIP_RATE`   | AMN     | Rate trip                | `/api/amn/trips/{trip_id}/rating`   |
+| `APP_USER_AMN_SOS`         | AMN     | Trigger SOS              | `/api/amn/trips/{trip_id}/sos`      |
+| `APP_USER_AMN_PLACES`      | AMN     | Places autocomplete      | `/api/amn/places/suggestions`       |
+
+#### 4.1.7 KNZ (Marketplace) Screens
+
+| Screen ID                      | Service | Description                  | Endpoint                                |
+| ------------------------------ | ------- | ---------------------------- | --------------------------------------- |
+| `APP_USER_KNZ_HOME`            | KNZ     | Marketplace home             | `/api/knz/listings`                     |
+| `APP_USER_KNZ_CATEGORIES`      | KNZ     | Browse categories            | `/api/knz/categories`                   |
+| `APP_USER_KNZ_SEARCH`          | KNZ     | Search listings              | `/api/knz/listings/search`              |
+| `APP_USER_KNZ_LISTING_DETAILS` | KNZ     | Listing details              | `/api/knz/listings/{listing_id}`        |
+| `APP_USER_KNZ_CREATE_ORDER`    | KNZ     | Create order                 | `/api/knz/orders`                       |
+| `APP_USER_KNZ_ORDERS`          | KNZ     | User orders                  | `/api/knz/orders`                       |
+| `APP_USER_KNZ_MESSAGES`        | KNZ     | Messages list (buyer)        | `/api/knz/messages`                     |
+| `APP_USER_KNZ_CHAT_THREAD`     | KNZ     | Chat thread                  | `/api/knz/messages/{thread_id}`         |
+| `APP_USER_KNZ_FAVORITES`       | KNZ     | Favorites                    | `/api/knz/favorites`                    |
+| `APP_USER_KNZ_REPORT_ABUSE`    | KNZ     | Report abuse                 | `/api/knz/listings/{listing_id}/report` |
+| `APP_USER_KNZ_MY_LISTINGS`     | KNZ     | My listings (seller)         | `/api/knz/listings/my`                  |
+| `APP_USER_KNZ_CREATE_LISTING`  | KNZ     | Create listing (seller)      | `/api/knz/listings`                     |
+| `APP_USER_KNZ_EDIT_LISTING`    | KNZ     | Edit listing (seller)        | `/api/knz/listings/{listing_id}`        |
+| `APP_USER_KNZ_SELLER_ORDERS`   | KNZ     | Seller orders                | `/api/knz/orders/seller`                |
+| `APP_USER_KNZ_SELLER_MESSAGES` | KNZ    | Seller messages              | `/api/knz/messages/seller`              |
+| `APP_USER_KNZ_SELLER_CHAT_THREAD` | KNZ | Seller chat thread           | `/api/knz/messages/{thread_id}`         |
+| `APP_USER_KNZ_SELLER_PERFORMANCE` | KNZ | Seller performance (optional) | `/api/knz/seller/performance`           |
+
+#### 4.1.8 KWD (Jobs Platform) Screens
+
+| Screen ID            | Service | Description          | Endpoint                      |
+| -------------------- | ------- | -------------------- | ----------------------------- |
+| `APP_USER_KWD_SEARCH` | KWD     | Search job listings  | `/api/kawader/search`         |
+| `APP_USER_KWD_CREATE` | KWD     | Create job listing   | `/api/kawader`                |
+| `APP_USER_KWD_DETAILS` | KWD    | View listing details | `/api/kawader/{id}`           |
+| `APP_USER_KWD_REPORT` | KWD     | Report abuse         | `/api/kawader/{id}/report`    |
+
+#### 4.1.9 MRF (Lost & Found) Screens
+
+| Screen ID                  | Service | Description          | Endpoint                           |
+| -------------------------- | ------- | -------------------- | ---------------------------------- |
+| `APP_USER_MRF_REPORT_CREATE` | MRF   | Create report        | `/api/mrf/reports`                 |
+| `APP_USER_MRF_REPORTS_LIST` | MRF    | List reports         | `/api/mrf/reports`                 |
+| `APP_USER_MRF_REPORT_DETAILS` | MRF  | Report details       | `/api/mrf/reports/{id}`            |
+| `APP_USER_MRF_MATCHES_LIST` | MRF   | List matches         | `/api/mrf/reports/{id}/matches`    |
+| `APP_USER_MRF_MATCH_DETAILS` | MRF  | Match details        | `/api/mrf/matches/{id}`            |
+| `APP_USER_MRF_CLAIM_CREATE` | MRF   | Create claim         | `/api/mrf/matches/{id}/claims`     |
+| `APP_USER_MRF_CHAT`         | MRF   | Encrypted chat       | `/api/mrf/matches/{id}/messages`   |
+
+#### 4.1.10 ESF (Blood Donation) Screens
+
+| Screen ID                  | Service | Description            | Endpoint                           |
+| -------------------------- | ------- | ---------------------- | ---------------------------------- |
+| `APP_USER_ESF_REQUEST`     | ESF     | Create blood request   | `/api/esf/requests`                |
+| `APP_USER_ESF_MATCHES`     | ESF     | View donor matches     | `/api/esf/matches/inbox`           |
+| `APP_USER_ESF_CHAT`        | ESF     | Chat with donors       | `/api/esf/matches/{id}/messages`   |
+| `APP_USER_ESF_AVAILABILITY` | ESF   | Set donor availability | `/api/esf/me/availability`         |
+
+#### 4.1.11 SND (On-demand Services) Screens
+
+| Screen ID               | Service | Description            | Endpoint                    |
+| ----------------------- | ------- | ---------------------- | --------------------------- |
+| `APP_USER_SND_REQUEST`  | SND     | Create service request | `/api/snd/requests`         |
+| `APP_USER_SND_TRACKING` | SND     | Track request status   | `/api/snd/requests/{id}`    |
+
+#### 4.1.12 Authentication Screens
+
+| Screen ID                 | Service | Description         | Endpoint                      |
+| ------------------------- | ------- | ------------------- | ----------------------------- |
+| `APP_USER_AUTH_LOGIN`     | AUTH    | Phone login         | `/api/user/auth/login`        |
+| `APP_USER_AUTH_VERIFY`    | AUTH    | OTP verification    | `/api/user/auth/verify`       |
+| `APP_USER_AUTH_PROFILE`   | AUTH    | User profile        | `/api/user/auth/me`           |
+| `APP_USER_AUTH_REFRESH`   | AUTH    | Token refresh       | `/api/user/auth/refresh`      |
+
+#### 4.1.13 Notifications Screens
+
+| Screen ID                       | Service      | Description              | Endpoint                         |
+| ------------------------------- | ------------ | ------------------------ | -------------------------------- |
+| `APP_USER_NOTIFICATIONS_CENTER` | NOTIFICATIONS | Notifications center    | `/api/notifications`             |
+| `APP_USER_NOTIFICATION_DETAILS` | NOTIFICATIONS | Notification details    | `/api/notifications/{id}`        |
+| `APP_USER_NOTIFICATION_SETTINGS` | NOTIFICATIONS | Notification settings   | `/api/notifications/settings`    |
+
+#### 4.1.14 Profile Management Screens
+
+| Screen ID             | Service | Description             | Endpoint                  |
+| --------------------- | ------- | ----------------------- | ------------------------- |
+| `APP_USER_PROFILE`    | PROFILE | User profile            | `/api/user/profile`       |
+| `APP_USER_SETTINGS`   | PROFILE | App settings            | `/api/user/settings`      |
+| `APP_USER_ADDRESSES`  | PROFILE | Addresses management    | `/api/user/addresses`     |
+| `APP_USER_SUPPORT`    | PROFILE | Support center          | `/api/support`            |
+
+_Full catalog available in `apps/app-user/SCREENS_CATALOG.csv` (90 screens documented)._
 
 ### 4.2 API Surface
 
@@ -402,8 +557,8 @@ All runtime keys managed through the control panel and documented in `runtime/RU
 
 ## 11. References & Review
 
-- Sources: `apps/user/SCREENS_CATALOG.csv`, `oas/services/*/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `apps/user/SCREENS_CATALOG.csv` (32 screens documented).
+- Sources: `apps/app-user/SCREENS_CATALOG.csv`, `oas/services/*/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `apps/app-user/SCREENS_CATALOG.csv` (90 screens documented, including KNZ Create Listing).
 - Service documentation: `docs/explainar/services/` for complete API details.
 - Last human review: 2025-01-15.
 

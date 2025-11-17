@@ -7,15 +7,24 @@ import {
   IsNotEmpty,
   MaxLength,
   MinLength,
+  IsNumber,
+  Min,
+  Max,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { BloodType, RhFactor } from '../entities/esf-request.entity';
 
 class LocationDto {
+  @IsNumber()
   @IsNotEmpty()
+  @Min(-90)
+  @Max(90)
   lat!: number;
 
+  @IsNumber()
   @IsNotEmpty()
+  @Min(-180)
+  @Max(180)
   lon!: number;
 }
 

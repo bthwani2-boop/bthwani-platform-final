@@ -1,0 +1,312 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {useEsfStore} from '../../store/esfStore';
+import {CreateRequestRequest} from '../../types/esf';
+
+export const EsfRequestScreen: React.FC = () => {
+  const navigation = useNavigation();
+  const {createRequest, requestsLoading} = useEsfStore();
+  const [submitting, setSubmitting] = useState(false);
+
+  const [formData, setFormData] = useState<CreateRequestRequest>({
+    bloodType: '',
+    quantity: 1,
+    urgency: 'medium',
+    location: {
+      city: '',
+      region: '',
+    },
+  });
+
+  const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+  const handleSubmit = async () => {
+    if (!formData.bloodType) {
+      Alert.alert('خطأ', 'الرجاء اختيار فصيلة الدم');
+      return;
+    }
+    if (formData.quantity <= 0) {
+      Alert.alert('خطأ', 'الكمية يجب أن تكون أكبر من صفر');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await createRequest(formData);
+      Alert.alert('نجح', 'تم إنشاء طلب التبرع بنجاح', [
+        {
+          text: 'حسناً',
+          onPress: () => navigation.goBack(),
+        },
+      ]);
+    } catch (error: any) {
+      Alert.alert('خطأ', error.message || 'فشل إنشاء طلب التبرع');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>إنشاء طلب تبرع دم</Text>
+
+        <Text style={styles.label}>فصيلة الدم *</Text>
+        <View style={styles.bloodTypesGrid}>
+          {bloodTypes.map(type => (
+            <TouchableOpacity
+              key={type}
+              style={[
+                styles.bloodTypeButton,
+                formData.bloodType === type && styles.bloodTypeButtonSelected,
+              ]}
+              onPress={() => setFormData({...formData, bloodType: type})}>
+              <Text
+                style={[
+                  styles.bloodTypeText,
+                  formData.bloodType === type &&
+                    styles.bloodTypeTextSelected,
+                ]}>
+                {type}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <Text style={styles.label}>الكمية (وحدات) *</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="1"
+          placeholderTextColor="#999"
+          value={
+            formData.quantity && formData.quantity > 0
+              ? formData.quantity.toString()
+              : ''
+          }
+          onChangeText={text => {
+            const quantity = parseInt(text) || 0;
+            setFormData({...formData, quantity});
+          }}
+          keyboardType="number-pad"
+          textAlign="right"
+        />
+
+        <Text style={styles.label}>الأولوية</Text>
+        <View style={styles.urgencyButtons}>
+          {(['low', 'medium', 'high', 'critical'] as const).map(urgency => (
+            <TouchableOpacity
+              key={urgency}
+              style={[
+                styles.urgencyButton,
+                formData.urgency === urgency && styles.urgencyButtonSelected,
+              ]}
+              onPress={() => setFormData({...formData, urgency})}>
+              <Text
+                style={[
+                  styles.urgencyButtonText,
+                  formData.urgency === urgency &&
+                    styles.urgencyButtonTextSelected,
+                ]}>
+                {urgency === 'low'
+                  ? 'منخفضة'
+                  : urgency === 'medium'
+                  ? 'متوسطة'
+                  : urgency === 'high'
+                  ? 'عالية'
+                  : 'حرجة'}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <Text style={styles.label}>المدينة</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="المدينة"
+          placeholderTextColor="#999"
+          value={formData.location?.city || ''}
+          onChangeText={text =>
+            setFormData({
+              ...formData,
+              location: {
+                ...formData.location,
+                city: text,
+                region: formData.location?.region || '',
+              },
+            })
+          }
+          textAlign="right"
+        />
+
+        <Text style={styles.label}>المنطقة</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="المنطقة"
+          placeholderTextColor="#999"
+          value={formData.location?.region || ''}
+          onChangeText={text =>
+            setFormData({
+              ...formData,
+              location: {
+                ...formData.location,
+                city: formData.location?.city || '',
+                region: text,
+              },
+            })
+          }
+          textAlign="right"
+        />
+
+        <Text style={styles.label}>ملاحظات (اختياري)</Text>
+        <TextInput
+          style={[styles.input, styles.textArea]}
+          placeholder="أضف ملاحظات..."
+          placeholderTextColor="#999"
+          value={formData.notesAr || ''}
+          onChangeText={text => setFormData({...formData, notesAr: text})}
+          multiline
+          numberOfLines={4}
+          textAlign="right"
+          textAlignVertical="top"
+        />
+      </View>
+
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          onPress={handleSubmit}
+          disabled={submitting}>
+          {submitting ? (
+            <ActivityIndicator color="#fff" />
+          ) : (
+            <Text style={styles.submitButtonText}>إنشاء الطلب</Text>
+          )}
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  section: {
+    backgroundColor: '#fff',
+    padding: 16,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 16,
+    textAlign: 'right',
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 8,
+    marginTop: 12,
+    textAlign: 'right',
+  },
+  bloodTypesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 16,
+  },
+  bloodTypeButton: {
+    width: '22%',
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    backgroundColor: '#f9f9f9',
+    alignItems: 'center',
+  },
+  bloodTypeButtonSelected: {
+    borderColor: '#ff4444',
+    backgroundColor: '#FFEBEE',
+  },
+  bloodTypeText: {
+    fontSize: 14,
+    color: '#666',
+    fontWeight: '600',
+  },
+  bloodTypeTextSelected: {
+    color: '#ff4444',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    padding: 12,
+    fontSize: 14,
+    backgroundColor: '#f9f9f9',
+    textAlign: 'right',
+  },
+  textArea: {
+    minHeight: 100,
+    textAlignVertical: 'top',
+  },
+  urgencyButtons: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 16,
+  },
+  urgencyButton: {
+    flex: 1,
+    minWidth: '45%',
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    backgroundColor: '#f9f9f9',
+    alignItems: 'center',
+  },
+  urgencyButtonSelected: {
+    borderColor: '#0066CC',
+    backgroundColor: '#E6F2FF',
+  },
+  urgencyButtonText: {
+    fontSize: 14,
+    color: '#666',
+  },
+  urgencyButtonTextSelected: {
+    color: '#0066CC',
+    fontWeight: '600',
+  },
+  actions: {
+    padding: 16,
+    paddingBottom: 32,
+  },
+  submitButton: {
+    backgroundColor: '#ff4444',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  submitButtonDisabled: {
+    opacity: 0.6,
+  },
+  submitButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
+

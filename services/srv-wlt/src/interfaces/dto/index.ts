@@ -5,4 +5,7 @@ export * from './list-transactions.dto';
 export * from './provider-charge.dto';
 export * from './release-hold.dto';
 export * from './webhook.dto';
+export * from './payment-intent-create.dto';
+export * from './payment-intent-confirm.dto';
+export * from './capture-adjust.dto';
 

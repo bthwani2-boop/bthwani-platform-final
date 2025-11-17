@@ -12,67 +12,80 @@ import {
 } from '@nestjs/common';
 import { CaptainCommandService } from '../../application/services/captain-command.service';
 import { TripLifecycleManagerService } from '../../application/services/trip-lifecycle-manager.service';
+import { NegotiationService } from '../../application/services/negotiation.service';
 import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
-import { RespondOfferDto } from '../dto/captain/respond-offer.dto';
+import { NegotiationSessionRepository } from '../../infrastructure/repositories/negotiation-session.repository';
+import { CaptainRespondOfferDto } from '../dto/captain/respond-offer.dto';
 import { UpdateTripStatusDto } from '../dto/captain/update-trip-status.dto';
+import { RespondToNegotiationDto } from '../dto/passenger/negotiation.dto';
 import { IdParamDto } from '../dto/common/id-param.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { FemaleCaptainGuard } from '../../core/guards/female-captain.guard';
 
 @Controller('api/amn/captain')
+@UseGuards(JwtAuthGuard, FemaleCaptainGuard)
 export class AmnCaptainController {
   constructor(
     private readonly captainCommandService: CaptainCommandService,
     private readonly tripLifecycleManager: TripLifecycleManagerService,
+    private readonly negotiationService: NegotiationService,
     private readonly offerRepository: OfferRepository,
+    private readonly negotiationRepository: NegotiationSessionRepository,
   ) {}
 
   @Get('offers')
-  @UseGuards(JwtAuthGuard)
   async listOffers(
+    @CurrentUser() user: JwtPayload,
     @Query('cursor') cursor?: string,
     @Query('limit') limit?: number,
-    @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    const offers = await this.offerRepository.findByCaptain(user.sub, {
+    const queryOptions: { status?: string; cursor?: string; limit?: number } = {
       status: 'pending',
-      cursor,
       limit: limit ? parseInt(limit.toString(), 10) : 20,
-    });
+    };
+    if (cursor) {
+      queryOptions.cursor = cursor;
+    }
+    const offers = await this.offerRepository.findByCaptain(user.sub, queryOptions);
     return { offers };
   }
 
   @Post('offers/:id/accept')
-  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.OK)
   async acceptOffer(
     @Param() params: IdParamDto,
-    @Body() respondDto: RespondOfferDto,
+    @Body() respondDto: CaptainRespondOfferDto,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
     return this.captainCommandService.acceptOffer(user.sub, params.id, respondDto);
   }
 
   @Get('trips')
-  @UseGuards(JwtAuthGuard)
   async listTrips(
+    @CurrentUser() user: JwtPayload,
     @Query('status') status?: string,
     @Query('cursor') cursor?: string,
     @Query('limit') limit?: number,
-    @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.tripLifecycleManager.listTrips(user.sub, {
-      status,
-      cursor,
+    const queryOptions: { status?: string; cursor?: string; limit?: number; role?: 'captain' | 'passenger' } = {
       limit: limit ? parseInt(limit.toString(), 10) : 20,
       role: 'captain',
-    });
+    };
+    if (status) {
+      queryOptions.status = status;
+    }
+    if (cursor) {
+      queryOptions.cursor = cursor;
+    }
+    return this.tripLifecycleManager.listTrips(user.sub, queryOptions);
   }
 
   @Post('trips/:id/status')
-  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.OK)
   async updateTripStatus(
     @Param() params: IdParamDto,
@@ -80,6 +93,60 @@ export class AmnCaptainController {
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
     return this.captainCommandService.updateTripStatus(user.sub, params.id, updateDto);
+  }
+
+  @Post('negotiations/:id/respond')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.OK)
+  async respondToNegotiation(
+    @Param() params: IdParamDto,
+    @Body() respondDto: RespondToNegotiationDto,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<unknown> {
+    return this.negotiationService.respondToNegotiation(
+      params.id,
+      user.sub,
+      respondDto.response,
+    );
+  }
+
+  @Get('negotiations/:id')
+  async getNegotiation(
+    @CurrentUser() user: JwtPayload,
+    @Param() params: IdParamDto,
+  ): Promise<unknown> {
+    return this.negotiationService.getSession(params.id);
+  }
+
+  @Get('negotiations')
+  @UseGuards(JwtAuthGuard)
+  async listNegotiations(
+    @CurrentUser() user: JwtPayload,
+    @Query('trip_id') tripId?: string,
+    @Query('offer_id') offerId?: string,
+  ): Promise<unknown> {
+    if (tripId) {
+      const negotiations = await this.negotiationRepository.findByTrip(tripId);
+      // Filter by captain_id to ensure security
+      return {
+        negotiations: negotiations
+          .filter((n) => n.captain_id === user.sub)
+          .map((n) => this.negotiationService.mapToResponse(n)),
+      };
+    }
+
+    if (offerId) {
+      const negotiation = await this.negotiationRepository.findByOffer(offerId);
+      if (negotiation && negotiation.captain_id === user.sub) {
+        return {
+          negotiations: [this.negotiationService.mapToResponse(negotiation)],
+        };
+      }
+      return { negotiations: [] };
+    }
+
+    // If no filters, return empty (could be extended to list all captain negotiations)
+    return { negotiations: [] };
   }
 }
 

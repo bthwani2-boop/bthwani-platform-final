@@ -45,10 +45,9 @@ export class SndChatService {
     }
 
     const isRequester = request.requester_id === userId;
-    const isCaptain = request.assigned_captain_id === userId;
     const isProvider = request.assigned_provider_id === userId;
 
-    if (!isRequester && !isCaptain && !isProvider) {
+    if (!isRequester && !isProvider) {
       throw new BadRequestException({
         type: 'https://errors.bthwani.com/snd/unauthorized',
         title: 'Unauthorized',
@@ -59,7 +58,7 @@ export class SndChatService {
     }
 
     const otherUserId = isRequester
-      ? request.assigned_captain_id || request.assigned_provider_id
+      ? request.assigned_provider_id
       : request.requester_id;
 
     if (!otherUserId) {
@@ -111,10 +110,9 @@ export class SndChatService {
     }
 
     const isRequester = request.requester_id === userId;
-    const isCaptain = request.assigned_captain_id === userId;
     const isProvider = request.assigned_provider_id === userId;
 
-    if (!isRequester && !isCaptain && !isProvider) {
+    if (!isRequester && !isProvider) {
       throw new BadRequestException({
         type: 'https://errors.bthwani.com/snd/unauthorized',
         title: 'Unauthorized',
@@ -128,10 +126,7 @@ export class SndChatService {
     let direction: SndChatMessageDirection;
 
     if (isRequester) {
-      if (request.type === SndRequestType.INSTANT && request.assigned_captain_id) {
-        recipientId = request.assigned_captain_id;
-        direction = SndChatMessageDirection.REQUESTER_TO_CAPTAIN;
-      } else if (request.assigned_provider_id) {
+      if (request.assigned_provider_id) {
         recipientId = request.assigned_provider_id;
         direction = SndChatMessageDirection.REQUESTER_TO_PROVIDER;
       } else {
@@ -140,13 +135,11 @@ export class SndChatService {
           title: 'No Assignment',
           status: 400,
           code: 'SND-400-NO-ASSIGNMENT',
-          detail: 'Request has no assigned captain or provider',
+          detail: 'Request has no assigned provider',
         });
       }
-    } else if (isCaptain) {
-      recipientId = request.requester_id;
-      direction = SndChatMessageDirection.CAPTAIN_TO_REQUESTER;
     } else {
+      // isProvider
       recipientId = request.requester_id;
       direction = SndChatMessageDirection.PROVIDER_TO_REQUESTER;
     }

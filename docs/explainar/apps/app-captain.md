@@ -51,6 +51,13 @@ The **APP-CAPTAIN** is the driver-facing mobile application for the BThwani plat
 3. Captain requests payout via `screen.payout_request` (available balance, amount input with min/max constraints, channel: bank/cash office, processing info).
 4. Captain tracks payout history via `screen.payout_history` (list: date/amount/channel/status, filters).
 
+### 2.6 Heatmap Guidance
+
+1. Captain views hot zones via `screen.captain_heatmap` (simplified heatmap overlay).
+2. Captain sees opportunity scores and simple guidance messages ("هذه المنطقة فيها فرص أعلى").
+3. Captain uses heatmap to choose optimal location for waiting/driving.
+4. Heatmap updates automatically every 60 seconds (configurable via `VAR_HEATMAP_REFRESH_SEC`).
+
 ## 3. Guards & Policies
 
 - **Idempotency-Key** enforced on all state-changing calls (accept, status updates, PoD, close codes).
@@ -79,6 +86,7 @@ The **APP-CAPTAIN** is the driver-facing mobile application for the BThwani plat
 | `screen.job_pod_code`         | DSH     | PoD code entry                | `POST /api/dls/captain/orders/{order_id}/delivered`          |
 | `screen.job_pod_photo`        | DSH     | PoD photo capture             | `POST /api/dls/captain/orders/{order_id}/delivered`          |
 | `screen.job_sos_panel`        | AMN     | Emergency SOS                 | `POST /api/amn/trips/{trip_id}/sos`                          |
+| `screen.captain_heatmap`     | GLOBAL  | Hot zones guidance            | `GET /api/captain/heatmap`                                   |
 | `screen.earnings_home`        | WLT     | Earnings overview             | `GET /wallet/accounts/{account_id}/balance`                  |
 | `screen.payout_request`       | WLT     | Payout request                | `POST /wallet/payouts`                                       |
 | `screen.payout_history`       | WLT     | Payout history                | `GET /wallet/payouts`                                        |

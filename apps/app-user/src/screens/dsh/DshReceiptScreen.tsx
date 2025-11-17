@@ -1,0 +1,333 @@
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+  Share,
+} from 'react-native';
+import {useRoute} from '@react-navigation/native';
+import {useDshStore} from '../../store/dshStore';
+import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import {ErrorView} from '../../components/common/ErrorView';
+
+export const DshReceiptScreen: React.FC = () => {
+  const route = useRoute();
+  const {orderId} = route.params as {orderId: string};
+  const {selectedOrder, fetchOrderDetails, ordersLoading, ordersError} =
+    useDshStore();
+  const [receipt, setReceipt] = useState<any>(null);
+
+  useEffect(() => {
+    if (!selectedOrder || selectedOrder.id !== orderId) {
+      fetchOrderDetails(orderId);
+    }
+    // TODO: Fetch receipt from API when endpoint is ready
+    // For now, use order details
+  }, [orderId, selectedOrder, fetchOrderDetails]);
+
+  const handleShare = async () => {
+    if (!selectedOrder) {
+      return;
+    }
+
+    try {
+      const receiptText = `فاتورة طلب #${selectedOrder.orderNumber}\n` +
+        `المتجر: ${selectedOrder.partnerNameAr}\n` +
+        `المجموع: ${selectedOrder.total.toFixed(2)} ${selectedOrder.currency}\n` +
+        `التاريخ: ${new Date(selectedOrder.createdAt).toLocaleDateString('ar-YE')}`;
+
+      await Share.share({
+        message: receiptText,
+        title: 'فاتورة الطلب',
+      });
+    } catch (error: any) {
+      Alert.alert('خطأ', 'فشل مشاركة الفاتورة');
+    }
+  };
+
+  const formatDateTime = (dateString: string): string => {
+    const date = new Date(dateString);
+    return date.toLocaleString('ar-YE', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  };
+
+  if (ordersLoading && !selectedOrder) {
+    return <LoadingSpinner message="جاري تحميل الفاتورة..." />;
+  }
+
+  if (ordersError) {
+    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+  }
+
+  if (!selectedOrder) {
+    return null;
+  }
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.receipt}>
+        <View style={styles.header}>
+          <Text style={styles.receiptTitle}>فاتورة الطلب</Text>
+          <Text style={styles.receiptNumber}>#{selectedOrder.orderNumber}</Text>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>معلومات الطلب</Text>
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>التاريخ:</Text>
+            <Text style={styles.infoValue}>
+              {formatDateTime(selectedOrder.createdAt)}
+            </Text>
+          </View>
+          {selectedOrder.deliveredAt && (
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>تاريخ التسليم:</Text>
+              <Text style={styles.infoValue}>
+                {formatDateTime(selectedOrder.deliveredAt)}
+              </Text>
+            </View>
+          )}
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>الحالة:</Text>
+            <Text style={styles.infoValue}>{selectedOrder.status}</Text>
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>المتجر</Text>
+          <Text style={styles.partnerName}>{selectedOrder.partnerNameAr}</Text>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>المنتجات</Text>
+          {selectedOrder.items.map((item, index) => (
+            <View key={item.id} style={styles.itemRow}>
+              <View style={styles.itemInfo}>
+                <Text style={styles.itemName}>{item.productNameAr}</Text>
+                <Text style={styles.itemQuantity}>
+                  {item.quantity} × {item.unitPrice.toFixed(2)} {selectedOrder.currency}
+                </Text>
+              </View>
+              <Text style={styles.itemTotal}>
+                {item.totalPrice.toFixed(2)} {selectedOrder.currency}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>الملخص المالي</Text>
+          <View style={styles.summaryRow}>
+            <Text style={styles.summaryLabel}>المجموع الفرعي:</Text>
+            <Text style={styles.summaryValue}>
+              {selectedOrder.subtotal.toFixed(2)} {selectedOrder.currency}
+            </Text>
+          </View>
+          <View style={styles.summaryRow}>
+            <Text style={styles.summaryLabel}>رسوم التوصيل:</Text>
+            <Text style={styles.summaryValue}>
+              {selectedOrder.deliveryFee.toFixed(2)} {selectedOrder.currency}
+            </Text>
+          </View>
+          <View style={[styles.summaryRow, styles.totalRow]}>
+            <Text style={styles.totalLabel}>الإجمالي:</Text>
+            <Text style={styles.totalValue}>
+              {selectedOrder.total.toFixed(2)} {selectedOrder.currency}
+            </Text>
+          </View>
+        </View>
+
+        {selectedOrder.deliveryAddress && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>عنوان التوصيل</Text>
+            <Text style={styles.addressText}>
+              {selectedOrder.deliveryAddress.address}
+            </Text>
+            <Text style={styles.cityText}>{selectedOrder.deliveryAddress.city}</Text>
+          </View>
+        )}
+
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>شكراً لاستخدامك بثواني</Text>
+        </View>
+      </View>
+
+      <View style={styles.actions}>
+        <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
+          <Text style={styles.shareButtonText}>مشاركة الفاتورة</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  receipt: {
+    backgroundColor: '#fff',
+    margin: 16,
+    padding: 24,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 24,
+    paddingBottom: 16,
+    borderBottomWidth: 2,
+    borderBottomColor: '#0066CC',
+  },
+  receiptTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 8,
+  },
+  receiptNumber: {
+    fontSize: 18,
+    color: '#666',
+  },
+  section: {
+    marginBottom: 24,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 12,
+    textAlign: 'right',
+  },
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  infoLabel: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  infoValue: {
+    fontSize: 14,
+    color: '#000',
+    fontWeight: '600',
+    textAlign: 'right',
+  },
+  partnerName: {
+    fontSize: 16,
+    color: '#000',
+    fontWeight: '600',
+    textAlign: 'right',
+  },
+  itemRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f5f5f5',
+  },
+  itemInfo: {
+    flex: 1,
+  },
+  itemName: {
+    fontSize: 14,
+    color: '#000',
+    marginBottom: 4,
+    textAlign: 'right',
+  },
+  itemQuantity: {
+    fontSize: 12,
+    color: '#666',
+    textAlign: 'right',
+  },
+  itemTotal: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#000',
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  summaryLabel: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  summaryValue: {
+    fontSize: 14,
+    color: '#000',
+    textAlign: 'right',
+  },
+  totalRow: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 2,
+    borderTopColor: '#0066CC',
+  },
+  totalLabel: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  totalValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#0066CC',
+  },
+  addressText: {
+    fontSize: 14,
+    color: '#000',
+    textAlign: 'right',
+    marginBottom: 4,
+  },
+  cityText: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  footer: {
+    alignItems: 'center',
+    marginTop: 16,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#eee',
+  },
+  footerText: {
+    fontSize: 14,
+    color: '#666',
+    fontStyle: 'italic',
+  },
+  actions: {
+    padding: 16,
+    paddingBottom: 32,
+  },
+  shareButton: {
+    backgroundColor: '#0066CC',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  shareButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
+

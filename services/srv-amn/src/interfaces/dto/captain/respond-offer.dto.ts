@@ -6,7 +6,7 @@ export enum CaptainOfferResponse {
   REJECT = 'reject',
 }
 
-export class RespondOfferDto {
+export class CaptainRespondOfferDto {
   @ApiProperty({ description: 'Response to offer', enum: CaptainOfferResponse, example: 'accept' })
   @IsEnum(CaptainOfferResponse)
   @IsNotEmpty()

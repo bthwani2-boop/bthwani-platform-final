@@ -93,3 +93,23 @@ DASH-OPS,DASH_OPS_DSH_WEBHOOK_INBOUND,inbound_msg_webhook,dls_inbound_messages_w
 DASH-OPS,DASH_OPS_DSH_WEBHOOK_STATUS,inbound_status_webhook,dls_partner_inbound_status_webhook,POST,/api/dls/partner/inbound/status,system,TRUE,مراجعة تحديثات الحالة الواردة بموجب HMAC
 DASH-PARTNER,DASH_PARTNER_DSH_ORDERS,list_orders,dls_partner_orders_list,GET,/api/dls/partner/orders,partner,TRUE,محاذاة مع تطبيق الشريك
 marketing,DASH_MARKETING_DSHPARTNERS,list_pending,dls_partner_pending_list,GET,/api/dls/partners/pending,field_agent,TRUE,مراقبة أداء المتاجر النشطة والمنتظرة
+APP-USER,app_user.amn.quote,create_quote,amn_quote_create,POST,/api/amn/quotes,user,TRUE,طلب عرض سعر لرحلة أماني
+APP-USER,app_user.amn.trip,create_trip,amn_trip_create,POST,/api/amn/trips,user,TRUE,إنشاء رحلة أماني من عرض سعر مقبول
+APP-USER,app_user.amn.trip,list_trips,amn_trips_list,GET,/api/amn/trips,user,TRUE,قائمة رحلات المستخدم مع pagination
+APP-USER,app_user.amn.trip,get_trip,amn_trip_get,GET,/api/amn/trips/{trip_id},user,TRUE,عرض تفاصيل الرحلة والتتبع
+APP-USER,app_user.amn.trip,cancel_trip,amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,user,TRUE,إلغاء رحلة أماني
+APP-USER,app_user.amn.trip,rate_trip,amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,user,TRUE,تقييم رحلة أماني مكتملة
+APP-USER,app_user.amn.trip,trigger_sos,amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,user,TRUE,تفعيل SOS في رحلة أماني
+APP-USER,app_user.amn.trip,create_offer,amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,user,TRUE,إنشاء عرض مضاد للكابتن
+APP-USER,app_user.amn.trip,accept_offer,amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,user,TRUE,قبول عرض الكابتن
+APP-USER,app_user.amn.places,autocomplete,amn_places_autocomplete,GET,/api/amn/places/suggestions,user,TRUE,اقتراحات الأماكن لاختيار نقطة الانطلاق/الوصول
+APP-CAPTAIN,captain.amn.offers,list_offers,amn_captain_offers_list,GET,/api/amn/captain/offers,captain,TRUE,قائمة عروض الرحلات المتاحة للكابتن
+APP-CAPTAIN,captain.amn.trip,get_trip,amn_trip_get_assigned,GET,/api/amn/driver/trips/{trip_id},captain,TRUE,عرض تفاصيل الرحلة المعينة للكابتن
+APP-CAPTAIN,captain.amn.trip,accept_trip,amn_trip_accept,POST,/api/amn/driver/trips/{trip_id}/accept,captain,TRUE,قبول رحلة معينة
+APP-CAPTAIN,captain.amn.trip,update_status,amn_trip_update_status,POST,/api/amn/driver/trips/{trip_id}/status,captain,TRUE,تحديث حالة الرحلة (arrived/onboard/in_trip/completed)
+APP-CAPTAIN,captain.amn.trip,confirm_payment,amn_trip_confirm_payment,POST,/api/amn/driver/trips/{trip_id}/payment-confirm,captain,TRUE,تأكيد استلام الدفع (cash/wallet)
+APP-CAPTAIN,captain.amn.trip,trigger_sos,amn_trip_sos_driver,POST,/api/amn/driver/trips/{trip_id}/sos,captain,TRUE,تفعيل SOS من الكابتن
+APP-CAPTAIN,captain.amn.trip,respond_offer,amn_trip_offer_respond,POST,/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond,captain,TRUE,الرد على عرض الراكب (accept/reject/counter)
+DASH-FLEET,fleet.amn.monitoring,list_live_trips,ops_amn_trips_list,GET,/api/ops/amn/trips,ops_dispatch,TRUE,مراقبة الرحلات النشطة في أماني
+DASH-OPS,ops.amn.sos_events,list_sos_events,ops_amn_sos_events_list,GET,/api/ops/amn/sos/events,ops_dispatch,TRUE,قائمة أحداث SOS في أماني
+DASH-OPS,ops.amn.trip_details,get_trip,ops_amn_trip_get,GET,/api/ops/amn/trips/{trip_id},ops_dispatch,TRUE,عرض تفاصيل رحلة أماني للعمليات

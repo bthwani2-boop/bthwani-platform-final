@@ -17,8 +17,10 @@ export const ROLE_PERMISSIONS: Record<PartnerRole, PartnerPermission[]> = {
   [PartnerRole.OWNER]: [
     { resource: 'finance', action: 'read' },
     { resource: 'settlements', action: 'read' },
+    { resource: 'subscription', action: 'read' },
     { resource: 'subscription', action: 'request' },
     { resource: 'store', action: 'update' },
+    { resource: 'store', action: 'toggle' },
     { resource: 'orders', action: 'read' },
     { resource: 'orders', action: 'update' },
     { resource: 'bookings', action: 'read' },

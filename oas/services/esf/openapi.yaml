@@ -335,6 +335,72 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
+  /esf/matches/{match_id}/accept:
+    patch:
+      operationId: esf_match_accept
+      summary: Accept match
+      description: Accept a blood donation match. Updates request status to confirmed and notifies requester.
+      tags:
+        - APP-USER
+      x-action-id: accept_match
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user_donor
+      parameters:
+        - name: match_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Match accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfMatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /esf/matches/{match_id}/decline:
+    patch:
+      operationId: esf_match_decline
+      summary: Decline match
+      description: Decline a blood donation match. Does not affect request status.
+      tags:
+        - APP-USER
+      x-action-id: decline_match
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user_donor
+      parameters:
+        - name: match_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Match declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfMatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
   /esf/admin/requests:
     get:
       operationId: esf_admin_requests_search

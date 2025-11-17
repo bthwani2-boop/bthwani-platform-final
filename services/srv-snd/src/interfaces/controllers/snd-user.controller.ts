@@ -40,7 +40,7 @@ export class SndUserController {
   @Post()
   @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Create SND request (instant|specialized)' })
+  @ApiOperation({ summary: 'Create SND specialized service request' })
   @ApiResponse({ status: 201, description: 'Request created' })
   async createRequest(
     @Body() createDto: CreateRequestDto,

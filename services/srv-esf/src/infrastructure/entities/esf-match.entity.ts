@@ -12,6 +12,7 @@ export enum EsfMatchStatus {
 @Index({ properties: ['request_id', 'created_at'] })
 @Index({ properties: ['donor_id', 'status'] })
 @Index({ properties: ['request_id', 'donor_id'] })
+@Index({ properties: ['status', 'created_at'] })
 export class EsfMatchEntity {
   @PrimaryKey({ type: 'uuid' })
   id: string = randomUUID();

@@ -8,7 +8,9 @@
 
 ## Overview
 
-**SND** (سند) is a service for instant help requests and specialized services. It provides request creation, pricing engine, routing engine, chat service, proof-of-close, and wallet integration.
+**SND** (سند) is a service for specialized services (خدمات متخصصة) with chat-only tracking and external payment processing.
+
+**Note**: Instant Help requests have been migrated to DSH Thwani submodule.
 
 ## Architecture
 
@@ -31,11 +33,10 @@ services/srv-snd/src/
 
 ### Entities
 
-- **SndRequestEntity**: Service requests
-- **SndCategoryEntity**: Service categories
-- **SndPricingProfileEntity**: Pricing profiles
+- **SndRequestEntity**: Specialized service requests
+- **SndCategoryEntity**: Service categories (specialized-only)
+- **SndProviderEntity**: Specialized service providers
 - **SndChatMessageEntity**: Chat messages
-- **SndProofCloseEntity**: Proof-of-close with 6-digit codes
 - **SndConfigEntity**: Service configuration
 - **SndAuditLogEntity**: Audit logs
 
@@ -43,10 +44,11 @@ services/srv-snd/src/
 
 - **SndRequestCommandService**: Request commands
 - **SndRequestQueryService**: Request queries
-- **PricingEngineService**: Pricing calculation
-- **RoutingEngineService**: Request routing (captain/specialized/manual)
+- **RoutingEngineService**: Request routing (specialized provider/manual queue)
 - **SndChatService**: Chat service with phone masking
-- **SndProofCloseService**: Proof-of-close with 6-digit code
+- **SndProviderService**: Provider management
+- **SndCompletionService**: Completion workflow
+- **SndScheduledJobsService**: Background jobs (chat retention, request expiry)
 - **SndAuditLogger**: Audit logging
 - **SndMetricsCollectorService**: Metrics collection
 
@@ -56,19 +58,19 @@ services/srv-snd/src/
 
 ### Controllers
 
-- **SndUserController**: User API (`/api/snd`)
-- **SndCaptainController**: Captain API (`/api/snd/captain`)
+- **SndUserController**: User API (`/api/snd/requests`)
+- **SndProviderController**: Provider API (`/api/snd/provider`)
 - **SndAdminController**: Admin API (`/api/snd/admin`)
 - **SndSupportController**: Support API (`/api/snd/support`)
 
 ## Features
 
-- Request creation (instant|specialized)
-- Pricing engine (instant only)
-- Routing engine (captain/specialized/manual)
+- Request creation (specialized only)
+- Provider management (registration, assignment, verification)
+- Routing engine (specialized provider/manual queue)
 - Chat service with phone masking
-- Proof-of-close with 6-digit code
-- Wallet integration (ledger entries only, no bank payouts)
+- Completion workflow (provider or requester can complete)
+- Scheduled jobs (chat retention, request expiry)
 - Admin/Support dashboards
 - Audit logging
 

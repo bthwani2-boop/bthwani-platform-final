@@ -8,6 +8,7 @@ import {
   PricingProfileEntity,
   SosEventEntity,
   ZoneEntity,
+  NegotiationSessionEntity,
 } from '../../../services/srv-amn/src/infrastructure/entities';
 import {
   TripRepository,
@@ -17,6 +18,7 @@ import {
   PricingProfileRepository,
   SosEventRepository,
   ZoneRepository,
+  NegotiationSessionRepository,
 } from '../../../services/srv-amn/src/infrastructure/repositories';
 import {
   PassengerCommandService,
@@ -25,7 +27,13 @@ import {
   TripMatchingService,
   TripLifecycleManagerService,
   SosHandlerService,
+  FamilyMahramValidatorService,
+  NegotiationService,
 } from '../../../services/srv-amn/src/application/services';
+import { RuntimeVariablesService } from '../../shared/services/runtime-variables.service';
+import { CaptainIdentityAdapter } from '../captain/adapters/captain-identity.adapter';
+import { FemaleCaptainGuard } from '../../../services/srv-amn/src/core/guards/female-captain.guard';
+import { RegionRestrictionGuard } from '../../../services/srv-amn/src/core/guards/region-restriction.guard';
 import { AmnPassengerController, AmnCaptainController } from '../../../services/srv-amn/src/interfaces/controllers';
 import { AmnWalletAdapter } from './adapters/wallet.adapter';
 import { AmnMapsAdapter } from './adapters/maps.adapter';
@@ -50,6 +58,7 @@ import { AmnAuditLoggerAdapter } from './adapters/audit-logger.adapter';
       PricingProfileEntity,
       SosEventEntity,
       ZoneEntity,
+      NegotiationSessionEntity,
     ]),
   ],
   controllers: [AmnPassengerController, AmnCaptainController],
@@ -62,6 +71,7 @@ import { AmnAuditLoggerAdapter } from './adapters/audit-logger.adapter';
     PricingProfileRepository,
     SosEventRepository,
     ZoneRepository,
+    NegotiationSessionRepository,
     // Services
     PassengerCommandService,
     CaptainCommandService,
@@ -69,11 +79,19 @@ import { AmnAuditLoggerAdapter } from './adapters/audit-logger.adapter';
     TripMatchingService,
     TripLifecycleManagerService,
     SosHandlerService,
+    FamilyMahramValidatorService,
+    NegotiationService,
+    // Shared Services
+    RuntimeVariablesService,
     // Adapters
     AmnWalletAdapter,
     AmnMapsAdapter,
     AmnNotificationAdapter,
     AmnAuditLoggerAdapter,
+    CaptainIdentityAdapter,
+    // Guards
+    FemaleCaptainGuard,
+    RegionRestrictionGuard,
   ],
   exports: [
     PassengerCommandService,

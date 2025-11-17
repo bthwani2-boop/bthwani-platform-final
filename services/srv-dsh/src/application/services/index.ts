@@ -7,4 +7,5 @@ export * from './dsh-order-chat.service';
 export * from './dsh-order-notes.service';
 export * from './dsh-incentives.service';
 export * from './shein-request.service';
+export * from './dsh-store.service';
 

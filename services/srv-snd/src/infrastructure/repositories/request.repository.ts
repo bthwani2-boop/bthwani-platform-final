@@ -58,31 +58,7 @@ export class SndRequestRepository {
     return this.repository.find(where, findOptions);
   }
 
-  async findByCaptain(
-    captainId: string,
-    options?: {
-      status?: SndRequestStatus;
-      cursor?: string;
-      limit?: number;
-    },
-  ): Promise<SndRequestEntity[]> {
-    const where: Record<string, unknown> = {
-      assigned_captain_id: captainId,
-      type: SndRequestType.INSTANT,
-    };
-    if (options?.status) {
-      where.status = options.status;
-    }
-    if (options?.cursor) {
-      where.created_at = { $lt: new Date(options.cursor) };
-    }
-
-    const findOptions: { limit: number; orderBy: { created_at: 'DESC' } } = {
-      limit: options?.limit ?? 20,
-      orderBy: { created_at: 'DESC' },
-    };
-    return this.repository.find(where, findOptions);
-  }
+  // findByCaptain removed - captain routing migrated to DSH Thwani
 
   async findByProvider(
     providerId: string,
@@ -160,15 +136,15 @@ export class SndRequestRepository {
     return this.repository.find(where, findOptions);
   }
 
-  async findPendingInstantRequests(options?: {
+  async findPendingSpecializedRequests(options?: {
     categoryId?: string;
     cursor?: string;
     limit?: number;
   }): Promise<SndRequestEntity[]> {
     const where: Record<string, unknown> = {
-      type: SndRequestType.INSTANT,
+      type: SndRequestType.SPECIALIZED,
       status: {
-        $in: [SndRequestStatus.PENDING, SndRequestStatus.PRICING_REVIEW, SndRequestStatus.ROUTED],
+        $in: [SndRequestStatus.PENDING, SndRequestStatus.ROUTED],
       },
     };
     if (options?.categoryId) {
@@ -196,5 +172,9 @@ export class SndRequestRepository {
 
   async countByType(type: SndRequestType): Promise<number> {
     return this.repository.count({ type });
+  }
+
+  async find(where: Record<string, unknown>): Promise<SndRequestEntity[]> {
+    return this.repository.find(where);
   }
 }

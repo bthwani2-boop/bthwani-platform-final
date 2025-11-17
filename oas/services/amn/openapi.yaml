@@ -548,6 +548,331 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+  /api/amn/captain/offers:
+    get:
+      operationId: amn_captain_offers_list
+      summary: List pending offers (captain)
+      description: List pending trip offers for the authenticated captain
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of pending offers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offers:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OfferResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/offers/{offer_id}/accept:
+    post:
+      operationId: amn_captain_offer_accept
+      summary: Accept offer (captain)
+      description: Accept a trip offer
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OfferId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RespondOfferRequest'
+      responses:
+        '200':
+          description: Offer accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/trips:
+    get:
+      operationId: amn_captain_trips_list
+      summary: List captain trips
+      description: List trips for the authenticated captain with cursor-based pagination
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, searching, accepted, arrived, onboard, in_trip, completed, cancelled, disputed, sos]
+          description: Filter by trip status
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of trips
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TripResponse'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/trips/{trip_id}/status:
+    post:
+      operationId: amn_captain_trip_update_status
+      summary: Update trip status (captain)
+      description: Update trip status (arrived, onboard, in_trip, completed)
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/TripId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTripStatusRequest'
+      responses:
+        '200':
+          description: Status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/negotiations:
+    post:
+      operationId: amn_negotiation_start
+      summary: Start fare negotiation (passenger)
+      description: Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range
+      tags:
+        - Passenger
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartNegotiationRequest'
+      responses:
+        '201':
+          description: Negotiation session started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NegotiationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/negotiations/{session_id}:
+    get:
+      operationId: amn_negotiation_get
+      summary: Get negotiation session
+      description: Get negotiation session details
+      tags:
+        - Passenger
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Negotiation session ID
+      responses:
+        '200':
+          description: Negotiation session details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NegotiationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/negotiations/{session_id}/propose:
+    post:
+      operationId: amn_negotiation_propose_next
+      summary: Propose next round (passenger)
+      description: Propose a new fare for the next negotiation round
+      tags:
+        - Passenger
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Negotiation session ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposeNextRoundRequest'
+      responses:
+        '200':
+          description: Next round proposed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NegotiationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/negotiations/{session_id}/respond:
+    post:
+      operationId: amn_captain_negotiation_respond
+      summary: Respond to negotiation (captain)
+      description: Accept or reject a negotiation proposal
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Negotiation session ID
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RespondToNegotiationRequest'
+      responses:
+        '200':
+          description: Negotiation response processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NegotiationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/negotiations:
+    get:
+      operationId: amn_captain_negotiations_list
+      summary: List negotiations (captain)
+      description: List negotiation sessions for the authenticated captain
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trip_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by trip ID
+        - name: offer_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by offer ID
+      responses:
+        '200':
+          description: List of negotiation sessions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  negotiations:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/NegotiationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -744,6 +1069,19 @@ components:
             - completed
             - cancelled
             - disputed
+            - sos
+          description: |
+            Trip status state machine:
+            - pending: Quote accepted, waiting for captain
+            - searching: Searching for available captain
+            - accepted: Captain accepted the trip
+            - arrived: Captain arrived at pickup location
+            - onboard: Passenger onboard, trip starting
+            - in_trip: Trip in progress
+            - completed: Trip completed successfully
+            - cancelled: Trip cancelled
+            - disputed: Dispute raised, admin intervention required
+            - sos: Emergency situation triggered
         payment_method:
           type: string
           enum:
@@ -985,6 +1323,101 @@ components:
                 type: string
         nextCursor:
           type: string
+
+    StartNegotiationRequest:
+      type: object
+      required:
+        - offer_id
+        - proposed_fare_yer
+      properties:
+        offer_id:
+          type: string
+          format: uuid
+          description: Offer ID to negotiate
+        proposed_fare_yer:
+          type: number
+          minimum: 0
+          description: Proposed fare in YER (must be 80-120% of base fare)
+
+    ProposeNextRoundRequest:
+      type: object
+      required:
+        - proposed_fare_yer
+      properties:
+        proposed_fare_yer:
+          type: number
+          minimum: 0
+          description: Proposed fare in YER for next round (must be 80-120% of base fare)
+
+    RespondToNegotiationRequest:
+      type: object
+      required:
+        - response
+      properties:
+        response:
+          type: string
+          enum:
+            - accepted
+            - rejected
+          description: Response to negotiation proposal
+
+    NegotiationResponse:
+      type: object
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - pending
+            - accepted
+            - rejected
+            - expired
+            - completed
+          description: Negotiation session status
+        current_round:
+          type: integer
+          minimum: 0
+          description: Current negotiation round (1-based)
+        max_rounds:
+          type: integer
+          description: Maximum number of rounds allowed (SSOT: 2)
+        proposed_fare_yer:
+          type: number
+          description: Currently proposed fare in YER
+        final_fare_yer:
+          type: number
+          description: Final negotiated fare (if accepted)
+        expires_at:
+          type: string
+          format: date-time
+          description: When current round expires (SSOT: 90 seconds per round)
+        rounds:
+          type: array
+          description: History of negotiation rounds
+          items:
+            type: object
+            properties:
+              round:
+                type: integer
+              proposed_fare_yer:
+                type: number
+              proposed_percentage:
+                type: integer
+                description: Percentage of base fare (80-120%)
+              proposed_at:
+                type: string
+                format: date-time
+              responded_at:
+                type: string
+                format: date-time
+              response:
+                type: string
+                enum:
+                  - accepted
+                  - rejected
+                  - expired
 
     ErrorResponse:
       type: object

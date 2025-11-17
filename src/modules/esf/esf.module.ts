@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
+import { ScheduleModule } from '@nestjs/schedule';
 import {
   EsfRequestEntity,
   EsfDonorProfileEntity,
@@ -25,6 +26,7 @@ import {
   EsfIdentityAdapter,
   EsfMetricsCollector,
   EsfAuditLogger,
+  EsfExpiryService,
 } from '../../../services/srv-esf/src/application/services';
 import {
   EsfUserController,
@@ -35,6 +37,7 @@ import {
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     MikroOrmModule.forFeature([
       EsfRequestEntity,
       EsfDonorProfileEntity,
@@ -60,6 +63,7 @@ import {
     EsfIdentityAdapter,
     EsfMetricsCollector,
     EsfAuditLogger,
+    EsfExpiryService,
   ],
   exports: [
     EsfRequestService,

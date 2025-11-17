@@ -4,14 +4,26 @@
  * Domain-level types and interfaces for the AMN service.
  */
 
+/**
+ * AMN Trip Status Enum
+ * 
+ * State machine:
+ * PENDING -> SEARCHING -> ACCEPTED -> ARRIVED -> ONBOARD -> IN_TRIP -> COMPLETED
+ * PENDING -> CANCELLED
+ * Any state -> SOS -> (resolved) -> previous state or COMPLETED
+ * Any state -> DISPUTED (admin intervention)
+ */
 export enum TripStatus {
   PENDING = 'PENDING',
-  ASSIGNED = 'ASSIGNED',
-  ARRIVED = 'ARRIVED',
-  STARTED = 'STARTED',
+  SEARCHING = 'SEARCHING', // Searching for captain
+  ACCEPTED = 'ACCEPTED', // Captain accepted (was ASSIGNED)
+  ARRIVED = 'ARRIVED', // Captain arrived at pickup
+  ONBOARD = 'ONBOARD', // Passenger onboard, trip starting
+  IN_TRIP = 'IN_TRIP', // Trip in progress (was STARTED)
   COMPLETED = 'COMPLETED',
   CANCELLED = 'CANCELLED',
-  SOS = 'SOS',
+  DISPUTED = 'DISPUTED', // Dispute raised, admin intervention
+  SOS = 'SOS', // Emergency situation
 }
 
 export enum OfferStatus {

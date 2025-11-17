@@ -12,6 +12,7 @@ screen.job_detail_dsh,تفاصيل التوصيل,Delivery Detail,Jobs/DSH,DSH,"
 screen.job_offer_amn,عرض مشوار (أمانة),Ride Offer (AMN),Jobs/AMN,AMN,"Pickup area, Destination area or est. distance, Fare estimate, Negotiation note (if enabled)","amn,routing_dispatch",screen.job_detail_amn,captain,DRAFT,
 screen.job_detail_amn,تفاصيل المشوار,Ride Detail,Jobs/AMN,AMN,"Arrived/Start/End, Masked contact, Fare estimate, Waiting counter, SOS","amn,routing_dispatch","screen.job_navigation,screen.job_sos_panel,screen.job_fare_summary",captain,DRAFT,
 screen.job_navigation,الخريطة,Navigation,Jobs/Map,GLOBAL,"In-app map, ETA & distance, Open external maps",routing_dispatch,,captain,DRAFT,
+screen.captain_heatmap,المناطق الحارة,Map/Analytics,GLOBAL,"Hot zones overlay, Opportunity score, Simple guidance","routing_dispatch,heatmap",,captain,DRAFT,"نسخة مبسطة: مناطق حارة فقط بدون بيانات حساسة"
 screen.job_pod_code,إدخال كود التسليم,Enter Delivery Code,Jobs/DSH/PoD,DSH,"6-digit code, Guidance, Error feedback",dsh,,captain,DRAFT,
 screen.job_pod_photo,صورة إثبات التسليم,Delivery Photo,Jobs/DSH/PoD,DSH,"Camera with masking, Preview, Confirm",dsh,,captain,DRAFT,
 screen.job_fare_summary,ملخص الأجرة,Fare Summary,Jobs/AMN,"AMN/WLT","Base/distance/time/night/waiting, Negotiation delta, Final fare, Captain net earning","amn,wlt",,captain,DRAFT,

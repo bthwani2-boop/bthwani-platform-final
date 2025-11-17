@@ -8,17 +8,25 @@ import { OrderRepository } from '../repositories/order.repository';
 import { OrderEntity, OrderStatus, PaymentMethod } from '../entities/order.entity';
 import { LoggerService } from '../../../core/services/logger.service';
 import { WltService } from '../../../shared/services/wlt.service';
+import { DSH_CONFIG } from '../../config/dsh.config';
 
 @Injectable()
 export class DshCaptainsService {
+  private readonly config = DSH_CONFIG;
+
   constructor(
     private readonly orderRepository: OrderRepository,
     private readonly logger: LoggerService,
     private readonly wltService: WltService,
   ) {}
 
+  /**
+   * Get captain profile by ID.
+   * Note: Captain entity/repository integration pending - returns basic profile for now.
+   */
   async getProfile(captainId: string): Promise<{ id: string; name?: string; status?: string }> {
-    // TODO: Fetch from captain entity/repository
+    // TODO: Fetch from captain entity/repository when available
+    // For now, return basic profile structure
     return {
       id: captainId,
       status: 'active',
@@ -75,11 +83,19 @@ export class DshCaptainsService {
       throw new ForbiddenException('Order is not in assigned status');
     }
 
+    if (order.captain_id && order.captain_id !== captainId) {
+      throw new ForbiddenException('Order is already assigned to another captain');
+    }
+
     order.captain_id = captainId;
     order.status = OrderStatus.PICKED_UP;
     await this.orderRepository.create(order);
 
-    this.logger.log('Order accepted by captain', { captainId, orderId });
+    this.logger.log('Order accepted by captain', {
+      captainId,
+      orderId,
+      previousStatus: OrderStatus.ASSIGNED,
+    });
     return order;
   }
 
@@ -93,7 +109,7 @@ export class DshCaptainsService {
     order.status = OrderStatus.PICKED_UP;
     await this.orderRepository.create(order);
 
-    this.logger.log('Order picked up', { captainId, orderId });
+    this.logger.log('Order picked up', { captainId, orderId, previousStatus: order.status });
     return order;
   }
 
@@ -144,18 +160,14 @@ export class DshCaptainsService {
       throw new BadRequestException('Change amount must be a positive number');
     }
 
-    // Enforce per-order limit using runtime-like env var with safe default
-    const perOrderLimit =
-      parseInt(process.env.VAR_DSH_WALLET_CHANGE_MAX_PER_ORDER_YER || '1000', 10) || 1000;
-    if (changeAmountYer > perOrderLimit) {
-      throw new BadRequestException(
-        `Change amount exceeds per-order limit (${perOrderLimit} YER).`,
-      );
+    if (!this.config.WALLET_CHANGE_ENABLED) {
+      throw new ForbiddenException('Wallet change feature is disabled');
     }
 
-    const enabled = (process.env.VAR_DSH_WALLET_CHANGE_ENABLED || 'false').toLowerCase() === 'true';
-    if (!enabled) {
-      throw new ForbiddenException('Wallet change feature is disabled');
+    if (changeAmountYer > this.config.WALLET_CHANGE_MAX_PER_ORDER_YER) {
+      throw new BadRequestException(
+        `Change amount exceeds per-order limit (${this.config.WALLET_CHANGE_MAX_PER_ORDER_YER} YER).`,
+      );
     }
 
     const currency = order.pricing.total.currency || 'YER';

@@ -6,16 +6,13 @@ import { LoggerService } from '../../../core/services/logger.service';
 
 export interface SndKPIs {
   requests_total: number;
-  requests_instant_count: number;
   requests_specialized_count: number;
-  requests_instant_vs_specialized_ratio: number;
   sla_compliance_rate: number;
   cancellation_rate: number;
   dispute_rate: number;
   reroute_count: number;
   avg_resolution_time_minutes: number;
   requests_by_status: Record<string, number>;
-  requests_by_type: Record<string, number>;
 }
 
 @Injectable()
@@ -29,12 +26,11 @@ export class SndMetricsCollectorService {
   async getKPIs(options?: { startDate?: Date; endDate?: Date }): Promise<SndKPIs> {
     const allRequests = await this.requestRepository.findByStatus(SndRequestStatus.PENDING, {});
 
-    const instantCount = await this.requestRepository.countByType(SndRequestType.INSTANT);
     const specializedCount = await this.requestRepository.countByType(SndRequestType.SPECIALIZED);
-    const totalCount = instantCount + specializedCount;
+    const totalCount = specializedCount;
 
     const completedRequests = allRequests.filter(
-      (r) => r.status === SndRequestStatus.COMPLETED || r.status === SndRequestStatus.CLOSED,
+      (r) => r.status === SndRequestStatus.COMPLETED,
     );
 
     const cancelledRequests = allRequests.filter((r) => r.status === SndRequestStatus.CANCELLED);
@@ -56,29 +52,19 @@ export class SndMetricsCollectorService {
       requestsByStatus[status] = await this.requestRepository.countByStatus(status);
     }
 
-    const requestsByType: Record<string, number> = {
-      instant: instantCount,
-      specialized: specializedCount,
-    };
-
     const slaComplianceRate = totalCount > 0 ? (completedRequests.length / totalCount) * 100 : 0;
     const cancellationRate = totalCount > 0 ? (cancelledRequests.length / totalCount) * 100 : 0;
     const disputeRate = totalCount > 0 ? (disputedRequests.length / totalCount) * 100 : 0;
-    const instantVsSpecializedRatio =
-      specializedCount > 0 ? instantCount / specializedCount : instantCount;
 
     return {
       requests_total: totalCount,
-      requests_instant_count: instantCount,
       requests_specialized_count: specializedCount,
-      requests_instant_vs_specialized_ratio: instantVsSpecializedRatio,
       sla_compliance_rate: slaComplianceRate,
       cancellation_rate: cancellationRate,
       dispute_rate: disputeRate,
       reroute_count: reroutes.length,
       avg_resolution_time_minutes: avgResolutionTime,
       requests_by_status: requestsByStatus,
-      requests_by_type: requestsByType,
     };
   }
 }

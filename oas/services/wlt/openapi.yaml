@@ -22,6 +22,26 @@ tags:
     description: تسويات وضبط مبالغ الالتقاط (capture) بعد التعديلات.
   - name: WalletWebhooks
     description: Webhooks صادرة من WLT إلى الخدمات الأخرى (مثل DSH) حول الاستردادات.
+  - name: Accounts
+    description: إدارة حسابات المحفظة والاستعلام عن الأرصدة والمعاملات.
+  - name: Transfers
+    description: التحويلات الداخلية بين الحسابات.
+  - name: Holds
+    description: إدارة الحجز والضمان (escrow/holds).
+  - name: Payments
+    description: عمليات الشحن عبر مقدمي الخدمة (payment providers).
+  - name: PartnerFinance
+    description: واجهات التمويل للشركاء (overview, ledger, settlements).
+  - name: Subscriptions
+    description: إدارة الاشتراكات للشركاء.
+  - name: COD
+    description: سياسات الدفع عند الاستلام (Cash on Delivery).
+  - name: Config
+    description: إعدادات WLT (runtime variables).
+  - name: Exports
+    description: تصدير البيانات المالية.
+  - name: Support
+    description: أدوات الدعم والتشخيص.
 security:
   - bearerAuth: []
 paths:
@@ -155,6 +175,747 @@ paths:
           description: تم قبول الحدث.
         default:
           $ref: '#/components/responses/StandardError'
+  /wallet/accounts/{account_id}/balance:
+    get:
+      tags: [Accounts]
+      operationId: wlt_accounts_balance
+      summary: استعلام رصيد حساب محفظة محدد.
+      description: Retrieves the current balance for a specific wallet account.
+      x-surface: APP-USER
+      x-screen: app_user.wlt.wallet
+      x-action: get_account_balance
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200':
+          description: تم استرجاع الرصيد بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceResponse'
+        '404':
+          description: الحساب غير موجود.
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/accounts/{account_id}/transactions:
+    get:
+      tags: [Accounts]
+      operationId: wlt_accounts_transactions
+      summary: قائمة المعاملات المالية للحساب.
+      description: Lists ledger transactions for a wallet account with cursor pagination.
+      x-surface: APP-USER
+      x-screen: app_user.wlt.wallet
+      x-action: list_account_transactions
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/AccountId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [PAYMENT, SETTLEMENT, HOLD, TRANSFER, CHARGE, REFUND, COMMISSION]
+          description: تصنيف المعاملة للفلترة.
+        - name: service_ref
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 64
+          description: مرجع الخدمة للفلترة (DSH/ARB/AMN).
+        - name: date_from
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: تاريخ البداية للفلترة.
+        - name: date_to
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: تاريخ النهاية للفلترة.
+      responses:
+        '200':
+          description: تم استرجاع المعاملات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionsResponse'
+        '404':
+          description: الحساب غير موجود.
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/transfers:
+    post:
+      tags: [Transfers]
+      operationId: wlt_transfers_create
+      summary: تحويل داخلي بين حسابات المحفظة.
+      description: Executes an internal transfer between two wallet accounts.
+      x-surface: SYSTEM
+      x-screen: system.transfers
+      x-action: internal_transfer
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalTransferRequest'
+      responses:
+        '201':
+          description: تم التحويل بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/holds:
+    post:
+      tags: [Holds]
+      operationId: wlt_holds_create
+      summary: إنشاء حجز (escrow/hold) على حساب.
+      description: Creates an escrow hold on a customer account for an order/booking/trip.
+      x-surface: SYSTEM
+      x-screen: system.holds
+      x-action: create_hold
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateHoldRequest'
+      responses:
+        '201':
+          description: تم إنشاء الحجز بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/holds/{hold_id}/release:
+    post:
+      tags: [Holds]
+      operationId: wlt_holds_release
+      summary: إطلاق حجز إلى الرصيد أو حساب مستهدف.
+      description: Releases a hold to balance or target accounts.
+      x-surface: SYSTEM
+      x-screen: system.holds
+      x-action: release_hold
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/HoldId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleaseHoldRequest'
+      responses:
+        '200':
+          description: تم إطلاق الحجز بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /pay/providers/{provider_code}/charge:
+    post:
+      tags: [Payments]
+      operationId: wlt_providers_charge
+      summary: شحن عبر مقدم خدمة الدفع الخارجي.
+      description: Charges via external payment provider and maps to wallet.
+      x-surface: SYSTEM
+      x-screen: system.payments.charge
+      x-action: provider_charge
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ProviderCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderChargeRequest'
+      responses:
+        '201':
+          description: تم بدء الشحن بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderChargeResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /pay/providers/{provider_code}/webhook:
+    post:
+      tags: [Payments]
+      operationId: wlt_providers_webhook
+      summary: Webhook لإشعارات مقدم الخدمة.
+      description: Webhook endpoint for payment provider notifications with HMAC verification.
+      x-surface: SYSTEM
+      x-screen: system.webhooks.provider
+      x-action: provider_webhook
+      security:
+        - webhookHmac: []
+      parameters:
+        - $ref: '#/components/parameters/ProviderCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderWebhookPayload'
+      responses:
+        '204':
+          description: تم معالجة Webhook بنجاح.
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/settlements:
+    get:
+      tags: [Settlements]
+      operationId: wlt_settlements_list
+      summary: قائمة دفعات التسوية.
+      description: Lists settlement batches with cursor pagination.
+      x-surface: DASH-FINANCE
+      x-screen: finance.settlements
+      x-action: list_settlements
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [draft, pending_approval, approved, exported, reconciled]
+          description: حالة الدفعة للفلترة.
+        - name: partner_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: معرف الشريك للفلترة.
+      responses:
+        '200':
+          description: تم استرجاع الدفعات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementsResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+    post:
+      tags: [Settlements]
+      operationId: wlt_settlements_create
+      summary: إنشاء دفعة تسوية جديدة.
+      description: Creates a new settlement batch per criteria with Step-Up authentication required.
+      x-surface: DASH-FINANCE
+      x-screen: finance.settlements
+      x-action: create_settlement
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSettlementRequest'
+      responses:
+        '201':
+          description: تم إنشاء الدفعة بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementBatch'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/settlements/{batch_id}/approve:
+    post:
+      tags: [Settlements]
+      operationId: wlt_settlements_approve
+      summary: الموافقة على دفعة تسوية (dual-sign).
+      description: Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+      x-surface: DASH-FINANCE
+      x-screen: finance.settlements
+      x-action: approve_settlement
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/BatchId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveSettlementRequest'
+      responses:
+        '200':
+          description: تمت الموافقة بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementBatch'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/exports/statements:
+    post:
+      tags: [Exports]
+      operationId: wlt_exports_statements
+      summary: تصدير بيانات مالية.
+      description: Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+      x-surface: DASH-FINANCE
+      x-screen: finance.exports
+      x-action: export_statements
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportStatementRequest'
+      responses:
+        '201':
+          description: تم إنشاء التصدير بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/finance/overview:
+    get:
+      tags: [PartnerFinance]
+      operationId: wlt_partner_finance_overview
+      summary: نظرة عامة على الوضع المالي للشريك.
+      description: Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+      x-surface: APP-PARTNER
+      x-screen: partner.finance.overview
+      x-action: partner_finance_overview
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerFinanceOverview'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/ledger:
+    get:
+      tags: [PartnerFinance]
+      operationId: wlt_partner_ledger
+      summary: دفتر الأستاذ للشريك.
+      description: Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+      x-surface: APP-PARTNER
+      x-screen: partner.ledger
+      x-action: partner_ledger
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: service
+          in: query
+          required: false
+          schema:
+            type: string
+          description: فلترة حسب الخدمة (DSH/ARB).
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+          description: فلترة حسب التصنيف.
+        - name: date_from
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: تاريخ البداية.
+        - name: date_to
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: تاريخ النهاية.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerLedgerResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/settlements:
+    get:
+      tags: [PartnerFinance]
+      operationId: wlt_partner_settlements_list
+      summary: قائمة تسويات الشريك.
+      description: Lists partner settlements. Read-only, masked.
+      x-surface: APP-PARTNER
+      x-screen: partner.settlements
+      x-action: partner_settlements_list
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+          description: فلترة حسب الحالة.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSettlementsResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/settlements/{settlement_id}:
+    get:
+      tags: [PartnerFinance]
+      operationId: wlt_partner_settlements_get
+      summary: تفاصيل تسوية شريك محدد.
+      description: Gets settlement details for a partner. Read-only, masked.
+      x-surface: APP-PARTNER
+      x-screen: partner.settlements
+      x-action: partner_settlement_details
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: settlement_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: معرف التسوية.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSettlementDetails'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/exports:
+    post:
+      tags: [PartnerFinance]
+      operationId: wlt_partner_exports
+      summary: تصدير تقرير مالي للشريك.
+      description: Exports finance report for partner. Always masked.
+      x-surface: APP-PARTNER
+      x-screen: partner.finance.overview
+      x-action: partner_export
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerExportRequest'
+      responses:
+        '202':
+          description: تم بدء التصدير بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/status:
+    get:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_status
+      summary: حالة الاشتراك الحالية للشريك.
+      description: Gets current subscription status for partner.
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.status
+      x-action: subscription_status
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionStatus'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/plans:
+    get:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_plans
+      summary: قائمة خطط الاشتراك المتاحة.
+      description: Gets available subscription plans (Free, Pro, Pro+).
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.checkout
+      x-action: subscription_plans
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlansResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/checkout:
+    post:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_checkout
+      summary: إتمام شراء اشتراك.
+      description: Checks out subscription with payment via wallet balance or settlement deduction.
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.checkout
+      x-action: subscription_checkout
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionCheckoutRequest'
+      responses:
+        '200':
+          description: تم شراء الاشتراك بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionStatus'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/cod/captains/{captain_id}/limits:
+    get:
+      tags: [COD]
+      operationId: wlt_cod_captains_limits
+      summary: حدود COD للكابتن.
+      description: Gets COD float/exposure limits for a captain.
+      x-surface: APP-CAPTAIN
+      x-screen: captain.cod.limits
+      x-action: cod_limits
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CaptainId'
+        - name: city_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: معرف المدينة للفلترة.
+        - name: service_ref
+          in: query
+          required: false
+          schema:
+            type: string
+          description: مرجع الخدمة للفلترة.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CodLimitsResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/admin/config:
+    get:
+      tags: [Config]
+      operationId: wlt_config_get
+      summary: استرجاع إعدادات WLT.
+      description: Gets WLT runtime config (scoped VARs).
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: get_config
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: key
+          in: query
+          required: true
+          schema:
+            type: string
+          description: مفتاح المتغير.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [global, region, city, service]
+          description: النطاق (global/region/city/service).
+        - name: scope_value
+          in: query
+          required: false
+          schema:
+            type: string
+          description: قيمة النطاق.
+      responses:
+        '200':
+          description: تم استرجاع الإعدادات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+    patch:
+      tags: [Config]
+      operationId: wlt_config_update
+      summary: تحديث إعدادات WLT.
+      description: Updates WLT runtime config via preview/publish. Step-Up authentication required.
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: update_config
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateConfigRequest'
+      responses:
+        '200':
+          description: تم تحديث الإعدادات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/admin/config/publish:
+    post:
+      tags: [Config]
+      operationId: wlt_config_publish
+      summary: نشر إعدادات مسودة.
+      description: Publishes draft config. Step-Up authentication required.
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: publish_config
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishConfigRequest'
+      responses:
+        '200':
+          description: تم النشر بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/admin/config/rollback:
+    post:
+      tags: [Config]
+      operationId: wlt_config_rollback
+      summary: التراجع عن إعدادات منشورة.
+      description: Rollbacks published config. Step-Up authentication required.
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: rollback_config
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RollbackConfigRequest'
+      responses:
+        '200':
+          description: تم التراجع بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/support/accounts/{account_id}/snapshot:
+    get:
+      tags: [Support]
+      operationId: wlt_support_account_snapshot
+      summary: لقطة محجوبة للحساب للتشخيص.
+      description: Gets masked snapshot for support diagnostics.
+      x-surface: DASH-SUPPORT
+      x-screen: support.wallet.snapshot
+      x-action: account_snapshot
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200':
+          description: تم استرجاع اللقطة بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountSnapshot'
+        '404':
+          description: الحساب غير موجود.
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
 components:
   securitySchemes:
     bearerAuth:
@@ -180,6 +941,60 @@ components:
       schema:
         type: string
       description: معرّف نية الدفع داخل WLT.
+    AccountId:
+      name: account_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: معرّف حساب المحفظة.
+    HoldId:
+      name: hold_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: معرّف الحجز.
+    BatchId:
+      name: batch_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: معرّف دفعة التسوية.
+    CaptainId:
+      name: captain_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: معرّف الكابتن.
+    ProviderCode:
+      name: provider_code
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [kuraimi_epay]
+      description: رمز مقدم خدمة الدفع.
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+      description: مؤشر للصفحة التالية (cursor pagination).
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      description: عدد النتائج في الصفحة.
   responses:
     StandardError:
       description: RFC7807 problem+json envelope for error responses.
@@ -401,3 +1216,910 @@ components:
           type: object
           additionalProperties: true
           description: الحمولة التفصيلية للحدث (مبلغ، intent_id، تفاصيل PSP).
+    BalanceResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - account_id
+        - balance
+        - currency
+      properties:
+        account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب.
+        balance:
+          type: integer
+          description: الرصيد الحالي بوحدة العملة الأصغر.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          description: رمز العملة (ISO-4217).
+    TransactionsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+        next_cursor:
+          type: string
+          nullable: true
+          description: مؤشر للصفحة التالية.
+        prev_cursor:
+          type: string
+          nullable: true
+          description: مؤشر للصفحة السابقة.
+    Transaction:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - account_id
+        - entry_type
+        - category
+        - amount
+        - currency
+        - created_at
+      properties:
+        id:
+          type: string
+          description: معرّف المعاملة.
+        account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب.
+        entry_type:
+          type: string
+          enum: [DEBIT, CREDIT]
+          description: نوع القيد (مدين/دائن).
+        category:
+          type: string
+          enum: [PAYMENT, SETTLEMENT, HOLD, TRANSFER, CHARGE, REFUND, COMMISSION]
+          description: تصنيف المعاملة.
+        amount:
+          type: integer
+          minimum: 0
+          description: المبلغ بوحدة العملة الأصغر.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          description: رمز العملة.
+        transaction_ref:
+          type: string
+          description: مرجع المعاملة.
+        service_ref:
+          type: string
+          nullable: true
+          description: مرجع الخدمة (DSH/ARB/AMN).
+        description:
+          type: string
+          nullable: true
+          description: وصف المعاملة.
+        created_at:
+          type: string
+          format: date-time
+          description: تاريخ الإنشاء.
+    InternalTransferRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - from_account_id
+        - to_account_id
+        - amount
+      properties:
+        from_account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب المصدر.
+        to_account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب المستهدف.
+        amount:
+          type: integer
+          minimum: 1
+          description: المبلغ للتحويل بوحدة العملة الأصغر.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          default: YER
+          description: رمز العملة.
+        service_ref:
+          type: string
+          maxLength: 64
+          description: مرجع الخدمة.
+        description:
+          type: string
+          description: وصف التحويل.
+        metadata:
+          type: object
+          additionalProperties: true
+          description: بيانات إضافية.
+    TransferResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [success]
+          description: حالة التحويل.
+    CreateHoldRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - account_id
+        - amount
+        - external_ref
+        - service_ref
+      properties:
+        account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب.
+        amount:
+          type: integer
+          minimum: 1
+          description: مبلغ الحجز بوحدة العملة الأصغر.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          default: YER
+          description: رمز العملة.
+        external_ref:
+          type: string
+          maxLength: 255
+          description: مرجع خارجي (order/booking/ride ID).
+        service_ref:
+          type: string
+          maxLength: 64
+          description: مرجع الخدمة (DSH/ARB/AMN).
+        release_rules:
+          type: object
+          properties:
+            release_days:
+              type: integer
+              minimum: 0
+              description: عدد الأيام قبل الإطلاق التلقائي.
+            no_show_split:
+              type: number
+              minimum: 0
+              maximum: 1
+              description: نسبة الانقسام في حالة no-show.
+        metadata:
+          type: object
+          additionalProperties: true
+          description: بيانات إضافية.
+    HoldResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - hold_id
+        - status
+        - amount
+        - currency
+      properties:
+        hold_id:
+          type: string
+          description: معرّف الحجز.
+        account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب.
+        status:
+          type: string
+          enum: [PENDING, RELEASED, CAPTURED]
+          description: حالة الحجز.
+        amount:
+          type: integer
+          minimum: 0
+          description: مبلغ الحجز.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          description: رمز العملة.
+        external_ref:
+          type: string
+          description: مرجع خارجي.
+        created_at:
+          type: string
+          format: date-time
+          description: تاريخ الإنشاء.
+    ReleaseHoldRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        release_to_balance:
+          type: boolean
+          description: إطلاق إلى رصيد الحساب.
+        target_account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب المستهدف (إذا كان مختلفاً).
+        amount:
+          type: integer
+          minimum: 0
+          description: المبلغ للإطلاق (إذا كان جزئياً).
+    ProviderChargeRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - account_id
+        - amount
+      properties:
+        account_id:
+          type: string
+          format: uuid
+          description: معرّف الحساب.
+        amount:
+          type: integer
+          minimum: 1
+          description: مبلغ الشحن بوحدة العملة الأصغر.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          default: YER
+          description: رمز العملة.
+        provider_payload:
+          type: object
+          additionalProperties: true
+          description: بيانات خاصة بمقدم الخدمة.
+        service_ref:
+          type: string
+          maxLength: 64
+          description: مرجع الخدمة.
+        metadata:
+          type: object
+          additionalProperties: true
+          description: بيانات إضافية.
+    ProviderChargeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - transaction_ref
+        - status
+      properties:
+        transaction_ref:
+          type: string
+          description: مرجع المعاملة.
+        status:
+          type: string
+          enum: [success, pending, failed]
+          description: حالة الشحن.
+        provider_response:
+          type: object
+          additionalProperties: true
+          description: رد مقدم الخدمة.
+    ProviderWebhookPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - signature
+        - issued_at
+        - data
+      properties:
+        event:
+          type: string
+          description: نوع الحدث.
+        signature:
+          type: string
+          description: التوقيع HMAC.
+        issued_at:
+          type: string
+          format: date-time
+          description: وقت إصدار الحدث.
+        data:
+          type: object
+          additionalProperties: true
+          description: بيانات الحدث.
+    CreateSettlementRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - period_start
+        - period_end
+      properties:
+        partner_id:
+          type: string
+          description: معرّف الشريك (اختياري).
+        period_start:
+          type: string
+          format: date-time
+          description: تاريخ بداية الفترة.
+        period_end:
+          type: string
+          format: date-time
+          description: تاريخ نهاية الفترة.
+        criteria:
+          type: object
+          properties:
+            partner_ids:
+              type: array
+              items:
+                type: string
+              description: قائمة معرفات الشركاء.
+            service_refs:
+              type: array
+              items:
+                type: string
+              description: قائمة مراجع الخدمات.
+            date_from:
+              type: string
+              format: date-time
+            date_to:
+              type: string
+              format: date-time
+        metadata:
+          type: object
+          additionalProperties: true
+    SettlementBatch:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - status
+        - period_start
+        - period_end
+      properties:
+        id:
+          type: string
+          description: معرّف الدفعة.
+        status:
+          type: string
+          enum: [draft, pending_approval, approved, exported, reconciled]
+          description: حالة الدفعة.
+        period_start:
+          type: string
+          format: date-time
+          description: تاريخ بداية الفترة.
+        period_end:
+          type: string
+          format: date-time
+          description: تاريخ نهاية الفترة.
+        total_amount:
+          type: integer
+          description: المبلغ الإجمالي.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          description: رمز العملة.
+        approver_1_id:
+          type: string
+          nullable: true
+          description: معرّف الموافق الأول.
+        approver_2_id:
+          type: string
+          nullable: true
+          description: معرّف الموافق الثاني.
+        created_at:
+          type: string
+          format: date-time
+          description: تاريخ الإنشاء.
+    SettlementsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SettlementBatch'
+        next_cursor:
+          type: string
+          nullable: true
+        prev_cursor:
+          type: string
+          nullable: true
+    ApproveSettlementRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - is_first_approval
+      properties:
+        is_first_approval:
+          type: boolean
+          description: هل هذه هي الموافقة الأولى أم الثانية (dual-sign).
+    ExportStatementRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - date_from
+        - date_to
+      properties:
+        account_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: قائمة معرفات الحسابات (اختياري).
+        account_type:
+          type: string
+          enum: [USER, PARTNER, CAPTAIN, PLATFORM, SERVICE, CHANNEL]
+          description: نوع الحساب للفلترة (اختياري).
+        date_from:
+          type: string
+          format: date-time
+          description: تاريخ البداية.
+        date_to:
+          type: string
+          format: date-time
+          description: تاريخ النهاية.
+        privacy_level:
+          type: string
+          enum: [masked, unmasked]
+          default: masked
+          description: مستوى الخصوصية.
+    ExportResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - export_id
+        - status
+      properties:
+        export_id:
+          type: string
+          description: معرّف التصدير.
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+          description: حالة التصدير.
+        download_url:
+          type: string
+          format: uri
+          nullable: true
+          description: رابط التحميل (signed URL).
+    PartnerFinanceOverview:
+      type: object
+      additionalProperties: false
+      required:
+        - total_sales
+        - total_commissions
+        - net_payable
+        - pending_balance
+      properties:
+        total_sales:
+          type: object
+          required:
+            - dsh
+            - arb
+            - total
+          properties:
+            dsh:
+              $ref: '#/components/schemas/Amount'
+            arb:
+              $ref: '#/components/schemas/Amount'
+            total:
+              $ref: '#/components/schemas/Amount'
+        total_commissions:
+          type: object
+          required:
+            - dsh
+            - arb
+            - total
+          properties:
+            dsh:
+              $ref: '#/components/schemas/Amount'
+            arb:
+              $ref: '#/components/schemas/Amount'
+            total:
+              $ref: '#/components/schemas/Amount'
+        net_payable:
+          $ref: '#/components/schemas/Amount'
+        pending_balance:
+          $ref: '#/components/schemas/Amount'
+        next_settlement:
+          type: string
+          format: date-time
+          nullable: true
+          description: تاريخ التسوية القادمة.
+    Amount:
+      type: object
+      additionalProperties: false
+      required:
+        - amount
+        - currency
+      properties:
+        amount:
+          type: string
+          description: المبلغ كنص.
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          description: رمز العملة.
+    PartnerLedgerResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerEntry'
+        next_cursor:
+          type: string
+          nullable: true
+        prev_cursor:
+          type: string
+          nullable: true
+    LedgerEntry:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - date
+        - reference
+        - description
+        - amount
+        - type
+      properties:
+        id:
+          type: string
+          description: معرّف القيد.
+        date:
+          type: string
+          format: date-time
+          description: تاريخ القيد.
+        reference:
+          type: string
+          description: مرجع القيد.
+        description:
+          type: string
+          description: وصف القيد.
+        amount:
+          type: string
+          description: المبلغ (موجب للدائن، سالب للمدين).
+        type:
+          type: string
+          description: نوع القيد.
+        service:
+          type: string
+          nullable: true
+          description: الخدمة (DSH/ARB).
+        coa_code:
+          type: string
+          nullable: true
+          description: رمز Chart of Accounts.
+        settlement_status:
+          type: string
+          nullable: true
+          description: حالة التسوية.
+    PartnerSettlementsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PartnerSettlement'
+        next_cursor:
+          type: string
+          nullable: true
+    PartnerSettlement:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - status
+        - net_amount
+      properties:
+        id:
+          type: string
+          description: معرّف التسوية.
+        period_start:
+          type: string
+          format: date
+          description: تاريخ بداية الفترة.
+        period_end:
+          type: string
+          format: date
+          description: تاريخ نهاية الفترة.
+        total_sales:
+          $ref: '#/components/schemas/Amount'
+        total_commissions:
+          $ref: '#/components/schemas/Amount'
+        net_amount:
+          $ref: '#/components/schemas/Amount'
+        status:
+          type: string
+          enum: [draft, pending_approval, approved, exported, reconciled]
+          description: حالة التسوية.
+        bank_reference:
+          type: string
+          nullable: true
+          description: مرجع البنك (masked).
+        created_at:
+          type: string
+          format: date-time
+          description: تاريخ الإنشاء.
+    PartnerSettlementDetails:
+      allOf:
+        - $ref: '#/components/schemas/PartnerSettlement'
+        - type: object
+          properties:
+            transactions:
+              type: array
+              items:
+                $ref: '#/components/schemas/LedgerEntry'
+    PartnerExportRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - period_start
+        - period_end
+        - format
+      properties:
+        period_start:
+          type: string
+          format: date
+          description: تاريخ بداية الفترة.
+        period_end:
+          type: string
+          format: date
+          description: تاريخ نهاية الفترة.
+        detail_level:
+          type: string
+          enum: [summary, detailed]
+          default: summary
+          description: مستوى التفاصيل.
+        include_coa:
+          type: boolean
+          default: false
+          description: تضمين Chart of Accounts.
+        format:
+          type: string
+          enum: [csv, pdf, excel]
+          description: صيغة الملف.
+    SubscriptionStatus:
+      type: object
+      additionalProperties: false
+      required:
+        - plan_code
+        - plan_name
+        - status
+        - start_date
+      properties:
+        plan_code:
+          type: string
+          description: رمز الخطة.
+        plan_name:
+          type: string
+          description: اسم الخطة.
+        status:
+          type: string
+          enum: [active, expired, canceled]
+          description: حالة الاشتراك.
+        start_date:
+          type: string
+          format: date
+          description: تاريخ البدء.
+        end_date:
+          type: string
+          format: date
+          nullable: true
+          description: تاريخ الانتهاء.
+        commission_effect:
+          type: string
+          nullable: true
+          description: تأثير الاشتراك على العمولات.
+    SubscriptionPlansResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - plans
+      properties:
+        plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriptionPlan'
+    SubscriptionPlan:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - price
+        - billing_cycle
+      properties:
+        code:
+          type: string
+          description: رمز الخطة.
+        name:
+          type: string
+          description: اسم الخطة.
+        name_ar:
+          type: string
+          description: اسم الخطة بالعربية.
+        price:
+          type: integer
+          minimum: 0
+          description: السعر بوحدة العملة الأصغر.
+        billing_cycle:
+          type: string
+          enum: [monthly, quarterly, yearly]
+          description: دورة الفوترة.
+        benefits:
+          type: array
+          items:
+            type: string
+          description: المزايا.
+        commission_discount_pct:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: نسبة خصم العمولة.
+        base_commission_pct:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: نسبة العمولة الأساسية.
+        default_commission_pct_without_plan:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: نسبة العمولة الافتراضية بدون خطة.
+        listing_rank_boost:
+          type: integer
+          minimum: 0
+          description: زيادة ترتيب القائمة.
+        featured_badge:
+          type: boolean
+          description: شارة مميز.
+        access_to_shared_coupons:
+          type: boolean
+          description: الوصول إلى الكوبونات المشتركة.
+        access_to_marketing_tools:
+          type: boolean
+          description: الوصول إلى أدوات التسويق.
+    SubscriptionCheckoutRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - plan_code
+        - billing_cycle
+      properties:
+        plan_code:
+          type: string
+          description: رمز الخطة.
+        billing_cycle:
+          type: string
+          enum: [monthly, quarterly, yearly]
+          description: دورة الفوترة.
+        payment_method:
+          type: string
+          enum: [settlement_deduction, wallet_balance]
+          default: settlement_deduction
+          description: طريقة الدفع.
+    CodLimitsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - captain_id
+        - cod_cap
+        - current_exposure
+        - float_minimum
+        - coverage_ratio
+      properties:
+        captain_id:
+          type: string
+          description: معرّف الكابتن.
+        cod_cap:
+          type: integer
+          minimum: 0
+          description: الحد الأقصى لـ COD.
+        current_exposure:
+          type: integer
+          minimum: 0
+          description: التعرض الحالي.
+        float_minimum:
+          type: integer
+          minimum: 0
+          description: الحد الأدنى للرصيد المطلوب.
+        coverage_ratio:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: نسبة التغطية.
+    RuntimeConfig:
+      type: object
+      additionalProperties: false
+      required:
+        - key
+        - value
+        - scope
+        - status
+      properties:
+        key:
+          type: string
+          description: مفتاح المتغير.
+        value:
+          type: string
+          description: قيمة المتغير.
+        scope:
+          type: string
+          enum: [global, region, city, service]
+          description: النطاق.
+        scope_value:
+          type: string
+          nullable: true
+          description: قيمة النطاق.
+        status:
+          type: string
+          enum: [draft, published, rolled_back]
+          description: الحالة.
+    UpdateConfigRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - key
+        - scope
+        - value
+      properties:
+        key:
+          type: string
+          description: مفتاح المتغير.
+        scope:
+          type: string
+          enum: [global, region, city, service]
+          description: النطاق.
+        scope_value:
+          type: string
+          description: قيمة النطاق (إذا كان scope ليس global).
+        value:
+          type: string
+          description: القيمة الجديدة.
+        preview:
+          type: boolean
+          default: false
+          description: معاينة فقط (لا نشر).
+    PublishConfigRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - key
+      properties:
+        key:
+          type: string
+          description: مفتاح المتغير للنشر.
+    RollbackConfigRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - key
+      properties:
+        key:
+          type: string
+          description: مفتاح المتغير للتراجع.
+    AccountSnapshot:
+      type: object
+      additionalProperties: false
+      required:
+        - account_id
+        - balance
+      properties:
+        account_id:
+          type: string
+          description: معرّف الحساب (masked).
+        balance:
+          $ref: '#/components/schemas/BalanceResponse'
+        recent_transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'

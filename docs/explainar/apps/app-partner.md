@@ -46,6 +46,13 @@ The **APP-PARTNER** is the partner-facing mobile application for the BThwani pla
 3. Partner views ledger transactions with CoA mapping.
 4. Partner requests exports (masked for partners).
 
+### 2.6 Pro Analytics (Partner Pro Only)
+
+1. Partner views heatmap via `PARTNER_PRO_HEATMAP` screen (`GET /api/partner/heatmap/pro`) - Pro subscription required.
+2. Partner analyzes customer origin zones and peak hours/days.
+3. Partner makes decisions: expand to new areas, adjust operating hours, increase staff during peak times.
+4. Partner compares patterns across different time periods (today/week/month).
+
 ## 3. Guards & Policies
 
 - **Idempotency-Key** enforced on all state-changing calls (orders, bookings, policies, zones, inventory).
@@ -90,6 +97,7 @@ The **APP-PARTNER** is the partner-facing mobile application for the BThwani pla
 | `PARTNER_SUBSCRIPTIONS_CHECKOUT` | WLT     | Subscription checkout    | `/subscriptions/checkout`                          |
 | `PARTNER_ARB_OFFERS`             | ARB     | ARB offers management    | `/api/arb/offers`                                  |
 | `PARTNER_ARB_BOOKINGS`           | ARB     | ARB bookings             | `/api/arb/partner/bookings`                        |
+| `PARTNER_PRO_HEATMAP`            | DSH     | Pro heatmap analytics    | `/api/partner/heatmap/pro`                          |
 
 _Full catalog available in `apps/partner/SCREENS_CATALOG.csv`._
 
@@ -183,7 +191,14 @@ APP-PARTNER integrates with the following services:
 - **Push Notifications**: Real-time order notifications
 - **Reminders**: Automated reminders (T+4m for pending orders)
 - **In-App Notifications**: Notification center with unread counts
-- **Channel Priority**: WhatsApp â†’ SMS â†’ Push
+- **Channel Priority**: WhatsApp â†' SMS â†' Push
+
+### 7.6 Pro Analytics (Partner Pro)
+
+- **Heatmap Analysis**: Customer origin zones and peak hours/days
+- **Pattern Comparison**: Compare demand patterns across time periods
+- **Decision Support**: Data-driven decisions for expansion, staffing, hours
+- **Privacy Compliant**: Aggregated data only, no PII exposure
 
 ## 8. Integrations & Runtime Variables
 

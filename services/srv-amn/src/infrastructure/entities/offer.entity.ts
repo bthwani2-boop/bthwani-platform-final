@@ -24,6 +24,9 @@ export class AmnOfferEntity {
   @Property({ type: 'varchar', length: 50, default: OfferStatus.PENDING })
   status: OfferStatus = OfferStatus.PENDING;
 
+  @Property({ type: 'decimal', precision: 10, scale: 2, nullable: true })
+  negotiated_fare_yer?: number; // Negotiated fare if negotiation occurred
+
   @Property({ type: 'varchar', length: 255, nullable: true })
   idempotency_key?: string;
 

@@ -66,26 +66,33 @@ The **APP-FIELD** is a mobile application for internal teams and contracted fiel
 
 ### 4.1 Representative Screens
 
-| Screen ID                      | Service | Description             | Endpoint                                            |
-| ------------------------------ | ------- | ----------------------- | --------------------------------------------------- |
-| `field.partner.intake`         | DSH     | Start partner intake    | `POST /api/dls/partners/intake`                     |
-| `field.partner.identity`       | DSH     | Submit partner identity | `POST /api/dls/partners/{partner_id}/identity`      |
-| `field.partner.documents`      | DSH     | Upload KYC documents    | `POST /api/dls/partners/{partner_id}/documents`     |
-| `field.partner.store`          | DSH     | Create/update store     | `POST /api/dls/partners/{partner_id}/stores`        |
-| `field.partner.zones`          | DSH     | Set coverage zones      | `PUT /api/dls/stores/{store_id}/zones`              |
-| `field.partner.delivery_modes` | DSH     | Set delivery modes      | `PUT /api/dls/stores/{store_id}/delivery-modes`     |
-| `field.partner.pricing`        | DSH     | Set commission policy   | `PUT /api/dls/stores/{store_id}/commission`         |
-| `field.partner.bank`           | DSH     | Set bank details        | `PUT /api/dls/partners/{partner_id}/bank`           |
-| `field.partner.users`          | DSH     | Invite partner manager  | `POST /api/dls/partners/{partner_id}/users/invite`  |
-| `field.partner.review`         | DSH     | Submit for review       | `POST /api/dls/partners/{partner_id}/submit-review` |
-| `field.partner.queue`          | DSH     | Pending partners queue  | `GET /api/dls/partners/pending`                     |
-| `field.partner.decision`       | DSH     | Approve/reject partner  | `POST /api/dls/partners/{partner_id}/approve`       |
+| Screen ID                      | Service | Description             | BFF Endpoint (Mobile App → BFF)                     | DSH Endpoint (BFF → DSH)                            |
+| ------------------------------ | ------- | ----------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| `field.partner.intake`         | DSH     | Start partner intake    | `POST /field/partners/leads`                        | `POST /api/dls/partners/intake`                     |
+| `field.partner.identity`       | DSH     | Submit partner identity | `POST /field/partners/{partner_id}/identity`        | `POST /api/dls/partners/{partner_id}/identity`      |
+| `field.partner.documents`      | DSH     | Upload KYC documents    | `POST /field/partners/{partner_id}/documents`       | `POST /api/dls/partners/{partner_id}/documents`     |
+| `field.partner.store`          | DSH     | Create/update store     | `POST /field/partners/{partner_id}/stores`           | `POST /api/dls/partners/{partner_id}/stores`        |
+| `field.partner.zones`          | DSH     | Set coverage zones      | `PUT /field/partners/stores/{store_id}/zones`       | `PUT /api/dls/stores/{store_id}/zones`               |
+| `field.partner.delivery_modes` | DSH     | Set delivery modes      | `PUT /field/partners/stores/{store_id}/delivery-modes` | `PUT /api/dls/stores/{store_id}/delivery-modes`     |
+| `field.partner.pricing`        | DSH     | Set commission policy   | `PUT /field/partners/stores/{store_id}/commission`   | `PUT /api/dls/stores/{store_id}/commission`          |
+| `field.partner.bank`           | DSH     | Set bank details        | `PUT /field/partners/{partner_id}/bank`              | `PUT /api/dls/partners/{partner_id}/bank`           |
+| `field.partner.users`          | DSH     | Invite partner manager  | `POST /field/partners/{partner_id}/users/invite`     | `POST /api/dls/partners/{partner_id}/users/invite`  |
+| `field.partner.review`         | DSH     | Submit for review       | `POST /field/partners/{partner_id}/submit-review`    | `POST /api/dls/partners/{partner_id}/submit-review`  |
+| `field.partner.queue`          | DSH     | Pending partners queue  | `GET /field/partners/pending`                        | `GET /api/dls/partners/pending`                      |
+| `field.partner.decision`       | DSH     | Approve/reject partner  | `POST /field/partners/{partner_id}/approve`          | `POST /api/dls/partners/{partner_id}/approve`       |
 
-_Full catalog available in `apps/field/SCREENS_CATALOG.csv`._
+**Architecture**: Mobile App → BFF (`/field/*`) → DSH Service (`/api/dls/*`)
+
+_Full catalog available in `apps/app-field/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
-The application integrates with DSH and ARB services for partner onboarding. Refer to individual service documentation in `docs/explainar/services/` for complete API details.
+The application uses **BFF (Backend-for-Frontend) pattern**:
+- Mobile app calls BFF endpoints (`/field/*`)
+- BFF orchestrates calls to DSH service (`/api/dls/*`)
+- This provides abstraction, aggregation, and optimization for the mobile app
+
+Refer to individual service documentation in `docs/explainar/services/` for complete DSH API details.
 
 ## 5. Service Classification & Smart Engine
 
@@ -221,9 +228,10 @@ APP-FIELD integrates with the following services:
 
 ## 8. References & Review
 
-- Sources: `apps/field/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
-- Screen catalog: `apps/field/SCREENS_CATALOG.csv`.
+- Sources: `apps/app-field/SCREENS_CATALOG.csv`, `oas/services/dsh/openapi.yaml`, `oas/services/arb/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Screen catalog: `apps/app-field/SCREENS_CATALOG.csv`.
 - Module documentation: `src/modules/field/README.md`.
+- BFF Implementation: `src/modules/field/` (controllers, services, adapters).
 - Last human review: 2025-01-15.
 
 **Source SHA256**: `[To be generated]`

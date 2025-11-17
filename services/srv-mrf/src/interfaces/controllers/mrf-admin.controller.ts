@@ -25,6 +25,8 @@ import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../core/guards/roles.guard';
 import { Roles } from '../../../core/decorators/roles.decorator';
 import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { StepUpGuard } from '../../../core/guards/step-up.guard';
+import { RequiresStepUp } from '../../../core/guards/step-up.guard';
 
 @Controller('api/mrf/admin')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -71,7 +73,8 @@ export class MrfAdminController {
   }
 
   @Post('reports/:id/status')
-  @UseGuards(IdempotencyGuard)
+  @UseGuards(IdempotencyGuard, StepUpGuard)
+  @RequiresStepUp()
   @HttpCode(HttpStatus.OK)
   async updateReportStatus(
     @Param() params: IdParamDto,
@@ -106,7 +109,8 @@ export class MrfAdminController {
   }
 
   @Post('claims/:id/approve')
-  @UseGuards(IdempotencyGuard)
+  @UseGuards(IdempotencyGuard, StepUpGuard)
+  @RequiresStepUp()
   @HttpCode(HttpStatus.OK)
   async approveClaim(
     @Param() params: IdParamDto,
@@ -117,7 +121,8 @@ export class MrfAdminController {
   }
 
   @Post('claims/:id/reject')
-  @UseGuards(IdempotencyGuard)
+  @UseGuards(IdempotencyGuard, StepUpGuard)
+  @RequiresStepUp()
   @HttpCode(HttpStatus.OK)
   async rejectClaim(
     @Param() params: IdParamDto,

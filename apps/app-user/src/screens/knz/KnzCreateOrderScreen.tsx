@@ -1,0 +1,303 @@
+import React, {useState, useEffect} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+  TextInput,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {useKnzStore} from '../../store/knzStore';
+import {CreateOrderRequest} from '../../types/knz';
+import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import {ErrorView} from '../../components/common/ErrorView';
+
+export const KnzCreateOrderScreen: React.FC = () => {
+  const navigation = useNavigation();
+  const route = useRoute();
+  const {listingId} = route.params as {listingId: string};
+  const {
+    selectedListing,
+    listingsLoading,
+    listingsError,
+    fetchListingDetails,
+    createOrder,
+  } = useKnzStore();
+  const [quantity, setQuantity] = useState(1);
+  const [shippingAddress, setShippingAddress] = useState('');
+  const [shippingCity, setShippingCity] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    fetchListingDetails(listingId);
+  }, [listingId, fetchListingDetails]);
+
+  const handleCreateOrder = async () => {
+    if (!selectedListing) {
+      return;
+    }
+
+    if (quantity <= 0) {
+      Alert.alert('خطأ', 'الكمية يجب أن تكون أكبر من صفر');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const orderRequest: CreateOrderRequest = {
+        listingId,
+        quantity,
+        shippingAddress: shippingAddress.trim()
+          ? {
+              address: shippingAddress.trim(),
+              city: shippingCity.trim() || 'غير محدد',
+              phoneNumber: phoneNumber.trim() || undefined,
+            }
+          : undefined,
+      };
+
+      const order = await createOrder(orderRequest);
+      Alert.alert('نجح', 'تم إنشاء الطلب بنجاح', [
+        {
+          text: 'حسناً',
+          onPress: () => {
+            navigation.navigate('KnzOrders' as never);
+          },
+        },
+      ]);
+    } catch (error: any) {
+      Alert.alert('خطأ', error.message || 'فشل إنشاء الطلب');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (listingsLoading && !selectedListing) {
+    return <LoadingSpinner message="جاري التحميل..." />;
+  }
+
+  if (listingsError) {
+    return (
+      <ErrorView message={listingsError} onRetry={() => fetchListingDetails(listingId)} />
+    );
+  }
+
+  if (!selectedListing) {
+    return null;
+  }
+
+  const total = selectedListing.price * quantity;
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>معلومات القائمة</Text>
+        <Text style={styles.listingTitle}>{selectedListing.titleAr}</Text>
+        <Text style={styles.listingPrice}>
+          {selectedListing.price.toFixed(2)} {selectedListing.currency}
+        </Text>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>الكمية</Text>
+        <View style={styles.quantityControls}>
+          <TouchableOpacity
+            style={styles.quantityButton}
+            onPress={() => setQuantity(Math.max(1, quantity - 1))}>
+            <Text style={styles.quantityButtonText}>-</Text>
+          </TouchableOpacity>
+          <Text style={styles.quantityText}>{quantity}</Text>
+          <TouchableOpacity
+            style={styles.quantityButton}
+            onPress={() => setQuantity(quantity + 1)}>
+            <Text style={styles.quantityButtonText}>+</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>عنوان الشحن (اختياري)</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="العنوان"
+          placeholderTextColor="#999"
+          value={shippingAddress}
+          onChangeText={setShippingAddress}
+          textAlign="right"
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="المدينة"
+          placeholderTextColor="#999"
+          value={shippingCity}
+          onChangeText={setShippingCity}
+          textAlign="right"
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="رقم الهاتف"
+          placeholderTextColor="#999"
+          value={phoneNumber}
+          onChangeText={setPhoneNumber}
+          keyboardType="phone-pad"
+          textAlign="right"
+        />
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>الملخص</Text>
+        <View style={styles.summaryRow}>
+          <Text style={styles.summaryLabel}>السعر الوحدة:</Text>
+          <Text style={styles.summaryValue}>
+            {selectedListing.price.toFixed(2)} {selectedListing.currency}
+          </Text>
+        </View>
+        <View style={styles.summaryRow}>
+          <Text style={styles.summaryLabel}>الكمية:</Text>
+          <Text style={styles.summaryValue}>{quantity}</Text>
+        </View>
+        <View style={[styles.summaryRow, styles.totalRow]}>
+          <Text style={styles.totalLabel}>الإجمالي:</Text>
+          <Text style={styles.totalValue}>
+            {total.toFixed(2)} {selectedListing.currency}
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          onPress={handleCreateOrder}
+          disabled={submitting}>
+          {submitting ? (
+            <ActivityIndicator color="#fff" />
+          ) : (
+            <Text style={styles.submitButtonText}>إنشاء الطلب</Text>
+          )}
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  section: {
+    backgroundColor: '#fff',
+    padding: 16,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+    marginBottom: 16,
+    textAlign: 'right',
+  },
+  listingTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 8,
+    textAlign: 'right',
+  },
+  listingPrice: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#0066CC',
+    textAlign: 'right',
+  },
+  quantityControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 16,
+  },
+  quantityButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#f0f0f0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  quantityButtonText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  quantityText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#000',
+    minWidth: 40,
+    textAlign: 'center',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    padding: 12,
+    fontSize: 14,
+    backgroundColor: '#f9f9f9',
+    marginBottom: 12,
+    textAlign: 'right',
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  summaryLabel: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'right',
+  },
+  summaryValue: {
+    fontSize: 14,
+    color: '#000',
+    textAlign: 'right',
+  },
+  totalRow: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 2,
+    borderTopColor: '#0066CC',
+  },
+  totalLabel: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  totalValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#0066CC',
+  },
+  actions: {
+    padding: 16,
+    paddingBottom: 32,
+  },
+  submitButton: {
+    backgroundColor: '#0066CC',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  submitButtonDisabled: {
+    opacity: 0.6,
+  },
+  submitButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
+

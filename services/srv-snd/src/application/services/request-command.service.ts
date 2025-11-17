@@ -10,9 +10,7 @@ import { SndCategoryRepository } from '../repositories/category.repository';
 import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../entities/request.entity';
 import { CreateRequestDto } from '../dto/requests/create-request.dto';
 import { UpdateRequestStatusDto } from '../dto/requests/update-request-status.dto';
-import { PricingEngineService } from './pricing-engine.service';
 import { RoutingEngineService } from './routing-engine.service';
-import { SndWalletAdapter } from '../adapters/wallet.adapter';
 import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { SndAuditLogger } from './audit-logger.service';
 
@@ -21,9 +19,7 @@ export class SndRequestCommandService {
   constructor(
     private readonly requestRepository: SndRequestRepository,
     private readonly categoryRepository: SndCategoryRepository,
-    private readonly pricingEngine: PricingEngineService,
     private readonly routingEngine: RoutingEngineService,
-    private readonly walletAdapter: SndWalletAdapter,
     private readonly notificationAdapter: SndNotificationAdapter,
     private readonly auditLogger: SndAuditLogger,
     private readonly logger: LoggerService,
@@ -86,33 +82,23 @@ export class SndRequestCommandService {
     request.status = SndRequestStatus.PENDING;
     request.idempotency_key = idempotencyKey;
 
-    if (request.type === SndRequestType.INSTANT) {
-      const pricing = await this.pricingEngine.calculatePricing(
-        request,
-        request.location ? 'default' : undefined,
-      );
-      request.price_min_yer = pricing.min_price_yer;
-      request.price_max_yer = pricing.max_price_yer;
-      request.pricing_requires_review = pricing.requires_review;
-      if (pricing.requires_review) {
-        request.status = SndRequestStatus.PRICING_REVIEW;
-        request.priced_at = new Date();
-      } else {
-        request.priced_at = new Date();
-        const routingType = await this.routingEngine.routeRequest(request);
-        request.routing_type = routingType;
-        if (routingType !== 'manual_queue') {
-          request.status = SndRequestStatus.ROUTED;
-          request.routed_at = new Date();
-        }
-      }
-    } else {
-      const routingType = await this.routingEngine.routeRequest(request);
-      request.routing_type = routingType;
-      if (routingType !== 'manual_queue') {
-        request.status = SndRequestStatus.ROUTED;
-        request.routed_at = new Date();
-      }
+    // Validate that only specialized requests are allowed
+    if (request.type !== SndRequestType.SPECIALIZED) {
+      throw new BadRequestException({
+        type: 'https://errors.bthwani.com/snd/invalid_request_type',
+        title: 'Invalid Request Type',
+        status: 400,
+        code: 'SND-400-INVALID-REQUEST-TYPE',
+        detail: 'Only specialized service requests are supported. Instant help requests have been migrated to DSH Thwani.',
+      });
+    }
+
+    // Route specialized request
+    const routingType = await this.routingEngine.routeRequest(request);
+    request.routing_type = routingType;
+    if (routingType !== 'manual_queue') {
+      request.status = SndRequestStatus.ROUTED;
+      request.routed_at = new Date();
     }
 
     const saved = await this.requestRepository.create(request);
@@ -151,10 +137,9 @@ export class SndRequestCommandService {
     }
 
     const isRequester = request.requester_id === userId;
-    const isCaptain = request.assigned_captain_id === userId;
     const isProvider = request.assigned_provider_id === userId;
 
-    if (!isRequester && !isCaptain && !isProvider) {
+    if (!isRequester && !isProvider) {
       throw new ForbiddenException({
         type: 'https://errors.bthwani.com/snd/unauthorized',
         title: 'Unauthorized',
@@ -170,9 +155,66 @@ export class SndRequestCommandService {
 
     switch (updateDto.status) {
       case SndRequestStatus.IN_PROGRESS:
+        // Only provider can set IN_PROGRESS
+        if (!isProvider) {
+          throw new ForbiddenException({
+            type: 'https://errors.bthwani.com/snd/unauthorized',
+            title: 'Unauthorized',
+            status: 403,
+            code: 'SND-403-UNAUTHORIZED',
+            detail: 'Only provider can set request to IN_PROGRESS',
+          });
+        }
+        if (request.status !== SndRequestStatus.ACCEPTED) {
+          throw new BadRequestException({
+            type: 'https://errors.bthwani.com/snd/invalid_status_transition',
+            title: 'Invalid Status Transition',
+            status: 400,
+            code: 'SND-400-INVALID-STATUS-TRANSITION',
+            detail: `Cannot transition from ${request.status} to IN_PROGRESS`,
+          });
+        }
         request.in_progress_at = new Date();
         break;
       case SndRequestStatus.COMPLETED:
+        // Both provider and requester can complete, but with different validations
+        if (isProvider) {
+          // Provider can complete if request is IN_PROGRESS or ACCEPTED
+          if (
+            request.status !== SndRequestStatus.IN_PROGRESS &&
+            request.status !== SndRequestStatus.ACCEPTED
+          ) {
+            throw new BadRequestException({
+              type: 'https://errors.bthwani.com/snd/invalid_status_transition',
+              title: 'Invalid Status Transition',
+              status: 400,
+              code: 'SND-400-INVALID-STATUS-TRANSITION',
+              detail: `Provider cannot complete request from status ${request.status}`,
+            });
+          }
+        } else if (isRequester) {
+          // Requester can complete if request is IN_PROGRESS
+          if (request.status !== SndRequestStatus.IN_PROGRESS) {
+            throw new BadRequestException({
+              type: 'https://errors.bthwani.com/snd/invalid_status_transition',
+              title: 'Invalid Status Transition',
+              status: 400,
+              code: 'SND-400-INVALID-STATUS-TRANSITION',
+              detail: `Requester cannot complete request from status ${request.status}`,
+            });
+          }
+        } else {
+          throw new ForbiddenException({
+            type: 'https://errors.bthwani.com/snd/unauthorized',
+            title: 'Unauthorized',
+            status: 403,
+            code: 'SND-403-UNAUTHORIZED',
+            detail: 'Only provider or requester can complete request',
+          });
+        }
+
+        // Payment is handled externally - no validation needed
+
         request.completed_at = new Date();
         if (request.in_progress_at) {
           const duration = request.completed_at.getTime() - request.in_progress_at.getTime();
@@ -180,6 +222,33 @@ export class SndRequestCommandService {
         }
         break;
       case SndRequestStatus.CANCELLED:
+        // Both requester and provider can cancel, but with different rules
+        if (isRequester) {
+          // Requester can cancel if not IN_PROGRESS or COMPLETED
+          if (
+            request.status === SndRequestStatus.IN_PROGRESS ||
+            request.status === SndRequestStatus.COMPLETED
+          ) {
+            throw new BadRequestException({
+              type: 'https://errors.bthwani.com/snd/cannot_cancel',
+              title: 'Cannot Cancel',
+              status: 400,
+              code: 'SND-400-CANNOT-CANCEL',
+              detail: 'Cannot cancel request that is IN_PROGRESS or COMPLETED',
+            });
+          }
+        } else if (isProvider) {
+          // Provider can cancel if not COMPLETED
+          if (request.status === SndRequestStatus.COMPLETED) {
+            throw new BadRequestException({
+              type: 'https://errors.bthwani.com/snd/cannot_cancel',
+              title: 'Cannot Cancel',
+              status: 400,
+              code: 'SND-400-CANNOT-CANCEL',
+              detail: 'Cannot cancel completed request',
+            });
+          }
+        }
         request.cancelled_at = new Date();
         if (updateDto.reason !== undefined) {
           request.cancellation_reason = updateDto.reason;
@@ -209,7 +278,7 @@ export class SndRequestCommandService {
     return updated;
   }
 
-  async acceptRequest(requestId: string, captainId: string): Promise<SndRequestEntity> {
+  async acceptRequest(requestId: string, providerId: string): Promise<SndRequestEntity> {
     const request = await this.requestRepository.findOne(requestId);
     if (!request) {
       throw new NotFoundException({
@@ -221,13 +290,13 @@ export class SndRequestCommandService {
       });
     }
 
-    if (request.type !== SndRequestType.INSTANT) {
+    if (request.type !== SndRequestType.SPECIALIZED) {
       throw new BadRequestException({
         type: 'https://errors.bthwani.com/snd/invalid_request_type',
         title: 'Invalid Request Type',
         status: 400,
         code: 'SND-400-INVALID-REQUEST-TYPE',
-        detail: 'Only instant requests can be accepted by captains',
+        detail: 'Only specialized service requests can be accepted by providers',
       });
     }
 
@@ -241,7 +310,7 @@ export class SndRequestCommandService {
       });
     }
 
-    await this.routingEngine.assignCaptain(request, captainId);
+    await this.routingEngine.assignProvider(request, providerId);
 
     request.status = SndRequestStatus.ACCEPTED;
     request.accepted_at = new Date();
@@ -253,8 +322,8 @@ export class SndRequestCommandService {
       entityType: 'request',
       entityId: requestId,
       action: 'accept',
-      userId: captainId,
-      newValues: { status: request.status, assigned_captain_id: captainId },
+      userId: providerId,
+      newValues: { status: request.status, assigned_provider_id: providerId },
     });
 
     return updated;

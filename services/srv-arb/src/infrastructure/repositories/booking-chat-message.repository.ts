@@ -83,4 +83,15 @@ export class BookingChatMessageRepository {
     await this.em.flush();
     return message;
   }
+
+  async find(where: Record<string, unknown>): Promise<BookingChatMessageEntity[]> {
+    return this.repository.find(where);
+  }
+
+  async delete(id: string): Promise<void> {
+    const message = await this.repository.findOne({ id });
+    if (message) {
+      await this.em.removeAndFlush(message);
+    }
+  }
 }

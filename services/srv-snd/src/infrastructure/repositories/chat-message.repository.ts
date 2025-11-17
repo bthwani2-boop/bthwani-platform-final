@@ -45,6 +45,17 @@ export class SndChatMessageRepository {
     return this.repository.find(where, findOptions);
   }
 
+  async find(where: Record<string, unknown>): Promise<SndChatMessageEntity[]> {
+    return this.repository.find(where);
+  }
+
+  async delete(id: string): Promise<void> {
+    const message = await this.repository.findOne({ id });
+    if (message) {
+      await this.em.removeAndFlush(message);
+    }
+  }
+
   async findByParticipants(
     requestId: string,
     userId1: string,

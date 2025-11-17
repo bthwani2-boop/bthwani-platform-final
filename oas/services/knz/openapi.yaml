@@ -24,14 +24,2453 @@ servers:
 
 tags:
   - name: KNZ Public Browse
+    description: Public browsing endpoints for marketplace
   - name: KNZ Public Listings
+    description: Public listing endpoints
   - name: KNZ Public Orders
+    description: Public order endpoints (user-to-user marketplace)
+  - name: KNZ Public Chat
+    description: Public chat endpoints for buyer-seller communication
+  - name: KNZ Public Reporting
+    description: Public abuse reporting endpoints
   - name: KNZ Categories Admin
+    description: Admin endpoints for category management
   - name: KNZ Fees Admin
+    description: Admin endpoints for fee profile management
+  - name: KNZ Abuse Moderation
+    description: Admin/ops endpoints for abuse moderation
+  - name: KNZ Reporting
+    description: Admin/ops endpoints for reporting and analytics
+  - name: KNZ Export
+    description: Admin/ops endpoints for data export (masked only)
+  - name: KNZ SSOT Bridge
+    description: SSOT bridge endpoints for governance
 
-paths: {}
+paths:
+  /knz/home-feed:
+    get:
+      operationId: knz_get_home_feed
+      tags:
+        - KNZ Public Browse
+      summary: Get home feed (categories and featured listings)
+      description: Returns categories and featured/recent listings for marketplace home page
+      security: []
+      parameters:
+        - name: city_code
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+        - name: cursor
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Home feed retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeFeedResponse'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/search:
+    get:
+      operationId: knz_search_listings
+      tags:
+        - KNZ Public Browse
+      summary: Search listings
+      description: Search and filter marketplace listings
+      security: []
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: city_code
+          in: query
+          schema:
+            type: string
+        - name: min_price
+          in: query
+          schema:
+            type: number
+            minimum: 0
+        - name: max_price
+          in: query
+          schema:
+            type: number
+            minimum: 0
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [relevance, price_asc, price_desc, newest, oldest]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+        - name: cursor
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Listings retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchListingsResponse'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/categories:
+    get:
+      operationId: knz_get_categories
+      tags:
+        - KNZ Public Browse
+      summary: List categories
+      description: Get list of active categories
+      security: []
+      parameters:
+        - name: parent_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/listings/{listing_id}:
+    get:
+      operationId: knz_get_listing
+      tags:
+        - KNZ Public Listings
+      summary: Get listing by ID
+      description: Retrieve a single listing by ID
+      security: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Listing retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '404':
+          description: Listing not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    post:
+      operationId: knz_toggle_favorite
+      tags:
+        - KNZ Public Listings
+      summary: Toggle favorite for a listing
+      description: Add or remove a listing from user favorites
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Favorite toggled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteToggleResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/listings/favorites:
+    get:
+      operationId: knz_get_favorites
+      tags:
+        - KNZ Public Listings
+      summary: List user favorites
+      description: Get list of user's favorite listings
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Favorites retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoritesResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/orders:
+    post:
+      operationId: knz_create_order
+      tags:
+        - KNZ Public Orders
+      summary: Create a new KNZ order
+      description: Create a new order for a marketplace listing. Requires Idempotency-Key header.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        '409':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    get:
+      operationId: knz_list_orders
+      tags:
+        - KNZ Public Orders
+      summary: List orders
+      description: Get list of user orders (as buyer or seller)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/OrderStatus'
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: as_buyer
+          in: query
+          schema:
+            type: boolean
+        - name: as_seller
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Orders retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersListResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/orders/{id}:
+    get:
+      operationId: knz_get_order
+      tags:
+        - KNZ Public Orders
+      summary: Get order by ID
+      description: Retrieve a single order by ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    post:
+      operationId: knz_fund_escrow
+      tags:
+        - KNZ Public Orders
+      summary: Fund escrow for an order
+      description: Create escrow hold for order payment. Requires Idempotency-Key header.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Escrow funded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        '409':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/orders/{id}/dispatch-dls:
+    post:
+      operationId: knz_dispatch_dls
+      tags:
+        - KNZ Public Orders
+      summary: Dispatch order to DLS for delivery
+      description: Create DLS delivery job for order. Requires Idempotency-Key header.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order dispatched successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DispatchDlsResponse'
+        '400':
+          $ref: '#/components/schemas/Problem'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        '409':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/orders/{id}/cancel:
+    post:
+      operationId: knz_cancel_order
+      tags:
+        - KNZ Public Orders
+      summary: Cancel an order
+      description: Cancel an order (buyer only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        '409':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/listings/{listing_id}/chat/messages:
+    get:
+      operationId: knz_list_chat_messages
+      tags:
+        - KNZ Public Chat
+      summary: List chat messages for a listing
+      description: Get chat messages between buyer and seller for a listing
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Messages retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessagesResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    post:
+      operationId: knz_send_chat_message
+      tags:
+        - KNZ Public Chat
+      summary: Send a chat message
+      description: Send a message in listing chat thread
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateChatMessageRequest'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/listings/{listing_id}/chat/messages/read:
+    put:
+      operationId: knz_mark_messages_read
+      tags:
+        - KNZ Public Chat
+      summary: Mark messages as read
+      description: Mark chat messages as read
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Messages marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '401':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reports:
+    post:
+      operationId: knz_create_abuse_report
+      tags:
+        - KNZ Public Reporting
+      summary: Report abuse for a listing
+      description: Create an abuse report for a listing
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAbuseReportRequest'
+      responses:
+        '201':
+          description: Report created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/categories:
+    post:
+      operationId: knz_admin_create_category
+      tags:
+        - KNZ Categories Admin
+      summary: Create a new category
+      description: Create a new marketplace category. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCategoryRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Category created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '409':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    get:
+      operationId: knz_admin_list_categories
+      tags:
+        - KNZ Categories Admin
+      summary: List categories
+      description: Get list of categories with filtering
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/CategoryStatus'
+        - name: parent_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: is_sensitive
+          in: query
+          schema:
+            type: boolean
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/categories/{category_id}:
+    get:
+      operationId: knz_admin_get_category
+      tags:
+        - KNZ Categories Admin
+      summary: Get category by ID
+      description: Retrieve a single category by ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Category retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    put:
+      operationId: knz_admin_update_category
+      tags:
+        - KNZ Categories Admin
+      summary: Update a category
+      description: Update an existing category. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCategoryRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Category updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/categories/{category_id}/enable:
+    post:
+      operationId: knz_admin_enable_category
+      tags:
+        - KNZ Categories Admin
+      summary: Enable a category
+      description: Enable a category. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Category enabled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/categories/{category_id}/disable:
+    post:
+      operationId: knz_admin_disable_category
+      tags:
+        - KNZ Categories Admin
+      summary: Disable a category
+      description: Disable a category. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Category disabled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/fees:
+    post:
+      operationId: knz_admin_create_fee_profile
+      tags:
+        - KNZ Fees Admin
+      summary: Create a new fee profile
+      description: Create a new fee profile. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFeeProfileRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Fee profile created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '409':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    get:
+      operationId: knz_admin_list_fee_profiles
+      tags:
+        - KNZ Fees Admin
+      summary: List fee profiles
+      description: Get list of fee profiles with filtering
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/FeeProfileStatus'
+        - name: scope
+          in: query
+          schema:
+            $ref: '#/components/schemas/FeeProfileScope'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: Fee profiles retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/fees/{id}:
+    get:
+      operationId: knz_admin_get_fee_profile
+      tags:
+        - KNZ Fees Admin
+      summary: Get fee profile by ID
+      description: Retrieve a single fee profile by ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Fee profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    put:
+      operationId: knz_admin_update_fee_profile
+      tags:
+        - KNZ Fees Admin
+      summary: Update a fee profile
+      description: Update an existing fee profile. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFeeProfileRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Fee profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/fees/scope/{scope}:
+    get:
+      operationId: knz_admin_find_fee_profiles_by_scope
+      tags:
+        - KNZ Fees Admin
+      summary: Find fee profiles by scope
+      description: Find fee profiles matching a specific scope
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: scope
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/FeeProfileScope'
+        - name: region_code
+          in: query
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: subcategory_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/FeeProfileStatus'
+      responses:
+        '200':
+          description: Fee profiles retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/abuse/reports:
+    get:
+      operationId: knz_admin_list_abuse_reports
+      tags:
+        - KNZ Abuse Moderation
+      summary: List abuse reports
+      description: Get list of abuse reports with filtering
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AbuseReportStatus'
+        - name: listing_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Abuse reports retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReportsListResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/abuse/reports/{id}:
+    get:
+      operationId: knz_admin_get_abuse_report
+      tags:
+        - KNZ Abuse Moderation
+      summary: Get abuse report by ID
+      description: Retrieve a single abuse report by ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Abuse report retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+    put:
+      operationId: knz_admin_resolve_abuse_report
+      tags:
+        - KNZ Abuse Moderation
+      summary: Resolve an abuse report
+      description: Resolve an abuse report with action (dismiss, resolve, escalate)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReportRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Abuse report resolved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/abuse/listings/{id}/moderate:
+    post:
+      operationId: knz_admin_moderate_listing
+      tags:
+        - KNZ Abuse Moderation
+      summary: Moderate a listing
+      description: Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateListingRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Listing moderated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/listings:
+    get:
+      operationId: knz_reporting_list_listings
+      tags:
+        - KNZ Reporting
+      summary: List listings with filtering
+      description: Get list of listings for reporting/analytics
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/ListingStatus'
+        - name: seller_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: category_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Listings retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingsListResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/listings/{id}:
+    get:
+      operationId: knz_reporting_get_listing
+      tags:
+        - KNZ Reporting
+      summary: Get listing by ID
+      description: Retrieve a single listing by ID for reporting
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Listing retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/orders:
+    get:
+      operationId: knz_reporting_list_orders
+      tags:
+        - KNZ Reporting
+      summary: List orders with filtering
+      description: Get list of orders for reporting/analytics
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/OrderStatus'
+        - name: buyer_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: seller_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: listing_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Orders retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersListResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/orders/{id}:
+    get:
+      operationId: knz_reporting_get_order
+      tags:
+        - KNZ Reporting
+      summary: Get order by ID
+      description: Retrieve a single order by ID for reporting
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/abuse-reports:
+    get:
+      operationId: knz_reporting_list_abuse_reports
+      tags:
+        - KNZ Reporting
+      summary: List abuse reports with filtering
+      description: Get list of abuse reports for reporting/analytics
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AbuseReportStatus'
+        - name: listing_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Abuse reports retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReportsListResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/abuse-reports/{id}:
+    get:
+      operationId: knz_reporting_get_abuse_report
+      tags:
+        - KNZ Reporting
+      summary: Get abuse report by ID
+      description: Retrieve a single abuse report by ID for reporting
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Abuse report retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/reporting/metrics:
+    get:
+      operationId: knz_reporting_get_metrics
+      tags:
+        - KNZ Reporting
+      summary: Get KNZ metrics and KPIs
+      description: Get marketplace metrics and KPIs
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: start_date
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: end_date
+          in: query
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Metrics retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsResponse'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/export:
+    post:
+      operationId: knz_export_data
+      tags:
+        - KNZ Export
+      summary: Export KNZ data (masked)
+      description: Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportDataRequest'
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '202':
+          description: Export request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+        '400':
+          $ref: '#/components/schemas/Problem'
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/ssot/decisions:
+    get:
+      operationId: knz_ssot_get_decisions
+      tags:
+        - KNZ SSOT Bridge
+      summary: Get KNZ-related SSOT decisions
+      description: Get SSOT decisions related to KNZ service
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Decisions retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/ssot/parity/{artifact_type}/{artifact_id}:
+    get:
+      operationId: knz_ssot_get_parity
+      tags:
+        - KNZ SSOT Bridge
+      summary: Get parity/trace/gaps for KNZ artifacts
+      description: Get parity, traceability, and gap information for KNZ artifacts
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: artifact_type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: artifact_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Parity information retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/ssot/guards:
+    get:
+      operationId: knz_ssot_get_guard_statuses
+      tags:
+        - KNZ SSOT Bridge
+      summary: Get guard statuses for KNZ
+      description: Get status of all guards for KNZ service
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Guard statuses retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
+  /knz/admin/ssot/decisions/{id}/approve:
+    post:
+      operationId: knz_ssot_approve_decision
+      tags:
+        - KNZ SSOT Bridge
+      summary: Approve an SSOT decision
+      description: Approve an SSOT decision. Requires Step-Up authentication.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+      headers:
+        Idempotency-Key:
+          description: Idempotency key for request deduplication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Decision approved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/schemas/Problem'
+        default:
+          $ref: '#/components/schemas/Problem'
+
 components:
-  schemas: {}
+  schemas:
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        traceId:
+          type: string
+
+    MoneyValue:
+      type: object
+      required:
+        - amount
+        - currency
+      properties:
+        amount:
+          type: string
+          description: Amount in minor units (e.g., fils for YER)
+        currency:
+          type: string
+          description: ISO-4217 currency code (default: YER)
+          default: YER
+
+    HomeFeedResponse:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        featured_listings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+        recent_listings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+        nextCursor:
+          type: string
+
+    SearchListingsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+        nextCursor:
+          type: string
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          maxLength: 100
+        name_ar:
+          type: string
+          maxLength: 255
+        name_en:
+          type: string
+          maxLength: 255
+        description_ar:
+          type: string
+        description_en:
+          type: string
+        parent_id:
+          type: string
+          format: uuid
+        sort_order:
+          type: integer
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/CategoryStatus'
+        is_sensitive:
+          type: boolean
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CategoryStatus:
+      type: string
+      enum: [active, inactive, archived]
+
+    Listing:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        seller_id:
+          type: string
+        category_id:
+          type: string
+          format: uuid
+        title_ar:
+          type: string
+          maxLength: 500
+        title_en:
+          type: string
+          maxLength: 500
+        description_ar:
+          type: string
+        description_en:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+        price:
+          $ref: '#/components/schemas/MoneyValue'
+        quantity:
+          type: integer
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/ListingStatus'
+        priority:
+          $ref: '#/components/schemas/ListingPriority'
+        view_count:
+          type: integer
+          minimum: 0
+        search_count:
+          type: integer
+          minimum: 0
+        click_count:
+          type: integer
+          minimum: 0
+        report_count:
+          type: integer
+          minimum: 0
+        location:
+          type: object
+          properties:
+            city:
+              type: string
+            district:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                lon:
+                  type: number
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ListingStatus:
+      type: string
+      enum: [draft, pending_review, approved, rejected, active, paused, sold_out, expired, flagged, soft_disabled, hard_disabled]
+
+    ListingPriority:
+      type: string
+      enum: [normal, featured, sponsored]
+
+    FavoriteToggleResponse:
+      type: object
+      properties:
+        is_favorite:
+          type: boolean
+
+    FavoritesResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              user_id:
+                type: string
+              listing_id:
+                type: string
+                format: uuid
+              created_at:
+                type: string
+                format: date-time
+        nextCursor:
+          type: string
+
+    CreateOrderRequest:
+      type: object
+      required:
+        - listing_id
+        - quantity
+      properties:
+        listing_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          minimum: 1
+        fulfilment_mode:
+          type: string
+          enum: [pickup, delivery_through_dls]
+          default: pickup
+        shipping_address:
+          type: object
+          properties:
+            city:
+              type: string
+            district:
+              type: string
+            street:
+              type: string
+            building:
+              type: string
+            unit:
+              type: string
+            notes:
+              type: string
+              maxLength: 500
+            location:
+              type: object
+              properties:
+                lat:
+                  type: number
+                lon:
+                  type: number
+        notes:
+          type: string
+          maxLength: 500
+
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        buyer_id:
+          type: string
+        seller_id:
+          type: string
+        listing_id:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        pricing:
+          type: object
+          properties:
+            unit_price:
+              $ref: '#/components/schemas/MoneyValue'
+            subtotal:
+              $ref: '#/components/schemas/MoneyValue'
+            fee:
+              $ref: '#/components/schemas/MoneyValue'
+            total:
+              $ref: '#/components/schemas/MoneyValue'
+            fee_profile_id:
+              type: string
+              format: uuid
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        escrow_status:
+          $ref: '#/components/schemas/EscrowStatus'
+        escrow_account_id:
+          type: string
+          format: uuid
+        fulfilment_mode:
+          type: string
+        shipping_address:
+          type: object
+          properties:
+            city:
+              type: string
+            district:
+              type: string
+            street:
+              type: string
+            building:
+              type: string
+            unit:
+              type: string
+            notes:
+              type: string
+            location:
+              type: object
+              properties:
+                lat:
+                  type: number
+                lon:
+                  type: number
+        notes:
+          type: string
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        cancelled_at:
+          type: string
+          format: date-time
+        delivered_at:
+          type: string
+          format: date-time
+        escrow_released_at:
+          type: string
+          format: date-time
+
+    OrderStatus:
+      type: string
+      enum: [pending, confirmed, processing, shipped, delivered, cancelled, disputed, refunded]
+
+    EscrowStatus:
+      type: string
+      enum: [pending, held, released, refunded, disputed]
+
+    OrdersListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+        nextCursor:
+          type: string
+
+    DispatchDlsResponse:
+      type: object
+      properties:
+        dls_order_id:
+          type: string
+        order:
+          $ref: '#/components/schemas/Order'
+
+    CreateChatMessageRequest:
+      type: object
+      required:
+        - body
+      properties:
+        body:
+          type: string
+          maxLength: 1000
+
+    ChatMessage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        listing_id:
+          type: string
+          format: uuid
+        sender_id:
+          type: string
+        recipient_id:
+          type: string
+        direction:
+          $ref: '#/components/schemas/ChatMessageDirection'
+        body_encrypted:
+          type: string
+        phone_masked:
+          type: string
+        links_masked:
+          type: array
+          items:
+            type: string
+        is_read:
+          type: boolean
+        read_at:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+
+    ChatMessageDirection:
+      type: string
+      enum: [user_to_seller, seller_to_user]
+
+    ChatMessagesResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+        nextCursor:
+          type: string
+
+    CreateAbuseReportRequest:
+      type: object
+      required:
+        - listing_id
+        - report_type
+        - description
+      properties:
+        listing_id:
+          type: string
+          format: uuid
+        report_type:
+          $ref: '#/components/schemas/AbuseReportType'
+        description:
+          type: string
+          maxLength: 1000
+        evidence:
+          type: array
+          items:
+            type: string
+
+    AbuseReportType:
+      type: string
+      enum: [spam, fraud, inappropriate_content, counterfeit, wrong_category, misleading, other]
+
+    AbuseReport:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        listing_id:
+          type: string
+          format: uuid
+        reporter_id:
+          type: string
+        reporter_email:
+          type: string
+        report_type:
+          $ref: '#/components/schemas/AbuseReportType'
+        description:
+          type: string
+        evidence:
+          type: array
+          items:
+            type: string
+        status:
+          $ref: '#/components/schemas/AbuseReportStatus'
+        reviewed_by:
+          type: string
+        review_notes:
+          type: string
+        moderation_action:
+          type: object
+          properties:
+            action:
+              type: string
+              enum: [warn, hide, soft_block, hard_block, escalate]
+            reason:
+              type: string
+            effective_until:
+              type: string
+              format: date-time
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        resolved_at:
+          type: string
+          format: date-time
+
+    AbuseReportStatus:
+      type: string
+      enum: [pending, reviewing, resolved, dismissed, escalated]
+
+    AbuseReportsListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AbuseReport'
+        nextCursor:
+          type: string
+
+    CreateCategoryRequest:
+      type: object
+      required:
+        - code
+        - name_ar
+        - name_en
+      properties:
+        code:
+          type: string
+          maxLength: 100
+        name_ar:
+          type: string
+          maxLength: 255
+        name_en:
+          type: string
+          maxLength: 255
+        description_ar:
+          type: string
+        description_en:
+          type: string
+        parent_id:
+          type: string
+          format: uuid
+        sort_order:
+          type: integer
+          minimum: 0
+          default: 0
+        is_sensitive:
+          type: boolean
+          default: false
+        metadata:
+          type: object
+
+    UpdateCategoryRequest:
+      type: object
+      properties:
+        name_ar:
+          type: string
+          maxLength: 255
+        name_en:
+          type: string
+          maxLength: 255
+        description_ar:
+          type: string
+        description_en:
+          type: string
+        parent_id:
+          type: string
+          format: uuid
+        sort_order:
+          type: integer
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/CategoryStatus'
+        is_sensitive:
+          type: boolean
+        metadata:
+          type: object
+
+    CreateFeeProfileRequest:
+      type: object
+      required:
+        - code
+        - name
+        - scope
+        - fee_percentage
+      properties:
+        code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        scope:
+          $ref: '#/components/schemas/FeeProfileScope'
+        region_code:
+          type: string
+        category_id:
+          type: string
+          format: uuid
+        subcategory_id:
+          type: string
+          format: uuid
+        fee_percentage:
+          type: string
+          pattern: '^\d+\.\d{2}$'
+          description: Fee percentage as decimal (e.g., "5.50" for 5.5%)
+        fee_overrides:
+          type: array
+          items:
+            type: object
+            properties:
+              condition:
+                type: object
+              fee_percentage:
+                type: string
+              effective_from:
+                type: string
+                format: date-time
+              effective_until:
+                type: string
+                format: date-time
+        metadata:
+          type: object
+
+    FeeProfileScope:
+      type: string
+      enum: [global, region, category, subcategory]
+
+    FeeProfileStatus:
+      type: string
+      enum: [active, inactive, archived]
+
+    FeeProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        scope:
+          $ref: '#/components/schemas/FeeProfileScope'
+        region_code:
+          type: string
+        category_id:
+          type: string
+          format: uuid
+        subcategory_id:
+          type: string
+          format: uuid
+        fee_percentage:
+          type: string
+        fee_overrides:
+          type: array
+          items:
+            type: object
+        status:
+          $ref: '#/components/schemas/FeeProfileStatus'
+        metadata:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    UpdateFeeProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        fee_percentage:
+          type: string
+          pattern: '^\d+\.\d{2}$'
+        fee_overrides:
+          type: array
+          items:
+            type: object
+        status:
+          $ref: '#/components/schemas/FeeProfileStatus'
+        metadata:
+          type: object
+
+    ModerateListingRequest:
+      type: object
+      required:
+        - action
+        - reason
+      properties:
+        action:
+          type: string
+          enum: [warn, hide, soft_block, hard_block, escalate]
+        reason:
+          type: string
+          maxLength: 500
+        effective_until:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+
+    ResolveReportRequest:
+      type: object
+      required:
+        - action
+      properties:
+        action:
+          type: string
+          enum: [dismiss, resolve, escalate]
+        review_notes:
+          type: string
+          maxLength: 1000
+
+    ListingsListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+        nextCursor:
+          type: string
+
+    MetricsResponse:
+      type: object
+      properties:
+        active_listings:
+          type: integer
+        reports_per_100_listings:
+          type: number
+        search_CTR:
+          type: number
+        listing_view_count:
+          type: integer
+        listing_click_count:
+          type: integer
+        order_conversion_rate:
+          type: number
+
+    ExportDataRequest:
+      type: object
+      required:
+        - entity_type
+      properties:
+        entity_type:
+          type: string
+          enum: [listings, orders, abuse_reports, metrics]
+        format:
+          type: string
+          enum: [csv, excel, json]
+          default: csv
+        start_date:
+          type: string
+          format: date-time
+        end_date:
+          type: string
+          format: date-time
+        filters:
+          type: object
+        fields:
+          type: array
+          items:
+            type: string
+        mask_sensitive:
+          type: boolean
+          default: true
+          description: Whether to mask sensitive data (enforced for PII)
+
+    ExportResponse:
+      type: object
+      properties:
+        export_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        download_url:
+          type: string
+          format: uri
+        expires_at:
+          type: string
+          format: date-time
+
   securitySchemes:
     bearerAuth:
       type: http

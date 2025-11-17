@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
+import { ScheduleModule } from '@nestjs/schedule';
 import {
   OfferEntity,
   BookingEntity,
@@ -20,15 +21,18 @@ import {
   OfferService,
   BookingCommandService,
   BookingQueryService,
+  BookingAmendmentService,
   EscrowEngineService,
   ArbChatService,
   ArbMetricsCollectorService,
   ArbAuditLogger,
 } from '../../../services/srv-arb/src/application/services';
+import { ArbScheduledJobsService } from '../../../services/srv-arb/src/application/jobs/arb-scheduled-jobs.service';
 import {
   ArbOffersController,
   ArbBookingsController,
   ArbPartnerBookingsController,
+  ArbAmendmentsController,
   ArbChatController,
   ArbChatAuditController,
   ArbAdminController,
@@ -42,6 +46,7 @@ import {
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     MikroOrmModule.forFeature([
       OfferEntity,
       BookingEntity,
@@ -55,6 +60,7 @@ import {
     ArbOffersController,
     ArbBookingsController,
     ArbPartnerBookingsController,
+    ArbAmendmentsController,
     ArbChatController,
     ArbChatAuditController,
     ArbAdminController,
@@ -70,6 +76,7 @@ import {
     OfferService,
     BookingCommandService,
     BookingQueryService,
+    BookingAmendmentService,
     EscrowEngineService,
     ArbChatService,
     ArbMetricsCollectorService,
@@ -77,6 +84,7 @@ import {
     ArbWalletAdapter,
     ArbIdentityAdapter,
     ArbNotificationAdapter,
+    ArbScheduledJobsService,
   ],
   exports: [
     OfferService,

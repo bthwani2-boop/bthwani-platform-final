@@ -43,6 +43,7 @@ export class EsfMatchingService {
     let donors: Awaited<ReturnType<typeof this.donorProfileRepository.findAvailableDonors>>;
 
     if (request.location) {
+      // Use geographic radius-based matching if location is provided
       donors = await this.donorProfileRepository.findAvailableDonorsInRadius(
         request.abo_type,
         request.rh_factor,
@@ -54,11 +55,25 @@ export class EsfMatchingService {
           limit: this.batchSize,
         },
       );
-    } else {
+    } else if (request.district) {
+      // Use district-based matching if district is provided
       donors = await this.donorProfileRepository.findAvailableDonors(
         request.abo_type,
         request.rh_factor,
         request.city,
+        request.district,
+        {
+          excludeUserIds: [request.requester_id],
+          limit: this.batchSize,
+        },
+      );
+    } else {
+      // Fallback to city-based matching
+      donors = await this.donorProfileRepository.findAvailableDonors(
+        request.abo_type,
+        request.rh_factor,
+        request.city,
+        undefined,
         {
           excludeUserIds: [request.requester_id],
           limit: this.batchSize,

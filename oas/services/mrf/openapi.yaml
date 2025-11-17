@@ -1,19 +1,1097 @@
 openapi: 3.0.3
 info:
   title: 'BThwani — Lost & Found (MRF) API'
-  description: Core endpoints for the lost and found service (MRF).
+  description: |
+    Lost and found items management service (MRF - معروف) for the BThwani platform.
+    
+    This service provides report creation, item matching, communication between finders and reporters, and recovery coordination.
+    
+    Features:
+    - Lost/found item reporting
+    - Intelligent matching algorithm (description, location, date)
+    - Encrypted chat between users (AES-256-GCM)
+    - Claim management with verification
+    - Admin and support moderation tools
+    
+    Namespace: /mrf/*
+    Timezone: Asia/Aden
   contact:
     name: BThwani Support
     email: support@bthwani.com
-  version: '0.0.0-seed'
+  version: '2.0.0'
 servers:
   - url: https://api-dev.bthwani.com
-    description: Dev
+    description: Development environment
   - url: https://api-stage.bthwani.com
-    description: Stage
+    description: Staging environment
   - url: https://api.bthwani.com
-    description: Prod
-paths: {}
+    description: Production environment
+tags:
+  - name: APP-USER
+    description: User-facing endpoints
+  - name: DASH-ADMIN
+    description: Admin dashboard endpoints
+  - name: DASH-SUPPORT
+    description: Support console endpoints
+paths:
+  /mrf/health:
+    get:
+      operationId: mrf_health
+      summary: Service health probe
+      description: Liveness/readiness probe for infrastructure monitoring
+      tags:
+        - SYSTEM
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+  /mrf/reports:
+    post:
+      operationId: mrf_report_create
+      summary: Create lost/found report
+      description: Create a new lost or found item report. Triggers matching engine and notifications.
+      tags:
+        - APP-USER
+      x-action-id: create_report
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReport'
+      responses:
+        '201':
+          description: Report created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+    get:
+      operationId: mrf_reports_list
+      summary: List reports
+      description: List user's lost/found reports with optional filters
+      tags:
+        - APP-USER
+      x-action-id: list_reports
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,Pagination)
+      x-rbac-role: user
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [lost, found]
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, matched, claimed, recovered, closed, expired]
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReportList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/reports/{id}:
+    get:
+      operationId: mrf_report_get
+      summary: Get report details
+      description: Get detailed information about a specific report
+      tags:
+        - APP-USER
+      x-action-id: get_report
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Report details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReport'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/reports/{id}/matches:
+    get:
+      operationId: mrf_report_matches_list
+      summary: Get matches for report
+      description: List all matches found for a specific report
+      tags:
+        - APP-USER
+      x-action-id: list_matches
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of matches
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfMatchList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/matches/{id}/respond:
+    post:
+      operationId: mrf_match_respond
+      summary: Respond to match
+      description: Accept or decline a match. Triggers notifications.
+      tags:
+        - APP-USER
+      x-action-id: respond_match
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam)
+      x-rbac-role: user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RespondMatch'
+      responses:
+        '200':
+          description: Match response processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfMatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/matches/{id}/claims:
+    post:
+      operationId: mrf_claim_create
+      summary: Create claim
+      description: Create a claim for item recovery. Requires match to be accepted.
+      tags:
+        - APP-USER
+      x-action-id: create_claim
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam)
+      x-rbac-role: user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateClaim'
+      responses:
+        '201':
+          description: Claim created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfClaim'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/matches/{id}/messages:
+    post:
+      operationId: mrf_message_create
+      summary: Send chat message
+      description: Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+      tags:
+        - APP-USER
+      x-action-id: create_message
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam)
+      x-rbac-role: user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMessage'
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+    get:
+      operationId: mrf_messages_list
+      summary: List chat messages
+      description: List chat messages for a match. Messages are decrypted automatically.
+      tags:
+        - APP-USER
+      x-action-id: list_messages
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam,Pagination)
+      x-rbac-role: user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfChatMessageList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/reports:
+    get:
+      operationId: mrf_admin_reports_list
+      summary: Admin list all reports
+      description: List all reports with filters. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_list_reports
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,Pagination,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [lost, found]
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, matched, claimed, recovered, closed, expired]
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReportList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/reports/{id}:
+    get:
+      operationId: mrf_admin_report_get
+      summary: Admin get report details
+      description: Get detailed information about a specific report. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_get_report
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Report details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/reports/{id}/status:
+    post:
+      operationId: mrf_admin_report_status_update
+      summary: Update report status
+      description: Update report status. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_update_report_status
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum: [pending, matched, claimed, recovered, closed, expired]
+      responses:
+        '200':
+          description: Report status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/claims:
+    get:
+      operationId: mrf_admin_claims_list
+      summary: Admin list all claims
+      description: List all claims with optional status filter. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_list_claims
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, verified, approved, rejected, completed, cancelled]
+      responses:
+        '200':
+          description: List of claims
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  claims:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MrfClaim'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/claims/{id}:
+    get:
+      operationId: mrf_admin_claim_get
+      summary: Admin get claim details
+      description: Get detailed information about a specific claim. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_get_claim
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Claim details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfClaim'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/claims/{id}/approve:
+    post:
+      operationId: mrf_admin_claim_approve
+      summary: Approve claim
+      description: Approve a claim. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_approve_claim
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Claim approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfClaim'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/admin/claims/{id}/reject:
+    post:
+      operationId: mrf_admin_claim_reject
+      summary: Reject claim
+      description: Reject a claim with reason. Step-Up authentication required.
+      tags:
+        - DASH-ADMIN
+      x-action-id: admin_reject_claim
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Claim rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfClaim'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/support/reports:
+    get:
+      operationId: mrf_support_reports_list
+      summary: Support list reports
+      description: List reports for support operations
+      tags:
+        - DASH-SUPPORT
+      x-action-id: support_list_reports
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,Pagination)
+      x-rbac-role: support_agent
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [lost, found]
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, matched, claimed, recovered, closed, expired]
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReportList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/support/reports/{id}:
+    get:
+      operationId: mrf_support_report_get
+      summary: Support get report details
+      description: Get detailed information about a specific report for support
+      tags:
+        - DASH-SUPPORT
+      x-action-id: support_get_report
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: support_agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Report details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfReport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/support/matches/{id}:
+    get:
+      operationId: mrf_support_match_get
+      summary: Support get match details
+      description: Get detailed information about a specific match for support
+      tags:
+        - DASH-SUPPORT
+      x-action-id: support_get_match
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: support_agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Match details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfMatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+  /mrf/support/claims/{id}:
+    get:
+      operationId: mrf_support_claim_get
+      summary: Support get claim details
+      description: Get detailed information about a specific claim for support
+      tags:
+        - DASH-SUPPORT
+      x-action-id: support_get_claim
+      x-entity-code: SRV-MRF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: support_agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Claim details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MrfClaim'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
 components:
-  schemas: {}
-  securitySchemes: {}
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Idempotency key for duplicate request prevention
+    Cursor:
+      name: cursor
+      in: query
+      schema:
+        type: string
+      description: Cursor for pagination
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      description: Number of items per page
+  schemas:
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+        detail:
+          type: string
+        traceId:
+          type: string
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        timestamp:
+          type: string
+          format: date-time
+    GeoLocation:
+      type: object
+      properties:
+        lat:
+          type: number
+        lng:
+          type: number
+        address:
+          type: string
+        city:
+          type: string
+        district:
+          type: string
+    CreateReport:
+      type: object
+      required:
+        - type
+        - item_description
+        - idempotency_key
+      properties:
+        type:
+          type: string
+          enum: [lost, found]
+        item_description:
+          type: string
+          maxLength: 500
+        detailed_description:
+          type: string
+        item_images:
+          type: array
+          items:
+            type: string
+        location:
+          $ref: '#/components/schemas/GeoLocation'
+        lost_or_found_date:
+          type: string
+          format: date-time
+        contact_phone:
+          type: string
+        idempotency_key:
+          type: string
+          format: uuid
+    MrfReport:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+        type:
+          type: string
+          enum: [lost, found]
+        status:
+          type: string
+          enum: [pending, matched, claimed, recovered, closed, expired]
+        item_description:
+          type: string
+        detailed_description:
+          type: string
+        item_images:
+          type: array
+          items:
+            type: string
+        location:
+          $ref: '#/components/schemas/GeoLocation'
+        lost_or_found_date:
+          type: string
+          format: date-time
+        contact_phone:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        matched_at:
+          type: string
+          format: date-time
+        claimed_at:
+          type: string
+          format: date-time
+        recovered_at:
+          type: string
+          format: date-time
+        expired_at:
+          type: string
+          format: date-time
+    MrfReportList:
+      type: object
+      properties:
+        reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/MrfReport'
+        nextCursor:
+          type: string
+    RespondMatch:
+      type: object
+      required:
+        - response
+        - idempotency_key
+      properties:
+        response:
+          type: string
+          enum: [accepted, declined]
+        idempotency_key:
+          type: string
+          format: uuid
+    MrfMatch:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        lost_report_id:
+          type: string
+          format: uuid
+        found_report_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, accepted, declined, expired]
+        similarity_score:
+          type: number
+          format: decimal
+        distance_km:
+          type: integer
+        notified_at:
+          type: string
+          format: date-time
+        accepted_at:
+          type: string
+          format: date-time
+        declined_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    MrfMatchList:
+      type: object
+      properties:
+        matches:
+          type: array
+          items:
+            $ref: '#/components/schemas/MrfMatch'
+    CreateClaim:
+      type: object
+      required:
+        - idempotency_key
+      properties:
+        verification_proof:
+          type: string
+        verification_images:
+          type: array
+          items:
+            type: string
+        idempotency_key:
+          type: string
+          format: uuid
+    MrfClaim:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        match_id:
+          type: string
+          format: uuid
+        claimant_id:
+          type: string
+        status:
+          type: string
+          enum: [pending, verified, approved, rejected, completed, cancelled]
+        verification_proof:
+          type: string
+        verification_images:
+          type: array
+          items:
+            type: string
+        verified_by:
+          type: string
+        verified_at:
+          type: string
+          format: date-time
+        approved_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CreateMessage:
+      type: object
+      required:
+        - content
+        - idempotency_key
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        idempotency_key:
+          type: string
+          format: uuid
+    MrfChatMessage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        match_id:
+          type: string
+          format: uuid
+        sender_id:
+          type: string
+        encrypted_content:
+          type: string
+        content_hash:
+          type: string
+        is_read:
+          type: boolean
+        read_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+    MrfChatMessageList:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/MrfChatMessage'
+        nextCursor:
+          type: string
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'

@@ -73,6 +73,33 @@ export class AccountService {
     return this.accountRepository.findByOwnerAndType(ownerId, accountType);
   }
 
+  async getOrCreateAccount(request: {
+    ownerId?: string;
+    accountType: AccountType | string;
+    serviceRef?: string;
+  }): Promise<AccountEntity> {
+    const accountTypeEnum =
+      typeof request.accountType === 'string'
+        ? (AccountType[request.accountType.toUpperCase() as keyof typeof AccountType] as AccountType)
+        : request.accountType;
+
+    if (request.ownerId) {
+      const existing = await this.accountRepository.findByOwnerAndType(
+        request.ownerId,
+        accountTypeEnum,
+      );
+      if (existing) {
+        return existing;
+      }
+    }
+
+    return this.createAccount({
+      accountType: accountTypeEnum,
+      ownerId: request.ownerId,
+      serviceRef: request.serviceRef,
+    });
+  }
+
   async updateAccountStatus(
     accountId: string,
     status: AccountStatus,

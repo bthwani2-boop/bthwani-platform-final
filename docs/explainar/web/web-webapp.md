@@ -69,7 +69,7 @@ The **WEB-APP** (`app.bthwani.com`) is the browser-based Progressive Web Applica
 | `WEBAPP_KNZ_BROWSE`         | KNZ     | Catalog browse             | `/api/knz/listings`                        |
 | `WEBAPP_KWD_SEARCH`         | KWD     | Job search                 | `/api/kawader/search`                      |
 
-_Full catalog aligned with `apps/user/SCREENS_CATALOG.csv`._
+_Full catalog aligned with `apps/app-user/SCREENS_CATALOG.csv`._
 
 ### 4.2 API Surface
 
@@ -277,7 +277,7 @@ The web app maintains feature parity with APP-USER mobile application:
 
 ## 12. References & Review
 
-- Sources: `web/webapp/SERVICES.md`, `web/README.md`, `apps/user/SCREENS_CATALOG.csv`, `oas/services/*/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
+- Sources: `web/webapp/SERVICES.md`, `web/README.md`, `apps/app-user/SCREENS_CATALOG.csv`, `oas/services/*/openapi.yaml`, `registry/SSOT_INDEX.json`, runtime catalog VARs.
 - Service modes: `web/webapp/SERVICES.md`.
 - Last human review: 2025-01-15.
 

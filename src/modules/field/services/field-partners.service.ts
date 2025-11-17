@@ -9,6 +9,15 @@ import { SubmitSiteSurveyDto } from '../dto/partners/submit-site-survey.dto';
 import { SubmitKycDocsDto } from '../dto/partners/submit-kyc-docs.dto';
 import { SubmitConsentDto } from '../dto/partners/submit-consent.dto';
 import { SubmitReadinessDto } from '../dto/partners/submit-readiness.dto';
+import { SubmitIdentityDto } from '../dto/partners/submit-identity.dto';
+import { CreateStoreDto } from '../dto/partners/create-store.dto';
+import { UpdateStoreDto } from '../dto/partners/update-store.dto';
+import { SetZonesDto } from '../dto/partners/set-zones.dto';
+import { SetDeliveryModesDto } from '../dto/partners/set-delivery-modes.dto';
+import { SetCommissionDto } from '../dto/partners/set-commission.dto';
+import { SetBankDetailsDto } from '../dto/partners/set-bank-details.dto';
+import { InviteManagerDto } from '../dto/partners/invite-manager.dto';
+import { RejectPartnerDto } from '../dto/partners/reject-partner.dto';
 
 interface ListPartnersOptions {
   cursor?: string;
@@ -317,6 +326,293 @@ export class FieldPartnersService {
       userId: agentId,
       metadata: {
         purpose: visitDto.purpose,
+      },
+    });
+
+    return result;
+  }
+
+  async submitIdentity(
+    partnerId: string,
+    agentId: string,
+    identityDto: SubmitIdentityDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Identity submission', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.submitIdentity(
+      partnerId,
+      identityDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'partner',
+      entityId: partnerId,
+      action: 'submit_identity',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async createStore(
+    partnerId: string,
+    agentId: string,
+    storeDto: CreateStoreDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Store creation', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.createStore(
+      partnerId,
+      storeDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    const storeId = (result as { id?: string })?.id || 'unknown';
+
+    await this.auditLogger.log({
+      entityType: 'store',
+      entityId: storeId,
+      action: 'create_store',
+      userId: agentId,
+      metadata: {
+        partner_id: partnerId,
+      },
+    });
+
+    return result;
+  }
+
+  async updateStore(
+    storeId: string,
+    agentId: string,
+    storeDto: UpdateStoreDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Store update', { storeId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.updateStore(
+      storeId,
+      storeDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'store',
+      entityId: storeId,
+      action: 'update_store',
+      userId: agentId,
+      newValues: storeDto as Record<string, unknown>,
+    });
+
+    return result;
+  }
+
+  async getStore(storeId: string, agentId: string): Promise<unknown> {
+    return this.partnerOnboardingAdapter.getStore(storeId, agentId);
+  }
+
+  async setZones(
+    storeId: string,
+    agentId: string,
+    zonesDto: SetZonesDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Zones setup', { storeId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.setZones(
+      storeId,
+      zonesDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'store',
+      entityId: storeId,
+      action: 'set_zones',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async setDeliveryModes(
+    storeId: string,
+    agentId: string,
+    modesDto: SetDeliveryModesDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Delivery modes setup', { storeId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.setDeliveryModes(
+      storeId,
+      modesDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'store',
+      entityId: storeId,
+      action: 'set_delivery_modes',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async setCommission(
+    storeId: string,
+    agentId: string,
+    commissionDto: SetCommissionDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Commission setup', { storeId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.setCommission(
+      storeId,
+      commissionDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'store',
+      entityId: storeId,
+      action: 'set_commission',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async setBankDetails(
+    partnerId: string,
+    agentId: string,
+    bankDto: SetBankDetailsDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Bank details setup', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.setBankDetails(
+      partnerId,
+      bankDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'partner',
+      entityId: partnerId,
+      action: 'set_bank_details',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async inviteManager(
+    partnerId: string,
+    agentId: string,
+    inviteDto: InviteManagerDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Manager invitation', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.inviteManager(
+      partnerId,
+      inviteDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'partner',
+      entityId: partnerId,
+      action: 'invite_manager',
+      userId: agentId,
+      metadata: {
+        email: inviteDto.email,
+      },
+    });
+
+    return result;
+  }
+
+  async submitForReview(
+    partnerId: string,
+    agentId: string,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Review submission', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.submitForReview(
+      partnerId,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'partner',
+      entityId: partnerId,
+      action: 'submit_for_review',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async approvePartner(
+    partnerId: string,
+    agentId: string,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Partner approval', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.approvePartner(
+      partnerId,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'partner',
+      entityId: partnerId,
+      action: 'approve_partner',
+      userId: agentId,
+    });
+
+    return result;
+  }
+
+  async rejectPartner(
+    partnerId: string,
+    agentId: string,
+    rejectDto: RejectPartnerDto,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    this.logger.log('Partner rejection', { partnerId, agentId });
+
+    const result = await this.partnerOnboardingAdapter.rejectPartner(
+      partnerId,
+      rejectDto,
+      agentId,
+      idempotencyKey,
+    );
+
+    await this.auditLogger.log({
+      entityType: 'partner',
+      entityId: partnerId,
+      action: 'reject_partner',
+      userId: agentId,
+      metadata: {
+        reason: rejectDto.reason,
       },
     });
 

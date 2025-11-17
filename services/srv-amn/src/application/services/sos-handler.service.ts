@@ -1,16 +1,18 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { TripRepository } from '../../infrastructure/repositories/trip.repository';
 import { SosEventRepository } from '../../infrastructure/repositories/sos-event.repository';
 import { SosEventEntity, SosStatus } from '../../infrastructure/entities/sos-event.entity';
 import { TripEntity, TripStatus } from '../../infrastructure/entities/trip.entity';
 import { SosDto } from '../../interfaces/dto/passenger/sos.dto';
+import { AmnNotificationAdapter } from '@modules/amn/adapters/notifications.adapter';
 
 @Injectable()
 export class SosHandlerService {
   constructor(
     private readonly tripRepository: TripRepository,
     private readonly sosEventRepository: SosEventRepository,
+    private readonly notificationAdapter: AmnNotificationAdapter,
     private readonly logger: LoggerService,
   ) {}
 
@@ -52,7 +54,9 @@ export class SosHandlerService {
     sosEvent.trip_id = tripId;
     sosEvent.triggered_by = userId;
     sosEvent.status = SosStatus.ACTIVE;
-    sosEvent.location = sosDto.location;
+    if (sosDto.location) {
+      sosEvent.location = sosDto.location;
+    }
     sosEvent.idempotency_key = sosDto.idempotency_key;
 
     const savedSosEvent = await this.sosEventRepository.create(sosEvent);
@@ -61,13 +65,37 @@ export class SosHandlerService {
     trip.status = TripStatus.SOS;
     await this.tripRepository.update(trip);
 
-    // TODO: Send notifications to emergency services
-    // TODO: Send notifications to platform admins
+    // Send SOS alerts (non-blocking)
+    // Determine city code from trip location (if available in metadata or pickup location)
+    const cityCode = (trip.metadata as { city_code?: string })?.city_code || 
+                     (sosDto.location as { city?: string })?.city || 
+                     undefined;
+
+    if (sosDto.location) {
+      await this.notificationAdapter.sendSOSAlert(
+        tripId,
+        sosDto.location,
+        userId,
+        cityCode,
+      );
+    }
+
+    // Notify the other party (passenger if captain triggered, captain if passenger triggered)
+    const otherPartyId = trip.passenger_id === userId ? trip.captain_id : trip.passenger_id;
+    if (otherPartyId) {
+      await this.notificationAdapter.sendTripUpdate(
+        otherPartyId,
+        tripId,
+        'sos',
+        'SOS alert triggered in your trip',
+      );
+    }
 
     this.logger.log('SOS triggered', {
       sosId: savedSosEvent.id,
       tripId,
       userId,
+      cityCode,
     });
 
     return savedSosEvent;

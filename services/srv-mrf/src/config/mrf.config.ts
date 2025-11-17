@@ -14,7 +14,13 @@ export const MRF_CONFIG = {
   REPORT_EXPIRY_DAYS: parseInt(process.env.VAR_MRF_REPORT_EXPIRY_DAYS || '90', 10),
 
   // Chat configuration
-  CHAT_ENCRYPTION_KEY: process.env.VAR_MRF_CHAT_ENCRYPTION_KEY || '',
+  CHAT_ENCRYPTION_KEY: (() => {
+    const key = process.env.VAR_MRF_CHAT_ENCRYPTION_KEY || '';
+    if (key && key.length !== 64) {
+      throw new Error('VAR_MRF_CHAT_ENCRYPTION_KEY must be 64 hex characters (32 bytes)');
+    }
+    return key || '0'.repeat(64); // Fallback for dev (not secure)
+  })(),
   CHAT_RETENTION_DAYS: parseInt(process.env.VAR_MRF_CHAT_RETENTION_DAYS || '30', 10),
 
   // Matching algorithm weights

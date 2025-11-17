@@ -6,7 +6,7 @@ import {
   NegotiateFareDto,
 } from '../dto/jobs/jobs.dto';
 import { DshCaptainsService } from '../../dsh/services/dsh-captains.service';
-import { CaptainCommandService } from '../../amn/services/captain-command.service';
+import { CaptainCommandService } from '../../../../services/srv-amn/src/application/services/captain-command.service';
 import { IdempotencyService } from '../../wlt/services/idempotency.service';
 
 @Injectable()

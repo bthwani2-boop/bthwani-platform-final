@@ -1,7 +1,9 @@
 import {
   Controller,
   Get,
+  Post,
   Patch,
+  Delete,
   Body,
   Param,
   Query,
@@ -12,6 +14,8 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { SndMetricsCollectorService } from '../services/metrics-collector.service';
+import { SndProviderService, CreateProviderDto, UpdateProviderDto } from '../services/provider.service';
+import { SndRequestCommandService } from '../services/request-command.service';
 import { UpdateConfigDto } from '../dto/admin/update-config.dto';
 import { UpdatePricingProfileDto } from '../dto/admin/update-pricing-profile.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
@@ -24,7 +28,11 @@ import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
 @Controller('api/snd/admin')
 @UseGuards(JwtAuthGuard, RbacGuard)
 export class SndAdminController {
-  constructor(private readonly metricsCollectorService: SndMetricsCollectorService) {}
+  constructor(
+    private readonly metricsCollectorService: SndMetricsCollectorService,
+    private readonly providerService: SndProviderService,
+    private readonly requestCommandService: SndRequestCommandService,
+  ) {}
 
   @Get('config')
   @ApiOperation({ summary: 'Get SND configuration' })
@@ -74,5 +82,90 @@ export class SndAdminController {
     return this.metricsCollectorService.getKPIs(
       Object.keys(options).length > 0 ? options : undefined,
     );
+  }
+
+  // Provider Management Endpoints
+
+  @Get('providers')
+  @ApiOperation({ summary: 'List all providers' })
+  @ApiResponse({ status: 200, description: 'Providers listed' })
+  async listProviders(
+    @Query() query?: {
+      isActive?: boolean;
+      isVerified?: boolean;
+      categoryId?: string;
+      limit?: number;
+      offset?: number;
+    },
+  ) {
+    return this.providerService.listProviders({
+      isActive: query?.isActive,
+      isVerified: query?.isVerified,
+      categoryId: query?.categoryId,
+      limit: query?.limit,
+      offset: query?.offset,
+    });
+  }
+
+  @Get('providers/:provider_id')
+  @ApiOperation({ summary: 'Get provider details' })
+  @ApiResponse({ status: 200, description: 'Provider details' })
+  async getProvider(@Param('provider_id') providerId: string) {
+    return this.providerService.getProvider(providerId);
+  }
+
+  @Post('providers')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Create new provider' })
+  @ApiResponse({ status: 201, description: 'Provider created' })
+  async createProvider(
+    @Body() createDto: CreateProviderDto,
+    @CurrentUser() user: JwtPayload,
+    @Headers('idempotency-key') idempotencyKey: string,
+  ) {
+    return this.providerService.createProvider(createDto, user.sub);
+  }
+
+  @Patch('providers/:provider_id')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Update provider' })
+  @ApiResponse({ status: 200, description: 'Provider updated' })
+  async updateProvider(
+    @Param('provider_id') providerId: string,
+    @Body() updateDto: UpdateProviderDto,
+    @CurrentUser() user: JwtPayload,
+    @Headers('idempotency-key') idempotencyKey: string,
+  ) {
+    return this.providerService.updateProvider(providerId, updateDto, user.sub);
+  }
+
+  @Post('providers/:provider_id/assign')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Assign provider to request' })
+  @ApiResponse({ status: 200, description: 'Provider assigned' })
+  async assignProvider(
+    @Param('provider_id') providerId: string,
+    @Body() body: { request_id: string },
+    @CurrentUser() user: JwtPayload,
+    @Headers('idempotency-key') idempotencyKey: string,
+  ) {
+    const request = await this.requestCommandService.acceptRequest(body.request_id, providerId);
+    return request;
+  }
+
+  @Delete('providers/:provider_id')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({ summary: 'Delete provider' })
+  @ApiResponse({ status: 204, description: 'Provider deleted' })
+  async deleteProvider(
+    @Param('provider_id') providerId: string,
+    @CurrentUser() user: JwtPayload,
+    @Headers('idempotency-key') idempotencyKey: string,
+  ) {
+    await this.providerService.deleteProvider(providerId, user.sub);
   }
 }
