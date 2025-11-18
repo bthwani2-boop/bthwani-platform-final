@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam rectangle { RoundCorner 8 }
+skinparam defaultTextAlignment center
+' اللغة: عربي
+
+title C4 — مستوى النشر (Deployment)
+node "المتصفح" as Browser {
+  component "Admin Web" as AdminWeb
+}
+node "واجهة التطبيقات" as Edge {
+  component "API Gateway" as APIGateway
+}
+node "عنقود الخدمات" as Cluster {
+  component "IAM"
+  component "RBAC"
+  component "GovSvc"
+  component "NOC"
+  component "LedgerSvc"
+  component "ARBSvc"
+  component "CRMSvc"
+  component "MKTSvc"
+  component "VarsSvc"
+  component "NotifSvc"
+  component "BISvc"
+}
+database "AdminDB"
+database "LedgerDB"
+database "AuditDB"
+cloud "Media Store"
+cloud "Payments Provider"
+cloud "Data Warehouse"
+
+AdminWeb --> APIGateway
+APIGateway --> IAM
+APIGateway --> RBAC
+APIGateway --> GovSvc
+APIGateway --> NOC
+APIGateway --> LedgerSvc
+APIGateway --> ARBSvc
+APIGateway --> CRMSvc
+APIGateway --> MKTSvc
+APIGateway --> VarsSvc
+APIGateway --> NotifSvc
+APIGateway --> BISvc
+
+GovSvc --> AuditDB
+LedgerSvc --> LedgerDB
+CRMSvc --> AdminDB
+MKTSvc --> Media Store
+LedgerSvc --> Payments Provider
+BISvc --> Data Warehouse
+@enduml

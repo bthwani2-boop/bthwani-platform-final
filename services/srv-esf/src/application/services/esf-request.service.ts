@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, ConflictException, BadRequestException }
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfRequestEntity, EsfRequestStatus } from '../entities/esf-request.entity';
 import { CreateRequestDto } from '../dto/create-request.dto';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { EsfMatchingService } from './esf-matching.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { EsfAuditLogger } from './esf-audit-logger.service';

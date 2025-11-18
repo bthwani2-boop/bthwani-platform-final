@@ -1,0 +1,119 @@
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
+import {dshService} from '../../services/dsh/dshService';
+import {Order} from '../../types/dsh';
+
+export const OrdersListScreen: React.FC = () => {
+  const {t} = useTranslation();
+  const navigation = useNavigation<any>();
+  const [loading, setLoading] = useState(true);
+  const [orders, setOrders] = useState<Order[]>([]);
+
+  useEffect(() => {
+    loadOrders();
+  }, []);
+
+  const loadOrders = async () => {
+    try {
+      setLoading(true);
+      const response = await dshService.getOrders(undefined, 1, 20);
+      setOrders(response.data || []);
+    } catch (error) {
+      console.error('Error loading orders:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const renderOrder = ({item}: {item: Order}) => (
+    <TouchableOpacity
+      style={styles.orderCard}
+      onPress={() => navigation.navigate('OrderDetails', {orderId: item.id})}>
+      <Text style={styles.orderNumber}>{item.orderNumber}</Text>
+      <Text style={styles.orderStatus}>{item.status}</Text>
+      <Text style={styles.orderAmount}>
+        {item.deliveryFee.toLocaleString()} {item.currency}
+      </Text>
+    </TouchableOpacity>
+  );
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#0066CC" />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={orders}
+        renderItem={renderOrder}
+        keyExtractor={item => item.id}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>{t('orders.noOrders')}</Text>
+          </View>
+        }
+        refreshing={loading}
+        onRefresh={loadOrders}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  orderCard: {
+    backgroundColor: '#fff',
+    padding: 16,
+    margin: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  orderNumber: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  orderStatus: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 4,
+  },
+  orderAmount: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#0066CC',
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 32,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#666',
+  },
+});
+

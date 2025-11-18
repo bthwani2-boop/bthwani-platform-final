@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { OrderRepository } from '../repositories/order.repository';
 import { OrderEntity, OrderStatus } from '../entities/order.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
 export class DshPartnersService {

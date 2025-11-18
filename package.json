@@ -41,7 +41,14 @@
     "build:esf:artifacts": "node scripts/ci/build_esf_artifacts.js",
     "build:openapi": "node scripts/build-master-openapi.js",
     "check:openapi": "node scripts/build-master-openapi.js --check",
-    "contracts": "npm run build:openapi && spectral lint oas/**/*.yaml"
+    "contracts": "npm run build:openapi && spectral lint oas/**/*.yaml",
+    "guards:run": "tsx scripts/guards/run_all_guards.ts",
+    "guards:meta": "tsx guards/META_GUARDS/run_meta_guards.ts",
+    "guards:coverage": "tsx guards/META_GUARDS/guard-guards-coverage.ts",
+    "guards:duplication": "tsx guards/META_GUARDS/guard-guards-duplication.ts",
+    "guards:health": "tsx guards/META_GUARDS/guard-guards-health.ts",
+    "guards:inventory": "tsx guards/META_GUARDS/guard-guards-inventory.ts",
+    "guards:registry": "tsx guards/META_GUARDS/guard-guards-registry.ts"
   },
   "repository": {
     "type": "git",
@@ -110,6 +117,7 @@
     "ts-loader": "^9.5.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.20.6",
     "typescript": "^5.3.3",
     "yaml": "^2.8.1"
   }

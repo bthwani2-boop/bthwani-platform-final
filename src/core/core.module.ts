@@ -14,6 +14,9 @@ import { RbacGuard } from './guards/rbac.guard';
 import { StepUpGuard } from './guards/step-up.guard';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { RateLimitGuard } from './guards/rate-limit.guard';
+import { LedgerInvariantsGuard } from './guards/ledger-invariants.guard';
+import { PrivacyExportGuard } from './guards/privacy-export.guard';
+import { AuditImmutableGuard } from './guards/audit-immutable.guard';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { LoggingInterceptor } from './interceptors/logging.interceptor';
 import { TransformInterceptor } from './interceptors/transform.interceptor';
@@ -92,6 +95,18 @@ import { MetricsService } from './services/metrics.service';
     {
       provide: APP_GUARD,
       useClass: RateLimitGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: LedgerInvariantsGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: PrivacyExportGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AuditImmutableGuard,
     },
     JwtStrategy,
     LoggerService,

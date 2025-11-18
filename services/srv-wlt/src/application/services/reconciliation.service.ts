@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { JournalEntryRepository } from '../repositories/journal-entry.repository';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 @Injectable()

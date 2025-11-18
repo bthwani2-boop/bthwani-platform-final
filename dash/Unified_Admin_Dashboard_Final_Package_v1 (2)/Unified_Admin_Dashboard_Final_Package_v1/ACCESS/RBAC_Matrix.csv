@@ -1,0 +1,12 @@
+ROLE,SCOPE,ACTIONS,STEP_UP_REQUIRED,NOTES_AR
+MarketingAdmin,Global/Region,"Themes, Publish, Campaigns, Coupons",Yes for Global/Financial,موافقات: تسويق+مالية عند الرسوم
+ContentManager,Region,Pages/Media Publish,Conditional,i18n والوصولية
+Designer,Category/Subcategory,Component Styles,Yes for Brand Tokens,Step-Up لتوكنات الهوية
+CampaignLead,Region,Campaigns/Coupons,Conditional,Step-Up عند الأثر المالي
+Analyst,Global/Region,Read-only,No,تقارير KPI
+FinanceAdmin,Global,Payouts/Settlements,Yes,توقيعان للصرف
+OpsLead,Region,Assignment/Zones/SLA,Conditional,Idempotency وإشعارات
+SupportLead,Region,Tickets/Escalations,No,قوالب وردود
+Governance,Global,Policies/Gates/VAR_*,Yes,قرارات وEvidence
+HRAdmin,Global,Employees/Payroll/Assets,Yes for Payroll,امتثال وسجلات
+PartnerManager,Region,Vendors/Contracts,Conditional,اتفاقات وامتثال

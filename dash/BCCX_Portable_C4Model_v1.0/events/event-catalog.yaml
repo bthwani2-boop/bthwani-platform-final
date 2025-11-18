@@ -1,0 +1,18 @@
+events:
+  - key: dashboard.view.opened
+  - key: audit.change.requested
+  - key: audit.change.approved
+  - key: variable.changed
+  - key: param.updated
+  - key: role.assigned
+  - key: payout.requested
+  - key: payout.approved
+  - key: escrow.released
+  - key: dispute.opened
+  - key: marketing.theme.published
+  - key: marketing.campaign.started
+  - key: mfa.stepup.triggered
+policies:
+  signature_required: true
+  replay_window_sec: 300
+  idempotency_required: true

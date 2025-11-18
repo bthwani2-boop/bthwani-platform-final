@@ -4,7 +4,7 @@ import {
   BadRequestException,
   ForbiddenException,
 } from '@nestjs/common';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniRequestRepository } from '../repositories/thwani-request.repository';
 import { ThwaniRequestEntity, ThwaniRequestStatus } from '../entities/thwani-request.entity';
 import { ThwaniPricingEngineService } from './thwani-pricing-engine.service';

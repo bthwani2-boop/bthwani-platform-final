@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { AuditLogRepository } from '../repositories/audit-log.repository';
 import { AuditLogEntity } from '../entities/audit-log.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { randomUUID } from 'crypto';
 import { createHash } from 'crypto';
 

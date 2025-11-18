@@ -2,7 +2,7 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { EsfDonorProfileRepository } from '../repositories/esf-donor-profile.repository';
 import { EsfDonorProfileEntity } from '../entities/esf-donor-profile.entity';
 import { UpdateAvailabilityDto } from '../dto/update-availability.dto';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { EsfIdentityAdapter } from './esf-identity.adapter';
 import { EsfAuditLogger } from './esf-audit-logger.service';
 

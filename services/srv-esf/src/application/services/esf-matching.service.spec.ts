@@ -6,7 +6,7 @@ import { EsfDonorProfileRepository } from '../repositories/esf-donor-profile.rep
 import { EsfMatchRepository } from '../repositories/esf-match.repository';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { EsfMetricsCollector } from './esf-metrics-collector.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import {
   EsfRequestEntity,
   EsfRequestStatus,

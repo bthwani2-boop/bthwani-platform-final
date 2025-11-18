@@ -9,7 +9,7 @@ import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
 import { EntryType, EntryCategory } from '../../infrastructure/entities/journal-entry.entity';
 import { AccountType } from '../../infrastructure/entities/account.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface CreatePaymentIntentRequest {

@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam rectangle { RoundCorner 8 }
+skinparam defaultTextAlignment center
+' اللغة: عربي
+
+title C4 — مستوى السياق
+actor "المالك/الإدارة" as Owner
+actor "المالية" as Finance
+actor "التسويق" as Marketing
+actor "العمليات" as Ops
+actor "الدعم/CRM" as Support
+actor "البيانات/BI" as BILead
+actor "الحوكمة" as Gov
+
+rectangle "منصة العمل" as Platform {
+  rectangle "لوحة التحكم الموحَّدة" as AdminDash
+  rectangle "واجهات خدمات (APIs)" as APIs
+  rectangle "محرك الحوكمة" as GovEngine
+  rectangle "المحفظة/دفتر" as Ledger
+  rectangle "نزاعات/عربون" as ARB
+  rectangle "الإشعارات" as Notify
+  rectangle "مستودع بيانات/BI" as DWH
+  rectangle "هوية ووصول IAM" as IAM
+  rectangle "مخزن وسائط" as Media
+  rectangle "مزود مدفوعات (Adapter)" as PayProvider
+}
+
+Owner --> AdminDash
+Finance --> AdminDash
+Marketing --> AdminDash
+Ops --> AdminDash
+Support --> AdminDash
+BILead --> AdminDash
+Gov --> AdminDash
+
+AdminDash --> APIs
+AdminDash --> GovEngine
+AdminDash --> Ledger
+AdminDash --> ARB
+AdminDash --> Notify
+AdminDash --> DWH
+AdminDash --> IAM
+AdminDash --> Media
+Ledger --> PayProvider
+
+note right of AdminDash
+أوضاع: تشغيل | تحليل | تكوين | حوكمة
+سجل موحّد للكائن
+معاينة + Rollback
+Step-Up MFA
+end note
+@enduml

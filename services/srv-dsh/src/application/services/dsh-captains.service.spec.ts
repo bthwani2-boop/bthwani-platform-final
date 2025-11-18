@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { DshCaptainsService } from './dsh-captains.service';
 import { OrderRepository } from '../repositories/order.repository';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { WltService } from '../../../shared/services/wlt.service';
 import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../entities/order.entity';
 import { NotFoundException, ForbiddenException } from '@nestjs/common';

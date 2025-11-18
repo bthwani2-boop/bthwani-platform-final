@@ -5,7 +5,7 @@ import { EsfMatchRepository } from '../repositories/esf-match.repository';
 import { EsfChatMessageEntity, EsfChatMessageDirection } from '../entities/esf-chat-message.entity';
 import { CreateMessageDto } from '../dto/create-message.dto';
 import { ListMessagesDto } from '../dto/list-messages.dto';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import * as crypto from 'crypto';
 

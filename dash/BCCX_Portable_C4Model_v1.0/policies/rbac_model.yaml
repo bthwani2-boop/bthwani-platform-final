@@ -1,0 +1,36 @@
+roles:
+  - name: Owner
+    permissions: ["*"]
+  - name: COO
+    permissions: ["ops:*","services:*","fleet:*","partners:*","read:*"]
+  - name: Finance
+    permissions: ["finance:*","wallet:*","read:*"]
+  - name: MarketingOwner
+    permissions: ["mkt:*","seo:*","content:*","themes:*","read:*"]
+  - name: MarketingAdmin
+    permissions: ["mkt:*","read:*"]
+  - name: BrandDesigner
+    permissions: ["themes:edit","assets:edit","read:*"]
+  - name: WebContentLead
+    permissions: ["content:*","seo:meta","read:*"]
+  - name: CampaignManager
+    permissions: ["campaigns:*","coupons:*","read:*"]
+  - name: CRM
+    permissions: ["crm:*","read:*"]
+  - name: PartnerOps
+    permissions: ["partners:*","read:*"]
+  - name: FleetOps
+    permissions: ["fleet:*","read:*"]
+  - name: Data
+    permissions: ["bi:*","export:*","read:*"]
+  - name: Security
+    permissions: ["security:*","secrets:*","read:*"]
+  - name: DevQA
+    permissions: ["devqa:*","openapi:*","read:*"]
+  - name: AuditorRO
+    permissions: ["read:*"]
+abac:
+  attributes: ["region","category","subcategory","surface","sensitivity"]
+scopes: ["read","draft","review","approve","publish","rollback","delete"]
+maker_checker:
+  enforced_on: ["fees","taxes","payouts","escrow_release","seo.indexing","coupons.enabled","themes.global"]

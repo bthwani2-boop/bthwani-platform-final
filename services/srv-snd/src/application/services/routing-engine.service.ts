@@ -1,5 +1,5 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndConfigRepository } from '../repositories/snd-config.repository';
 import { SndProviderService } from './provider.service';

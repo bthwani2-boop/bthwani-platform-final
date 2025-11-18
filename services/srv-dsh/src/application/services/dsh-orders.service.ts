@@ -6,7 +6,7 @@ import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../entit
 import { WltService } from '../../../shared/services/wlt.service';
 import { PricingService } from '../../../shared/services/pricing.service';
 import { CatalogService } from '../../../shared/services/catalog.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { DshIncentivesService } from './dsh-incentives.service';
 import { IncentivesCalculationContext } from '../../domain/incentives.types';
 

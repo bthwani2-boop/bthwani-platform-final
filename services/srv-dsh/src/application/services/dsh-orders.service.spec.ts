@@ -4,7 +4,7 @@ import { OrderRepository } from '../repositories/order.repository';
 import { WltService } from '../../../shared/services/wlt.service';
 import { PricingService } from '../../../shared/services/pricing.service';
 import { CatalogService } from '../../../shared/services/catalog.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { CreateOrderDto } from '../dto/create-order.dto';
 import { ListOrdersDto } from '../dto/list-orders.dto';
 import { OrderEntity } from '../entities/order.entity';

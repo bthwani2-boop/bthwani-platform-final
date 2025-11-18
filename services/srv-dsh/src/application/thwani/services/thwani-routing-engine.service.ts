@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniRequestRepository } from '../repositories/thwani-request.repository';
 import {
   ThwaniRequestEntity,

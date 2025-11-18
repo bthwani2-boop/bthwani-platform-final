@@ -5,7 +5,7 @@ import { EsfChatMessageRepository } from '../repositories/esf-chat-message.repos
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfMatchRepository } from '../repositories/esf-match.repository';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { CreateMessageDto } from '../dto/create-message.dto';
 import { ListMessagesDto } from '../dto/list-messages.dto';
 import {

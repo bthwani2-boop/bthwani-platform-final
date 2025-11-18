@@ -8,7 +8,7 @@ import { SndRequestRepository } from '../../infrastructure/repositories/request.
 import { SndRequestEntity, SndRequestStatus } from '../../infrastructure/entities/request.entity';
 import { SndNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { SndAuditLogger } from './audit-logger.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
 export class SndCompletionService {

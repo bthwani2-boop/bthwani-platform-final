@@ -5,7 +5,7 @@ import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfMatchingService } from './esf-matching.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { EsfAuditLogger } from './esf-audit-logger.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { CreateRequestDto } from '../dto/create-request.dto';
 import {
   EsfRequestEntity,

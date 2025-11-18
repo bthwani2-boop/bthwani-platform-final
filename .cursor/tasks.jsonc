@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "tasks": {
+    "guards:run-and-fix": {
+      "command": "pnpm tsx scripts/guards/run_all_guards.ts",
+      "description": "تشغيل جميع الحراس وتطبيق الإصلاحات التلقائية",
+      "type": "shell"
+    },
+    "guards:meta": {
+      "command": "pnpm tsx guards/META_GUARDS/run_meta_guards.ts",
+      "description": "تشغيل حراس حكام فقط",
+      "type": "shell"
+    },
+    "guards:coverage": {
+      "command": "pnpm tsx guards/META_GUARDS/guard-guards-coverage.ts",
+      "description": "تشغيل حارس التغطية",
+      "type": "shell"
+    },
+    "guards:duplication": {
+      "command": "pnpm tsx guards/META_GUARDS/guard-guards-duplication.ts",
+      "description": "تشغيل حارس التكرار",
+      "type": "shell"
+    },
+    "guards:health": {
+      "command": "pnpm tsx guards/META_GUARDS/guard-guards-health.ts",
+      "description": "تشغيل حارس الصحة",
+      "type": "shell"
+    },
+    "guards:inventory": {
+      "command": "pnpm tsx guards/META_GUARDS/guard-guards-inventory.ts",
+      "description": "تشغيل حارس السجل",
+      "type": "shell"
+    },
+    "guards:registry": {
+      "command": "pnpm tsx guards/META_GUARDS/guard-guards-registry.ts",
+      "description": "تشغيل حارس Registry",
+      "type": "shell"
+    }
+  }
+}
+

@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam rectangle { RoundCorner 8 }
+skinparam defaultTextAlignment center
+' اللغة: عربي
+
+title C4 — مكوّنات الخدمات الخلفية
+package "Governance" {
+  rectangle "Gates Engine" as G1
+  rectangle "Evidence Registry" as G2
+  rectangle "Decisions/ADR" as G3
+}
+package "Finance" {
+  rectangle "Ledger Core" as F1
+  rectangle "Reconciliation" as F2
+  rectangle "Payout Orchestrator" as F3
+  rectangle "Provider Adapter Facade" as F4
+}
+package "Operations" {
+  rectangle "Assignment Engine" as O1
+  rectangle "Coverage/Zones" as O2
+  rectangle "SLA Manager" as O3
+}
+package "Disputes" {
+  rectangle "Case Manager" as D1
+  rectangle "Escrow Controller" as D2
+  rectangle "Policy Engine (No-Show)" as D3
+}
+package "Marketing" {
+  rectangle "CMS Pages" as M1
+  rectangle "Themes/Tokens" as M2
+  rectangle "Campaigns/Coupons" as M3
+  rectangle "Publishing Pipeline" as M4
+}
+package "CRM" {
+  rectangle "Tickets" as C1
+  rectangle "Templates" as C2
+  rectangle "Escalation" as C3
+}
+G1 -down-> G2
+G1 -down-> G3
+F3 -down-> F4
+note bottom
+محايد مزوّدًا. جميع الأسرار في Vault. Idempotency للمعاملات.
+end note
+@enduml

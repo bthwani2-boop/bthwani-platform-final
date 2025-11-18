@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios, { AxiosInstance } from 'axios';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniRequestEntity, ThwaniRequestStatus } from '../entities/thwani-request.entity';
 import { ThwaniChatMessageEntity } from '../entities/thwani-chat-message.entity';
 

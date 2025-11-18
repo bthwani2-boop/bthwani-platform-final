@@ -2,7 +2,7 @@ import { Injectable, ConflictException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { IdempotencyRepository } from '../repositories/idempotency.repository';
 import { IdempotencyEntity } from '../entities/idempotency.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { createHash } from 'crypto';
 
 export interface CheckIdempotencyRequest {

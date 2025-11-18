@@ -1,5 +1,5 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniPricingProfileRepository } from '../repositories/thwani-pricing-profile.repository';
 import { ThwaniRequestEntity } from '../entities/thwani-request.entity';
 import { ThwaniPricingScope } from '../entities/thwani-pricing-profile.entity';

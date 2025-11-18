@@ -1,0 +1,80 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam rectangle { RoundCorner 8 }
+skinparam defaultTextAlignment center
+' اللغة: عربي
+
+title C4 — مستوى الحاويات
+package "واجهة الإدارة (Web)" {
+  rectangle "Shell التنقّل" as NavShell
+  rectangle "Universal Record" as UR
+  rectangle "Cockpit التنفيذي" as Cockpit
+  rectangle "مركز الأعمال الموحَّد" as Workbench
+  rectangle "Hubs الخدمات" as Hubs
+  rectangle "المالية" as FinUI
+  rectangle "العمليات" as OpsUI
+  rectangle "الحوكمة" as GovUI
+  rectangle "VAR/Flags Editor" as VarsUI
+  rectangle "Publishing & Preview" as PubUI
+  rectangle "Runbooks Executor" as RunbooksUI
+  rectangle "Command Palette" as CmdK
+}
+
+package "الخدمات" {
+  rectangle "API Gateway" as APIGW
+  rectangle "AuthN/AuthZ (IAM)" as IAMSvc
+  rectangle "RBAC/ABAC" as RBAC
+  rectangle "Governance/Gates/Evidence" as GovSvc
+  rectangle "Operations/NOC" as NOC
+  rectangle "Finance/Ledger" as LedgerSvc
+  rectangle "Disputes/ARB" as ARBSvc
+  rectangle "CRM/Tickets" as CRMSvc
+  rectangle "Marketing/CMS" as MKTSvc
+  rectangle "VAR/Flags Config" as VarsSvc
+  rectangle "Notifications" as NotifSvc
+  rectangle "BI/Telemetry" as BISvc
+}
+
+database "Admin DB" as AdminDB
+database "Ledger DB" as LedgerDB
+database "Evidence/Audit DB" as AuditDB
+cloud "Media Store" as Media
+cloud "Payments (Adapter)" as PayAdapter
+cloud "Data Warehouse" as DWH
+
+NavShell -down-> APIGW
+UR -down-> APIGW
+Workbench -down-> APIGW
+VarsUI -down-> APIGW
+PubUI -down-> APIGW
+RunbooksUI -down-> APIGW
+CmdK -down-> APIGW
+
+APIGW --> IAMSvc
+APIGW --> RBAC
+APIGW --> GovSvc
+APIGW --> NOC
+APIGW --> LedgerSvc
+APIGW --> ARBSvc
+APIGW --> CRMSvc
+APIGW --> MKTSvc
+APIGW --> VarsSvc
+APIGW --> NotifSvc
+APIGW --> BISvc
+
+GovSvc --> AuditDB
+MKTSvc --> Media
+LedgerSvc --> LedgerDB
+ARBSvc --> AuditDB
+CRMSvc --> AdminDB
+VarsSvc --> AdminDB
+BISvc --> DWH
+LedgerSvc --> PayAdapter
+
+note right of VarsSvc
+هرمية Overrides
+نشر مرحلي + Rollback
+تتبّع تغييرات
+end note
+@enduml

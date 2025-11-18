@@ -1,4 +1,4 @@
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { DshIncentivesService } from './dsh-incentives.service';
 import { DshIncentivesConfig } from '../types/incentives.types';
 

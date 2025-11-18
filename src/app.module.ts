@@ -15,6 +15,9 @@ import { FieldModule } from './modules/field/field.module';
 import { PartnerModule } from './modules/partner/partner.module';
 import { CaptainModule } from './modules/captain/captain.module';
 import { HeatmapModule } from './modules/heatmap/heatmap.module';
+import { FinModule } from './modules/fin/fin.module';
+import { HrModule } from './modules/hr/hr.module';
+import { AssetsModule } from './modules/assets/assets.module';
 
 @Module({
   imports: [
@@ -34,6 +37,9 @@ import { HeatmapModule } from './modules/heatmap/heatmap.module';
     FieldModule,
     CaptainModule,
     HeatmapModule,
+    FinModule,
+    HrModule,
+    AssetsModule,
   ],
 })
 export class AppModule {}

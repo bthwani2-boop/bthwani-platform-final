@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { SheinRequestRepository } from '../repositories/shein-request.repository';
 import { SheinRequestEntity, SheinRequestStatus } from '../entities/shein-request.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
 export class SheinRequestService {

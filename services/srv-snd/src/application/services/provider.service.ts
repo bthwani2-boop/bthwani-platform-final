@@ -7,7 +7,7 @@ import {
 import { SndProviderRepository } from '../../infrastructure/repositories/provider.repository';
 import { SndProviderEntity } from '../../infrastructure/entities/provider.entity';
 import { SndAuditLogger } from './audit-logger.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface CreateProviderDto {
   user_id: string;

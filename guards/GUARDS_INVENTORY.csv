@@ -1,0 +1,20 @@
+guard_id,name,category,priority,status,layer,scope,owner,decision_ref,auto_activate,critical,description
+G-IDEMPOTENCY,Idempotency Key Required,Security,Critical,active,runtime,all,security-team,DEC-SEC-001,true,true,All POST/PATCH/DELETE endpoints must require Idempotency-Key headers
+G-RBAC,Role-Based Access Control,Security,Critical,active,runtime,all,security-team,DEC-SEC-002,true,true,Role-based access control enforcement
+G-ABAC,Attribute-Based Access Control,Security,Critical,active,runtime,all,security-team,DEC-SEC-003,true,true,Attribute-based access control enforcement
+G-STEPUP-GUARD,Step-Up Authentication,Security,Critical,active,runtime,all,security-team,DEC-SEC-004,true,true,Enhanced authentication for sensitive operations
+G-JWT-AUTH,JWT Authentication,Security,Critical,active,runtime,all,security-team,DEC-SEC-005,true,true,JWT token authentication
+G-RATE-LIMIT,Rate Limiting,Security,Critical,active,runtime,all,security-team,DEC-SEC-006,true,true,Rate limiting for API endpoints
+G-WEBHOOK-HMAC,Webhook HMAC Signature,Security,Critical,active,ci,webhooks,security-team,DEC-SEC-007,true,true,Webhooks must enforce HMAC signatures with anti-replay ≤300s
+G-LEDGER-INVARIANTS,Ledger Invariants,Data,Critical,active,runtime,ledger,finance-team,DEC-FIN-001,true,true,Wallet=Ledger invariants must be maintained
+G-PRIVACY-EXPORT,Privacy Export Masking,Privacy,Critical,active,runtime,exports,privacy-team,DEC-PRIV-001,true,true,Sensitive payload exports must assert masking policies
+G-NO-SECRETS,No Secrets in Code,Security,Critical,active,ci,all,security-team,DEC-SEC-008,true,true,Repo scan shows no committed secrets
+G-TRACE,Traceability Coverage,Quality,Critical,active,ci,all,qa-team,DEC-QA-001,true,true,FE↔BE traceability coverage equals 1.00
+G-PARITY,BE/FE Parity,Quality,High,active,ci,all,qa-team,DEC-QA-002,true,false,BE/FE parity ≥0.90 for all surfaces
+G-DASH-IA,Dashboard Information Architecture,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard information architecture validation
+G-DASH-GRID,Dashboard Grid System,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard grid system validation
+G-DASH-COMPONENTS,Dashboard Components,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard components validation
+G-DASH-PERF,Dashboard Performance,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard performance ≤150ms
+G-BAR-A11Y,Accessibility Bar,UI,Critical,active,runtime,all,ui-team,,false,false,WCAG AA accessibility compliance
+G-BAR-PERF,Performance Bar,UI,Critical,pending,runtime,all,ui-team,,false,false,Performance budget ≤150ms
+

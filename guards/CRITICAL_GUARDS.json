@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "description": "قائمة بالحراس الحرجة التي لا يمكن تعطيلها أو حذفها",
+  "last_updated": "2025-01-XX",
+  "critical_guards": [
+    "G-LEDGER-INVARIANTS",
+    "G-IDEMPOTENCY",
+    "G-WEBHOOK-HMAC",
+    "G-PRIVACY-EXPORT",
+    "G-NO-SECRETS",
+    "G-RBAC",
+    "G-ABAC",
+    "G-STEPUP-GUARD",
+    "G-JWT-AUTH",
+    "G-RATE-LIMIT",
+    "G-SSOT-CHECKSUM",
+    "G-TRACE",
+    "G-PARITY"
+  ],
+  "notes": {
+    "policy": "الوكيل لا يملك صلاحية حذف أو تعطيل هذه الحراس، بل فقط تعديلها عبر PR/قرار SSoT",
+    "review_period": "يتم مراجعة هذه القائمة كل 3 أشهر"
+  }
+}
+
