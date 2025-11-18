@@ -8,6 +8,9 @@ import { runGuardsDuplicationGuard } from './guard-guards-duplication';
 import { runGuardsHealthGuard } from './guard-guards-health';
 import { runGuardsInventoryGuard } from './guard-guards-inventory';
 import { runGuardsRegistryGuard } from './guard-guards-registry';
+import { runPlatformCompletenessGuard } from './guard-platform-completeness';
+import { runCodeQualityGuard } from './guard-code-quality';
+import { runIntegrationCompleteGuard } from './guard-integration-complete';
 import { GuardResult } from '../TYPES/guard-issue.types';
 
 async function runMetaGuards(): Promise<GuardResult[]> {
@@ -39,6 +42,21 @@ async function runMetaGuards(): Promise<GuardResult[]> {
   console.log('  ✓ G-GUARDS-REGISTRY...');
   const registryResult = await runGuardsRegistryGuard();
   results.push(registryResult);
+
+  // تشغيل G-PLATFORM-COMPLETENESS
+  console.log('  ✓ G-PLATFORM-COMPLETENESS...');
+  const completenessResult = await runPlatformCompletenessGuard();
+  results.push(completenessResult);
+
+  // تشغيل G-CODE-QUALITY
+  console.log('  ✓ G-CODE-QUALITY...');
+  const qualityResult = await runCodeQualityGuard();
+  results.push(qualityResult);
+
+  // تشغيل G-INTEGRATION-COMPLETE
+  console.log('  ✓ G-INTEGRATION-COMPLETE...');
+  const integrationResult = await runIntegrationCompleteGuard();
+  results.push(integrationResult);
 
   console.log('\n✅ اكتمل تشغيل جميع حراس حكام\n');
 

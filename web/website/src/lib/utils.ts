@@ -41,4 +41,3 @@ export function getCanonicalUrl(path: string, locale: string): string {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bthwani.com';
   return `${baseUrl}/${locale}${path}`;
 }
-

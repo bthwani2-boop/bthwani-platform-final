@@ -30,13 +30,22 @@ export class HrPayrollController {
   ) {
     const userId = 'system'; // TODO: Get from JWT
 
-    return this.payrollEngine.calculatePayroll({
+    const input: {
+      cycle: string;
+      periodStart: Date;
+      periodEnd: Date;
+      employeeIds?: string[];
+      runBy: string;
+    } = {
       cycle: dto.cycle,
       periodStart: new Date(dto.period_start),
       periodEnd: new Date(dto.period_end),
-      employeeIds: dto.employee_ids,
       runBy: userId,
-    });
+    };
+    if (dto.employee_ids) {
+      input.employeeIds = dto.employee_ids;
+    }
+    return this.payrollEngine.calculatePayroll(input);
   }
 
   @Post(':id/approve')

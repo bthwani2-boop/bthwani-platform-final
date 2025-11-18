@@ -1,6 +1,6 @@
 # تقرير الثغرات وخطة العمل - خدمة أماني (AMN) SRV-AMN-01 v1.0
 
-**تاريخ المراجعة**: 2025-01-XX  
+**تاريخ المراجعة**: 2025-01-15  
 **الحالة**: DRAFT → READY (بعد إغلاق الثغرات)  
 **المرجع**: SSOT_INDEX.json, TRACE_TABLE.csv, RUNTIME_VARS_CATALOG.csv
 

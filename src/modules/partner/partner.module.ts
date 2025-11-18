@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { CoreModule } from '../../core/core.module';
@@ -19,7 +19,7 @@ import { PartnerBranchEntity } from './entities/partner-branch.entity';
 @Module({
   imports: [
     HttpModule,
-    CoreModule,
+    forwardRef(() => CoreModule),
     SharedModule,
     DshModule,
     ArbModule,

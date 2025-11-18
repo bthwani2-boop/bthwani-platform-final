@@ -1,6 +1,6 @@
 import { IsString, IsDateString, IsNumber, IsOptional, IsEnum, Min } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { AssetCategory } from '../../../domain';
+import { AssetCategory } from '../../domain';
 
 export class CreateAssetDto {
   @ApiProperty({ description: 'Asset code' })

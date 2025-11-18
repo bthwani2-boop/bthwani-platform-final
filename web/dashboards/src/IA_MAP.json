@@ -1,0 +1,903 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2025-02-20T00:00:00.000Z",
+  "structure": {
+    "hubs": [
+      {
+        "hub_id": "HUB_ORDERS",
+        "name_ar": "الطلبات",
+        "name_en": "Orders",
+        "icon": "shopping-cart",
+        "tabs": [
+          {
+            "tab_id": "TAB_ORDERS_DSH",
+            "name_ar": "طلبات التوصيل",
+            "name_en": "Delivery Orders",
+            "service": "DSH",
+            "screens": [
+              "APP_USER_DSH_ORDERS",
+              "APP_USER_DSH_ORDER_DETAILS",
+              "APP_USER_DSH_ORDER_TRACKING",
+              "APP_USER_DSH_ORDER_RECEIPT"
+            ],
+            "sub_tabs": [
+              {
+                "sub_tab_id": "SUBTAB_ORDERS_ACTIVE",
+                "name_ar": "نشطة",
+                "name_en": "Active",
+                "screens": ["APP_USER_DSH_ORDERS"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_ORDERS_COMPLETED",
+                "name_ar": "مكتملة",
+                "name_en": "Completed",
+                "screens": ["APP_USER_DSH_ORDERS"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_ORDERS_CANCELLED",
+                "name_ar": "ملغاة",
+                "name_en": "Cancelled",
+                "screens": ["APP_USER_DSH_ORDERS"]
+              }
+            ]
+          },
+          {
+            "tab_id": "TAB_ORDERS_AMN",
+            "name_ar": "رحلات أماني",
+            "name_en": "AMN Trips",
+            "service": "AMN",
+            "screens": [
+              "APP_USER_AMN_RIDES",
+              "APP_USER_AMN_TRIP_DETAILS",
+              "APP_USER_AMN_TRIP_TRACKING"
+            ]
+          },
+          {
+            "tab_id": "TAB_ORDERS_ARB",
+            "name_ar": "حجوزات العربون",
+            "name_en": "Escrow Bookings",
+            "service": "ARB",
+            "screens": [
+              "APP_USER_ARB_BOOKINGS",
+              "APP_USER_ARB_BOOKING_DETAILS"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_SERVICES",
+        "name_ar": "الخدمات",
+        "name_en": "Services",
+        "icon": "services",
+        "tabs": [
+          {
+            "tab_id": "TAB_SERVICES_ESF",
+            "name_ar": "اسعِفني",
+            "name_en": "Blood Donation",
+            "service": "ESF",
+            "screens": [
+              "APP_USER_ESF_REQUEST",
+              "APP_USER_ESF_MATCHES",
+              "APP_USER_ESF_CHAT"
+            ]
+          },
+          {
+            "tab_id": "TAB_SERVICES_MRF",
+            "name_ar": "معروف",
+            "name_en": "Lost & Found",
+            "service": "MRF",
+            "screens": [
+              "APP_USER_MRF_REPORT_CREATE",
+              "APP_USER_MRF_REPORTS_LIST",
+              "APP_USER_MRF_MATCHES_LIST"
+            ]
+          },
+          {
+            "tab_id": "TAB_SERVICES_SND",
+            "name_ar": "خدمات فورية",
+            "name_en": "On-demand Services",
+            "service": "SND",
+            "screens": [
+              "APP_USER_SND_REQUEST",
+              "APP_USER_SND_TRACKING"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_MARKETPLACE",
+        "name_ar": "السوق",
+        "name_en": "Marketplace",
+        "icon": "store",
+        "tabs": [
+          {
+            "tab_id": "TAB_MARKETPLACE_KNZ",
+            "name_ar": "كنز",
+            "name_en": "KNZ Marketplace",
+            "service": "KNZ",
+            "screens": [
+              "APP_USER_KNZ_HOME",
+              "APP_USER_KNZ_CATEGORIES",
+              "APP_USER_KNZ_SEARCH",
+              "APP_USER_KNZ_LISTING_DETAILS",
+              "APP_USER_KNZ_CREATE_ORDER"
+            ],
+            "sub_tabs": [
+              {
+                "sub_tab_id": "SUBTAB_KNZ_BROWSE",
+                "name_ar": "تصفح",
+                "name_en": "Browse",
+                "screens": ["APP_USER_KNZ_HOME", "APP_USER_KNZ_CATEGORIES"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_KNZ_SEARCH",
+                "name_ar": "بحث",
+                "name_en": "Search",
+                "screens": ["APP_USER_KNZ_SEARCH"]
+              },
+              {
+                "sub_tab_id": "SUBTAB_KNZ_MY_LISTINGS",
+                "name_ar": "قوائمي",
+                "name_en": "My Listings",
+                "screens": ["APP_USER_KNZ_MY_LISTINGS"]
+              }
+            ]
+          },
+          {
+            "tab_id": "TAB_MARKETPLACE_KWD",
+            "name_ar": "كادر",
+            "name_en": "Jobs",
+            "service": "KWD",
+            "screens": [
+              "APP_USER_KWD_SEARCH",
+              "APP_USER_KWD_DETAILS",
+              "APP_USER_KWD_CREATE"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_WALLET",
+        "name_ar": "المحفظة",
+        "name_en": "Wallet",
+        "icon": "wallet",
+        "service": "WLT",
+        "tabs": [
+          {
+            "tab_id": "TAB_WALLET_BALANCE",
+            "name_ar": "الرصيد",
+            "name_en": "Balance",
+            "screens": [
+              "APP_USER_WLT_WALLET",
+              "APP_USER_WLT_BALANCE"
+            ]
+          },
+          {
+            "tab_id": "TAB_WALLET_TRANSACTIONS",
+            "name_ar": "الحركات",
+            "name_en": "Transactions",
+            "screens": [
+              "APP_USER_WLT_TRANSACTIONS"
+            ]
+          },
+          {
+            "tab_id": "TAB_WALLET_PAYMENT_METHODS",
+            "name_ar": "طرق الدفع",
+            "name_en": "Payment Methods",
+            "screens": [
+              "APP_USER_WLT_PAYMENT_METHODS"
+            ]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_PROFILE",
+        "name_ar": "الملف الشخصي",
+        "name_en": "Profile",
+        "icon": "user",
+        "tabs": [
+          {
+            "tab_id": "TAB_PROFILE_INFO",
+            "name_ar": "المعلومات",
+            "name_en": "Information",
+            "screens": [
+              "APP_USER_PROFILE",
+              "APP_USER_ADDRESSES"
+            ]
+          },
+          {
+            "tab_id": "TAB_PROFILE_SETTINGS",
+            "name_ar": "الإعدادات",
+            "name_en": "Settings",
+            "screens": [
+              "APP_USER_SETTINGS",
+              "APP_USER_NOTIFICATION_SETTINGS"
+            ]
+          },
+          {
+            "tab_id": "TAB_PROFILE_SUPPORT",
+            "name_ar": "الدعم",
+            "name_en": "Support",
+            "screens": [
+              "APP_USER_SUPPORT"
+            ]
+          }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "hub_id": "HUB_DASH_ADMIN",
+        "name_ar": "لوحة الإدارة",
+        "name_en": "Admin Dashboard",
+        "icon": "shield",
+        "description_ar": "حوكمة مركزية وإدارة القرارات وSSoT Registry",
+        "description_en": "Central governance, decisions, and SSoT Registry",
+        "rbac_required": ["admin", "platform_admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_ADMIN_OVERVIEW",
+            "name_ar": "نظرة عامة",
+            "name_en": "Overview",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_SERVICES",
+            "name_ar": "الخدمات",
+            "name_en": "Services",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_USERS",
+            "name_ar": "المستخدمون",
+            "name_en": "Users",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_SECURITY",
+            "name_ar": "الأمان",
+            "name_en": "Security",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_SSOT",
+            "name_ar": "SSoT Registry",
+            "name_en": "SSoT Registry",
+            "screens": ["DASH_ADMIN_SSOT_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_DECISIONS",
+            "name_ar": "القرارات وADR",
+            "name_en": "Decisions & ADR",
+            "screens": ["DASH_ADMIN_DECISIONS_*"]
+          },
+          {
+            "tab_id": "TAB_ADMIN_VARS",
+            "name_ar": "VAR Catalog",
+            "name_en": "VAR Catalog",
+            "screens": ["DASH_ADMIN_VARS_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_OPS",
+        "name_ar": "لوحة العمليات",
+        "name_en": "Operations Dashboard",
+        "icon": "operations",
+        "description_ar": "إدارة الإرسال اللحظي والأسطول والمناطق وSLA",
+        "description_en": "Live dispatch, fleet, areas, and SLA management",
+        "rbac_required": ["ops", "ops_manager", "admin"],
+        "services": ["DSH", "AMN", "SND"],
+        "tabs": [
+          {
+            "tab_id": "TAB_OPS_LIVE",
+            "name_ar": "العمليات المباشرة",
+            "name_en": "Live Operations",
+            "screens": ["DASH_OPS_LIVE_*"]
+          },
+          {
+            "tab_id": "TAB_OPS_DSH",
+            "name_ar": "التوصيل",
+            "name_en": "Delivery",
+            "service": "DSH",
+            "screens": [
+              "DASH_OPS_DSH_LIVE_ORDERS",
+              "DASH_OPS_DSH_DISPATCH_ASSIGN",
+              "DASH_OPS_DSH_DISPUTES"
+            ]
+          },
+          {
+            "tab_id": "TAB_OPS_AMN",
+            "name_ar": "أماني",
+            "name_en": "AMN",
+            "service": "AMN",
+            "screens": [
+              "ops.amn.trip_details",
+              "ops.amn.sos_events"
+            ]
+          },
+          {
+            "tab_id": "TAB_OPS_DISPATCH",
+            "name_ar": "الإرسال",
+            "name_en": "Dispatch",
+            "screens": ["DASH_OPS_DISPATCH_*"]
+          },
+          {
+            "tab_id": "TAB_OPS_FLEET",
+            "name_ar": "الأسطول",
+            "name_en": "Fleet",
+            "screens": ["DASH_OPS_FLEET_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_FINANCE",
+        "name_ar": "لوحة المالية",
+        "name_en": "Finance Dashboard",
+        "icon": "dollar",
+        "description_ar": "Ledger موحّد وتسويات ودفعات بنكية",
+        "description_en": "Unified ledger, settlements, and bank payouts",
+        "rbac_required": ["finance", "finance_manager", "admin"],
+        "service": "WLT",
+        "tabs": [
+          {
+            "tab_id": "TAB_FIN_OVERVIEW",
+            "name_ar": "نظرة عامة",
+            "name_en": "Overview",
+            "screens": ["DASH_FIN_*"]
+          },
+          {
+            "tab_id": "TAB_FIN_LEDGER",
+            "name_ar": "دفتر الأستاذ",
+            "name_en": "Ledger",
+            "screens": ["DASH_FIN_*"]
+          },
+          {
+            "tab_id": "TAB_FIN_SETTLEMENTS",
+            "name_ar": "التسويات",
+            "name_en": "Settlements",
+            "screens": ["DASH_FIN_*"]
+          },
+          {
+            "tab_id": "TAB_FIN_WALLET",
+            "name_ar": "المحفظة والحركات",
+            "name_en": "Wallet & Transactions",
+            "screens": ["DASH_FIN_WALLET_*"]
+          },
+          {
+            "tab_id": "TAB_FIN_PRICING",
+            "name_ar": "التسعير والرسوم",
+            "name_en": "Pricing & Fees",
+            "screens": ["DASH_FIN_PRICING_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_SUPPORT",
+        "name_ar": "لوحة الدعم",
+        "name_en": "Support Dashboard",
+        "icon": "headphones",
+        "description_ar": "إدارة التذاكر والمحادثات وقاعدة المعرفة",
+        "description_en": "Ticket management, conversations, and knowledge base",
+        "rbac_required": ["support", "support_manager", "admin"],
+        "services": ["DSH", "AMN", "ARB", "ESF", "MRF"],
+        "tabs": [
+          {
+            "tab_id": "TAB_SUPPORT_INBOX",
+            "name_ar": "صندوق الوارد",
+            "name_en": "Inbox",
+            "screens": ["DASH_SUPPORT_INBOX_*"]
+          },
+          {
+            "tab_id": "TAB_SUPPORT_KNOWLEDGE",
+            "name_ar": "قاعدة المعرفة",
+            "name_en": "Knowledge Base",
+            "screens": ["DASH_SUPPORT_KNOWLEDGE_*"]
+          },
+          {
+            "tab_id": "TAB_SUPPORT_CASES",
+            "name_ar": "الحالات والتصعيد",
+            "name_en": "Cases & Escalations",
+            "screens": ["DASH_SUPPORT_CASES_*"]
+          },
+          {
+            "tab_id": "TAB_SUPPORT_QUALITY",
+            "name_ar": "الجودة",
+            "name_en": "Quality",
+            "screens": ["DASH_SUPPORT_QUALITY_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_MARKETING",
+        "name_ar": "لوحة التسويق",
+        "name_en": "Marketing Dashboard",
+        "icon": "megaphone",
+        "description_ar": "حملات وقنوات وأصول إبداعية وعروض",
+        "description_en": "Campaigns, channels, creative assets, and offers",
+        "rbac_required": ["marketing", "marketing_manager", "admin"],
+        "services": ["KNZ", "DSH"],
+        "tabs": [
+          {
+            "tab_id": "TAB_MKT_CAMPAIGNS",
+            "name_ar": "الحملات",
+            "name_en": "Campaigns",
+            "screens": ["DASH_MKT_CAMPAIGNS_*"]
+          },
+          {
+            "tab_id": "TAB_MKT_CHANNELS",
+            "name_ar": "القنوات",
+            "name_en": "Channels",
+            "screens": ["DASH_MKT_CHANNELS_*"]
+          },
+          {
+            "tab_id": "TAB_MKT_OFFERS",
+            "name_ar": "العروض والقسائم",
+            "name_en": "Offers & Coupons",
+            "screens": ["DASH_MKT_OFFERS_*"]
+          },
+          {
+            "tab_id": "TAB_MKT_ATTRIBUTION",
+            "name_ar": "الانجذاب والمقاييس",
+            "name_en": "Attribution & Metrics",
+            "screens": ["DASH_MKT_ATTRIBUTION_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_HR",
+        "name_ar": "لوحة الموارد البشرية",
+        "name_en": "HR Dashboard",
+        "icon": "users",
+        "description_ar": "إدارة الموظفين والحضور والرواتب والأداء",
+        "description_en": "Employee management, attendance, payroll, and performance",
+        "rbac_required": ["hr", "hr_manager", "admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_HR_DIRECTORY",
+            "name_ar": "الدليل والدرجات",
+            "name_en": "Directory & Grades",
+            "screens": ["DASH_HR_DIRECTORY_*"]
+          },
+          {
+            "tab_id": "TAB_HR_ATTENDANCE",
+            "name_ar": "الحضور",
+            "name_en": "Attendance",
+            "screens": ["DASH_HR_ATTENDANCE_*"]
+          },
+          {
+            "tab_id": "TAB_HR_PAYROLL",
+            "name_ar": "الرواتب والحوافز",
+            "name_en": "Payroll & Incentives",
+            "screens": ["DASH_HR_PAYROLL_*"]
+          },
+          {
+            "tab_id": "TAB_HR_PERFORMANCE",
+            "name_ar": "الأداء والانضباط",
+            "name_en": "Performance & Discipline",
+            "screens": ["DASH_HR_PERFORMANCE_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_OBSERVABILITY",
+        "name_ar": "لوحة المراقبة",
+        "name_en": "Observability Dashboard",
+        "icon": "activity",
+        "description_ar": "صحة النظام وتنبيهات وتتبع وسجلات",
+        "description_en": "System health, alerts, tracing, and logs",
+        "rbac_required": ["ops", "devops", "admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_OBS_HEALTH",
+            "name_ar": "صحة النظام",
+            "name_en": "System Health",
+            "screens": ["DASH_OBS_HEALTH_*"]
+          },
+          {
+            "tab_id": "TAB_OBS_ALERTS",
+            "name_ar": "التنبيهات",
+            "name_en": "Alerts",
+            "screens": ["DASH_OBS_ALERTS_*"]
+          },
+          {
+            "tab_id": "TAB_OBS_TRACES",
+            "name_ar": "التتبع والسجلات",
+            "name_en": "Traces & Logs",
+            "screens": ["DASH_OBS_TRACES_*"]
+          },
+          {
+            "tab_id": "TAB_OBS_CICD",
+            "name_ar": "حوكمة CI/CD",
+            "name_en": "CI/CD Governance",
+            "screens": ["DASH_OBS_CICD_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_SECURITY",
+        "name_ar": "لوحة الأمن",
+        "name_en": "Security Dashboard",
+        "icon": "lock",
+        "description_ar": "RBAC/ABAC وMFA ومفاتيح وأسرار وحماية البيانات",
+        "description_en": "RBAC/ABAC, MFA, keys & secrets, and data protection",
+        "rbac_required": ["security", "security_manager", "admin"],
+        "services": ["WLT", "ESF", "MRF", "ARB"],
+        "tabs": [
+          {
+            "tab_id": "TAB_SEC_IDENTITY",
+            "name_ar": "أمان الهوية",
+            "name_en": "Identity Security",
+            "screens": ["DASH_SEC_IDENTITY_*"]
+          },
+          {
+            "tab_id": "TAB_SEC_DATA",
+            "name_ar": "حماية البيانات",
+            "name_en": "Data Protection",
+            "screens": ["DASH_SEC_DATA_*"]
+          },
+          {
+            "tab_id": "TAB_SEC_AUDIT",
+            "name_ar": "التدقيق الأمني",
+            "name_en": "Security Audit",
+            "screens": ["DASH_SEC_AUDIT_*"]
+          },
+          {
+            "tab_id": "TAB_SEC_COMPLIANCE",
+            "name_ar": "الامتثال",
+            "name_en": "Compliance",
+            "screens": ["DASH_SEC_COMPLIANCE_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_DATA",
+        "name_ar": "لوحة البيانات والتحليلات",
+        "name_en": "Data & Analytics Dashboard",
+        "icon": "bar-chart",
+        "description_ar": "كيانات ومستودعات واستعلامات وتقارير وذكاء الأعمال",
+        "description_en": "Entities, warehouses, queries, reports, and business intelligence",
+        "rbac_required": ["analyst", "data_engineer", "admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_DATA_ENTITIES",
+            "name_ar": "الكيانات",
+            "name_en": "Entities",
+            "screens": ["DASH_DATA_ENTITIES_*"]
+          },
+          {
+            "tab_id": "TAB_DATA_WAREHOUSES",
+            "name_ar": "المستودعات",
+            "name_en": "Warehouses",
+            "screens": ["DASH_DATA_WAREHOUSES_*"]
+          },
+          {
+            "tab_id": "TAB_DATA_QUERIES",
+            "name_ar": "الاستعلامات والتقارير",
+            "name_en": "Queries & Reports",
+            "screens": ["DASH_DATA_QUERIES_*"]
+          },
+          {
+            "tab_id": "TAB_DATA_BI",
+            "name_ar": "ذكاء الأعمال",
+            "name_en": "Business Intelligence",
+            "screens": ["DASH_BI_*"]
+          },
+          {
+            "tab_id": "TAB_DATA_GOVERNANCE",
+            "name_ar": "حوكمة البيانات",
+            "name_en": "Data Governance",
+            "screens": ["DASH_DATA_GOVERNANCE_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_DEVELOPER",
+        "name_ar": "لوحة المطورين",
+        "name_en": "Developer Dashboard",
+        "icon": "code",
+        "description_ar": "مواصفات OpenAPI ومفاتيح API وبيئات اختبار",
+        "description_en": "OpenAPI specs, API keys, and test environments",
+        "rbac_required": ["developer", "api_manager", "admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_DEV_API_SPECS",
+            "name_ar": "مواصفات API",
+            "name_en": "API Specs",
+            "screens": ["DASH_DEV_API_SPECS_*"]
+          },
+          {
+            "tab_id": "TAB_DEV_API_ACCESS",
+            "name_ar": "وصول API",
+            "name_en": "API Access",
+            "screens": ["DASH_DEV_API_ACCESS_*"]
+          },
+          {
+            "tab_id": "TAB_DEV_TEST_ENV",
+            "name_ar": "بيئات الاختبار",
+            "name_en": "Test Environments",
+            "screens": ["DASH_DEV_TEST_ENV_*"]
+          },
+          {
+            "tab_id": "TAB_DEV_CONSUMPTION",
+            "name_ar": "الاستهلاك",
+            "name_en": "Consumption",
+            "screens": ["DASH_DEV_CONSUMPTION_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_FLEET",
+        "name_ar": "لوحة إدارة الأسطول",
+        "name_en": "Fleet Dashboard",
+        "icon": "truck",
+        "description_ar": "إدارة الكباتن والتتبع والأداء والمناوبات",
+        "description_en": "Captain management, tracking, performance, and shifts",
+        "rbac_required": ["fleet", "fleet_manager", "admin"],
+        "services": ["AMN", "DSH"],
+        "tabs": [
+          {
+            "tab_id": "TAB_FLEET_CAPTAINS",
+            "name_ar": "دليل الكباتن",
+            "name_en": "Captains Directory",
+            "screens": ["DASH_FLEET_CAPTAINS_*"]
+          },
+          {
+            "tab_id": "TAB_FLEET_AVAILABILITY",
+            "name_ar": "التوفر والمناوبات",
+            "name_en": "Availability & Shifts",
+            "screens": ["DASH_FLEET_AVAILABILITY_*"]
+          },
+          {
+            "tab_id": "TAB_FLEET_RATINGS",
+            "name_ar": "التقييمات والمخالفات",
+            "name_en": "Ratings & Infractions",
+            "screens": ["DASH_FLEET_RATINGS_*"]
+          },
+          {
+            "tab_id": "TAB_FLEET_DEVICES",
+            "name_ar": "الأجهزة والإصدارات",
+            "name_en": "Devices & Versions",
+            "screens": ["DASH_FLEET_DEVICES_*"]
+          },
+          {
+            "tab_id": "TAB_FLEET_PERFORMANCE",
+            "name_ar": "مقاييس الأداء",
+            "name_en": "Performance Metrics",
+            "screens": ["DASH_FLEET_PERFORMANCE_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_PARTNER",
+        "name_ar": "بوابة الشريك",
+        "name_en": "Partner Portal",
+        "icon": "handshake",
+        "description_ar": "لوحة ويب للشركاء/المتاجر لإدارة المتجر والطلبات",
+        "description_en": "Web portal for partners/stores to manage store and orders",
+        "rbac_required": ["partner", "partner_manager", "admin"],
+        "services": ["DSH", "ARB"],
+        "tabs": [
+          {
+            "tab_id": "TAB_PARTNER_OVERVIEW",
+            "name_ar": "نظرة عامة",
+            "name_en": "Overview",
+            "screens": ["DASH_PARTNER_OVERVIEW_*"]
+          },
+          {
+            "tab_id": "TAB_PARTNER_STORE",
+            "name_ar": "ملف المتجر",
+            "name_en": "Store Profile",
+            "screens": ["DASH_PARTNER_STORE_*"]
+          },
+          {
+            "tab_id": "TAB_PARTNER_ORDERS",
+            "name_ar": "الطلبات",
+            "name_en": "Orders",
+            "screens": ["DASH_PARTNER_ORDERS_*"]
+          },
+          {
+            "tab_id": "TAB_PARTNER_SETTLEMENTS",
+            "name_ar": "التسويات",
+            "name_en": "Settlements",
+            "screens": ["DASH_PARTNER_SETTLEMENTS_*"]
+          },
+          {
+            "tab_id": "TAB_PARTNER_MARKETING",
+            "name_ar": "التسويق والعروض",
+            "name_en": "Marketing & Offers",
+            "screens": ["DASH_PARTNER_MARKETING_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_SSOT",
+        "name_ar": "لوحة SSoT Viewer",
+        "name_en": "SSOT Viewer Dashboard",
+        "icon": "database",
+        "description_ar": "عرض ومراجعة SSoT Registry والقرارات والقطع الأثرية",
+        "description_en": "View and review SSoT Registry, decisions, and artifacts",
+        "rbac_required": ["viewer", "analyst", "admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_SSOT_REGISTRY",
+            "name_ar": "SSoT Registry",
+            "name_en": "SSoT Registry",
+            "screens": ["DASH_SSOT_REGISTRY_*"]
+          },
+          {
+            "tab_id": "TAB_SSOT_DECISIONS",
+            "name_ar": "القرارات وADR",
+            "name_en": "Decisions & ADR",
+            "screens": ["DASH_SSOT_DECISIONS_*"]
+          },
+          {
+            "tab_id": "TAB_SSOT_ARTIFACTS",
+            "name_ar": "قائمة القطع الأثرية",
+            "name_en": "Artifacts Manifest",
+            "screens": ["DASH_SSOT_ARTIFACTS_*"]
+          },
+          {
+            "tab_id": "TAB_SSOT_CHAT",
+            "name_ar": "سجل المحادثات",
+            "name_en": "Chat Registry",
+            "screens": ["DASH_SSOT_CHAT_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_SERVICES",
+        "name_ar": "لوحات الخدمات",
+        "name_en": "Service Consoles",
+        "icon": "grid",
+        "description_ar": "لوحات تحكم موحّدة لجميع الخدمات (DSH, KNZ, AMN, KWD, SND, MRF, ESF, ARB, WLT)",
+        "description_en": "Unified service consoles for all services (DSH, KNZ, AMN, KWD, SND, MRF, ESF, ARB, WLT)",
+        "rbac_required": ["service_admin", "admin"],
+        "services": ["DSH", "KNZ", "AMN", "KWD", "SND", "MRF", "ESF", "ARB", "WLT"],
+        "tabs": [
+          {
+            "tab_id": "TAB_SERVICES_DSH",
+            "name_ar": "DSH - التسوّق والتوصيل",
+            "name_en": "DSH - Shopping & Delivery",
+            "service": "DSH",
+            "screens": ["DASH_SRV_DSH_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_KNZ",
+            "name_ar": "KNZ - السوق",
+            "name_en": "KNZ - Marketplace",
+            "service": "KNZ",
+            "screens": ["DASH_SRV_KNZ_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_AMN",
+            "name_ar": "AMN - تاكسي آمن",
+            "name_en": "AMN - Safe Taxi",
+            "service": "AMN",
+            "screens": ["DASH_SRV_AMN_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_KWD",
+            "name_ar": "KWD - كوادر",
+            "name_en": "KWD - Jobs",
+            "service": "KWD",
+            "screens": ["DASH_SRV_KWD_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_SND",
+            "name_ar": "SND - سند",
+            "name_en": "SND - On-demand",
+            "service": "SND",
+            "screens": ["DASH_SRV_SND_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_MRF",
+            "name_ar": "MRF - مفقودات",
+            "name_en": "MRF - Lost & Found",
+            "service": "MRF",
+            "screens": ["DASH_SRV_MRF_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_ESF",
+            "name_ar": "ESF - اسعِفني",
+            "name_en": "ESF - Blood Donation",
+            "service": "ESF",
+            "screens": ["DASH_SRV_ESF_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_ARB",
+            "name_ar": "ARB - العربون",
+            "name_en": "ARB - Escrow",
+            "service": "ARB",
+            "screens": ["DASH_SRV_ARB_*"]
+          },
+          {
+            "tab_id": "TAB_SERVICES_WLT",
+            "name_ar": "WLT - المحفظة",
+            "name_en": "WLT - Wallet",
+            "service": "WLT",
+            "screens": ["DASH_SRV_WLT_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_PLATFORM",
+        "name_ar": "لوحة إدارة المنصة",
+        "name_en": "Platform Management Dashboard",
+        "icon": "settings",
+        "description_ar": "إدارة الويب والاتصالات والتكاملات والبنية والجودة",
+        "description_en": "Web, communications, integrations, infrastructure, and quality management",
+        "rbac_required": ["platform_admin", "admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_PLATFORM_WEB",
+            "name_ar": "الويب والمحتوى",
+            "name_en": "Web & Content",
+            "screens": ["DASH_PLATFORM_WEB_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_COMMS",
+            "name_ar": "القنوات والاتصالات",
+            "name_en": "Channels & Communications",
+            "screens": ["DASH_PLATFORM_COMMS_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_INTG",
+            "name_ar": "المزوّدات والتكاملات",
+            "name_en": "Providers & Integrations",
+            "screens": ["DASH_PLATFORM_INTG_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_IAM",
+            "name_ar": "الهوية المؤسسية",
+            "name_en": "Identity & Access",
+            "screens": ["DASH_PLATFORM_IAM_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_INFRA",
+            "name_ar": "البنية والإصدارات",
+            "name_en": "Infrastructure & Releases",
+            "screens": ["DASH_PLATFORM_INFRA_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_QA",
+            "name_ar": "الجودة والحواجز",
+            "name_en": "Quality & Gates",
+            "screens": ["DASH_PLATFORM_QA_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_RISK",
+            "name_ar": "المخاطر والنزاعات",
+            "name_en": "Risk & Disputes",
+            "screens": ["DASH_PLATFORM_RISK_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_LEGAL",
+            "name_ar": "القانونية والضرائب",
+            "name_en": "Legal & Tax",
+            "screens": ["DASH_PLATFORM_LEGAL_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_CATALOGS",
+            "name_ar": "القوائم المرجعية",
+            "name_en": "Reference Catalogs",
+            "screens": ["DASH_PLATFORM_CATALOGS_*"]
+          }
+        ]
+      }
+    ]
+  },
+  "navigation_rules": {
+    "max_depth": 4,
+    "breadcrumbs_enabled": true,
+    "back_button_enabled": true
+  }
+}
+

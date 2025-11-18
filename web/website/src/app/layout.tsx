@@ -2,29 +2,35 @@ import { defaultLocale } from '../i18n/request';
 import './globals.css';
 
 export const metadata = {
-  title: 'BThwani Platform',
-  description: 'BThwani Platform - Marketing Website',
-  keywords: 'BThwani, delivery, shopping, marketplace, Yemen',
+  title: 'BThwani Platform - Digital Services Platform',
+  description:
+    'BThwani Platform - Comprehensive digital services platform for delivery, shopping, marketplace, and more in Yemen',
+  keywords: ['BThwani', 'خدمات', 'Yemen', 'منصة', 'delivery', 'shopping', 'marketplace'],
+  authors: [{ name: 'BThwani Team' }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang={defaultLocale} dir={defaultLocale === 'ar' ? 'rtl' : 'ltr'}>
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={metadata.description} />
-        <meta name="keywords" content={metadata.keywords} />
-        <link rel="icon" href="/favicon.ico" />
-      </head>
-      <body>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
-

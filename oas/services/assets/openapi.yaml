@@ -1,0 +1,290 @@
+openapi: 3.0.3
+info:
+  title: BThwani — ASSETS Service API
+  version: '2025-01-XX'
+  description: 'Fixed Assets Management Service API.
+
+    Hosts:
+
+    - api.bthwani.com -- ASSETS API (consumed by dashboards).
+
+    - admin.bthwani.com -- admin dashboard (DASH-FIN, DASH-HR).'
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+servers:
+  - url: https://api-dev.bthwani.com
+  - url: https://api-stage.bthwani.com
+  - url: https://api.bthwani.com
+x-host-policy:
+  https://api.bthwani.com:
+    scope: SRV-ASSETS v1.0 API
+    allowedOrigins:
+      - https://admin.bthwani.com
+    notes:
+      - JWT bearerAuth required; Idempotency-Key mandatory for writes.
+tags:
+  - name: DASH-FIN
+  - name: DASH-HR
+  - name: SYSTEM
+paths:
+  /api/assets/assets:
+    post:
+      operationId: assets_create_asset
+      summary: Create asset
+      description: Create a new fixed asset
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAssetRequest'
+      responses:
+        '201':
+          description: Asset created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: assets_list_assets
+      summary: List assets
+      description: List all fixed assets
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Assets list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Asset'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_assets
+      x-entity-code: ASSETS
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: admin
+  /api/assets/assets/{id}:
+    get:
+      operationId: assets_get_asset
+      summary: Get asset by ID
+      description: Get asset details by ID
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Asset found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '404':
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /api/assets/depreciation/calculate:
+    post:
+      operationId: assets_calculate_depreciation
+      summary: Calculate depreciation
+      description: Calculate depreciation for assets
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                asset_id:
+                  type: string
+                period:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: Depreciation calculated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepreciationEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: calculate_depreciation
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+components:
+  schemas:
+    CreateAssetRequest:
+      type: object
+      required:
+        - asset_code
+        - name
+        - category
+        - purchase_date
+        - purchase_cost
+        - useful_life_months
+      properties:
+        asset_code:
+          type: string
+          description: Unique asset code
+        name:
+          type: string
+          description: Asset name
+        category:
+          type: string
+          description: Asset category
+        purchase_date:
+          type: string
+          format: date
+          description: Purchase date
+        purchase_cost:
+          type: number
+          format: double
+          description: Purchase cost
+        useful_life_months:
+          type: integer
+          description: Useful life in months
+        residual_value:
+          type: number
+          format: double
+          description: Residual value
+        ledger_account_cost_id:
+          type: string
+          description: Ledger account for cost
+        ledger_account_depr_id:
+          type: string
+          description: Ledger account for depreciation
+        description:
+          type: string
+          description: Asset description
+    Asset:
+      type: object
+      properties:
+        id:
+          type: string
+        asset_code:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        purchase_date:
+          type: string
+          format: date
+        purchase_cost:
+          type: number
+          format: double
+        useful_life_months:
+          type: integer
+        residual_value:
+          type: number
+          format: double
+        ledger_account_cost_id:
+          type: string
+        ledger_account_depr_id:
+          type: string
+        description:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    DepreciationEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        asset_id:
+          type: string
+        period:
+          type: string
+          format: date
+        amount:
+          type: number
+          format: double
+        journal_entry_id:
+          type: string
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        traceId:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+

@@ -1,4 +1,4 @@
-import { Module, Global } from '@nestjs/common';
+import { Module, Global, forwardRef } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR, APP_GUARD } from '@nestjs/core';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
@@ -11,6 +11,7 @@ import { HealthController } from './controllers/health.controller';
 import { MetricsController } from './controllers/metrics.controller';
 import { IdempotencyGuard } from './guards/idempotency.guard';
 import { RbacGuard } from './guards/rbac.guard';
+import { AbacGuard } from './guards/abac.guard';
 import { StepUpGuard } from './guards/step-up.guard';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { RateLimitGuard } from './guards/rate-limit.guard';
@@ -22,6 +23,7 @@ import { LoggingInterceptor } from './interceptors/logging.interceptor';
 import { TransformInterceptor } from './interceptors/transform.interceptor';
 import { TraceInterceptor } from './interceptors/trace.interceptor';
 import { MetricsService } from './services/metrics.service';
+import { PartnerModule } from '../modules/partner/partner.module';
 @Global()
 @Module({
   imports: [
@@ -29,6 +31,7 @@ import { MetricsService } from './services/metrics.service';
       isGlobal: true,
     }),
     PassportModule,
+    forwardRef(() => PartnerModule),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => {
@@ -83,6 +86,10 @@ import { MetricsService } from './services/metrics.service';
     {
       provide: APP_GUARD,
       useClass: RbacGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AbacGuard,
     },
     {
       provide: APP_GUARD,

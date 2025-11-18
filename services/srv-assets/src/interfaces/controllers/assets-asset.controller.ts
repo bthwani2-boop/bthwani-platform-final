@@ -38,9 +38,15 @@ export class AssetsAssetController {
     asset.purchase_cost = dto.purchase_cost;
     asset.useful_life_months = dto.useful_life_months;
     asset.residual_value = dto.residual_value || 0;
-    asset.ledger_account_cost_id = dto.ledger_account_cost_id;
-    asset.ledger_account_depr_id = dto.ledger_account_depr_id;
-    asset.description = dto.description;
+    if (dto.ledger_account_cost_id !== undefined) {
+      asset.ledger_account_cost_id = dto.ledger_account_cost_id;
+    }
+    if (dto.ledger_account_depr_id !== undefined) {
+      asset.ledger_account_depr_id = dto.ledger_account_depr_id;
+    }
+    if (dto.description !== undefined) {
+      asset.description = dto.description;
+    }
 
     this.em.persist(asset);
     await this.em.flush();

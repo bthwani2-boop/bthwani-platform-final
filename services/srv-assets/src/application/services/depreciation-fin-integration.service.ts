@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { DepreciationEngine } from './depreciation-engine.service';
-import { PostingEngine } from '../../../srv-fin/src/application/services/posting-engine.service';
-import { JournalEntrySource } from '../../../srv-fin/src/domain';
+import { PostingEngine } from '../../../../srv-fin/src/application/services/posting-engine.service';
+import { JournalEntrySource } from '../../../../srv-fin/src/domain';
 import { AssetRepository } from '../../infrastructure/repositories/asset.repository';
 import { DepreciationEntryRepository } from '../../infrastructure/repositories/depreciation-entry.repository';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';

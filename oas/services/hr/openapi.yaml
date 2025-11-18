@@ -1,0 +1,613 @@
+openapi: 3.0.3
+info:
+  title: BThwani — HR Service API
+  version: '2025-01-XX'
+  description: 'Human Resources Management System (HRMS) API.
+
+    Hosts:
+
+    - api.bthwani.com -- HR API (consumed by dashboards).
+
+    - admin.bthwani.com -- admin dashboard (DASH-HR).'
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+servers:
+  - url: https://api-dev.bthwani.com
+  - url: https://api-stage.bthwani.com
+  - url: https://api.bthwani.com
+x-host-policy:
+  https://api.bthwani.com:
+    scope: SRV-HR v1.0 API
+    allowedOrigins:
+      - https://admin.bthwani.com
+    notes:
+      - JWT bearerAuth required; Idempotency-Key mandatory for writes.
+      - Privacy export masking enforced for sensitive data.
+tags:
+  - name: DASH-HR
+  - name: SYSTEM
+paths:
+  /api/hr/employees:
+    post:
+      operationId: hr_create_employee
+      summary: Create employee
+      description: Create a new employee record
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEmployeeRequest'
+      responses:
+        '201':
+          description: Employee created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_employee
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: hr_list_employees
+      summary: List employees
+      description: List all employees
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Employees list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_employees
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+  /api/hr/employees/{id}:
+    get:
+      operationId: hr_get_employee
+      summary: Get employee by ID
+      description: Get employee details by ID
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Employee found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          description: Employee not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_employee
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/hr/attendance/record:
+    post:
+      operationId: hr_record_attendance
+      summary: Record attendance
+      description: Record employee attendance
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecordAttendanceRequest'
+      responses:
+        '201':
+          description: Attendance recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRecord'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: record_attendance
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/attendance/summary/{employeeId}:
+    get:
+      operationId: hr_get_attendance_summary
+      summary: Get attendance summary
+      description: Get attendance summary for employee
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: employeeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: start_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Attendance summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceSummary'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_attendance_summary
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/hr/leaves/request:
+    post:
+      operationId: hr_create_leave_request
+      summary: Create leave request
+      description: Create a new leave request
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLeaveRequest'
+      responses:
+        '201':
+          description: Leave request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_leave_request
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/leaves/request/{id}/approve:
+    post:
+      operationId: hr_approve_leave_request
+      summary: Approve leave request
+      description: Approve a leave request
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Leave request approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_leave_request
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/calculate:
+    post:
+      operationId: hr_calculate_payroll
+      summary: Calculate payroll
+      description: Calculate payroll for employees
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                period:
+                  type: string
+                  format: date
+                employee_ids:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Payroll calculated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: calculate_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/{id}/approve:
+    post:
+      operationId: hr_approve_payroll
+      summary: Approve payroll
+      description: Approve a payroll run
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Payroll approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/{id}/lock:
+    post:
+      operationId: hr_lock_payroll
+      summary: Lock payroll
+      description: Lock a payroll run
+      tags:
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Payroll locked successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: lock_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+components:
+  schemas:
+    CreateEmployeeRequest:
+      type: object
+      required:
+        - emp_code
+        - full_name
+        - role
+        - department
+      properties:
+        emp_code:
+          type: string
+          description: Employee code
+        full_name:
+          type: string
+          description: Full name (English)
+        full_name_ar:
+          type: string
+          description: Full name (Arabic)
+        role:
+          type: string
+          description: Employee role
+        department:
+          type: string
+          description: Department
+        status:
+          type: string
+          enum: [active, inactive, terminated]
+          default: active
+        party_id:
+          type: string
+          description: Financial party ID
+        contact_info:
+          type: object
+          description: Contact information
+    Employee:
+      type: object
+      properties:
+        id:
+          type: string
+        emp_code:
+          type: string
+        full_name:
+          type: string
+        full_name_ar:
+          type: string
+        role:
+          type: string
+        department:
+          type: string
+        status:
+          type: string
+        party_id:
+          type: string
+        contact_info:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    RecordAttendanceRequest:
+      type: object
+      required:
+        - employee_id
+        - date
+        - check_in
+      properties:
+        employee_id:
+          type: string
+        date:
+          type: string
+          format: date
+        check_in:
+          type: string
+          format: date-time
+        check_out:
+          type: string
+          format: date-time
+        source:
+          type: string
+          enum: [biometric, manual, import]
+    AttendanceRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        employee_id:
+          type: string
+        date:
+          type: string
+          format: date
+        check_in:
+          type: string
+          format: date-time
+        check_out:
+          type: string
+          format: date-time
+        hours_worked:
+          type: number
+          format: double
+        source:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    AttendanceSummary:
+      type: object
+      properties:
+        employee_id:
+          type: string
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        total_hours:
+          type: number
+          format: double
+        total_days:
+          type: integer
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceRecord'
+    CreateLeaveRequest:
+      type: object
+      required:
+        - employee_id
+        - leave_type
+        - start_date
+        - end_date
+      properties:
+        employee_id:
+          type: string
+        leave_type:
+          type: string
+          enum: [annual, sick, personal, unpaid]
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        reason:
+          type: string
+    LeaveRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        employee_id:
+          type: string
+        leave_type:
+          type: string
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    PayrollRun:
+      type: object
+      properties:
+        id:
+          type: string
+        period:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [draft, calculated, approved, locked, posted]
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PayrollItem'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    PayrollItem:
+      type: object
+      properties:
+        id:
+          type: string
+        employee_id:
+          type: string
+        gross_salary:
+          type: number
+          format: double
+        deductions:
+          type: number
+          format: double
+        net_salary:
+          type: number
+          format: double
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        traceId:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+

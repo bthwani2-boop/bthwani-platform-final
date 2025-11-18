@@ -46,12 +46,20 @@ export class LedgerAccountService {
     const account = new LedgerAccountEntity();
     account.code = input.code;
     account.name_ar = input.name_ar;
-    account.name_en = input.name_en;
+    if (input.name_en !== undefined) {
+      account.name_en = input.name_en;
+    }
     account.type = input.type;
-    account.parent_id = input.parent_id;
+    if (input.parent_id !== undefined) {
+      account.parent_id = input.parent_id;
+    }
     account.is_postable = input.is_postable ?? true;
-    account.dimension_tags = input.dimension_tags;
-    account.description = input.description;
+    if (input.dimension_tags !== undefined) {
+      account.dimension_tags = input.dimension_tags;
+    }
+    if (input.description !== undefined) {
+      account.description = input.description;
+    }
 
     this.em.persist(account);
     await this.em.flush();
@@ -76,7 +84,7 @@ export class LedgerAccountService {
   }
 
   async findAll(): Promise<LedgerAccountEntity[]> {
-    return this.ledgerAccountRepo.findAll();
+    return this.ledgerAccountRepo.find({ is_active: true });
   }
 
   async findTree(): Promise<LedgerAccountEntity[]> {

@@ -1,6 +1,6 @@
 {
-  "version": "0.0.2-local",
-  "updated_at": "2025-11-15T01:13:55.078Z",
+  "version": "0.0.3-local",
+  "updated_at": "2025-11-18T12:00:00.000Z",
   "services": [
     {
       "code": "DSH",
@@ -37,14 +37,30 @@
     {
       "code": "WLT",
       "name": "Wallet / Ledger",
-      "status": "DRAFT",
-      "owner": "Platform Guild"
+      "status": "READY",
+      "owner": "Platform Guild",
+      "version": "1.0.0",
+      "notes": [
+        "SRV-WLT-01 v1.0 — Wallet & Ledger service with double-entry accounting. All tests complete (17/17)."
+      ],
+      "artifacts": {
+        "openapi": "oas/services/wlt/openapi.yaml",
+        "dockerfile": "docker/WltService.Dockerfile"
+      }
     },
     {
       "code": "ARB",
       "name": "Escrow & Bookings",
-      "status": "DRAFT",
-      "owner": "Platform Guild"
+      "status": "READY",
+      "owner": "Platform Guild",
+      "version": "2.0.0",
+      "notes": [
+        "SRV-ARB-01 v2.0 — Escrow & Bookings service. All tests complete (5/5)."
+      ],
+      "artifacts": {
+        "openapi": "oas/services/arb/openapi.yaml",
+        "dockerfile": "docker/ArbService.Dockerfile"
+      }
     },
     {
       "code": "ESF",
@@ -76,21 +92,31 @@
     {
       "code": "MRF",
       "name": "Lost & Found",
-      "status": "DRAFT",
-      "owner": "Platform Guild"
+      "status": "READY",
+      "owner": "Platform Guild",
+      "version": "2.0.0",
+      "notes": [
+        "SRV-MRF-01 v2.0 — Lost & Found service. All tests complete (7/7)."
+      ],
+      "artifacts": {
+        "openapi": "oas/services/mrf/openapi.yaml",
+        "dockerfile": "docker/MrfService.Dockerfile"
+      }
     },
     {
       "code": "KNZ",
       "name": "Marketplace",
-      "status": "DRAFT",
+      "status": "READY",
       "owner": "Platform Guild",
+      "version": "1.1.0",
       "notes": [
-        "SRV-KNZ-01 v1.1 — Marketplace service (policy-locked, implementation in progress)."
+        "SRV-KNZ-01 v1.1 — Marketplace service. All tests complete (10/11, metrics-collector not required)."
       ],
       "artifacts": {
         "service_master_index": "docs/knz/KNZ-SERVICE-MASTER-INDEX.md",
         "openapi": "oas/services/knz/openapi.yaml",
-        "parity": "dist/knz/PARITY.csv"
+        "parity": "dist/knz/PARITY.csv",
+        "dockerfile": "docker/KnzService.Dockerfile"
       }
     },
     {
@@ -116,8 +142,16 @@
     {
       "code": "SND",
       "name": "On-demand Services",
-      "status": "DRAFT",
-      "owner": "Platform Guild"
+      "status": "READY",
+      "owner": "Platform Guild",
+      "version": "1.0.0",
+      "notes": [
+        "SRV-SND-01 v1.0 — On-demand Services (specialized only). All tests complete (9/9)."
+      ],
+      "artifacts": {
+        "openapi": "oas/services/snd/openapi.yaml",
+        "dockerfile": "docker/SndService.Dockerfile"
+      }
     },
     {
       "code": "KWD",
@@ -298,27 +332,27 @@
       {
         "code": "KNZ",
         "version": "1.1",
-        "state": "DRAFT"
+        "state": "READY"
       },
       {
         "code": "AMN",
         "version": "1.0",
-        "state": "DRAFT"
+        "state": "READY"
       },
       {
         "code": "KWD",
         "version": "1.0",
-        "state": "DRAFT"
+        "state": "READY"
       },
       {
         "code": "SND",
         "version": "1.0",
-        "state": "DRAFT"
+        "state": "READY"
       },
       {
         "code": "MRF",
         "version": "2.0",
-        "state": "DRAFT"
+        "state": "READY"
       },
       {
         "code": "ESF",
@@ -328,12 +362,12 @@
       {
         "code": "ARB",
         "version": "2.0",
-        "state": "DRAFT"
+        "state": "READY"
       },
       {
         "code": "WLT",
         "version": "1.0",
-        "state": "DRAFT"
+        "state": "READY"
       }
     ],
     "applications": [

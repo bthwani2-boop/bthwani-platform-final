@@ -31,7 +31,7 @@ export class AssetsDepreciationController {
 
     const entries = await this.depreciationEngine.calculateDepreciation({
       period: dto.period,
-      assetIds: dto.asset_ids,
+      assetIds: dto.asset_ids || undefined,
     });
 
     // Post to FIN ledger after calculation

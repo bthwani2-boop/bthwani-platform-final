@@ -48,11 +48,21 @@ export class PartyService {
     const party = new PartyEntity();
     party.type = input.type;
     party.name = input.name;
-    party.name_ar = input.name_ar;
-    party.external_ref = input.external_ref;
-    party.default_ledger_account_id = input.default_ledger_account_id;
-    party.contact_info = input.contact_info;
-    party.bank_details = input.bank_details;
+    if (input.name_ar !== undefined) {
+      party.name_ar = input.name_ar;
+    }
+    if (input.external_ref !== undefined) {
+      party.external_ref = input.external_ref;
+    }
+    if (input.default_ledger_account_id !== undefined) {
+      party.default_ledger_account_id = input.default_ledger_account_id;
+    }
+    if (input.contact_info !== undefined) {
+      party.contact_info = input.contact_info;
+    }
+    if (input.bank_details !== undefined) {
+      party.bank_details = input.bank_details;
+    }
 
     this.em.persist(party);
     await this.em.flush();

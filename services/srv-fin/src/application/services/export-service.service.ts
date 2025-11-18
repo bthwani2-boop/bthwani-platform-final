@@ -1,11 +1,11 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
-import { PayrollItemEntity } from '../../../srv-hr/src/infrastructure/entities/payroll-item.entity';
-import { PayrollRunEntity } from '../../../srv-hr/src/infrastructure/entities/payroll-run.entity';
-import { EmployeeEntity } from '../../../srv-hr/src/infrastructure/entities/employee.entity';
+import { PayrollItemEntity } from '../../../../srv-hr/src/infrastructure/entities/payroll-item.entity';
+import { PayrollRunEntity } from '../../../../srv-hr/src/infrastructure/entities/payroll-run.entity';
+import { EmployeeEntity } from '../../../../srv-hr/src/infrastructure/entities/employee.entity';
 import { PartyEntity } from '../../infrastructure/entities/party.entity';
-import { HR_CONFIG } from '../../../srv-hr/src/config';
+import { HR_CONFIG } from '../../../../srv-hr/src/config';
 
 export enum ExportType {
   PAYROLL = 'payroll',
@@ -45,10 +45,9 @@ export class ExportService {
   async exportPayroll(
     input: ExportPayrollInput,
   ): Promise<{ filename: string; data: string; format: 'csv' | 'excel' }> {
-    const payrollRun = await this.payrollRunRepo.findOne(
-      { id: input.payrollRunId },
-      { populate: ['items'] },
-    );
+    const payrollRun = await this.payrollRunRepo.findOne({
+      id: input.payrollRunId,
+    });
 
     if (!payrollRun) {
       throw new BadRequestException(

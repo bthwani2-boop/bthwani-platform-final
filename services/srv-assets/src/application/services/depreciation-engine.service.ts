@@ -33,10 +33,10 @@ export class DepreciationEngine {
     // Get assets
     let assets: AssetEntity[];
     if (input.assetIds && input.assetIds.length > 0) {
-      assets = await Promise.all(
+      const foundAssets = await Promise.all(
         input.assetIds.map((id) => this.assetRepo.findOne({ id })),
       );
-      assets = assets.filter((a) => a !== null) as AssetEntity[];
+      assets = foundAssets.filter((a) => a !== null) as AssetEntity[];
     } else {
       assets = await this.assetRepo.find({ status: AssetStatus.ACTIVE });
     }
@@ -45,10 +45,10 @@ export class DepreciationEngine {
 
     for (const asset of assets) {
       // Check if depreciation already calculated for this period
-      const existing = await this.depreciationRepo.findByAssetAndPeriod(
-        asset.id,
-        input.period,
-      );
+      const existing = await this.depreciationRepo.findOne({
+        asset_id: asset.id,
+        period: input.period,
+      });
       if (existing) {
         continue; // Skip if already calculated
       }
@@ -60,11 +60,11 @@ export class DepreciationEngine {
       );
 
       // Check if asset is fully depreciated
-      const existingEntries = await this.depreciationRepo.findByAssetId(
-        asset.id,
-      );
+      const existingEntries = await this.depreciationRepo.find({
+        asset_id: asset.id,
+      });
       const totalDepreciated = existingEntries.reduce(
-        (sum, e) => sum + Number(e.amount),
+        (sum: number, e: DepreciationEntryEntity) => sum + Number(e.amount),
         0,
       );
 
@@ -96,7 +96,7 @@ export class DepreciationEngine {
   async getDepreciationSchedule(
     assetId: string,
   ): Promise<DepreciationEntryEntity[]> {
-    return this.depreciationRepo.findByAssetId(assetId);
+    return this.depreciationRepo.find({ asset_id: assetId });
   }
 }
 

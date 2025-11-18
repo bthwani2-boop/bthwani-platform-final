@@ -1,0 +1,100 @@
+name: Deploy Dashboards
+
+on:
+  push:
+    branches:
+      - main
+      - production
+    paths:
+      - 'web/dashboards/**'
+      - 'dashboards/_lofi/optionC/**'
+      - 'IA_MAP.json'
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18'
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}/dashboards
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: web/dashboards/package-lock.json
+
+      - name: Install dependencies
+        working-directory: web/dashboards
+        run: npm ci
+
+      - name: Type check
+        working-directory: web/dashboards
+        run: npm run type-check
+
+      - name: Lint
+        working-directory: web/dashboards
+        run: npm run lint
+
+      - name: Run tests
+        working-directory: web/dashboards
+        run: npm test -- --coverage
+
+      - name: Build
+        working-directory: web/dashboards
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_API_VERSION: ${{ secrets.NEXT_PUBLIC_API_VERSION }}
+        run: npm run build
+
+      - name: Build Docker image
+        run: |
+          docker build -t ${{ env.IMAGE_NAME }}:latest -t ${{ env.IMAGE_NAME }}:${{ github.sha }} -f web/dashboards/Dockerfile .
+
+      - name: Login to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker image
+        run: |
+          docker push ${{ env.IMAGE_NAME }}:latest
+          docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+  deploy-staging:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: staging
+      url: https://dashboards-stage.bthwani.com
+
+    steps:
+      - name: Deploy to Staging
+        run: |
+          echo "Deploying to staging..."
+          # Add your staging deployment commands here
+
+  deploy-production:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/production'
+    environment:
+      name: production
+      url: https://dashboards.bthwani.com
+
+    steps:
+      - name: Deploy to Production
+        run: |
+          echo "Deploying to production..."
+          # Add your production deployment commands here
+

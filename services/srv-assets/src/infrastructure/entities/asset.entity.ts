@@ -1,9 +1,9 @@
-import { Entity, PrimaryKey, Property, Index, Enum } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property, Index, Enum, Unique } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 import { AssetStatus, AssetCategory } from '../../domain';
 
 @Entity({ tableName: 'assets_assets' })
-@Index({ properties: ['asset_code'], unique: true })
+@Unique({ properties: ['asset_code'] })
 @Index({ properties: ['category', 'status'] })
 export class AssetEntity {
   @PrimaryKey({ type: 'uuid' })

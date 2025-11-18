@@ -3,7 +3,7 @@ import { locales } from '../i18n/request';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bthwani.com';
-  
+
   const routes = [
     '',
     '/services',
@@ -36,4 +36,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return sitemapEntries;
 }
-

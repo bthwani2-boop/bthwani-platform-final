@@ -1,0 +1,55 @@
+{
+  "name": "@bthwani/dashboards",
+  "version": "2.0.0",
+  "description": "BThwani Platform - Unified Dashboard Hub Grid System",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "test": "jest --config dashboards/_lofi/optionC/jest.config.js",
+    "test:watch": "jest --watch --config dashboards/_lofi/optionC/jest.config.js",
+    "test:coverage": "jest --coverage --config dashboards/_lofi/optionC/jest.config.js",
+    "build:docker": "docker build -t bthwani-dashboards:2.0.0 .",
+    "deploy:staging": "vercel --prod --scope staging",
+    "deploy:production": "vercel --prod",
+    "health-check": "curl -f http://localhost:3003/api/health || exit 1"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "axios": "^1.13.2",
+    "clsx": "^2.0.0",
+    "next": "^16.0.3",
+    "next-intl": "^4.5.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-i18next": "^14.0.0",
+    "tailwind-merge": "^2.0.0",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.5",
+    "@testing-library/react": "^14.1.2",
+    "@testing-library/user-event": "^14.5.1",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.0.3",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
+

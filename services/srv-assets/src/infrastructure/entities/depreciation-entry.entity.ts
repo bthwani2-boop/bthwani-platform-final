@@ -1,9 +1,9 @@
-import { Entity, PrimaryKey, Property, Index, ManyToOne } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property, Index, ManyToOne, Unique } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 import { AssetEntity } from './asset.entity';
 
 @Entity({ tableName: 'assets_depreciation_entries' })
-@Index({ properties: ['asset_id', 'period'], unique: true })
+@Unique({ properties: ['asset_id', 'period'] })
 @Index({ properties: ['period'] })
 export class DepreciationEntryEntity {
   @PrimaryKey({ type: 'uuid' })
