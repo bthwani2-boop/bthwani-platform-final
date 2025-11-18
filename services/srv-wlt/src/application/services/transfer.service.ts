@@ -4,7 +4,7 @@ import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
 import { AccountEntity, AccountType } from '../entities/account.entity';
 import { EntryType, EntryCategory } from '../entities/journal-entry.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface InternalTransferRequest {

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  dashboards:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bthwani-dashboards:2.0.0
+    container_name: bthwani-dashboards
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-https://api.bthwani.com}
+      - NEXT_PUBLIC_API_VERSION=${NEXT_PUBLIC_API_VERSION:-v1}
+      - NEXT_PUBLIC_AUTH_ENABLED=${NEXT_PUBLIC_AUTH_ENABLED:-true}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3003/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - bthwani-network
+
+networks:
+  bthwani-network:
+    external: true
+

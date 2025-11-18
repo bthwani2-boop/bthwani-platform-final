@@ -14,6 +14,13 @@ export default function Header() {
   const router = useRouter();
   const { isAuthenticated, user, logout } = useAuth();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('scroll', () => {
+      setIsScrolled(window.scrollY > 10);
+    });
+  }
 
   const handleLogout = () => {
     logout();
@@ -23,37 +30,44 @@ export default function Header() {
 
   return (
     <>
-      <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+      <header
+        className={`bg-white shadow-soft border-b border-gray-200 sticky top-0 z-50 transition-all duration-300 ${
+          isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-medium' : ''
+        }`}
+      >
         <nav className="container mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
-            <Link href={`/${locale}`} className="text-2xl font-bold text-primary">
+            <Link
+              href={`/${locale}`}
+              className="text-2xl font-bold text-primary-base hover:text-primary-bold transition-colors"
+            >
               BThwani
             </Link>
-            
+
             <div className="flex items-center gap-6">
-              <Link 
+              <Link
                 href={`/${locale}/dsh`}
-                className="text-gray-700 hover:text-primary transition-colors"
+                className="text-text-secondary hover:text-primary-base transition-colors font-medium"
               >
                 {t('dsh')}
               </Link>
               {isAuthenticated && (
                 <>
-                  <Link 
+                  <Link
                     href={`/${locale}/orders`}
-                    className="text-gray-700 hover:text-primary transition-colors"
+                    className="text-text-secondary hover:text-primary-base transition-colors font-medium"
                   >
                     {t('orders')}
                   </Link>
-                  <Link 
+                  <Link
                     href={`/${locale}/profile`}
-                    className="text-gray-700 hover:text-primary transition-colors"
+                    className="text-text-secondary hover:text-primary-base transition-colors font-medium"
                   >
                     {t('profile')}
                   </Link>
                   <button
                     onClick={() => setShowLogoutModal(true)}
-                    className="text-gray-700 hover:text-primary transition-colors"
+                    className="text-text-secondary hover:text-primary-base transition-colors font-medium"
                   >
                     {t('logout')}
                   </button>
@@ -62,14 +76,14 @@ export default function Header() {
               {!isAuthenticated && (
                 <Link
                   href={`/${locale}/login`}
-                  className="text-gray-700 hover:text-primary transition-colors"
+                  className="text-text-secondary hover:text-primary-base transition-colors font-medium"
                 >
                   {t('login')}
                 </Link>
               )}
-              <Link 
+              <Link
                 href={`/${locale === 'ar' ? 'en' : 'ar'}`}
-                className="text-gray-700 hover:text-primary transition-colors"
+                className="text-text-secondary hover:text-primary-base transition-colors font-medium"
               >
                 {locale === 'ar' ? 'English' : 'العربية'}
               </Link>
@@ -85,12 +99,9 @@ export default function Header() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-gray-600">{t('logoutMessage')}</p>
+          <p className="text-text-secondary">{t('logoutMessage')}</p>
           <div className="flex gap-4 justify-end">
-            <Button
-              variant="outline"
-              onClick={() => setShowLogoutModal(false)}
-            >
+            <Button variant="outline" onClick={() => setShowLogoutModal(false)}>
               {t('cancel')}
             </Button>
             <Button variant="primary" onClick={handleLogout}>
@@ -102,4 +113,3 @@ export default function Header() {
     </>
   );
 }
-

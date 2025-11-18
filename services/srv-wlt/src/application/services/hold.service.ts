@@ -4,7 +4,7 @@ import { LedgerEngine } from './ledger-engine.service';
 import { HoldRepository } from '../repositories/hold.repository';
 import { HoldEntity, HoldStatus } from '../entities/hold.entity';
 import { EntryType, EntryCategory } from '../entities/journal-entry.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface CreateHoldRequest {

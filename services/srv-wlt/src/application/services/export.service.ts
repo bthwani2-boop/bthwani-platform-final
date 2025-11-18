@@ -2,7 +2,7 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { BalanceService } from './balance.service';
 import { AccountRepository } from '../repositories/account.repository';
 import { AccountType } from '../entities/account.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 import { OpaGuardService } from './opa-guard.service';
 

@@ -1,6 +1,6 @@
 /**
  * i18n Configuration for Website (bthwani.com)
- * 
+ *
  * Uses next-intl for internationalization with:
  * - Routing: /ar and /en subpaths
  * - Default: Arabic (RTL)
@@ -9,50 +9,50 @@
 
 import { notFound } from 'next/navigation';
 import { getRequestConfig } from 'next-intl/server';
+import { isValidLocale, normalizeLocale, getLocaleDirection } from '../lib/guards/locale.guard';
 
 export const locales = ['ar', 'en'] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'ar';
 
-export default getRequestConfig(async ({ locale }) => {
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as Locale)) {
+export default getRequestConfig(async ({ requestLocale }) => {
+  // Get locale from request
+  const locale = await requestLocale;
+
+  // Guard: Validate that the incoming `locale` parameter is valid
+  if (!isValidLocale(locale)) {
     notFound();
   }
 
+  // Guard: Normalize locale (shouldn't be needed, but safety check)
+  const normalizedLocale = normalizeLocale(locale, defaultLocale);
+
   try {
-    const sharedMessages = (await import(`../../../shared/i18n/${locale}/ui-help.json`)).default || {};
-    const localMessages = (await import(`../messages/${locale}.json`)).default || {};
-    
+    // Guard: Safe import with error handling
+    const localMessages = (await import(`../messages/${normalizedLocale}.json`)).default || {};
+
+    // Guard: Validate messages structure
+    if (!localMessages || typeof localMessages !== 'object') {
+      console.warn(`Invalid messages structure for locale ${normalizedLocale}`);
+    }
+
     return {
-      messages: {
-        ...sharedMessages,
-        ...localMessages,
-      },
-      // RTL support
-      direction: locale === 'ar' ? 'rtl' : 'ltr',
+      locale: normalizedLocale,
+      messages: localMessages,
+      // RTL support (using guard)
+      direction: getLocaleDirection(normalizedLocale),
       // Timezone
       timeZone: 'Asia/Aden',
     };
   } catch (error) {
-    console.error(`Error loading messages for locale ${locale}:`, error);
-    // Fallback to local messages only
-    try {
-      const localMessages = (await import(`../messages/${locale}.json`)).default || {};
-      return {
-        messages: localMessages,
-        direction: locale === 'ar' ? 'rtl' : 'ltr',
-        timeZone: 'Asia/Aden',
-      };
-    } catch (fallbackError) {
-      console.error(`Error loading fallback messages for locale ${locale}:`, fallbackError);
-      return {
-        messages: {},
-        direction: locale === 'ar' ? 'rtl' : 'ltr',
-        timeZone: 'Asia/Aden',
-      };
-    }
+    // Guard: Error handling with fallback
+    console.error(`Error loading messages for locale ${normalizedLocale}:`, error);
+    return {
+      locale: normalizedLocale,
+      messages: {},
+      direction: getLocaleDirection(normalizedLocale),
+      timeZone: 'Asia/Aden',
+    };
   }
 });
-

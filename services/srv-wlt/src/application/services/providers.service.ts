@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { ConfigService as WltConfigService } from './config.service';
 import { LedgerEngine } from './ledger-engine.service';
 import { EntryType, EntryCategory } from '../entities/journal-entry.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 import axios, { AxiosInstance } from 'axios';
 

@@ -1,0 +1,263 @@
+guard_id,name,category,priority,status,layer,scope,owner,decision_ref,auto_activate,critical,description
+G-A11Y-FORMS,A11Y Forms,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-A11Y-FORMS - A11Y Forms
+G-AB,Ab,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-AB - Ab
+G-AB-GUARDRAILS,Ab Guardrails,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-AB-GUARDRAILS - Ab Guardrails
+G-AB-POWER/CALC,Ab Power/Calc,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-AB-POWER/CALC - Ab Power/Calc
+G-AB-RANDOMNESS,Ab Randomness,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-AB-RANDOMNESS - Ab Randomness
+G-AB-STOPPING-RULES,Ab Stoppinrules,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-AB-STOPPING-RULES - Ab Stoppinrules
+G-ABAC,Attribute-Based Access Control,Security,Critical,active,runtime,all,security-team,DEC-SEC-003,true,true,Attribute-based access control enforcement
+G-ACCESS-RECERT-QUARTERLY,Access Recert Quarterly,advanced_rbac_abac,medium,active,runtime,all,platform-team,,false,false,Guard G-ACCESS-RECERT-QUARTERLY - Access Recert Quarterly
+G-ADR,Adr,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ADR - Adr
+G-ALERT-ESCALATION-PATH,Alert Escalation Path,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-ALERT-ESCALATION-PATH - Alert Escalation Path
+G-AMN-SAFETY,Amn Safety,service_specific,medium,active,runtime,all,platform-team,,false,false,Guard G-AMN-SAFETY - Amn Safety
+G-ANALYTICS-SCHEMA-DRIFT,Analytics Schema Drift,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ANALYTICS-SCHEMA-DRIFT - Analytics Schema Drift
+G-ANTIVIRUS-TTL≤24H,Antivirus Ttl≤24H,attachments_media,medium,active,runtime,all,platform-team,,false,false,Guard G-ANTIVIRUS-TTL≤24H - Antivirus Ttl≤24H
+G-APP-NOINDEX-ENFORCE,App Noindex Enforce,ui_web_mobile,medium,enforced,runtime,all,platform-team,,false,false,Guard G-APP-NOINDEX-ENFORCE - App Noindex Enforce
+G-ARTIFACT-SIGNING,Artifact Signing,cicd_supply_chain,medium,active,runtime,all,platform-team,,false,false,Guard G-ARTIFACT-SIGNING - Artifact Signing
+G-ASSET-LICENSE,Asset License,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ASSET-LICENSE - Asset License
+G-AUDIT-IMMUTABLE,Audit Immutable,global_invariants,critical,active,runtime,all,platform-team,,false,false,Guard G-AUDIT-IMMUTABLE - Audit Immutable
+G-AUTO-GUIDANCE,Auto Guidance,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-AUTO-GUIDANCE - Auto Guidance
+G-BACKUP-DRILL,Backup Drill,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-BACKUP-DRILL - Backup Drill
+G-BACKUP-DRILL-AUTO,Backup Drill Auto,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-BACKUP-DRILL-AUTO - Backup Drill Auto
+G-BAR,Bar,global_invariants,medium,active,runtime,all,platform-team,,false,false,Guard G-BAR - Bar
+G-BAR-A11Y,Accessibility Bar,UI,Critical,active,runtime,all,ui-team,,false,false,WCAG AA accessibility compliance
+G-BAR-PERF,Performance Bar,UI,Critical,pending,runtime,all,ui-team,,false,false,Performance budget ≤150ms
+G-BAR-RBAC/ABAC,Bar Rbac/Abac,global_invariants,critical,active,runtime,all,platform-team,,false,false,Guard G-BAR-RBAC/ABAC - Bar Rbac/Abac
+G-BIDI,Bidi,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-BIDI - Bidi
+G-BILLING-RECON,Billinrecon,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-BILLING-RECON - Billinrecon
+G-BUILD-REPRODUCIBLE-STRICT,Build Reproducible Strict,cicd_supply_chain,medium,active,ci,all,platform-team,,false,false,Guard G-BUILD-REPRODUCIBLE-STRICT - Build Reproducible Strict
+G-BUILD-STEP-ENFORCER,Build Step Enforcer,build_structure,medium,enforced,ci,all,platform-team,,false,false,Guard G-BUILD-STEP-ENFORCER - Build Step Enforcer
+G-BUILD-STRUCTURE-PLATFORM,Build Structure Platform,build_structure,medium,active,ci,all,platform-team,,false,false,Guard G-BUILD-STRUCTURE-PLATFORM - Build Structure Platform
+G-BUILD-STRUCTURE-SOURCEKIT,Build Structure Sourcekit,build_structure,medium,active,ci,all,platform-team,,false,false,Guard G-BUILD-STRUCTURE-SOURCEKIT - Build Structure Sourcekit
+G-CANARY-GATE,Canary Gate,cicd_supply_chain,medium,active,runtime,all,platform-team,,false,false,Guard G-CANARY-GATE - Canary Gate
+G-CAPACITY,Capacity,final_operational,medium,active,ci,all,platform-team,,false,false,Guard G-CAPACITY - Capacity
+G-CDN-CACHE-CONTROL,Cdn Cache Control,ui_web_mobile,medium,active,ci,all,platform-team,,false,false,Guard G-CDN-CACHE-CONTROL - Cdn Cache Control
+G-CERT,Cert,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-CERT - Cert
+G-CERT-PINNING,Cert Pinning,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-CERT-PINNING - Cert Pinning
+G-CERT-ROTATION-SCHEDULE,Cert Rotation Schedule,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-CERT-ROTATION-SCHEDULE - Cert Rotation Schedule
+G-CHANNEL-PRIORITY-POLICY,Channel Priority Policy,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-CHANNEL-PRIORITY-POLICY - Channel Priority Policy
+G-CHAOS-SAFETY,Chaos Safety,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-CHAOS-SAFETY - Chaos Safety
+G-CHAT,Chat,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT - Chat
+G-CHAT-ALERT-ESCALATION,Chat Alert Escalation,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ALERT-ESCALATION - Chat Alert Escalation
+G-CHAT-ALLOWLIST-PATHS,Chat Allowlist Paths,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ALLOWLIST-PATHS - Chat Allowlist Paths
+G-CHAT-APPROVALS-LOG,Chat Approvals Log,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-APPROVALS-LOG - Chat Approvals Log
+G-CHAT-ATTACH,Chat Attach,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ATTACH - Chat Attach
+G-CHAT-ATTACH-PIPELINE,Chat Attach Pipeline,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ATTACH-PIPELINE - Chat Attach Pipeline
+G-CHAT-AUDIT-IMMUTABLE,Chat Audit Immutable,chat_and_governance,critical,active,runtime,all,platform-team,,false,false,Guard G-CHAT-AUDIT-IMMUTABLE - Chat Audit Immutable
+G-CHAT-AUTO-PROPAGATE,Chat Auto Propagate,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-AUTO-PROPAGATE - Chat Auto Propagate
+G-CHAT-CHANGELOG,Chat Changelog,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-CHANGELOG - Chat Changelog
+G-CHAT-CITATIONS,Chat Citations,chat_and_governance,high,active,ci,all,platform-team,,false,false,Guard G-CHAT-CITATIONS - Chat Citations
+G-CHAT-COMMAND,Chat Command,final_operational,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-COMMAND - Chat Command
+G-CHAT-COMMAND-GRAMMAR,Chat Command Grammar,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-COMMAND-GRAMMAR - Chat Command Grammar
+G-CHAT-CONCURRENCY-LOCK,Chat Concurrency Lock,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-CONCURRENCY-LOCK - Chat Concurrency Lock
+G-CHAT-CONFLICT-CHECK,Chat Conflict Check,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-CONFLICT-CHECK - Chat Conflict Check
+G-CHAT-COVERAGE-ENFORCE,Chat Coverage Enforce,chat_and_governance,high,enforced,runtime,all,platform-team,,false,false,Guard G-CHAT-COVERAGE-ENFORCE - Chat Coverage Enforce
+G-CHAT-DEC-ID,Chat Dec Id,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-DEC-ID - Chat Dec Id
+G-CHAT-DECISION-SYNC,Chat Decision Sync,chat_and_governance,high,active,ci,all,platform-team,,false,false,Guard G-CHAT-DECISION-SYNC - Chat Decision Sync
+G-CHAT-DEDUPE-CROSS-SESS,Chat Dedupe Cross Sess,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-DEDUPE-CROSS-SESS - Chat Dedupe Cross Sess
+G-CHAT-DRIFT-DETECT,Chat Drift Detect,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-DRIFT-DETECT - Chat Drift Detect
+G-CHAT-DRYRUN,Chat Dryrun,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-DRYRUN - Chat Dryrun
+G-CHAT-EVIDENCE-REQUIRED,Chat Evidence Required,chat_and_governance,high,enforced,runtime,all,platform-team,,false,false,Guard G-CHAT-EVIDENCE-REQUIRED - Chat Evidence Required
+G-CHAT-EXPORT-GATE,Chat Export Gate,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-EXPORT-GATE - Chat Export Gate
+G-CHAT-FAILURE-DRILLDOWN,Chat Failure Drilldown,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-FAILURE-DRILLDOWN - Chat Failure Drilldown
+G-CHAT-FAILURE-LIVE-EXPLAIN,Chat Failure Live Explain,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-FAILURE-LIVE-EXPLAIN - Chat Failure Live Explain
+G-CHAT-FILE-CONTENT-GATE,Chat File Content Gate,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-FILE-CONTENT-GATE - Chat File Content Gate
+G-CHAT-IDEMPOTENCY,Chat Idempotency,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-IDEMPOTENCY - Chat Idempotency
+G-CHAT-INTENT-DISAMBIG,Chat Intent Disambig,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-INTENT-DISAMBIG - Chat Intent Disambig
+G-CHAT-LOG-SAFE,Chat Losafe,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-LOG-SAFE - Chat Losafe
+G-CHAT-MODE,Chat Mode,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-MODE - Chat Mode
+G-CHAT-NO-EDIT-IF-LOCKED,Chat No Edit If Locked,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-NO-EDIT-IF-LOCKED - Chat No Edit If Locked
+G-CHAT-NO-SECRETS,Chat No Secrets,chat_and_governance,critical,active,runtime,all,platform-team,,false,false,Guard G-CHAT-NO-SECRETS - Chat No Secrets
+G-CHAT-OPA-POLICY,Chat Opa Policy,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-OPA-POLICY - Chat Opa Policy
+G-CHAT-ORDER,Chat Order,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ORDER - Chat Order
+G-CHAT-OUTPUT-BOUNDARY,Chat Output Boundary,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-OUTPUT-BOUNDARY - Chat Output Boundary
+G-CHAT-PARITY-LIVE,Chat Parity Live,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-PARITY-LIVE - Chat Parity Live
+G-CHAT-PARSE,Chat Parse,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-PARSE - Chat Parse
+G-CHAT-PLACEHOLDER-BLOCK,Chat Placeholder Block,chat_and_governance,high,enforced,runtime,all,platform-team,,false,false,Guard G-CHAT-PLACEHOLDER-BLOCK - Chat Placeholder Block
+G-CHAT-PLACEHOLDER-TAGGING,Chat Placeholder Tagging,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-PLACEHOLDER-TAGGING - Chat Placeholder Tagging
+G-CHAT-PROPAGATE-SSOT,Chat Propagate Ssot,chat_and_governance,high,active,ssot,all,platform-team,,false,false,Guard G-CHAT-PROPAGATE-SSOT - Chat Propagate Ssot
+G-CHAT-QA-CHECKLIST,Chat Qa Checklist,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-QA-CHECKLIST - Chat Qa Checklist
+G-CHAT-RATE-LIMIT,Chat Rate Limit,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-RATE-LIMIT - Chat Rate Limit
+G-CHAT-RBAC,Chat Rbac,chat_and_governance,critical,active,runtime,all,platform-team,,false,false,Guard G-CHAT-RBAC - Chat Rbac
+G-CHAT-RBAC-LINKAGE-LIVE,Chat Rbac Linkage Live,chat_and_governance,critical,active,runtime,all,platform-team,,false,false,Guard G-CHAT-RBAC-LINKAGE-LIVE - Chat Rbac Linkage Live
+G-CHAT-REPORTS,Chat Reports,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-REPORTS - Chat Reports
+G-CHAT-RETRY-BACKOFF,Chat Retry Backoff,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-RETRY-BACKOFF - Chat Retry Backoff
+G-CHAT-ROLLBACK-PLAN,Chat Rollback Plan,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ROLLBACK-PLAN - Chat Rollback Plan
+G-CHAT-ROLLBACK-POINT,Chat Rollback Point,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ROLLBACK-POINT - Chat Rollback Point
+G-CHAT-ROLLBACK-READY,Chat Rollback Ready,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-ROLLBACK-READY - Chat Rollback Ready
+G-CHAT-SCOPE,Chat Scope,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-SCOPE - Chat Scope
+G-CHAT-SNAPSHOT-POST,Chat Snapshot Post,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-SNAPSHOT-POST - Chat Snapshot Post
+G-CHAT-SNAPSHOT-PRE,Chat Snapshot Pre,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-SNAPSHOT-PRE - Chat Snapshot Pre
+G-CHAT-SSOT-WRITE,Chat Ssot Write,chat_and_governance,high,active,ssot,all,platform-team,,false,false,Guard G-CHAT-SSOT-WRITE - Chat Ssot Write
+G-CHAT-STEPUP,Chat Stepup,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-STEPUP - Chat Stepup
+G-CHAT-TARGET,Chat Target,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TARGET - Chat Target
+G-CHAT-TELEMETRY,Chat Telemetry,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TELEMETRY - Chat Telemetry
+G-CHAT-TIME-BUDGET,Chat Time Budget,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TIME-BUDGET - Chat Time Budget
+G-CHAT-TOOL-SANDBOX,Chat Tool Sandbox,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TOOL-SANDBOX - Chat Tool Sandbox
+G-CHAT-TRACE-LIVE,Chat Trace Live,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TRACE-LIVE - Chat Trace Live
+G-CHAT-TRANSACTION-ATOMIC,Chat Transaction Atomic,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TRANSACTION-ATOMIC - Chat Transaction Atomic
+G-CHAT-TZ/LANG/RTL,Chat Tz/Lang/Rtl,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-TZ/LANG/RTL - Chat Tz/Lang/Rtl
+G-CHAT-VALIDATE-FILES,Chat Validate Files,chat_and_governance,high,active,runtime,all,platform-team,,false,false,Guard G-CHAT-VALIDATE-FILES - Chat Validate Files
+G-CODE-QUALITY,Code Quality,Quality,Critical,active,ci,all,qa-team,DEC-QA-004,true,true,Code quality validation - TypeScript strict mode
+G-CONFIG-DRIFT-CI,Confidrift Ci,cicd_supply_chain,medium,active,ci,all,platform-team,,false,false,Guard G-CONFIG-DRIFT-CI - Confidrift Ci
+G-CONSENT-TRACKING,Consent Tracking,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-CONSENT-TRACKING - Consent Tracking
+G-CONTRACT-TESTS,Contract Tests,openapi_contracts,medium,active,runtime,all,platform-team,,false,false,Guard G-CONTRACT-TESTS - Contract Tests
+G-COOP/CORP/HSTS,Coop/Corp/Hsts,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-COOP/CORP/HSTS - Coop/Corp/Hsts
+G-CORRELATION-ID,Correlation Id,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-CORRELATION-ID - Correlation Id
+G-CORS-ALLOWLIST,Cors Allowlist,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-CORS-ALLOWLIST - Cors Allowlist
+G-COST-ANOMALY,Cost Anomaly,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-COST-ANOMALY - Cost Anomaly
+G-COVERAGE,Coverage,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-COVERAGE - Coverage
+G-COVERAGE-THRESHOLDS,Coverage Thresholds,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-COVERAGE-THRESHOLDS - Coverage Thresholds
+G-CSP-STRICT-NONCE,Csp Strict Nonce,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-CSP-STRICT-NONCE - Csp Strict Nonce
+G-CSRF-STRICT,Csrf Strict,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-CSRF-STRICT - Csrf Strict
+G-CWV-P75,Cwv P75,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-CWV-P75 - Cwv P75
+G-CWV-P75-BUDGETS,Cwv P75 Budgets,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-CWV-P75-BUDGETS - Cwv P75 Budgets
+G-DARK-LAUNCH,Dark Launch,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DARK-LAUNCH - Dark Launch
+G-DASH-COMPONENTS,Dashboard Components,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard components validation
+G-DASH-GRID,Dashboard Grid System,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard grid system validation
+G-DASH-IA,Dashboard Information Architecture,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard information architecture validation
+G-DASH-PERF,Dashboard Performance,Dashboard,Critical,pending,runtime,dashboards,ui-team,,false,false,Dashboard performance ≤150ms
+G-DATA,Data,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DATA - Data
+G-DATA-CATALOG,Data Catalog,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-DATA-CATALOG - Data Catalog
+G-DATA-QUALITY-PROFILE,Data Quality Profile,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DATA-QUALITY-PROFILE - Data Quality Profile
+G-DB-SCHEMA-DIFF-GATE,Db Schema Diff Gate,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-DB-SCHEMA-DIFF-GATE - Db Schema Diff Gate
+G-DEC,Dec,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DEC - Dec
+G-DEEPLINKS-CONTRACT,Deeplinks Contract,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-DEEPLINKS-CONTRACT - Deeplinks Contract
+G-DEP-CHAIN-SLO,Dep Chain Slo,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DEP-CHAIN-SLO - Dep Chain Slo
+G-DESIGN-TOKENS,Design Tokens,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DESIGN-TOKENS - Design Tokens
+G-DESIGN-TOKENS-GUARD,Design Tokens Guard,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-DESIGN-TOKENS-GUARD - Design Tokens Guard
+G-DEVICE-FP,Device Fp,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DEVICE-FP - Device Fp
+G-DEVICE-FP-VELOCITY,Device Fp Velocity,fraud_risk_legal,medium,active,ci,all,platform-team,,false,false,Guard G-DEVICE-FP-VELOCITY - Device Fp Velocity
+G-DISPUTE-SLA,Dispute Sla,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-DISPUTE-SLA - Dispute Sla
+G-DSH-SLA,Dsh Sla,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-DSH-SLA - Dsh Sla
+G-DSH-SLA-PRICING,Dsh Sla Pricing,service_specific,medium,active,ci,all,platform-team,,false,false,Guard G-DSH-SLA-PRICING - Dsh Sla Pricing
+G-DSR-FLOW,Dsr Flow,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-DSR-FLOW - Dsr Flow
+G-DUPE-ORDER-PROB,Dupe Order Prob,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-DUPE-ORDER-PROB - Dupe Order Prob
+G-E2E,E2E,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-E2E - E2E
+G-E2E-PLAYWRIGHT,E2E Playwright,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-E2E-PLAYWRIGHT - E2E Playwright
+G-ENDPOINT-DEPRECATION,Endpoint Deprecation,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ENDPOINT-DEPRECATION - Endpoint Deprecation
+G-ENV-CONFIG-DRIFT,Env Confidrift,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ENV-CONFIG-DRIFT - Env Confidrift
+G-ESF-STRICT-MATCH,Esf Strict Match,service_specific,medium,active,runtime,all,platform-team,,false,false,Guard G-ESF-STRICT-MATCH - Esf Strict Match
+G-EVENT,Event,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-EVENT - Event
+G-EXIF-STRIP-DEFAULT,Exif Strip Default,attachments_media,medium,active,runtime,all,platform-team,,false,false,Guard G-EXIF-STRIP-DEFAULT - Exif Strip Default
+G-EXPORT-MASKED-UI,Export Masked Ui,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-EXPORT-MASKED-UI - Export Masked Ui
+G-FEATURE-EXPIRY,Feature Expiry,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-FEATURE-EXPIRY - Feature Expiry
+G-FLAKE-DETECT,Flake Detect,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-FLAKE-DETECT - Flake Detect
+G-FRAUD,Fraud,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-FRAUD - Fraud
+G-GEOFENCE-AVAILABILITY,Geofence Availability,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-GEOFENCE-AVAILABILITY - Geofence Availability
+G-GUARDS-CATALOG-COVERAGE,Guards Catalocoverage,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-GUARDS-CATALOG-COVERAGE - Guards Catalocoverage
+G-HEALTH-DEPS-BEFORE-ENABLE,Health Deps Before Enable,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-HEALTH-DEPS-BEFORE-ENABLE - Health Deps Before Enable
+G-ID-SCHEMA-ULID,Id Schema Ulid,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ID-SCHEMA-ULID - Id Schema Ulid
+G-IDEMPOTENCY,Idempotency Key Required,Security,Critical,active,runtime,all,security-team,DEC-SEC-001,true,true,All POST/PATCH/DELETE endpoints must require Idempotency-Key headers
+G-INCIDENT,Incident,final_operational,medium,active,ci,all,platform-team,,false,false,Guard G-INCIDENT - Incident
+G-INDEX-BLOAT-CHECK,Index Bloat Check,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-INDEX-BLOAT-CHECK - Index Bloat Check
+G-INDEX-COVERAGE,Index Coverage,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-INDEX-COVERAGE - Index Coverage
+G-INTEGRATION-COMPLETE,Integration Complete,Quality,Critical,active,ci,all,qa-team,DEC-QA-005,true,true,Integration completeness validation - service-to-service and external integrations
+G-INVENTORY-EXHAUSTIVE,Inventory Exhaustive,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-INVENTORY-EXHAUSTIVE - Inventory Exhaustive
+G-JWT-AUTH,JWT Authentication,Security,Critical,active,runtime,all,security-team,DEC-SEC-005,true,true,JWT token authentication
+G-KEY-SPRAWL,Key Sprawl,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-KEY-SPRAWL - Key Sprawl
+G-KEYBOARD,Keyboard,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-KEYBOARD - Keyboard
+G-KILL-SWITCH,Kill Switch,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-KILL-SWITCH - Kill Switch
+G-KMS-ROTATION≤30D,Kms Rotation≤30D,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-KMS-ROTATION≤30D - Kms Rotation≤30D
+G-KNZ-FEES-POLICY,Knz Fees Policy,service_specific,medium,active,runtime,all,platform-team,,false,false,Guard G-KNZ-FEES-POLICY - Knz Fees Policy
+G-KWD-LIFECYCLE,Kwd Lifecycle,service_specific,medium,active,runtime,all,platform-team,,false,false,Guard G-KWD-LIFECYCLE - Kwd Lifecycle
+G-L10N-KEYS,L10N Keys,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-L10N-KEYS - L10N Keys
+G-LEDGER-INVARIANTS,Ledger Invariants,Data,Critical,active,runtime,ledger,finance-team,DEC-FIN-001,true,true,Wallet=Ledger invariants must be maintained
+G-LEGAL-HOLD,Legal Hold,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-LEGAL-HOLD - Legal Hold
+G-LICENSE,License,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-LICENSE - License
+G-LICENSE-COMPLIANCE,License Compliance,fraud_risk_legal,medium,active,runtime,all,platform-team,,false,false,Guard G-LICENSE-COMPLIANCE - License Compliance
+G-LINEAGE-COMPLETE,Lineage Complete,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-LINEAGE-COMPLETE - Lineage Complete
+G-LOAD-SCENARIOS,Load Scenarios,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-LOAD-SCENARIOS - Load Scenarios
+G-LOCAL-REG-YEMEN,Local Reyemen,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-LOCAL-REG-YEMEN - Local Reyemen
+G-LOG-CARDINALITY,Locardinality,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-LOG-CARDINALITY - Locardinality
+G-MAINTENANCE-MODE,Maintenance Mode,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-MAINTENANCE-MODE - Maintenance Mode
+G-MAP,Map,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-MAP - Map
+G-MEM/CPU-LIMITS,Mem/Cpu Limits,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-MEM/CPU-LIMITS - Mem/Cpu Limits
+G-MICRO-DETAIL-ASSURANCE,Micro Detail Assurance,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-MICRO-DETAIL-ASSURANCE - Micro Detail Assurance
+G-MIGRATION-DRYRUN,Migration Dryrun,cicd_supply_chain,medium,active,runtime,all,platform-team,,false,false,Guard G-MIGRATION-DRYRUN - Migration Dryrun
+G-MIME-ALLOWLIST,Mime Allowlist,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-MIME-ALLOWLIST - Mime Allowlist
+G-MIME-ALLOWLIST-STRICT,Mime Allowlist Strict,attachments_media,medium,active,runtime,all,platform-team,,false,false,Guard G-MIME-ALLOWLIST-STRICT - Mime Allowlist Strict
+G-MRF-PRIVACY,Mrf Privacy,service_specific,critical,active,runtime,all,platform-team,,false,false,Guard G-MRF-PRIVACY - Mrf Privacy
+G-MTLS,Mtls,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-MTLS - Mtls
+G-MTLS-ENFORCED,Mtls Enforced,security_ops,medium,enforced,runtime,all,platform-team,,false,false,Guard G-MTLS-ENFORCED - Mtls Enforced
+G-MUTATION-TEST,Mutation Test,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-MUTATION-TEST - Mutation Test
+G-NEGATIVE-TESTS,Negative Tests,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-NEGATIVE-TESTS - Negative Tests
+G-NEXT-STEPS-ORCHESTRATOR,Next Steps Orchestrator,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-NEXT-STEPS-ORCHESTRATOR - Next Steps Orchestrator
+G-NO-SECRETS,No Secrets in Code,Security,Critical,active,ci,all,security-team,DEC-SEC-008,true,true,Repo scan shows no committed secrets
+G-NOTIF-DEDUP-WINDOW,Notif Dedup Window,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-NOTIF-DEDUP-WINDOW - Notif Dedup Window
+G-OAS-BREAKING-CHANGE,Oas Breakinchange,openapi_contracts,high,active,runtime,all,platform-team,,false,false,Guard G-OAS-BREAKING-CHANGE - Oas Breakinchange
+G-OAS-EXAMPLES-VALID,Oas Examples Valid,openapi_contracts,high,active,runtime,all,platform-team,,false,false,Guard G-OAS-EXAMPLES-VALID - Oas Examples Valid
+G-OFFLINE-SYNC,Offline Sync,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-OFFLINE-SYNC - Offline Sync
+G-OPENSEARCH-BLOCKLIST,Opensearch Blocklist,ui_web_mobile,medium,enforced,runtime,all,platform-team,,false,false,Guard G-OPENSEARCH-BLOCKLIST - Opensearch Blocklist
+G-ORPHAN-ASSET-SWEEP,Orphan Asset Sweep,attachments_media,medium,active,runtime,all,platform-team,,false,false,Guard G-ORPHAN-ASSET-SWEEP - Orphan Asset Sweep
+G-OUTBOX,Outbox,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-OUTBOX - Outbox
+G-PAGINATION-HARD-LIMIT,Pagination Hard Limit,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-PAGINATION-HARD-LIMIT - Pagination Hard Limit
+G-PARITY,BE/FE Parity,Quality,High,active,ci,all,qa-team,DEC-QA-002,true,false,BE/FE parity ≥0.90 for all surfaces
+G-PII-DATA-RESIDENCY,Pii Data Residency,data_db,critical,active,runtime,all,platform-team,,false,false,Guard G-PII-DATA-RESIDENCY - Pii Data Residency
+G-PLATFORM-COMPLETENESS,Platform Completeness,Quality,Critical,active,ci,all,qa-team,DEC-QA-003,true,true,Platform completeness validation - checks all services
+G-POLICY-AS-CODE,Policy As Code,advanced_rbac_abac,medium,active,runtime,all,platform-team,,false,false,Guard G-POLICY-AS-CODE - Policy As Code
+G-PRIV-DIFF,Priv Diff,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PRIV-DIFF - Priv Diff
+G-PRIV-K-ANON,Priv K Anon,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PRIV-K-ANON - Priv K Anon
+G-PRIVACY-DATA,Privacy Data,final_operational,critical,active,runtime,all,platform-team,,false,false,Guard G-PRIVACY-DATA - Privacy Data
+G-PRIVACY-EXPORT,Privacy Export Masking,Privacy,Critical,active,runtime,exports,privacy-team,DEC-PRIV-001,true,true,Sensitive payload exports must assert masking policies
+G-PROVIDER,Provider,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PROVIDER - Provider
+G-PROVIDER-FAILOVER,Provider Failover,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-PROVIDER-FAILOVER - Provider Failover
+G-PUSH-TOKEN,Push Token,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PUSH-TOKEN - Push Token
+G-QUERY,Query,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-QUERY - Query
+G-QUERY,Query,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-QUERY - Query
+G-QUERY-PLAN-REGRESSION,Query Plan Regression,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-QUERY-PLAN-REGRESSION - Query Plan Regression
+G-QUIET-HOURS,Quiet Hours,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-QUIET-HOURS - Quiet Hours
+G-QUIET-HOURS-STRICT,Quiet Hours Strict,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-QUIET-HOURS-STRICT - Quiet Hours Strict
+G-RATE-LIMIT,Rate Limiting,Security,Critical,active,runtime,all,security-team,DEC-SEC-006,true,true,Rate limiting for API endpoints
+G-RATE-LIMIT-CLIENT,Rate Limit Client,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-RATE-LIMIT-CLIENT - Rate Limit Client
+G-RATE-LIMIT-PER-ROLE,Rate Limit Per Role,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-RATE-LIMIT-PER-ROLE - Rate Limit Per Role
+G-RATE-LIMIT-PROVIDER,Rate Limit Provider,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-RATE-LIMIT-PROVIDER - Rate Limit Provider
+G-RBAC,Role-Based Access Control,Security,Critical,active,runtime,all,security-team,DEC-SEC-002,true,true,Role-based access control enforcement
+G-RELEASE,Release,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-RELEASE - Release
+G-RELEASE-FREEZE-WINDOW,Release Freeze Window,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-RELEASE-FREEZE-WINDOW - Release Freeze Window
+G-REPLAY-NONCE-STORE,Replay Nonce Store,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-REPLAY-NONCE-STORE - Replay Nonce Store
+G-ROBOTS/CANONICAL,Robots/Canonical,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ROBOTS/CANONICAL - Robots/Canonical
+G-ROBOTS/CANONICAL-STRICT,Robots/Canonical Strict,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-ROBOTS/CANONICAL-STRICT - Robots/Canonical Strict
+G-ROLE,Role,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ROLE - Role
+G-ROLE-TTL,Role Ttl,advanced_rbac_abac,medium,active,runtime,all,platform-team,,false,false,Guard G-ROLE-TTL - Role Ttl
+G-ROLLBACK-READINESS,Rollback Readiness,cicd_supply_chain,medium,active,runtime,all,platform-team,,false,false,Guard G-ROLLBACK-READINESS - Rollback Readiness
+G-ROUNDING-RULES,Roundinrules,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ROUNDING-RULES - Roundinrules
+G-ROUTE-OWNERSHIP,Route Ownership,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-ROUTE-OWNERSHIP - Route Ownership
+G-ROUTES-CANONICAL,Routes Canonical,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-ROUTES-CANONICAL - Routes Canonical
+G-ROW-LEVEL-SECURITY,Row Level Security,data_db,critical,active,runtime,all,platform-team,,false,false,Guard G-ROW-LEVEL-SECURITY - Row Level Security
+G-RUM-PRIVACY,Rum Privacy,notifications_observability,critical,active,runtime,all,platform-team,,false,false,Guard G-RUM-PRIVACY - Rum Privacy
+G-RUNTIME-PERMISSIONS,Runtime Permissions,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-RUNTIME-PERMISSIONS - Runtime Permissions
+G-SCHEMA-REGISTRY,Schema Registry,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-SCHEMA-REGISTRY - Schema Registry
+G-SCHEMA-REGISTRY-COMPAT,Schema Registry Compat,openapi_contracts,medium,active,runtime,all,platform-team,,false,false,Guard G-SCHEMA-REGISTRY-COMPAT - Schema Registry Compat
+G-SEARCH-ARABIC,Search Arabic,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-SEARCH-ARABIC - Search Arabic
+G-SECRETS-SCOPE-LINT,Secrets Scope Lint,final_operational,critical,active,runtime,all,platform-team,,false,false,Guard G-SECRETS-SCOPE-LINT - Secrets Scope Lint
+G-SEO-STRUCTURED,Seo Structured,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-SEO-STRUCTURED - Seo Structured
+G-SERVER-QPS/Q-DEPTH,Server Qps/Q Depth,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-SERVER-QPS/Q-DEPTH - Server Qps/Q Depth
+G-SHADOW-TRAFFIC,Shadow Traffic,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-SHADOW-TRAFFIC - Shadow Traffic
+G-SIGNED-URL-TTL≤RBAC,Signed Url Ttl≤Rbac,attachments_media,critical,active,runtime,all,platform-team,,false,false,Guard G-SIGNED-URL-TTL≤RBAC - Signed Url Ttl≤Rbac
+G-SIMULATE-RUN,Simulate Run,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-SIMULATE-RUN - Simulate Run
+G-SLO/SLA-GUARDS,Slo/Sla Guards,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-SLO/SLA-GUARDS - Slo/Sla Guards
+G-SLO/SLA-GUARDS-ENFORCED,Slo/Sla Guards Enforced,notifications_observability,medium,enforced,runtime,all,platform-team,,false,false,Guard G-SLO/SLA-GUARDS-ENFORCED - Slo/Sla Guards Enforced
+G-SND-CLOSE-PROOF,Snd Close Proof,service_specific,medium,active,runtime,all,platform-team,,false,false,Guard G-SND-CLOSE-PROOF - Snd Close Proof
+G-SOURCE-CORRECTNESS,Source Correctness,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-SOURCE-CORRECTNESS - Source Correctness
+G-STEPUP,Stepup,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-STEPUP - Stepup
+G-STEPUP-GUARD,Step-Up Authentication,Security,Critical,active,runtime,all,security-team,DEC-SEC-004,true,true,Enhanced authentication for sensitive operations
+G-STORE-POLICY-CHECK,Store Policy Check,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-STORE-POLICY-CHECK - Store Policy Check
+G-SUPPLY-CHAIN,Supply Chain,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-SUPPLY-CHAIN - Supply Chain
+G-SUPPLY-CHAIN-SLSA,Supply Chain Slsa,cicd_supply_chain,medium,active,runtime,all,platform-team,,false,false,Guard G-SUPPLY-CHAIN-SLSA - Supply Chain Slsa
+G-SYNTHETIC-MON,Synthetic Mon,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-SYNTHETIC-MON - Synthetic Mon
+G-TELEMETRY-SCRUBBING,Telemetry Scrubbing,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-TELEMETRY-SCRUBBING - Telemetry Scrubbing
+G-TEMPLATE-LINT,Template Lint,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-TEMPLATE-LINT - Template Lint
+G-THREAT-MODEL,Threat Model,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-THREAT-MODEL - Threat Model
+G-THROTTLE-ABUSE,Throttle Abuse,security_ops,medium,active,runtime,all,platform-team,,false,false,Guard G-THROTTLE-ABUSE - Throttle Abuse
+G-TIMEOUTS-BOUNDS,Timeouts Bounds,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-TIMEOUTS-BOUNDS - Timeouts Bounds
+G-TRACE,Traceability Coverage,Quality,Critical,active,ci,all,qa-team,DEC-QA-001,true,true,FE↔BE traceability coverage equals 1.00
+G-TTL-ARCHIVE,Ttl Archive,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-TTL-ARCHIVE - Ttl Archive
+G-TTL-PARTITIONING,Ttl Partitioning,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-TTL-PARTITIONING - Ttl Partitioning
+G-TZ-STRICT-ASIA,Tz Strict Asia,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-TZ-STRICT-ASIA - Tz Strict Asia
+G-UAT-CHECKLIST,Uat Checklist,performance_testing,medium,active,runtime,all,platform-team,,false,false,Guard G-UAT-CHECKLIST - Uat Checklist
+G-UGC,Ugc,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-UGC - Ugc
+G-VISUAL-REGRESSION-BUDGET,Visual Regression Budget,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-VISUAL-REGRESSION-BUDGET - Visual Regression Budget
+G-WEBHOOK,Webhook,global_invariants,medium,active,runtime,all,platform-team,,false,false,Guard G-WEBHOOK - Webhook
+G-WEBHOOK-CONTRACT,Webhook Contract,openapi_contracts,medium,active,runtime,all,platform-team,,false,false,Guard G-WEBHOOK-CONTRACT - Webhook Contract
+G-WEBHOOK-HMAC,Webhook HMAC Signature,Security,Critical,active,ci,webhooks,security-team,DEC-SEC-007,true,true,Webhooks must enforce HMAC signatures with anti-replay ≤300s

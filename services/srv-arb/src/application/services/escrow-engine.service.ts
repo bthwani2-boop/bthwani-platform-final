@@ -1,5 +1,5 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ArbWalletAdapter } from '../../infrastructure/adapters/wallet.adapter';
 import { ArbConfigRepository } from '../repositories/arb-config.repository';
 import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';

@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { ClaimRepository } from '../../infrastructure/repositories/claim.repository';
 import { ReportRepository } from '../../infrastructure/repositories/report.repository';

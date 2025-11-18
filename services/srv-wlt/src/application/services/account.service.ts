@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AccountRepository } from '../repositories/account.repository';
 import { AccountEntity, AccountType, AccountStatus } from '../entities/account.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface CreateAccountRequest {

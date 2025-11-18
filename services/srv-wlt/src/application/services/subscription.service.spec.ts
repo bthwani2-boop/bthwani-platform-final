@@ -8,7 +8,7 @@ import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
 import { BalanceService } from './balance.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { SubscriptionEntity, SubscriptionStatus, SubscriptionBillingCycle, SubscriptionPaymentMethod } from '../../infrastructure/entities/subscription.entity';
 import { SubscriptionInvoiceEntity, InvoiceStatus, InvoicePaymentMethod } from '../../infrastructure/entities/subscription-invoice.entity';
 import { SubscriptionRepository } from '../../infrastructure/repositories/subscription.repository';

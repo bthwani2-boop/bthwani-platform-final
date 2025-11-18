@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios, { AxiosInstance } from 'axios';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface EscrowHoldRequest {
   booking_id: string;

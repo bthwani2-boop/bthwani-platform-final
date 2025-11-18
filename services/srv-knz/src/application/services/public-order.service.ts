@@ -13,7 +13,7 @@ import { CreateKnzOrderDto, FulfilmentMode } from '../dto/public/create-order.dt
 import { WalletBridgeService } from './wallet-bridge.service';
 import { DlsBridgeService } from './dls-bridge.service';
 import { FeesAdminService } from './fees-admin.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
 export class PublicOrderService {

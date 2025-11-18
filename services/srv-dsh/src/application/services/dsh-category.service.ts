@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DshCategoryRepository } from '../repositories/dsh-category.repository';
 import { DshCategoryEntity, DshCategoryStatus } from '../entities/dsh-category.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface CreateDshCategoryDto {
   code: string;
@@ -114,13 +114,29 @@ export class DshCategoryService {
     offset?: number;
     includeThwani?: boolean;
   }): Promise<DshCategoryEntity[]> {
-    const categories = await this.findActive({
-      region: options?.region,
-      city: options?.city,
-      tags: options?.tags,
-      limit: options?.limit,
-      offset: options?.offset,
-    });
+    const findOptions: {
+      region?: string;
+      city?: string;
+      tags?: string[];
+      limit?: number;
+      offset?: number;
+    } = {};
+    if (options?.region !== undefined) {
+      findOptions.region = options.region;
+    }
+    if (options?.city !== undefined) {
+      findOptions.city = options.city;
+    }
+    if (options?.tags !== undefined) {
+      findOptions.tags = options.tags;
+    }
+    if (options?.limit !== undefined) {
+      findOptions.limit = options.limit;
+    }
+    if (options?.offset !== undefined) {
+      findOptions.offset = options.offset;
+    }
+    const categories = await this.findActive(findOptions);
 
     // Filter out Thwani if not requested
     if (!options?.includeThwani) {

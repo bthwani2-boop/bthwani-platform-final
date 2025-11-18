@@ -8,7 +8,7 @@ import {
   EntryCategory,
   EntryStatus,
 } from '../entities/journal-entry.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface PostingRequest {

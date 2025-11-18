@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ReportRepository } from '../../infrastructure/repositories/report.repository';
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { ReportEntity, ReportType } from '../../infrastructure/entities/report.entity';

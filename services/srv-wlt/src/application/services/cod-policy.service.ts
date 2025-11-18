@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from './config.service';
 import { AccountRepository } from '../repositories/account.repository';
 import { AccountType } from '../entities/account.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface CodLimitsResponse {
   captainId: string;

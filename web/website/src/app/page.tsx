@@ -5,4 +5,3 @@ import { defaultLocale } from '../i18n/request';
 export default function RootPage() {
   redirect(`/${defaultLocale}`);
 }
-

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios, { AxiosInstance } from 'axios';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniRequestEntity } from '../entities/thwani-request.entity';
 
 export interface LedgerEntryRequest {

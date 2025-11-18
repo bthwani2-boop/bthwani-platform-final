@@ -1,46 +1,52 @@
+'use client';
+
 import { useTranslations } from 'next-intl';
-import { generateMetadata as genMeta } from '../../lib/seo';
-import { locales } from '../../i18n/request';
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
-
-export const metadata = genMeta(
-  'About Us - BThwani Platform',
-  'Learn more about BThwani platform',
-  'en'
-);
 
 export default function AboutPage() {
   const t = useTranslations('About');
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900">
-        {t('title')}
-      </h1>
-      
-      <div className="prose max-w-none">
-        <p className="text-lg text-gray-600 mb-6">
-          {t('description')}
-        </p>
-        
-        <h2 className="text-2xl font-bold mt-8 mb-4">
-          {t('mission.title')}
-        </h2>
-        <p className="text-gray-600 mb-6">
-          {t('mission.description')}
-        </p>
-        
-        <h2 className="text-2xl font-bold mt-8 mb-4">
-          {t('vision.title')}
-        </h2>
-        <p className="text-gray-600">
-          {t('vision.description')}
-        </p>
+    <div className="min-h-screen bg-white">
+      {/* Hero Section - خفيف مع حدود */}
+      <section className="border-b border-gray-200 py-16 md:py-24 bg-bg-muted">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight text-text-primary">
+            {t('title')}
+          </h1>
+          <p className="text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">
+            {t('description')}
+          </p>
+        </div>
+      </section>
+
+      {/* Content Section - 70-75% أبيض */}
+      <div className="container mx-auto px-4 py-16 md:py-24">
+        <div className="max-w-4xl mx-auto">
+          {/* Mission Card */}
+          <div className="bg-white p-8 md:p-12 rounded-2xl shadow-soft border border-gray-200 mb-8">
+            <div className="flex items-center mb-6">
+              <div className="w-12 h-12 bg-primary-soft rounded-xl flex items-center justify-center mr-4">
+                <span className="text-2xl">🎯</span>
+              </div>
+              <h2 className="text-3xl font-bold text-text-primary">{t('mission.title')}</h2>
+            </div>
+            <p className="text-lg text-text-secondary leading-relaxed">
+              {t('mission.description')}
+            </p>
+          </div>
+
+          {/* Vision Card */}
+          <div className="bg-white p-8 md:p-12 rounded-2xl shadow-soft border border-gray-200">
+            <div className="flex items-center mb-6">
+              <div className="w-12 h-12 bg-primary-soft rounded-xl flex items-center justify-center mr-4">
+                <span className="text-2xl">👁️</span>
+              </div>
+              <h2 className="text-3xl font-bold text-text-primary">{t('vision.title')}</h2>
+            </div>
+            <p className="text-lg text-text-secondary leading-relaxed">{t('vision.description')}</p>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
-

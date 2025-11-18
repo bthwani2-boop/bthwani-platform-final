@@ -7,7 +7,7 @@ import { UpdateBookingStatusDto } from '../dto/bookings/update-booking-status.dt
 import { EscrowEngineService } from './escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { ArbAuditLogger } from './audit-logger.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { Request } from 'express';
 
 @Injectable()

@@ -4,7 +4,7 @@ import { SndRequestRepository } from '../repositories/request.repository';
 import { SndChatMessageEntity, SndChatMessageDirection } from '../entities/chat-message.entity';
 import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
 import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { SndRequestEntity, SndRequestType } from '../entities/request.entity';
 import * as crypto from 'crypto';

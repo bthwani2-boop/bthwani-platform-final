@@ -1,0 +1,124 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
+import {partnerService} from '../../services/partner/partnerService';
+
+export const PartnerApproveScreen: React.FC = () => {
+  const {t} = useTranslation();
+  const navigation = useNavigation<any>();
+  const route = useRoute<{params: {partnerId: string}}>();
+  const [loading, setLoading] = useState(false);
+  const [notes, setNotes] = useState('');
+
+  const handleApprove = async () => {
+    try {
+      setLoading(true);
+      await partnerService.approvePartner(route.params.partnerId, notes);
+      Alert.alert('نجح', 'تمت الموافقة على الشريك');
+      navigation.goBack();
+    } catch (error) {
+      Alert.alert('خطأ', 'فشلت الموافقة على الشريك');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleReject = async () => {
+    if (!notes.trim()) {
+      Alert.alert('خطأ', 'الرجاء إدخال سبب الرفض');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await partnerService.rejectPartner(route.params.partnerId, notes);
+      Alert.alert('نجح', 'تم رفض الشريك');
+      navigation.goBack();
+    } catch (error) {
+      Alert.alert('خطأ', 'فشل رفض الشريك');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <TextInput
+        style={styles.input}
+        placeholder="ملاحظات (اختياري)"
+        value={notes}
+        onChangeText={setNotes}
+        multiline
+      />
+      <TouchableOpacity
+        style={[styles.approveButton, loading && styles.buttonDisabled]}
+        onPress={handleApprove}
+        disabled={loading}>
+        {loading ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <Text style={styles.buttonText}>{t('partners.approve')}</Text>
+        )}
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={[styles.rejectButton, loading && styles.buttonDisabled]}
+        onPress={handleReject}
+        disabled={loading}>
+        {loading ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <Text style={styles.buttonText}>{t('partners.reject')}</Text>
+        )}
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+    padding: 16,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    padding: 16,
+    fontSize: 16,
+    marginBottom: 16,
+    backgroundColor: '#fff',
+    minHeight: 100,
+  },
+  approveButton: {
+    backgroundColor: '#28a745',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  rejectButton: {
+    backgroundColor: '#dc3545',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+});
+

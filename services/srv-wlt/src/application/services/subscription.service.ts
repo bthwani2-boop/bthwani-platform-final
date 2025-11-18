@@ -11,7 +11,7 @@ import { SubscriptionEntity, SubscriptionStatus, SubscriptionBillingCycle, Subsc
 import { SubscriptionInvoiceEntity, InvoiceStatus, InvoicePaymentMethod } from '../../infrastructure/entities/subscription-invoice.entity';
 import { SubscriptionRepository } from '../../infrastructure/repositories/subscription.repository';
 import { SubscriptionInvoiceRepository } from '../../infrastructure/repositories/subscription-invoice.repository';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface SubscriptionPlan {

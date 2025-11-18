@@ -3,7 +3,7 @@ import { MetricsService } from '../../../core/services/metrics.service';
 import { JournalEntryRepository } from '../repositories/journal-entry.repository';
 import { SettlementBatchRepository } from '../repositories/settlement-batch.repository';
 import { BatchStatus } from '../entities/settlement-batch.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
 export class MetricsAdapterService {

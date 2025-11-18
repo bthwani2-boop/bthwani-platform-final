@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { OrderRepository } from '../repositories/order.repository';
 import { OrderEntity, OrderStatus, PaymentMethod } from '../entities/order.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { WltService } from '../../../shared/services/wlt.service';
 import { DSH_CONFIG } from '../../config/dsh.config';
 

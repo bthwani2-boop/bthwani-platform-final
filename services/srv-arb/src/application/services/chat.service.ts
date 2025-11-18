@@ -7,7 +7,7 @@ import {
 } from '../entities/booking-chat-message.entity';
 import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
 import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import * as crypto from 'crypto';
 

@@ -4,7 +4,7 @@ import {
   BadRequestException,
   ForbiddenException,
 } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndCategoryRepository } from '../repositories/category.repository';
 import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../entities/request.entity';

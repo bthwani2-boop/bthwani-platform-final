@@ -31,4 +31,3 @@ export function trackServiceClick(service: string) {
 export function trackCTAClick(cta: string, location: string) {
   trackEvent('cta_click', { cta, location });
 }
-

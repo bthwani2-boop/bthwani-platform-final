@@ -3,7 +3,7 @@ import { BadRequestException } from '@nestjs/common';
 import { EscrowEngineService } from './escrow-engine.service';
 import { ArbWalletAdapter } from '../../infrastructure/adapters/wallet.adapter';
 import { ArbConfigRepository } from '../repositories/arb-config.repository';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';
 import { OfferEntity, OfferStatus, DepositPolicy } from '../entities/offer.entity';
 import { ConfigScope } from '../entities/arb-config.entity';

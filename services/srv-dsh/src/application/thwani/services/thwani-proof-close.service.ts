@@ -8,7 +8,7 @@ import { ThwaniProofCloseRepository } from '../repositories/thwani-proof-close.r
 import { ThwaniRequestRepository } from '../repositories/thwani-request.repository';
 import { ThwaniProofCloseEntity } from '../entities/thwani-proof-close.entity';
 import { ThwaniRequestEntity, ThwaniRequestStatus } from '../entities/thwani-request.entity';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniWalletAdapter } from '../adapters/thwani-wallet.adapter';
 import { ThwaniNotificationAdapter } from '../adapters/thwani-notification.adapter';
 

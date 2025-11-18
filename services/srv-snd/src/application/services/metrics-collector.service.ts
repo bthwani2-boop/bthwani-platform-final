@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
 import { SndRequestStatus, SndRequestType } from '../entities/request.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface SndKPIs {
   requests_total: number;

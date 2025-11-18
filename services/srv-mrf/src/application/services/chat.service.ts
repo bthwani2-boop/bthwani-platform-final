@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { ChatMessageRepository } from '../../infrastructure/repositories/chat-message.repository';
 import { ReportRepository } from '../../infrastructure/repositories/report.repository';

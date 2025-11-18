@@ -6,7 +6,7 @@ import { OfferRepository } from '../repositories/offer.repository';
 import { EscrowEngineService } from './escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { ArbAuditLogger } from './audit-logger.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';
 import { OfferEntity, OfferStatus } from '../entities/offer.entity';
 import { CreateBookingDto } from '../dto/bookings/create-booking.dto';

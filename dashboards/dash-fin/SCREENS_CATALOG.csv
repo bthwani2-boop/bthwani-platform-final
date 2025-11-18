@@ -1,5 +1,16 @@
 screen_id,screen_title,related_service,main_endpoint,role,status,notes
-DASH_FINANCE_LEDGER_OVERVIEW,WLT Ledger,WLT,/api/wlt/ledger,finance,DRAFT,"مؤشرات Ledger الأساسية"
-DASH_FINANCE_SETTLEMENTS,تسويات الشركاء,WLT,/api/wlt/settlements,finance,DRAFT,"يخضع لخطوة Step-Up"
-DASH_FINANCE_PAYOUTS,صرفيات بنكية,WLT,/api/wlt/payouts,finance,DRAFT,"Dual-Sign إلزامي"
-
+fin.overview.dashboard,لوحة التحكم المالية,FIN,/api/fin/ledger,finance,READY,ملخص مالي شامل
+fin.ledger.chart_of_accounts,شجرة الحسابات,FIN,/api/fin/ledger/accounts/tree,finance,READY,عرض هرمي لشجرة الحسابات
+fin.ledger.journals,قائمة القيود,FIN,/api/fin/journal,finance,READY,جميع القيود مع فلترة
+fin.ledger.journal_detail,تفاصيل القيد,FIN,/api/fin/journal/:id,finance,READY,تفاصيل القيد مع الأسطر
+fin.settlements.vendor_list,قائمة الشركاء,FIN,/api/fin/parties?type=vendor,finance,READY,قائمة جميع الشركاء
+fin.settlements.batch_review,مراجعة دفعات التسوية,WLT,/api/wlt/settlements,finance,READY,مراجعة دفعات التسوية
+fin.settlements.batch_approval,موافقة دفعات التسوية,WLT,/api/wlt/settlements/:id/approve,finance,READY,يخضع لخطوة Step-Up و Dual-Sign
+fin.reconcile.bank,المطابقة البنكية,FIN,/api/fin/reconcile/bank,finance,DRAFT,مطابقة حركات البنك
+fin.reconcile.cod,مطابقة COD,WLT,/api/wlt/cod,finance,DRAFT,مطابقة COD للكباتن
+fin.wallet.accounts,حسابات Wallet,WLT,/api/wlt/accounts,finance,READY,جميع حسابات Wallet
+fin.wallet.movements,حركات Wallet,WLT,/api/wlt/accounts/:id/statement,finance,READY,حركات حساب Wallet
+fin.assets.registry,سجل الأصول,ASSETS,/api/assets,finance,READY,جميع الأصول الثابتة
+fin.assets.depreciation_schedule,جدول الإهلاك,ASSETS,/api/assets/depreciation,finance,READY,جدول الإهلاك الشهري
+fin.export.payroll,تصدير الرواتب,HR,/api/fin/export/payroll,finance,READY,تصدير الرواتب إلى Excel
+fin.export.settlement,تصدير التسويات,FIN,/api/fin/export/settlement,finance,READY,تصدير التسويات إلى Excel

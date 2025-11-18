@@ -1,7 +1,8 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '../../i18n/request';
+import { isValidLocale } from '../../lib/guards/locale.guard';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import LocaleHtml from '../../components/LocaleHtml';
@@ -18,22 +19,35 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: { locale: string };
 }) {
-  // Validate locale
-  if (!locales.includes(locale as any)) {
+  // Guard: Validate locale using locale guard
+  if (!isValidLocale(locale)) {
     notFound();
   }
 
-  // Providing all messages to the client
-  const messages = await getMessages();
+  // Enable static rendering
+  setRequestLocale(locale);
+
+  // Guard: Safe get messages with error handling
+  let messages;
+  try {
+    messages = await getMessages();
+  } catch (error) {
+    console.error(`Error loading messages for locale ${locale}:`, error);
+    messages = {};
+  }
+
+  // Guard: Validate messages structure
+  if (!messages || typeof messages !== 'object') {
+    console.warn(`Invalid messages structure for locale ${locale}`);
+    messages = {};
+  }
 
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
       <LocaleHtml />
       <div className="flex flex-col min-h-screen">
         <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
+        <main className="flex-grow">{children}</main>
         <Footer />
       </div>
       {/* Analytics - Plausible */}

@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { ConfigService as NestConfigService } from '@nestjs/config';
 import { RuntimeConfigRepository } from '../repositories/runtime-config.repository';
 import { RuntimeConfigEntity, ConfigScope, ConfigStatus } from '../entities/runtime-config.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface GetConfigRequest {

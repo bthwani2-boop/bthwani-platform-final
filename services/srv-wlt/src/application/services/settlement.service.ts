@@ -4,7 +4,7 @@ import { JournalEntryRepository } from '../repositories/journal-entry.repository
 import { LedgerEngine } from './ledger-engine.service';
 import { SettlementBatchEntity, BatchStatus } from '../entities/settlement-batch.entity';
 import { EntryType, EntryCategory } from '../entities/journal-entry.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 
 export interface CreateBatchRequest {

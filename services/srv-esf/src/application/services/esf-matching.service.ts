@@ -9,7 +9,7 @@ import {
   RhFactor,
 } from '../entities/esf-request.entity';
 import { EsfMatchEntity, EsfMatchStatus } from '../entities/esf-match.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { EsfMetricsCollector } from './esf-metrics-collector.service';
 

@@ -15,8 +15,38 @@ html[dir='ltr'] {
   font-family: var(--font-english);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
+  background-color: #FFFFFF; /* 70-75% أبيض - الخلفية الأساسية */
 }
 
+/* Focus Management */
+*:focus-visible {
+  outline: 2px solid #0A2F5C;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* RTL Enhancements */
+[dir='rtl'] {
+  direction: rtl;
+}
+
+[dir='rtl'] .text-left {
+  text-align: right;
+}
+
+[dir='ltr'] .text-right {
+  text-align: left;
+}

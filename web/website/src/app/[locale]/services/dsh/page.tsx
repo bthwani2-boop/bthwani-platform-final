@@ -1,75 +1,90 @@
+'use client';
+
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
-import Button from '../../../components/ui/Button';
-import Card from '../../../components/ui/Card';
-import { generateMetadata as genMeta } from '../../../lib/seo';
-import { locales } from '../../../i18n/request';
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
-
-export const metadata = genMeta(
-  'Delivery & Shopping - BThwani Platform',
-  'Order from restaurants and stores and get fast, secure delivery',
-  'en',
-  '/services/dsh'
-);
+import Button from '../../../../components/ui/Button';
+import Card from '../../../../components/ui/Card';
 
 export default function DSHServicePage() {
-  const t = useTranslations('Services.DSH');
-  const locale = useLocale();
+  const t = useTranslations('Services.dsh');
+
+  const features = [
+    {
+      key: 'fast',
+      icon: '⚡',
+    },
+    {
+      key: 'secure',
+      icon: '🔒',
+    },
+    {
+      key: 'wide',
+      icon: '🌐',
+    },
+    {
+      key: 'tracking',
+      icon: '📍',
+    },
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-6 text-gray-900">
-          {t('title')}
-        </h1>
-        
-        <p className="text-xl text-gray-600 mb-8">
-          {t('description')}
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <Card>
-            <h3 className="text-2xl font-bold mb-4 text-primary">{t('features.fast.title')}</h3>
-            <p className="text-gray-600">{t('features.fast.description')}</p>
-          </Card>
-          
-          <Card>
-            <h3 className="text-2xl font-bold mb-4 text-primary">{t('features.secure.title')}</h3>
-            <p className="text-gray-600">{t('features.secure.description')}</p>
-          </Card>
-          
-          <Card>
-            <h3 className="text-2xl font-bold mb-4 text-primary">{t('features.wide.title')}</h3>
-            <p className="text-gray-600">{t('features.wide.description')}</p>
-          </Card>
-          
-          <Card>
-            <h3 className="text-2xl font-bold mb-4 text-primary">{t('features.tracking.title')}</h3>
-            <p className="text-gray-600">{t('features.tracking.description')}</p>
-          </Card>
+    <div className="min-h-screen bg-white">
+      {/* Hero Section - خفيف مع حدود */}
+      <section className="border-b border-primary-medium py-16 md:py-24 bg-primary-soft">
+        <div className="container mx-auto px-4 text-center">
+          <div className="text-6xl mb-6">🚚</div>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight text-primary-bold">
+            {t('title')}
+          </h1>
+          <p className="text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">
+            {t('description')}
+          </p>
         </div>
+      </section>
 
-        <div className="text-center">
-          <Link 
-            href="https://app.bthwani.com/dsh"
-            onClick={() => {
-              if (typeof window !== 'undefined' && (window as any).plausible) {
-                (window as any).plausible('site.service_click', { props: { service: 'dsh', source: 'website' } });
-              }
-            }}
-          >
-            <Button size="lg">
-              {t('cta')}
-            </Button>
-          </Link>
+      {/* Features Section - 70-75% أبيض */}
+      <div className="container mx-auto px-4 py-16 md:py-24">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {features.map((feature) => (
+              <Card key={feature.key} hover className="p-8">
+                <div className="text-5xl mb-6">{feature.icon}</div>
+                <h3 className="text-2xl font-bold mb-4 text-text-primary">
+                  {t(`features.${feature.key}.title`)}
+                </h3>
+                <p className="text-text-secondary leading-relaxed">
+                  {t(`features.${feature.key}.description`)}
+                </p>
+              </Card>
+            ))}
+          </div>
+
+          {/* CTA Section - 10% Accent */}
+          <div className="text-center">
+            <Link
+              href="https://app.bthwani.com/dsh"
+              onClick={() => {
+                if (typeof window !== 'undefined' && 'plausible' in window) {
+                  (
+                    window as {
+                      plausible: (
+                        event: string,
+                        options?: { props?: Record<string, string> },
+                      ) => void;
+                    }
+                  ).plausible('site.service_click', {
+                    props: { service: 'dsh', source: 'website' },
+                  });
+                }
+              }}
+            >
+              <Button variant="secondary" size="lg">
+                {t('cta')}
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

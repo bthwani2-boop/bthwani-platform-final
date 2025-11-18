@@ -21,6 +21,7 @@
   "Header": {
     "services": "Services",
     "about": "About",
+    "join": "Join Us",
     "getStarted": "Get Started"
   },
   "Footer": {
@@ -69,87 +70,276 @@
       "description": "To be the leading digital platform in the region."
     }
   },
-  "Services.DSH": {
-    "title": "Delivery & Shopping",
-    "description": "Order from restaurants and stores and get fast, secure delivery",
-    "features": {
-      "fast": {
-        "title": "Fast Delivery",
-        "description": "Get your orders as quickly as possible"
+  "Services": {
+    "title": "Our Services",
+    "dsh": {
+      "name": "Delivery & Shopping",
+      "title": "Delivery & Shopping",
+      "description": "Order from restaurants and stores and get fast, secure delivery",
+      "features": {
+        "fast": {
+          "title": "Fast Delivery",
+          "description": "Get your orders as quickly as possible"
+        },
+        "secure": {
+          "title": "Secure & Reliable",
+          "description": "Secure payment system and real-time tracking"
+        },
+        "wide": {
+          "title": "Wide Selection",
+          "description": "Many restaurants and stores available"
+        },
+        "tracking": {
+          "title": "Real-time Tracking",
+          "description": "Track your order in real-time"
+        }
       },
-      "secure": {
-        "title": "Secure & Reliable",
-        "description": "Secure payment system and real-time tracking"
+      "cta": "Start Ordering Now"
+    },
+    "knz": {
+      "name": "Marketplace",
+      "title": "Marketplace",
+      "description": "An online marketplace for buying and selling products and services",
+      "features": {
+        "categories": {
+          "title": "Diverse Categories",
+          "description": "All categories available for buying and selling"
+        },
+        "secure": {
+          "title": "Secure Transactions",
+          "description": "Escrow system to protect buyers and sellers"
+        }
       },
-      "wide": {
-        "title": "Wide Selection",
-        "description": "Many restaurants and stores available"
+      "cta": "Browse Marketplace"
+    },
+    "amn": {
+      "name": "Safe Taxi",
+      "title": "Safe Taxi",
+      "description": "Safe and reliable transportation service within cities",
+      "features": {
+        "safe": {
+          "title": "Safe Transportation",
+          "description": "Trusted drivers and safe vehicles"
+        },
+        "reliable": {
+          "title": "Reliable",
+          "description": "Always arrive on time"
+        }
       },
-      "tracking": {
-        "title": "Real-time Tracking",
-        "description": "Track your order in real-time"
-      }
-    },
-    "cta": "Start Ordering Now"
-  },
-  "Services.KNZ": {
-    "title": "Marketplace",
-    "description": "An online marketplace for buying and selling products and services",
-    "features": {
-      "categories": {
-        "title": "Diverse Categories",
-        "description": "All categories available for buying and selling"
-      },
-      "secure": {
-        "title": "Secure Transactions",
-        "description": "Escrow system to protect buyers and sellers"
-      }
-    },
-    "cta": "Browse Marketplace"
-  },
-  "Services.AMN": {
-    "title": "Safe Taxi",
-    "description": "Safe and reliable transportation service within cities",
-    "features": {
-      "safe": {
-        "title": "Safe Transportation",
-        "description": "Trusted drivers and safe vehicles"
-      },
-      "reliable": {
-        "title": "Reliable",
-        "description": "Always arrive on time"
-      }
-    },
-    "cta": "Book a Ride"
-  },
-  "Legal.Terms": {
-    "title": "Terms & Conditions",
-    "section1": {
-      "title": "Acceptance",
-      "content": "By using BThwani platform, you agree to be bound by these terms and conditions."
-    },
-    "section2": {
-      "title": "Use of Service",
-      "content": "The service must be used legally and in accordance with these terms."
-    },
-    "section3": {
-      "title": "Liability",
-      "content": "We are not liable for any damages that may result from using the service."
+      "cta": "Book a Ride"
     }
   },
-  "Legal.Privacy": {
-    "title": "Privacy Policy",
-    "section1": {
-      "title": "Information Collection",
-      "content": "We collect information necessary to provide our services and improve your experience."
+  "Legal": {
+    "Terms": {
+      "title": "Terms & Conditions",
+      "section1": {
+        "title": "Acceptance",
+        "content": "By using BThwani platform, you agree to be bound by these terms and conditions."
+      },
+      "section2": {
+        "title": "Use of Service",
+        "content": "The service must be used legally and in accordance with these terms."
+      },
+      "section3": {
+        "title": "Liability",
+        "content": "We are not liable for any damages that may result from using the service."
+      }
     },
-    "section2": {
-      "title": "Use of Information",
-      "content": "We use information only to provide services and improve the platform."
+    "Privacy": {
+      "title": "Privacy Policy",
+      "section1": {
+        "title": "Information Collection",
+        "content": "We collect information necessary to provide our services and improve your experience."
+      },
+      "section2": {
+        "title": "Use of Information",
+        "content": "We use information only to provide services and improve the platform."
+      },
+      "section3": {
+        "title": "Information Protection",
+        "content": "We protect your information using the latest security technologies."
+      }
+    }
+  },
+  "Join": {
+    "title": "Join Us",
+    "subtitle": "Choose the way to join that suits you",
+    "captain": {
+      "title": "Join as Captain",
+      "subtitle": "Earn with BThwani",
+      "description": "Be part of our trusted driver network and earn extra income by delivering orders and transporting passengers safely and reliably.",
+      "benefits": {
+        "title": "Benefits",
+        "flexible": {
+          "title": "Flexible Income",
+          "description": "Earn on your own schedule. No fixed working hours required."
+        },
+        "support": {
+          "title": "Full Support",
+          "description": "Comprehensive training before you start and 24/7 technical support."
+        },
+        "safety": {
+          "title": "Safety & Reliability",
+          "description": "Comprehensive insurance and rating system to protect you."
+        },
+        "payments": {
+          "title": "Fast Payments",
+          "description": "Daily earnings withdrawal. Secure and guaranteed payments."
+        }
+      },
+      "requirements": {
+        "title": "Requirements",
+        "license": "Valid driver's license",
+        "vehicle": "Vehicle in good condition",
+        "id": "Valid national ID",
+        "record": "Clean record"
+      },
+      "steps": {
+        "title": "Join Steps",
+        "step1": "Register: Fill out the form below",
+        "step2": "Verification: We'll verify your documents",
+        "step3": "Training: Attend a short training session",
+        "step4": "Start: Start earning money!"
+      },
+      "cta": "Sign Up Now and Start Earning"
     },
-    "section3": {
-      "title": "Information Protection",
-      "content": "We protect your information using the latest security technologies."
+    "partner": {
+      "title": "Join as Partner",
+      "subtitle": "Grow Your Business with BThwani",
+      "description": "Expand your customer base and increase sales by joining BThwani platform. We provide you with the tools and support you need for success.",
+      "benefits": {
+        "title": "Benefits",
+        "reach": {
+          "title": "Reach Thousands of Customers",
+          "description": "Show your products/services to thousands of users and increase sales by up to 300%."
+        },
+        "management": {
+          "title": "Easy Management",
+          "description": "Comprehensive dashboard to manage orders and detailed performance reports."
+        },
+        "support": {
+          "title": "Dedicated Support",
+          "description": "Dedicated relationship manager and 24/7 technical support."
+        },
+        "marketing": {
+          "title": "Free Marketing",
+          "description": "Appear in search results and promotional offers on the platform."
+        }
+      },
+      "types": {
+        "title": "Partnership Types",
+        "restaurant": {
+          "title": "Restaurants",
+          "description": "Display your menu and receive orders automatically."
+        },
+        "store": {
+          "title": "Stores",
+          "description": "Display your products and manage inventory easily."
+        },
+        "service": {
+          "title": "Service Providers",
+          "description": "Display your services and book appointments with secure escrow system."
+        }
+      },
+      "requirements": {
+        "title": "Requirements",
+        "license": "Valid business license",
+        "tax": "Tax registration (if applicable)",
+        "quality": "High-quality products/services",
+        "standards": "Commitment to service standards"
+      },
+      "steps": {
+        "title": "Join Steps",
+        "step1": "Register: Fill out the form below",
+        "step2": "Review: We'll review your application within 48 hours",
+        "step3": "Sign: Sign partnership agreement",
+        "step4": "Setup: Setup your store/menu",
+        "step5": "Start: Start receiving orders!"
+      },
+      "cta": "Sign Up Now and Expand Your Business"
+    },
+    "employee": {
+      "title": "Join Our Team",
+      "subtitle": "Careers at BThwani",
+      "description": "We're looking for exceptional talents to join our growing team. If you're passionate about technology and customer service, you're in the right place.",
+      "benefits": {
+        "title": "Why Work With Us?",
+        "culture": {
+          "title": "Positive Culture",
+          "description": "Motivating and supportive work environment with opportunities for growth and development."
+        },
+        "compensation": {
+          "title": "Competitive Benefits",
+          "description": "Competitive salary, health insurance, paid leave, and performance bonuses."
+        },
+        "development": {
+          "title": "Professional Development",
+          "description": "Continuous training programs, promotion opportunities, and conference attendance."
+        },
+        "balance": {
+          "title": "Work-Life Balance",
+          "description": "Flexible working hours, remote work (depending on position), and official holidays."
+        }
+      },
+      "positions": {
+        "title": "Available Positions",
+        "development": "Software Development",
+        "customer": "Customer Service",
+        "marketing": "Marketing & Sales",
+        "operations": "Management & Operations"
+      },
+      "requirements": {
+        "title": "General Requirements",
+        "passion": "Passion for work and dedication",
+        "communication": "Excellent communication skills",
+        "teamwork": "Ability to work in a team",
+        "quality": "Commitment to quality standards"
+      },
+      "steps": {
+        "title": "Application Steps",
+        "step1": "Explore Jobs: Browse available positions",
+        "step2": "Apply: Fill out the form and attach your CV",
+        "step3": "Interview: We'll contact you for an interview",
+        "step4": "Join: Welcome to the team!"
+      },
+      "cta": "Browse Available Positions"
+    },
+    "form": {
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "message": "Message (Optional)",
+      "submit": "Submit",
+      "submitting": "Submitting...",
+      "success": "Your application has been submitted successfully! We'll contact you soon.",
+      "error": "An error occurred. Please try again."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "captain": {
+        "q1": "How much can I earn?",
+        "a1": "It depends on the number of hours and orders. Average income: 50,000-150,000 YER per month.",
+        "q2": "Do I need my own vehicle?",
+        "a2": "Yes, you must have a vehicle in good condition.",
+        "q3": "When do I get paid?",
+        "a3": "You can withdraw earnings daily after completing orders."
+      },
+      "partner": {
+        "q1": "What are the joining fees?",
+        "a1": "There are no joining fees. We take a small percentage from each successful order.",
+        "q2": "How long does it take to set up the store?",
+        "a2": "Usually 2-3 business days after your application is approved.",
+        "q3": "Can I manage inventory?",
+        "a3": "Yes, the dashboard allows you to manage inventory easily."
+      },
+      "employee": {
+        "q1": "Can I work remotely?",
+        "a1": "It depends on the position. Some positions allow remote work.",
+        "q2": "What are the working hours?",
+        "a2": "Flexible hours depending on the position. Most positions are 8 hours per day.",
+        "q3": "Is there training?",
+        "a3": "Yes, we provide comprehensive training at the start of work."
+      }
     }
   }
 }

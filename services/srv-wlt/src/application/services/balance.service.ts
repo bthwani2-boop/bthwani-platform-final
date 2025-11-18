@@ -4,7 +4,7 @@ import { JournalEntryRepository } from '../repositories/journal-entry.repository
 import { AccountService } from './account.service';
 import { AccountEntity } from '../entities/account.entity';
 import { JournalEntryEntity, EntryStatus, EntryCategory } from '../entities/journal-entry.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface BalanceResponse {
   accountId: string;

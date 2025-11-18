@@ -7,19 +7,31 @@ interface CardProps {
   children: ReactNode;
   className?: string;
   hover?: boolean;
+  variant?: 'default' | 'primary' | 'accent';
 }
 
-export default function Card({ children, className, hover = false }: CardProps) {
+export default function Card({
+  children,
+  className,
+  hover = false,
+  variant = 'default',
+}: CardProps) {
+  const variantStyles = {
+    default: 'bg-white border-gray-200',
+    primary: 'bg-primary-soft border-primary-medium',
+    accent: 'bg-accent-soft border-accent-medium',
+  };
+
   return (
     <div
       className={cn(
-        'bg-white rounded-lg shadow-md border border-gray-200 p-6',
-        hover && 'hover:shadow-lg transition-shadow',
-        className
+        'rounded-2xl shadow-soft border p-6 transition-all duration-300',
+        variantStyles[variant],
+        hover && 'hover:shadow-medium hover:-translate-y-1',
+        className,
       )}
     >
       {children}
     </div>
   );
 }
-

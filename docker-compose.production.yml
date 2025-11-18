@@ -1,0 +1,245 @@
+version: '3.8'
+
+services:
+  # DSH Service
+  dsh:
+    image: bthwani-dsh:latest
+    container_name: bthwani-dsh
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=dsh
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/dsh/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # ESF Service
+  esf:
+    image: bthwani-esf:latest
+    container_name: bthwani-esf
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=esf
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/esf/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # AMN Service
+  amn:
+    image: bthwani-amn:latest
+    container_name: bthwani-amn
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=amn
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/amn/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # KWD Service
+  kwd:
+    image: bthwani-kwd:latest
+    container_name: bthwani-kwd
+    ports:
+      - "3004:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=kwd
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/kwd/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # WLT Service
+  wlt:
+    image: bthwani-wlt:latest
+    container_name: bthwani-wlt
+    ports:
+      - "3005:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=wlt
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/wlt/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # ARB Service
+  arb:
+    image: bthwani-arb:latest
+    container_name: bthwani-arb
+    ports:
+      - "3006:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=arb
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+      - wlt
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/arb/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # SND Service
+  snd:
+    image: bthwani-snd:latest
+    container_name: bthwani-snd
+    ports:
+      - "3007:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=snd
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/snd/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # KNZ Service
+  knz:
+    image: bthwani-knz:latest
+    container_name: bthwani-knz
+    ports:
+      - "3008:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=knz
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+      - arb
+      - wlt
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/knz/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # MRF Service
+  mrf:
+    image: bthwani-mrf:latest
+    container_name: bthwani-mrf
+    ports:
+      - "3009:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVICE_NAME=mrf
+    env_file:
+      - .env.production
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/mrf/health/live', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: bthwani-postgres-prod
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-bthwani_prod}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis Cache/Queue
+  redis:
+    image: redis:7-alpine
+    container_name: bthwani-redis-prod
+    command: redis-server --requirepass ${CACHE_PASSWORD:-} --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  default:
+    name: bthwani-production
+

@@ -7,7 +7,7 @@ import { useOrder } from '../../../hooks/useOrders';
 import Card from '../../../components/ui/Card';
 import Loading from '../../../components/ui/Loading';
 import Button from '../../../components/ui/Button';
-import ProtectedRoute from '../../../components/ProtectedRoute';
+import ProtectedRoute from '@/components/ProtectedRoute';
 import { formatDate, formatCurrency } from '../../../lib/utils';
 
 export default function OrderDetailsPage() {

@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { StoreRepository } from '../../infrastructure/repositories/store.repository';
 import { StoreEntity, StoreStatus } from '../../infrastructure/entities/store.entity';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
 export class DshStoreService {

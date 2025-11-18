@@ -5,7 +5,7 @@ import {
   ThwaniChatMessageEntity,
   ThwaniChatMessageDirection,
 } from '../entities/thwani-chat-message.entity';
-import { LoggerService } from '../../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { ThwaniNotificationAdapter } from '../adapters/thwani-notification.adapter';
 import { ThwaniRequestEntity } from '../entities/thwani-request.entity';
 import * as crypto from 'crypto';

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { DshCustomersService } from './dsh-customers.service';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 
 describe('DshCustomersService', () => {
   let service: DshCustomersService;

@@ -1,0 +1,661 @@
+openapi: 3.0.3
+info:
+  title: BThwani — FIN Service API
+  version: '2025-01-XX'
+  description: 'Financial Engine Service API.
+
+    Hosts:
+
+    - api.bthwani.com -- FIN API (consumed by dashboards and other services).
+
+    - admin.bthwani.com -- admin dashboard (DASH-FIN).'
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+servers:
+  - url: https://api-dev.bthwani.com
+  - url: https://api-stage.bthwani.com
+  - url: https://api.bthwani.com
+x-host-policy:
+  https://api.bthwani.com:
+    scope: SRV-FIN v1.0 API
+    allowedOrigins:
+      - https://admin.bthwani.com
+    notes:
+      - JWT bearerAuth required; Idempotency-Key mandatory for writes.
+tags:
+  - name: DASH-FIN
+  - name: SYSTEM
+paths:
+  /api/fin/ledger/accounts:
+    post:
+      operationId: fin_create_ledger_account
+      summary: Create ledger account
+      description: Create a new ledger account in chart of accounts
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLedgerAccountRequest'
+      responses:
+        '201':
+          description: Ledger account created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerAccount'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_ledger_account
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: fin_list_ledger_accounts
+      summary: List all ledger accounts
+      description: List all ledger accounts
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Ledger accounts list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LedgerAccount'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_ledger_accounts
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: admin
+  /api/fin/ledger/accounts/tree:
+    get:
+      operationId: fin_get_chart_of_accounts_tree
+      summary: Get chart of accounts tree
+      description: Get hierarchical chart of accounts tree
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Chart of accounts tree
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerAccountTree'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_chart_of_accounts_tree
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /api/fin/ledger/accounts/{id}:
+    get:
+      operationId: fin_get_ledger_account
+      summary: Get ledger account by ID
+      description: Get ledger account details by ID
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ledger account found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerAccount'
+        '404':
+          description: Ledger account not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_ledger_account
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /api/fin/journal:
+    post:
+      operationId: fin_create_journal_entry
+      summary: Create journal entry
+      description: Create a new journal entry
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJournalEntryRequest'
+      responses:
+        '201':
+          description: Journal entry created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/fin/journal/{id}:
+    get:
+      operationId: fin_get_journal_entry
+      summary: Get journal entry by ID
+      description: Get journal entry details by ID
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Journal entry found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        '404':
+          description: Journal entry not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+    post:
+      operationId: fin_post_journal_entry
+      summary: Post journal entry
+      description: Post a journal entry to ledger
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Journal entry posted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: post_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/fin/journal/{id}/reverse:
+    post:
+      operationId: fin_reverse_journal_entry
+      summary: Reverse journal entry
+      description: Reverse a posted journal entry
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Journal entry reversed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: reverse_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/fin/parties:
+    post:
+      operationId: fin_create_party
+      summary: Create party
+      description: Create a new financial party
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePartyRequest'
+      responses:
+        '201':
+          description: Party created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Party'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_party
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: fin_list_parties
+      summary: List parties
+      description: List all financial parties
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Parties list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Party'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_parties
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: admin
+  /api/fin/parties/{id}:
+    get:
+      operationId: fin_get_party
+      summary: Get party by ID
+      description: Get party details by ID
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Party found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Party'
+        '404':
+          description: Party not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_party
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /api/fin/export/payroll:
+    post:
+      operationId: fin_export_payroll
+      summary: Export payroll data
+      description: Export payroll data for processing
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payroll_run_id:
+                  type: string
+      responses:
+        '200':
+          description: Payroll data exported
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: export_payroll
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/fin/export/settlement:
+    post:
+      operationId: fin_export_settlement
+      summary: Export settlement data
+      description: Export settlement data for processing
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                settlement_batch_id:
+                  type: string
+      responses:
+        '200':
+          description: Settlement data exported
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: export_settlement
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+components:
+  schemas:
+    CreateLedgerAccountRequest:
+      type: object
+      required:
+        - account_code
+        - name
+        - account_type
+      properties:
+        account_code:
+          type: string
+          description: Account code
+        name:
+          type: string
+          description: Account name
+        account_type:
+          type: string
+          enum: [asset, liability, equity, revenue, expense]
+        parent_id:
+          type: string
+          description: Parent account ID
+    LedgerAccount:
+      type: object
+      properties:
+        id:
+          type: string
+        account_code:
+          type: string
+        name:
+          type: string
+        account_type:
+          type: string
+        parent_id:
+          type: string
+        balance:
+          type: number
+          format: double
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    LedgerAccountTree:
+      type: object
+      properties:
+        id:
+          type: string
+        account_code:
+          type: string
+        name:
+          type: string
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerAccountTree'
+    CreateJournalEntryRequest:
+      type: object
+      required:
+        - entry_date
+        - description
+        - lines
+      properties:
+        entry_date:
+          type: string
+          format: date
+        description:
+          type: string
+        source:
+          type: string
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/JournalLineRequest'
+    JournalLineRequest:
+      type: object
+      required:
+        - account_id
+        - debit
+        - credit
+      properties:
+        account_id:
+          type: string
+        debit:
+          type: number
+          format: double
+        credit:
+          type: number
+          format: double
+        description:
+          type: string
+    JournalEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        entry_date:
+          type: string
+          format: date
+        description:
+          type: string
+        source:
+          type: string
+        status:
+          type: string
+          enum: [draft, posted, reversed]
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/JournalLine'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    JournalLine:
+      type: object
+      properties:
+        id:
+          type: string
+        account_id:
+          type: string
+        debit:
+          type: number
+          format: double
+        credit:
+          type: number
+          format: double
+        description:
+          type: string
+    CreatePartyRequest:
+      type: object
+      required:
+        - party_code
+        - name
+        - party_type
+      properties:
+        party_code:
+          type: string
+        name:
+          type: string
+        party_type:
+          type: string
+          enum: [vendor, captain, employee, bank, provider]
+        contact_info:
+          type: object
+    Party:
+      type: object
+      properties:
+        id:
+          type: string
+        party_code:
+          type: string
+        name:
+          type: string
+        party_type:
+          type: string
+        contact_info:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        traceId:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+

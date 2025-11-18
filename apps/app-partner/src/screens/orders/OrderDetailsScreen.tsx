@@ -1,0 +1,143 @@
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {useTranslation} from 'react-i18next';
+import {dshService} from '../../services/dsh/dshService';
+import {Order} from '../../types/dsh';
+
+export const OrderDetailsScreen: React.FC = () => {
+  const {t} = useTranslation();
+  const navigation = useNavigation<any>();
+  const route = useRoute<{params: {orderId: string}}>();
+  const [loading, setLoading] = useState(true);
+  const [order, setOrder] = useState<Order | null>(null);
+
+  useEffect(() => {
+    loadOrder();
+  }, []);
+
+  const loadOrder = async () => {
+    try {
+      setLoading(true);
+      const data = await dshService.getOrderDetails(route.params.orderId);
+      setOrder(data);
+    } catch (error) {
+      console.error('Error loading order:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAccept = async () => {
+    try {
+      await dshService.acceptOrder(route.params.orderId);
+      loadOrder();
+    } catch (error) {
+      console.error('Error accepting order:', error);
+    }
+  };
+
+  if (loading || !order) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#0066CC" />
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.section}>
+        <Text style={styles.label}>رقم الطلب</Text>
+        <Text style={styles.value}>{order.orderNumber}</Text>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.label}>الحالة</Text>
+        <Text style={styles.value}>{order.status}</Text>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.label}>المبلغ الإجمالي</Text>
+        <Text style={styles.value}>
+          {order.netAmount.toLocaleString()} {order.currency}
+        </Text>
+      </View>
+
+      {order.status === 'pending' && (
+        <View style={styles.actions}>
+          <TouchableOpacity style={styles.acceptButton} onPress={handleAccept}>
+            <Text style={styles.buttonText}>{t('orders.accept')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.chatButton}
+            onPress={() =>
+              navigation.navigate('OrderChat', {orderId: order.id})
+            }>
+            <Text style={styles.buttonText}>{t('orders.chat')}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  section: {
+    backgroundColor: '#fff',
+    padding: 16,
+    margin: 8,
+    borderRadius: 8,
+  },
+  label: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 4,
+  },
+  value: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  actions: {
+    flexDirection: 'row',
+    padding: 16,
+    gap: 8,
+  },
+  acceptButton: {
+    flex: 1,
+    backgroundColor: '#0066CC',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  chatButton: {
+    flex: 1,
+    backgroundColor: '#28a745',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+});
+

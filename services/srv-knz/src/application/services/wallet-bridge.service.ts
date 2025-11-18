@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios, { AxiosInstance } from 'axios';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { CreateEscrowHoldDto } from '../dto/bridge/escrow-hold.dto';
 import { ReleaseEscrowDto } from '../dto/bridge/escrow-release.dto';
 import { ForfeitEscrowDto } from '../dto/bridge/escrow-forfeit.dto';

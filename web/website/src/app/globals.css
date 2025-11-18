@@ -15,8 +15,67 @@ html[dir='ltr'] {
   font-family: var(--font-english);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
+  background-color: #FFFFFF; /* 70-75% أبيض - الخلفية الأساسية */
 }
 
+/* Focus Management */
+*:focus-visible {
+  outline: 2px solid #0A2F5C;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #0A2F5C;
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Touch Targets */
+button, a, input, select {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (pointer: coarse) {
+  .interactive-element {
+    padding: 12px 16px;
+  }
+}
+
+/* RTL Enhancements */
+[dir='rtl'] {
+  direction: rtl;
+}
+
+[dir='rtl'] .text-left {
+  text-align: right;
+}
+
+[dir='ltr'] .text-right {
+  text-align: left;
+}
