@@ -985,6 +985,38 @@ components:
         traceId:
           type: string
           description: Correlation identifier to link logs and traces.
+        instance:
+          type: string
+          format: uri
+          description: Optional URI reference to a support ticket or incident.
+        errorCatalog:
+          $ref: '#/components/schemas/ErrorCatalog'
+        errors:
+          type: array
+          description: Field-level validation or domain errors.
+          items:
+            $ref: '#/components/schemas/ProblemDetail'
+    ProblemDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          description: Field or entity associated with the error detail.
+        message:
+          type: string
+          description: Localized, sanitized description safe for clients and logs.
+    ErrorCode:
+      type: string
+      description: Application-specific standardized error code.
+      pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
+      example: SVR-500-UNEXPECTED
+    ErrorCatalog:
+      type: array
+      description: Enumerated catalog of standard error codes relevant to the context.
+      minItems: 1
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/ErrorCode'
   parameters:
     OfferId:
       name: offer_id

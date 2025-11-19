@@ -31,9 +31,10 @@ export function middleware(request: NextRequest) {
 
   // Protect dashboard routes
   if (pathname.includes('/dashboards')) {
-    const token = request.cookies.get('auth-token');
+    const token = request.cookies.get('auth-token') || request.cookies.get('token');
 
-    if (!token) {
+    // Allow access in development mode
+    if (!token && process.env.NODE_ENV === 'production') {
       const locale = pathname.split('/')[1] || defaultLocale;
       return NextResponse.redirect(
         new URL(`/${locale}/login?redirect=${encodeURIComponent(pathname)}`, request.url),
