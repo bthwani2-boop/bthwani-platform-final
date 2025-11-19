@@ -32,8 +32,14 @@ function readHealthReport(): Record<string, GuardHealthMetrics> {
     return {};
   }
 
-  const content = fs.readFileSync(reportPath, 'utf-8');
-  return JSON.parse(content);
+  try {
+    const content = fs.readFileSync(reportPath, 'utf-8');
+    const data = JSON.parse(content);
+    return typeof data === 'object' && data !== null ? data : {};
+  } catch (error) {
+    console.error(`Error reading guards-health-report.json: ${error}`);
+    return {};
+  }
 }
 
 /**
@@ -46,13 +52,22 @@ function readGuardsInventory(): string[] {
     return [];
   }
 
-  const content = fs.readFileSync(inventoryPath, 'utf-8');
-  const lines = content.split('\n').filter(line => line.trim() && !line.startsWith('#'));
-  
-  return lines.slice(1).map(line => {
-    const values = line.split(',');
-    return values[0]?.trim() || '';
-  }).filter(id => id);
+  try {
+    const content = fs.readFileSync(inventoryPath, 'utf-8');
+    const lines = content.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
+    
+    if (lines.length === 0) {
+      return [];
+    }
+    
+    return lines.slice(1).map(line => {
+      const values = line.split(',');
+      return values[0]?.trim() || '';
+    }).filter(id => id && id.length > 0);
+  } catch (error) {
+    console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
+    return [];
+  }
 }
 
 /**

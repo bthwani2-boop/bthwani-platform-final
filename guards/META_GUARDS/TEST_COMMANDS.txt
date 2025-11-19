@@ -1,0 +1,85 @@
+═══════════════════════════════════════════════════════════════
+  أوامر اختبار حراس حكام - للنسخ واللصق المباشر
+═══════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────┐
+│ 1. فحص TypeScript (يجب أن يعيد بدون أخطاء)                  │
+└─────────────────────────────────────────────────────────────┘
+
+npx tsc --noEmit guards/META_GUARDS/*.ts
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ 2. اختبار حراس فردية                                        │
+└─────────────────────────────────────────────────────────────┘
+
+# G-GUARDS-COVERAGE
+npm run guards:coverage
+# أو
+npx tsx guards/META_GUARDS/guard-guards-coverage.ts
+
+# G-GUARDS-REGISTRY
+npm run guards:registry
+# أو
+npx tsx guards/META_GUARDS/guard-guards-registry.ts
+
+# G-GUARDS-DUPLICATION
+npm run guards:duplication
+# أو
+npx tsx guards/META_GUARDS/guard-guards-duplication.ts
+
+# G-GUARDS-HEALTH
+npm run guards:health
+# أو
+npx tsx guards/META_GUARDS/guard-guards-health.ts
+
+# G-GUARDS-INVENTORY
+npm run guards:inventory
+# أو
+npx tsx guards/META_GUARDS/guard-guards-inventory.ts
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ 3. تشغيل جميع حراس حكام                                     │
+└─────────────────────────────────────────────────────────────┘
+
+npm run guards:meta
+# أو
+npx tsx guards/META_GUARDS/run_meta_guards.ts
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ 4. تشغيل سكربت الاختبار السريع (PowerShell)                │
+└─────────────────────────────────────────────────────────────┘
+
+.\guards\META_GUARDS\QUICK_TEST.ps1
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ 5. حفظ النتائج في ملف                                       │
+└─────────────────────────────────────────────────────────────┘
+
+npx tsx guards/META_GUARDS/run_meta_guards.ts | Out-File -FilePath "reports/meta-guards-result.json" -Encoding utf8
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ 6. عرض ملخص النتائج (PowerShell)                            │
+└─────────────────────────────────────────────────────────────┘
+
+$result = npx tsx guards/META_GUARDS/run_meta_guards.ts | ConvertFrom-Json
+$result | ForEach-Object { Write-Host "$($_.guard_id): $($_.summary.errors) errors, $($_.summary.warnings) warnings" }
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ 7. اختبار سريع شامل (أمر واحد)                              │
+└─────────────────────────────────────────────────────────────┘
+
+npx tsc --noEmit guards/META_GUARDS/*.ts && npm run guards:meta
+
+
+═══════════════════════════════════════════════════════════════
+  ملاحظات:
+  - تأكد من وجود tsx: npm install -g tsx أو pnpm add -D tsx
+  - تأكد من وجود الملفات: GUARDS_INVENTORY.csv, CRITICAL_GUARDS.json
+═══════════════════════════════════════════════════════════════
+

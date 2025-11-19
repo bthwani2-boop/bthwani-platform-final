@@ -34,24 +34,40 @@ function readGuardsInventory(): GuardInventory[] {
     return [];
   }
 
-  const content = fs.readFileSync(inventoryPath, 'utf-8');
-  const lines = content.split('\n').filter(line => line.trim());
-  const headers = lines[0].split(',');
-  
-  const guards: GuardInventory[] = [];
-  
-  for (let i = 1; i < lines.length; i++) {
-    const values = lines[i].split(',');
-    const guard: any = {};
+  try {
+    const content = fs.readFileSync(inventoryPath, 'utf-8');
+    const lines = content.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
+    const headers = lines[0]?.split(',').map(h => h.trim()) || [];
     
-    headers.forEach((header, index) => {
-      guard[header.trim()] = values[index]?.trim() || '';
-    });
+    if (headers.length === 0) {
+      return [];
+    }
     
-    guards.push(guard as GuardInventory);
+    const guards: GuardInventory[] = [];
+    
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line) continue;
+      
+      const values = line.split(',');
+      const guard: Partial<GuardInventory> = {};
+      
+      headers.forEach((header, index) => {
+        const key = header.trim() as keyof GuardInventory;
+        const value = values[index];
+        guard[key] = (value?.trim() ?? '') as string;
+      });
+      
+      if (guard.guard_id && guard.guard_id.length > 0) {
+        guards.push(guard as GuardInventory);
+      }
+    }
+    
+    return guards;
+  } catch (error) {
+    console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
+    return [];
   }
-  
-  return guards;
 }
 
 /**

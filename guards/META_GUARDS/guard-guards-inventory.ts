@@ -34,26 +34,40 @@ function readGuardsInventory(): GuardInventory[] {
     return [];
   }
 
-  const content = fs.readFileSync(inventoryPath, 'utf-8');
-  const lines = content.split('\n').filter(line => line.trim() && !line.startsWith('#'));
-  const headers = lines[0]?.split(',').map(h => h.trim()) || [];
-  
-  const guards: GuardInventory[] = [];
-  
-  for (let i = 1; i < lines.length; i++) {
-    const values = lines[i].split(',');
-    const guard: any = {};
+  try {
+    const content = fs.readFileSync(inventoryPath, 'utf-8');
+    const lines = content.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
+    const headers = lines[0]?.split(',').map(h => h.trim()) || [];
     
-    headers.forEach((header, index) => {
-      guard[header] = values[index]?.trim() || '';
-    });
-    
-    if (guard.guard_id) {
-      guards.push(guard as GuardInventory);
+    if (headers.length === 0) {
+      return [];
     }
+    
+    const guards: GuardInventory[] = [];
+    
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line) continue;
+      
+      const values = line.split(',');
+      const guard: Partial<GuardInventory> = {};
+      
+      headers.forEach((header, index) => {
+        const key = header as keyof GuardInventory;
+        const value = values[index];
+        guard[key] = (value?.trim() ?? '') as string;
+      });
+      
+      if (guard.guard_id && guard.guard_id.length > 0) {
+        guards.push(guard as GuardInventory);
+      }
+    }
+    
+    return guards;
+  } catch (error) {
+    console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
+    return [];
   }
-  
-  return guards;
 }
 
 /**
@@ -93,19 +107,47 @@ function findGuardFiles(): string[] {
  */
 function extractGuardIdFromFile(filePath: string): string | null {
   try {
-    const content = fs.readFileSync(filePath, 'utf-8');
+    const fileName = path.basename(filePath, path.extname(filePath));
+    const lowerFileName = fileName.toLowerCase();
     
-    // البحث عن guard_id في التعليقات أو الكود
-    const guardIdMatch = content.match(/guard[_-]?id['":\s]*=?\s*['"](G-[A-Z0-9/≤≥=<>-]+)['"]/i);
-    if (guardIdMatch) {
-      return guardIdMatch[1];
+    // قائمة الملفات المساعدة/الأدوات التي يجب تجاهلها
+    const ignoredFilePatterns = [
+      'guard_file',      // guard_file_mapping_schema.py
+      'guards',          // parse_guards_md.py, run_all_guards.ts
+      'guard_s',         // أي ملف يحتوي على guard_s
+      'guard-',          // أي ملف يبدأ بـ guard-
+      'guard_',          // أي ملف يبدأ بـ guard_
+      'sync-inventory',  // sync-inventory-from-registry.ts
+      'run_meta',        // run_meta_guards.ts
+    ];
+    
+    // التحقق من اسم الملف أولاً - إذا كان يحتوي على نمط مساعد، تجاهله تماماً
+    if (ignoredFilePatterns.some(pattern => lowerFileName.includes(pattern))) {
+      return null;
     }
     
-    // البحث عن guard_id في اسم الملف
-    const fileName = path.basename(filePath, path.extname(filePath));
-    const fileNameMatch = fileName.match(/guard[_-]?([A-Z0-9/≤≥=<>-]+)/i);
-    if (fileNameMatch) {
-      return `G-${fileNameMatch[1].toUpperCase().replace(/_/g, '-')}`;
+    // البحث عن guard_id في محتوى الملف (pattern أكثر دقة)
+    const content = fs.readFileSync(filePath, 'utf-8');
+    
+    // يبحث عن: guard_id = "G-XXX" أو guard_id: "G-XXX" أو 'guard_id': "G-XXX"
+    const guardIdMatch = content.match(/(?:guard[_-]?id|guardId)\s*[:=]\s*['"](G-[A-Z0-9/≤≥=<>-]+)['"]/i);
+    if (guardIdMatch && guardIdMatch[1]) {
+      const guardId = guardIdMatch[1];
+      // التحقق من أن guard_id يبدأ بـ G- ويحتوي على أكثر من حرفين
+      if (guardId.startsWith('G-') && guardId.length > 2) {
+        return guardId;
+      }
+    }
+    
+    // البحث عن guard_id في اسم الملف (pattern أكثر دقة)
+    // يبحث عن guard-XXX أو guard_XXX حيث XXX يجب أن يكون أكثر من حرف واحد
+    const fileNameMatch = fileName.match(/guard[-_]([A-Z0-9/≤≥=<>-]{2,})/i);
+    if (fileNameMatch && fileNameMatch[1]) {
+      const guardId = `G-${fileNameMatch[1].toUpperCase().replace(/_/g, '-')}`;
+      // التحقق من أن guard_id صحيح (يبدأ بـ G- ويحتوي على أكثر من حرفين)
+      if (guardId.startsWith('G-') && guardId.length > 2) {
+        return guardId;
+      }
     }
   } catch (error) {
     // تجاهل الأخطاء
@@ -143,13 +185,46 @@ export async function runGuardsInventoryGuard(): Promise<GuardResult> {
     }
   }
 
-  // 2. التحقق من صحة القيم
+  // 2. التحقق من صحة القيم (case-insensitive)
   const validStatuses = ['active', 'deprecated', 'disabled', 'pending'];
-  const validPriorities = ['Critical', 'High', 'Medium', 'Low'];
+  const validPriorities = ['critical', 'high', 'medium', 'low'];
   const validLayers = ['local', 'openapi', 'ssot', 'ci', 'runtime'];
   
+  // دالة لتطبيع القيم (تحويل إلى lowercase)
+  const normalizeValue = (value: string): string => value.toLowerCase().trim();
+  
+  // دالة للتحقق من القيمة (case-insensitive)
+  const isValidStatus = (status: string): boolean => {
+    const normalized = normalizeValue(status);
+    return validStatuses.includes(normalized) || normalized === 'enforced'; // enforced = active
+  };
+  
+  const isValidPriority = (priority: string): boolean => {
+    const normalized = normalizeValue(priority);
+    return validPriorities.includes(normalized);
+  };
+  
+  const isValidLayer = (layer: string): boolean => {
+    const normalized = normalizeValue(layer);
+    return validLayers.includes(normalized);
+  };
+  
+  // دالة لتحويل القيمة إلى الصيغة الصحيحة
+  const normalizeStatus = (status: string): string => {
+    const normalized = normalizeValue(status);
+    if (normalized === 'enforced') return 'active';
+    return normalized;
+  };
+  
+  const normalizePriority = (priority: string): string => {
+    const normalized = normalizeValue(priority);
+    // تحويل إلى Capitalize (أول حرف كبير)
+    return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  };
+  
   for (const guard of inventory) {
-    if (!validStatuses.includes(guard.status)) {
+    if (!isValidStatus(guard.status)) {
+      const correctStatus = normalizeStatus(guard.status);
       issues.push({
         guard_id: 'G-GUARDS-INVENTORY',
         severity: 'error_auto_fixable' as GuardSeverity,
@@ -161,23 +236,24 @@ export async function runGuardsInventoryGuard(): Promise<GuardResult> {
           type: 'replace_in_file',
           file: 'guards/GUARDS_INVENTORY.csv',
           old_string: `${guard.guard_id},${guard.name},${guard.category},${guard.priority},${guard.status}`,
-          new_string: `${guard.guard_id},${guard.name},${guard.category},${guard.priority},active`
+          new_string: `${guard.guard_id},${guard.name},${guard.category},${guard.priority},${correctStatus}`
         }
       });
     }
 
-    if (!validPriorities.includes(guard.priority)) {
+    if (!isValidPriority(guard.priority)) {
+      const correctPriority = normalizePriority(guard.priority);
       issues.push({
         guard_id: 'G-GUARDS-INVENTORY',
         severity: 'error_auto_fixable' as GuardSeverity,
         file: 'guards/GUARDS_INVENTORY.csv',
         problem: `Guard ${guard.guard_id} has invalid priority: ${guard.priority}`,
-        explanation_ar: `الحارس ${guard.guard_id} له أولوية غير صحيحة: ${guard.priority}. يجب أن تكون واحدة من: ${validPriorities.join(', ')}.`,
-        fix_hint_ar: `غيّر أولوية الحارس ${guard.guard_id} إلى واحدة من القيم الصحيحة: ${validPriorities.join(', ')}.`,
+        explanation_ar: `الحارس ${guard.guard_id} له أولوية غير صحيحة: ${guard.priority}. يجب أن تكون واحدة من: ${validPriorities.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')}.`,
+        fix_hint_ar: `غيّر أولوية الحارس ${guard.guard_id} إلى واحدة من القيم الصحيحة: ${validPriorities.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')}.`,
       });
     }
 
-    if (!validLayers.includes(guard.layer)) {
+    if (!isValidLayer(guard.layer)) {
       issues.push({
         guard_id: 'G-GUARDS-INVENTORY',
         severity: 'error_auto_fixable' as GuardSeverity,
