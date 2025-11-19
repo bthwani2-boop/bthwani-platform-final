@@ -519,7 +519,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdateConfig'
+              $ref: '#/components/schemas/EsfUpdateConfig'
       responses:
         '200':
           description: Configuration updated
@@ -697,15 +697,14 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      description: UUID v4 for idempotency
+      description: Idempotency key for safely retrying requests.
       schema:
         type: string
-        format: uuid
     Cursor:
       name: cursor
       in: query
       required: false
-      description: Pagination cursor
+      description: Cursor for pagination
       schema:
         type: string
     Limit:
@@ -716,7 +715,7 @@ components:
       schema:
         type: integer
         minimum: 1
-        maximum: 200
+        maximum: 100
         default: 20
   schemas:
     HealthResponse:
@@ -1046,7 +1045,7 @@ components:
                 format: date-time
         nextCursor:
           type: string
-    UpdateConfig:
+    EsfUpdateConfig:
       type: object
       required:
         - key
@@ -1142,24 +1141,50 @@ components:
           type: string
     Problem:
       type: object
+      description: RFC7807-compliant error envelope with service catalog codes.
       required:
         - type
         - title
         - status
+        - code
+        - traceId
       properties:
         type:
           type: string
           format: uri
+          description: Machine-readable problem type URI.
         title:
           type: string
+          description: Human-readable summary of the error condition.
         status:
           type: integer
+          description: HTTP status code applied to the response.
         code:
           type: string
+          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
+          pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
         detail:
           type: string
+          description: Additional context; must not contain raw PII.
         traceId:
           type: string
+          description: Correlation identifier to link logs and traces.
+        instance:
+          type: string
+          format: uri
+          description: Optional URI reference to a support ticket or incident.
+        errors:
+          type: array
+          description: Field-level validation or domain errors.
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                description: Field or entity associated with the error detail.
+              message:
+                type: string
+                description: Localized, sanitized description safe for clients and logs.
   securitySchemes:
     bearerAuth:
       type: http
