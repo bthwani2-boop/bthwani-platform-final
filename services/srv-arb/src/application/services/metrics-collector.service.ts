@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { OfferRepository } from '../repositories/offer.repository';
-import { BookingRepository } from '../repositories/booking.repository';
-import { OfferStatus } from '../entities/offer.entity';
-import { BookingStatus, EscrowStatus } from '../entities/booking.entity';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { OfferStatus } from '../../infrastructure/entities/offer.entity';
+import { BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
 
 export interface ArbKpis {
   total_offers: number;

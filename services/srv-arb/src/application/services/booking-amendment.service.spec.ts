@@ -216,7 +216,12 @@ describe('BookingAmendmentService', () => {
       const scheduleDto: CreateAmendmentDto = {
         type: AmendmentType.SCHEDULE_CHANGE,
         schedule_change: {
-          new_slot: '2024-12-25T10:00:00Z',
+          new_slot: {
+            id: 'slot-1',
+            start_time: '10:00:00',
+            end_time: '11:00:00',
+            date: '2024-12-25',
+          },
           reason: 'Reschedule request',
         },
       };

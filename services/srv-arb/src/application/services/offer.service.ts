@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { OfferRepository } from '../repositories/offer.repository';
-import { OfferEntity, OfferStatus, DepositPolicy } from '../entities/offer.entity';
-import { CreateOfferDto } from '../dto/offers/create-offer.dto';
-import { UpdateOfferDto } from '../dto/offers/update-offer.dto';
-import { SearchOffersDto } from '../dto/offers/search-offers.dto';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
+import { OfferEntity, OfferStatus, DepositPolicy } from '../../infrastructure/entities/offer.entity';
+import { CreateOfferDto } from '../../interfaces/dto/offers/create-offer.dto';
+import { UpdateOfferDto } from '../../interfaces/dto/offers/update-offer.dto';
+import { SearchOffersDto } from '../../interfaces/dto/offers/search-offers.dto';
 import { LoggerService } from '@core/services/logger.service';
 import { ArbAuditLogger } from './audit-logger.service';
 import { Request } from 'express';

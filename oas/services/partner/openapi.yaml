@@ -65,7 +65,7 @@ tags:
   - name: Finance
     description: Finance views (ledger, settlements, exports) - read-only
   - name: Subscriptions
-    description: Partner Pro subscription management
+    description: إدارة الاشتراكات للشركاء.
   - name: Store
     description: Store management (toggle, branches, policies)
 security:
@@ -213,7 +213,7 @@ paths:
       x-screen: screen.order_detail
       parameters:
         - $ref: '#/components/parameters/OrderId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Order accepted successfully
@@ -238,7 +238,7 @@ paths:
       x-screen: screen.order_detail
       parameters:
         - $ref: '#/components/parameters/OrderId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -269,7 +269,7 @@ paths:
       x-screen: screen.order_detail
       parameters:
         - $ref: '#/components/parameters/OrderId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Order marked as ready
@@ -294,7 +294,7 @@ paths:
       x-screen: screen.order_detail
       parameters:
         - $ref: '#/components/parameters/OrderId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Order handed off successfully
@@ -329,7 +329,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: '#/components/schemas/ChatMessage'
+                      $ref: '#/components/schemas/PartnerChatMessage'
                   next_cursor:
                     type: string
                     nullable: true
@@ -349,20 +349,20 @@ paths:
       x-screen: screen.order_chat
       parameters:
         - $ref: '#/components/parameters/OrderId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateChatMessage'
+              $ref: '#/components/schemas/PartnerCreateChatMessage'
       responses:
         '201':
           description: Message sent successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessage'
+                $ref: '#/components/schemas/PartnerChatMessage'
         default:
           $ref: '#/components/responses/Problem'
   /partner/bookings:
@@ -437,7 +437,7 @@ paths:
       x-screen: screen.booking_detail
       parameters:
         - $ref: '#/components/parameters/BookingId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Booking confirmed successfully
@@ -462,7 +462,7 @@ paths:
       x-screen: screen.booking_detail
       parameters:
         - $ref: '#/components/parameters/BookingId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -503,7 +503,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: '#/components/schemas/ChatMessage'
+                      $ref: '#/components/schemas/PartnerChatMessage'
                   next_cursor:
                     type: string
                     nullable: true
@@ -523,23 +523,23 @@ paths:
       x-screen: screen.booking_chat
       parameters:
         - $ref: '#/components/parameters/BookingId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateChatMessage'
+              $ref: '#/components/schemas/PartnerCreateChatMessage'
       responses:
         '201':
           description: Message sent successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessage'
+                $ref: '#/components/schemas/PartnerChatMessage'
         default:
           $ref: '#/components/responses/Problem'
-  /wallet/ledger:
+  /partner/wallet/ledger:
     get:
       operationId: partner_wallet_ledger
       summary: Get partner ledger view
@@ -609,7 +609,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: '#/components/schemas/LedgerEntry'
+                      $ref: '#/components/schemas/PartnerLedgerEntry'
                   next_cursor:
                     type: string
                     nullable: true
@@ -618,7 +618,7 @@ paths:
                     nullable: true
         default:
           $ref: '#/components/responses/Problem'
-  /wallet/settlements:
+  /partner/wallet/settlements:
     get:
       operationId: partner_wallet_settlements
       summary: List partner settlements
@@ -660,7 +660,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: '#/components/schemas/Settlement'
+                      $ref: '#/components/schemas/PartnerSettlementView'
                   next_cursor:
                     type: string
                     nullable: true
@@ -669,7 +669,7 @@ paths:
                     nullable: true
         default:
           $ref: '#/components/responses/Problem'
-  /wallet/settlements/{settlement_id}:
+  /partner/wallet/settlements/{settlement_id}:
     get:
       operationId: partner_wallet_settlement_get
       summary: Get settlement details
@@ -697,7 +697,7 @@ paths:
           $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/responses/Problem'
-  /wallet/exports:
+  /partner/wallet/exports:
     post:
       operationId: partner_wallet_exports
       summary: Export finance report
@@ -720,7 +720,7 @@ paths:
       x-surface: APP-PARTNER
       x-screen: screen.finance_export
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -733,10 +733,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportResponse'
+                $ref: '#/components/schemas/PartnerExportResponse'
         default:
           $ref: '#/components/responses/Problem'
-  /wallet/finance/overview:
+  /partner/wallet/finance/overview:
     get:
       operationId: partner_wallet_finance_overview
       summary: Get finance overview
@@ -765,7 +765,7 @@ paths:
                 $ref: '#/components/schemas/FinanceOverview'
         default:
           $ref: '#/components/responses/Problem'
-  /subscriptions/status:
+  /partner/subscriptions/status:
     get:
       operationId: partner_subscriptions_status
       summary: Get subscription status
@@ -781,10 +781,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SubscriptionStatus'
+                $ref: '#/components/schemas/PartnerSubscriptionStatus'
         default:
           $ref: '#/components/responses/Problem'
-  /subscriptions/plans:
+  /partner/subscriptions/plans:
     get:
       operationId: partner_subscriptions_plans
       summary: Get subscription plans
@@ -805,10 +805,10 @@ paths:
                   plans:
                     type: array
                     items:
-                      $ref: '#/components/schemas/SubscriptionPlan'
+                      $ref: '#/components/schemas/PartnerSubscriptionPlan'
         default:
           $ref: '#/components/responses/Problem'
-  /subscriptions/checkout:
+  /partner/subscriptions/checkout:
     post:
       operationId: partner_subscriptions_checkout
       summary: Checkout subscription
@@ -829,20 +829,20 @@ paths:
       x-surface: APP-PARTNER
       x-screen: screen.subscription_checkout
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SubscriptionCheckoutRequest'
+              $ref: '#/components/schemas/PartnerSubscriptionCheckoutRequest'
       responses:
         '200':
           description: Subscription checkout successful
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SubscriptionStatus'
+                $ref: '#/components/schemas/PartnerSubscriptionStatus'
         default:
           $ref: '#/components/responses/Problem'
   /partner/store/toggle:
@@ -859,7 +859,7 @@ paths:
       x-surface: APP-PARTNER
       x-screen: screen.partner_dashboard
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -923,42 +923,38 @@ components:
       name: status
       in: query
       required: false
+      description: Filter by status
       schema:
         type: string
     Cursor:
       name: cursor
       in: query
       required: false
+      description: Cursor for pagination
       schema:
         type: string
     Limit:
       name: limit
       in: query
       required: false
+      description: Maximum number of items to return
       schema:
         type: integer
         minimum: 1
         maximum: 100
         default: 20
-    IdempotencyKey:
+    Idempotency-Key:
       name: Idempotency-Key
       in: header
       required: true
-      description: Idempotency key (UUID v4) for mutating operations
+      description: Idempotency key for safely retrying requests.
       schema:
         type: string
-        format: uuid
   responses:
     NotFound:
       description: Resource not found
       content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/Problem'
-    Problem:
-      description: Error response
-      content:
-        application/problem+json:
+        application/json:
           schema:
             $ref: '#/components/schemas/Problem'
   schemas:
@@ -1183,7 +1179,7 @@ components:
         reason:
           type: string
           description: Rejection reason
-    ChatMessage:
+    PartnerChatMessage:
       type: object
       required:
         - id
@@ -1201,7 +1197,7 @@ components:
         created_at:
           type: string
           format: date-time
-    CreateChatMessage:
+    PartnerCreateChatMessage:
       type: object
       required:
         - body
@@ -1209,7 +1205,7 @@ components:
         body:
           type: string
           description: Message body (will be masked automatically)
-    LedgerEntry:
+    PartnerLedgerEntry:
       type: object
       required:
         - id
@@ -1249,7 +1245,7 @@ components:
           type: string
           enum: [pending, settled, not_settled]
           nullable: true
-    Settlement:
+    PartnerSettlementView:
       type: object
       required:
         - id
@@ -1318,7 +1314,7 @@ components:
         transactions:
           type: array
           items:
-            $ref: '#/components/schemas/LedgerEntry'
+            $ref: '#/components/schemas/PartnerLedgerEntry'
         created_at:
           type: string
           format: date-time
@@ -1386,7 +1382,7 @@ components:
         format:
           type: string
           enum: [CSV, PDF]
-    ExportResponse:
+    PartnerExportResponse:
       type: object
       required:
         - export_id
@@ -1402,7 +1398,7 @@ components:
           type: string
           format: uri
           nullable: true
-    SubscriptionStatus:
+    PartnerSubscriptionStatus:
       type: object
       required:
         - plan_code
@@ -1430,7 +1426,7 @@ components:
               type: number
             default_commission_pct_without_plan:
               type: number
-    SubscriptionPlan:
+    PartnerSubscriptionPlan:
       type: object
       required:
         - code
@@ -1455,7 +1451,7 @@ components:
         commission_discount_pct:
           type: number
           description: Commission discount percentage
-    SubscriptionCheckoutRequest:
+    PartnerSubscriptionCheckoutRequest:
       type: object
       required:
         - plan_code
@@ -1503,6 +1499,7 @@ components:
           type: string
     Problem:
       type: object
+      description: RFC7807-compliant error envelope with service catalog codes.
       required:
         - type
         - title
@@ -1513,35 +1510,53 @@ components:
         type:
           type: string
           format: uri
-          description: Machine-readable problem type URI
+          description: Machine-readable problem type URI.
         title:
           type: string
-          description: Human-readable summary of the error condition
+          description: Human-readable summary of the error condition.
         status:
           type: integer
-          description: HTTP status code applied to the response
+          description: HTTP status code applied to the response.
         code:
           type: string
-          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}
+          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
           pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
         detail:
           type: string
-          description: Additional context; must not contain raw PII
+          description: Additional context; must not contain raw PII.
         traceId:
           type: string
-          description: Correlation identifier to link logs and traces
+          description: Correlation identifier to link logs and traces.
         instance:
           type: string
           format: uri
-          description: Optional URI reference to a support ticket or incident
+          description: Optional URI reference to a support ticket or incident.
+        errorCatalog:
+          $ref: '#/components/schemas/ErrorCatalog'
         errors:
           type: array
-          description: Field-level validation or domain errors
+          description: Field-level validation or domain errors.
           items:
-            type: object
-            properties:
-              field:
-                type: string
-              message:
-                type: string
+            $ref: '#/components/schemas/ProblemDetail'
+    ProblemDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          description: Field or entity associated with the error detail.
+        message:
+          type: string
+          description: Localized, sanitized description safe for clients and logs.
+    ErrorCode:
+      type: string
+      description: Application-specific standardized error code.
+      pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
+      example: SVR-500-UNEXPECTED
+    ErrorCatalog:
+      type: array
+      description: Enumerated catalog of standard error codes relevant to the context.
+      minItems: 1
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/ErrorCode'
 

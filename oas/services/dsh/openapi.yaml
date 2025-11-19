@@ -5515,7 +5515,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ContractUpdateRequest'
-  /api/hr/employees:
+  /api/dsh/hr/employees:
     get:
       operationId: hr_employees_list
       responses:
@@ -5587,7 +5587,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/EmployeeCreateRequest'
-  /api/hr/employees/{employee_id}:
+  /api/dsh/hr/employees/{employee_id}:
     get:
       operationId: hr_employee_get
       responses:
@@ -5657,7 +5657,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/EmployeeUpdateRequest'
-  /api/hr/employees/{employee_id}/deactivate:
+  /api/dsh/hr/employees/{employee_id}/deactivate:
     post:
       operationId: hr_employee_deactivate
       responses:

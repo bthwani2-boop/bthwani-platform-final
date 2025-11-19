@@ -1,9 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { BookingQueryService } from './booking-query.service';
-import { BookingRepository } from '../repositories/booking.repository';
-import { BookingEntity, BookingStatus } from '../entities/booking.entity';
-import { ListBookingsDto } from '../dto/bookings/list-bookings.dto';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { BookingEntity, BookingStatus } from '../../infrastructure/entities/booking.entity';
+import { ListBookingsDto } from '../../interfaces/dto/bookings/list-bookings.dto';
 
 describe('BookingQueryService', () => {
   let service: BookingQueryService;

@@ -114,7 +114,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
   /arb/offers/{offer_id}:
     get:
       operationId: arb_offers_get
@@ -148,7 +148,7 @@ paths:
       x-rbac-role: partner
       parameters:
         - $ref: '#/components/parameters/OfferId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -227,7 +227,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
   /arb/bookings/{booking_id}:
     get:
       operationId: arb_bookings_get
@@ -263,7 +263,7 @@ paths:
       x-guards: PASS(Idem,Auth,Problem)
       parameters:
         - $ref: '#/components/parameters/BookingId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -326,7 +326,7 @@ paths:
       x-guards: PASS(Idem,Auth,Problem)
       parameters:
         - $ref: '#/components/parameters/BookingId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -408,13 +408,13 @@ paths:
       x-guards: PASS(Idem,Auth,StepUp,Problem)
       x-rbac-role: admin
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdateConfig'
+              $ref: '#/components/schemas/ArbUpdateConfig'
       responses:
         '200':
           description: Configuration updated successfully
@@ -517,7 +517,7 @@ paths:
       x-guards: PASS(Idem,Auth,StepUp,Problem)
       x-rbac-role: support
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -868,7 +868,7 @@ components:
           $ref: '#/components/schemas/MoneyValue'
         is_active:
           type: boolean
-    UpdateConfig:
+    ArbUpdateConfig:
       type: object
       properties:
         scope:
@@ -1042,8 +1042,10 @@ components:
       name: category_id
       in: query
       required: false
+      description: Filter by category ID
       schema:
         type: string
+        format: uuid
     RegionCode:
       name: region_code
       in: query
@@ -1076,35 +1078,38 @@ components:
       name: status
       in: query
       required: false
+      description: Filter by status
       schema:
         type: string
     Cursor:
       name: cursor
       in: query
       required: false
+      description: Cursor for pagination
       schema:
         type: string
     Limit:
       name: limit
       in: query
       required: false
+      description: Maximum number of items to return
       schema:
         type: integer
         minimum: 1
         maximum: 100
         default: 20
-    IdempotencyKey:
+    Idempotency-Key:
       name: Idempotency-Key
       in: header
       required: true
-      description: Idempotency key (UUID v4) for mutating operations
+      description: Idempotency key for safely retrying requests.
       schema:
         type: string
-        format: uuid
     ConfigScope:
       name: scope
       in: query
       required: false
+      description: Configuration scope filter
       schema:
         type: string
         enum:

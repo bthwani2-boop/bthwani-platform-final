@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ArbAuditLogger } from './audit-logger.service';
-import { ArbAuditLogRepository } from '../repositories/arb-audit-log.repository';
+import { ArbAuditLogRepository } from '../../infrastructure/repositories/arb-audit-log.repository';
 import {
   ArbAuditLogEntity,
   ArbAuditEntityType,
   ArbAuditAction,
-} from '../entities/arb-audit-log.entity';
+} from '../../infrastructure/entities/arb-audit-log.entity';
 import { Request } from 'express';
 
 describe('ArbAuditLogger', () => {

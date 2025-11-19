@@ -10,19 +10,19 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ArbConfigRepository } from '../repositories/arb-config.repository';
-import { ArbMetricsCollectorService } from '../services/metrics-collector.service';
+import { ArbConfigRepository } from '../../infrastructure/repositories/arb-config.repository';
+import { ArbMetricsCollectorService } from '../../application/services/metrics-collector.service';
 import { GetConfigDto } from '../dto/admin/get-config.dto';
 import { UpdateConfigDto } from '../dto/admin/update-config.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
-import { StepUpGuard } from '../../../core/guards/step-up.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { StepUpGuard } from '@core/guards/step-up.guard';
 import { Request } from 'express';
-import { ArbAuditLogger } from '../services/audit-logger.service';
-import { ConfigScope } from '../entities/arb-config.entity';
-import { ArbConfigEntity } from '../entities/arb-config.entity';
+import { ArbAuditLogger } from '../../application/services/audit-logger.service';
+import { ConfigScope } from '../../infrastructure/entities/arb-config.entity';
+import { ArbConfigEntity } from '../../infrastructure/entities/arb-config.entity';
 
 @Controller('api/arb/admin')
 export class ArbAdminController {

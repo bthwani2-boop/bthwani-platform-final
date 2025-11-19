@@ -1,12 +1,12 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { OfferService } from './offer.service';
-import { OfferRepository } from '../repositories/offer.repository';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
 import { ArbAuditLogger } from './audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
-import { OfferEntity, OfferStatus, DepositPolicy } from '../entities/offer.entity';
-import { CreateOfferDto } from '../dto/offers/create-offer.dto';
-import { UpdateOfferDto } from '../dto/offers/update-offer.dto';
+import { OfferEntity, OfferStatus, DepositPolicy } from '../../infrastructure/entities/offer.entity';
+import { CreateOfferDto } from '../../interfaces/dto/offers/create-offer.dto';
+import { UpdateOfferDto } from '../../interfaces/dto/offers/update-offer.dto';
 
 describe('OfferService', () => {
   let service: OfferService;

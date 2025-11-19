@@ -12,6 +12,34 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { email, password, phone, otp } = body;
 
+    // In development mode, return mock user and token
+    if (process.env.NODE_ENV !== 'production') {
+      const mockToken = `mock-token-${Date.now()}`;
+      const mockUser = {
+        id: 'dev-user-001',
+        email: email || phone || 'dev@bthwani.com',
+        name: 'مستخدم تجريبي',
+        roles: ['admin', 'user', 'dashboard_viewer'],
+        locale: 'ar',
+        token: mockToken,
+      };
+
+      const responseWithCookie = NextResponse.json(mockUser, { status: 200 });
+      responseWithCookie.cookies.set('token', mockToken, {
+        httpOnly: false, // Allow client-side access in dev
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+      });
+      responseWithCookie.cookies.set('auth-token', mockToken, {
+        httpOnly: false, // Allow client-side access in dev
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+      });
+      return responseWithCookie;
+    }
+
     // Validate input
     if (!email && !phone) {
       return NextResponse.json(
@@ -53,6 +81,34 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
+    // In development, if backend fails, return mock user
+    if (process.env.NODE_ENV !== 'production') {
+      const mockToken = `mock-token-${Date.now()}`;
+      const mockUser = {
+        id: 'dev-user-001',
+        email: 'dev@bthwani.com',
+        name: 'مستخدم تجريبي',
+        roles: ['admin', 'user', 'dashboard_viewer'],
+        locale: 'ar',
+        token: mockToken,
+      };
+
+      const responseWithCookie = NextResponse.json(mockUser, { status: 200 });
+      responseWithCookie.cookies.set('token', mockToken, {
+        httpOnly: false,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7,
+      });
+      responseWithCookie.cookies.set('auth-token', mockToken, {
+        httpOnly: false,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 7,
+      });
+      return responseWithCookie;
+    }
+
     console.error('Login API error:', error);
     return NextResponse.json(
       {

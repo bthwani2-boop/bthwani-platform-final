@@ -39,11 +39,11 @@ interface RequestOptions extends RequestInit {
 function getAuthToken(): string | null {
   if (typeof window === 'undefined') return null;
 
-  // Try to get from cookie
+  // Try to get from cookie (check both token and auth-token)
   const cookies = document.cookie.split(';');
-  const tokenCookie = cookies.find((c) => c.trim().startsWith('token='));
+  const tokenCookie = cookies.find((c) => c.trim().startsWith('token=') || c.trim().startsWith('auth-token='));
   if (tokenCookie) {
-    return tokenCookie.split('=')[1];
+    return tokenCookie.split('=')[1]?.trim();
   }
 
   // Try to get from localStorage
@@ -56,7 +56,12 @@ function getAuthToken(): string | null {
 export async function apiRequest<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
   const { timeout = API_TIMEOUT, retries = 3, retryDelay = 1000, ...fetchOptions } = options;
 
-  const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
+  // Use relative path for local API routes, full URL for external
+  const url = endpoint.startsWith('http') 
+    ? endpoint 
+    : endpoint.startsWith('/api')
+    ? endpoint // Use relative path for Next.js API routes
+    : `${API_BASE_URL}${endpoint}`;
   const token = getAuthToken();
 
   const headers: Record<string, string> = {

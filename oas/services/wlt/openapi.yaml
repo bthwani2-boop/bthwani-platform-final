@@ -14,6 +14,8 @@ servers:
   - url: https://api.bthwani.com
     description: Prod
 tags:
+  - name: APP-USER
+    description: User-facing endpoints
   - name: PaymentIntents
     description: إدارة عمليات إنشاء واستعلام نوايا الدفع.
   - name: PaymentConfirmations
@@ -57,7 +59,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -107,7 +109,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
         - $ref: '#/components/parameters/IntentId'
       requestBody:
         required: true
@@ -136,7 +138,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
         - $ref: '#/components/parameters/IntentId'
       requestBody:
         required: true
@@ -267,7 +269,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -295,7 +297,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -323,7 +325,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
         - $ref: '#/components/parameters/HoldId'
       requestBody:
         required: true
@@ -352,7 +354,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
         - $ref: '#/components/parameters/ProviderCode'
       requestBody:
         required: true
@@ -440,7 +442,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -468,7 +470,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
         - $ref: '#/components/parameters/BatchId'
       requestBody:
         required: true
@@ -497,7 +499,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -650,7 +652,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -718,7 +720,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -819,7 +821,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -847,7 +849,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -875,7 +877,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -927,13 +929,13 @@ components:
       in: header
       name: X-Signature
   parameters:
-    IdempotencyKey:
+    Idempotency-Key:
       name: Idempotency-Key
       in: header
       required: true
+      description: Idempotency key for safely retrying requests.
       schema:
         type: string
-      description: مفتاح يساعد على ضمان عدم تكرار عمليات الكتابة.
     IntentId:
       name: intent_id
       in: path
@@ -982,19 +984,19 @@ components:
       name: cursor
       in: query
       required: false
+      description: Cursor for pagination
       schema:
         type: string
-      description: مؤشر للصفحة التالية (cursor pagination).
     Limit:
       name: limit
       in: query
       required: false
+      description: Maximum number of items to return
       schema:
         type: integer
         minimum: 1
         maximum: 100
         default: 20
-      description: عدد النتائج في الصفحة.
   responses:
     StandardError:
       description: RFC7807 problem+json envelope for error responses.

@@ -2,11 +2,11 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { BadRequestException } from '@nestjs/common';
 import { EscrowEngineService } from './escrow-engine.service';
 import { ArbWalletAdapter } from '../../infrastructure/adapters/wallet.adapter';
-import { ArbConfigRepository } from '../repositories/arb-config.repository';
+import { ArbConfigRepository } from '../../infrastructure/repositories/arb-config.repository';
 import { LoggerService } from '@core/services/logger.service';
-import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';
-import { OfferEntity, OfferStatus, DepositPolicy } from '../entities/offer.entity';
-import { ConfigScope } from '../entities/arb-config.entity';
+import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import { OfferEntity, OfferStatus, DepositPolicy } from '../../infrastructure/entities/offer.entity';
+import { ConfigScope } from '../../infrastructure/entities/arb-config.entity';
 
 describe('EscrowEngineService', () => {
   let service: EscrowEngineService;
@@ -74,6 +74,9 @@ describe('EscrowEngineService', () => {
       walletAdapter.createEscrowHold.mockResolvedValue({
         escrow_id: 'escrow-123',
         transaction_id: 'txn-123',
+        status: 'hold',
+        amount_yer: 10000,
+        currency: 'YER',
       });
 
       const result = await service.createHold(booking, offer, 'idempotency-key-123');
@@ -101,6 +104,9 @@ describe('EscrowEngineService', () => {
       booking.escrow_status = EscrowStatus.HOLD;
 
       walletAdapter.releaseEscrow.mockResolvedValue({
+        escrow_id: 'escrow-123',
+        transaction_id: 'txn-123',
+        status: 'released',
         released_amount_yer: 10000,
       });
 
@@ -136,6 +142,9 @@ describe('EscrowEngineService', () => {
       booking.deposit_amount = { amount: '10000', currency: 'YER' };
 
       walletAdapter.refundEscrow.mockResolvedValue({
+        escrow_id: 'escrow-123',
+        transaction_id: 'txn-123',
+        status: 'refunded',
         refunded_amount_yer: 10000,
       });
 

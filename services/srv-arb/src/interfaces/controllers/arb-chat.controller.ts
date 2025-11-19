@@ -11,7 +11,7 @@ import {
   UseGuards,
   UnauthorizedException,
 } from '@nestjs/common';
-import { ArbChatService } from '../services/chat.service';
+import { ArbChatService } from '../../application/services/chat.service';
 import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
 import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';

@@ -12,9 +12,9 @@ import {
   UseGuards,
   NotFoundException,
 } from '@nestjs/common';
-import { BookingQueryService } from '../services/booking-query.service';
-import { ArbChatService } from '../services/chat.service';
-import { EscrowEngineService } from '../services/escrow-engine.service';
+import { BookingQueryService } from '../../application/services/booking-query.service';
+import { ArbChatService } from '../../application/services/chat.service';
+import { EscrowEngineService } from '../../application/services/escrow-engine.service';
 import { ListDisputesDto } from '../dto/support/list-disputes.dto';
 import { ApplyResolutionDto, ResolutionType } from '../dto/support/apply-resolution.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
@@ -23,9 +23,9 @@ import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
 import { StepUpGuard } from '../../../core/guards/step-up.guard';
 import { Request } from 'express';
-import { BookingRepository } from '../repositories/booking.repository';
-import { ArbAuditLogger } from '../services/audit-logger.service';
-import { BookingStatus, EscrowStatus } from '../entities/booking.entity';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { ArbAuditLogger } from '../../application/services/audit-logger.service';
+import { BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
 
 @Controller('api/arb/support')
 export class ArbSupportController {

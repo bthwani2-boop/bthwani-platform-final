@@ -1,10 +1,10 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { LoggerService } from '@core/services/logger.service';
 import { ArbWalletAdapter } from '../../infrastructure/adapters/wallet.adapter';
-import { ArbConfigRepository } from '../repositories/arb-config.repository';
-import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';
-import { OfferEntity, DepositPolicy } from '../entities/offer.entity';
-import { ConfigScope } from '../entities/arb-config.entity';
+import { ArbConfigRepository } from '../../infrastructure/repositories/arb-config.repository';
+import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import { OfferEntity, DepositPolicy } from '../../infrastructure/entities/offer.entity';
+import { ConfigScope } from '../../infrastructure/entities/arb-config.entity';
 
 @Injectable()
 export class EscrowEngineService {

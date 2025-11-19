@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { BookingRepository } from '../repositories/booking.repository';
-import { BookingEntity, BookingStatus } from '../entities/booking.entity';
-import { ListBookingsDto } from '../dto/bookings/list-bookings.dto';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { BookingEntity, BookingStatus } from '../../infrastructure/entities/booking.entity';
+import { ListBookingsDto } from '../../interfaces/dto/bookings/list-bookings.dto';
 
 @Injectable()
 export class BookingQueryService {

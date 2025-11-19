@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { BookingRepository } from '../repositories/booking.repository';
-import { OfferRepository } from '../repositories/offer.repository';
-import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';
-import { CreateBookingDto } from '../dto/bookings/create-booking.dto';
-import { UpdateBookingStatusDto } from '../dto/bookings/update-booking-status.dto';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
+import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import { CreateBookingDto } from '../../interfaces/dto/bookings/create-booking.dto';
+import { UpdateBookingStatusDto } from '../../interfaces/dto/bookings/update-booking-status.dto';
 import { EscrowEngineService } from './escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { ArbAuditLogger } from './audit-logger.service';

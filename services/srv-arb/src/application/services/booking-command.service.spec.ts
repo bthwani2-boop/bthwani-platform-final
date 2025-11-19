@@ -1,16 +1,16 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { BookingCommandService } from './booking-command.service';
-import { BookingRepository } from '../repositories/booking.repository';
-import { OfferRepository } from '../repositories/offer.repository';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
 import { EscrowEngineService } from './escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { ArbAuditLogger } from './audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
-import { BookingEntity, BookingStatus, EscrowStatus } from '../entities/booking.entity';
-import { OfferEntity, OfferStatus } from '../entities/offer.entity';
-import { CreateBookingDto } from '../dto/bookings/create-booking.dto';
-import { UpdateBookingStatusDto } from '../dto/bookings/update-booking-status.dto';
+import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import { OfferEntity, OfferStatus } from '../../infrastructure/entities/offer.entity';
+import { CreateBookingDto } from '../../interfaces/dto/bookings/create-booking.dto';
+import { UpdateBookingStatusDto } from '../../interfaces/dto/bookings/update-booking-status.dto';
 
 describe('BookingCommandService', () => {
   let service: BookingCommandService;

@@ -21,30 +21,40 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      // Try API first
+      // Call API - it will return mock user in development
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phone || '1234567890' }),
+        body: JSON.stringify({ phone: phone || TEST_PHONE }),
+        credentials: 'include', // Important for cookies
       });
 
       if (response.ok) {
         const data = await response.json();
-        // Set token cookie
-        document.cookie = `auth-token=${data.token || 'mock-token'}; path=/; max-age=86400`;
+        // Cookies are set by the server, just redirect
         router.push(redirect);
+        router.refresh();
         return;
+      } else {
+        // Even if API fails, try to proceed in development
+        const errorData = await response.json().catch(() => ({}));
+        console.log('Login response not OK:', errorData);
       }
     } catch (error) {
-      // API failed, use mock for development
-      console.log('Using mock login for development');
+      // API failed, but in development we can still proceed
+      console.log('Login API error (continuing in dev mode):', error);
     }
 
-    // For development: allow bypass with mock token
-    document.cookie = `auth-token=mock-token-${Date.now()}; path=/; max-age=86400`;
-    // Also set the token that middleware expects
-    document.cookie = `token=mock-token-${Date.now()}; path=/; max-age=86400`;
+    // Fallback: set cookies manually and redirect
+    const mockToken = `mock-token-${Date.now()}`;
+    document.cookie = `auth-token=${mockToken}; path=/; max-age=86400; SameSite=Lax`;
+    document.cookie = `token=${mockToken}; path=/; max-age=86400; SameSite=Lax`;
+    
+    // Wait a bit for cookies to be set
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
     router.push(redirect);
+    router.refresh();
     setLoading(false);
   };
 

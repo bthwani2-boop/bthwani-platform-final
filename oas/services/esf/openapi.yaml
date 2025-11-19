@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateRequest'
+              $ref: '#/components/schemas/EsfCreateRequest'
       responses:
         '201':
           description: Request created successfully
@@ -319,7 +319,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateMessage'
+              $ref: '#/components/schemas/EsfCreateMessage'
       responses:
         '201':
           description: Message sent
@@ -724,7 +724,7 @@ components:
         status:
           type: string
           example: ok
-    CreateRequest:
+    EsfCreateRequest:
       type: object
       required:
         - patient_name
@@ -959,7 +959,7 @@ components:
             $ref: '#/components/schemas/EsfMatch'
         nextCursor:
           type: string
-    CreateMessage:
+    EsfCreateMessage:
       type: object
       required:
         - body
@@ -1173,18 +1173,34 @@ components:
           type: string
           format: uri
           description: Optional URI reference to a support ticket or incident.
+        errorCatalog:
+          $ref: '#/components/schemas/ErrorCatalog'
         errors:
           type: array
           description: Field-level validation or domain errors.
           items:
-            type: object
-            properties:
-              field:
-                type: string
-                description: Field or entity associated with the error detail.
-              message:
-                type: string
-                description: Localized, sanitized description safe for clients and logs.
+            $ref: '#/components/schemas/ProblemDetail'
+    ProblemDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          description: Field or entity associated with the error detail.
+        message:
+          type: string
+          description: Localized, sanitized description safe for clients and logs.
+    ErrorCode:
+      type: string
+      description: Application-specific standardized error code.
+      pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
+      example: SVR-500-UNEXPECTED
+    ErrorCatalog:
+      type: array
+      description: Enumerated catalog of standard error codes relevant to the context.
+      minItems: 1
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/ErrorCode'
   securitySchemes:
     bearerAuth:
       type: http

@@ -39,3 +39,4 @@ export default getRequestConfig(async ({ locale }) => {
     timeZone: 'Asia/Aden',
   };
 });
+

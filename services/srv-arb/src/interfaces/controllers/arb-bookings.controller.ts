@@ -12,8 +12,8 @@ import {
   UseGuards,
   BadRequestException,
 } from '@nestjs/common';
-import { BookingCommandService } from '../services/booking-command.service';
-import { BookingQueryService } from '../services/booking-query.service';
+import { BookingCommandService } from '../../application/services/booking-command.service';
+import { BookingQueryService } from '../../application/services/booking-query.service';
 import { CreateBookingDto } from '../dto/bookings/create-booking.dto';
 import { ListBookingsDto } from '../dto/bookings/list-bookings.dto';
 import { UpdateBookingStatusDto } from '../dto/bookings/update-booking-status.dto';

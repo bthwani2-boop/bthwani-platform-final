@@ -1,17 +1,17 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { ArbChatService } from './chat.service';
-import { BookingChatMessageRepository } from '../repositories/booking-chat-message.repository';
-import { BookingRepository } from '../repositories/booking.repository';
+import { BookingChatMessageRepository } from '../../infrastructure/repositories/booking-chat-message.repository';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { LoggerService } from '@core/services/logger.service';
 import {
   BookingChatMessageEntity,
   BookingChatMessageDirection,
-} from '../entities/booking-chat-message.entity';
-import { BookingEntity, BookingStatus } from '../entities/booking.entity';
-import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
-import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
+} from '../../infrastructure/entities/booking-chat-message.entity';
+import { BookingEntity, BookingStatus } from '../../infrastructure/entities/booking.entity';
+import { CreateChatMessageDto } from '../../interfaces/dto/chat/create-message.dto';
+import { ListChatMessagesDto } from '../../interfaces/dto/chat/list-messages.dto';
 
 describe('ArbChatService', () => {
   let service: ArbChatService;

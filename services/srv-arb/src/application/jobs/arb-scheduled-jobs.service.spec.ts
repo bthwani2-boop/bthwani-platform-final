@@ -110,8 +110,8 @@ describe('ArbScheduledJobsService', () => {
       };
 
       bookingRepository.find.mockResolvedValue([expiredBooking] as BookingEntity[]);
-      escrowEngine.refundEscrow.mockResolvedValue(undefined);
-      bookingRepository.update.mockResolvedValue(undefined);
+      escrowEngine.refundEscrow.mockResolvedValue(Promise.resolve());
+      bookingRepository.update.mockResolvedValue(expiredBooking);
       notificationAdapter.notifyEscrowRefunded.mockResolvedValue(undefined);
       notificationAdapter.notifyBookingStatusChange.mockResolvedValue(undefined);
 
@@ -145,8 +145,8 @@ describe('ArbScheduledJobsService', () => {
       };
 
       bookingRepository.find.mockResolvedValue([completedBooking] as BookingEntity[]);
-      escrowEngine.releaseEscrow.mockResolvedValue(undefined);
-      bookingRepository.update.mockResolvedValue(undefined);
+      escrowEngine.releaseEscrow.mockResolvedValue(Promise.resolve());
+      bookingRepository.update.mockResolvedValue(completedBooking);
       notificationAdapter.notifyEscrowReleased.mockResolvedValue(undefined);
 
       await service.processReleaseDays();

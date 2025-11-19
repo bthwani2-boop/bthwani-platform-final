@@ -11,8 +11,25 @@ export async function GET(request: NextRequest) {
   try {
     // Get auth token from cookies or Authorization header
     const authHeader = request.headers.get('authorization');
-    const cookieToken = request.cookies.get('token')?.value;
+    const cookieToken = request.cookies.get('token')?.value || request.cookies.get('auth-token')?.value;
     const token = authHeader?.replace('Bearer ', '') || cookieToken;
+
+    // In development mode, return mock user if token exists (even if mock)
+    if (process.env.NODE_ENV !== 'production' && token) {
+      // Check if it's a mock token
+      if (token.startsWith('mock-token') || token === 'mock-token-dev') {
+        return NextResponse.json(
+          {
+            id: 'dev-user-001',
+            email: 'dev@bthwani.com',
+            name: 'مستخدم تجريبي',
+            roles: ['admin', 'user', 'dashboard_viewer'],
+            locale: 'ar',
+          },
+          { status: 200 },
+        );
+      }
+    }
 
     if (!token) {
       return NextResponse.json(
@@ -42,6 +59,23 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
+    // In development, if backend is not available, return mock user
+    if (process.env.NODE_ENV !== 'production') {
+      const cookieToken = request.cookies.get('token')?.value || request.cookies.get('auth-token')?.value;
+      if (cookieToken) {
+        return NextResponse.json(
+          {
+            id: 'dev-user-001',
+            email: 'dev@bthwani.com',
+            name: 'مستخدم تجريبي',
+            roles: ['admin', 'user', 'dashboard_viewer'],
+            locale: 'ar',
+          },
+          { status: 200 },
+        );
+      }
+    }
+
     console.error('Auth API error:', error);
     return NextResponse.json(
       {

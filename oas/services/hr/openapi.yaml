@@ -27,6 +27,7 @@ x-host-policy:
 tags:
   - name: DASH-HR
   - name: SYSTEM
+    description: System endpoints (health)
 paths:
   /api/hr/employees:
     post:
@@ -306,7 +307,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PayrollRun'
+                $ref: '#/components/schemas/HrPayrollRun'
         default:
           description: Error response
           content:
@@ -338,7 +339,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PayrollRun'
+                $ref: '#/components/schemas/HrPayrollRun'
         default:
           description: Error response
           content:
@@ -370,7 +371,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PayrollRun'
+                $ref: '#/components/schemas/HrPayrollRun'
         default:
           description: Error response
           content:
@@ -555,7 +556,7 @@ components:
         updated_at:
           type: string
           format: date-time
-    PayrollRun:
+    HrPayrollRun:
       type: object
       properties:
         id:

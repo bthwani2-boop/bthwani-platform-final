@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateRequest'
+              $ref: '#/components/schemas/SndCreateRequest'
       responses:
         '201':
           description: Request created successfully
@@ -264,14 +264,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateChatMessage'
+              $ref: '#/components/schemas/SndCreateChatMessage'
       responses:
         '201':
           description: Message sent successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessage'
+                $ref: '#/components/schemas/SndChatMessage'
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -481,14 +481,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateChatMessage'
+              $ref: '#/components/schemas/SndCreateChatMessage'
       responses:
         '201':
           description: Message sent successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessage'
+                $ref: '#/components/schemas/SndChatMessage'
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -504,7 +504,7 @@ paths:
       x-entity-code: SRV-SND-01
       x-rbac-role: admin
       parameters:
-        - $ref: '#/components/parameters/ConfigScope'
+        - $ref: '#/components/parameters/SndConfigScope'
         - $ref: '#/components/parameters/ScopeValue'
         - $ref: '#/components/parameters/CategoryId'
       responses:
@@ -538,7 +538,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdateConfig'
+              $ref: '#/components/schemas/SndUpdateConfig'
       responses:
         '200':
           description: Configuration updated successfully
@@ -671,7 +671,7 @@ paths:
                   messages:
                     type: array
                     items:
-                      $ref: '#/components/schemas/ChatMessage'
+                      $ref: '#/components/schemas/SndChatMessage'
         '404':
           $ref: '#/components/responses/NotFound'
         default:
@@ -854,7 +854,7 @@ components:
         updated_at:
           type: string
           format: date-time
-    CreateRequest:
+    SndCreateRequest:
       type: object
       required:
         - type
@@ -939,7 +939,7 @@ components:
         next_cursor:
           type: string
           nullable: true
-    ChatMessage:
+    SndChatMessage:
       type: object
       required:
         - id
@@ -991,7 +991,7 @@ components:
         created_at:
           type: string
           format: date-time
-    CreateChatMessage:
+    SndCreateChatMessage:
       type: object
       required:
         - body
@@ -1008,11 +1008,11 @@ components:
         items:
           type: array
           items:
-            $ref: '#/components/schemas/ChatMessage'
+            $ref: '#/components/schemas/SndChatMessage'
         next_cursor:
           type: string
           nullable: true
-    UpdateConfig:
+    SndUpdateConfig:
       type: object
       required:
         - scope
@@ -1140,25 +1140,66 @@ components:
             type: integer
     Problem:
       type: object
+      description: RFC7807-compliant error envelope with service catalog codes.
       required:
         - type
         - title
         - status
         - code
+        - traceId
       properties:
         type:
           type: string
           format: uri
+          description: Machine-readable problem type URI.
         title:
           type: string
+          description: Human-readable summary of the error condition.
         status:
           type: integer
+          description: HTTP status code applied to the response.
         code:
           type: string
+          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
+          pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
         detail:
           type: string
+          description: Additional context; must not contain raw PII.
         traceId:
           type: string
+          description: Correlation identifier to link logs and traces.
+        instance:
+          type: string
+          format: uri
+          description: Optional URI reference to a support ticket or incident.
+        errorCatalog:
+          $ref: '#/components/schemas/ErrorCatalog'
+        errors:
+          type: array
+          description: Field-level validation or domain errors.
+          items:
+            $ref: '#/components/schemas/ProblemDetail'
+    ProblemDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          description: Field or entity associated with the error detail.
+        message:
+          type: string
+          description: Localized, sanitized description safe for clients and logs.
+    ErrorCode:
+      type: string
+      description: Application-specific standardized error code.
+      pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
+      example: SVR-500-UNEXPECTED
+    ErrorCatalog:
+      type: array
+      description: Enumerated catalog of standard error codes relevant to the context.
+      minItems: 1
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/ErrorCode'
   parameters:
     RequestId:
       name: request_id
@@ -1171,19 +1212,9 @@ components:
       name: status
       in: query
       required: false
+      description: Filter by status
       schema:
         type: string
-        enum:
-          - pending
-          - pricing_review
-          - routed
-          - accepted
-          - in_progress
-          - completed
-          - cancelled
-          - escalated
-          - disputed
-          - closed
     RequestType:
       name: type
       in: query
@@ -1197,6 +1228,7 @@ components:
       name: category_id
       in: query
       required: false
+      description: Filter by category ID
       schema:
         type: string
         format: uuid
@@ -1204,12 +1236,14 @@ components:
       name: cursor
       in: query
       required: false
+      description: Cursor for pagination
       schema:
         type: string
     Limit:
       name: limit
       in: query
       required: false
+      description: Maximum number of items to return
       schema:
         type: integer
         minimum: 1
@@ -1219,14 +1253,14 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      description: Idempotency key (UUID v4) for mutating operations
+      description: Idempotency key for safely retrying requests.
       schema:
         type: string
-        format: uuid
-    ConfigScope:
+    SndConfigScope:
       name: scope
       in: query
       required: false
+      description: Configuration scope filter
       schema:
         type: string
         enum:

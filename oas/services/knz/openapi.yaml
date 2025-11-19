@@ -285,7 +285,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
+                $ref: '#/components/schemas/KnzOrder'
         '401':
           $ref: '#/components/schemas/Problem'
         '404':
@@ -361,7 +361,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
+                $ref: '#/components/schemas/KnzOrder'
         '401':
           $ref: '#/components/schemas/Problem'
         '404':
@@ -396,7 +396,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
+                $ref: '#/components/schemas/KnzOrder'
         '401':
           $ref: '#/components/schemas/Problem'
         '404':
@@ -468,7 +468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
+                $ref: '#/components/schemas/KnzOrder'
         '401':
           $ref: '#/components/schemas/Problem'
         '404':
@@ -546,7 +546,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessage'
+                $ref: '#/components/schemas/KnzChatMessage'
         '401':
           $ref: '#/components/schemas/Problem'
         '404':
@@ -1385,7 +1385,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
+                $ref: '#/components/schemas/KnzOrder'
         '401':
           $ref: '#/components/schemas/Problem'
         '403':
@@ -1532,7 +1532,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ExportResponse'
+                $ref: '#/components/schemas/KnzExportResponse'
         '400':
           $ref: '#/components/schemas/Problem'
         '401':
@@ -1693,25 +1693,66 @@ components:
   schemas:
     Problem:
       type: object
+      description: RFC7807-compliant error envelope with service catalog codes.
       required:
         - type
         - title
         - status
+        - code
+        - traceId
       properties:
         type:
           type: string
           format: uri
+          description: Machine-readable problem type URI.
         title:
           type: string
+          description: Human-readable summary of the error condition.
         status:
           type: integer
+          description: HTTP status code applied to the response.
+        code:
+          type: string
+          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
+          pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
         detail:
           type: string
+          description: Additional context; must not contain raw PII.
+        traceId:
+          type: string
+          description: Correlation identifier to link logs and traces.
         instance:
           type: string
           format: uri
-        traceId:
+          description: Optional URI reference to a support ticket or incident.
+        errorCatalog:
+          $ref: '#/components/schemas/ErrorCatalog'
+        errors:
+          type: array
+          description: Field-level validation or domain errors.
+          items:
+            $ref: '#/components/schemas/ProblemDetail'
+    ProblemDetail:
+      type: object
+      properties:
+        field:
           type: string
+          description: Field or entity associated with the error detail.
+        message:
+          type: string
+          description: Localized, sanitized description safe for clients and logs.
+    ErrorCode:
+      type: string
+      description: Application-specific standardized error code.
+      pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
+      example: SVR-500-UNEXPECTED
+    ErrorCatalog:
+      type: array
+      description: Enumerated catalog of standard error codes relevant to the context.
+      minItems: 1
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/ErrorCode'
 
     MoneyValue:
       type: object
@@ -1948,7 +1989,7 @@ components:
           type: string
           maxLength: 500
 
-    Order:
+    KnzOrder:
       type: object
       properties:
         id:
@@ -2042,7 +2083,7 @@ components:
         items:
           type: array
           items:
-            $ref: '#/components/schemas/Order'
+            $ref: '#/components/schemas/KnzOrder'
         nextCursor:
           type: string
 
@@ -2052,7 +2093,7 @@ components:
         dls_order_id:
           type: string
         order:
-          $ref: '#/components/schemas/Order'
+          $ref: '#/components/schemas/KnzOrder'
 
     CreateChatMessageRequest:
       type: object
@@ -2063,7 +2104,7 @@ components:
           type: string
           maxLength: 1000
 
-    ChatMessage:
+    KnzChatMessage:
       type: object
       properties:
         id:
@@ -2107,7 +2148,7 @@ components:
         items:
           type: array
           items:
-            $ref: '#/components/schemas/ChatMessage'
+            $ref: '#/components/schemas/KnzChatMessage'
         nextCursor:
           type: string
 
@@ -2458,7 +2499,7 @@ components:
           default: true
           description: Whether to mask sensitive data (enforced for PII)
 
-    ExportResponse:
+    KnzExportResponse:
       type: object
       properties:
         export_id:

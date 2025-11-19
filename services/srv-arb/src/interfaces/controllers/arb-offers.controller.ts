@@ -12,7 +12,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { OfferService } from '../services/offer.service';
+import { OfferService } from '../../application/services/offer.service';
 import { SearchOffersDto } from '../dto/offers/search-offers.dto';
 import { CreateOfferDto } from '../dto/offers/create-offer.dto';
 import { UpdateOfferDto } from '../dto/offers/update-offer.dto';

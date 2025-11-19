@@ -142,8 +142,11 @@ export class BookingAmendmentService {
       // Get current deposit amount from booking
       amendment.price_change = {
         old_amount: booking.deposit_amount,
-        new_amount: createDto.price_change.new_amount,
-        reason: createDto.price_change.reason,
+        new_amount: {
+          amount: createDto.price_change.new_amount.amount,
+          currency: createDto.price_change.new_amount.currency || 'YER',
+        },
+        ...(createDto.price_change.reason && { reason: createDto.price_change.reason }),
       };
     }
 

@@ -57,10 +57,11 @@ export class ArbDshAdapter {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
         return null;
       }
-      this.logger.error('Failed to fetch DSH order info', {
-        error: error instanceof Error ? error.message : String(error),
-        orderId,
-      });
+      this.logger.error(
+        'Failed to fetch DSH order info',
+        error instanceof Error ? error.stack : String(error),
+        { orderId },
+      );
       return null;
     }
   }
@@ -84,10 +85,11 @@ export class ArbDshAdapter {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
         return null;
       }
-      this.logger.error('Failed to fetch DSH partner info', {
-        error: error instanceof Error ? error.message : String(error),
-        partnerId,
-      });
+      this.logger.error(
+        'Failed to fetch DSH partner info',
+        error instanceof Error ? error.stack : String(error),
+        { partnerId },
+      );
       return null;
     }
   }
