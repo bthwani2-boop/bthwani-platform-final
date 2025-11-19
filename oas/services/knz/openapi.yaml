@@ -1715,17 +1715,20 @@ components:
 
     MoneyValue:
       type: object
+      description: Monetary value expressed in the smallest unit for the given ISO-4217 currency.
       required:
         - amount
         - currency
       properties:
         amount:
-          type: string
-          description: Amount in minor units (e.g., fils for YER)
+          type: integer
+          minimum: 0
+          description: Amount in minor units (e.g. fils).
         currency:
           type: string
-          description: ISO-4217 currency code (default: YER)
-          default: YER
+          minLength: 3
+          maxLength: 3
+          description: ISO-4217 currency code (YER by default).
 
     HomeFeedResponse:
       type: object

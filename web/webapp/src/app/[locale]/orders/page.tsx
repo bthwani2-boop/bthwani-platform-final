@@ -4,11 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useOrders } from '../../hooks/useOrders';
-import Card from '../../components/ui/Card';
-import Loading from '../../components/ui/Loading';
+import { useOrders } from '../../../hooks/useOrders';
+import Card from '../../../components/ui/Card';
+import Loading from '../../../components/ui/Loading';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import { formatDate, formatCurrency } from '../../lib/utils';
+import { formatDate, formatCurrency } from '../../../lib/utils';
 
 export default function OrdersPage() {
   const t = useTranslations('Orders');

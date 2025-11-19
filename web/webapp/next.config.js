@@ -9,10 +9,10 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  // Turbopack configuration to fix workspace root detection
-  turbopack: {
-    root: path.resolve(__dirname),
-  },
+  // Disable Turbopack to use webpack instead (Turbopack has issues with monorepo)
+  // turbopack: {
+  //   root: path.resolve(__dirname),
+  // },
   // PWA configuration
   // i18n configuration will be handled by next-intl
   // Security headers

@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { useLocale } from 'next-intl';
-import { useServiceEnabled, useServiceMode } from '../../hooks/useRuntimeVar';
-import Card from '../../components/ui/Card';
-import Button from '../../components/ui/Button';
+import { useServiceEnabled, useServiceMode } from '../../../hooks/useRuntimeVar';
+import Card from '../../../components/ui/Card';
+import Button from '../../../components/ui/Button';
 
 export default function KNZPage() {
   const t = useTranslations('KNZ');

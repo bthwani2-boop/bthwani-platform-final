@@ -42,13 +42,13 @@ x-host-policy:
       - Wallet=Ledger internal only (no bank payouts).
 tags:
   - name: APP-USER
-    description: User-facing endpoints (offers, bookings)
+    description: User-facing endpoints
   - name: APP-PARTNER
-    description: Partner-facing endpoints (bookings)
+    description: Partner-facing endpoints
   - name: DASH-ADMIN
-    description: Admin dashboard endpoints (config, KPIs)
+    description: Admin dashboard endpoints
   - name: DASH-SUPPORT
-    description: Support console endpoints (disputes, resolutions)
+    description: Support console endpoints
   - name: SYSTEM
     description: System endpoints (health)
 paths:
@@ -306,7 +306,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: '#/components/schemas/ChatMessage'
+                      $ref: '#/components/schemas/ArbChatMessage'
                   next_cursor:
                     type: string
                     nullable: true
@@ -339,7 +339,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessage'
+                $ref: '#/components/schemas/ArbChatMessage'
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -497,8 +497,8 @@ paths:
                     $ref: '#/components/schemas/Booking'
                   chat_messages:
                     type: array
-                    items:
-                      $ref: '#/components/schemas/ChatMessage'
+                  items:
+                    $ref: '#/components/schemas/ArbChatMessage'
         '404':
           $ref: '#/components/responses/NotFound'
         default:
@@ -541,18 +541,20 @@ components:
   schemas:
     MoneyValue:
       type: object
+      description: Monetary value expressed in the smallest unit for the given ISO-4217 currency.
       required:
         - amount
+        - currency
       properties:
         amount:
-          type: string
-          description: Amount in minor units (e.g. fils)
-          example: '50000'
+          type: integer
+          minimum: 0
+          description: Amount in minor units (e.g. fils).
         currency:
           type: string
-          description: ISO-4217 currency code
-          default: YER
-          example: YER
+          minLength: 3
+          maxLength: 3
+          description: ISO-4217 currency code (YER by default).
     Offer:
       type: object
       required:
@@ -802,7 +804,7 @@ components:
             - resolved
         notes:
           type: string
-    ChatMessage:
+    ArbChatMessage:
       type: object
       required:
         - id
@@ -955,25 +957,34 @@ components:
           type: string
     Problem:
       type: object
+      description: RFC7807-compliant error envelope with service catalog codes.
       required:
         - type
         - title
         - status
         - code
+        - traceId
       properties:
         type:
           type: string
           format: uri
+          description: Machine-readable problem type URI.
         title:
           type: string
+          description: Human-readable summary of the error condition.
         status:
           type: integer
+          description: HTTP status code applied to the response.
         code:
           type: string
+          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
+          pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
         detail:
           type: string
+          description: Additional context; must not contain raw PII.
         traceId:
           type: string
+          description: Correlation identifier to link logs and traces.
   parameters:
     OfferId:
       name: offer_id

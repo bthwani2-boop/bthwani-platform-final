@@ -941,17 +941,20 @@ components:
 
     MoneyValue:
       type: object
+      description: Monetary value expressed in the smallest unit for the given ISO-4217 currency.
       required:
         - amount
+        - currency
       properties:
         amount:
-          type: string
-          description: Amount in minor units (no fractional digits for YER)
-          example: '5000'
+          type: integer
+          minimum: 0
+          description: Amount in minor units (e.g. fils).
         currency:
           type: string
-          default: YER
-          example: YER
+          minLength: 3
+          maxLength: 3
+          description: ISO-4217 currency code (YER by default).
 
     CreateQuoteRequest:
       type: object

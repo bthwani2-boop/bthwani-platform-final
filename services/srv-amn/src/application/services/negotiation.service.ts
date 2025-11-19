@@ -402,7 +402,7 @@ export class NegotiationService {
     };
   }
 
-  private mapToResponse(session: NegotiationSessionEntity): NegotiationResponse {
+  public mapToResponse(session: NegotiationSessionEntity): NegotiationResponse {
     const currentRound = session.rounds?.[session.rounds.length - 1];
     const response: NegotiationResponse = {
       session_id: session.id,

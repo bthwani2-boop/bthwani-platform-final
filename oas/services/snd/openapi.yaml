@@ -44,10 +44,14 @@ x-host-policy:
       - Wallet=Ledger internal only (no bank payouts).
 tags:
   - name: APP-USER
+    description: User-facing endpoints
   - name: APP-CAPTAIN
   - name: DASH-ADMIN
+    description: Admin dashboard endpoints
   - name: DASH-SUPPORT
+    description: Support console endpoints
   - name: SYSTEM
+    description: System endpoints (health)
 paths:
   /api/snd/requests:
     post:

@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useLocale } from 'next-intl';
-import Button from '../../components/ui/Button';
-import Card from '../../components/ui/Card';
-import { useAuthStore } from '../../store/authStore';
-import apiClient from '../../lib/api/client';
+import Button from '../../../components/ui/Button';
+import Card from '../../../components/ui/Card';
+import { useAuthStore } from '../../../store/authStore';
+import apiClient from '../../../lib/api/client';
 
 export default function VerifyPage() {
   const t = useTranslations('Auth');

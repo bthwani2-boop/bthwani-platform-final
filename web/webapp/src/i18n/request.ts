@@ -6,12 +6,7 @@
  */
 
 import { getRequestConfig } from 'next-intl/server';
-
-// Supported locales
-export const locales = ['ar', 'en'] as const;
-export type Locale = (typeof locales)[number];
-
-export const defaultLocale: Locale = 'ar';
+import { locales, defaultLocale, type Locale } from '../../i18n.config';
 
 export default getRequestConfig(async ({ locale }) => {
   // Validate and normalize locale - use default if invalid
