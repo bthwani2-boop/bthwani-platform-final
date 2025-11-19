@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { EsfChatMessageRepository } from '../repositories/esf-chat-message.repository';
-import { EsfRequestRepository } from '../repositories/esf-request.repository';
-import { EsfMatchRepository } from '../repositories/esf-match.repository';
-import { EsfChatMessageEntity, EsfChatMessageDirection } from '../entities/esf-chat-message.entity';
-import { CreateMessageDto } from '../dto/create-message.dto';
-import { ListMessagesDto } from '../dto/list-messages.dto';
+import { EsfChatMessageRepository } from '../../infrastructure/repositories/esf-chat-message.repository';
+import { EsfRequestRepository } from '../../infrastructure/repositories/esf-request.repository';
+import { EsfMatchRepository } from '../../infrastructure/repositories/esf-match.repository';
+import { EsfChatMessageEntity, EsfChatMessageDirection } from '../../infrastructure/entities/esf-chat-message.entity';
+import { CreateMessageDto } from '../../interfaces/dto/create-message.dto';
+import { ListMessagesDto } from '../../interfaces/dto/list-messages.dto';
 import { LoggerService } from '@core/services/logger.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import * as crypto from 'crypto';

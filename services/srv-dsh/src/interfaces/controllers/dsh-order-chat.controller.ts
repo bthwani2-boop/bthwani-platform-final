@@ -11,12 +11,12 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiHeader, ApiBearerAuth } from '@nestjs/swagger';
-import { DshOrderChatService } from '../services/dsh-order-chat.service';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
-import { Roles } from '../../../core/guards/rbac.guard';
+import { DshOrderChatService } from '../../application/services/dsh-order-chat.service';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { Roles } from '@core/guards/rbac.guard';
 
 @ApiTags('APP-PARTNER DSH Chat')
 @Controller('dls/partner/orders/:order_id/chat')

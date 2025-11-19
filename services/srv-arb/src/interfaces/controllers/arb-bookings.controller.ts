@@ -17,10 +17,10 @@ import { BookingQueryService } from '../../application/services/booking-query.se
 import { CreateBookingDto } from '../dto/bookings/create-booking.dto';
 import { ListBookingsDto } from '../dto/bookings/list-bookings.dto';
 import { UpdateBookingStatusDto } from '../dto/bookings/update-booking-status.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
 import { Request } from 'express';
 
 @Controller('api/arb/bookings')

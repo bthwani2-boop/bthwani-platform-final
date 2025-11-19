@@ -1,9 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ArbMetricsCollectorService } from './metrics-collector.service';
-import { BookingRepository } from '../repositories/booking.repository';
-import { OfferRepository } from '../repositories/offer.repository';
-import { BookingStatus, EscrowStatus } from '../entities/booking.entity';
-import { OfferStatus } from '../entities/offer.entity';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
+import { BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import { OfferStatus } from '../../infrastructure/entities/offer.entity';
 
 describe('ArbMetricsCollectorService', () => {
   let service: ArbMetricsCollectorService;

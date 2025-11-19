@@ -10,11 +10,11 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
-import { DshOrderNotesService } from '../services/dsh-order-notes.service';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { Roles } from '../../../core/guards/rbac.guard';
+import { DshOrderNotesService } from '../../application/services/dsh-order-notes.service';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { Roles } from '@core/guards/rbac.guard';
 
 @ApiTags('APP-PARTNER DSH Notes')
 @Controller('dls/partner/orders/:order_id/notes')

@@ -5,10 +5,10 @@ import { EsfMetricsCollector } from '../services/esf-metrics-collector.service';
 import { AdminSearchRequestsDto } from '../dto/admin/search-requests.dto';
 import { GetConfigDto } from '../dto/admin/get-config.dto';
 import { UpdateConfigDto } from '../dto/admin/update-config.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { Roles } from '../../../core/guards/rbac.guard';
-import { RequiresStepUp } from '../../../core/guards/step-up.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { Roles } from '@core/guards/rbac.guard';
+import { RequiresStepUp } from '@core/guards/step-up.guard';
 
 @Controller('esf/admin')
 @Roles('admin_operator')

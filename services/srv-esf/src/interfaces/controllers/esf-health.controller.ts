@@ -1,5 +1,5 @@
 import { Controller, Get, Optional } from '@nestjs/common';
-import { Public } from '../../../core/decorators/public.decorator';
+import { Public } from '@core/decorators/public.decorator';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { InjectEntityManager } from '@mikro-orm/nestjs';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';

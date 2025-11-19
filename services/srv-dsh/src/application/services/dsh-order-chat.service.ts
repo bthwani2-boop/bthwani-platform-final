@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { OrderChatMessageRepository } from '../repositories/order-chat-message.repository';
-import { OrderRepository } from '../repositories/order.repository';
-import { OrderChatMessageEntity } from '../entities/order-chat-message.entity';
+import { OrderChatMessageRepository } from '../../infrastructure/repositories/order-chat-message.repository';
+import { OrderRepository } from '../../infrastructure/repositories/order.repository';
+import { OrderChatMessageEntity } from '../../infrastructure/entities/order-chat-message.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 export interface CreateChatMessageRequest {

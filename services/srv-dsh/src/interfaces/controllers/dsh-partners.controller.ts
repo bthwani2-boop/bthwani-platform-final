@@ -11,12 +11,12 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiHeader, ApiBearerAuth } from '@nestjs/swagger';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { Roles } from '../../../core/guards/rbac.guard';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
-import { DshPartnersService } from '../services/dsh-partners.service';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { Roles } from '@core/guards/rbac.guard';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { DshPartnersService } from '../../application/services/dsh-partners.service';
 
 @ApiTags('APP-PARTNER')
 @Controller('dls/partner')

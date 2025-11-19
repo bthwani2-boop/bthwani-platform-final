@@ -1,21 +1,21 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { EsfChatService } from './esf-chat.service';
-import { EsfChatMessageRepository } from '../repositories/esf-chat-message.repository';
-import { EsfRequestRepository } from '../repositories/esf-request.repository';
-import { EsfMatchRepository } from '../repositories/esf-match.repository';
+import { EsfChatMessageRepository } from '../../infrastructure/repositories/esf-chat-message.repository';
+import { EsfRequestRepository } from '../../infrastructure/repositories/esf-request.repository';
+import { EsfMatchRepository } from '../../infrastructure/repositories/esf-match.repository';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { LoggerService } from '@core/services/logger.service';
-import { CreateMessageDto } from '../dto/create-message.dto';
-import { ListMessagesDto } from '../dto/list-messages.dto';
+import { CreateMessageDto } from '../../interfaces/dto/create-message.dto';
+import { ListMessagesDto } from '../../interfaces/dto/list-messages.dto';
 import {
   EsfRequestEntity,
   EsfRequestStatus,
   BloodType,
   RhFactor,
-} from '../entities/esf-request.entity';
-import { EsfChatMessageEntity, EsfChatMessageDirection } from '../entities/esf-chat-message.entity';
-import { EsfMatchEntity, EsfMatchStatus } from '../entities/esf-match.entity';
+} from '../../infrastructure/entities/esf-request.entity';
+import { EsfChatMessageEntity, EsfChatMessageDirection } from '../../infrastructure/entities/esf-chat-message.entity';
+import { EsfMatchEntity, EsfMatchStatus } from '../../infrastructure/entities/esf-match.entity';
 
 describe('EsfChatService', () => {
   let service: EsfChatService;

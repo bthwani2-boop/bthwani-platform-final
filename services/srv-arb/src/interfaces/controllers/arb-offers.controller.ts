@@ -16,10 +16,10 @@ import { OfferService } from '../../application/services/offer.service';
 import { SearchOffersDto } from '../dto/offers/search-offers.dto';
 import { CreateOfferDto } from '../dto/offers/create-offer.dto';
 import { UpdateOfferDto } from '../dto/offers/update-offer.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
 import { Request } from 'express';
 
 @Controller('api/arb/offers')

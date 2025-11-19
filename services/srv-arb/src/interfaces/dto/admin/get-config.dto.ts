@@ -1,6 +1,6 @@
 import { IsOptional, IsEnum } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { ConfigScope } from '../../entities/arb-config.entity';
+import { ConfigScope } from '../../infrastructure/entities/arb-config.entity';
 
 export class GetConfigDto {
   @ApiProperty({ description: 'Config scope', enum: ConfigScope, required: false })

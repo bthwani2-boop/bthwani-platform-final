@@ -1,9 +1,9 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { DshCategoryService } from '../services/dsh-category.service';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
+import { DshCategoryService } from '../../application/services/dsh-category.service';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
 
 /**
  * DSH Categories Controller

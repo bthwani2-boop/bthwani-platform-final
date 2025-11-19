@@ -9,7 +9,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { ConfigScope } from '../../entities/arb-config.entity';
+import { ConfigScope } from '../../infrastructure/entities/arb-config.entity';
 import { MoneyValueDto } from '../common/money-value.dto';
 
 export class UpdateConfigDto {

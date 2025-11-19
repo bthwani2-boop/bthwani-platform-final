@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { OrderNoteRepository } from '../repositories/order-note.repository';
-import { OrderRepository } from '../repositories/order.repository';
-import { OrderNoteEntity } from '../entities/order-note.entity';
+import { OrderNoteRepository } from '../../infrastructure/repositories/order-note.repository';
+import { OrderRepository } from '../../infrastructure/repositories/order.repository';
+import { OrderNoteEntity } from '../../infrastructure/entities/order-note.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 export interface CreateNoteRequest {

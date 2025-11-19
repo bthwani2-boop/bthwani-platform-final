@@ -1,11 +1,11 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { CreateOrderDto } from '../dto/create-order.dto';
 import { ListOrdersDto } from '../dto/list-orders.dto';
-import { OrderRepository } from '../repositories/order.repository';
-import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../entities/order.entity';
-import { WltService } from '../../../shared/services/wlt.service';
-import { PricingService } from '../../../shared/services/pricing.service';
-import { CatalogService } from '../../../shared/services/catalog.service';
+import { OrderRepository } from '../../infrastructure/repositories/order.repository';
+import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../../infrastructure/entities/order.entity';
+import { WltService } from '../../../../../src/shared/services/wlt.service';
+import { PricingService } from '../../../../../src/shared/services/pricing.service';
+import { CatalogService } from '../../../../../src/shared/services/catalog.service';
 import { LoggerService } from '@core/services/logger.service';
 import { DshIncentivesService } from './dsh-incentives.service';
 import { IncentivesCalculationContext } from '../../domain/incentives.types';

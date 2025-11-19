@@ -1,9 +1,9 @@
 import { Controller, Get, Param, Query, Patch, Body } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { Roles } from '../../../core/guards/rbac.guard';
-import { DshCaptainsService } from '../services/dsh-captains.service';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { Roles } from '@core/guards/rbac.guard';
+import { DshCaptainsService } from '../../application/services/dsh-captains.service';
 
 @ApiTags('APP-CAPTAIN')
 @Controller('dls/captains')

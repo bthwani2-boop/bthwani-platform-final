@@ -1,13 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { DshOrdersService } from './dsh-orders.service';
-import { OrderRepository } from '../repositories/order.repository';
-import { WltService } from '../../../shared/services/wlt.service';
-import { PricingService } from '../../../shared/services/pricing.service';
-import { CatalogService } from '../../../shared/services/catalog.service';
+import { OrderRepository } from '../../infrastructure/repositories/order.repository';
+import { WltService } from '../../../../../src/shared/services/wlt.service';
+import { PricingService } from '../../../../../src/shared/services/pricing.service';
+import { CatalogService } from '../../../../../src/shared/services/catalog.service';
 import { LoggerService } from '@core/services/logger.service';
 import { CreateOrderDto } from '../dto/create-order.dto';
 import { ListOrdersDto } from '../dto/list-orders.dto';
-import { OrderEntity } from '../entities/order.entity';
+import { OrderEntity } from '../../infrastructure/entities/order.entity';
 import { DshIncentivesService } from './dsh-incentives.service';
 import { ConflictException, NotFoundException } from '@nestjs/common';
 

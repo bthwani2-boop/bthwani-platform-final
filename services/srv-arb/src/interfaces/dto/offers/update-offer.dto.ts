@@ -12,7 +12,7 @@ import {
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { MoneyValueDto } from '../common/money-value.dto';
-import { OfferStatus, DepositPolicy } from '../../entities/offer.entity';
+import { OfferStatus, DepositPolicy } from '../../infrastructure/entities/offer.entity';
 import { SlotDto } from './create-offer.dto';
 
 export class UpdateOfferDto {

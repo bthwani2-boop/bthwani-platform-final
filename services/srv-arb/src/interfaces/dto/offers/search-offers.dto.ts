@@ -2,7 +2,7 @@ import { IsOptional, IsString, IsUUID, IsEnum } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { CursorPaginationDto } from '../common/pagination.dto';
-import { OfferStatus } from '../../entities/offer.entity';
+import { OfferStatus } from '../../infrastructure/entities/offer.entity';
 
 export class SearchOffersDto extends CursorPaginationDto {
   @ApiProperty({ description: 'Search query', required: false })

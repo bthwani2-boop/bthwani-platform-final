@@ -1,7 +1,7 @@
 import { IsEnum, IsString, IsNotEmpty, IsOptional, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { BookingStatus } from '../../entities/booking.entity';
+import { BookingStatus } from '../../infrastructure/entities/booking.entity';
 import { MoneyValueDto } from '../common/money-value.dto';
 
 export enum ResolutionType {

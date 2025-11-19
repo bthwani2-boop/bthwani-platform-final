@@ -16,10 +16,10 @@ import { EsfRequestStatus } from '../entities/esf-request.entity';
 import { GetRequestDto } from '../dto/get-request.dto';
 import { ListMessagesDto } from '../dto/list-messages.dto';
 import { ApplyActionDto, SupportActionType } from '../dto/support/apply-action.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { Roles } from '../../../core/guards/rbac.guard';
-import { RequiresStepUp } from '../../../core/guards/step-up.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { Roles } from '@core/guards/rbac.guard';
+import { RequiresStepUp } from '@core/guards/step-up.guard';
 
 @Controller('esf/support')
 @Roles('support_agent')

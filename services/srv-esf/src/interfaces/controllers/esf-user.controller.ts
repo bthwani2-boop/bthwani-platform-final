@@ -21,9 +21,9 @@ import { UpdateAvailabilityDto } from '../dto/update-availability.dto';
 import { ListMatchesDto } from '../dto/list-matches.dto';
 import { CreateMessageDto } from '../dto/create-message.dto';
 import { ListMessagesDto } from '../dto/list-messages.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { RateLimit } from '../../../core/guards/rate-limit.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { RateLimit } from '@core/guards/rate-limit.guard';
 
 @Controller('esf')
 export class EsfUserController {

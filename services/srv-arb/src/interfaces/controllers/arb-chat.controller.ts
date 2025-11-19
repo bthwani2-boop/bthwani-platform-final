@@ -14,10 +14,10 @@ import {
 import { ArbChatService } from '../../application/services/chat.service';
 import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
 import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
 
 @Controller('api/arb/bookings/:booking_id/chat')
 export class ArbChatController {

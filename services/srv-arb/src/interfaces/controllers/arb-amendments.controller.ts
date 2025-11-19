@@ -13,10 +13,10 @@ import {
 } from '@nestjs/common';
 import { BookingAmendmentService } from '../../application/services/booking-amendment.service';
 import { CreateAmendmentDto } from '../dto/amendments/create-amendment.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
 import { Request } from 'express';
 import { AmendmentStatus } from '../../infrastructure/entities/booking-amendment.entity';
 

@@ -1,7 +1,7 @@
 import { IsEnum, IsOptional, IsObject, ValidateNested, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { AmendmentType } from '../../entities/booking-amendment.entity';
+import { AmendmentType } from '../../infrastructure/entities/booking-amendment.entity';
 import { MoneyValueDto } from '../common/money-value.dto';
 
 export class PriceChangeDto {

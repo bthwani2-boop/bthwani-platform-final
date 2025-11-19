@@ -1,6 +1,6 @@
 import { LoggerService } from '@core/services/logger.service';
 import { DshIncentivesService } from './dsh-incentives.service';
-import { DshIncentivesConfig } from '../types/incentives.types';
+import { DshIncentivesConfig } from '../../domain/incentives.types';
 
 type Mutable<T> = {
   -readonly [P in keyof T]: Mutable<T[P]>;

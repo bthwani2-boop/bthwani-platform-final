@@ -4,8 +4,8 @@ import {
   BadRequestException,
   ForbiddenException,
 } from '@nestjs/common';
-import { SheinRequestRepository } from '../repositories/shein-request.repository';
-import { SheinRequestEntity, SheinRequestStatus } from '../entities/shein-request.entity';
+import { SheinRequestRepository } from '../../infrastructure/repositories/shein-request.repository';
+import { SheinRequestEntity, SheinRequestStatus } from '../../infrastructure/entities/shein-request.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()

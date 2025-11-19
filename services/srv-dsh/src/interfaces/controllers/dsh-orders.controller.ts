@@ -9,12 +9,12 @@ import {
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
-import { DshOrdersService } from '../services/dsh-orders.service';
+import { DshOrdersService } from '../../application/services/dsh-orders.service';
 import { CreateOrderDto } from '../dto/create-order.dto';
 import { GetOrderDto } from '../dto/get-order.dto';
 import { ListOrdersDto } from '../dto/list-orders.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
 
 @Controller('dls/orders')
 export class DshOrdersController {

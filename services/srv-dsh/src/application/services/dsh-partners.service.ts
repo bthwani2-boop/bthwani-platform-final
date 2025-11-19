@@ -4,8 +4,8 @@ import {
   ForbiddenException,
   BadRequestException,
 } from '@nestjs/common';
-import { OrderRepository } from '../repositories/order.repository';
-import { OrderEntity, OrderStatus } from '../entities/order.entity';
+import { OrderRepository } from '../../infrastructure/repositories/order.repository';
+import { OrderEntity, OrderStatus } from '../../infrastructure/entities/order.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()
