@@ -1,9 +1,48 @@
 /**
  * API Configuration Constants
+ * 
+ * For development on physical device:
+ * - Set EXPO_PUBLIC_API_URL environment variable with your computer's IP
+ * - Find your IP: Windows: ipconfig | findstr IPv4
+ * - Example: EXPO_PUBLIC_API_URL=http://192.168.1.100:3000/api
+ * 
+ * For Android emulator: use 10.0.2.2 instead of localhost
+ * For iOS simulator: localhost works
+ * For physical device: MUST use your computer's IP address
  */
 
+import { Platform } from 'react-native';
+
+const getDevApiUrl = (): string => {
+  // Priority 1: Environment variable (most flexible)
+  if (process.env.EXPO_PUBLIC_API_URL) {
+    return process.env.EXPO_PUBLIC_API_URL;
+  }
+  
+  // Priority 2: Try to get IP from Expo dev server (if available)
+  // This will be set automatically when running expo start
+  const expoDevServerUrl = process.env.EXPO_PUBLIC_DEV_SERVER_URL;
+  if (expoDevServerUrl) {
+    // Extract IP from expo dev server URL (e.g., exp://192.168.1.100:8081)
+    const ipMatch = expoDevServerUrl.match(/exp:\/\/([0-9.]+):/);
+    if (ipMatch && ipMatch[1]) {
+      return `http://${ipMatch[1]}:3000/api`;
+    }
+  }
+  
+  // Priority 3: Platform-specific defaults
+  // For Android emulator
+  if (Platform.OS === 'android') {
+    // Check if running on emulator (simplified check)
+    return 'http://10.0.2.2:3000/api';
+  }
+  
+  // Default: localhost (works for iOS simulator)
+  return 'http://localhost:3000/api';
+};
+
 export const API_BASE_URL = __DEV__
-  ? 'http://localhost:3000/api'
+  ? getDevApiUrl()
   : 'https://api.bthwani.com/api';
 
 export const API_ENDPOINTS = {

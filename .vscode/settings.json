@@ -1,0 +1,22 @@
+{
+  // Disable Java language server for Android native code
+  // (You only need JDK if you're building Android apps)
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.configuration.runtimes": [],
+  
+  // Exclude Android native directories from Java analysis
+  "java.project.sourcePaths": [],
+  "java.project.outputPath": "",
+  "files.exclude": {
+    "**/android/**/*.java": false
+  },
+  
+  // If you don't need Java at all, you can disable the Java extension
+  // by installing it and then uncommenting the line below:
+  // "java.configuration.checkProjectSettingsExclusions": false,
+  
+  // TypeScript/NestJS settings (your main project)
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
+

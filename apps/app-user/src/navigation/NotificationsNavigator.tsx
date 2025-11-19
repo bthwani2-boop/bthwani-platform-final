@@ -15,7 +15,7 @@ export const NotificationsNavigator: React.FC = () => {
         animation: 'slide_from_right',
       }}>
       <Stack.Screen
-        name="Notifications"
+        name="NotificationsList"
         component={NotificationsScreen}
         options={{ title: 'الإشعارات' }}
       />

@@ -17,7 +17,7 @@ export const ProfileNavigator: React.FC = () => {
         animation: 'slide_from_right',
       }}>
       <Stack.Screen
-        name="Profile"
+        name="ProfileMain"
         component={ProfileScreen}
         options={{ title: 'الملف الشخصي' }}
       />

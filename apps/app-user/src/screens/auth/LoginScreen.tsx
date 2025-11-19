@@ -19,7 +19,7 @@ type NavigationProp = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
 export const LoginScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp>();
-  const { login, isLoading, error } = useAuthStore();
+  const { login, quickLogin, isLoading, error } = useAuthStore();
   const [phoneNumber, setPhoneNumber] = useState('');
 
   const handleLogin = async () => {
@@ -33,6 +33,14 @@ export const LoginScreen: React.FC = () => {
       navigation.navigate('Verify', { phoneNumber: phoneNumber.trim() });
     } catch (err) {
       Alert.alert('خطأ', error || 'فشل تسجيل الدخول');
+    }
+  };
+
+  const handleQuickLogin = async () => {
+    try {
+      await quickLogin();
+    } catch (err) {
+      Alert.alert('خطأ', 'فشل الدخول السريع');
     }
   };
 
@@ -62,6 +70,13 @@ export const LoginScreen: React.FC = () => {
           ) : (
             <Text style={styles.buttonText}>{t('auth.sendCode')}</Text>
           )}
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.quickLoginButton, isLoading && styles.buttonDisabled]}
+          onPress={handleQuickLogin}
+          disabled={isLoading}>
+          <Text style={styles.quickLoginText}>🚀 دخول سريع (وضع التطوير)</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -113,6 +128,18 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#fff',
     fontSize: 16,
+    fontWeight: '600',
+  },
+  quickLoginButton: {
+    backgroundColor: '#28a745',
+    padding: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  quickLoginText: {
+    color: '#fff',
+    fontSize: 14,
     fontWeight: '600',
   },
 });

@@ -106,14 +106,14 @@ export type MainTabParamList = {
 };
 
 export type ProfileStackParamList = {
-  Profile: undefined;
+  ProfileMain: undefined;
   Settings: undefined;
   Addresses: undefined;
   Support: undefined;
 };
 
 export type NotificationsStackParamList = {
-  Notifications: undefined;
+  NotificationsList: undefined;
   NotificationDetails: { notificationId: string };
 };
 

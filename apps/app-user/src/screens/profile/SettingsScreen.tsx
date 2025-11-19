@@ -62,7 +62,7 @@ export const SettingsScreen: React.FC = () => {
 
         <TouchableOpacity
           style={styles.settingItem}
-          onPress={() => navigation.navigate('Profile' as never)}>
+          onPress={() => navigation.navigate('ProfileMain' as never)}>
           <Text style={styles.settingLabel}>الملف الشخصي</Text>
           <Text style={styles.settingArrow}>›</Text>
         </TouchableOpacity>

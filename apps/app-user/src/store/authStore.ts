@@ -14,6 +14,7 @@ interface AuthState {
   login: (request: LoginRequest) => Promise<void>;
   verify: (request: VerifyRequest) => Promise<void>;
   logout: () => Promise<void>;
+  quickLogin: () => Promise<void>;
   setUser: (user: User | null) => void;
   setToken: (token: string | null) => void;
   loadAuthState: () => Promise<void>;
@@ -87,6 +88,37 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       });
     } catch (error) {
       console.error('Logout error:', error);
+    }
+  },
+
+  quickLogin: async () => {
+    set({ isLoading: true, error: null });
+    try {
+      const mockUser: User = {
+        id: 'dev-user-001',
+        phoneNumber: '777000000',
+        name: 'مستخدم تجريبي',
+        email: 'dev@bthwani.com',
+      };
+      const mockToken = 'dev-token-quick-login-' + Date.now();
+
+      await AsyncStorage.setItem(TOKEN_KEY, mockToken);
+      await AsyncStorage.setItem(USER_KEY, JSON.stringify(mockUser));
+      await apiClient.setAuthToken(mockToken);
+
+      set({
+        user: mockUser,
+        token: mockToken,
+        isAuthenticated: true,
+        isLoading: false,
+        error: null,
+      });
+    } catch (error) {
+      console.error('Quick login error:', error);
+      set({
+        isLoading: false,
+        error: 'فشل الدخول السريع',
+      });
     }
   },
 

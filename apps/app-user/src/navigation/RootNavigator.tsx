@@ -40,7 +40,8 @@ export const RootNavigator: React.FC = () => {
       initialRouteName="Splash">
       <Stack.Screen name="Splash" component={SplashScreen} />
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-      {isAuthenticated ? (
+      <Stack.Screen name="Auth" component={AuthNavigator} />
+      {isAuthenticated && (
         <>
           <Stack.Screen name="Main" component={MainNavigator} />
           <Stack.Screen name="Dsh" component={DshNavigator} />
@@ -53,8 +54,6 @@ export const RootNavigator: React.FC = () => {
           <Stack.Screen name="Esf" component={EsfNavigator} />
           <Stack.Screen name="Snd" component={SndNavigator} />
         </>
-      ) : (
-        <Stack.Screen name="Auth" component={AuthNavigator} />
       )}
     </Stack.Navigator>
   );
