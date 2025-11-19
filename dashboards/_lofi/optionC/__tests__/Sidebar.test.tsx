@@ -97,10 +97,10 @@ describe('Sidebar Component', () => {
   it('should handle pin toggle', () => {
     render(<Sidebar {...defaultProps} />);
     const pinButtons = screen.getAllByLabelText(/تثبيت|pin/i);
-    
+
     if (pinButtons.length > 0) {
       fireEvent.click(pinButtons[0]);
-      
+
       // Check localStorage
       const pinned = JSON.parse(localStorage.getItem('dashboard_pinned') || '[]');
       expect(pinned.length).toBeGreaterThan(0);
@@ -109,23 +109,23 @@ describe('Sidebar Component', () => {
 
   it('should show pinned section when dashboards are pinned', () => {
     localStorage.setItem('dashboard_pinned', JSON.stringify(['HUB_DASH_ADMIN']));
-    
+
     render(<Sidebar {...defaultProps} />);
-    
+
     expect(screen.getByText(/لوحات مثبتة|pinned/i)).toBeInTheDocument();
   });
 
   it('should show recent section when dashboards are recent', () => {
     localStorage.setItem('dashboard_recent', JSON.stringify(['HUB_DASH_OPS']));
-    
+
     render(<Sidebar {...defaultProps} />);
-    
+
     expect(screen.getByText(/لوحات حديثة|recent/i)).toBeInTheDocument();
   });
 
   it('should display access warning for restricted dashboards', () => {
     render(<Sidebar userRoles={['ops']} locale="en" />);
-    
+
     // Admin dashboard requires 'admin' role, user has 'ops'
     // Should show warning or restricted state
     const adminCard = screen.queryByText('Admin Dashboard');
@@ -141,18 +141,17 @@ describe('Sidebar Component', () => {
     useRouter.mockReturnValue({ push: mockPush });
 
     render(<Sidebar {...defaultProps} />);
-    
+
     const dashboardCard = screen.getByText('Admin Dashboard').closest('div[role="button"]');
     if (dashboardCard) {
       fireEvent.click(dashboardCard);
-      
+
       // Check recent was updated
       const recent = JSON.parse(localStorage.getItem('dashboard_recent') || '[]');
       expect(recent).toContain('HUB_DASH_ADMIN');
-      
+
       // Check navigation was called
       expect(mockPush).toHaveBeenCalledWith('/dashboards/HUB_DASH_ADMIN');
     }
   });
 });
-

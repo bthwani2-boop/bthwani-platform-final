@@ -118,4 +118,3 @@ export class PartnerHeatmapQueryDto {
   @IsEnum(TimeBucket)
   time_bucket?: TimeBucket = TimeBucket.WEEK;
 }
-

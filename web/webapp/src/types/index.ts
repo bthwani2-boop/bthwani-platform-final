@@ -5,7 +5,13 @@
 /**
  * Service modes
  */
-export type ServiceMode = 'full' | 'browse_only' | 'info_only' | 'search_details_only' | 'embedded_only' | 'hidden';
+export type ServiceMode =
+  | 'full'
+  | 'browse_only'
+  | 'info_only'
+  | 'search_details_only'
+  | 'embedded_only'
+  | 'hidden';
 
 /**
  * Locale type
@@ -76,4 +82,3 @@ export interface ServiceFeature {
   mode: ServiceMode;
   enabled: boolean;
 }
-

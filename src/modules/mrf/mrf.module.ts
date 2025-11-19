@@ -67,12 +67,6 @@ import {
     ChatService,
     MrfAuditLogger,
   ],
-  exports: [
-    ReportQueryService,
-    MatchingService,
-    ClaimService,
-    ChatService,
-  ],
+  exports: [ReportQueryService, MatchingService, ClaimService, ChatService],
 })
 export class MrfModule {}
-

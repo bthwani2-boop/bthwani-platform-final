@@ -12,15 +12,7 @@ const readinessUrl = `http://127.0.0.1:${port}/openapi.json`;
 
 fs.mkdirSync(path.dirname(schemaReport), { recursive: true });
 
-const prismArgs = [
-  '@stoplight/prism-cli',
-  'mock',
-  oasFile,
-  '--port',
-  port,
-  '--dynamic',
-  '--cors',
-];
+const prismArgs = ['@stoplight/prism-cli', 'mock', oasFile, '--port', port, '--dynamic', '--cors'];
 
 const isWindows = process.platform === 'win32';
 const npxCommand = isWindows ? 'npx' : 'npx';

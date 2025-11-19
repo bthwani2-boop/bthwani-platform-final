@@ -1,6 +1,6 @@
 /**
  * Dashboard Hub Grid Page - Production Ready
- * 
+ *
  * صفحة قائمة اللوحات مع Hub Grid
  */
 
@@ -20,10 +20,7 @@ export default function DashboardsListPage() {
     <div className="flex h-screen">
       {/* Sidebar */}
       <div className="w-80 border-r border-gray-200 hidden lg:block">
-        <Sidebar
-          userRoles={user?.roles || []}
-          locale={locale}
-        />
+        <Sidebar userRoles={user?.roles || []} locale={locale} />
       </div>
 
       {/* Main Content */}
@@ -110,21 +107,17 @@ export default function DashboardsListPage() {
       </main>
 
       {/* Mobile Sidebar */}
-      <div
-        id="mobile-sidebar"
-        className="fixed inset-0 z-50 lg:hidden hidden"
-      >
-        <div className="absolute inset-0 bg-black/50" onClick={() => {
-          document.getElementById('mobile-sidebar')?.classList.add('hidden');
-        }} />
+      <div id="mobile-sidebar" className="fixed inset-0 z-50 lg:hidden hidden">
+        <div
+          className="absolute inset-0 bg-black/50"
+          onClick={() => {
+            document.getElementById('mobile-sidebar')?.classList.add('hidden');
+          }}
+        />
         <div className="absolute right-0 top-0 h-full w-80 bg-white shadow-xl">
-          <Sidebar
-            userRoles={user?.roles || []}
-            locale={locale}
-          />
+          <Sidebar userRoles={user?.roles || []} locale={locale} />
         </div>
       </div>
     </div>
   );
 }
-

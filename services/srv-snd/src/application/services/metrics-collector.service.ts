@@ -29,9 +29,7 @@ export class SndMetricsCollectorService {
     const specializedCount = await this.requestRepository.countByType(SndRequestType.SPECIALIZED);
     const totalCount = specializedCount;
 
-    const completedRequests = allRequests.filter(
-      (r) => r.status === SndRequestStatus.COMPLETED,
-    );
+    const completedRequests = allRequests.filter((r) => r.status === SndRequestStatus.COMPLETED);
 
     const cancelledRequests = allRequests.filter((r) => r.status === SndRequestStatus.CANCELLED);
 

@@ -5,14 +5,14 @@ const fs = require('node:fs');
 function parseArgs() {
   const args = process.argv.slice(2);
   const result = { vars: [] };
-  
+
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--vars' && args[i + 1]) {
-      result.vars = args[i + 1].split(',').map(v => v.trim());
+      result.vars = args[i + 1].split(',').map((v) => v.trim());
       i++;
     }
   }
-  
+
   return result;
 }
 
@@ -46,7 +46,11 @@ for (const filePath of sourceFiles) {
       checks.release_days_implemented = true;
       findings.push('Release days logic found in escrow engine');
     }
-    if (content.includes('no_show') || content.includes('noShow') || content.includes('calculateNoShowPenalty')) {
+    if (
+      content.includes('no_show') ||
+      content.includes('noShow') ||
+      content.includes('calculateNoShowPenalty')
+    ) {
       checks.no_show_penalty_implemented = true;
       findings.push('No-show penalty logic found in escrow engine');
     }
@@ -57,13 +61,17 @@ for (const filePath of sourceFiles) {
   }
 
   if (filePath.includes('config')) {
-    if (content.includes('release_days') || content.includes('no_show_keep_pct') || content.includes('no_show_cap')) {
+    if (
+      content.includes('release_days') ||
+      content.includes('no_show_keep_pct') ||
+      content.includes('no_show_cap')
+    ) {
       findings.push('Config entity supports policy variables');
     }
   }
 }
 
-const envVarsCheck = vars.every(v => {
+const envVarsCheck = vars.every((v) => {
   const envValue = process.env[v];
   return envValue !== undefined || v.includes('VAR_ARB');
 });
@@ -80,20 +88,24 @@ const output = [
   '',
   '## Status',
   '',
-  checks.release_days_implemented && checks.no_show_penalty_implemented && checks.config_repository_used
+  checks.release_days_implemented &&
+  checks.no_show_penalty_implemented &&
+  checks.config_repository_used
     ? '✅ PASS: All escrow flow requirements met'
     : '❌ FAIL: Some escrow flow requirements missing',
   '',
-  ...(findings.length > 0 ? [
-    '## Findings',
-    '',
-    ...findings.map(f => `- ${f}`),
-  ] : []),
+  ...(findings.length > 0 ? ['## Findings', '', ...findings.map((f) => `- ${f}`)] : []),
   '',
   '## Required Environment Variables',
   '',
-  ...vars.map(v => `- ${v}: ${process.env[v] || 'NOT SET (may use defaults)'}`),
+  ...vars.map((v) => `- ${v}: ${process.env[v] || 'NOT SET (may use defaults)'}`),
 ].join('\n');
 
 console.log(output);
-process.exit(checks.release_days_implemented && checks.no_show_penalty_implemented && checks.config_repository_used ? 0 : 1);
+process.exit(
+  checks.release_days_implemented &&
+    checks.no_show_penalty_implemented &&
+    checks.config_repository_used
+    ? 0
+    : 1,
+);

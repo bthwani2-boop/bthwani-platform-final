@@ -99,7 +99,7 @@ export class CreatePartnerLeadDto {
 
   @ApiProperty({
     description: 'Longitude',
-    example: 44.1910,
+    example: 44.191,
   })
   @IsNumber()
   @Min(-180)
@@ -123,4 +123,3 @@ export class CreatePartnerLeadDto {
   @IsString()
   notes?: string;
 }
-

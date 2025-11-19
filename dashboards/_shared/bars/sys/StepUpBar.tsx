@@ -184,4 +184,3 @@ export const StepUpBar: React.FC<StepUpBarProps> = ({
     </div>
   );
 };
-

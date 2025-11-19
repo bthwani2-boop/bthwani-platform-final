@@ -48,4 +48,3 @@ export class ListPartnersDto {
   @IsString()
   search?: string;
 }
-

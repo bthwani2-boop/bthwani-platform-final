@@ -1,7 +1,7 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {DshOrdersScreen} from '../dsh/DshOrdersScreen';
+import { View, Text, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { DshOrdersScreen } from '../dsh/DshOrdersScreen';
 
 export const OrdersScreen: React.FC = () => {
   // For now, show DSH orders
@@ -33,4 +33,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

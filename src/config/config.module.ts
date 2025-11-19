@@ -31,4 +31,3 @@ import { envSchema } from './env.schema';
   exports: [ConfigService, ConfigValidationGuard],
 })
 export class ConfigModule {}
-

@@ -25,4 +25,3 @@ export class Migration20250115000002_AddIndexesToEsfEntities extends Migration {
     `);
   }
 }
-

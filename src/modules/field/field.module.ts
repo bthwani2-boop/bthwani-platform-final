@@ -59,4 +59,3 @@ import { FieldAuditLogger } from './services/field-audit-logger.service';
   exports: [FieldTasksService, FieldPartnersService, FieldMetricsCollector],
 })
 export class FieldModule {}
-

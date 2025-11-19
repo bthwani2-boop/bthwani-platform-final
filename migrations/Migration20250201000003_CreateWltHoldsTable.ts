@@ -30,4 +30,3 @@ export class Migration20250201000003_CreateWltHoldsTable extends Migration {
     this.addSql(`DROP TABLE IF EXISTS wlt_holds CASCADE;`);
   }
 }
-

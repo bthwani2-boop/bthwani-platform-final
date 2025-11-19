@@ -43,4 +43,3 @@ export const WebHeadersBar: React.FC<WebHeadersBarProps> = ({
     </div>
   );
 };
-

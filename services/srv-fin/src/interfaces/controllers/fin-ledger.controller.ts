@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { LedgerAccountService } from '../../application/services/ledger-account.service';
 import { CreateLedgerAccountDto } from '../dto/create-ledger-account.dto';
@@ -46,4 +38,3 @@ export class FinLedgerController {
     return this.ledgerAccountService.findOne(id);
   }
 }
-

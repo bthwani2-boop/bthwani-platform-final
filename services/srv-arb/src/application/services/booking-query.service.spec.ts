@@ -1,9 +1,9 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {BookingQueryService} from './booking-query.service';
-import {BookingRepository} from '../repositories/booking.repository';
-import {BookingEntity, BookingStatus} from '../entities/booking.entity';
-import {ListBookingsDto} from '../dto/bookings/list-bookings.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { BookingQueryService } from './booking-query.service';
+import { BookingRepository } from '../repositories/booking.repository';
+import { BookingEntity, BookingStatus } from '../entities/booking.entity';
+import { ListBookingsDto } from '../dto/bookings/list-bookings.dto';
 
 describe('BookingQueryService', () => {
   let service: BookingQueryService;
@@ -15,8 +15,8 @@ describe('BookingQueryService', () => {
     customer_id: 'customer-1',
     partner_id: 'partner-1',
     status: BookingStatus.CONFIRMED,
-    deposit_amount: {amount: '1000', currency: 'YER'},
-    final_amount: {amount: '1000', currency: 'YER'},
+    deposit_amount: { amount: '1000', currency: 'YER' },
+    final_amount: { amount: '1000', currency: 'YER' },
     created_at: new Date(),
     updated_at: new Date(),
   } as BookingEntity;
@@ -72,17 +72,13 @@ describe('BookingQueryService', () => {
     it('should throw NotFoundException when booking not found', async () => {
       bookingRepository.findOne.mockResolvedValue(null);
 
-      await expect(service.findOne('booking-1', 'customer-1')).rejects.toThrow(
-        NotFoundException,
-      );
+      await expect(service.findOne('booking-1', 'customer-1')).rejects.toThrow(NotFoundException);
     });
 
     it('should throw BadRequestException when user is not authorized', async () => {
       bookingRepository.findOne.mockResolvedValue(mockBooking);
 
-      await expect(service.findOne('booking-1', 'other-user')).rejects.toThrow(
-        BadRequestException,
-      );
+      await expect(service.findOne('booking-1', 'other-user')).rejects.toThrow(BadRequestException);
     });
   });
 
@@ -91,7 +87,7 @@ describe('BookingQueryService', () => {
       const bookings = [mockBooking];
       bookingRepository.findByCustomer.mockResolvedValue(bookings);
 
-      const query: ListBookingsDto = {limit: 20};
+      const query: ListBookingsDto = { limit: 20 };
       const result = await service.findByCustomer('customer-1', query);
 
       expect(result.items).toEqual(bookings);
@@ -101,10 +97,10 @@ describe('BookingQueryService', () => {
     });
 
     it('should return nextCursor when has more items', async () => {
-      const bookings = [mockBooking, {...mockBooking, id: 'booking-2'}];
+      const bookings = [mockBooking, { ...mockBooking, id: 'booking-2' }];
       bookingRepository.findByCustomer.mockResolvedValue(bookings);
 
-      const query: ListBookingsDto = {limit: 1};
+      const query: ListBookingsDto = { limit: 1 };
       const result = await service.findByCustomer('customer-1', query);
 
       expect(result.items).toHaveLength(1);
@@ -114,7 +110,7 @@ describe('BookingQueryService', () => {
     it('should filter by status', async () => {
       bookingRepository.findByCustomer.mockResolvedValue([]);
 
-      const query: ListBookingsDto = {status: BookingStatus.CONFIRMED, limit: 20};
+      const query: ListBookingsDto = { status: BookingStatus.CONFIRMED, limit: 20 };
       await service.findByCustomer('customer-1', query);
 
       expect(bookingRepository.findByCustomer).toHaveBeenCalledWith('customer-1', {
@@ -126,7 +122,7 @@ describe('BookingQueryService', () => {
     it('should use cursor for pagination', async () => {
       bookingRepository.findByCustomer.mockResolvedValue([]);
 
-      const query: ListBookingsDto = {cursor: '2024-01-01T00:00:00Z', limit: 20};
+      const query: ListBookingsDto = { cursor: '2024-01-01T00:00:00Z', limit: 20 };
       await service.findByCustomer('customer-1', query);
 
       expect(bookingRepository.findByCustomer).toHaveBeenCalledWith('customer-1', {
@@ -141,7 +137,7 @@ describe('BookingQueryService', () => {
       const bookings = [mockBooking];
       bookingRepository.findByPartner.mockResolvedValue(bookings);
 
-      const query: ListBookingsDto = {limit: 20};
+      const query: ListBookingsDto = { limit: 20 };
       const result = await service.findByPartner('partner-1', query);
 
       expect(result.items).toEqual(bookings);
@@ -151,10 +147,10 @@ describe('BookingQueryService', () => {
     });
 
     it('should return nextCursor when has more items', async () => {
-      const bookings = [mockBooking, {...mockBooking, id: 'booking-2'}];
+      const bookings = [mockBooking, { ...mockBooking, id: 'booking-2' }];
       bookingRepository.findByPartner.mockResolvedValue(bookings);
 
-      const query: ListBookingsDto = {limit: 1};
+      const query: ListBookingsDto = { limit: 1 };
       const result = await service.findByPartner('partner-1', query);
 
       expect(result.items).toHaveLength(1);
@@ -167,7 +163,7 @@ describe('BookingQueryService', () => {
       const bookings = [mockBooking];
       bookingRepository.findDisputed.mockResolvedValue(bookings);
 
-      const query: ListBookingsDto = {limit: 20};
+      const query: ListBookingsDto = { limit: 20 };
       const result = await service.findDisputes(query);
 
       expect(result.items).toEqual(bookings);
@@ -179,7 +175,7 @@ describe('BookingQueryService', () => {
     it('should support cursor pagination', async () => {
       bookingRepository.findDisputed.mockResolvedValue([]);
 
-      const query: ListBookingsDto = {cursor: '2024-01-01T00:00:00Z', limit: 20};
+      const query: ListBookingsDto = { cursor: '2024-01-01T00:00:00Z', limit: 20 };
       await service.findDisputes(query);
 
       expect(bookingRepository.findDisputed).toHaveBeenCalledWith({
@@ -189,4 +185,3 @@ describe('BookingQueryService', () => {
     });
   });
 });
-

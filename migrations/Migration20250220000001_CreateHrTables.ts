@@ -156,4 +156,3 @@ export class Migration20250220000001_CreateHrTables extends Migration {
     this.addSql(`DROP TABLE IF EXISTS hr_employees CASCADE;`);
   }
 }
-

@@ -61,4 +61,3 @@ export class NegotiateFareDto {
   @Max(120)
   percentage!: number;
 }
-

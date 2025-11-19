@@ -26,7 +26,9 @@ export class HeatmapService {
    * Get heatmap data for Ops/Fleet dashboards
    */
   async getHeatmap(query: HeatmapQueryDto): Promise<HeatmapResponseDto> {
-    this.logger.log(`Getting heatmap: type=${query.type}, service=${query.service}, time_bucket=${query.time_bucket}`);
+    this.logger.log(
+      `Getting heatmap: type=${query.type}, service=${query.service}, time_bucket=${query.time_bucket}`,
+    );
 
     // Check if heatmap is enabled
     const enabled = await this.runtimeVars.getVar('VAR_HEATMAP_ENABLED', { defaultValue: true });
@@ -35,9 +37,15 @@ export class HeatmapService {
     }
 
     // Get configuration
-    const tileSize = await this.runtimeVars.getVar('VAR_HEATMAP_TILE_SIZE_M', { defaultValue: 500 });
-    const maxTiles = query.max_tiles || (await this.runtimeVars.getVar('VAR_HEATMAP_MAX_TILES', { defaultValue: 1000 })) as number;
-    const minPoints = await this.runtimeVars.getVar('VAR_HEATMAP_PRIVACY_MIN_POINTS', { defaultValue: 5 }) as number;
+    const tileSize = await this.runtimeVars.getVar('VAR_HEATMAP_TILE_SIZE_M', {
+      defaultValue: 500,
+    });
+    const maxTiles =
+      query.max_tiles ||
+      ((await this.runtimeVars.getVar('VAR_HEATMAP_MAX_TILES', { defaultValue: 1000 })) as number);
+    const minPoints = (await this.runtimeVars.getVar('VAR_HEATMAP_PRIVACY_MIN_POINTS', {
+      defaultValue: 5,
+    })) as number;
 
     // Parse bounds if provided
     let bounds: { north: number; south: number; east: number; west: number } | undefined;
@@ -75,7 +83,10 @@ export class HeatmapService {
   /**
    * Get simplified heatmap for Captain app
    */
-  async getCaptainHeatmap(query: { service?: ServiceFilter; bounds: string }): Promise<CaptainHeatmapResponseDto> {
+  async getCaptainHeatmap(query: {
+    service?: ServiceFilter;
+    bounds: string;
+  }): Promise<CaptainHeatmapResponseDto> {
     this.logger.log(`Getting captain heatmap: service=${query.service}, bounds=${query.bounds}`);
 
     // Check if heatmap is enabled
@@ -93,9 +104,15 @@ export class HeatmapService {
     const bounds = { north, south, east, west };
 
     // Get configuration
-    const tileSize = await this.runtimeVars.getVar('VAR_HEATMAP_TILE_SIZE_M', { defaultValue: 500 });
-    const minPoints = await this.runtimeVars.getVar('VAR_HEATMAP_PRIVACY_MIN_POINTS', { defaultValue: 5 }) as number;
-    const refreshSec = await this.runtimeVars.getVar('VAR_HEATMAP_REFRESH_SEC', { defaultValue: 60 }) as number;
+    const tileSize = await this.runtimeVars.getVar('VAR_HEATMAP_TILE_SIZE_M', {
+      defaultValue: 500,
+    });
+    const minPoints = (await this.runtimeVars.getVar('VAR_HEATMAP_PRIVACY_MIN_POINTS', {
+      defaultValue: 5,
+    })) as number;
+    const refreshSec = (await this.runtimeVars.getVar('VAR_HEATMAP_REFRESH_SEC', {
+      defaultValue: 60,
+    })) as number;
 
     // Get balance tiles (hot zones = demand > supply)
     const timeRange = this.calculateTimeRange(TimeBucket.NOW);
@@ -131,8 +148,13 @@ export class HeatmapService {
   /**
    * Get heatmap for Partner Pro
    */
-  async getPartnerHeatmap(partnerId: string, query: { time_bucket?: TimeBucket }): Promise<PartnerHeatmapResponseDto> {
-    this.logger.log(`Getting partner heatmap: partnerId=${partnerId}, time_bucket=${query.time_bucket}`);
+  async getPartnerHeatmap(
+    partnerId: string,
+    query: { time_bucket?: TimeBucket },
+  ): Promise<PartnerHeatmapResponseDto> {
+    this.logger.log(
+      `Getting partner heatmap: partnerId=${partnerId}, time_bucket=${query.time_bucket}`,
+    );
 
     // Check if heatmap is enabled
     const enabled = await this.runtimeVars.getVar('VAR_HEATMAP_ENABLED', { defaultValue: true });
@@ -141,8 +163,12 @@ export class HeatmapService {
     }
 
     // Get configuration
-    const tileSize = await this.runtimeVars.getVar('VAR_HEATMAP_TILE_SIZE_M', { defaultValue: 500 });
-    const minPoints = await this.runtimeVars.getVar('VAR_HEATMAP_PRIVACY_MIN_POINTS', { defaultValue: 5 }) as number;
+    const tileSize = await this.runtimeVars.getVar('VAR_HEATMAP_TILE_SIZE_M', {
+      defaultValue: 500,
+    });
+    const minPoints = (await this.runtimeVars.getVar('VAR_HEATMAP_PRIVACY_MIN_POINTS', {
+      defaultValue: 5,
+    })) as number;
 
     // Calculate time range
     const timeRange = this.calculateTimeRange(query.time_bucket || TimeBucket.WEEK);
@@ -210,4 +236,3 @@ export class HeatmapService {
     return Math.min(ratio / 5.0, 1.0);
   }
 }
-

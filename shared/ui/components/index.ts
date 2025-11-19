@@ -1,6 +1,6 @@
 /**
  * Shared UI Components - Unified Export
- * 
+ *
  * This file exports all shared UI components for use across apps, dashboards, and web.
  */
 
@@ -37,4 +37,3 @@ export type { VarPickerProps } from './Var/VarPicker/VarPicker';
 // Banner Components
 export { Banner } from './Banners/Banners';
 export type { BannerProps, BannerVariant } from './Banners/Banners';
-

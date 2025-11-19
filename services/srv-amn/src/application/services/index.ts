@@ -6,4 +6,3 @@ export * from './trip-lifecycle-manager.service';
 export * from './sos-handler.service';
 export * from './family-mahram-validator.service';
 export * from './negotiation.service';
-

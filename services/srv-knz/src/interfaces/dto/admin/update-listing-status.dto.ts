@@ -13,4 +13,3 @@ export class UpdateListingStatusDto {
   @IsString()
   admin_notes?: string;
 }
-

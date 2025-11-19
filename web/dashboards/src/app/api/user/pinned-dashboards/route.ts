@@ -17,10 +17,7 @@ export async function GET(request: NextRequest) {
 
     if (!token) {
       // Fallback to localStorage (client-side only)
-      return NextResponse.json(
-        { dashboards: [], source: 'local' },
-        { status: 200 }
-      );
+      return NextResponse.json({ dashboards: [], source: 'local' }, { status: 200 });
     }
 
     // Forward request to backend
@@ -28,7 +25,7 @@ export async function GET(request: NextRequest) {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
       credentials: 'include',
     });
@@ -39,16 +36,10 @@ export async function GET(request: NextRequest) {
     }
 
     // Fallback to empty array
-    return NextResponse.json(
-      { dashboards: [], source: 'fallback' },
-      { status: 200 }
-    );
+    return NextResponse.json({ dashboards: [], source: 'fallback' }, { status: 200 });
   } catch (error) {
     console.error('Pinned dashboards API error:', error);
-    return NextResponse.json(
-      { dashboards: [], source: 'error' },
-      { status: 200 }
-    );
+    return NextResponse.json({ dashboards: [], source: 'error' }, { status: 200 });
   }
 }
 
@@ -60,7 +51,7 @@ export async function POST(request: NextRequest) {
     if (!dashboardId || !action) {
       return NextResponse.json(
         { error: 'Bad Request', message: 'Dashboard ID and action are required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -73,7 +64,7 @@ export async function POST(request: NextRequest) {
       // Fallback: return success (client will handle localStorage)
       return NextResponse.json(
         { message: 'Pinned (local storage)', source: 'local' },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -82,7 +73,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
       credentials: 'include',
       body: JSON.stringify({ dashboardId, action }),
@@ -94,16 +85,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Fallback: return success
-    return NextResponse.json(
-      { message: 'Pinned (fallback)', source: 'fallback' },
-      { status: 200 }
-    );
+    return NextResponse.json({ message: 'Pinned (fallback)', source: 'fallback' }, { status: 200 });
   } catch (error) {
     console.error('Pinned dashboards API error:', error);
     return NextResponse.json(
       { message: 'Pinned (error fallback)', source: 'error' },
-      { status: 200 }
+      { status: 200 },
     );
   }
 }
-

@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,22 +7,17 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useKwdStore} from '../../store/kwdStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useKwdStore } from '../../store/kwdStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const KwdDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute();
-  const {jobId} = route.params as {jobId: string};
-  const {
-    selectedJob,
-    jobsLoading,
-    jobsError,
-    fetchJobDetails,
-    reportAbuse,
-  } = useKwdStore();
+  const { jobId } = route.params as { jobId: string };
+  const { selectedJob, jobsLoading, jobsError, fetchJobDetails, reportAbuse } =
+    useKwdStore();
 
   useEffect(() => {
     fetchJobDetails(jobId);
@@ -33,10 +28,10 @@ export const KwdDetailsScreen: React.FC = () => {
       'الإبلاغ عن إساءة',
       'الرجاء إدخال سبب الإبلاغ',
       [
-        {text: 'إلغاء', style: 'cancel'},
+        { text: 'إلغاء', style: 'cancel' },
         {
           text: 'إرسال',
-          onPress: async (reason) => {
+          onPress: async reason => {
             if (reason && reason.trim()) {
               try {
                 await reportAbuse(jobId, {
@@ -85,8 +80,7 @@ export const KwdDetailsScreen: React.FC = () => {
           <Text style={styles.sectionTitle}>الموقع</Text>
           <Text style={styles.locationText}>
             {selectedJob.location.city}
-            {selectedJob.location.region &&
-              `, ${selectedJob.location.region}`}
+            {selectedJob.location.region && `, ${selectedJob.location.region}`}
           </Text>
         </View>
       )}
@@ -98,10 +92,10 @@ export const KwdDetailsScreen: React.FC = () => {
             {selectedJob.salary.min && selectedJob.salary.max
               ? `${selectedJob.salary.min} - ${selectedJob.salary.max}`
               : selectedJob.salary.min
-              ? `من ${selectedJob.salary.min}`
-              : selectedJob.salary.max
-              ? `حتى ${selectedJob.salary.max}`
-              : 'راتب قابل للتفاوض'}{' '}
+                ? `من ${selectedJob.salary.min}`
+                : selectedJob.salary.max
+                  ? `حتى ${selectedJob.salary.max}`
+                  : 'راتب قابل للتفاوض'}{' '}
             {selectedJob.salary.currency}
           </Text>
         </View>
@@ -219,4 +213,3 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
-

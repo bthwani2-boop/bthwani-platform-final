@@ -55,9 +55,7 @@ export class DepreciationEngine {
 
       // Calculate monthly depreciation (straight-line method)
       const depreciableAmount = asset.purchase_cost - asset.residual_value;
-      const monthlyDepreciation = Math.round(
-        depreciableAmount / asset.useful_life_months,
-      );
+      const monthlyDepreciation = Math.round(depreciableAmount / asset.useful_life_months);
 
       // Check if asset is fully depreciated
       const existingEntries = await this.depreciationRepo.find({
@@ -76,10 +74,7 @@ export class DepreciationEngine {
       const entry = new DepreciationEntryEntity();
       entry.asset = asset;
       entry.period = input.period;
-      entry.amount = Math.min(
-        monthlyDepreciation,
-        depreciableAmount - totalDepreciated,
-      );
+      entry.amount = Math.min(monthlyDepreciation, depreciableAmount - totalDepreciated);
 
       this.em.persist(entry);
       entries.push(entry);
@@ -93,10 +88,7 @@ export class DepreciationEngine {
   /**
    * Get depreciation schedule for an asset
    */
-  async getDepreciationSchedule(
-    assetId: string,
-  ): Promise<DepreciationEntryEntity[]> {
+  async getDepreciationSchedule(assetId: string): Promise<DepreciationEntryEntity[]> {
     return this.depreciationRepo.find({ asset_id: assetId });
   }
 }
-

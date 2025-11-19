@@ -42,7 +42,7 @@ export class CreateStoreDto {
 
   @ApiProperty({
     description: 'Longitude',
-    example: 44.1910,
+    example: 44.191,
   })
   @IsNumber()
   @Min(-180)
@@ -79,4 +79,3 @@ export class CreateStoreDto {
   @IsObject()
   operating_hours?: Record<string, unknown>;
 }
-

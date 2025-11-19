@@ -89,11 +89,7 @@ export const Shell: React.FC<ShellProps> = ({
           `}
         >
           {!sidebarCollapsed && (
-            <Sidebar
-              currentHubId={hubIdFromPath}
-              userRoles={userRoles}
-              locale={locale}
-            />
+            <Sidebar currentHubId={hubIdFromPath} userRoles={userRoles} locale={locale} />
           )}
           {sidebarCollapsed && (
             <div className="h-full flex flex-col items-center py-4">
@@ -177,4 +173,3 @@ export const Shell: React.FC<ShellProps> = ({
 };
 
 export default Shell;
-

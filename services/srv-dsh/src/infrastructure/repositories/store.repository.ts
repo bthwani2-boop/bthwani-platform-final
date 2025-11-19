@@ -35,4 +35,3 @@ export class StoreRepository {
     return stores.length > 0 ? stores[0] : null;
   }
 }
-

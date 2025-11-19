@@ -158,4 +158,3 @@ export class Migration20250221000000_CreateArbTables extends Migration {
     this.addSql(`DROP TABLE IF EXISTS arb_offers CASCADE;`);
   }
 }
-

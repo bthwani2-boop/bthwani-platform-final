@@ -62,7 +62,7 @@ export class TripMatchingService {
 
     for (const captain of availableCaptains) {
       const captainId = captain.captain_id;
-      
+
       // Skip if already has pending offer
       if (captainIdsWithOffers.has(captainId)) {
         continue;
@@ -223,4 +223,3 @@ export class TripMatchingService {
     return degrees * (Math.PI / 180);
   }
 }
-

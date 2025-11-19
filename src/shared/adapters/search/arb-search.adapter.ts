@@ -200,4 +200,3 @@ export class ArbSearchAdapter implements BaseSearchAdapter {
     return score;
   }
 }
-

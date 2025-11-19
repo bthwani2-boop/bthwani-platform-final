@@ -57,9 +57,7 @@ export class PartnerAuthService {
     }
 
     // Fetch partner from repository
-    const partner = await this.partnerRepository.findByIdentityUserId(
-      authResult.partner_id,
-    );
+    const partner = await this.partnerRepository.findByIdentityUserId(authResult.partner_id);
 
     if (!partner) {
       throw new UnauthorizedException({
@@ -204,4 +202,3 @@ export class PartnerAuthService {
     };
   }
 }
-

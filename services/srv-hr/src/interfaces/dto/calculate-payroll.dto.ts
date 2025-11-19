@@ -14,10 +14,12 @@ export class CalculatePayrollDto {
   @IsDateString()
   period_end!: string;
 
-  @ApiProperty({ description: 'Employee IDs (optional, all active if not provided)', required: false })
+  @ApiProperty({
+    description: 'Employee IDs (optional, all active if not provided)',
+    required: false,
+  })
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
   employee_ids?: string[];
 }
-

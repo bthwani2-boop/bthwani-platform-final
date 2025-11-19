@@ -19,4 +19,3 @@ export class AssetRepository extends EntityRepository<AssetEntity> {
     return this.find({ status: AssetStatus.ACTIVE });
   }
 }
-

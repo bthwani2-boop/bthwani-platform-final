@@ -203,9 +203,11 @@ export class ThwaniChatService {
 
       return decryptedMessage;
     } catch (error) {
-      this.logger.error('Failed to decrypt message', error instanceof Error ? error.stack : String(error));
+      this.logger.error(
+        'Failed to decrypt message',
+        error instanceof Error ? error.stack : String(error),
+      );
       return message;
     }
   }
 }
-

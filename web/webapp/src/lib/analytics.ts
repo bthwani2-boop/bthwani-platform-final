@@ -40,4 +40,3 @@ export function trackServiceClick(service: string, source: string = 'webapp') {
 export function trackOrderCreated(orderId: string, service: string, total: number) {
   trackEvent('order_created', { orderId, service, total });
 }
-

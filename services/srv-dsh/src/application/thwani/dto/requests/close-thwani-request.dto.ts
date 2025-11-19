@@ -14,4 +14,3 @@ export class CloseThwaniRequestDto {
   @MaxLength(255)
   recipient_name!: string;
 }
-

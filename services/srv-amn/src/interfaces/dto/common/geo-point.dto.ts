@@ -24,4 +24,3 @@ export class GeoPointDto {
   @IsString()
   region?: string;
 }
-

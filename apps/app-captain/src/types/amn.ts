@@ -61,4 +61,3 @@ export interface TripActionRequest {
   reason?: string;
   notes?: string;
 }
-

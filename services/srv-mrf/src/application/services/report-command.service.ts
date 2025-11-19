@@ -2,12 +2,19 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { LoggerService } from '@core/services/logger.service';
 import { ReportRepository } from '../../infrastructure/repositories/report.repository';
 import { MatchingService } from './matching.service';
-import { ReportEntity, ReportType, ReportStatus } from '../../infrastructure/entities/report.entity';
+import {
+  ReportEntity,
+  ReportType,
+  ReportStatus,
+} from '../../infrastructure/entities/report.entity';
 import { CreateReportDto } from '../../interfaces/dto/reports/create-report.dto';
 import { PiiMasker } from '../../infrastructure/utils/pii-masker.util';
 import { MRF_CONFIG } from '../../config/mrf.config';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
-import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
+import {
+  MrfAuditEntityType,
+  MrfAuditAction,
+} from '../../infrastructure/entities/mrf-audit-log.entity';
 
 @Injectable()
 export class ReportCommandService {
@@ -130,7 +137,10 @@ export class ReportCommandService {
       .log({
         entityType: MrfAuditEntityType.REPORT,
         entityId: reportId,
-        action: status === ReportStatus.CLOSED ? MrfAuditAction.CLOSE_REPORT : MrfAuditAction.UPDATE_REPORT,
+        action:
+          status === ReportStatus.CLOSED
+            ? MrfAuditAction.CLOSE_REPORT
+            : MrfAuditAction.UPDATE_REPORT,
         userId,
         oldValues: { status: oldStatus },
         newValues: { status },
@@ -149,4 +159,3 @@ export class ReportCommandService {
     return report;
   }
 }
-

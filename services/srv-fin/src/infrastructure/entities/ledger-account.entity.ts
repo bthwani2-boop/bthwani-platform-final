@@ -46,4 +46,3 @@ export class LedgerAccountEntity {
   @Property({ type: 'timestamp', default: 'now()', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

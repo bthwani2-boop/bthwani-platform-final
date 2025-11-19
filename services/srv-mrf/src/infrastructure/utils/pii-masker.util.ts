@@ -70,10 +70,7 @@ export class PiiMasker {
   /**
    * Mask sensitive fields in an object
    */
-  static maskObject<T extends Record<string, unknown>>(
-    obj: T,
-    fieldsToMask: string[],
-  ): Partial<T> {
+  static maskObject<T extends Record<string, unknown>>(obj: T, fieldsToMask: string[]): Partial<T> {
     const masked: Partial<T> = { ...obj };
     for (const field of fieldsToMask) {
       if (field in masked && typeof masked[field] === 'string') {
@@ -122,4 +119,3 @@ export class PiiMasker {
     return masked;
   }
 }
-

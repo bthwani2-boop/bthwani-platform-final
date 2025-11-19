@@ -124,8 +124,9 @@ export class GoogleImageAdapter implements BaseImageAdapter {
           imageLength: imageData.length,
         },
       );
-      throw new Error(`Google Vision tag extraction failed: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `Google Vision tag extraction failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 }
-

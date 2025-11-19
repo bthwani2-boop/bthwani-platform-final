@@ -34,7 +34,10 @@ export class EsfChatService {
       );
     }
 
-    this.retentionDays = parseInt(process.env.VAR_ESF_CHAT_RETENTION_DAYS || process.env.VAR_CHAT_RETENTION_DAYS || '30', 10);
+    this.retentionDays = parseInt(
+      process.env.VAR_ESF_CHAT_RETENTION_DAYS || process.env.VAR_CHAT_RETENTION_DAYS || '30',
+      10,
+    );
   }
 
   async getMessages(

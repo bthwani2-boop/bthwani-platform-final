@@ -37,4 +37,3 @@ export interface ProofCloseCode {
   code: string;
   expiresAt: Date;
 }
-

@@ -25,4 +25,3 @@ export class Migration20250115000003_AddDistrictIndexesToEsf extends Migration {
     `);
   }
 }
-

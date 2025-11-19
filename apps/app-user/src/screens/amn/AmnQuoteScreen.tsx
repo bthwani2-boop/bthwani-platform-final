@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,14 +9,14 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useAmnStore} from '../../store/amnStore';
-import {CreateQuoteRequest} from '../../types/amn';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useNavigation } from '@react-navigation/native';
+import { useAmnStore } from '../../store/amnStore';
+import { CreateQuoteRequest } from '../../types/amn';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const AmnQuoteScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {createQuote, quotesLoading, selectedQuote} = useAmnStore();
+  const { createQuote, quotesLoading, selectedQuote } = useAmnStore();
   const [pickupQuery, setPickupQuery] = useState('');
   const [dropoffQuery, setDropoffQuery] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -35,14 +35,14 @@ export const AmnQuoteScreen: React.FC = () => {
           nameAr: pickupQuery,
           address: pickupQuery,
           addressAr: pickupQuery,
-          coordinates: {lat: 0, lng: 0}, // TODO: Get from place search
+          coordinates: { lat: 0, lng: 0 }, // TODO: Get from place search
         },
         dropoffLocation: {
           name: dropoffQuery,
           nameAr: dropoffQuery,
           address: dropoffQuery,
           addressAr: dropoffQuery,
-          coordinates: {lat: 0, lng: 0}, // TODO: Get from place search
+          coordinates: { lat: 0, lng: 0 }, // TODO: Get from place search
         },
       };
 
@@ -51,7 +51,7 @@ export const AmnQuoteScreen: React.FC = () => {
         {
           text: 'حسناً',
           onPress: () => {
-            navigation.navigate('AmnTripDetails', {tripId: ''}); // TODO: Navigate to trip creation
+            navigation.navigate('AmnTripDetails', { tripId: '' }); // TODO: Navigate to trip creation
           },
         },
       ]);
@@ -96,8 +96,7 @@ export const AmnQuoteScreen: React.FC = () => {
         <View style={styles.quoteSection}>
           <Text style={styles.quoteTitle}>عرض السعر</Text>
           <Text style={styles.quotePrice}>
-            {selectedQuote.estimatedPrice.toFixed(2)}{' '}
-            {selectedQuote.currency}
+            {selectedQuote.estimatedPrice.toFixed(2)} {selectedQuote.currency}
           </Text>
           <Text style={styles.quoteDistance}>
             المسافة: {selectedQuote.estimatedDistance.toFixed(2)} كم
@@ -110,7 +109,10 @@ export const AmnQuoteScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleCreateQuote}
           disabled={submitting}>
           {submitting ? (
@@ -208,4 +210,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

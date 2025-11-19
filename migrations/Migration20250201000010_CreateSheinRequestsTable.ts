@@ -63,4 +63,3 @@ export class Migration20250201000010_CreateSheinRequestsTable extends Migration 
     `);
   }
 }
-

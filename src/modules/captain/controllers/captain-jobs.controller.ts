@@ -13,11 +13,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiHeader, ApiParam } from '@nestjs/swagger';
 import { CaptainJobsService } from '../services/captain-jobs.service';
-import {
-  ListOffersQueryDto,
-  UpdateJobStatusDto,
-  NegotiateFareDto,
-} from '../dto/jobs/jobs.dto';
+import { ListOffersQueryDto, UpdateJobStatusDto, NegotiateFareDto } from '../dto/jobs/jobs.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
@@ -183,4 +179,3 @@ export class CaptainJobsController {
     return this.jobsService.updateLocation(user.sub, locationDto, idempotencyKey);
   }
 }
-

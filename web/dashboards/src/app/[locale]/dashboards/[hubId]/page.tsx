@@ -1,6 +1,6 @@
 /**
  * Dynamic Dashboard Page - Production Ready
- * 
+ *
  * صفحة Dashboard ديناميكية لجميع اللوحات الـ 15
  */
 
@@ -27,12 +27,5 @@ export default function HubDashboardPage() {
     );
   }
 
-  return (
-    <DashboardPage
-      hubId={hubId}
-      userRoles={user?.roles || []}
-      locale={locale}
-    />
-  );
+  return <DashboardPage hubId={hubId} userRoles={user?.roles || []} locale={locale} />;
 }
-

@@ -20,7 +20,16 @@ interface GatesBarProps {
 }
 
 export const GatesBar: React.FC<GatesBarProps> = ({
-  gates = ['spectral', 'semgrep', 'gitleaks', 'openapi_diff', 'oas_validate', 'opa', 'playwright', 'lighthouse'],
+  gates = [
+    'spectral',
+    'semgrep',
+    'gitleaks',
+    'openapi_diff',
+    'oas_validate',
+    'opa',
+    'playwright',
+    'lighthouse',
+  ],
   showFailures = true,
   showThresholds = true,
   showCurrentValues = true,
@@ -145,4 +154,3 @@ export const GatesBar: React.FC<GatesBarProps> = ({
     </div>
   );
 };
-

@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     if (!token) {
       return NextResponse.json(
         { error: 'Unauthorized', message: 'Authentication required' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
       credentials: 'include',
     });
@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     if (!response.ok) {
       return NextResponse.json(
         { error: data.error || 'Failed to get preferences', message: data.message },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
     if (!token) {
       return NextResponse.json(
         { error: 'Unauthorized', message: 'Authentication required' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        Authorization: `Bearer ${token}`,
       },
       credentials: 'include',
       body: JSON.stringify(body),
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
     if (!response.ok) {
       return NextResponse.json(
         { error: data.error || 'Failed to update preferences', message: data.message },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -98,8 +98,7 @@ export async function POST(request: NextRequest) {
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

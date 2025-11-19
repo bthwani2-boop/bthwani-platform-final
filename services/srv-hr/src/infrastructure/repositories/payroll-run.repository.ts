@@ -15,4 +15,3 @@ export class PayrollRunRepository extends EntityRepository<PayrollRunEntity> {
     return this.find({ status });
   }
 }
-

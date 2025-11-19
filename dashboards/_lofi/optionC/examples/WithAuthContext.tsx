@@ -1,6 +1,6 @@
 /**
  * مثال تكامل مع Auth Context
- * 
+ *
  * يوضح كيفية ربط Dashboard Hub Grid مع نظام المصادقة
  */
 
@@ -98,11 +98,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 }
 
 // Dashboard Layout مع Auth
-export function AuthenticatedDashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function AuthenticatedDashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
   const [currentHubId, setCurrentHubId] = useState<string | undefined>();
 
@@ -133,11 +129,7 @@ export function AuthenticatedDashboardLayout({
   }
 
   return (
-    <Shell
-      userRoles={user.roles}
-      locale={user.locale}
-      currentHubId={currentHubId}
-    >
+    <Shell userRoles={user.roles} locale={user.locale} currentHubId={currentHubId}>
       {children}
     </Shell>
   );
@@ -151,4 +143,3 @@ export function AppWithAuth({ children }: { children: React.ReactNode }) {
     </AuthProvider>
   );
 }
-

@@ -48,9 +48,9 @@ export interface DonorMatch {
 
 /**
  * ABO/Rh Compatibility Rules
- * 
+ *
  * Determines if a donor can donate to a requester based on blood type compatibility.
- * 
+ *
  * Rules:
  * - O- can donate to all
  * - O+ can donate to O+, A+, B+, AB+
@@ -122,4 +122,3 @@ export function canDonateTo(
       return false;
   }
 }
-

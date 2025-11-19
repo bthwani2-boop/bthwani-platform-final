@@ -15,10 +15,7 @@ export const HR_CONFIG = {
     process.env.VAR_HR_ATTENDANCE_LATE_THRESHOLD_MINUTES || '15',
     10,
   ),
-  ATTENDANCE_WORK_HOURS_PER_DAY: parseInt(
-    process.env.VAR_HR_WORK_HOURS_PER_DAY || '8',
-    10,
-  ),
+  ATTENDANCE_WORK_HOURS_PER_DAY: parseInt(process.env.VAR_HR_WORK_HOURS_PER_DAY || '8', 10),
 
   // Leave configuration
   ANNUAL_LEAVE_DAYS: parseInt(process.env.VAR_HR_ANNUAL_LEAVE_DAYS || '21', 10),
@@ -29,4 +26,3 @@ export const HR_CONFIG = {
 } as const;
 
 export type HrConfig = typeof HR_CONFIG;
-

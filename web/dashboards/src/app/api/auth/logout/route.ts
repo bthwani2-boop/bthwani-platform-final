@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
       await fetch(`${BACKEND_API_URL}/api/auth/logout`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
         credentials: 'include',
@@ -29,24 +29,17 @@ export async function POST(request: NextRequest) {
     }
 
     // Clear local cookie
-    const response = NextResponse.json(
-      { message: 'Logged out successfully' },
-      { status: 200 }
-    );
+    const response = NextResponse.json({ message: 'Logged out successfully' }, { status: 200 });
     response.cookies.delete('token');
 
     return response;
   } catch (error) {
     console.error('Logout API error:', error);
-    
+
     // Still clear cookie even on error
-    const response = NextResponse.json(
-      { message: 'Logged out' },
-      { status: 200 }
-    );
+    const response = NextResponse.json({ message: 'Logged out' }, { status: 200 });
     response.cookies.delete('token');
 
     return response;
   }
 }
-

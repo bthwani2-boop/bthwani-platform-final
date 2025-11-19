@@ -38,14 +38,14 @@ interface RequestOptions extends RequestInit {
  */
 function getAuthToken(): string | null {
   if (typeof window === 'undefined') return null;
-  
+
   // Try to get from cookie
   const cookies = document.cookie.split(';');
-  const tokenCookie = cookies.find(c => c.trim().startsWith('token='));
+  const tokenCookie = cookies.find((c) => c.trim().startsWith('token='));
   if (tokenCookie) {
     return tokenCookie.split('=')[1];
   }
-  
+
   // Try to get from localStorage
   return localStorage.getItem('auth_token');
 }
@@ -53,16 +53,8 @@ function getAuthToken(): string | null {
 /**
  * Make API request with error handling and retry logic
  */
-export async function apiRequest<T>(
-  endpoint: string,
-  options: RequestOptions = {}
-): Promise<T> {
-  const {
-    timeout = API_TIMEOUT,
-    retries = 3,
-    retryDelay = 1000,
-    ...fetchOptions
-  } = options;
+export async function apiRequest<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
+  const { timeout = API_TIMEOUT, retries = 3, retryDelay = 1000, ...fetchOptions } = options;
 
   const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
   const token = getAuthToken();
@@ -102,7 +94,7 @@ export async function apiRequest<T>(
           errorData.message || `API request failed: ${response.statusText}`,
           response.status,
           errorData.code,
-          errorData
+          errorData,
         );
       }
 
@@ -128,7 +120,7 @@ export async function apiRequest<T>(
 
       // Retry logic
       if (attempt < retries) {
-        await new Promise(resolve => setTimeout(resolve, retryDelay * (attempt + 1)));
+        await new Promise((resolve) => setTimeout(resolve, retryDelay * (attempt + 1)));
         continue;
       }
     }
@@ -150,7 +142,7 @@ export async function apiGet<T>(endpoint: string, options?: RequestOptions): Pro
 export async function apiPost<T>(
   endpoint: string,
   data?: unknown,
-  options?: RequestOptions
+  options?: RequestOptions,
 ): Promise<T> {
   return apiRequest<T>(endpoint, {
     ...options,
@@ -165,7 +157,7 @@ export async function apiPost<T>(
 export async function apiPut<T>(
   endpoint: string,
   data?: unknown,
-  options?: RequestOptions
+  options?: RequestOptions,
 ): Promise<T> {
   return apiRequest<T>(endpoint, {
     ...options,
@@ -180,7 +172,7 @@ export async function apiPut<T>(
 export async function apiPatch<T>(
   endpoint: string,
   data?: unknown,
-  options?: RequestOptions
+  options?: RequestOptions,
 ): Promise<T> {
   return apiRequest<T>(endpoint, {
     ...options,
@@ -195,4 +187,3 @@ export async function apiPatch<T>(
 export async function apiDelete<T>(endpoint: string, options?: RequestOptions): Promise<T> {
   return apiRequest<T>(endpoint, { ...options, method: 'DELETE' });
 }
-

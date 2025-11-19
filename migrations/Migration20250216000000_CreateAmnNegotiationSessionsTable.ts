@@ -46,4 +46,3 @@ export class Migration20250216000000_CreateAmnNegotiationSessionsTable extends M
     `);
   }
 }
-

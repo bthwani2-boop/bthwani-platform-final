@@ -59,11 +59,7 @@ export class PartnerRoleService {
       const partnerRole = role as PartnerRole;
       if (partnerRole in ROLE_PERMISSIONS) {
         const permissions = ROLE_PERMISSIONS[partnerRole];
-        if (
-          permissions.some(
-            (p) => p.resource === resource && p.action === action,
-          )
-        ) {
+        if (permissions.some((p) => p.resource === resource && p.action === action)) {
           return true;
         }
       }
@@ -90,10 +86,7 @@ export class PartnerRoleService {
 
   requirePermission(roles: string[], resource: string, action: string): void {
     if (!this.hasPermission(roles, resource, action)) {
-      throw new Error(
-        `Permission denied: ${resource}:${action} for roles: ${roles.join(', ')}`,
-      );
+      throw new Error(`Permission denied: ${resource}:${action} for roles: ${roles.join(', ')}`);
     }
   }
 }
-

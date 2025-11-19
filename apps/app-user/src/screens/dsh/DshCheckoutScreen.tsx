@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,13 +8,14 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useNavigation } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const DshCheckoutScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {currentQuote, quoteLoading, createQuote, createOrder} = useDshStore();
+  const { currentQuote, quoteLoading, createQuote, createOrder } =
+    useDshStore();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   const handleCheckout = async () => {
@@ -73,14 +74,13 @@ export const DshCheckoutScreen: React.FC = () => {
             </View>
             {currentQuote.estimatedDeliveryTime && (
               <Text style={styles.deliveryTime}>
-                الوقت المتوقع للتوصيل: {currentQuote.estimatedDeliveryTime} دقيقة
+                الوقت المتوقع للتوصيل: {currentQuote.estimatedDeliveryTime}{' '}
+                دقيقة
               </Text>
             )}
           </>
         ) : (
-          <Text style={styles.noQuoteText}>
-            الرجاء طلب تسعير أولاً
-          </Text>
+          <Text style={styles.noQuoteText}>الرجاء طلب تسعير أولاً</Text>
         )}
       </View>
 
@@ -200,4 +200,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

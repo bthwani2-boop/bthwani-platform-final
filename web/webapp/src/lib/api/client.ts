@@ -20,25 +20,25 @@ apiClient.interceptors.request.use(
   (config) => {
     // Add JWT token from cookie (HttpOnly)
     // Token is automatically sent by browser, but we can add it explicitly if needed
-    
+
     // Add CSRF token for unsafe methods
     if (config.method && ['post', 'put', 'patch', 'delete'].includes(config.method.toLowerCase())) {
       const csrfToken = getCsrfToken();
       if (csrfToken) {
         config.headers['X-CSRF-Token'] = csrfToken;
       }
-      
+
       // Add Idempotency-Key for write operations
       if (!config.headers['Idempotency-Key']) {
         config.headers['Idempotency-Key'] = generateIdempotencyKey();
       }
     }
-    
+
     return config;
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // Response interceptor
@@ -48,19 +48,19 @@ apiClient.interceptors.response.use(
   },
   async (error: AxiosError) => {
     const originalRequest = error.config as any;
-    
+
     // Handle 401 Unauthorized - try refresh token
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
-      
+
       try {
         // Try to refresh token
         const refreshResponse = await axios.post(
           `${getApiBaseUrl()}/auth/refresh`,
           {},
-          { withCredentials: true }
+          { withCredentials: true },
         );
-        
+
         // Retry original request with new token
         return apiClient(originalRequest);
       } catch (refreshError) {
@@ -72,26 +72,25 @@ apiClient.interceptors.response.use(
         return Promise.reject(refreshError);
       }
     }
-    
+
     // Handle 403 Forbidden
     if (error.response?.status === 403) {
       console.error('Access forbidden');
     }
-    
+
     // Handle 429 Rate Limit
     if (error.response?.status === 429) {
       const retryAfter = error.response.headers['retry-after'];
       console.warn(`Rate limited. Retry after ${retryAfter} seconds`);
     }
-    
+
     // Handle network errors
     if (!error.response) {
       console.error('Network error:', error.message);
     }
-    
+
     return Promise.reject(error);
-  }
+  },
 );
 
 export default apiClient;
-

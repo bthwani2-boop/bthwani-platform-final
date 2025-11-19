@@ -95,10 +95,7 @@ export class DshCategoryService {
     return this.categoryRepository.findActive(options);
   }
 
-  async findFeatured(options?: {
-    region?: string;
-    city?: string;
-  }): Promise<DshCategoryEntity[]> {
+  async findFeatured(options?: { region?: string; city?: string }): Promise<DshCategoryEntity[]> {
     return this.categoryRepository.findFeatured(options);
   }
 
@@ -146,10 +143,7 @@ export class DshCategoryService {
     return categories;
   }
 
-  async update(
-    id: string,
-    updates: Partial<CreateDshCategoryDto>,
-  ): Promise<DshCategoryEntity> {
+  async update(id: string, updates: Partial<CreateDshCategoryDto>): Promise<DshCategoryEntity> {
     const category = await this.findOne(id);
 
     if (updates.name_ar !== undefined) category.name_ar = updates.name_ar;
@@ -161,8 +155,10 @@ export class DshCategoryService {
     if (updates.sort_order !== undefined) category.sort_order = updates.sort_order;
     if (updates.is_featured !== undefined) category.is_featured = updates.is_featured;
     if (updates.tags !== undefined) category.tags = updates.tags;
-    if (updates.available_regions !== undefined) category.available_regions = updates.available_regions;
-    if (updates.available_cities !== undefined) category.available_cities = updates.available_cities;
+    if (updates.available_regions !== undefined)
+      category.available_regions = updates.available_regions;
+    if (updates.available_cities !== undefined)
+      category.available_cities = updates.available_cities;
     if (updates.var_enabled !== undefined) category.var_enabled = updates.var_enabled;
     if (updates.metadata !== undefined) category.metadata = updates.metadata;
 
@@ -173,4 +169,3 @@ export class DshCategoryService {
     await this.categoryRepository.delete(id);
   }
 }
-

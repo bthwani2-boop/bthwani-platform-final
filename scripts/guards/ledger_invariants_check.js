@@ -6,14 +6,14 @@ const path = require('node:path');
 function parseArgs() {
   const args = process.argv.slice(2);
   const result = { service: 'SRV-ARB-01' };
-  
+
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--service' && args[i + 1]) {
       result.service = args[i + 1];
       i++;
     }
   }
-  
+
   return result;
 }
 
@@ -76,12 +76,12 @@ const output = [
     ? '✅ PASS: All invariants satisfied'
     : '❌ FAIL: Some invariants violated',
   '',
-  ...(violations.length > 0 ? [
-    '## Violations',
-    '',
-    ...violations.map(v => `- ❌ ${v.file}: ${v.issue}`),
-  ] : []),
+  ...(violations.length > 0
+    ? ['## Violations', '', ...violations.map((v) => `- ❌ ${v.file}: ${v.issue}`)]
+    : []),
 ].join('\n');
 
 console.log(output);
-process.exit(checks.wallet_adapter_used && violations.length === 0 && checks.hold_on_dispute_active ? 0 : 1);
+process.exit(
+  checks.wallet_adapter_used && violations.length === 0 && checks.hold_on_dispute_active ? 0 : 1,
+);

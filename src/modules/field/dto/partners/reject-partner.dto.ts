@@ -1,9 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  Length,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class RejectPartnerDto {
@@ -25,4 +20,3 @@ export class RejectPartnerDto {
   @Length(0, 1000)
   notes?: string;
 }
-

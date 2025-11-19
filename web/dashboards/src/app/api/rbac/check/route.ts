@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
     if (!resource || !action) {
       return NextResponse.json(
         { error: 'Bad Request', message: 'Resource and action are required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(token && { 'Authorization': `Bearer ${token}` }),
+        ...(token && { Authorization: `Bearer ${token}` }),
       },
       credentials: 'include',
       body: JSON.stringify({ resource, action, roles, userId }),
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     if (!response.ok) {
       return NextResponse.json(
         { error: data.error || 'RBAC check failed', message: data.message },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -52,8 +52,7 @@ export async function POST(request: NextRequest) {
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

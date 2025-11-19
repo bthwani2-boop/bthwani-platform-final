@@ -1,14 +1,14 @@
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import {useTranslation} from 'react-i18next';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 interface ErrorViewProps {
   message: string;
   onRetry?: () => void;
 }
 
-export const ErrorView: React.FC<ErrorViewProps> = ({message, onRetry}) => {
-  const {t} = useTranslation();
+export const ErrorView: React.FC<ErrorViewProps> = ({ message, onRetry }) => {
+  const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
@@ -47,4 +47,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

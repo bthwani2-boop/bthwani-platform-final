@@ -16,9 +16,13 @@ const violations = [];
 
 for (const [pathItem, pathDef] of Object.entries(doc.paths || {})) {
   if (typeof pathDef !== 'object') continue;
-  
+
   const lowerPath = pathItem.toLowerCase();
-  if (lowerPath.includes('/wallet') || lowerPath.includes('/pay') || lowerPath.includes('/payment')) {
+  if (
+    lowerPath.includes('/wallet') ||
+    lowerPath.includes('/pay') ||
+    lowerPath.includes('/payment')
+  ) {
     violations.push({
       path: pathItem,
       reason: 'Contains wallet/pay/payment path',
@@ -36,4 +40,3 @@ const output = {
 
 console.log(JSON.stringify(output, null, 2));
 process.exit(violations.length > 0 ? 1 : 0);
-

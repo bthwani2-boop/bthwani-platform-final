@@ -5,7 +5,11 @@ import { ConfigService } from './config.service';
 import { RuntimeConfigRepository } from '../../infrastructure/repositories/runtime-config.repository';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { RuntimeConfigEntity, ConfigScope, ConfigStatus } from '../../infrastructure/entities/runtime-config.entity';
+import {
+  RuntimeConfigEntity,
+  ConfigScope,
+  ConfigStatus,
+} from '../../infrastructure/entities/runtime-config.entity';
 
 describe('ConfigService', () => {
   let service: ConfigService;
@@ -290,4 +294,3 @@ describe('ConfigService', () => {
     });
   });
 });
-

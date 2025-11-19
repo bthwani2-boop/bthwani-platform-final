@@ -2,7 +2,10 @@ import { IsNumber, Min, Max, IsNotEmpty, IsString, IsUUID } from 'class-validato
 import { ApiProperty } from '@nestjs/swagger';
 
 export class StartNegotiationDto {
-  @ApiProperty({ description: 'Offer ID to negotiate', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiProperty({
+    description: 'Offer ID to negotiate',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
   @IsUUID()
   @IsNotEmpty()
   offer_id!: string;
@@ -47,4 +50,3 @@ export class RespondToNegotiationDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

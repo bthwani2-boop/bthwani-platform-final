@@ -1,11 +1,11 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {ConflictException, NotFoundException} from '@nestjs/common';
-import {CategoriesAdminService} from './categories-admin.service';
-import {CategoryRepository} from '../repositories/category.repository';
-import {AuditLogService} from './audit-log.service';
-import {CategoryEntity, CategoryStatus} from '../entities/category.entity';
-import {CreateCategoryDto} from '../dto/categories/create-category.dto';
-import {UpdateCategoryDto} from '../dto/categories/update-category.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ConflictException, NotFoundException } from '@nestjs/common';
+import { CategoriesAdminService } from './categories-admin.service';
+import { CategoryRepository } from '../repositories/category.repository';
+import { AuditLogService } from './audit-log.service';
+import { CategoryEntity, CategoryStatus } from '../entities/category.entity';
+import { CreateCategoryDto } from '../dto/categories/create-category.dto';
+import { UpdateCategoryDto } from '../dto/categories/update-category.dto';
 
 describe('CategoriesAdminService', () => {
   let service: CategoriesAdminService;
@@ -70,9 +70,9 @@ describe('CategoriesAdminService', () => {
       const existing = new CategoryEntity();
       categoryRepository.findByCode.mockResolvedValue(existing);
 
-      await expect(
-        service.createCategory(createDto, 'user-1', 'user@test.com'),
-      ).rejects.toThrow(ConflictException);
+      await expect(service.createCategory(createDto, 'user-1', 'user@test.com')).rejects.toThrow(
+        ConflictException,
+      );
     });
   });
 
@@ -83,7 +83,7 @@ describe('CategoriesAdminService', () => {
       categoryRepository.findOne.mockResolvedValue(category);
       categoryRepository.update.mockResolvedValue(category);
 
-      const updateDto: UpdateCategoryDto = {name_ar: 'فئة محدثة'};
+      const updateDto: UpdateCategoryDto = { name_ar: 'فئة محدثة' };
       const result = await service.updateCategory(
         'category-1',
         updateDto,
@@ -104,4 +104,3 @@ describe('CategoriesAdminService', () => {
     });
   });
 });
-

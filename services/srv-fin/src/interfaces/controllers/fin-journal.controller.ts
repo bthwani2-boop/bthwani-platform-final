@@ -57,10 +57,7 @@ export class FinJournalController {
   @ApiResponse({ status: 200, description: 'Journal entry found' })
   @ApiResponse({ status: 404, description: 'Journal entry not found' })
   async getJournalEntry(@Param('id') id: string) {
-    const entry = await this.journalEntryRepo.findOne(
-      { id },
-      { populate: ['lines'] },
-    );
+    const entry = await this.journalEntryRepo.findOne({ id }, { populate: ['lines'] });
 
     if (!entry) {
       throw new Error('Journal entry not found');
@@ -95,4 +92,3 @@ export class FinJournalController {
     return this.postingEngine.reverseJournalEntry(id, userId);
   }
 }
-

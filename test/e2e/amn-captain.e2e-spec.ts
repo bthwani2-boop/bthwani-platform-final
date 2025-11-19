@@ -81,4 +81,3 @@ describe('AMN Captain API (e2e)', () => {
     });
   });
 });
-

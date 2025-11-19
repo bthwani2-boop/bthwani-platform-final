@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useSndStore} from '../../store/sndStore';
-import {CreateRequestRequest, RequestType} from '../../types/snd';
+import { useNavigation } from '@react-navigation/native';
+import { useSndStore } from '../../store/sndStore';
+import { CreateRequestRequest, RequestType } from '../../types/snd';
 
 export const SndRequestScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {createRequest, requestsLoading} = useSndStore();
+  const { createRequest, requestsLoading } = useSndStore();
   const [submitting, setSubmitting] = useState(false);
   const [requestType, setRequestType] = useState<RequestType>('instant');
 
@@ -49,7 +49,7 @@ export const SndRequestScreen: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const request = {...formData, type: requestType};
+      const request = { ...formData, type: requestType };
       await createRequest(request);
       Alert.alert('نجح', 'تم إنشاء طلب المساعدة بنجاح', [
         {
@@ -107,7 +107,7 @@ export const SndRequestScreen: React.FC = () => {
           placeholder="أدخل عنوان الطلب"
           placeholderTextColor="#999"
           value={formData.titleAr}
-          onChangeText={text => setFormData({...formData, titleAr: text})}
+          onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
         />
 
@@ -118,7 +118,7 @@ export const SndRequestScreen: React.FC = () => {
           placeholderTextColor="#999"
           value={formData.descriptionAr}
           onChangeText={text =>
-            setFormData({...formData, descriptionAr: text})
+            setFormData({ ...formData, descriptionAr: text })
           }
           multiline
           numberOfLines={6}
@@ -184,7 +184,10 @@ export const SndRequestScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -281,4 +284,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

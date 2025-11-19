@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Post,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { LeaveService } from '../../application/services/leave-service.service';
 import { CreateLeaveRequestDto } from '../dto/create-leave-request.dto';
@@ -43,4 +36,3 @@ export class HrLeaveController {
     return this.leaveService.approveLeaveRequest(id, userId);
   }
 }
-

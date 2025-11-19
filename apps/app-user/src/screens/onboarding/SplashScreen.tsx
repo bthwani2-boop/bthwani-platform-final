@@ -1,12 +1,12 @@
-import React, {useEffect} from 'react';
-import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useAuthStore} from '../../store/authStore';
+import React, { useEffect } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useAuthStore } from '../../store/authStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const SplashScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {isAuthenticated, loadAuthState} = useAuthStore();
+  const { isAuthenticated, loadAuthState } = useAuthStore();
 
   useEffect(() => {
     const initializeApp = async () => {
@@ -21,17 +21,17 @@ export const SplashScreen: React.FC = () => {
         if (!hasSeenOnboarding) {
           navigation.reset({
             index: 0,
-            routes: [{name: 'Onboarding'}],
+            routes: [{ name: 'Onboarding' }],
           });
         } else if (isAuthenticated) {
           navigation.reset({
             index: 0,
-            routes: [{name: 'Main'}],
+            routes: [{ name: 'Main' }],
           });
         } else {
           navigation.reset({
             index: 0,
-            routes: [{name: 'Auth'}],
+            routes: [{ name: 'Auth' }],
           });
         }
       }, 2000);
@@ -44,11 +44,7 @@ export const SplashScreen: React.FC = () => {
     <View style={styles.container}>
       <Text style={styles.logo}>BThwani</Text>
       <Text style={styles.tagline}>منصة الخدمات الشاملة</Text>
-      <ActivityIndicator
-        size="large"
-        color="#0066CC"
-        style={styles.loader}
-      />
+      <ActivityIndicator size="large" color="#0066CC" style={styles.loader} />
     </View>
   );
 };
@@ -76,4 +72,3 @@ const styles = StyleSheet.create({
     marginTop: 32,
   },
 });
-

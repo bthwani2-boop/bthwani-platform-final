@@ -23,7 +23,10 @@ export class ThwaniPricingEngineService {
     private readonly logger: LoggerService,
   ) {}
 
-  async calculatePricing(request: ThwaniRequestEntity, region?: string): Promise<ThwaniPricingResult> {
+  async calculatePricing(
+    request: ThwaniRequestEntity,
+    region?: string,
+  ): Promise<ThwaniPricingResult> {
     let profile = null;
 
     // Priority: category+region → category → region → global
@@ -65,4 +68,3 @@ export class ThwaniPricingEngineService {
     };
   }
 }
-

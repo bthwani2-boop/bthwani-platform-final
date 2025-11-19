@@ -28,9 +28,7 @@ export class LedgerAccountService {
     // Check if code already exists
     const existing = await this.ledgerAccountRepo.findByCode(input.code);
     if (existing) {
-      throw new BadRequestException(
-        `Ledger account with code ${input.code} already exists`,
-      );
+      throw new BadRequestException(`Ledger account with code ${input.code} already exists`);
     }
 
     // Validate parent if provided
@@ -101,9 +99,7 @@ export class LedgerAccountService {
     if (updates.code && updates.code !== account.code) {
       const existing = await this.ledgerAccountRepo.findByCode(updates.code);
       if (existing) {
-        throw new BadRequestException(
-          `Ledger account with code ${updates.code} already exists`,
-        );
+        throw new BadRequestException(`Ledger account with code ${updates.code} already exists`);
       }
       account.code = updates.code;
     }
@@ -112,11 +108,9 @@ export class LedgerAccountService {
     if (updates.name_en) account.name_en = updates.name_en;
     if (updates.type) account.type = updates.type;
     if (updates.parent_id !== undefined) account.parent_id = updates.parent_id;
-    if (updates.is_postable !== undefined)
-      account.is_postable = updates.is_postable;
+    if (updates.is_postable !== undefined) account.is_postable = updates.is_postable;
     if (updates.dimension_tags) account.dimension_tags = updates.dimension_tags;
-    if (updates.description !== undefined)
-      account.description = updates.description;
+    if (updates.description !== undefined) account.description = updates.description;
 
     await this.em.flush();
 
@@ -130,4 +124,3 @@ export class LedgerAccountService {
     return account;
   }
 }
-

@@ -27,7 +27,13 @@ export const useBarAction = (options: UseBarActionOptions) => {
 
     try {
       // Check RBAC permission
-      const permission = await rbacService.checkBarAction(barId, actionId, userRole, screenId, service);
+      const permission = await rbacService.checkBarAction(
+        barId,
+        actionId,
+        userRole,
+        screenId,
+        service,
+      );
 
       if (!permission.allowed) {
         setError('You do not have permission to perform this action');
@@ -74,4 +80,3 @@ export const useBarAction = (options: UseBarActionOptions) => {
     error,
   };
 };
-

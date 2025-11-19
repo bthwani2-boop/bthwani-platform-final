@@ -57,4 +57,3 @@ export class OfferRepository {
     return offer;
   }
 }
-

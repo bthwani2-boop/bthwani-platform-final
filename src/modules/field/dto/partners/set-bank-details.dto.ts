@@ -1,10 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  Length,
-  Matches,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class SetBankDetailsDto {
@@ -44,4 +38,3 @@ export class SetBankDetailsDto {
   @Length(2, 200)
   account_holder_name: string;
 }
-

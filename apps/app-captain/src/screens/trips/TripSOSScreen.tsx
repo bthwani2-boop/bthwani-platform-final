@@ -1,10 +1,10 @@
 import React from 'react';
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {amnService} from '../../services/amn/amnService';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useRoute } from '@react-navigation/native';
+import { amnService } from '../../services/amn/amnService';
 
 export const TripSOSScreen: React.FC = () => {
-  const route = useRoute<{params: {tripId: string}}>();
+  const route = useRoute<{ params: { tripId: string } }>();
 
   const handleSOS = async () => {
     try {
@@ -49,4 +49,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

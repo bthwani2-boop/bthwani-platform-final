@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useRoute, useNavigation} from '@react-navigation/native';
-import {useWltStore} from '../../store/wltStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { useWltStore } from '../../store/wltStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const WltPaymentIntentScreen: React.FC = () => {
   const route = useRoute();
   const navigation = useNavigation();
-  const {intentId, orderId} = route.params as {
+  const { intentId, orderId } = route.params as {
     intentId: string;
     orderId?: string;
   };
@@ -33,7 +33,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
 
   useEffect(() => {
     fetchPaymentIntent(intentId);
-    
+
     // Start polling if status is processing
     if (selectedPaymentIntent?.status === 'processing') {
       startPolling();
@@ -48,7 +48,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
 
   const startPolling = () => {
     if (polling) return;
-    
+
     setPolling(true);
     const interval = setInterval(async () => {
       try {
@@ -182,12 +182,8 @@ export const WltPaymentIntentScreen: React.FC = () => {
       {selectedPaymentIntent.requiresAction && (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>إجراء مطلوب</Text>
-          <Text style={styles.actionText}>
-            يرجى إكمال عملية الدفع
-          </Text>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={handleAction}>
+          <Text style={styles.actionText}>يرجى إكمال عملية الدفع</Text>
+          <TouchableOpacity style={styles.actionButton} onPress={handleAction}>
             <Text style={styles.actionButtonText}>متابعة الدفع</Text>
           </TouchableOpacity>
         </View>
@@ -196,7 +192,10 @@ export const WltPaymentIntentScreen: React.FC = () => {
       {selectedPaymentIntent.status === 'pending' && (
         <View style={styles.actions}>
           <TouchableOpacity
-            style={[styles.confirmButton, processing && styles.confirmButtonDisabled]}
+            style={[
+              styles.confirmButton,
+              processing && styles.confirmButtonDisabled,
+            ]}
             onPress={handleConfirm}
             disabled={processing}>
             {processing ? (
@@ -211,9 +210,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
       {selectedPaymentIntent.status === 'processing' && (
         <View style={styles.processingSection}>
           <ActivityIndicator size="large" color="#0066CC" />
-          <Text style={styles.processingText}>
-            جاري معالجة الدفع...
-          </Text>
+          <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
     </ScrollView>
@@ -316,4 +313,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

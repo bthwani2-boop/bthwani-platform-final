@@ -114,4 +114,3 @@ export interface StoreCreateRequest {
   email?: string;
   operatingHours?: OperatingHours;
 }
-

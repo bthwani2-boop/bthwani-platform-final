@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,14 +7,14 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {KnzStackParamList} from '../../types';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzCategory} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { KnzStackParamList } from '../../types';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzCategory } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -23,11 +23,7 @@ type NavigationProp = NativeStackNavigationProp<
 
 export const KnzCategoriesScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
-  const {
-    categories,
-    categoriesLoading,
-    fetchCategories,
-  } = useKnzStore();
+  const { categories, categoriesLoading, fetchCategories } = useKnzStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -45,7 +41,7 @@ export const KnzCategoriesScreen: React.FC = () => {
     // TODO: Filter by category
   };
 
-  const renderCategoryItem = ({item}: {item: KnzCategory}) => (
+  const renderCategoryItem = ({ item }: { item: KnzCategory }) => (
     <TouchableOpacity
       style={styles.categoryCard}
       onPress={() => handleCategoryPress(item)}>
@@ -55,9 +51,7 @@ export const KnzCategoriesScreen: React.FC = () => {
         </View>
       ) : (
         <View style={styles.categoryIconPlaceholder}>
-          <Text style={styles.categoryIconText}>
-            {item.nameAr.charAt(0)}
-          </Text>
+          <Text style={styles.categoryIconText}>{item.nameAr.charAt(0)}</Text>
         </View>
       )}
       <Text style={styles.categoryName}>{item.nameAr}</Text>
@@ -76,10 +70,7 @@ export const KnzCategoriesScreen: React.FC = () => {
   if (categories.length === 0) {
     return (
       <View style={styles.container}>
-        <EmptyState
-          title="لا توجد فئات"
-          message="لا توجد فئات متاحة حالياً"
-        />
+        <EmptyState title="لا توجد فئات" message="لا توجد فئات متاحة حالياً" />
       </View>
     );
   }
@@ -116,7 +107,7 @@ const styles = StyleSheet.create({
     margin: 6,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -157,4 +148,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

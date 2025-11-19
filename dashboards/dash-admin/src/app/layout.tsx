@@ -9,15 +9,10 @@ export const metadata: Metadata = {
   description: 'BThwani Platform - Admin Dashboard',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
       <body className={inter.className}>{children}</body>
     </html>
   );
 }
-

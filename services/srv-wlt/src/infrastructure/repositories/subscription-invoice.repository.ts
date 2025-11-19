@@ -14,7 +14,7 @@ export class SubscriptionInvoiceRepository extends EntityRepository<Subscription
     cursor?: string,
   ): Promise<{ items: SubscriptionInvoiceEntity[]; next_cursor?: string }> {
     const query: any = { partner_id: partnerId };
-    
+
     if (cursor) {
       query.id = { $gt: cursor };
     }
@@ -60,7 +60,7 @@ export class SubscriptionInvoiceRepository extends EntityRepository<Subscription
     const year = new Date().getFullYear();
     const month = String(new Date().getMonth() + 1).padStart(2, '0');
     const prefix = `INV-${year}${month}-`;
-    
+
     // Find the last invoice with this prefix
     const lastInvoice = await this.findOne(
       { invoice_number: { $like: `${prefix}%` } },
@@ -82,4 +82,3 @@ export class SubscriptionInvoiceRepository extends EntityRepository<Subscription
     return `${prefix}${String(sequence).padStart(6, '0')}`;
   }
 }
-

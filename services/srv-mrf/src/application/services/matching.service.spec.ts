@@ -1,12 +1,16 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {MatchingService} from './matching.service';
-import {ReportRepository} from '../../infrastructure/repositories/report.repository';
-import {MatchRepository} from '../../infrastructure/repositories/match.repository';
-import {LoggerService} from '@core/services/logger.service';
-import {MrfNotificationAdapter} from '../../infrastructure/adapters/mrf-notification.adapter';
-import {MrfAuditLogger} from './mrf-audit-logger.service';
-import {ReportEntity, ReportType, ReportStatus} from '../../infrastructure/entities/report.entity';
-import {MatchEntity, MatchStatus} from '../../infrastructure/entities/match.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { MatchingService } from './matching.service';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
+import { MatchRepository } from '../../infrastructure/repositories/match.repository';
+import { LoggerService } from '@core/services/logger.service';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import {
+  ReportEntity,
+  ReportType,
+  ReportStatus,
+} from '../../infrastructure/entities/report.entity';
+import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.entity';
 
 describe('MatchingService', () => {
   let service: MatchingService;
@@ -80,14 +84,14 @@ describe('MatchingService', () => {
         id: 'lost-1',
         type: ReportType.LOST,
         item_description: 'Lost item',
-        location: {lat: 15.0, lng: 44.0},
+        location: { lat: 15.0, lng: 44.0 },
       } as ReportEntity;
 
       const foundReport: ReportEntity = {
         id: 'found-1',
         type: ReportType.FOUND,
         item_description: 'Found item',
-        location: {lat: 15.1, lng: 44.1},
+        location: { lat: 15.1, lng: 44.1 },
       } as ReportEntity;
 
       reportRepository.findOne.mockResolvedValue(lostReport);
@@ -114,4 +118,3 @@ describe('MatchingService', () => {
     });
   });
 });
-

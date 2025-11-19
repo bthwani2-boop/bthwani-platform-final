@@ -48,7 +48,14 @@ export class PaymentIntentService {
     idempotencyKey: string,
     userId?: string,
   ): Promise<PaymentIntentEntity> {
-    const { orderReference, amount, currency = 'YER', customerId, metadata, providerCode } = request;
+    const {
+      orderReference,
+      amount,
+      currency = 'YER',
+      customerId,
+      metadata,
+      providerCode,
+    } = request;
 
     if (amount <= 0) {
       throw new BadRequestException('Amount must be positive');
@@ -98,16 +105,21 @@ export class PaymentIntentService {
         intent.status = PaymentIntentStatus.PROCESSING;
         intent.provider_response = providerResponse as Record<string, unknown>;
         if ((providerResponse as Record<string, unknown>).intent_id) {
-          intent.provider_intent_id = (providerResponse as Record<string, unknown>).intent_id as string;
+          intent.provider_intent_id = (providerResponse as Record<string, unknown>)
+            .intent_id as string;
         }
         if ((providerResponse as Record<string, unknown>).client_secret) {
-          intent.client_secret = (providerResponse as Record<string, unknown>).client_secret as string;
+          intent.client_secret = (providerResponse as Record<string, unknown>)
+            .client_secret as string;
         }
         if ((providerResponse as Record<string, unknown>).requires_action) {
           intent.status = PaymentIntentStatus.REQUIRES_ACTION;
           intent.next_action = {
             type: 'payment_method',
-            data: (providerResponse as Record<string, unknown>).requires_action as Record<string, unknown>,
+            data: (providerResponse as Record<string, unknown>).requires_action as Record<
+              string,
+              unknown
+            >,
           };
         }
       } catch (error) {
@@ -172,11 +184,9 @@ export class PaymentIntentService {
       intent.reconciliation_reference = reconciliationReference;
     }
 
-    const updatedIntent = await this.paymentIntentRepository.updateStatus(
-      intentId,
-      intent.status,
-      { provider_payload: providerPayload },
-    );
+    const updatedIntent = await this.paymentIntentRepository.updateStatus(intentId, intent.status, {
+      provider_payload: providerPayload,
+    });
 
     // If payment succeeded, create ledger entry
     if (intent.status === PaymentIntentStatus.SUCCEEDED && intent.customer_id) {
@@ -236,7 +246,10 @@ export class PaymentIntentService {
     const { deltaAmount, reasonCode, notes } = request;
 
     // Update capture amount
-    const updatedIntent = await this.paymentIntentRepository.updateCaptureAmount(intentId, deltaAmount);
+    const updatedIntent = await this.paymentIntentRepository.updateCaptureAmount(
+      intentId,
+      deltaAmount,
+    );
 
     // Create adjustment ledger entry if customer account exists
     if (intent.customer_id) {
@@ -279,4 +292,3 @@ export class PaymentIntentService {
     return updatedIntent;
   }
 }
-

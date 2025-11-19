@@ -9,26 +9,12 @@ import {
   HttpStatus,
   UseGuards,
 } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiBearerAuth,
-  ApiHeader,
-} from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { PaymentIntentService } from '../../application/services/payment-intent.service';
-import {
-  PaymentIntentCreateDto,
-} from '../dto/payment-intent-create.dto';
-import {
-  PaymentIntentConfirmDto,
-} from '../dto/payment-intent-confirm.dto';
-import {
-  CaptureAdjustDto,
-} from '../dto/capture-adjust.dto';
-import {
-  ProviderWebhookDto,
-} from '../dto/webhook.dto';
+import { PaymentIntentCreateDto } from '../dto/payment-intent-create.dto';
+import { PaymentIntentConfirmDto } from '../dto/payment-intent-confirm.dto';
+import { CaptureAdjustDto } from '../dto/capture-adjust.dto';
+import { ProviderWebhookDto } from '../dto/webhook.dto';
 import { ProvidersService } from '../../application/services/providers.service';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
@@ -63,11 +49,7 @@ export class WltPaymentIntentsController {
       metadata: dto.metadata,
     };
 
-    const intent = await this.paymentIntentService.createIntent(
-      request,
-      idempotencyKey,
-      user.sub,
-    );
+    const intent = await this.paymentIntentService.createIntent(request, idempotencyKey, user.sub);
 
     return {
       id: intent.id,
@@ -191,7 +173,7 @@ export class WltPaymentIntentsController {
   async handleRefundsWebhook(@Body() dto: ProviderWebhookDto): Promise<void> {
     // Extract provider code from webhook data or use default
     const providerCode = (dto.data?.provider_code as string) || 'kuraimi_epay';
-    
+
     await this.providersService.handleWebhook(providerCode, {
       event: dto.event,
       signature: dto.signature,
@@ -200,4 +182,3 @@ export class WltPaymentIntentsController {
     });
   }
 }
-

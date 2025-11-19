@@ -54,7 +54,6 @@ export function generateIdempotencyKey(): string {
 export function getCsrfToken(): string | null {
   if (typeof document === 'undefined') return null;
   const cookies = document.cookie.split(';');
-  const csrfCookie = cookies.find(cookie => cookie.trim().startsWith('csrf-token='));
+  const csrfCookie = cookies.find((cookie) => cookie.trim().startsWith('csrf-token='));
   return csrfCookie ? csrfCookie.split('=')[1] : null;
 }
-

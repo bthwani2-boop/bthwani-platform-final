@@ -57,4 +57,3 @@ export class AmnMapsAdapter {
     return degrees * (Math.PI / 180);
   }
 }
-

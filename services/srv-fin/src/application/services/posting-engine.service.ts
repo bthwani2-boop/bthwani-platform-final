@@ -4,11 +4,7 @@ import { EntityRepository, EntityManager } from '@mikro-orm/core';
 import { JournalEntryEntity } from '../../infrastructure/entities/journal-entry.entity';
 import { JournalLineEntity } from '../../infrastructure/entities/journal-line.entity';
 import { LedgerAccountEntity } from '../../infrastructure/entities/ledger-account.entity';
-import {
-  JournalEntryStatus,
-  JournalEntrySource,
-  DimensionTags,
-} from '../../domain';
+import { JournalEntryStatus, JournalEntrySource, DimensionTags } from '../../domain';
 import { FIN_CONFIG } from '../../config';
 
 export interface JournalLineInput {
@@ -45,15 +41,10 @@ export class PostingEngine {
    * Create and post a journal entry with balance validation
    * Enforces G-LEDGER-INVARIANTS guard
    */
-  async createJournalEntry(
-    input: CreateJournalEntryInput,
-  ): Promise<JournalEntryEntity> {
+  async createJournalEntry(input: CreateJournalEntryInput): Promise<JournalEntryEntity> {
     // Validate balance: sum(debits) must equal sum(credits)
     const totalDebit = input.lines.reduce((sum, line) => sum + line.debit, 0);
-    const totalCredit = input.lines.reduce(
-      (sum, line) => sum + line.credit,
-      0,
-    );
+    const totalCredit = input.lines.reduce((sum, line) => sum + line.credit, 0);
 
     if (totalDebit !== totalCredit) {
       throw new BadRequestException(
@@ -68,21 +59,15 @@ export class PostingEngine {
       });
 
       if (!account) {
-        throw new BadRequestException(
-          `Ledger account not found: ${line.ledger_account_id}`,
-        );
+        throw new BadRequestException(`Ledger account not found: ${line.ledger_account_id}`);
       }
 
       if (!account.is_postable) {
-        throw new BadRequestException(
-          `Ledger account is not postable: ${account.code}`,
-        );
+        throw new BadRequestException(`Ledger account is not postable: ${account.code}`);
       }
 
       if (!account.is_active) {
-        throw new BadRequestException(
-          `Ledger account is not active: ${account.code}`,
-        );
+        throw new BadRequestException(`Ledger account is not active: ${account.code}`);
       }
     }
 
@@ -136,23 +121,15 @@ export class PostingEngine {
   /**
    * Post a draft journal entry
    */
-  async postJournalEntry(
-    entryId: string,
-    approvedBy: string,
-  ): Promise<JournalEntryEntity> {
-    const entry = await this.journalEntryRepo.findOne(
-      { id: entryId },
-      { populate: ['lines'] },
-    );
+  async postJournalEntry(entryId: string, approvedBy: string): Promise<JournalEntryEntity> {
+    const entry = await this.journalEntryRepo.findOne({ id: entryId }, { populate: ['lines'] });
 
     if (!entry) {
       throw new BadRequestException(`Journal entry not found: ${entryId}`);
     }
 
     if (entry.status !== JournalEntryStatus.DRAFT) {
-      throw new BadRequestException(
-        `Journal entry is not in draft status: ${entry.status}`,
-      );
+      throw new BadRequestException(`Journal entry is not in draft status: ${entry.status}`);
     }
 
     entry.status = JournalEntryStatus.POSTED;
@@ -167,10 +144,7 @@ export class PostingEngine {
   /**
    * Reverse a posted journal entry
    */
-  async reverseJournalEntry(
-    entryId: string,
-    reversedBy: string,
-  ): Promise<JournalEntryEntity> {
+  async reverseJournalEntry(entryId: string, reversedBy: string): Promise<JournalEntryEntity> {
     const originalEntry = await this.journalEntryRepo.findOne(
       { id: entryId },
       { populate: ['lines'] },
@@ -181,9 +155,7 @@ export class PostingEngine {
     }
 
     if (originalEntry.status !== JournalEntryStatus.POSTED) {
-      throw new BadRequestException(
-        `Journal entry is not posted: ${originalEntry.status}`,
-      );
+      throw new BadRequestException(`Journal entry is not posted: ${originalEntry.status}`);
     }
 
     // Create reversal entry
@@ -224,10 +196,7 @@ export class PostingEngine {
 
     let sequence = 1;
     if (lastEntry) {
-      const lastSeq = parseInt(
-        lastEntry.entry_no.substring(prefix.length + 1),
-        10,
-      );
+      const lastSeq = parseInt(lastEntry.entry_no.substring(prefix.length + 1), 10);
       if (!isNaN(lastSeq)) {
         sequence = lastSeq + 1;
       }
@@ -236,4 +205,3 @@ export class PostingEngine {
     return `${prefix}-${String(sequence).padStart(6, '0')}`;
   }
 }
-

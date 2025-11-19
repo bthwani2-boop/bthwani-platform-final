@@ -34,18 +34,12 @@ export class FieldAuthService {
     };
   }
 
-  async verifyOtp(
-    verifyDto: VerifyOtpDto,
-    idempotencyKey?: string,
-  ): Promise<unknown> {
+  async verifyOtp(verifyDto: VerifyOtpDto, idempotencyKey?: string): Promise<unknown> {
     this.logger.log('Field agent OTP verification', {
       identifier: verifyDto.identifier,
     });
 
-    const authResult = await this.identityAdapter.verifyOtp(
-      verifyDto.identifier,
-      verifyDto.otp,
-    );
+    const authResult = await this.identityAdapter.verifyOtp(verifyDto.identifier, verifyDto.otp);
 
     if (!authResult.authenticated) {
       throw new UnauthorizedException({
@@ -57,13 +51,9 @@ export class FieldAuthService {
       });
     }
 
-    const profile = await this.identityAdapter.getAgentProfile(
-      authResult.agent_id,
-    );
+    const profile = await this.identityAdapter.getAgentProfile(authResult.agent_id);
 
-    const zones = await this.taskEngineAdapter.getAssignedZones(
-      authResult.agent_id,
-    );
+    const zones = await this.taskEngineAdapter.getAssignedZones(authResult.agent_id);
 
     await this.auditLogger.log({
       entityType: 'agent',
@@ -103,10 +93,7 @@ export class FieldAuthService {
     return this.taskEngineAdapter.getAssignedZones(agentId);
   }
 
-  async completeTutorial(
-    agentId: string,
-    idempotencyKey?: string,
-  ): Promise<unknown> {
+  async completeTutorial(agentId: string, idempotencyKey?: string): Promise<unknown> {
     this.logger.log('Tutorial completion', { agentId });
 
     await this.identityAdapter.markTutorialComplete(agentId, idempotencyKey);
@@ -124,4 +111,3 @@ export class FieldAuthService {
     };
   }
 }
-

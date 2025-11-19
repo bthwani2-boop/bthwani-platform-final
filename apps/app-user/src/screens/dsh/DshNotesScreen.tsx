@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,16 +9,16 @@ import {
   Modal,
   Alert,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {DshOrderNote} from '../../types/dsh';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { DshOrderNote } from '../../types/dsh';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const DshNotesScreen: React.FC = () => {
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {notes, notesLoading, fetchNotes, createNote} = useDshStore();
+  const { orderId } = route.params as { orderId: string };
+  const { notes, notesLoading, fetchNotes, createNote } = useDshStore();
   const [modalVisible, setModalVisible] = useState(false);
   const [noteText, setNoteText] = useState('');
 
@@ -53,7 +53,7 @@ export const DshNotesScreen: React.FC = () => {
     });
   };
 
-  const renderNoteItem = ({item}: {item: DshOrderNote}) => (
+  const renderNoteItem = ({ item }: { item: DshOrderNote }) => (
     <View style={styles.noteCard}>
       <Text style={styles.noteText}>{item.note}</Text>
       <Text style={styles.noteDate}>{formatDateTime(item.createdAt)}</Text>
@@ -74,10 +74,7 @@ export const DshNotesScreen: React.FC = () => {
           notes.length === 0 ? styles.emptyContainer : styles.listContainer
         }
         ListEmptyComponent={
-          <EmptyState
-            title="لا توجد ملاحظات"
-            message="أضف ملاحظة للطلب"
-          />
+          <EmptyState title="لا توجد ملاحظات" message="أضف ملاحظة للطلب" />
         }
       />
 
@@ -145,7 +142,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 2,
@@ -173,7 +170,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 4},
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
     elevation: 5,
@@ -240,4 +237,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

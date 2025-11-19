@@ -27,4 +27,3 @@ export class LedgerAccountRepository extends EntityRepository<LedgerAccountEntit
     return this.find({ is_postable: true, is_active: true });
   }
 }
-

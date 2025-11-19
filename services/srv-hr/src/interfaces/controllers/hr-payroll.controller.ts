@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Post,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { PayrollEngine } from '../../application/services/payroll-engine.service';
 import { PayrollFinIntegrationService } from '../../application/services/payroll-fin-integration.service';
@@ -79,4 +72,3 @@ export class HrPayrollController {
     return payrollRun;
   }
 }
-

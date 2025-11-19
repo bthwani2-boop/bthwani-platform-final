@@ -17,9 +17,12 @@ export class ListTripsDto {
   @Type(() => Number)
   limit?: number = 20;
 
-  @ApiProperty({ description: 'Filter by trip status', required: false, enum: ['PENDING', 'ASSIGNED', 'ARRIVED', 'STARTED', 'COMPLETED', 'CANCELLED', 'SOS'] })
+  @ApiProperty({
+    description: 'Filter by trip status',
+    required: false,
+    enum: ['PENDING', 'ASSIGNED', 'ARRIVED', 'STARTED', 'COMPLETED', 'CANCELLED', 'SOS'],
+  })
   @IsOptional()
   @IsString()
   status?: string;
 }
-

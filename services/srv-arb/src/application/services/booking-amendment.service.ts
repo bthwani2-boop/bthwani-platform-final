@@ -151,7 +151,9 @@ export class BookingAmendmentService {
       amendment.schedule_change = {
         new_slot: createDto.schedule_change.new_slot,
         ...(booking.slot !== undefined && { old_slot: booking.slot }),
-        ...(createDto.schedule_change.reason !== undefined && { reason: createDto.schedule_change.reason }),
+        ...(createDto.schedule_change.reason !== undefined && {
+          reason: createDto.schedule_change.reason,
+        }),
       };
     }
 
@@ -483,4 +485,3 @@ export class BookingAmendmentService {
     return this.amendmentRepository.findByBooking(bookingId, options);
   }
 }
-

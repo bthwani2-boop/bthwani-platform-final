@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,16 +8,16 @@ import {
   TextInput,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useArbStore} from '../../store/arbStore';
-import {ArbOffer} from '../../types/arb';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useArbStore } from '../../store/arbStore';
+import { ArbOffer } from '../../types/arb';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const ArbOffersScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {offers, offersLoading, offersError, fetchOffers} = useArbStore();
+  const { offers, offersLoading, offersError, fetchOffers } = useArbStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
 
@@ -27,19 +27,19 @@ export const ArbOffersScreen: React.FC = () => {
 
   const handleRefresh = async () => {
     setRefreshing(true);
-    await fetchOffers({search: searchQuery});
+    await fetchOffers({ search: searchQuery });
     setRefreshing(false);
   };
 
   const handleSearch = () => {
-    fetchOffers({search: searchQuery});
+    fetchOffers({ search: searchQuery });
   };
 
   const handleOfferPress = (offer: ArbOffer) => {
-    navigation.navigate('ArbBookingDetails', {bookingId: ''}); // TODO: Navigate to offer details
+    navigation.navigate('ArbBookingDetails', { bookingId: '' }); // TODO: Navigate to offer details
   };
 
-  const renderOffer = ({item}: {item: ArbOffer}) => (
+  const renderOffer = ({ item }: { item: ArbOffer }) => (
     <TouchableOpacity
       style={styles.offerCard}
       onPress={() => handleOfferPress(item)}>
@@ -84,10 +84,7 @@ export const ArbOffersScreen: React.FC = () => {
       </View>
 
       {offers.length === 0 ? (
-        <EmptyState
-          title="لا توجد عروض"
-          message="لا توجد عروض متاحة حالياً"
-        />
+        <EmptyState title="لا توجد عروض" message="لا توجد عروض متاحة حالياً" />
       ) : (
         <FlatList
           data={offers}
@@ -132,7 +129,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -168,4 +165,3 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
-

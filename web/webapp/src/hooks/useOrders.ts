@@ -6,11 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getOrders, getOrder } from '../services/dshService';
 import type { Order } from '../types';
 
-export function useOrders(params?: {
-  page?: number;
-  limit?: number;
-  status?: string;
-}) {
+export function useOrders(params?: { page?: number; limit?: number; status?: string }) {
   return useQuery({
     queryKey: ['orders', params],
     queryFn: () => getOrders(params),
@@ -26,4 +22,3 @@ export function useOrder(orderId: string) {
     staleTime: 30000,
   });
 }
-

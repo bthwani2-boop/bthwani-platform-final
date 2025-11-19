@@ -51,7 +51,8 @@ async function runWave() {
   let overallPass = true;
 
   // Step A: Build & Static Checks
-  overallPass = runStep('Build & Static Checks', 'node scripts/kwd/kwd-build-check.js') && overallPass;
+  overallPass =
+    runStep('Build & Static Checks', 'node scripts/kwd/kwd-build-check.js') && overallPass;
 
   // Step B: Unit Tests
   overallPass = runStep('Unit Tests', 'node scripts/kwd/kwd-unit-tests.js') && overallPass;
@@ -67,21 +68,30 @@ async function runWave() {
   console.log('📦 DB Migrations (Dry Run)');
   console.log('='.repeat(60) + '\n');
   console.log('⚠️  Skipping (requires database setup)');
-  results.steps['DB Migrations'] = { status: 'skipped', reason: 'Database not available in current environment' };
+  results.steps['DB Migrations'] = {
+    status: 'skipped',
+    reason: 'Database not available in current environment',
+  };
 
   // Step F: Container Build & Security
   console.log('\n' + '='.repeat(60));
   console.log('📦 Container Build & Security');
   console.log('='.repeat(60) + '\n');
   console.log('⚠️  Skipping (requires Docker)');
-  results.steps['Container Build'] = { status: 'skipped', reason: 'Docker not available in current environment' };
+  results.steps['Container Build'] = {
+    status: 'skipped',
+    reason: 'Docker not available in current environment',
+  };
 
   // Step G: Runtime Smoke Tests
   console.log('\n' + '='.repeat(60));
   console.log('📦 Runtime Smoke Tests');
   console.log('='.repeat(60) + '\n');
   console.log('⚠️  Skipping (requires running service)');
-  results.steps['Runtime Smoke'] = { status: 'skipped', reason: 'Service not running in current environment' };
+  results.steps['Runtime Smoke'] = {
+    status: 'skipped',
+    reason: 'Service not running in current environment',
+  };
 
   // Generate Final Reports
   console.log('\n' + '='.repeat(60));
@@ -174,7 +184,10 @@ This PR introduces the complete KWD (KoWADER) service implementation with:
 ## Quality Checks
 
 ${Object.entries(results.steps)
-  .map(([name, data]) => `- ${data.status === 'pass' ? '✅' : data.status === 'fail' ? '❌' : '⚠️'} ${name}`)
+  .map(
+    ([name, data]) =>
+      `- ${data.status === 'pass' ? '✅' : data.status === 'fail' ? '❌' : '⚠️'} ${name}`,
+  )
   .join('\n')}
 
 ## Recommendation
@@ -281,4 +294,3 @@ runWave().catch((error) => {
   console.error('💥 WAVE Runner Error:', error);
   process.exit(1);
 });
-

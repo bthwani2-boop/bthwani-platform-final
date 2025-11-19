@@ -31,7 +31,7 @@ export default function Card({
         variantStyles[variant],
         hover && 'hover:shadow-medium hover:-translate-y-1',
         onClick && 'cursor-pointer',
-        className
+        className,
       )}
       onClick={onClick}
     >

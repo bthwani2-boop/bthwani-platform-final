@@ -97,4 +97,3 @@ export class BannerEntity {
   @Property({ type: 'varchar', length: 255, nullable: true })
   updated_by?: string;
 }
-

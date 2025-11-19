@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,13 +7,13 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {amnService} from '../../services/amn/amnService';
-import {Trip} from '../../types/amn';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { amnService } from '../../services/amn/amnService';
+import { Trip } from '../../types/amn';
 
 export const TripsListScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
   const [trips, setTrips] = useState<Trip[]>([]);
@@ -34,10 +34,11 @@ export const TripsListScreen: React.FC = () => {
     }
   };
 
-  const renderTrip = ({item}: {item: Trip}) => (
+  const renderTrip = ({ item }: { item: Trip }) => (
     <TouchableOpacity
       style={styles.tripCard}
-      onPress={() => navigation.navigate('TripDetails', {tripId: item.id})}>
+      onPress={() => navigation.navigate('TripDetails', { tripId: item.id })}
+    >
       <Text style={styles.tripNumber}>{item.tripNumber}</Text>
       <Text style={styles.tripStatus}>{item.status}</Text>
       <Text style={styles.tripFare}>
@@ -59,7 +60,7 @@ export const TripsListScreen: React.FC = () => {
       <FlatList
         data={trips}
         renderItem={renderTrip}
-        keyExtractor={item => item.id}
+        keyExtractor={(item) => item.id}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>لا توجد رحلات</Text>
@@ -116,4 +117,3 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
-

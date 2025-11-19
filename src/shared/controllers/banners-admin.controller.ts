@@ -14,7 +14,12 @@ import {
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { BannerService } from '../services/banner.service';
 import { BannerRepository } from '../repositories/banner.repository';
-import { BannerEntity, BannerType, BannerActionType, BannerStatus } from '../entities/banner.entity';
+import {
+  BannerEntity,
+  BannerType,
+  BannerActionType,
+  BannerStatus,
+} from '../entities/banner.entity';
 import { JwtAuthGuard } from '../../core/guards/jwt-auth.guard';
 import { RbacGuard, Roles } from '../../core/guards/rbac.guard';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
@@ -156,7 +161,8 @@ export class BannersAdminController {
     if (updateDto.tags !== undefined) banner.tags = updateDto.tags;
     if (updateDto.available_regions !== undefined)
       banner.available_regions = updateDto.available_regions;
-    if (updateDto.available_cities !== undefined) banner.available_cities = updateDto.available_cities;
+    if (updateDto.available_cities !== undefined)
+      banner.available_cities = updateDto.available_cities;
     if (updateDto.start_date !== undefined) banner.start_date = updateDto.start_date;
     if (updateDto.end_date !== undefined) banner.end_date = updateDto.end_date;
     if (updateDto.status !== undefined) banner.status = updateDto.status;
@@ -175,4 +181,3 @@ export class BannersAdminController {
     await this.bannerRepository.delete(id);
   }
 }
-

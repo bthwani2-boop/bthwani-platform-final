@@ -14,7 +14,11 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { SndMetricsCollectorService } from '../services/metrics-collector.service';
-import { SndProviderService, CreateProviderDto, UpdateProviderDto } from '../services/provider.service';
+import {
+  SndProviderService,
+  CreateProviderDto,
+  UpdateProviderDto,
+} from '../services/provider.service';
 import { SndRequestCommandService } from '../services/request-command.service';
 import { UpdateConfigDto } from '../dto/admin/update-config.dto';
 import { UpdatePricingProfileDto } from '../dto/admin/update-pricing-profile.dto';
@@ -90,7 +94,8 @@ export class SndAdminController {
   @ApiOperation({ summary: 'List all providers' })
   @ApiResponse({ status: 200, description: 'Providers listed' })
   async listProviders(
-    @Query() query?: {
+    @Query()
+    query?: {
       isActive?: boolean;
       isVerified?: boolean;
       categoryId?: string;

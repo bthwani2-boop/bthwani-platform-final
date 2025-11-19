@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,10 @@ import {
   Alert,
   RefreshControl,
 } from 'react-native';
-import {useWltStore} from '../../store/wltStore';
-import {PaymentMethod} from '../../types/wlt';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useWltStore } from '../../store/wltStore';
+import { PaymentMethod } from '../../types/wlt';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const WltPaymentMethodsScreen: React.FC = () => {
   const {
@@ -43,25 +43,21 @@ export const WltPaymentMethodsScreen: React.FC = () => {
   };
 
   const handleRemove = (method: PaymentMethod) => {
-    Alert.alert(
-      'حذف طريقة الدفع',
-      `هل تريد حذف ${method.nameAr}؟`,
-      [
-        {text: 'إلغاء', style: 'cancel'},
-        {
-          text: 'حذف',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await removePaymentMethod(method.id);
-              Alert.alert('نجح', 'تم حذف طريقة الدفع');
-            } catch (error: any) {
-              Alert.alert('خطأ', error.message || 'فشل حذف طريقة الدفع');
-            }
-          },
+    Alert.alert('حذف طريقة الدفع', `هل تريد حذف ${method.nameAr}؟`, [
+      { text: 'إلغاء', style: 'cancel' },
+      {
+        text: 'حذف',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await removePaymentMethod(method.id);
+            Alert.alert('نجح', 'تم حذف طريقة الدفع');
+          } catch (error: any) {
+            Alert.alert('خطأ', error.message || 'فشل حذف طريقة الدفع');
+          }
         },
-      ],
-    );
+      },
+    ]);
   };
 
   const getMethodIcon = (type: string): string => {
@@ -77,7 +73,7 @@ export const WltPaymentMethodsScreen: React.FC = () => {
     }
   };
 
-  const renderMethod = ({item}: {item: PaymentMethod}) => (
+  const renderMethod = ({ item }: { item: PaymentMethod }) => (
     <View style={styles.methodCard}>
       <View style={styles.methodInfo}>
         <Text style={styles.methodIcon}>{getMethodIcon(item.type)}</Text>
@@ -86,9 +82,7 @@ export const WltPaymentMethodsScreen: React.FC = () => {
           {item.last4 && (
             <Text style={styles.methodLast4}>**** {item.last4}</Text>
           )}
-          {item.brand && (
-            <Text style={styles.methodBrand}>{item.brand}</Text>
-          )}
+          {item.brand && <Text style={styles.methodBrand}>{item.brand}</Text>}
         </View>
       </View>
       <View style={styles.methodActions}>
@@ -120,10 +114,7 @@ export const WltPaymentMethodsScreen: React.FC = () => {
   if (paymentMethods.length === 0) {
     return (
       <View style={styles.container}>
-        <EmptyState
-          title="لا توجد طرق دفع"
-          message="أضف طريقة دفع للبدء"
-        />
+        <EmptyState title="لا توجد طرق دفع" message="أضف طريقة دفع للبدء" />
       </View>
     );
   }
@@ -160,7 +151,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -227,4 +218,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

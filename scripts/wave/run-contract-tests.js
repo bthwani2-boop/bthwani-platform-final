@@ -15,7 +15,7 @@ const prismArgs = [
   '--port',
   '4010',
   '--dynamic',
-  '--cors'
+  '--cors',
 ];
 
 const isWindows = process.platform === 'win32';
@@ -29,7 +29,7 @@ const schemathesisBinary = (() => {
       'Python',
       'Python314',
       'Scripts',
-      'schemathesis.exe'
+      'schemathesis.exe',
     );
     if (fs.existsSync(candidate)) {
       return candidate;
@@ -72,8 +72,9 @@ async function runSchemathesis() {
   return new Promise((resolve) => {
     // Generate a test JWT token for contract tests
     // This is a simple token that Prism will accept (it doesn't validate signatures)
-    const testToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LXVzZXIiLCJyb2xlcyI6WyJ1c2VyIl0sImV4cCI6OTk5OTk5OTk5OX0.test-signature';
-    
+    const testToken =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LXVzZXIiLCJyb2xlcyI6WyJ1c2VyIl0sImV4cCI6OTk5OTk5OTk5OX0.test-signature';
+
     const args = [
       'run',
       'oas/master/Master_OpenAPI.yaml',
@@ -92,13 +93,13 @@ async function runSchemathesis() {
       '--header',
       'Idempotency-Key: test-idempotency-key-contract-tests',
       '--auth',
-      `Bearer ${testToken}`
+      `Bearer ${testToken}`,
     ];
     const childEnv = { ...process.env, PYTHONIOENCODING: 'utf-8', FORCE_COLOR: '0' };
     const child = spawn(schemathesisBinary, args, {
       stdio: 'inherit',
       shell: isWindows,
-      env: childEnv
+      env: childEnv,
     });
     child.on('close', (code) => resolve(code));
   });
@@ -119,4 +120,3 @@ async function runSchemathesis() {
     process.exit(1);
   }
 })();
-

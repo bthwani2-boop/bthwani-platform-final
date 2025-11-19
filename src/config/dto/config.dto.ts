@@ -59,4 +59,3 @@ export class UpdateConfigDto {
   @IsOptional()
   updatedBy?: string;
 }
-

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,14 +9,14 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useKnzStore} from '../../store/knzStore';
-import {CreateListingRequest} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useNavigation } from '@react-navigation/native';
+import { useKnzStore } from '../../store/knzStore';
+import { CreateListingRequest } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const KnzCreateListingScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {createListing, fetchCategories, categories, categoriesLoading} =
+  const { createListing, fetchCategories, categories, categoriesLoading } =
     useKnzStore();
   const [submitting, setSubmitting] = useState(false);
 
@@ -80,7 +80,7 @@ export const KnzCreateListingScreen: React.FC = () => {
           placeholder="أدخل عنوان القائمة"
           placeholderTextColor="#999"
           value={formData.titleAr}
-          onChangeText={text => setFormData({...formData, titleAr: text})}
+          onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
         />
 
@@ -91,7 +91,7 @@ export const KnzCreateListingScreen: React.FC = () => {
           placeholderTextColor="#999"
           value={formData.descriptionAr}
           onChangeText={text =>
-            setFormData({...formData, descriptionAr: text})
+            setFormData({ ...formData, descriptionAr: text })
           }
           multiline
           numberOfLines={6}
@@ -107,7 +107,7 @@ export const KnzCreateListingScreen: React.FC = () => {
           value={formData.price > 0 ? formData.price.toString() : ''}
           onChangeText={text => {
             const price = parseFloat(text) || 0;
-            setFormData({...formData, price});
+            setFormData({ ...formData, price });
           }}
           keyboardType="decimal-pad"
           textAlign="right"
@@ -127,7 +127,7 @@ export const KnzCreateListingScreen: React.FC = () => {
                     styles.categoryChipSelected,
                 ]}
                 onPress={() =>
-                  setFormData({...formData, categoryId: category.id})
+                  setFormData({ ...formData, categoryId: category.id })
                 }>
                 <Text
                   style={[
@@ -152,7 +152,7 @@ export const KnzCreateListingScreen: React.FC = () => {
                 formData.condition === condition &&
                   styles.conditionButtonSelected,
               ]}
-              onPress={() => setFormData({...formData, condition})}>
+              onPress={() => setFormData({ ...formData, condition })}>
               <Text
                 style={[
                   styles.conditionButtonText,
@@ -162,8 +162,8 @@ export const KnzCreateListingScreen: React.FC = () => {
                 {condition === 'new'
                   ? 'جديد'
                   : condition === 'used'
-                  ? 'مستعمل'
-                  : 'مجدّد'}
+                    ? 'مستعمل'
+                    : 'مجدّد'}
               </Text>
             </TouchableOpacity>
           ))}
@@ -172,7 +172,10 @@ export const KnzCreateListingScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -295,4 +298,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

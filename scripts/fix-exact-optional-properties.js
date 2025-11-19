@@ -2,10 +2,10 @@
 
 /**
  * Script to help fix exactOptionalPropertyTypes errors
- * 
+ *
  * This script identifies common patterns of exactOptionalPropertyTypes errors
  * and provides guidance on how to fix them.
- * 
+ *
  * Usage:
  *   node scripts/fix-exact-optional-properties.js
  */
@@ -23,7 +23,7 @@ try {
     maxBuffer: 10 * 1024 * 1024, // 10MB
   });
 
-  const errors = output.split('\n').filter(line => line.includes('error TS'));
+  const errors = output.split('\n').filter((line) => line.includes('error TS'));
 
   // Categorize errors
   const categories = {
@@ -34,14 +34,22 @@ try {
     other: [],
   };
 
-  errors.forEach(error => {
-    if (error.includes('exactOptionalPropertyTypes') || error.includes('TS2379') || error.includes('TS2375')) {
+  errors.forEach((error) => {
+    if (
+      error.includes('exactOptionalPropertyTypes') ||
+      error.includes('TS2379') ||
+      error.includes('TS2375')
+    ) {
       categories.exactOptional.push(error);
     } else if (error.includes('TS1016') || error.includes('required parameter cannot follow')) {
       categories.parameterOrder.push(error);
     } else if (error.includes('TS2307') || error.includes('Cannot find module')) {
       categories.moduleNotFound.push(error);
-    } else if (error.includes('TS2322') || error.includes('TS2345') || error.includes('not assignable')) {
+    } else if (
+      error.includes('TS2322') ||
+      error.includes('TS2345') ||
+      error.includes('not assignable')
+    ) {
       categories.typeMismatch.push(error);
     } else {
       categories.other.push(error);
@@ -69,7 +77,7 @@ try {
   report += `Total Errors: ${errors.length}\n\n`;
 
   report += '## exactOptionalPropertyTypes Errors\n\n';
-  categories.exactOptional.slice(0, 50).forEach(err => {
+  categories.exactOptional.slice(0, 50).forEach((err) => {
     report += `${err}\n`;
   });
   if (categories.exactOptional.length > 50) {
@@ -77,12 +85,12 @@ try {
   }
 
   report += '\n## Parameter Ordering Errors\n\n';
-  categories.parameterOrder.forEach(err => {
+  categories.parameterOrder.forEach((err) => {
     report += `${err}\n`;
   });
 
   report += '\n## Module Not Found Errors\n\n';
-  categories.moduleNotFound.slice(0, 50).forEach(err => {
+  categories.moduleNotFound.slice(0, 50).forEach((err) => {
     report += `${err}\n`;
   });
   if (categories.moduleNotFound.length > 50) {
@@ -107,9 +115,7 @@ try {
   console.log('   - Check import paths');
   console.log('   - Verify files exist');
   console.log('   - Check tsconfig.json paths configuration\n');
-
 } catch (error) {
   console.error('❌ Error running TypeScript compiler:', error.message);
   process.exit(1);
 }
-

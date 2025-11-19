@@ -4,4 +4,3 @@
  */
 export * from './dsh.types';
 export * from './incentives.types';
-

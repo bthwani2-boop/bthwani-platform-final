@@ -9,7 +9,8 @@ const https = require('https');
 const { URL } = require('url');
 
 const args = process.argv.slice(2);
-const baseUrl = args.find((arg) => arg.startsWith('--base'))?.split('=')[1] || 'http://127.0.0.1:4320';
+const baseUrl =
+  args.find((arg) => arg.startsWith('--base'))?.split('=')[1] || 'http://127.0.0.1:4320';
 const endpointsArg = args.find((arg) => arg.startsWith('--endpoints'));
 const endpoints = endpointsArg
   ? endpointsArg
@@ -147,4 +148,3 @@ run().catch((error) => {
   console.error('❌ Error:', error);
   process.exit(1);
 });
-

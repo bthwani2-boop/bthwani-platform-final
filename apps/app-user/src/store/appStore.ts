@@ -1,5 +1,5 @@
-import {create} from 'zustand';
-import {Service, ServiceCode} from '../types';
+import { create } from 'zustand';
+import { Service, ServiceCode } from '../types';
 
 interface AppState {
   services: Service[];
@@ -72,11 +72,11 @@ export const useAppStore = create<AppState>((set, get) => ({
   selectedService: null,
 
   setServices: (services: Service[]) => {
-    set({services});
+    set({ services });
   },
 
   setSelectedService: (service: ServiceCode | null) => {
-    set({selectedService: service});
+    set({ selectedService: service });
   },
 
   isServiceEnabled: (code: ServiceCode) => {
@@ -84,4 +84,3 @@ export const useAppStore = create<AppState>((set, get) => ({
     return service?.enabled || false;
   },
 }));
-

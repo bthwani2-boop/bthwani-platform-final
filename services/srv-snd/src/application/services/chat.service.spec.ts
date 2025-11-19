@@ -1,17 +1,14 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {SndChatService} from './chat.service';
-import {SndChatMessageRepository} from '../repositories/chat-message.repository';
-import {SndRequestRepository} from '../repositories/request.repository';
-import {SndNotificationAdapter} from '../adapters/notification.adapter';
-import {LoggerService} from '@core/services/logger.service';
-import {
-  SndChatMessageEntity,
-  SndChatMessageDirection,
-} from '../entities/chat-message.entity';
-import {SndRequestEntity, SndRequestType, SndRequestStatus} from '../entities/request.entity';
-import {CreateChatMessageDto} from '../dto/chat/create-message.dto';
-import {ListChatMessagesDto} from '../dto/chat/list-messages.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { SndChatService } from './chat.service';
+import { SndChatMessageRepository } from '../repositories/chat-message.repository';
+import { SndRequestRepository } from '../repositories/request.repository';
+import { SndNotificationAdapter } from '../adapters/notification.adapter';
+import { LoggerService } from '@core/services/logger.service';
+import { SndChatMessageEntity, SndChatMessageDirection } from '../entities/chat-message.entity';
+import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../entities/request.entity';
+import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
+import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
 
 describe('SndChatService', () => {
   let service: SndChatService;
@@ -96,7 +93,7 @@ describe('SndChatService', () => {
       });
       chatMessageRepository.findByParticipants.mockResolvedValue([mockMessage]);
 
-      const query: ListChatMessagesDto = {limit: 50};
+      const query: ListChatMessagesDto = { limit: 50 };
       const result = await service.getMessages('request-1', 'requester-1', query);
 
       expect(result.items).toBeDefined();
@@ -106,19 +103,19 @@ describe('SndChatService', () => {
     it('should throw NotFoundException when request not found', async () => {
       requestRepository.findOne.mockResolvedValue(null);
 
-      const query: ListChatMessagesDto = {limit: 50};
-      await expect(
-        service.getMessages('request-1', 'requester-1', query),
-      ).rejects.toThrow(NotFoundException);
+      const query: ListChatMessagesDto = { limit: 50 };
+      await expect(service.getMessages('request-1', 'requester-1', query)).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('should throw BadRequestException when user is not authorized', async () => {
       requestRepository.findOne.mockResolvedValue(mockRequest);
 
-      const query: ListChatMessagesDto = {limit: 50};
-      await expect(
-        service.getMessages('request-1', 'other-user', query),
-      ).rejects.toThrow(BadRequestException);
+      const query: ListChatMessagesDto = { limit: 50 };
+      await expect(service.getMessages('request-1', 'other-user', query)).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 
@@ -171,4 +168,3 @@ describe('SndChatService', () => {
     });
   });
 });
-

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -6,13 +6,13 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import {useRoute, useNavigation} from '@react-navigation/native';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const NotificationDetailsScreen: React.FC = () => {
   const route = useRoute();
   const navigation = useNavigation();
-  const {notificationId} = route.params as {notificationId: string};
+  const { notificationId } = route.params as { notificationId: string };
   const [loading, setLoading] = useState(true);
   const [notification, setNotification] = useState<any>(null);
 
@@ -106,4 +106,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

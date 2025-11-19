@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * G-GUARDS-DUPLICATION
- * 
+ *
  * حارس حاكم لكشف الحراس المكررة أو المتداخلة
  */
 
@@ -29,40 +29,40 @@ interface GuardInventory {
  */
 function readGuardsInventory(): GuardInventory[] {
   const inventoryPath = path.join(process.cwd(), 'guards', 'GUARDS_INVENTORY.csv');
-  
+
   if (!fs.existsSync(inventoryPath)) {
     return [];
   }
 
   try {
     const content = fs.readFileSync(inventoryPath, 'utf-8');
-    const lines = content.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
-    const headers = lines[0]?.split(',').map(h => h.trim()) || [];
-    
+    const lines = content.split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#'));
+    const headers = lines[0]?.split(',').map((h) => h.trim()) || [];
+
     if (headers.length === 0) {
       return [];
     }
-    
+
     const guards: GuardInventory[] = [];
-    
+
     for (let i = 1; i < lines.length; i++) {
       const line = lines[i];
       if (!line) continue;
-      
+
       const values = line.split(',');
       const guard: Partial<GuardInventory> = {};
-      
+
       headers.forEach((header, index) => {
         const key = header.trim() as keyof GuardInventory;
         const value = values[index];
         guard[key] = (value?.trim() ?? '') as string;
       });
-      
+
       if (guard.guard_id && guard.guard_id.length > 0) {
         guards.push(guard as GuardInventory);
       }
     }
-    
+
     return guards;
   } catch (error) {
     console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
@@ -76,10 +76,10 @@ function readGuardsInventory(): GuardInventory[] {
 function analyzeDescriptionOverlap(desc1: string, desc2: string): number {
   const words1 = desc1.toLowerCase().split(/\s+/);
   const words2 = desc2.toLowerCase().split(/\s+/);
-  
-  const commonWords = words1.filter(word => words2.includes(word));
+
+  const commonWords = words1.filter((word) => words2.includes(word));
   const totalWords = new Set([...words1, ...words2]).size;
-  
+
   return commonWords.length / totalWords;
 }
 
@@ -90,11 +90,11 @@ function analyzeScopeOverlap(scope1: string, scope2: string): boolean {
   if (scope1 === 'all' || scope2 === 'all') {
     return true;
   }
-  
-  const scopes1 = scope1.split(',').map(s => s.trim());
-  const scopes2 = scope2.split(',').map(s => s.trim());
-  
-  return scopes1.some(s => scopes2.includes(s));
+
+  const scopes1 = scope1.split(',').map((s) => s.trim());
+  const scopes2 = scope2.split(',').map((s) => s.trim());
+
+  return scopes1.some((s) => scopes2.includes(s));
 }
 
 /**
@@ -105,7 +105,7 @@ export async function runGuardsDuplicationGuard(): Promise<GuardResult> {
   const issues: GuardIssue[] = [];
 
   const inventory = readGuardsInventory();
-  const activeGuards = inventory.filter(g => g.status === 'active');
+  const activeGuards = inventory.filter((g) => g.status === 'active');
 
   // 1. كشف الحراس بنفس الاسم أو وصف مشابه جداً
   for (let i = 0; i < activeGuards.length; i++) {
@@ -114,7 +114,10 @@ export async function runGuardsDuplicationGuard(): Promise<GuardResult> {
       const guard2 = activeGuards[j];
 
       // نفس الاسم
-      if (guard1.name.toLowerCase() === guard2.name.toLowerCase() && guard1.guard_id !== guard2.guard_id) {
+      if (
+        guard1.name.toLowerCase() === guard2.name.toLowerCase() &&
+        guard1.guard_id !== guard2.guard_id
+      ) {
         issues.push({
           guard_id: 'G-GUARDS-DUPLICATION',
           severity: 'error_manual_dec' as GuardSeverity,
@@ -161,9 +164,11 @@ export async function runGuardsDuplicationGuard(): Promise<GuardResult> {
   }
 
   // 2. كشف الحراس المعطلة التي لها بديل نشط
-  const disabledGuards = inventory.filter(g => g.status === 'disabled' || g.status === 'deprecated');
+  const disabledGuards = inventory.filter(
+    (g) => g.status === 'disabled' || g.status === 'deprecated',
+  );
   for (const disabledGuard of disabledGuards) {
-    const similarActive = activeGuards.find(active => {
+    const similarActive = activeGuards.find((active) => {
       const overlap = analyzeDescriptionOverlap(disabledGuard.description, active.description);
       return overlap > 0.7 && analyzeScopeOverlap(disabledGuard.scope, active.scope);
     });
@@ -180,8 +185,8 @@ export async function runGuardsDuplicationGuard(): Promise<GuardResult> {
           type: 'replace_in_file',
           file: 'guards/GUARDS_INVENTORY.csv',
           old_string: `${disabledGuard.guard_id},${disabledGuard.name},${disabledGuard.category},${disabledGuard.priority},${disabledGuard.status}`,
-          new_string: `# ${disabledGuard.guard_id},${disabledGuard.name},${disabledGuard.category},${disabledGuard.priority},removed`
-        }
+          new_string: `# ${disabledGuard.guard_id},${disabledGuard.name},${disabledGuard.category},${disabledGuard.priority},removed`,
+        },
       });
     }
   }
@@ -191,10 +196,10 @@ export async function runGuardsDuplicationGuard(): Promise<GuardResult> {
 
   const summary = {
     total: issues.length,
-    errors: issues.filter(i => i.severity.startsWith('error')).length,
-    warnings: issues.filter(i => i.severity === 'warning').length,
-    auto_fixable: issues.filter(i => i.severity === 'error_auto_fixable').length,
-    manual_dec: issues.filter(i => i.severity === 'error_manual_dec').length,
+    errors: issues.filter((i) => i.severity.startsWith('error')).length,
+    warnings: issues.filter((i) => i.severity === 'warning').length,
+    auto_fixable: issues.filter((i) => i.severity === 'error_auto_fixable').length,
+    manual_dec: issues.filter((i) => i.severity === 'error_manual_dec').length,
   };
 
   return {
@@ -208,13 +213,12 @@ export async function runGuardsDuplicationGuard(): Promise<GuardResult> {
 
 if (require.main === module) {
   runGuardsDuplicationGuard()
-    .then(result => {
+    .then((result) => {
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.summary.errors > 0 ? 1 : 0);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error:', error);
       process.exit(1);
     });
 }
-

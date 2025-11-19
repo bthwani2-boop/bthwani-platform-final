@@ -30,4 +30,3 @@ export class Migration20250201000006_CreateWltRuntimeConfigTable extends Migrati
     this.addSql(`DROP TABLE IF EXISTS wlt_runtime_config CASCADE;`);
   }
 }
-

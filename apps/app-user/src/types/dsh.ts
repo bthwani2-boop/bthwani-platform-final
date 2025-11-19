@@ -200,4 +200,3 @@ export interface UpdateOrderRequest {
   }>;
   notes?: string;
 }
-

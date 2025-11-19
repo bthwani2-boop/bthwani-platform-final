@@ -28,7 +28,10 @@ export class ThwaniRoutingEngineService {
   }
 
   async assignCaptain(request: ThwaniRequestEntity, captainId: string): Promise<void> {
-    if (request.status !== ThwaniRequestStatus.ROUTED && request.status !== ThwaniRequestStatus.PENDING) {
+    if (
+      request.status !== ThwaniRequestStatus.ROUTED &&
+      request.status !== ThwaniRequestStatus.PENDING
+    ) {
       throw new Error(`Cannot assign captain to request in status ${request.status}`);
     }
 
@@ -41,4 +44,3 @@ export class ThwaniRoutingEngineService {
     await this.requestRepository.update(request);
   }
 }
-

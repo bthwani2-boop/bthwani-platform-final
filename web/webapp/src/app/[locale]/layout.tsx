@@ -21,7 +21,7 @@ export default async function LocaleLayout({
 }) {
   // In Next.js 16, params is a Promise and must be awaited
   const { locale } = await params;
-  
+
   // Validate locale
   if (!locales.includes(locale as any)) {
     notFound();
@@ -33,30 +33,28 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
-          <QueryProvider>
-            <ToastProvider>
-              <ErrorBoundary>
-                <div className="flex flex-col min-h-screen">
-                  <Header />
-                  <main className="flex-grow">
-                    {children}
-                  </main>
-                </div>
-              </ErrorBoundary>
-            </ToastProvider>
-          </QueryProvider>
-          {/* Analytics - Plausible */}
-          {process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL && (
-            <Script
-              defer
-              data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
-              src={process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL}
-            />
-          )}
-          {/* Service Worker Registration */}
-          {typeof window !== 'undefined' && 'serviceWorker' in navigator && (
-            <Script id="sw-register" strategy="afterInteractive">
-              {`
+      <QueryProvider>
+        <ToastProvider>
+          <ErrorBoundary>
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">{children}</main>
+            </div>
+          </ErrorBoundary>
+        </ToastProvider>
+      </QueryProvider>
+      {/* Analytics - Plausible */}
+      {process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL && (
+        <Script
+          defer
+          data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
+          src={process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL}
+        />
+      )}
+      {/* Service Worker Registration */}
+      {typeof window !== 'undefined' && 'serviceWorker' in navigator && (
+        <Script id="sw-register" strategy="afterInteractive">
+          {`
                 if ('serviceWorker' in navigator) {
                   window.addEventListener('load', () => {
                     navigator.serviceWorker.register('/sw.js')
@@ -69,8 +67,8 @@ export default async function LocaleLayout({
                   });
                 }
               `}
-            </Script>
-          )}
-        </NextIntlClientProvider>
+        </Script>
+      )}
+    </NextIntlClientProvider>
   );
 }

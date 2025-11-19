@@ -1,16 +1,16 @@
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {MainTabParamList} from '../types';
-import {DashboardNavigator} from './DashboardNavigator';
-import {PartnersNavigator} from './PartnersNavigator';
-import {TasksNavigator} from './TasksNavigator';
-import {ProfileNavigator} from './ProfileNavigator';
-import {useTranslation} from 'react-i18next';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { MainTabParamList } from '../types';
+import { DashboardNavigator } from './DashboardNavigator';
+import { PartnersNavigator } from './PartnersNavigator';
+import { TasksNavigator } from './TasksNavigator';
+import { ProfileNavigator } from './ProfileNavigator';
+import { useTranslation } from 'react-i18next';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export const MainNavigator: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Tab.Navigator
@@ -18,7 +18,8 @@ export const MainNavigator: React.FC = () => {
         headerShown: false,
         tabBarActiveTintColor: '#0066CC',
         tabBarInactiveTintColor: '#999999',
-      }}>
+      }}
+    >
       <Tab.Screen
         name="Dashboard"
         component={DashboardNavigator}
@@ -54,4 +55,3 @@ export const MainNavigator: React.FC = () => {
     </Tab.Navigator>
   );
 };
-

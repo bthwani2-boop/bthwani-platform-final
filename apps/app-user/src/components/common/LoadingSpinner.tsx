@@ -1,6 +1,6 @@
 import React from 'react';
-import {View, ActivityIndicator, StyleSheet, Text} from 'react-native';
-import {useTranslation} from 'react-i18next';
+import { View, ActivityIndicator, StyleSheet, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 interface LoadingSpinnerProps {
   message?: string;
@@ -11,7 +11,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   message,
   size = 'large',
 }) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
@@ -36,4 +36,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

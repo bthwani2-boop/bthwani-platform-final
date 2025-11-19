@@ -1,6 +1,6 @@
 /**
  * next-intl Request Configuration
- * 
+ *
  * This file is required by next-intl v3 to load translations.
  * It must be located at: src/i18n/request.ts
  */
@@ -16,16 +16,14 @@ export const defaultLocale: Locale = 'ar';
 export default getRequestConfig(async ({ locale }) => {
   // Validate and normalize locale - use default if invalid
   // Note: notFound() cannot be used in root layout, so we fallback to default
-  const normalizedLocale = locales.includes(locale as Locale) 
-    ? (locale as Locale) 
-    : defaultLocale;
+  const normalizedLocale = locales.includes(locale as Locale) ? (locale as Locale) : defaultLocale;
 
   // Load messages from webapp-specific files (required)
   // Note: Shared messages from ../../shared/i18n are loaded separately if needed
   const webappMessages = await import(`../messages/${normalizedLocale}.json`);
-  
+
   let messages = { ...webappMessages.default };
-  
+
   // Try to load shared messages (optional - may not be accessible from this path)
   try {
     // Attempt to load shared messages from project root
@@ -46,4 +44,3 @@ export default getRequestConfig(async ({ locale }) => {
     timeZone: 'Asia/Aden',
   };
 });
-

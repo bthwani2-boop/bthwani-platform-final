@@ -7,13 +7,10 @@ export default createMiddleware({
   // Used when no locale matches
   defaultLocale,
   // Always use locale prefix
-  localePrefix: 'always'
+  localePrefix: 'always',
 });
 
 export const config = {
   // Match only internationalized pathnames
-  matcher: ['/', '/(ar|en)/:path*']
+  matcher: ['/', '/(ar|en)/:path*'],
 };
-
-
-

@@ -56,4 +56,3 @@ export class Migration20250201000008_CreateDshCategoriesTable extends Migration 
     `);
   }
 }
-

@@ -64,18 +64,14 @@ describe('FieldPartnersController', () => {
         category: 'retail',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
         contacts: [],
       };
       const expected = { id: 'partner-123' };
 
       mockService.createPartnerLead.mockResolvedValue(expected);
 
-      const result = await controller.createPartnerLead(
-        dto,
-        'idempotency-key-123',
-        mockUser,
-      );
+      const result = await controller.createPartnerLead(dto, 'idempotency-key-123', mockUser);
 
       expect(result).toEqual(expected);
       expect(service.createPartnerLead).toHaveBeenCalledWith(
@@ -121,7 +117,7 @@ describe('FieldPartnersController', () => {
         name: 'Test Store',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
       };
       const expected = { id: 'store-123' };
 
@@ -151,8 +147,8 @@ describe('FieldPartnersController', () => {
           {
             name: 'Zone 1',
             polygon: [
-              { latitude: 15.3694, longitude: 44.1910 },
-              { latitude: 15.3700, longitude: 44.1920 },
+              { latitude: 15.3694, longitude: 44.191 },
+              { latitude: 15.37, longitude: 44.192 },
             ],
           },
         ],
@@ -161,12 +157,7 @@ describe('FieldPartnersController', () => {
 
       mockService.setZones.mockResolvedValue(expected);
 
-      const result = await controller.setZones(
-        'store-123',
-        dto,
-        'idempotency-key-123',
-        mockUser,
-      );
+      const result = await controller.setZones('store-123', dto, 'idempotency-key-123', mockUser);
 
       expect(result).toEqual(expected);
       expect(service.setZones).toHaveBeenCalledWith(
@@ -226,4 +217,3 @@ describe('FieldPartnersController', () => {
     });
   });
 });
-

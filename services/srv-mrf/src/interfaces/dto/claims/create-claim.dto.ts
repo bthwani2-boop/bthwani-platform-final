@@ -18,4 +18,3 @@ export class CreateClaimDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

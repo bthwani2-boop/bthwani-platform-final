@@ -4,7 +4,12 @@ import { LedgerEngine } from './ledger-engine.service';
 import { JournalEntryRepository } from '../../infrastructure/repositories/journal-entry.repository';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { JournalEntryEntity, EntryType, EntryCategory, EntryStatus } from '../../infrastructure/entities/journal-entry.entity';
+import {
+  JournalEntryEntity,
+  EntryType,
+  EntryCategory,
+  EntryStatus,
+} from '../../infrastructure/entities/journal-entry.entity';
 
 describe('LedgerEngine', () => {
   let service: LedgerEngine;
@@ -249,4 +254,3 @@ describe('LedgerEngine', () => {
     });
   });
 });
-

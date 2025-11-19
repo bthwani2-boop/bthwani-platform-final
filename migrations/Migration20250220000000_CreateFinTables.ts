@@ -123,4 +123,3 @@ export class Migration20250220000000_CreateFinTables extends Migration {
     this.addSql(`DROP TABLE IF EXISTS fin_ledger_accounts CASCADE;`);
   }
 }
-

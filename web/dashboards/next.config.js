@@ -8,7 +8,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  
+
   // TypeScript
   typescript: {
     ignoreBuildErrors: false,
@@ -97,4 +97,3 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-

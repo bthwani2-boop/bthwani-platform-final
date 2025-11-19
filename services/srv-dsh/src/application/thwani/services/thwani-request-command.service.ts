@@ -221,4 +221,3 @@ export class ThwaniRequestCommandService {
     return updated;
   }
 }
-

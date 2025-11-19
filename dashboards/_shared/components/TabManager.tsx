@@ -169,4 +169,3 @@ export const TabManager: React.FC<TabManagerProps> = ({
     </div>
   );
 };
-

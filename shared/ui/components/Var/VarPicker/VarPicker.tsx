@@ -82,9 +82,7 @@ export const VarPicker: React.FC<VarPickerProps> = ({
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{helperText}</p>
           )}
           {overrideHint && (
-            <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
-              {overrideHint}
-            </p>
+            <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">{overrideHint}</p>
           )}
         </div>
         <div className="flex-shrink-0">
@@ -107,4 +105,3 @@ export const VarPicker: React.FC<VarPickerProps> = ({
 };
 
 export default VarPicker;
-

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,14 +9,14 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {partnerService} from '../../services/partner/partnerService';
-import {KYCRequest} from '../../types/partner';
+import { useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { partnerService } from '../../services/partner/partnerService';
+import { KYCRequest } from '../../types/partner';
 
 export const PartnerKYCScreen: React.FC = () => {
-  const {t} = useTranslation();
-  const route = useRoute<{params: {partnerId: string}}>();
+  const { t } = useTranslation();
+  const route = useRoute<{ params: { partnerId: string } }>();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState<KYCRequest>({
     idNumber: '',
@@ -46,12 +46,13 @@ export const PartnerKYCScreen: React.FC = () => {
         style={styles.input}
         placeholder="رقم الهوية"
         value={formData.idNumber}
-        onChangeText={text => setFormData({...formData, idNumber: text})}
+        onChangeText={(text) => setFormData({ ...formData, idNumber: text })}
       />
       <TouchableOpacity
         style={[styles.button, loading && styles.buttonDisabled]}
         onPress={handleSubmit}
-        disabled={loading}>
+        disabled={loading}
+      >
         {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
@@ -93,4 +94,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

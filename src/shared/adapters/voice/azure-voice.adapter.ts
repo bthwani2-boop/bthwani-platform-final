@@ -83,7 +83,9 @@ export class AzureVoiceAdapter implements BaseVoiceAdapter {
           audioLength: audioData.length,
         },
       );
-      throw new Error(`Azure Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `Azure Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 
@@ -92,9 +94,8 @@ export class AzureVoiceAdapter implements BaseVoiceAdapter {
       LINEAR16: 'detailed',
       MP3: 'audio-16khz-128kbitrate-mono-mp3',
       FLAC: 'audio-16khz-16bit-mono-flac',
-      'OGG_OPUS': 'audio-16khz-16bit-mono-opus',
+      OGG_OPUS: 'audio-16khz-16bit-mono-opus',
     };
     return formatMap[encoding] || 'detailed';
   }
 }
-

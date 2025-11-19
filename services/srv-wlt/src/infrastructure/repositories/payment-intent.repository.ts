@@ -1,10 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
-import {
-  PaymentIntentEntity,
-  PaymentIntentStatus,
-} from '../entities/payment-intent.entity';
+import { PaymentIntentEntity, PaymentIntentStatus } from '../entities/payment-intent.entity';
 
 @Injectable()
 export class PaymentIntentRepository {
@@ -32,7 +29,10 @@ export class PaymentIntentRepository {
     );
   }
 
-  async findByCustomer(customerId: string, options?: { limit?: number }): Promise<PaymentIntentEntity[]> {
+  async findByCustomer(
+    customerId: string,
+    options?: { limit?: number },
+  ): Promise<PaymentIntentEntity[]> {
     return this.repository.find(
       { customer_id: customerId },
       {
@@ -86,4 +86,3 @@ export class PaymentIntentRepository {
     return intent;
   }
 }
-

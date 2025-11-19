@@ -33,4 +33,3 @@ export class Migration20250201000004_CreateWltSettlementBatchesTable extends Mig
     this.addSql(`DROP TABLE IF EXISTS wlt_settlement_batches CASCADE;`);
   }
 }
-

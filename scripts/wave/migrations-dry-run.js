@@ -4,7 +4,7 @@ const path = require('node:path');
 
 require('ts-node').register({
   transpileOnly: true,
-  project: path.resolve('tsconfig.json')
+  project: path.resolve('tsconfig.json'),
 });
 
 const migrationsRoot = path.resolve('migrations');
@@ -60,9 +60,10 @@ function main() {
     `Files checked: ${files.length}`,
     `Failures: ${failures.length}`,
     '',
-    ...results.map((item) =>
-      `${item.status === 'PASS' ? '✅' : '❌'} ${path.relative(process.cwd(), item.file)}${item.detail ? ` — ${item.detail}` : ''}`
-    )
+    ...results.map(
+      (item) =>
+        `${item.status === 'PASS' ? '✅' : '❌'} ${path.relative(process.cwd(), item.file)}${item.detail ? ` — ${item.detail}` : ''}`,
+    ),
   ].join('\n');
   fs.writeFileSync(reportPath, payload, 'utf8');
   console.log(payload);
@@ -72,4 +73,3 @@ function main() {
 }
 
 main();
-

@@ -35,47 +35,47 @@ function readGuardsInventory(): GuardInventory[] {
   }
 
   try {
-  const content = fs.readFileSync(inventoryPath, 'utf-8');
+    const content = fs.readFileSync(inventoryPath, 'utf-8');
 
     // تقسيم السطور + حذف السطور الفارغة والتعليقات
-  const rawLines = content.split(/\r?\n/);
+    const rawLines = content.split(/\r?\n/);
     const lines = rawLines.map((l) => l.trim()).filter((l) => l.length > 0 && !l.startsWith('#'));
 
-  // لو الملف فاضي
-  if (lines.length === 0) {
-    return [];
-  }
+    // لو الملف فاضي
+    if (lines.length === 0) {
+      return [];
+    }
 
-  // السطر الأول = الهيدر
-  const headerLine = lines[0];
-  if (!headerLine) {
-    return [];
-  }
+    // السطر الأول = الهيدر
+    const headerLine = lines[0];
+    if (!headerLine) {
+      return [];
+    }
 
-  const headers = headerLine.split(',').map((h) => h.trim());
-  const guards: GuardInventory[] = [];
+    const headers = headerLine.split(',').map((h) => h.trim());
+    const guards: GuardInventory[] = [];
 
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    // لو لأي سبب كان هذا الـ index غير معرّف نتخطّاه
-    if (!line) continue;
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      // لو لأي سبب كان هذا الـ index غير معرّف نتخطّاه
+      if (!line) continue;
 
-    const values = line.split(',');
-    const guard: Partial<GuardInventory> = {};
+      const values = line.split(',');
+      const guard: Partial<GuardInventory> = {};
 
-    headers.forEach((header: string, index: number) => {
-      const key = header as keyof GuardInventory;
+      headers.forEach((header: string, index: number) => {
+        const key = header as keyof GuardInventory;
         const value = values[index];
         guard[key] = (value?.trim() ?? '') as string;
-    });
+      });
 
-    // التحقق من وجود الحقول المطلوبة
+      // التحقق من وجود الحقول المطلوبة
       if (guard.guard_id && guard.guard_id.length > 0) {
-      guards.push(guard as GuardInventory);
+        guards.push(guard as GuardInventory);
+      }
     }
-  }
 
-  return guards;
+    return guards;
   } catch (error) {
     console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
     return [];
@@ -93,8 +93,8 @@ function readCriticalGuards(): string[] {
   }
 
   try {
-  const content = fs.readFileSync(criticalPath, 'utf-8');
-  const data = JSON.parse(content);
+    const content = fs.readFileSync(criticalPath, 'utf-8');
+    const data = JSON.parse(content);
 
     return Array.isArray(data.critical_guards) ? data.critical_guards : [];
   } catch (error) {
@@ -114,7 +114,7 @@ function readGuardsRegistry(): { guards?: Array<{ id: string }> } | null {
   }
 
   try {
-  const content = fs.readFileSync(registryPath, 'utf-8');
+    const content = fs.readFileSync(registryPath, 'utf-8');
     const data = JSON.parse(content);
     return data;
   } catch (error) {

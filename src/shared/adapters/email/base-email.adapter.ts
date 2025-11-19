@@ -34,10 +34,7 @@ export abstract class BaseEmailAdapter {
   protected readonly logger: LoggerService;
   protected readonly configService: ConfigService;
 
-  constructor(
-    logger: LoggerService,
-    configService: ConfigService,
-  ) {
+  constructor(logger: LoggerService, configService: ConfigService) {
     this.logger = logger;
     this.configService = configService;
   }
@@ -75,4 +72,3 @@ export abstract class BaseEmailAdapter {
     return emailRegex.test(email);
   }
 }
-

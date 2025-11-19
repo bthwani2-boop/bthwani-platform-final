@@ -14,4 +14,3 @@ export class PricingProfileEntity {
   @Property({ type: 'timestamp', default: 'now()' })
   created_at: Date = new Date();
 }
-

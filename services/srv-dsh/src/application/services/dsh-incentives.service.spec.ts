@@ -361,9 +361,7 @@ describe('DshIncentivesService', () => {
         pointsToRedeem: 300,
       });
 
-      const rewardsAdjustments = result.adjustments.filter(
-        (adj) => adj.source === 'rewards',
-      );
+      const rewardsAdjustments = result.adjustments.filter((adj) => adj.source === 'rewards');
       expect(rewardsAdjustments.length).toBeGreaterThan(0);
       rewardsAdjustments.forEach((adj) => {
         expect(adj.metadata?.isMassRedeem).toBe(true);

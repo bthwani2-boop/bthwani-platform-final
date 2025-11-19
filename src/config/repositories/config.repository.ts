@@ -42,8 +42,7 @@ export class ConfigRepository {
   ): Promise<RuntimeConfigEntity> {
     const existing = await this.findByKey(key);
 
-    const serializedValue =
-      typeof value === 'object' ? JSON.stringify(value) : String(value);
+    const serializedValue = typeof value === 'object' ? JSON.stringify(value) : String(value);
     const configType = options?.type || this.inferType(value);
 
     if (existing) {
@@ -109,4 +108,3 @@ export class ConfigRepository {
     return 'string';
   }
 }
-

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,17 +8,20 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {CreateQuoteRequest} from '../../types/dsh';
-import {DshStackParamList} from '../../types';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { CreateQuoteRequest } from '../../types/dsh';
+import { DshStackParamList } from '../../types';
 
-type DshQuoteScreenProps = NativeStackScreenProps<DshStackParamList, 'DshQuote'>;
+type DshQuoteScreenProps = NativeStackScreenProps<
+  DshStackParamList,
+  'DshQuote'
+>;
 
-export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({route}) => {
+export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
   const navigation = useNavigation();
   const {
     currentQuote,
@@ -93,7 +96,11 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({route}) => {
         <Text style={styles.sectionTitle}>تسعير مبدئي</Text>
 
         {slotsLoading && (
-          <ActivityIndicator size="small" color="#0066CC" style={styles.loader} />
+          <ActivityIndicator
+            size="small"
+            color="#0066CC"
+            style={styles.loader}
+          />
         )}
 
         {slots.length > 0 && (
@@ -365,4 +372,3 @@ const styles = StyleSheet.create({
     color: '#0066CC',
   },
 });
-

@@ -19,8 +19,7 @@ export class FieldIdentityAdapter {
     private readonly logger: LoggerService,
   ) {
     this.identityBaseUrl =
-      this.configService.get<string>('IDENTITY_SERVICE_URL') ||
-      'http://localhost:3001';
+      this.configService.get<string>('IDENTITY_SERVICE_URL') || 'http://localhost:3001';
   }
 
   async requestOtp(identifier: string): Promise<{ expires_in: number }> {
@@ -32,9 +31,13 @@ export class FieldIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: OTP request failed', error instanceof Error ? error.message : 'Unknown error', {
-        identifier,
-      });
+      this.logger.error(
+        'Identity adapter: OTP request failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          identifier,
+        },
+      );
       throw error;
     }
   }
@@ -42,7 +45,12 @@ export class FieldIdentityAdapter {
   async verifyOtp(
     identifier: string,
     otp: string,
-  ): Promise<{ authenticated: boolean; agent_id: string; access_token: string; refresh_token: string }> {
+  ): Promise<{
+    authenticated: boolean;
+    agent_id: string;
+    access_token: string;
+    refresh_token: string;
+  }> {
     try {
       const response = await firstValueFrom(
         this.httpService.post(`${this.identityBaseUrl}/auth/field/verify`, {
@@ -52,9 +60,13 @@ export class FieldIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: OTP verification failed', error instanceof Error ? error.message : 'Unknown error', {
-        identifier,
-      });
+      this.logger.error(
+        'Identity adapter: OTP verification failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          identifier,
+        },
+      );
       throw error;
     }
   }
@@ -71,17 +83,18 @@ export class FieldIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: Get profile failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Identity adapter: Get profile failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
 
-  async markTutorialComplete(
-    agentId: string,
-    idempotencyKey?: string,
-  ): Promise<void> {
+  async markTutorialComplete(agentId: string, idempotencyKey?: string): Promise<void> {
     try {
       const headers: Record<string, string> = {};
       if (idempotencyKey) {
@@ -96,11 +109,14 @@ export class FieldIdentityAdapter {
         ),
       );
     } catch (error) {
-      this.logger.error('Identity adapter: Mark tutorial complete failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Identity adapter: Mark tutorial complete failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
 }
-

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,9 +8,9 @@ import {
   RefreshControl,
   Alert,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 interface Address {
   id: string;
@@ -58,7 +58,7 @@ export const AddressesScreen: React.FC = () => {
 
   const handleDeleteAddress = (address: Address) => {
     Alert.alert('حذف العنوان', 'هل تريد حذف هذا العنوان؟', [
-      {text: 'إلغاء', style: 'cancel'},
+      { text: 'إلغاء', style: 'cancel' },
       {
         text: 'حذف',
         style: 'destructive',
@@ -70,7 +70,7 @@ export const AddressesScreen: React.FC = () => {
     ]);
   };
 
-  const renderAddress = ({item}: {item: Address}) => (
+  const renderAddress = ({ item }: { item: Address }) => (
     <View style={styles.addressCard}>
       <View style={styles.addressInfo}>
         <View style={styles.addressHeader}>
@@ -110,10 +110,7 @@ export const AddressesScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       {addresses.length === 0 ? (
-        <EmptyState
-          title="لا توجد عناوين"
-          message="أضف عنواناً للبدء"
-        />
+        <EmptyState title="لا توجد عناوين" message="أضف عنواناً للبدء" />
       ) : (
         <FlatList
           data={addresses}
@@ -126,9 +123,7 @@ export const AddressesScreen: React.FC = () => {
         />
       )}
 
-      <TouchableOpacity
-        style={styles.addButton}
-        onPress={handleAddAddress}>
+      <TouchableOpacity style={styles.addButton} onPress={handleAddAddress}>
         <Text style={styles.addButtonText}>+ إضافة عنوان</Text>
       </TouchableOpacity>
     </View>
@@ -149,7 +144,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -225,4 +220,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

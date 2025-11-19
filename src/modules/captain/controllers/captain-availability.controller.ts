@@ -62,9 +62,7 @@ export class CaptainAvailabilityController {
     summary: 'Get current availability status',
     operationId: 'captain_availability_status',
   })
-  async getAvailabilityStatus(
-    @CurrentUser() user: JwtPayload,
-  ): Promise<{
+  async getAvailabilityStatus(@CurrentUser() user: JwtPayload): Promise<{
     online: boolean;
     activeServices: string[];
     dsh: { online: boolean };
@@ -73,4 +71,3 @@ export class CaptainAvailabilityController {
     return this.availabilityService.getAvailabilityStatus(user.sub);
   }
 }
-

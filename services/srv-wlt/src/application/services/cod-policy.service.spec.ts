@@ -4,7 +4,10 @@ import { ConfigService } from './config.service';
 import { AccountRepository } from '../../infrastructure/repositories/account.repository';
 import { LoggerService } from '@core/services/logger.service';
 import { AccountEntity, AccountType } from '../../infrastructure/entities/account.entity';
-import { RuntimeConfigEntity, ConfigStatus } from '../../infrastructure/entities/runtime-config.entity';
+import {
+  RuntimeConfigEntity,
+  ConfigStatus,
+} from '../../infrastructure/entities/runtime-config.entity';
 
 describe('CodPolicyService', () => {
   let service: CodPolicyService;
@@ -93,7 +96,10 @@ describe('CodPolicyService', () => {
         floatMin: 50000,
         coverageRatio: 0.8,
       });
-      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith(captainId, AccountType.CAPTAIN);
+      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith(
+        captainId,
+        AccountType.CAPTAIN,
+      );
     });
 
     it('should use default values when config not found', async () => {
@@ -141,4 +147,3 @@ describe('CodPolicyService', () => {
     });
   });
 });
-

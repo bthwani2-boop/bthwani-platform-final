@@ -10,11 +10,7 @@ describe('ARB Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        BookingCommandService,
-        EscrowEngineService,
-        ArbChatService,
-      ],
+      providers: [BookingCommandService, EscrowEngineService, ArbChatService],
     }).compile();
 
     bookingCommandService = module.get<BookingCommandService>(BookingCommandService);
@@ -28,4 +24,3 @@ describe('ARB Service', () => {
     expect(chatService).toBeDefined();
   });
 });
-

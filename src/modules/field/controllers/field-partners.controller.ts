@@ -56,11 +56,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.createPartnerLead(
-      user.sub,
-      createDto,
-      idempotencyKey,
-    );
+    return this.partnersService.createPartnerLead(user.sub, createDto, idempotencyKey);
   }
 
   @Patch('leads/:partner_id')
@@ -105,12 +101,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.submitKycDocs(
-      params.partner_id,
-      user.sub,
-      kycDto,
-      idempotencyKey,
-    );
+    return this.partnersService.submitKycDocs(params.partner_id, user.sub, kycDto, idempotencyKey);
   }
 
   @Post(':partner_id/consent')
@@ -231,12 +222,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.createStore(
-      params.partner_id,
-      user.sub,
-      storeDto,
-      idempotencyKey,
-    );
+    return this.partnersService.createStore(params.partner_id, user.sub, storeDto, idempotencyKey);
   }
 
   // Store Management (separate controller path for stores)
@@ -249,12 +235,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.updateStore(
-      storeId,
-      user.sub,
-      storeDto,
-      idempotencyKey,
-    );
+    return this.partnersService.updateStore(storeId, user.sub, storeDto, idempotencyKey);
   }
 
   @Get('stores/:store_id')
@@ -275,12 +256,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.setZones(
-      storeId,
-      user.sub,
-      zonesDto,
-      idempotencyKey,
-    );
+    return this.partnersService.setZones(storeId, user.sub, zonesDto, idempotencyKey);
   }
 
   // Delivery Modes
@@ -293,12 +269,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.setDeliveryModes(
-      storeId,
-      user.sub,
-      modesDto,
-      idempotencyKey,
-    );
+    return this.partnersService.setDeliveryModes(storeId, user.sub, modesDto, idempotencyKey);
   }
 
   // Commission/Pricing
@@ -311,12 +282,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.setCommission(
-      storeId,
-      user.sub,
-      commissionDto,
-      idempotencyKey,
-    );
+    return this.partnersService.setCommission(storeId, user.sub, commissionDto, idempotencyKey);
   }
 
   // Bank Details
@@ -364,11 +330,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.submitForReview(
-      params.partner_id,
-      user.sub,
-      idempotencyKey,
-    );
+    return this.partnersService.submitForReview(params.partner_id, user.sub, idempotencyKey);
   }
 
   // Pending Queue
@@ -393,11 +355,7 @@ export class FieldPartnersController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.partnersService.approvePartner(
-      params.partner_id,
-      user.sub,
-      idempotencyKey,
-    );
+    return this.partnersService.approvePartner(params.partner_id, user.sub, idempotencyKey);
   }
 
   @Post(':partner_id/reject')
@@ -417,4 +375,3 @@ export class FieldPartnersController {
     );
   }
 }
-

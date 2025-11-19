@@ -51,7 +51,10 @@
     "guards:registry": "tsx guards/META_GUARDS/guard-guards-registry.ts",
     "guards:completeness": "tsx guards/META_GUARDS/guard-platform-completeness.ts",
     "guards:quality": "tsx guards/META_GUARDS/guard-code-quality.ts",
-    "guards:integration": "tsx guards/META_GUARDS/guard-integration-complete.ts"
+    "guards:integration": "tsx guards/META_GUARDS/guard-integration-complete.ts",
+    "validate:pre-deployment": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1",
+    "validate:pre-deployment:quick": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --quick",
+    "validate:pre-deployment:strict": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --strict"
   },
   "repository": {
     "type": "git",

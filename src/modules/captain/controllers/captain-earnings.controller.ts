@@ -11,10 +11,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { CaptainEarningsService } from '../services/captain-earnings.service';
-import {
-  GetEarningsQueryDto,
-  CreatePayoutRequestDto,
-} from '../dto/earnings/earnings.dto';
+import { GetEarningsQueryDto, CreatePayoutRequestDto } from '../dto/earnings/earnings.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
@@ -97,4 +94,3 @@ export class CaptainEarningsController {
     return this.earningsService.getPayoutHistory(user.sub, { cursor, limit });
   }
 }
-

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,16 +7,16 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useMrfStore} from '../../store/mrfStore';
-import {MrfReport} from '../../types/mrf';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useMrfStore } from '../../store/mrfStore';
+import { MrfReport } from '../../types/mrf';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const MrfReportsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {reports, reportsLoading, reportsError, fetchReports} = useMrfStore();
+  const { reports, reportsLoading, reportsError, fetchReports } = useMrfStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -30,22 +30,20 @@ export const MrfReportsScreen: React.FC = () => {
   };
 
   const handleReportPress = (report: MrfReport) => {
-    navigation.navigate('MrfReportDetails', {reportId: report.id});
+    navigation.navigate('MrfReportDetails', { reportId: report.id });
   };
 
   const getTypeText = (type: string): string => {
     return type === 'lost' ? 'مفقود' : 'عثور';
   };
 
-  const renderReport = ({item}: {item: MrfReport}) => (
+  const renderReport = ({ item }: { item: MrfReport }) => (
     <TouchableOpacity
       style={styles.reportCard}
       onPress={() => handleReportPress(item)}>
       <View style={styles.reportInfo}>
         <View style={styles.reportHeader}>
-          <Text style={styles.reportType}>
-            {getTypeText(item.type)}
-          </Text>
+          <Text style={styles.reportType}>{getTypeText(item.type)}</Text>
           <View
             style={[
               styles.statusBadge,
@@ -61,10 +59,10 @@ export const MrfReportsScreen: React.FC = () => {
               {item.status === 'active'
                 ? 'نشط'
                 : item.status === 'matched'
-                ? 'مطابق'
-                : item.status === 'claimed'
-                ? 'مطالب به'
-                : 'مغلق'}
+                  ? 'مطابق'
+                  : item.status === 'claimed'
+                    ? 'مطالب به'
+                    : 'مغلق'}
             </Text>
           </View>
         </View>
@@ -132,7 +130,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -197,4 +195,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

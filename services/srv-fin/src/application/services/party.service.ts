@@ -35,9 +35,7 @@ export class PartyService {
   async create(input: CreatePartyInput): Promise<PartyEntity> {
     // Check if external_ref already exists
     if (input.external_ref) {
-      const existing = await this.partyRepo.findByExternalRef(
-        input.external_ref,
-      );
+      const existing = await this.partyRepo.findByExternalRef(input.external_ref);
       if (existing) {
         throw new BadRequestException(
           `Party with external_ref ${input.external_ref} already exists`,
@@ -85,9 +83,7 @@ export class PartyService {
   async findByExternalRef(externalRef: string): Promise<PartyEntity> {
     const party = await this.partyRepo.findByExternalRef(externalRef);
     if (!party) {
-      throw new NotFoundException(
-        `Party not found with external_ref: ${externalRef}`,
-      );
+      throw new NotFoundException(`Party not found with external_ref: ${externalRef}`);
     }
     return party;
   }
@@ -96,17 +92,13 @@ export class PartyService {
     return this.partyRepo.findByName(query);
   }
 
-  async update(
-    id: string,
-    updates: Partial<CreatePartyInput>,
-  ): Promise<PartyEntity> {
+  async update(id: string, updates: Partial<CreatePartyInput>): Promise<PartyEntity> {
     const party = await this.findOne(id);
 
     if (updates.type) party.type = updates.type;
     if (updates.name) party.name = updates.name;
     if (updates.name_ar !== undefined) party.name_ar = updates.name_ar;
-    if (updates.external_ref !== undefined)
-      party.external_ref = updates.external_ref;
+    if (updates.external_ref !== undefined) party.external_ref = updates.external_ref;
     if (updates.default_ledger_account_id !== undefined)
       party.default_ledger_account_id = updates.default_ledger_account_id;
     if (updates.contact_info) party.contact_info = updates.contact_info;
@@ -124,4 +116,3 @@ export class PartyService {
     return party;
   }
 }
-

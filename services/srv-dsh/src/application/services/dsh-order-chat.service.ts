@@ -32,18 +32,12 @@ export class DshOrderChatService {
       throw new NotFoundException('Order not found');
     }
 
-    const messages = await this.chatMessageRepository.findByOrder(
-      orderId,
-      cursor,
-      limit + 1,
-    );
+    const messages = await this.chatMessageRepository.findByOrder(orderId, cursor, limit + 1);
 
     const hasMore = messages.length > limit;
     const items = hasMore ? messages.slice(0, limit) : messages;
     const nextCursor =
-      hasMore && items.length > 0
-        ? items[items.length - 1]?.created_at.toISOString()
-        : undefined;
+      hasMore && items.length > 0 ? items[items.length - 1]?.created_at.toISOString() : undefined;
 
     return { items, nextCursor };
   }
@@ -65,9 +59,7 @@ export class DshOrderChatService {
     }
 
     // Check idempotency
-    const existing = await this.chatMessageRepository.findByIdempotencyKey(
-      idempotencyKey,
-    );
+    const existing = await this.chatMessageRepository.findByIdempotencyKey(idempotencyKey);
     if (existing) {
       this.logger.log('Chat message creation is idempotent', {
         orderId,
@@ -78,14 +70,15 @@ export class DshOrderChatService {
     }
 
     // Determine recipient
-    const recipientId =
-      order.partner_id === userId ? order.customer_id : order.partner_id;
+    const recipientId = order.partner_id === userId ? order.customer_id : order.partner_id;
 
     // Mask phone numbers and links
     let maskedBody = request.body;
     const phoneRegex = /(\+?967|0)?[0-9]{9}/g;
     maskedBody = maskedBody.replace(phoneRegex, (match) => {
-      return match.length > 4 ? `${match.substring(0, 2)}****${match.substring(match.length - 2)}` : '****';
+      return match.length > 4
+        ? `${match.substring(0, 2)}****${match.substring(match.length - 2)}`
+        : '****';
     });
 
     const linkRegex = /https?:\/\/[^\s]+/g;
@@ -112,11 +105,7 @@ export class DshOrderChatService {
     return created;
   }
 
-  async markAsRead(
-    orderId: string,
-    userId: string,
-    messageIds?: string[],
-  ): Promise<void> {
+  async markAsRead(orderId: string, userId: string, messageIds?: string[]): Promise<void> {
     const order = await this.orderRepository.findOne(orderId);
     if (!order) {
       throw new NotFoundException(`Order ${orderId} not found`);
@@ -129,13 +118,10 @@ export class DshOrderChatService {
     } else {
       // Mark all unread messages as read
       const messages = await this.chatMessageRepository.findByOrder(orderId);
-      const unreadMessages = messages.filter(
-        (m) => !m.is_read && m.recipient_id === userId,
-      );
+      const unreadMessages = messages.filter((m) => !m.is_read && m.recipient_id === userId);
       for (const message of unreadMessages) {
         await this.chatMessageRepository.markAsRead(message.id);
       }
     }
   }
 }
-

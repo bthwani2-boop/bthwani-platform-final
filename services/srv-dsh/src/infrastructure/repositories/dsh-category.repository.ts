@@ -67,11 +67,7 @@ export class DshCategoryRepository {
     return this.repository.find(where, {
       limit: options?.limit,
       offset: options?.offset,
-      orderBy: [
-        { is_featured: 'DESC' },
-        { sort_order: 'ASC' },
-        { created_at: 'ASC' },
-      ],
+      orderBy: [{ is_featured: 'DESC' }, { sort_order: 'ASC' }, { created_at: 'ASC' }],
     });
   }
 
@@ -89,10 +85,7 @@ export class DshCategoryRepository {
     });
   }
 
-  async findFeatured(options?: {
-    region?: string;
-    city?: string;
-  }): Promise<DshCategoryEntity[]> {
+  async findFeatured(options?: { region?: string; city?: string }): Promise<DshCategoryEntity[]> {
     return this.findAll({
       status: DshCategoryStatus.ACTIVE,
       is_active: true,
@@ -113,4 +106,3 @@ export class DshCategoryRepository {
     }
   }
 }
-

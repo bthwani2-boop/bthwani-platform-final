@@ -31,4 +31,3 @@ export class RecordAttendanceDto {
   @IsString()
   notes?: string;
 }
-

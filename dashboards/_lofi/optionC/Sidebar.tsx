@@ -187,11 +187,7 @@ const DashboardHubCard: React.FC<DashboardHubCardProps> = ({
         <div className="flex items-center justify-center gap-2 mt-4">
           {hasAccess ? (
             <>
-              <svg
-                className="w-4 h-4 text-green-600"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
+              <svg className="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                 <path
                   fillRule="evenodd"
                   d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -204,11 +200,7 @@ const DashboardHubCard: React.FC<DashboardHubCardProps> = ({
             </>
           ) : (
             <>
-              <svg
-                className="w-4 h-4 text-red-600"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
+              <svg className="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
                 <path
                   fillRule="evenodd"
                   d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
@@ -303,8 +295,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
         const matchesName =
-          hub.name_en.toLowerCase().includes(query) ||
-          hub.name_ar.includes(searchQuery);
+          hub.name_en.toLowerCase().includes(query) || hub.name_ar.includes(searchQuery);
         const matchesDescription =
           hub.description_en?.toLowerCase().includes(query) ||
           hub.description_ar?.includes(searchQuery);
@@ -357,9 +348,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const handlePinToggle = (hubId: string) => {
     setPinnedDashboards((prev) => {
-      const newPinned = prev.includes(hubId)
-        ? prev.filter((id) => id !== hubId)
-        : [...prev, hubId];
+      const newPinned = prev.includes(hubId) ? prev.filter((id) => id !== hubId) : [...prev, hubId];
       localStorage.setItem('dashboard_pinned', JSON.stringify(newPinned));
       return newPinned;
     });
@@ -546,4 +535,3 @@ export const Sidebar: React.FC<SidebarProps> = ({
 };
 
 export default Sidebar;
-

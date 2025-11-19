@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useEsfStore} from '../../store/esfStore';
-import {EsfMatch} from '../../types/esf';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useEsfStore } from '../../store/esfStore';
+import { EsfMatch } from '../../types/esf';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const EsfMatchesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {matches, matchesLoading, fetchMatches, selectMatch} = useEsfStore();
+  const { matches, matchesLoading, fetchMatches, selectMatch } = useEsfStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -30,10 +30,10 @@ export const EsfMatchesScreen: React.FC = () => {
 
   const handleMatchPress = async (match: EsfMatch) => {
     await selectMatch(match.id);
-    navigation.navigate('EsfChat', {matchId: match.id});
+    navigation.navigate('EsfChat', { matchId: match.id });
   };
 
-  const renderMatch = ({item}: {item: EsfMatch}) => (
+  const renderMatch = ({ item }: { item: EsfMatch }) => (
     <TouchableOpacity
       style={styles.matchCard}
       onPress={() => handleMatchPress(item)}>
@@ -52,8 +52,10 @@ export const EsfMatchesScreen: React.FC = () => {
           <View
             style={[
               styles.availabilityBadge,
-              item.availability === 'available' && styles.availabilityBadgeAvailable,
-              item.availability === 'unavailable' && styles.availabilityBadgeUnavailable,
+              item.availability === 'available' &&
+                styles.availabilityBadgeAvailable,
+              item.availability === 'unavailable' &&
+                styles.availabilityBadgeUnavailable,
             ]}>
             <Text
               style={[
@@ -66,8 +68,8 @@ export const EsfMatchesScreen: React.FC = () => {
               {item.availability === 'available'
                 ? 'متاح'
                 : item.availability === 'unavailable'
-                ? 'غير متاح'
-                : 'مشغول'}
+                  ? 'غير متاح'
+                  : 'مشغول'}
             </Text>
           </View>
           {item.rating && (
@@ -122,7 +124,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -189,4 +191,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

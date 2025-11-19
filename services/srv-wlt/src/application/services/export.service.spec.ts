@@ -91,13 +91,13 @@ describe('ExportService', () => {
         userRole: 'support',
       };
 
-      balanceService.getStatement
-        .mockResolvedValueOnce([])
-        .mockResolvedValueOnce([]);
+      balanceService.getStatement.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
       opaGuard.canExportUnmasked.mockResolvedValue(false);
       auditLogger.logExport.mockResolvedValue(undefined);
 
-      (service as any).generateSignedUrl = jest.fn().mockResolvedValue('https://signed-url.com/export');
+      (service as any).generateSignedUrl = jest
+        .fn()
+        .mockResolvedValue('https://signed-url.com/export');
 
       const result = await service.exportStatement(request);
 
@@ -141,24 +141,23 @@ describe('ExportService', () => {
         userRole: 'admin',
       };
 
-      const accounts = [
-        { id: 'account_1' },
-        { id: 'account_2' },
-      ] as AccountEntity[];
+      const accounts = [{ id: 'account_1' }, { id: 'account_2' }] as AccountEntity[];
 
       accountRepository.findByType.mockResolvedValue(accounts);
-      balanceService.getStatement
-        .mockResolvedValueOnce([])
-        .mockResolvedValueOnce([]);
+      balanceService.getStatement.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
       opaGuard.canExportUnmasked.mockResolvedValue(true);
       auditLogger.logExport.mockResolvedValue(undefined);
 
-      (service as any).generateSignedUrl = jest.fn().mockResolvedValue('https://signed-url.com/export');
+      (service as any).generateSignedUrl = jest
+        .fn()
+        .mockResolvedValue('https://signed-url.com/export');
 
       const result = await service.exportStatement(request);
 
       expect(result).toBeDefined();
-      expect(accountRepository.findByType).toHaveBeenCalledWith(AccountType.PARTNER, { limit: 1000 });
+      expect(accountRepository.findByType).toHaveBeenCalledWith(AccountType.PARTNER, {
+        limit: 1000,
+      });
       expect(balanceService.getStatement).toHaveBeenCalledTimes(2);
     });
 
@@ -176,4 +175,3 @@ describe('ExportService', () => {
     });
   });
 });
-

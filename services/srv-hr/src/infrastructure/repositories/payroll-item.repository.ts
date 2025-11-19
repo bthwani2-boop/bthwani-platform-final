@@ -14,4 +14,3 @@ export class PayrollItemRepository extends EntityRepository<PayrollItemEntity> {
     return this.find({ employee_id: employeeId });
   }
 }
-

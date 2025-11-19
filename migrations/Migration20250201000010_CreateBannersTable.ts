@@ -49,4 +49,3 @@ export class Migration20250201000010_CreateBannersTable extends Migration {
     `);
   }
 }
-

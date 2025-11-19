@@ -38,9 +38,7 @@ export class DshOrderNotesService {
     const hasMore = notes.length > limit;
     const items = hasMore ? notes.slice(0, limit) : notes;
     const nextCursor =
-      hasMore && items.length > 0
-        ? items[items.length - 1]?.created_at.toISOString()
-        : undefined;
+      hasMore && items.length > 0 ? items[items.length - 1]?.created_at.toISOString() : undefined;
 
     return { items, nextCursor };
   }
@@ -77,4 +75,3 @@ export class DshOrderNotesService {
     return created;
   }
 }
-

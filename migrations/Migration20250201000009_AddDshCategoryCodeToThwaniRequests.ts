@@ -43,4 +43,3 @@ export class Migration20250201000009_AddDshCategoryCodeToThwaniRequests extends 
     `);
   }
 }
-

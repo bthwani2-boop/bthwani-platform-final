@@ -90,4 +90,3 @@ export class DshCategoryEntity {
   @Property({ type: 'varchar', length: 255, nullable: true })
   updated_by?: string;
 }
-

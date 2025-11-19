@@ -2,7 +2,7 @@ import { Migration } from '@mikro-orm/migrations';
 
 /**
  * Migration: Create wlt_subscription_invoices table for subscription invoices
- * 
+ *
  * This migration creates the subscription invoices table to store invoice data
  * for partner subscriptions including billing periods, amounts, payment status,
  * and ledger transaction references.
@@ -48,4 +48,3 @@ export class Migration20250217000002_CreateWltSubscriptionInvoicesTable extends 
     this.addSql(`DROP TABLE IF EXISTS wlt_subscription_invoices CASCADE;`);
   }
 }
-

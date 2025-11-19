@@ -53,9 +53,10 @@ export class AwsImageAdapter implements BaseImageAdapter {
     // const response = await client.send(command);
     // return response.Labels?.map(label => label.Name || '').filter(Boolean) || [];
 
-    this.logger.warn('AWS Rekognition is not yet implemented. Please install @aws-sdk/client-rekognition');
+    this.logger.warn(
+      'AWS Rekognition is not yet implemented. Please install @aws-sdk/client-rekognition',
+    );
 
     throw new Error('AWS Rekognition is not yet implemented');
   }
 }
-

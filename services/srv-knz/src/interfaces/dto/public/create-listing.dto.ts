@@ -1,4 +1,13 @@
-import { IsString, IsNotEmpty, IsOptional, IsNumber, IsArray, IsEnum, Min, Max } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsNumber,
+  IsArray,
+  IsEnum,
+  Min,
+  Max,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { ListingStatus, ListingPriority } from '../../../infrastructure/entities/listing.entity';
 
@@ -50,4 +59,3 @@ export class CreateListingDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

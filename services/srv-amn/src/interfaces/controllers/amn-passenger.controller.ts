@@ -54,10 +54,7 @@ export class AmnPassengerController {
 
   @Get('quotes/:id')
   @UseGuards(JwtAuthGuard)
-  async getQuote(
-    @Param() params: IdParamDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async getQuote(@Param() params: IdParamDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     const quote = await this.quoteRepository.findOne(params.id);
     if (!quote) {
       throw new NotFoundException({
@@ -95,19 +92,13 @@ export class AmnPassengerController {
 
   @Get('trips/:id')
   @UseGuards(JwtAuthGuard)
-  async getTrip(
-    @Param() params: IdParamDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async getTrip(@Param() params: IdParamDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     return this.tripLifecycleManager.getTrip(params.id);
   }
 
   @Get('trips')
   @UseGuards(JwtAuthGuard)
-  async listTrips(
-    @Query() query: ListTripsDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async listTrips(@Query() query: ListTripsDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     const queryOptions: { status?: string; cursor?: string; limit?: number; role: 'passenger' } = {
       role: 'passenger',
     };
@@ -153,7 +144,9 @@ export class AmnPassengerController {
     }
 
     const trip = await this.tripRepository.findOne(offer.trip_id);
-    const pickupLocation = trip?.pickup_location as { lat: number; lng: number; city?: string; region?: string } | undefined;
+    const pickupLocation = trip?.pickup_location as
+      | { lat: number; lng: number; city?: string; region?: string }
+      | undefined;
     const negotiationContext: { cityCode?: string; regionCode?: string } = {};
     if (pickupLocation?.city) {
       negotiationContext.cityCode = pickupLocation.city;
@@ -191,4 +184,3 @@ export class AmnPassengerController {
     return this.negotiationService.proposeNextRound(params.id, proposeDto.proposed_fare_yer);
   }
 }
-

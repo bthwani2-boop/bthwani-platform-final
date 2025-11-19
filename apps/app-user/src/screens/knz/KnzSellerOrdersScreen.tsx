@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,16 +8,16 @@ import {
   Image,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzOrder} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzOrder } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const KnzSellerOrdersScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {sellerOrders, ordersLoading, ordersError, fetchSellerOrders} =
+  const { sellerOrders, ordersLoading, ordersError, fetchSellerOrders } =
     useKnzStore();
   const [refreshing, setRefreshing] = useState(false);
 
@@ -45,11 +45,11 @@ export const KnzSellerOrdersScreen: React.FC = () => {
     return statusMap[status] || status;
   };
 
-  const renderOrderItem = ({item}: {item: KnzOrder}) => (
+  const renderOrderItem = ({ item }: { item: KnzOrder }) => (
     <TouchableOpacity style={styles.orderCard}>
       {item.listingImage ? (
         <Image
-          source={{uri: item.listingImage}}
+          source={{ uri: item.listingImage }}
           style={styles.orderImage}
           resizeMode="cover"
         />
@@ -99,10 +99,7 @@ export const KnzSellerOrdersScreen: React.FC = () => {
   if (sellerOrders.length === 0) {
     return (
       <View style={styles.container}>
-        <EmptyState
-          title="لا توجد طلبات بيع"
-          message="لم تتلق أي طلبات بعد"
-        />
+        <EmptyState title="لا توجد طلبات بيع" message="لم تتلق أي طلبات بعد" />
       </View>
     );
   }
@@ -137,7 +134,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -217,4 +214,3 @@ const styles = StyleSheet.create({
     color: '#ff4444',
   },
 });
-

@@ -32,12 +32,7 @@ export type BookingStatus =
   | 'completed'
   | 'cancelled';
 
-export type EscrowStatus =
-  | 'pending'
-  | 'held'
-  | 'released'
-  | 'captured'
-  | 'refunded';
+export type EscrowStatus = 'pending' | 'held' | 'released' | 'captured' | 'refunded';
 
 export interface Offer {
   id: string;
@@ -70,4 +65,3 @@ export interface BookingActionRequest {
 export interface SendMessageRequest {
   content: string;
 }
-

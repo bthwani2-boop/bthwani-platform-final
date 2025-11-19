@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,14 +8,14 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {partnerService} from '../../services/partner/partnerService';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { partnerService } from '../../services/partner/partnerService';
 
 export const PartnerApproveScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
-  const route = useRoute<{params: {partnerId: string}}>();
+  const route = useRoute<{ params: { partnerId: string } }>();
   const [loading, setLoading] = useState(false);
   const [notes, setNotes] = useState('');
 
@@ -62,7 +62,8 @@ export const PartnerApproveScreen: React.FC = () => {
       <TouchableOpacity
         style={[styles.approveButton, loading && styles.buttonDisabled]}
         onPress={handleApprove}
-        disabled={loading}>
+        disabled={loading}
+      >
         {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
@@ -72,7 +73,8 @@ export const PartnerApproveScreen: React.FC = () => {
       <TouchableOpacity
         style={[styles.rejectButton, loading && styles.buttonDisabled]}
         onPress={handleReject}
-        disabled={loading}>
+        disabled={loading}
+      >
         {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
@@ -121,4 +123,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

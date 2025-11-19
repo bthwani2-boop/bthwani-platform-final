@@ -85,4 +85,3 @@ ${error.message}
   fs.writeFileSync(path.join(DIST_DIR, 'UNIT_TESTS_SUMMARY.md'), failureReport);
   process.exit(1);
 }
-

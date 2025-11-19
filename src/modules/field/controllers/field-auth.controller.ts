@@ -1,13 +1,4 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Body,
-  HttpCode,
-  HttpStatus,
-  Headers,
-  Query,
-} from '@nestjs/common';
+import { Controller, Post, Get, Body, HttpCode, HttpStatus, Headers, Query } from '@nestjs/common';
 import { FieldAuthService } from '../services/field-auth.service';
 import { LoginDto } from '../dto/auth/login.dto';
 import { VerifyOtpDto } from '../dto/auth/verify-otp.dto';
@@ -67,4 +58,3 @@ export class FieldAuthController {
     return this.authService.completeTutorial(user.sub, idempotencyKey);
   }
 }
-

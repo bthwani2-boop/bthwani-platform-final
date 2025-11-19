@@ -182,4 +182,3 @@ export class Migration20250201000000_CreateSndTables extends Migration {
     `);
   }
 }
-

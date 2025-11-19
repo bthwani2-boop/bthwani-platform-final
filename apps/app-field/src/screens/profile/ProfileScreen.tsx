@@ -1,13 +1,13 @@
 import React from 'react';
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {useAuthStore} from '../../store/authStore';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '../../store/authStore';
 
 export const ProfileScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
-  const {user, logout} = useAuthStore();
+  const { user, logout } = useAuthStore();
 
   const handleLogout = async () => {
     await logout();
@@ -17,14 +17,13 @@ export const ProfileScreen: React.FC = () => {
     <View style={styles.container}>
       <Text style={styles.title}>{t('profile.title')}</Text>
       {user && <Text style={styles.name}>{user.name || user.phoneNumber}</Text>}
-      <TouchableOpacity
-        style={styles.menuItem}
-        onPress={() => navigation.navigate('Settings')}>
+      <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('Settings')}>
         <Text style={styles.menuText}>{t('profile.settings')}</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.menuItem}
-        onPress={() => navigation.navigate('Notifications')}>
+        onPress={() => navigation.navigate('Notifications')}
+      >
         <Text style={styles.menuText}>{t('profile.notifications')}</Text>
       </TouchableOpacity>
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
@@ -71,4 +70,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

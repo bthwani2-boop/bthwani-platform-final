@@ -53,4 +53,3 @@ export interface ReportAbuseRequest {
   reason: string;
   description?: string;
 }
-

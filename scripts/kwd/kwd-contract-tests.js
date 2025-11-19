@@ -38,9 +38,12 @@ try {
   console.log('1️⃣ Running Spectral linting...\n');
 
   try {
-    execSync(`npx @stoplight/spectral-cli lint "${OAS_FILE}" --format json > "${DIST_DIR}/spectral-report.json"`, {
-      stdio: 'pipe',
-    });
+    execSync(
+      `npx @stoplight/spectral-cli lint "${OAS_FILE}" --format json > "${DIST_DIR}/spectral-report.json"`,
+      {
+        stdio: 'pipe',
+      },
+    );
     results.spectral.status = 'pass';
   } catch (error) {
     // Spectral exits with non-zero on warnings/errors
@@ -70,7 +73,10 @@ try {
     { name: 'Has paths', pass: oasContent.includes('paths:') },
     { name: 'Has components', pass: oasContent.includes('components:') },
     { name: 'Has security schemes', pass: oasContent.includes('securitySchemes:') },
-    { name: 'No web surfaces in servers', pass: !oasContent.match(/servers:[\s\S]{0,500}?(app\.|admin\.|fin\.|partner\.)bthwani\.com/i) },
+    {
+      name: 'No web surfaces in servers',
+      pass: !oasContent.match(/servers:[\s\S]{0,500}?(app\.|admin\.|fin\.|partner\.)bthwani\.com/i),
+    },
   ];
 
   results.structure.checks = checks;
@@ -139,4 +145,3 @@ ${
   console.error(error.message);
   process.exit(1);
 }
-

@@ -1,4 +1,13 @@
-import { IsEnum, IsString, IsDateString, IsArray, IsOptional, ValidateNested, IsNumber, Min } from 'class-validator';
+import {
+  IsEnum,
+  IsString,
+  IsDateString,
+  IsArray,
+  IsOptional,
+  ValidateNested,
+  IsNumber,
+  Min,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { JournalEntrySource } from '../../../domain';
@@ -53,4 +62,3 @@ export class CreateJournalEntryDto {
   @Type(() => JournalLineDto)
   lines!: JournalLineDto[];
 }
-

@@ -45,4 +45,3 @@ export const RbacVisualizerBar: React.FC<RbacVisualizerBarProps> = ({
     </div>
   );
 };
-

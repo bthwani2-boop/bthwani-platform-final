@@ -87,4 +87,3 @@ runProbes().catch((error) => {
   console.log(JSON.stringify({ error: error.message }, null, 2));
   process.exit(1);
 });
-

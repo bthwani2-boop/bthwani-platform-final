@@ -1,10 +1,6 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { LoggerService } from '../../../core/services/logger.service';
-import {
-  ListOffersQueryDto,
-  UpdateJobStatusDto,
-  NegotiateFareDto,
-} from '../dto/jobs/jobs.dto';
+import { ListOffersQueryDto, UpdateJobStatusDto, NegotiateFareDto } from '../dto/jobs/jobs.dto';
 import { DshCaptainsService } from '../../dsh/services/dsh-captains.service';
 import { CaptainCommandService } from '../../../../services/srv-amn/src/application/services/captain-command.service';
 import { IdempotencyService } from '../../wlt/services/idempotency.service';
@@ -40,11 +36,7 @@ export class CaptainJobsService {
     };
   }
 
-  async acceptDshJob(
-    captainId: string,
-    jobId: string,
-    idempotencyKey: string,
-  ): Promise<unknown> {
+  async acceptDshJob(captainId: string, jobId: string, idempotencyKey: string): Promise<unknown> {
     this.logger.log('Accept DSH job', { captainId, jobId, idempotencyKey });
 
     // TODO: Check idempotency
@@ -116,11 +108,7 @@ export class CaptainJobsService {
     };
   }
 
-  async acceptAmnTrip(
-    captainId: string,
-    tripId: string,
-    idempotencyKey: string,
-  ): Promise<unknown> {
+  async acceptAmnTrip(captainId: string, tripId: string, idempotencyKey: string): Promise<unknown> {
     this.logger.log('Accept AMN trip', { captainId, tripId, idempotencyKey });
 
     // TODO: Check idempotency
@@ -227,4 +215,3 @@ export class CaptainJobsService {
     };
   }
 }
-

@@ -11,4 +11,3 @@ export class LoginDto {
   @Length(8, 20)
   identifier: string;
 }
-

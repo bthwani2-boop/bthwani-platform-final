@@ -8,4 +8,3 @@ export * from './audit-log.repository';
 export * from './payment-intent.repository';
 export * from './subscription.repository';
 export * from './subscription-invoice.repository';
-

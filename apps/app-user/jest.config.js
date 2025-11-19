@@ -13,4 +13,3 @@ module.exports = {
     '!src/**/__tests__/**',
   ],
 };
-

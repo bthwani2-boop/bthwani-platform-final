@@ -34,7 +34,10 @@ import { RuntimeVariablesService } from '../../shared/services/runtime-variables
 import { CaptainIdentityAdapter } from '../captain/adapters/captain-identity.adapter';
 import { FemaleCaptainGuard } from '../../../services/srv-amn/src/core/guards/female-captain.guard';
 import { RegionRestrictionGuard } from '../../../services/srv-amn/src/core/guards/region-restriction.guard';
-import { AmnPassengerController, AmnCaptainController } from '../../../services/srv-amn/src/interfaces/controllers';
+import {
+  AmnPassengerController,
+  AmnCaptainController,
+} from '../../../services/srv-amn/src/interfaces/controllers';
 import { AmnWalletAdapter } from './adapters/wallet.adapter';
 import { AmnMapsAdapter } from './adapters/maps.adapter';
 import { AmnNotificationAdapter } from './adapters/notifications.adapter';
@@ -103,4 +106,3 @@ import { AmnAuditLoggerAdapter } from './adapters/audit-logger.adapter';
   ],
 })
 export class AmnModule {}
-

@@ -149,4 +149,3 @@ export class ThwaniRequestEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

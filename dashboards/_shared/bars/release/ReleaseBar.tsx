@@ -54,10 +54,7 @@ export const ReleaseBar: React.FC<ReleaseBarProps> = ({
         </span>
       )}
       {showChangelog && releaseInfo?.changelog && (
-        <button
-          onClick={onViewRelease}
-          className="text-sm text-primary hover:underline"
-        >
+        <button onClick={onViewRelease} className="text-sm text-primary hover:underline">
           {t('bars.release.view_changelog')}
         </button>
       )}
@@ -70,4 +67,3 @@ export const ReleaseBar: React.FC<ReleaseBarProps> = ({
     </div>
   );
 };
-

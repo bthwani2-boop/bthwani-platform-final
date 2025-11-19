@@ -53,10 +53,7 @@ export abstract class BasePaymentAdapter {
   protected readonly logger: LoggerService;
   protected readonly configService: ConfigService;
 
-  constructor(
-    logger: LoggerService,
-    configService: ConfigService,
-  ) {
+  constructor(logger: LoggerService, configService: ConfigService) {
     this.logger = logger;
     this.configService = configService;
   }
@@ -64,7 +61,10 @@ export abstract class BasePaymentAdapter {
   /**
    * Create payment intent
    */
-  abstract createPaymentIntent(intent: PaymentIntent, idempotencyKey?: string): Promise<PaymentIntentResponse>;
+  abstract createPaymentIntent(
+    intent: PaymentIntent,
+    idempotencyKey?: string,
+  ): Promise<PaymentIntentResponse>;
 
   /**
    * Capture payment
@@ -85,4 +85,3 @@ export abstract class BasePaymentAdapter {
     currency: string;
   }>;
 }
-

@@ -10,11 +10,7 @@ describe('DSH Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        DshOrdersService,
-        DshPartnersService,
-        DshCaptainsService,
-      ],
+      providers: [DshOrdersService, DshPartnersService, DshCaptainsService],
     }).compile();
 
     ordersService = module.get<DshOrdersService>(DshOrdersService);
@@ -28,4 +24,3 @@ describe('DSH Service', () => {
     expect(captainsService).toBeDefined();
   });
 });
-

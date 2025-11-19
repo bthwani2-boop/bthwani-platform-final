@@ -32,4 +32,3 @@ describe('HelperText', () => {
     expect(helper).toHaveAttribute('aria-live', 'polite');
   });
 });
-

@@ -6,8 +6,14 @@
 
 export const SND_CONFIG = {
   // Request configuration
-  INSTANT_REQUEST_TIMEOUT_MINUTES: parseInt(process.env.VAR_SND_INSTANT_REQUEST_TIMEOUT_MINUTES || '30', 10),
-  SPECIALIZED_REQUEST_TIMEOUT_HOURS: parseInt(process.env.VAR_SND_SPECIALIZED_REQUEST_TIMEOUT_HOURS || '24', 10),
+  INSTANT_REQUEST_TIMEOUT_MINUTES: parseInt(
+    process.env.VAR_SND_INSTANT_REQUEST_TIMEOUT_MINUTES || '30',
+    10,
+  ),
+  SPECIALIZED_REQUEST_TIMEOUT_HOURS: parseInt(
+    process.env.VAR_SND_SPECIALIZED_REQUEST_TIMEOUT_HOURS || '24',
+    10,
+  ),
 
   // Pricing configuration
   DEFAULT_BASE_FARE_YER: parseInt(process.env.VAR_SND_DEFAULT_BASE_FARE_YER || '5000', 10),
@@ -26,4 +32,3 @@ export const SND_CONFIG = {
 } as const;
 
 export type SndConfig = typeof SND_CONFIG;
-

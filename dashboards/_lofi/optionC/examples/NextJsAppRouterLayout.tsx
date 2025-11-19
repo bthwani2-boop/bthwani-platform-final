@@ -1,6 +1,6 @@
 /**
  * مثال تكامل مع Next.js App Router
- * 
+ *
  * استخدم هذا الملف كـ layout.tsx في app/dashboards/
  */
 
@@ -17,7 +17,7 @@ function useAuth() {
   // - Auth Context
   // - Zustand Store
   // - أو API call
-  
+
   return {
     user: {
       id: 'user-123',
@@ -28,11 +28,7 @@ function useAuth() {
   };
 }
 
-export default function DashboardsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, isLoading } = useAuth();
 
@@ -51,13 +47,8 @@ export default function DashboardsLayout({
   }
 
   return (
-    <Shell
-      userRoles={user.roles}
-      locale={user.locale}
-      currentHubId={currentHubId}
-    >
+    <Shell userRoles={user.roles} locale={user.locale} currentHubId={currentHubId}>
       {children}
     </Shell>
   );
 }
-

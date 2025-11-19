@@ -60,11 +60,6 @@ import {
     LeaveService,
     PayrollFinIntegrationService,
   ],
-  exports: [
-    PayrollEngine,
-    AttendanceService,
-    LeaveService,
-  ],
+  exports: [PayrollEngine, AttendanceService, LeaveService],
 })
 export class HrModule {}
-

@@ -1,8 +1,8 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {SndAuditLogger} from './audit-logger.service';
-import {SndAuditLogRepository} from '../repositories/snd-audit-log.repository';
-import {LoggerService} from '@core/services/logger.service';
-import {SndAuditLogEntity} from '../entities/snd-audit-log.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { SndAuditLogger } from './audit-logger.service';
+import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
+import { LoggerService } from '@core/services/logger.service';
+import { SndAuditLogEntity } from '../entities/snd-audit-log.entity';
 
 describe('SndAuditLogger', () => {
   let service: SndAuditLogger;
@@ -68,13 +68,13 @@ describe('SndAuditLogger', () => {
         entityId: 'request-1',
         action: 'update',
         userId: 'user-1',
-        oldValues: {status: 'pending'},
-        newValues: {status: 'completed'},
+        oldValues: { status: 'pending' },
+        newValues: { status: 'completed' },
       });
 
       const callArgs = auditLogRepository.create.mock.calls[0][0];
-      expect(callArgs.old_values).toEqual({status: 'pending'});
-      expect(callArgs.new_values).toEqual({status: 'completed'});
+      expect(callArgs.old_values).toEqual({ status: 'pending' });
+      expect(callArgs.new_values).toEqual({ status: 'completed' });
     });
 
     it('should handle errors gracefully', async () => {
@@ -91,4 +91,3 @@ describe('SndAuditLogger', () => {
     });
   });
 });
-

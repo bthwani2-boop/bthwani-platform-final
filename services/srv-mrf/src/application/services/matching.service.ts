@@ -7,7 +7,10 @@ import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.en
 import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
 import { MRF_CONFIG } from '../../config/mrf.config';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
-import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
+import {
+  MrfAuditEntityType,
+  MrfAuditAction,
+} from '../../infrastructure/entities/mrf-audit-log.entity';
 
 @Injectable()
 export class MatchingService {
@@ -97,12 +100,7 @@ export class MatchingService {
         const foundReport = report.type === ReportType.FOUND ? report : candidate;
 
         this.notificationAdapter
-          .notifyMatchCreated(
-            lostReport.user_id,
-            foundReport.user_id,
-            savedMatch.id,
-            reportId,
-          )
+          .notifyMatchCreated(lostReport.user_id, foundReport.user_id, savedMatch.id, reportId)
           .catch((error) => {
             this.logger.error('Error sending match notification', {
               error: error instanceof Error ? error.message : String(error),
@@ -181,4 +179,3 @@ export class MatchingService {
     return degrees * (Math.PI / 180);
   }
 }
-

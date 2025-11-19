@@ -10,9 +10,7 @@ export const envSchema = Joi.object({
     .valid('development', 'staging', 'production')
     .default('development')
     .description('Application environment'),
-  SERVICE_NAME: Joi.string()
-    .default('bthwani-platform')
-    .description('Service identifier'),
+  SERVICE_NAME: Joi.string().default('bthwani-platform').description('Service identifier'),
   HTTP_PORT: Joi.number().integer().min(1).max(65535).default(3000).description('HTTP server port'),
 
   // Database Configuration
@@ -25,8 +23,16 @@ export const envSchema = Joi.object({
   DB_USER: Joi.string().default('postgres').description('Database user'),
   DB_PASSWORD: Joi.string().default('postgres').description('Database password'),
   DB_NAME: Joi.string().default('bthwani_dev').description('Database name'),
-  DB_POOL_MIN: Joi.number().integer().min(1).default(2).description('Database pool minimum connections'),
-  DB_POOL_MAX: Joi.number().integer().min(1).default(10).description('Database pool maximum connections'),
+  DB_POOL_MIN: Joi.number()
+    .integer()
+    .min(1)
+    .default(2)
+    .description('Database pool minimum connections'),
+  DB_POOL_MAX: Joi.number()
+    .integer()
+    .min(1)
+    .default(10)
+    .description('Database pool maximum connections'),
 
   // Cache Configuration
   CACHE_URL: Joi.string()
@@ -53,10 +59,7 @@ export const envSchema = Joi.object({
     .optional()
     .default('PLACEHOLDER_JWT_SECRET')
     .description('JWT secret for HS256 (must be configured from control panel)'),
-  JWT_ALG: Joi.string()
-    .valid('RS256', 'HS256')
-    .default('RS256')
-    .description('JWT algorithm'),
+  JWT_ALG: Joi.string().valid('RS256', 'HS256').default('RS256').description('JWT algorithm'),
 
   // Webhook Security - PLACEHOLDERS (Control Panel Managed)
   WEBHOOK_SECRET: Joi.string()
@@ -124,10 +127,7 @@ export const envSchema = Joi.object({
     .valid('error', 'warn', 'info', 'debug', 'verbose')
     .default('info')
     .description('Logging level'),
-  LOG_FORMAT: Joi.string()
-    .valid('json', 'text')
-    .default('json')
-    .description('Log format'),
+  LOG_FORMAT: Joi.string().valid('json', 'text').default('json').description('Log format'),
 
   // Timezone
   TZ: Joi.string().default('Asia/Aden').description('Application timezone'),
@@ -136,11 +136,7 @@ export const envSchema = Joi.object({
 /**
  * List of configuration keys that must NOT be placeholders in production
  */
-export const CRITICAL_CONFIG_KEYS = [
-  'JWT_ISSUER',
-  'JWT_PUBLIC_KEY',
-  'WEBHOOK_SECRET',
-] as const;
+export const CRITICAL_CONFIG_KEYS = ['JWT_ISSUER', 'JWT_PUBLIC_KEY', 'WEBHOOK_SECRET'] as const;
 
 /**
  * Check if a value is a placeholder
@@ -198,4 +194,3 @@ export const DEFAULT_VALUES: Record<string, any> = {
 export function getDefaultValue(key: string): any {
   return DEFAULT_VALUES[key];
 }
-

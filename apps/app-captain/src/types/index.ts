@@ -70,7 +70,7 @@ export type RootStackParamList = {
 
 export type AuthStackParamList = {
   Login: undefined;
-  Verify: {phoneNumber: string};
+  Verify: { phoneNumber: string };
 };
 
 export type MainTabParamList = {
@@ -89,16 +89,16 @@ export type DashboardStackParamList = {
 
 export type OrdersStackParamList = {
   OrdersList: undefined;
-  OrderDetails: {orderId: string};
-  OrderTracking: {orderId: string};
-  OrderChat: {orderId: string};
+  OrderDetails: { orderId: string };
+  OrderTracking: { orderId: string };
+  OrderChat: { orderId: string };
 };
 
 export type TripsStackParamList = {
   TripsList: undefined;
-  TripDetails: {tripId: string};
-  TripTracking: {tripId: string};
-  TripSOS: {tripId: string};
+  TripDetails: { tripId: string };
+  TripTracking: { tripId: string };
+  TripSOS: { tripId: string };
 };
 
 export type EarningsStackParamList = {
@@ -106,7 +106,7 @@ export type EarningsStackParamList = {
   Wallet: undefined;
   Transactions: undefined;
   Settlements: undefined;
-  SettlementDetails: {settlementId: string};
+  SettlementDetails: { settlementId: string };
 };
 
 export type ProfileStackParamList = {
@@ -115,4 +115,3 @@ export type ProfileStackParamList = {
   Vehicle: undefined;
   Notifications: undefined;
 };
-

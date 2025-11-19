@@ -14,7 +14,7 @@ export default function OrdersPage() {
   const t = useTranslations('Orders');
   const locale = useLocale();
   const router = useRouter();
-  
+
   const { data, isLoading, error } = useOrders();
   const orders = data?.data || [];
 
@@ -47,9 +47,7 @@ export default function OrdersPage() {
   return (
     <ProtectedRoute>
       <div className="container mx-auto px-4 py-12">
-        <h1 className="text-4xl font-bold mb-8 text-gray-900">
-          {t('title')}
-        </h1>
+        <h1 className="text-4xl font-bold mb-8 text-gray-900">{t('title')}</h1>
 
         {orders.length === 0 ? (
           <Card>
@@ -94,4 +92,3 @@ export default function OrdersPage() {
     </ProtectedRoute>
   );
 }
-

@@ -7,7 +7,10 @@ import { ReportStatus } from '../../infrastructure/entities/report.entity';
 import { RespondMatchDto } from '../../interfaces/dto/matches/respond-match.dto';
 import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
-import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
+import {
+  MrfAuditEntityType,
+  MrfAuditAction,
+} from '../../infrastructure/entities/mrf-audit-log.entity';
 
 @Injectable()
 export class MatchCommandService {
@@ -142,4 +145,3 @@ export class MatchCommandService {
     return match;
   }
 }
-

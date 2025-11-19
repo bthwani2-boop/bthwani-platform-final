@@ -1,15 +1,15 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {ConflictException, NotFoundException} from '@nestjs/common';
-import {FeesAdminService} from './fees-admin.service';
-import {FeeProfileRepository} from '../repositories/fee-profile.repository';
-import {AuditLogService} from './audit-log.service';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ConflictException, NotFoundException } from '@nestjs/common';
+import { FeesAdminService } from './fees-admin.service';
+import { FeeProfileRepository } from '../repositories/fee-profile.repository';
+import { AuditLogService } from './audit-log.service';
 import {
   FeeProfileEntity,
   FeeProfileStatus,
   FeeProfileScope,
 } from '../entities/fee-profile.entity';
-import {CreateFeeProfileDto} from '../dto/fees/create-fee-profile.dto';
-import {UpdateFeeProfileDto} from '../dto/fees/update-fee-profile.dto';
+import { CreateFeeProfileDto } from '../dto/fees/create-fee-profile.dto';
+import { UpdateFeeProfileDto } from '../dto/fees/update-fee-profile.dto';
 
 describe('FeesAdminService', () => {
   let service: FeesAdminService;
@@ -74,9 +74,9 @@ describe('FeesAdminService', () => {
       const existing = new FeeProfileEntity();
       feeProfileRepository.findByCode.mockResolvedValue(existing);
 
-      await expect(
-        service.createFeeProfile(createDto, 'user-1', 'user@test.com'),
-      ).rejects.toThrow(ConflictException);
+      await expect(service.createFeeProfile(createDto, 'user-1', 'user@test.com')).rejects.toThrow(
+        ConflictException,
+      );
     });
   });
 
@@ -87,7 +87,7 @@ describe('FeesAdminService', () => {
       feeProfileRepository.findOne.mockResolvedValue(profile);
       feeProfileRepository.update.mockResolvedValue(profile);
 
-      const updateDto: UpdateFeeProfileDto = {fee_percentage: 6};
+      const updateDto: UpdateFeeProfileDto = { fee_percentage: 6 };
       const result = await service.updateFeeProfile(
         'profile-1',
         updateDto,
@@ -108,4 +108,3 @@ describe('FeesAdminService', () => {
     });
   });
 });
-

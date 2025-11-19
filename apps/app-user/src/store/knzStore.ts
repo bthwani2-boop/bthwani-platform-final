@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   KnzListing,
   KnzOrder,
@@ -11,8 +11,8 @@ import {
   SendMessageRequest,
   ReportAbuseRequest,
 } from '../types/knz';
-import {PaginatedResponse} from '../types';
-import {knzService} from '../services/knz/knzService';
+import { PaginatedResponse } from '../types';
+import { knzService } from '../services/knz/knzService';
 
 interface KnzState {
   // Listings
@@ -63,7 +63,10 @@ interface KnzState {
     request: UpdateListingRequest,
   ) => Promise<KnzListing>;
   deleteListing: (listingId: string) => Promise<void>;
-  reportAbuse: (listingId: string, request: ReportAbuseRequest) => Promise<void>;
+  reportAbuse: (
+    listingId: string,
+    request: ReportAbuseRequest,
+  ) => Promise<void>;
 
   // Categories
   fetchCategories: () => Promise<void>;
@@ -134,11 +137,13 @@ export const useKnzStore = create<KnzState>((set, get) => ({
 
   // Listings
   fetchListings: async (params = {}) => {
-    set({listingsLoading: true, listingsError: null});
+    set({ listingsLoading: true, listingsError: null });
     try {
       const response = await knzService.getListings(params);
       set({
-        listings: Array.isArray(response) ? response : (response as any).data || [],
+        listings: Array.isArray(response)
+          ? response
+          : (response as any).data || [],
         listingsLoading: false,
       });
     } catch (error: any) {
@@ -152,7 +157,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   fetchFeaturedListings: async () => {
     try {
       const listings = await knzService.getFeaturedListings();
-      set({featuredListings: listings});
+      set({ featuredListings: listings });
     } catch (error: any) {
       console.error('Featured listings error:', error);
     }
@@ -169,7 +174,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   },
 
   fetchListingDetails: async (listingId: string) => {
-    set({listingsLoading: true, listingsError: null});
+    set({ listingsLoading: true, listingsError: null });
     try {
       const listing = await knzService.getListingDetails(listingId);
       set({
@@ -185,10 +190,10 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   },
 
   createListing: async (request: CreateListingRequest) => {
-    set({listingsLoading: true, listingsError: null});
+    set({ listingsLoading: true, listingsError: null });
     try {
       const listing = await knzService.createListing(request);
-      set({listingsLoading: false});
+      set({ listingsLoading: false });
       return listing;
     } catch (error: any) {
       set({
@@ -199,11 +204,8 @@ export const useKnzStore = create<KnzState>((set, get) => ({
     }
   },
 
-  updateListing: async (
-    listingId: string,
-    request: UpdateListingRequest,
-  ) => {
-    set({listingsLoading: true, listingsError: null});
+  updateListing: async (listingId: string, request: UpdateListingRequest) => {
+    set({ listingsLoading: true, listingsError: null });
     try {
       const listing = await knzService.updateListing(listingId, request);
       set({
@@ -221,10 +223,10 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   },
 
   deleteListing: async (listingId: string) => {
-    set({listingsLoading: true, listingsError: null});
+    set({ listingsLoading: true, listingsError: null });
     try {
       await knzService.deleteListing(listingId);
-      set({listingsLoading: false});
+      set({ listingsLoading: false });
     } catch (error: any) {
       set({
         listingsLoading: false,
@@ -245,7 +247,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
 
   // Categories
   fetchCategories: async () => {
-    set({categoriesLoading: true});
+    set({ categoriesLoading: true });
     try {
       const categories = await knzService.getCategories();
       set({
@@ -253,14 +255,14 @@ export const useKnzStore = create<KnzState>((set, get) => ({
         categoriesLoading: false,
       });
     } catch (error: any) {
-      set({categoriesLoading: false});
+      set({ categoriesLoading: false });
       console.error('Categories error:', error);
     }
   },
 
   // Orders
   fetchOrders: async (page = 1, limit = 20) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const response = await knzService.getOrders(page, limit);
       set({
@@ -276,7 +278,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   },
 
   fetchSellerOrders: async (page = 1, limit = 20) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const response = await knzService.getSellerOrders(page, limit);
       set({
@@ -292,7 +294,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   },
 
   fetchOrderDetails: async (orderId: string) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const order = await knzService.getOrderDetails(orderId);
       set({
@@ -308,10 +310,10 @@ export const useKnzStore = create<KnzState>((set, get) => ({
   },
 
   createOrder: async (request: CreateOrderRequest) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const order = await knzService.createOrder(request);
-      set({ordersLoading: false});
+      set({ ordersLoading: false });
       return order;
     } catch (error: any) {
       set({
@@ -324,7 +326,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
 
   // Messages
   fetchMessageThreads: async () => {
-    set({messagesLoading: true});
+    set({ messagesLoading: true });
     try {
       const threads = await knzService.getMessageThreads();
       set({
@@ -332,13 +334,13 @@ export const useKnzStore = create<KnzState>((set, get) => ({
         messagesLoading: false,
       });
     } catch (error: any) {
-      set({messagesLoading: false});
+      set({ messagesLoading: false });
       console.error('Message threads error:', error);
     }
   },
 
   fetchSellerMessageThreads: async () => {
-    set({messagesLoading: true});
+    set({ messagesLoading: true });
     try {
       const threads = await knzService.getSellerMessageThreads();
       set({
@@ -346,13 +348,13 @@ export const useKnzStore = create<KnzState>((set, get) => ({
         messagesLoading: false,
       });
     } catch (error: any) {
-      set({messagesLoading: false});
+      set({ messagesLoading: false });
       console.error('Seller message threads error:', error);
     }
   },
 
   fetchThreadMessages: async (threadId: string) => {
-    set({messagesLoading: true});
+    set({ messagesLoading: true });
     try {
       const messages = await knzService.getThreadMessages(threadId);
       const thread = await knzService.getThreadDetails(threadId);
@@ -362,7 +364,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
         messagesLoading: false,
       });
     } catch (error: any) {
-      set({messagesLoading: false});
+      set({ messagesLoading: false });
       console.error('Thread messages error:', error);
     }
   },
@@ -388,7 +390,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
 
   // Favorites
   fetchFavorites: async () => {
-    set({favoritesLoading: true});
+    set({ favoritesLoading: true });
     try {
       const favorites = await knzService.getFavorites();
       set({
@@ -396,7 +398,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
         favoritesLoading: false,
       });
     } catch (error: any) {
-      set({favoritesLoading: false});
+      set({ favoritesLoading: false });
       console.error('Favorites error:', error);
     }
   },
@@ -425,7 +427,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
 
   // My Listings
   fetchMyListings: async () => {
-    set({myListingsLoading: true});
+    set({ myListingsLoading: true });
     try {
       const listings = await knzService.getMyListings();
       set({
@@ -433,7 +435,7 @@ export const useKnzStore = create<KnzState>((set, get) => ({
         myListingsLoading: false,
       });
     } catch (error: any) {
-      set({myListingsLoading: false});
+      set({ myListingsLoading: false });
       console.error('My listings error:', error);
     }
   },
@@ -467,15 +469,14 @@ export const useKnzStore = create<KnzState>((set, get) => ({
 
   // Utils
   setSelectedListing: (listing: KnzListing | null) => {
-    set({selectedListing: listing});
+    set({ selectedListing: listing });
   },
 
   setSelectedOrder: (order: KnzOrder | null) => {
-    set({selectedOrder: order});
+    set({ selectedOrder: order });
   },
 
   clearError: () => {
-    set({listingsError: null, ordersError: null});
+    set({ listingsError: null, ordersError: null });
   },
 }));
-

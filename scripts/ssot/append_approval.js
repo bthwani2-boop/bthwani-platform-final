@@ -8,7 +8,8 @@ const fs = require('fs');
 const path = require('path');
 
 const args = process.argv.slice(2);
-const logPath = args.find((arg) => arg.startsWith('--log'))?.split('=')[1] || 'registry/APPROVALS_LOG.md';
+const logPath =
+  args.find((arg) => arg.startsWith('--log'))?.split('=')[1] || 'registry/APPROVALS_LOG.md';
 const session = args.find((arg) => arg.startsWith('--session'))?.split('=')[1] || 'UNKNOWN';
 const entity = args.find((arg) => arg.startsWith('--entity'))?.split('=')[1] || 'UNKNOWN';
 const action = args.find((arg) => arg.startsWith('--action'))?.split('=')[1] || 'UNKNOWN';
@@ -60,4 +61,3 @@ if (!fs.existsSync(logDir)) {
 // Write log
 fs.writeFileSync(logPath, logContent);
 console.log(`✅ Approval entry appended to: ${logPath}`);
-

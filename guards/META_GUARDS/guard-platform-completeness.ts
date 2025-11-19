@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * G-PLATFORM-COMPLETENESS
- * 
+ *
  * حارس حاكم للتحقق من اكتمال المنصة بدقة 100%
  * يفحص جميع المكونات: الخدمات، التطبيقات، الويب، لوحات التحكم، الاختبارات، التكامل
  */
@@ -63,9 +63,11 @@ function readServicesStatus(): ServiceStatus[] {
     return services;
   }
 
-  const serviceDirs = fs.readdirSync(servicesDir).filter(dir => 
-    dir.startsWith('srv-') && fs.statSync(path.join(servicesDir, dir)).isDirectory()
-  );
+  const serviceDirs = fs
+    .readdirSync(servicesDir)
+    .filter(
+      (dir) => dir.startsWith('srv-') && fs.statSync(path.join(servicesDir, dir)).isDirectory(),
+    );
 
   for (const serviceDir of serviceDirs) {
     const servicePath = path.join(servicesDir, serviceDir);
@@ -96,29 +98,41 @@ function readServicesStatus(): ServiceStatus[] {
     const hasDTOs = fs.existsSync(path.join(srcPath, 'interfaces', 'dto'));
     // Check for migrations - look for service code in filename (case-insensitive)
     const migrationsDir = path.join(process.cwd(), 'migrations');
-    const hasMigrations = fs.existsSync(migrationsDir) && 
-      fs.readdirSync(migrationsDir)
-        .filter(f => f.endsWith('.ts') && !f.includes('spec'))
-        .some(f => {
+    const hasMigrations =
+      fs.existsSync(migrationsDir) &&
+      fs
+        .readdirSync(migrationsDir)
+        .filter((f) => f.endsWith('.ts') && !f.includes('spec'))
+        .some((f) => {
           const lowerF = f.toLowerCase();
           const lowerCode = code.toLowerCase();
           // Check if migration file contains service code or service-specific table names
-          return lowerF.includes(lowerCode) || 
-                 (lowerCode === 'kwd' && (lowerF.includes('listing') || lowerF.includes('job'))) ||
-                 (lowerCode === 'arb' && (lowerF.includes('booking') || lowerF.includes('offer') || lowerF.includes('escrow'))) ||
-                 (lowerCode === 'amn' && (lowerF.includes('trip') || lowerF.includes('quote') || lowerF.includes('zone'))) ||
-                 (lowerCode === 'dsh' && (lowerF.includes('order') || lowerF.includes('dsh') || lowerF.includes('thwani'))) ||
-                 (lowerCode === 'esf' && lowerF.includes('esf')) ||
-                 (lowerCode === 'snd' && lowerF.includes('snd')) ||
-                 (lowerCode === 'wlt' && lowerF.includes('wlt')) ||
-                 (lowerCode === 'mrf' && lowerF.includes('mrf')) ||
-                 (lowerCode === 'knz' && lowerF.includes('knz')) ||
-                 (lowerCode === 'fin' && lowerF.includes('fin')) ||
-                 (lowerCode === 'hr' && lowerF.includes('hr')) ||
-                 (lowerCode === 'assets' && lowerF.includes('asset'));
+          return (
+            lowerF.includes(lowerCode) ||
+            (lowerCode === 'kwd' && (lowerF.includes('listing') || lowerF.includes('job'))) ||
+            (lowerCode === 'arb' &&
+              (lowerF.includes('booking') ||
+                lowerF.includes('offer') ||
+                lowerF.includes('escrow'))) ||
+            (lowerCode === 'amn' &&
+              (lowerF.includes('trip') || lowerF.includes('quote') || lowerF.includes('zone'))) ||
+            (lowerCode === 'dsh' &&
+              (lowerF.includes('order') || lowerF.includes('dsh') || lowerF.includes('thwani'))) ||
+            (lowerCode === 'esf' && lowerF.includes('esf')) ||
+            (lowerCode === 'snd' && lowerF.includes('snd')) ||
+            (lowerCode === 'wlt' && lowerF.includes('wlt')) ||
+            (lowerCode === 'mrf' && lowerF.includes('mrf')) ||
+            (lowerCode === 'knz' && lowerF.includes('knz')) ||
+            (lowerCode === 'fin' && lowerF.includes('fin')) ||
+            (lowerCode === 'hr' && lowerF.includes('hr')) ||
+            (lowerCode === 'assets' && lowerF.includes('asset'))
+          );
         });
-    const hasOpenAPI = fs.existsSync(path.join(process.cwd(), 'oas', 'services', code.toLowerCase(), 'openapi.yaml'));
-    const hasTests = fs.existsSync(path.join(servicePath, 'src', 'tests')) || 
+    const hasOpenAPI = fs.existsSync(
+      path.join(process.cwd(), 'oas', 'services', code.toLowerCase(), 'openapi.yaml'),
+    );
+    const hasTests =
+      fs.existsSync(path.join(servicePath, 'src', 'tests')) ||
       fs.existsSync(path.join(process.cwd(), 'test', code.toLowerCase()));
 
     services.push({
@@ -151,9 +165,9 @@ function readAppsStatus(): AppStatus[] {
     return apps;
   }
 
-  const appDirs = fs.readdirSync(appsDir).filter(dir => 
-    dir.startsWith('app-') && fs.statSync(path.join(appsDir, dir)).isDirectory()
-  );
+  const appDirs = fs
+    .readdirSync(appsDir)
+    .filter((dir) => dir.startsWith('app-') && fs.statSync(path.join(appsDir, dir)).isDirectory());
 
   for (const appDir of appDirs) {
     const appPath = path.join(appsDir, appDir);
@@ -169,17 +183,20 @@ function readAppsStatus(): AppStatus[] {
       name = packageJson.name || code;
     }
 
-    const hasInfrastructure = fs.existsSync(path.join(appPath, 'src')) &&
+    const hasInfrastructure =
+      fs.existsSync(path.join(appPath, 'src')) &&
       (fs.existsSync(path.join(appPath, 'src', 'services')) ||
-       fs.existsSync(path.join(appPath, 'src', 'navigation')) ||
-       fs.existsSync(path.join(appPath, 'src', 'store')));
-    
+        fs.existsSync(path.join(appPath, 'src', 'navigation')) ||
+        fs.existsSync(path.join(appPath, 'src', 'store')));
+
     const screensPath = path.join(appPath, 'src', 'screens');
     const hasScreens = fs.existsSync(screensPath);
-    const screenCount = hasScreens ? 
-      fs.readdirSync(screensPath, { recursive: true }).filter(f => 
-        f.endsWith('.tsx') || f.endsWith('.ts')
-      ).length : 0;
+    const screenCount = hasScreens
+      ? fs.readdirSync(screensPath, { recursive: true }).filter((f) => {
+          const fileStr = typeof f === 'string' ? f : f.toString();
+          return fileStr.endsWith('.tsx') || fileStr.endsWith('.ts');
+        }).length
+      : 0;
 
     const hasServices = fs.existsSync(path.join(appPath, 'src', 'services'));
 
@@ -208,19 +225,19 @@ function readWebStatus(): WebStatus[] {
     return webSurfaces;
   }
 
-  const webDirs = fs.readdirSync(webDir).filter(dir => 
-    fs.statSync(path.join(webDir, dir)).isDirectory() &&
-    !dir.startsWith('_')
-  );
+  const webDirs = fs
+    .readdirSync(webDir)
+    .filter((dir) => fs.statSync(path.join(webDir, dir)).isDirectory() && !dir.startsWith('_'));
 
   for (const webDirName of webDirs) {
     const webPath = path.join(webDir, webDirName);
     const packageJsonPath = path.join(webPath, 'package.json');
     const hasInfrastructure = fs.existsSync(packageJsonPath);
-    const hasPages = fs.existsSync(path.join(webPath, 'src', 'app')) ||
-                     fs.existsSync(path.join(webPath, 'pages'));
-    const hasComponents = fs.existsSync(path.join(webPath, 'src', 'components')) ||
-                         fs.existsSync(path.join(webPath, 'components'));
+    const hasPages =
+      fs.existsSync(path.join(webPath, 'src', 'app')) || fs.existsSync(path.join(webPath, 'pages'));
+    const hasComponents =
+      fs.existsSync(path.join(webPath, 'src', 'components')) ||
+      fs.existsSync(path.join(webPath, 'components'));
 
     webSurfaces.push({
       code: webDirName.toUpperCase(),
@@ -245,24 +262,30 @@ function readDashboardsStatus(): DashboardStatus[] {
     return dashboards;
   }
 
-  const dashboardDirs = fs.readdirSync(dashboardsDir).filter(dir => 
-    dir.startsWith('dash-') && fs.statSync(path.join(dashboardsDir, dir)).isDirectory()
-  );
+  const dashboardDirs = fs
+    .readdirSync(dashboardsDir)
+    .filter(
+      (dir) => dir.startsWith('dash-') && fs.statSync(path.join(dashboardsDir, dir)).isDirectory(),
+    );
 
   // Check for unified dashboard in web/dashboards
   const unifiedDashboardPath = path.join(process.cwd(), 'web', 'dashboards');
-  const hasUnifiedDashboard = fs.existsSync(unifiedDashboardPath) &&
+  const hasUnifiedDashboard =
+    fs.existsSync(unifiedDashboardPath) &&
     (fs.existsSync(path.join(unifiedDashboardPath, 'package.json')) ||
-     fs.existsSync(path.join(unifiedDashboardPath, 'src')));
+      fs.existsSync(path.join(unifiedDashboardPath, 'src')));
 
   for (const dashDir of dashboardDirs) {
     const dashPath = path.join(dashboardsDir, dashDir);
     const hasCatalog = fs.existsSync(path.join(dashPath, 'SCREENS_CATALOG.csv'));
-    const hasGuards = fs.existsSync(path.join(process.cwd(), 'dashboards', 'guards', `${dashDir}.yml`));
+    const hasGuards = fs.existsSync(
+      path.join(process.cwd(), 'dashboards', 'guards', `${dashDir}.yml`),
+    );
     // If unified dashboard exists, consider individual dashboards as implemented
-    const hasImplementation = hasUnifiedDashboard ||
-                              fs.existsSync(path.join(dashPath, 'src')) ||
-                              fs.existsSync(path.join(dashPath, 'package.json'));
+    const hasImplementation =
+      hasUnifiedDashboard ||
+      fs.existsSync(path.join(dashPath, 'src')) ||
+      fs.existsSync(path.join(dashPath, 'package.json'));
 
     dashboards.push({
       code: dashDir.toUpperCase(),
@@ -472,10 +495,12 @@ export async function runPlatformCompletenessGuard(): Promise<GuardResult> {
   // حساب الملخص
   const summary = {
     total: issues.length,
-    errors: issues.filter(i => i.severity === 'error_auto_fixable' || i.severity === 'error_manual_dec').length,
-    warnings: issues.filter(i => i.severity === 'warning').length,
-    auto_fixable: issues.filter(i => i.severity === 'error_auto_fixable').length,
-    manual_dec: issues.filter(i => i.severity === 'error_manual_dec').length,
+    errors: issues.filter(
+      (i) => i.severity === 'error_auto_fixable' || i.severity === 'error_manual_dec',
+    ).length,
+    warnings: issues.filter((i) => i.severity === 'warning').length,
+    auto_fixable: issues.filter((i) => i.severity === 'error_auto_fixable').length,
+    manual_dec: issues.filter((i) => i.severity === 'error_manual_dec').length,
   };
 
   const endTime = Date.now();
@@ -493,13 +518,12 @@ export async function runPlatformCompletenessGuard(): Promise<GuardResult> {
 // تشغيل الحارس إذا تم استدعاؤه مباشرة
 if (require.main === module) {
   runPlatformCompletenessGuard()
-    .then(result => {
+    .then((result) => {
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.summary.errors > 0 ? 1 : 0);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error running guard:', error);
       process.exit(1);
     });
 }
-

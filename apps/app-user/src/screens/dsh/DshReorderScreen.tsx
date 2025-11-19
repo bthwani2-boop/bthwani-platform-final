@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const DshReorderScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
+  const { orderId } = route.params as { orderId: string };
   const {
     selectedOrder,
     fetchOrderDetails,
@@ -41,28 +41,24 @@ export const DshReorderScreen: React.FC = () => {
       'إعادة الطلب',
       `هل تريد إعادة طلب #${selectedOrder.orderNumber}؟`,
       [
-        {text: 'إلغاء', style: 'cancel'},
+        { text: 'إلغاء', style: 'cancel' },
         {
           text: 'نعم',
           onPress: async () => {
             setReordering(true);
             try {
               const newOrder = await reorder(orderId);
-              Alert.alert(
-                'نجح',
-                `تم إنشاء طلب جديد #${newOrder.orderNumber}`,
-                [
-                  {
-                    text: 'حسناً',
-                    onPress: () => {
-                      (navigation as any).navigate('Dsh', {
-                        screen: 'DshOrderDetails',
-                        params: {orderId: newOrder.id},
-                      });
-                    },
+              Alert.alert('نجح', `تم إنشاء طلب جديد #${newOrder.orderNumber}`, [
+                {
+                  text: 'حسناً',
+                  onPress: () => {
+                    (navigation as any).navigate('Dsh', {
+                      screen: 'DshOrderDetails',
+                      params: { orderId: newOrder.id },
+                    });
                   },
-                ],
-              );
+                },
+              ]);
             } catch (error: any) {
               Alert.alert('خطأ', error.message || 'فشل إعادة الطلب');
             } finally {
@@ -79,7 +75,12 @@ export const DshReorderScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+    return (
+      <ErrorView
+        message={ordersError}
+        onRetry={() => fetchOrderDetails(orderId)}
+      />
+    );
   }
 
   if (!selectedOrder) {
@@ -143,7 +144,10 @@ export const DshReorderScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.reorderButton, reordering && styles.reorderButtonDisabled]}
+          style={[
+            styles.reorderButton,
+            reordering && styles.reorderButtonDisabled,
+          ]}
           onPress={handleReorder}
           disabled={reordering}>
           {reordering ? (
@@ -275,4 +279,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

@@ -16,7 +16,9 @@ export class CaptainAvailabilityRepository {
     return this.repository.findOne({ captain_id: captainId });
   }
 
-  async createOrUpdate(availability: CaptainAvailabilityEntity): Promise<CaptainAvailabilityEntity> {
+  async createOrUpdate(
+    availability: CaptainAvailabilityEntity,
+  ): Promise<CaptainAvailabilityEntity> {
     this.em.persist(availability);
     await this.em.flush();
     return availability;
@@ -26,4 +28,3 @@ export class CaptainAvailabilityRepository {
     return this.repository.find({ is_available: true });
   }
 }
-

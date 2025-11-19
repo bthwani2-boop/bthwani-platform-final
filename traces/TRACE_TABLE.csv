@@ -1,35 +1,4 @@
 surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
-APP-CAPTAIN,CAPTAIN_AVAILABILITY,set_availability,dls_cap_availability_set,POST,/api/dls/captain/availability,captain,TRUE,تفعيل/تعطيل الدوام وتحديد المناطق
-APP-CAPTAIN,CAPTAIN_CHAT,send_message,dls_cap_chat_send,POST,/api/dls/captain/orders/{order_id}/chat/messages,captain,TRUE,سجل الدردشة مع إرسال الرسائل
-APP-CAPTAIN,CAPTAIN_CHAT_HISTORY,list_messages,dls_cap_chat_list,GET,/api/dls/captain/orders/{order_id}/chat/messages,captain,TRUE,استعراض سجل الدردشة مع دعم pagination
-APP-CAPTAIN,CAPTAIN_CHAT_READ_ACK,ack_read,dls_cap_chat_read_ack,POST,/api/dls/captain/orders/{order_id}/chat/read-ack,captain,TRUE,تأشير الرسائل كمقروءة
-APP-CAPTAIN,CAPTAIN_EARNINGS,load_earnings,dls_cap_earnings_get,GET,/api/dls/captain/earnings,captain,TRUE,عرض أرباح الكابتن
-APP-CAPTAIN,CAPTAIN_FLOW_ARRIVED_CUSTOMER,arrived_customer,dls_cap_orders_arrived_customer,POST,/api/dls/captain/orders/{order_id}/arrived-customer,captain,TRUE,تأكيد الوصول إلى العميل
-APP-CAPTAIN,CAPTAIN_FLOW_ARRIVED_STORE,arrived_store,dls_cap_orders_arrived_store,POST,/api/dls/captain/orders/{order_id}/arrived-store,captain,TRUE,تأكيد الوصول إلى المتجر
-APP-CAPTAIN,CAPTAIN_FLOW_DELIVERED,delivered_pod,dls_cap_orders_delivered,POST,/api/dls/captain/orders/{order_id}/delivered,captain,TRUE,إقرار إتمام التسليم النهائي
-APP-CAPTAIN,CAPTAIN_FLOW_PICKED_UP,picked_up,dls_cap_orders_picked_up,POST,/api/dls/captain/orders/{order_id}/picked-up,captain,TRUE,إقرار استلام الطلب من المتجر
-APP-CAPTAIN,CAPTAIN_FLOW_REJECT,reject_order,dls_cap_orders_reject,POST,/api/dls/captain/orders/{order_id}/reject,captain,TRUE,رفض الطلب مع سبب متوافق
-APP-CAPTAIN,CAPTAIN_LOCATION_UPDATE,update_location,dls_cap_location_update,POST,/api/dls/captain/location,captain,TRUE,نبضات الموقع الدورية
-APP-CAPTAIN,CAPTAIN_ORDERS_LIST,list_orders,dls_cap_orders_list,GET,/api/dls/captain/orders,captain,TRUE,قائمة الطلبات مع دعم cursor/limit
-APP-CAPTAIN,CAPTAIN_ORDER_DETAILS,load_order,dls_cap_orders_get,GET,/api/dls/captain/orders/{order_id},captain,TRUE,عرض تفاصيل الطلب الحالية
-APP-CAPTAIN,CAPTAIN_ORDER_FLOW,accept_order,dls_cap_orders_accept,POST,/api/dls/captain/orders/{order_id}/accept,captain,TRUE,قبول/رفض/إشعارات الوصول والتسليم
-APP-CAPTAIN,CAPTAIN_TIMELINE,view_timeline,dls_cap_orders_timeline_get,GET,/api/dls/captain/orders/{order_id}/timeline,captain,TRUE,عرض الأحداث بالتسلسل
-APP-FIELD,field.partner.bank,set_bank,dls_partner_bank_set,PUT,/api/dls/partners/{partner_id}/bank,field_agent,TRUE,
-APP-FIELD,field.partner.decision,approve,dls_partner_approve,POST,/api/dls/partners/{partner_id}/approve,field_agent,TRUE,
-APP-FIELD,field.partner.decision,reject,dls_partner_reject,POST,/api/dls/partners/{partner_id}/reject,field_agent,TRUE,
-APP-FIELD,field.partner.delivery_modes,set_modes,dls_store_modes_set,PUT,/api/dls/stores/{store_id}/delivery-modes,field_agent,TRUE,
-APP-FIELD,field.partner.details,get_partner,dls_partner_get,GET,/api/dls/partners/{partner_id},field_agent,TRUE,
-APP-FIELD,field.partner.documents,upload_doc,dls_partner_doc_upload,POST,/api/dls/partners/{partner_id}/documents,field_agent,TRUE,
-APP-FIELD,field.partner.identity,submit_identity,dls_partner_identity_submit,POST,/api/dls/partners/{partner_id}/identity,field_agent,TRUE,
-APP-FIELD,field.partner.intake,start_intake,dls_partner_intake_start,POST,/api/dls/partners/intake,field_agent,TRUE,
-APP-FIELD,field.partner.pricing,set_commission,dls_store_commission_set,PUT,/api/dls/stores/{store_id}/commission,field_agent,TRUE,
-APP-FIELD,field.partner.queue,list_pending,dls_partner_pending_list,GET,/api/dls/partners/pending,field_agent,TRUE,
-APP-FIELD,field.partner.review,submit_for_review,dls_partner_submit_review,POST,/api/dls/partners/{partner_id}/submit-review,field_agent,TRUE,
-APP-FIELD,field.partner.store,create_store,dls_store_create,POST,/api/dls/partners/{partner_id}/stores,field_agent,TRUE,
-APP-FIELD,field.partner.store,update_store,dls_store_update,PATCH,/api/dls/stores/{store_id},field_agent,TRUE,
-APP-FIELD,field.partner.store.details,get_store,dls_store_get,GET,/api/dls/stores/{store_id},field_agent,TRUE,
-APP-FIELD,field.partner.users,invite_manager,dls_partner_manager_invite,POST,/api/dls/partners/{partner_id}/users/invite,field_agent,TRUE,
-APP-FIELD,field.partner.zones,set_zones,dls_store_zones_set,PUT,/api/dls/stores/{store_id}/zones,field_agent,TRUE,
 APP-PARTNER,PARTNER_CHAT,send_message,dls_partner_chat_send,POST,/api/dls/partner/orders/{order_id}/chat/messages,partner,TRUE,إرسال واستعراض الرسائل
 APP-PARTNER,PARTNER_CHAT_HISTORY,list_messages,dls_partner_chat_list,GET,/api/dls/partner/orders/{order_id}/chat/messages,partner,TRUE,استعراض رسائل الشريك مع العملاء
 APP-PARTNER,PARTNER_CHAT_READ_ACK,ack_read,dls_partner_chat_read_ack,POST,/api/dls/partner/orders/{order_id}/chat/read-ack,partner,TRUE,تأشير الرسائل كمقروءة
@@ -47,6 +16,7 @@ APP-PARTNER,PARTNER_ORDER_TIMELINE,view_timeline,dls_partner_orders_timeline_get
 APP-PARTNER,PARTNER_PICKUP_CLOSE,submit_pickup_code,dls_partner_pickup_close,POST,/api/dls/partner/orders/{order_id}/pickup/close,partner,TRUE,إقفال الطلب باستخدام رمز
 APP-PARTNER,PARTNER_POLICIES,load_partner_policies,dls_partner_policies_me_get,GET,/api/dls/partners/me/policies,partner,TRUE,عرض/تحديث سياسات التوصيل
 APP-PARTNER,PARTNER_POLICIES_UPDATE,update_partner_policies,dls_partner_policies_update,PATCH,/api/dls/partners/me/policies,partner,TRUE,تحديث خيارات التوصيل والقنوات
+APP-PARTNER,PARTNER_PRO_HEATMAP,,,,/api/partner/heatmap/pro,,FALSE,ميزة Pro: تحليل مناطق الزبائن والأوقات الذروة
 APP-PARTNER,PARTNER_RECEIPT_ISSUE,issue_receipt,dls_partner_receipt_issue,POST,/api/dls/partner/orders/{order_id}/receipt/issue,partner,TRUE,إصدار إيصال نهائي
 APP-PARTNER,PARTNER_SLOTS,list_slots,dls_partner_slots_list,GET,/api/dls/partners/me/slots,partner,TRUE,إدارة الفترات
 APP-PARTNER,PARTNER_SLOTS_DELETE,delete_slot,dls_partner_slots_delete,DELETE,/api/dls/partners/me/slots/{slot_id},partner,TRUE,إزالة فترة غير مرغوبة
@@ -92,24 +62,5 @@ DASH-OPS,DASH_OPS_DSH_SLOT_OVERRIDE,update_slot,ops_dls_slots_update,PATCH,/api/
 DASH-OPS,DASH_OPS_DSH_WEBHOOK_INBOUND,inbound_msg_webhook,dls_inbound_messages_webhook,POST,/api/dls/inbound/messages,system,TRUE,تحقق من صحة التوقيع والحد الزمني ≤300ث
 DASH-OPS,DASH_OPS_DSH_WEBHOOK_STATUS,inbound_status_webhook,dls_partner_inbound_status_webhook,POST,/api/dls/partner/inbound/status,system,TRUE,مراجعة تحديثات الحالة الواردة بموجب HMAC
 DASH-PARTNER,DASH_PARTNER_DSH_ORDERS,list_orders,dls_partner_orders_list,GET,/api/dls/partner/orders,partner,TRUE,محاذاة مع تطبيق الشريك
+DASH-SUPPORT,DASH_SUPPORT_DSH_INCIDENTS,,,GET,/api/fleet/incidents,,FALSE,عرض مقنع للـ PII مع وصول مقيد
 marketing,DASH_MARKETING_DSHPARTNERS,list_pending,dls_partner_pending_list,GET,/api/dls/partners/pending,field_agent,TRUE,مراقبة أداء المتاجر النشطة والمنتظرة
-APP-USER,app_user.amn.quote,create_quote,amn_quote_create,POST,/api/amn/quotes,user,TRUE,طلب عرض سعر لرحلة أماني
-APP-USER,app_user.amn.trip,create_trip,amn_trip_create,POST,/api/amn/trips,user,TRUE,إنشاء رحلة أماني من عرض سعر مقبول
-APP-USER,app_user.amn.trip,list_trips,amn_trips_list,GET,/api/amn/trips,user,TRUE,قائمة رحلات المستخدم مع pagination
-APP-USER,app_user.amn.trip,get_trip,amn_trip_get,GET,/api/amn/trips/{trip_id},user,TRUE,عرض تفاصيل الرحلة والتتبع
-APP-USER,app_user.amn.trip,cancel_trip,amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,user,TRUE,إلغاء رحلة أماني
-APP-USER,app_user.amn.trip,rate_trip,amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,user,TRUE,تقييم رحلة أماني مكتملة
-APP-USER,app_user.amn.trip,trigger_sos,amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,user,TRUE,تفعيل SOS في رحلة أماني
-APP-USER,app_user.amn.trip,create_offer,amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,user,TRUE,إنشاء عرض مضاد للكابتن
-APP-USER,app_user.amn.trip,accept_offer,amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,user,TRUE,قبول عرض الكابتن
-APP-USER,app_user.amn.places,autocomplete,amn_places_autocomplete,GET,/api/amn/places/suggestions,user,TRUE,اقتراحات الأماكن لاختيار نقطة الانطلاق/الوصول
-APP-CAPTAIN,captain.amn.offers,list_offers,amn_captain_offers_list,GET,/api/amn/captain/offers,captain,TRUE,قائمة عروض الرحلات المتاحة للكابتن
-APP-CAPTAIN,captain.amn.trip,get_trip,amn_trip_get_assigned,GET,/api/amn/driver/trips/{trip_id},captain,TRUE,عرض تفاصيل الرحلة المعينة للكابتن
-APP-CAPTAIN,captain.amn.trip,accept_trip,amn_trip_accept,POST,/api/amn/driver/trips/{trip_id}/accept,captain,TRUE,قبول رحلة معينة
-APP-CAPTAIN,captain.amn.trip,update_status,amn_trip_update_status,POST,/api/amn/driver/trips/{trip_id}/status,captain,TRUE,تحديث حالة الرحلة (arrived/onboard/in_trip/completed)
-APP-CAPTAIN,captain.amn.trip,confirm_payment,amn_trip_confirm_payment,POST,/api/amn/driver/trips/{trip_id}/payment-confirm,captain,TRUE,تأكيد استلام الدفع (cash/wallet)
-APP-CAPTAIN,captain.amn.trip,trigger_sos,amn_trip_sos_driver,POST,/api/amn/driver/trips/{trip_id}/sos,captain,TRUE,تفعيل SOS من الكابتن
-APP-CAPTAIN,captain.amn.trip,respond_offer,amn_trip_offer_respond,POST,/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond,captain,TRUE,الرد على عرض الراكب (accept/reject/counter)
-DASH-FLEET,fleet.amn.monitoring,list_live_trips,ops_amn_trips_list,GET,/api/ops/amn/trips,ops_dispatch,TRUE,مراقبة الرحلات النشطة في أماني
-DASH-OPS,ops.amn.sos_events,list_sos_events,ops_amn_sos_events_list,GET,/api/ops/amn/sos/events,ops_dispatch,TRUE,قائمة أحداث SOS في أماني
-DASH-OPS,ops.amn.trip_details,get_trip,ops_amn_trip_get,GET,/api/ops/amn/trips/{trip_id},ops_dispatch,TRUE,عرض تفاصيل رحلة أماني للعمليات

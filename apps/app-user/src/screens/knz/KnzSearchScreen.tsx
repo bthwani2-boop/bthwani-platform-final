@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,19 +8,19 @@ import {
   StyleSheet,
   Image,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {KnzStackParamList} from '../../types';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzListing} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { KnzStackParamList } from '../../types';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzListing } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 type NavigationProp = NativeStackNavigationProp<KnzStackParamList, 'KnzSearch'>;
 
 export const KnzSearchScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
-  const {listings, listingsLoading, searchListings} = useKnzStore();
+  const { listings, listingsLoading, searchListings } = useKnzStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<KnzListing[]>([]);
   const [searching, setSearching] = useState(false);
@@ -43,16 +43,16 @@ export const KnzSearchScreen: React.FC = () => {
   };
 
   const handleListingPress = (listing: KnzListing) => {
-    navigation.navigate('KnzListingDetails', {listingId: listing.id});
+    navigation.navigate('KnzListingDetails', { listingId: listing.id });
   };
 
-  const renderListingItem = ({item}: {item: KnzListing}) => (
+  const renderListingItem = ({ item }: { item: KnzListing }) => (
     <TouchableOpacity
       style={styles.listingCard}
       onPress={() => handleListingPress(item)}>
       {item.images && item.images.length > 0 ? (
         <Image
-          source={{uri: item.images[0]}}
+          source={{ uri: item.images[0] }}
           style={styles.listingImage}
           resizeMode="cover"
         />
@@ -106,10 +106,7 @@ export const KnzSearchScreen: React.FC = () => {
       )}
 
       {!searching && searchQuery.trim() === '' && (
-        <EmptyState
-          title="ابدأ البحث"
-          message="اكتب كلمة البحث في الأعلى"
-        />
+        <EmptyState title="ابدأ البحث" message="اكتب كلمة البحث في الأعلى" />
       )}
 
       {!searching && searchResults.length > 0 && (
@@ -170,7 +167,7 @@ const styles = StyleSheet.create({
     margin: 4,
     overflow: 'hidden',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -215,4 +212,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

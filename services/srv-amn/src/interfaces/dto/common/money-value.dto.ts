@@ -15,4 +15,3 @@ export class MoneyValueDto {
   @IsOptional()
   currency?: string;
 }
-

@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   DshOrder,
   DshQuote,
@@ -16,13 +16,13 @@ import {
   CreateOrderNoteRequest,
   UpdateOrderRequest,
 } from '../../types/dsh';
-import {PaginatedResponse} from '../../types';
+import { PaginatedResponse } from '../../types';
 
 class DshService {
   // Orders
   async getOrders(page = 1, limit = 20): Promise<PaginatedResponse<DshOrder>> {
     return apiClient.get(API_ENDPOINTS.DSH.ORDERS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -66,7 +66,7 @@ class DshService {
     return apiClient.get(API_ENDPOINTS.DSH.ORDER_TRACKING(orderId));
   }
 
-  async getETA(orderId: string): Promise<{eta: string; minutes: number}> {
+  async getETA(orderId: string): Promise<{ eta: string; minutes: number }> {
     return apiClient.get(API_ENDPOINTS.DSH.ORDER_ETA(orderId));
   }
 
@@ -109,7 +109,7 @@ class DshService {
   }
 
   async createNote(orderId: string, note: string): Promise<DshOrderNote> {
-    return apiClient.post(API_ENDPOINTS.DSH.ORDER_NOTES(orderId), {note});
+    return apiClient.post(API_ENDPOINTS.DSH.ORDER_NOTES(orderId), { note });
   }
 
   // Receipt
@@ -131,14 +131,13 @@ class DshService {
 
   // PoD & Pickup
   async verifyPoD(orderId: string, code?: string): Promise<void> {
-    return apiClient.post(API_ENDPOINTS.DSH.ORDER_POD(orderId), {code});
+    return apiClient.post(API_ENDPOINTS.DSH.ORDER_POD(orderId), { code });
   }
 
   async closePickup(orderId: string, code: string): Promise<void> {
-    return apiClient.post(API_ENDPOINTS.DSH.PICKUP_CLOSE(orderId), {code});
+    return apiClient.post(API_ENDPOINTS.DSH.PICKUP_CLOSE(orderId), { code });
   }
 }
 
 // Export service instance
 export const dshService = new DshService();
-

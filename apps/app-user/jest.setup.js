@@ -9,7 +9,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 // Mock React Native modules
 jest.mock('react-native', () => {
   const RN = jest.requireActual('react-native');
-  RN.NativeModules.StatusBarManager = {HEIGHT: 0};
+  RN.NativeModules.StatusBarManager = { HEIGHT: 0 };
   return RN;
 });
-

@@ -1,11 +1,4 @@
-import {
-  IsNumber,
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  Min,
-  Max,
-} from 'class-validator';
+import { IsNumber, IsString, IsNotEmpty, IsOptional, Min, Max } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class SetCommissionDto {
@@ -39,4 +32,3 @@ export class SetCommissionDto {
   @Min(0)
   minimum_order?: number;
 }
-

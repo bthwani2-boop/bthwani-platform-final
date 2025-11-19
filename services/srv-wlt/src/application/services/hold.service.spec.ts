@@ -259,9 +259,11 @@ describe('HoldService', () => {
 
       expect(result.status).toBe(HoldStatus.RELEASED);
       expect(holdRepository.findOne).toHaveBeenCalledWith('hold_123');
-      expect(holdRepository.update).toHaveBeenCalledWith(expect.objectContaining({
-        status: HoldStatus.RELEASED,
-      }));
+      expect(holdRepository.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          status: HoldStatus.RELEASED,
+        }),
+      );
       expect(ledgerEngine.post).toHaveBeenCalled();
       expect(auditLogger.logHoldRelease).toHaveBeenCalledWith({
         holdId: 'hold_123',
@@ -346,7 +348,9 @@ describe('HoldService', () => {
       holdRepository.findOne.mockResolvedValue(hold);
 
       await expect(service.releaseHold(request)).rejects.toThrow(BadRequestException);
-      await expect(service.releaseHold(request)).rejects.toThrow('Release amount cannot exceed hold amount');
+      await expect(service.releaseHold(request)).rejects.toThrow(
+        'Release amount cannot exceed hold amount',
+      );
     });
   });
 
@@ -369,9 +373,11 @@ describe('HoldService', () => {
 
       expect(result.status).toBe(HoldStatus.CAPTURED);
       expect(holdRepository.findOne).toHaveBeenCalledWith(holdId);
-      expect(holdRepository.update).toHaveBeenCalledWith(expect.objectContaining({
-        status: HoldStatus.CAPTURED,
-      }));
+      expect(holdRepository.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          status: HoldStatus.CAPTURED,
+        }),
+      );
       expect(auditLogger.logHoldCapture).toHaveBeenCalledWith({
         holdId,
         accountId: 'account_123',
@@ -406,4 +412,3 @@ describe('HoldService', () => {
     });
   });
 });
-

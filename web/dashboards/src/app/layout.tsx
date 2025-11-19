@@ -25,20 +25,12 @@ export const metadata: Metadata = {
   robots: 'noindex, nofollow', // Protected dashboards
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
-      <body
-        className="font-sans antialiased"
-        suppressHydrationWarning
-      >
+      <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>
   );
 }
-

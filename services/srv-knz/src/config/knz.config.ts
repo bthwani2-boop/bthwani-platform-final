@@ -25,4 +25,3 @@ export const KNZ_CONFIG = {
 } as const;
 
 export type KnzConfig = typeof KNZ_CONFIG;
-

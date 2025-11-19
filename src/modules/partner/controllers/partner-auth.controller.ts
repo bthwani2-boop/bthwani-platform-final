@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  UseGuards,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { PartnerAuthService } from '../services/partner-auth.service';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
@@ -22,9 +14,7 @@ export class PartnerAuthController {
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Partner login' })
-  async login(
-    @Body() body: { phone: string; otp: string },
-  ): Promise<unknown> {
+  async login(@Body() body: { phone: string; otp: string }): Promise<unknown> {
     return this.authService.login({
       phone: body.phone,
       otp: body.otp,
@@ -34,9 +24,7 @@ export class PartnerAuthController {
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Refresh JWT token' })
-  async refresh(
-    @Body() body: { refresh_token: string },
-  ): Promise<unknown> {
+  async refresh(@Body() body: { refresh_token: string }): Promise<unknown> {
     return this.authService.refresh({
       refresh_token: body.refresh_token,
     });
@@ -51,4 +39,3 @@ export class PartnerAuthController {
     return this.authService.getProfile(user.sub);
   }
 }
-

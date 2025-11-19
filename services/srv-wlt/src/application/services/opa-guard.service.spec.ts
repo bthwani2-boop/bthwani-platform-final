@@ -2,7 +2,10 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { OpaGuardService } from './opa-guard.service';
 import { ConfigService } from './config.service';
 import { LoggerService } from '@core/services/logger.service';
-import { RuntimeConfigEntity, ConfigStatus } from '../../infrastructure/entities/runtime-config.entity';
+import {
+  RuntimeConfigEntity,
+  ConfigStatus,
+} from '../../infrastructure/entities/runtime-config.entity';
 
 describe('OpaGuardService', () => {
   let service: OpaGuardService;
@@ -127,4 +130,3 @@ describe('OpaGuardService', () => {
     });
   });
 });
-

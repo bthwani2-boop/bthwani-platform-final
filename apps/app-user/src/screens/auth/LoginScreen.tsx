@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,18 +8,18 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {useTranslation} from 'react-i18next';
-import {AuthStackParamList} from '../../types';
-import {useAuthStore} from '../../store/authStore';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
+import { AuthStackParamList } from '../../types';
+import { useAuthStore } from '../../store/authStore';
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
 
 export const LoginScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp>();
-  const {login, isLoading, error} = useAuthStore();
+  const { login, isLoading, error } = useAuthStore();
   const [phoneNumber, setPhoneNumber] = useState('');
 
   const handleLogin = async () => {
@@ -29,8 +29,8 @@ export const LoginScreen: React.FC = () => {
     }
 
     try {
-      await login({phoneNumber: phoneNumber.trim()});
-      navigation.navigate('Verify', {phoneNumber: phoneNumber.trim()});
+      await login({ phoneNumber: phoneNumber.trim() });
+      navigation.navigate('Verify', { phoneNumber: phoneNumber.trim() });
     } catch (err) {
       Alert.alert('خطأ', error || 'فشل تسجيل الدخول');
     }
@@ -116,4 +116,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

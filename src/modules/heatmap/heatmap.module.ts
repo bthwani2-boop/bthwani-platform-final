@@ -21,4 +21,3 @@ import { AmnModule } from '../amn/amn.module';
   exports: [HeatmapService, HeatmapRepository],
 })
 export class HeatmapModule {}
-

@@ -1,19 +1,19 @@
-import React, {useEffect} from 'react';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {RootStackParamList} from '../types';
-import {useAuthStore} from '../store/authStore';
-import {SplashScreen} from '../screens/onboarding/SplashScreen';
-import {OnboardingScreen} from '../screens/onboarding/OnboardingScreen';
-import {AuthNavigator} from './AuthNavigator';
-import {MainNavigator} from './MainNavigator';
-import {PartnerNavigator} from './PartnerNavigator';
-import {ProfileNavigator} from './ProfileNavigator';
-import {View, ActivityIndicator, StyleSheet} from 'react-native';
+import React, { useEffect } from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types';
+import { useAuthStore } from '../store/authStore';
+import { SplashScreen } from '../screens/onboarding/SplashScreen';
+import { OnboardingScreen } from '../screens/onboarding/OnboardingScreen';
+import { AuthNavigator } from './AuthNavigator';
+import { MainNavigator } from './MainNavigator';
+import { PartnerNavigator } from './PartnerNavigator';
+import { ProfileNavigator } from './ProfileNavigator';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootNavigator: React.FC = () => {
-  const {isAuthenticated, isLoading, loadAuthState} = useAuthStore();
+  const { isAuthenticated, isLoading, loadAuthState } = useAuthStore();
 
   useEffect(() => {
     loadAuthState();
@@ -28,9 +28,7 @@ export const RootNavigator: React.FC = () => {
   }
 
   return (
-    <Stack.Navigator
-      screenOptions={{headerShown: false}}
-      initialRouteName="Splash">
+    <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="Splash">
       <Stack.Screen name="Splash" component={SplashScreen} />
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />
       {isAuthenticated ? (
@@ -54,4 +52,3 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
 });
-

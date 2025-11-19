@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   StyleSheet,
   Image,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useMrfStore} from '../../store/mrfStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useMrfStore } from '../../store/mrfStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const MrfReportDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute();
-  const {reportId} = route.params as {reportId: string};
+  const { reportId } = route.params as { reportId: string };
   const {
     selectedReport,
     reportsLoading,
@@ -30,7 +30,7 @@ export const MrfReportDetailsScreen: React.FC = () => {
   }, [reportId, fetchReportDetails, fetchMatches]);
 
   const handleViewMatches = () => {
-    navigation.navigate('MrfMatches', {reportId});
+    navigation.navigate('MrfMatches', { reportId });
   };
 
   if (reportsLoading && !selectedReport) {
@@ -66,7 +66,7 @@ export const MrfReportDetailsScreen: React.FC = () => {
           {selectedReport.images.map((image, index) => (
             <Image
               key={index}
-              source={{uri: image}}
+              source={{ uri: image }}
               style={styles.image}
               resizeMode="cover"
             />
@@ -181,4 +181,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

@@ -1,6 +1,6 @@
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const OnboardingScreen: React.FC = () => {
@@ -10,16 +10,14 @@ export const OnboardingScreen: React.FC = () => {
     await AsyncStorage.setItem('hasSeenOnboarding', 'true');
     navigation.reset({
       index: 0,
-      routes: [{name: 'Auth'}],
+      routes: [{ name: 'Auth' }],
     });
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>مرحباً بك في تطبيق الميدان</Text>
-      <Text style={styles.description}>
-        إدارة تسجيل الشركاء والتحقق من الهوية والمستندات
-      </Text>
+      <Text style={styles.description}>إدارة تسجيل الشركاء والتحقق من الهوية والمستندات</Text>
       <TouchableOpacity style={styles.button} onPress={handleGetStarted}>
         <Text style={styles.buttonText}>ابدأ الآن</Text>
       </TouchableOpacity>
@@ -60,4 +58,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

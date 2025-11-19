@@ -1,10 +1,6 @@
-import {create} from 'zustand';
-import {
-  SndRequest,
-  TrackingInfo,
-  CreateRequestRequest,
-} from '../types/snd';
-import {sndService} from '../services/snd/sndService';
+import { create } from 'zustand';
+import { SndRequest, TrackingInfo, CreateRequestRequest } from '../types/snd';
+import { sndService } from '../services/snd/sndService';
 
 interface SndState {
   // Requests
@@ -41,7 +37,7 @@ export const useSndStore = create<SndState>((set, get) => ({
 
   // Actions
   fetchRequests: async () => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       const requests = await sndService.getRequests();
       set({
@@ -57,7 +53,7 @@ export const useSndStore = create<SndState>((set, get) => ({
   },
 
   fetchRequestDetails: async (requestId: string) => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       const request = await sndService.getRequestDetails(requestId);
       set({
@@ -73,7 +69,7 @@ export const useSndStore = create<SndState>((set, get) => ({
   },
 
   createRequest: async (request: CreateRequestRequest) => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       const newRequest = await sndService.createRequest(request);
       set({
@@ -92,11 +88,11 @@ export const useSndStore = create<SndState>((set, get) => ({
   },
 
   cancelRequest: async (requestId: string) => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       await sndService.cancelRequest(requestId);
       await get().fetchRequestDetails(requestId);
-      set({requestsLoading: false});
+      set({ requestsLoading: false });
     } catch (error: any) {
       set({
         requestsLoading: false,
@@ -109,7 +105,7 @@ export const useSndStore = create<SndState>((set, get) => ({
   fetchTracking: async (requestId: string) => {
     try {
       const tracking = await sndService.getTracking(requestId);
-      set({trackingInfo: tracking});
+      set({ trackingInfo: tracking });
     } catch (error: any) {
       console.error('Tracking error:', error);
     }
@@ -125,16 +121,15 @@ export const useSndStore = create<SndState>((set, get) => ({
   },
 
   stopTracking: () => {
-    set({trackingInfo: null});
+    set({ trackingInfo: null });
   },
 
   // Utils
   setSelectedRequest: (request: SndRequest | null) => {
-    set({selectedRequest: request});
+    set({ selectedRequest: request });
   },
 
   clearError: () => {
-    set({requestsError: null});
+    set({ requestsError: null });
   },
 }));
-

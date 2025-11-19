@@ -162,11 +162,14 @@ export class RuntimeVariablesService {
     this.cache.clear();
   }
 
-  private buildCacheKey(key: string, options?: {
-    region?: string;
-    city?: string;
-    userSegment?: string;
-  }): string {
+  private buildCacheKey(
+    key: string,
+    options?: {
+      region?: string;
+      city?: string;
+      userSegment?: string;
+    },
+  ): string {
     const parts = [key];
     if (options?.region) parts.push(`region:${options.region}`);
     if (options?.city) parts.push(`city:${options.city}`);
@@ -174,4 +177,3 @@ export class RuntimeVariablesService {
     return parts.join('|');
   }
 }
-

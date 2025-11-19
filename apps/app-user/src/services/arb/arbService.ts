@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   ArbOffer,
   ArbBooking,
@@ -10,8 +10,11 @@ import {
 
 class ArbService {
   // Offers
-  async getOffers(params?: {search?: string; category?: string}): Promise<ArbOffer[]> {
-    return apiClient.get(API_ENDPOINTS.ARB.OFFERS, {params});
+  async getOffers(params?: {
+    search?: string;
+    category?: string;
+  }): Promise<ArbOffer[]> {
+    return apiClient.get(API_ENDPOINTS.ARB.OFFERS, { params });
   }
 
   async getOfferDetails(offerId: string): Promise<ArbOffer> {
@@ -33,7 +36,9 @@ class ArbService {
   }
 
   async cancelBooking(bookingId: string): Promise<void> {
-    return apiClient.post(`${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/cancel`);
+    return apiClient.post(
+      `${API_ENDPOINTS.ARB.BOOKING_DETAILS(bookingId)}/cancel`,
+    );
   }
 
   // Messages
@@ -41,15 +46,19 @@ class ArbService {
     return apiClient.get(API_ENDPOINTS.ARB.BOOKING_CHAT(bookingId));
   }
 
-  async sendMessage(bookingId: string, request: SendMessageRequest): Promise<ArbMessage> {
+  async sendMessage(
+    bookingId: string,
+    request: SendMessageRequest,
+  ): Promise<ArbMessage> {
     return apiClient.post(API_ENDPOINTS.ARB.BOOKING_CHAT(bookingId), request);
   }
 
   // Escrow
-  async getEscrowStatus(bookingId: string): Promise<{status: string; amount: number; currency: string}> {
+  async getEscrowStatus(
+    bookingId: string,
+  ): Promise<{ status: string; amount: number; currency: string }> {
     return apiClient.get(API_ENDPOINTS.ARB.ESCROW_STATUS(bookingId));
   }
 }
 
 export const arbService = new ArbService();
-

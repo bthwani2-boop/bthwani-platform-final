@@ -7,4 +7,3 @@ export class ConfirmPaymentDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

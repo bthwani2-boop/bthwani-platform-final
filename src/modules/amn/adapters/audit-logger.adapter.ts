@@ -42,4 +42,3 @@ export class AmnAuditLoggerAdapter {
     // TODO: Store in audit log repository/table
   }
 }
-

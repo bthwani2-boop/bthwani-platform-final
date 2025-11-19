@@ -2,7 +2,11 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { LoggerService } from '@core/services/logger.service';
 import { ReportRepository } from '../../infrastructure/repositories/report.repository';
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
-import { ReportEntity, ReportType, ReportStatus } from '../../infrastructure/entities/report.entity';
+import {
+  ReportEntity,
+  ReportType,
+  ReportStatus,
+} from '../../infrastructure/entities/report.entity';
 import { ListReportsDto } from '../../interfaces/dto/reports/list-reports.dto';
 
 @Injectable()
@@ -63,4 +67,3 @@ export class ReportQueryService {
     return { matches };
   }
 }
-

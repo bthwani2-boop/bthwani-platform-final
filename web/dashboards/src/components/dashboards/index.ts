@@ -1,10 +1,10 @@
 /**
  * Dashboard Hub Grid - Option C
- * 
+ *
  * Main entry point for the consolidated dashboard hub grid system.
  * This module exports all components and utilities needed to use the
  * dashboard navigation system.
- * 
+ *
  * @version 2.0.0
  * @updated 2025-02-20
  */
@@ -26,4 +26,3 @@ export {
   checkBarAction,
   type RbacCheckResult,
 } from './utils/rbac';
-

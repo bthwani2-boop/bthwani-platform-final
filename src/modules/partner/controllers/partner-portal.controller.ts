@@ -38,10 +38,10 @@ import { OrderStatus } from '../../../../services/srv-dsh/src/infrastructure/ent
 
 /**
  * Partner Portal Controller (WEB-PARTNER)
- * 
+ *
  * This controller provides web portal endpoints for partners on partner.bthwani.com
  * It shares the same functionality as APP-PARTNER but optimized for web interface.
- * 
+ *
  * All endpoints require:
  * - JWT authentication
  * - Partner role
@@ -109,11 +109,9 @@ export class PartnerPortalController {
 
     // Get alerts
     const alerts: Array<{ type: string; message: string; severity: string }> = [];
-    
+
     // Check for pending orders
-    const pendingOrders = orders.items.filter(
-      (order: any) => order.status === OrderStatus.PENDING,
-    );
+    const pendingOrders = orders.items.filter((order: any) => order.status === OrderStatus.PENDING);
     if (pendingOrders.length > 0) {
       alerts.push({
         type: 'pending_orders',
@@ -200,12 +198,7 @@ export class PartnerPortalController {
     @Body() body: { reason: string },
   ): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'orders', 'update');
-    return this.dshPartnersService.rejectOrder(
-      user.sub,
-      orderId,
-      idempotencyKey,
-      body.reason,
-    );
+    return this.dshPartnersService.rejectOrder(user.sub, orderId, idempotencyKey, body.reason);
   }
 
   @Post('orders/:order_id/ready')
@@ -233,11 +226,7 @@ export class PartnerPortalController {
     @Headers('idempotency-key') idempotencyKey: string,
   ): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'orders', 'update');
-    return this.dshPartnersService.handoffOrder(
-      user.sub,
-      orderId,
-      idempotencyKey,
-    );
+    return this.dshPartnersService.handoffOrder(user.sub, orderId, idempotencyKey);
   }
 
   // ==================== Bookings (ARB) ====================
@@ -400,7 +389,7 @@ export class PartnerPortalController {
     });
 
     const lastSettlement = (settlements as any).items?.[0];
-    
+
     if (!lastSettlement) {
       // Default to next week if no settlements
       const nextDate = new Date();
@@ -498,20 +487,21 @@ export class PartnerPortalController {
       limit: limit ? Math.min(limit, 100) : 20,
     });
 
-    const items = (settlements as any).items?.map((batch: any) => ({
-      id: batch.id,
-      period_start: batch.period_start?.toISOString().split('T')[0],
-      period_end: batch.period_end?.toISOString().split('T')[0],
-      total_sales: { amount: '0', currency: 'YER' },
-      total_commissions: { amount: '0', currency: 'YER' },
-      net_amount: {
-        amount: batch.total_amount?.toString() || '0',
-        currency: batch.currency || 'YER',
-      },
-      status: batch.status,
-      bank_reference: null,
-      created_at: batch.created_at?.toISOString(),
-    })) || [];
+    const items =
+      (settlements as any).items?.map((batch: any) => ({
+        id: batch.id,
+        period_start: batch.period_start?.toISOString().split('T')[0],
+        period_end: batch.period_end?.toISOString().split('T')[0],
+        total_sales: { amount: '0', currency: 'YER' },
+        total_commissions: { amount: '0', currency: 'YER' },
+        net_amount: {
+          amount: batch.total_amount?.toString() || '0',
+          currency: batch.currency || 'YER',
+        },
+        status: batch.status,
+        bank_reference: null,
+        created_at: batch.created_at?.toISOString(),
+      })) || [];
 
     return {
       items,
@@ -567,13 +557,19 @@ export class PartnerPortalController {
   @ApiOperation({ summary: 'Get subscription status' })
   async getSubscriptionStatus(@CurrentUser() user: JwtPayload): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'subscription', 'read');
-    const status = await this.subscriptionService.getStatus(user.sub) as any;
+    const status = (await this.subscriptionService.getStatus(user.sub)) as any;
     return {
       plan_code: status.plan_code,
       plan_name: status.plan_name,
       status: status.status,
-      start_date: status.start_date instanceof Date ? status.start_date.toISOString().split('T')[0] : status.start_date,
-      end_date: status.end_date instanceof Date ? status.end_date.toISOString().split('T')[0] : (status.end_date || null),
+      start_date:
+        status.start_date instanceof Date
+          ? status.start_date.toISOString().split('T')[0]
+          : status.start_date,
+      end_date:
+        status.end_date instanceof Date
+          ? status.end_date.toISOString().split('T')[0]
+          : status.end_date || null,
       commission_effect: status.commission_effect,
     };
   }
@@ -611,7 +607,7 @@ export class PartnerPortalController {
     },
   ): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'subscription', 'request');
-    const status = await this.subscriptionService.checkout(
+    const status = (await this.subscriptionService.checkout(
       user.sub,
       {
         plan_code: body.plan_code,
@@ -619,14 +615,20 @@ export class PartnerPortalController {
         payment_method: body.payment_method || 'settlement_deduction',
       },
       idempotencyKey,
-    ) as any;
+    )) as any;
 
     return {
       plan_code: status.plan_code,
       plan_name: status.plan_name,
       status: status.status,
-      start_date: status.start_date instanceof Date ? status.start_date.toISOString().split('T')[0] : status.start_date,
-      end_date: status.end_date instanceof Date ? status.end_date.toISOString().split('T')[0] : (status.end_date || null),
+      start_date:
+        status.start_date instanceof Date
+          ? status.start_date.toISOString().split('T')[0]
+          : status.start_date,
+      end_date:
+        status.end_date instanceof Date
+          ? status.end_date.toISOString().split('T')[0]
+          : status.end_date || null,
       commission_effect: status.commission_effect,
     };
   }
@@ -644,7 +646,7 @@ export class PartnerPortalController {
     @Body() body: { is_open: boolean },
   ): Promise<unknown> {
     this.roleService.requirePermission(user.roles || [], 'store', 'toggle');
-    
+
     const store = await this.dshStoreService.toggleStoreStatus(
       user.sub,
       body.is_open,
@@ -683,4 +685,3 @@ export class PartnerPortalController {
     return this.coaMappingService.getCoACode(entryCategory, serviceRef);
   }
 }
-

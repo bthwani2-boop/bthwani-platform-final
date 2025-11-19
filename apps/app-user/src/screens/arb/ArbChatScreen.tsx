@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -9,23 +9,24 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useArbStore} from '../../store/arbStore';
-import {ArbMessage} from '../../types/arb';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useRoute } from '@react-navigation/native';
+import { useArbStore } from '../../store/arbStore';
+import { ArbMessage } from '../../types/arb';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const ArbChatScreen: React.FC = () => {
   const route = useRoute();
-  const {bookingId} = route.params as {bookingId: string};
-  const {messages, messagesLoading, fetchMessages, sendMessage} = useArbStore();
+  const { bookingId } = route.params as { bookingId: string };
+  const { messages, messagesLoading, fetchMessages, sendMessage } =
+    useArbStore();
   const [messageText, setMessageText] = useState('');
   const [sending, setSending] = useState(false);
   const flatListRef = useRef<FlatList>(null);
 
   useEffect(() => {
     fetchMessages(bookingId);
-    
+
     // Auto-refresh messages every 5 seconds
     const interval = setInterval(() => {
       fetchMessages(bookingId);
@@ -44,9 +45,9 @@ export const ArbChatScreen: React.FC = () => {
     setSending(true);
 
     try {
-      await sendMessage(bookingId, {message: text});
+      await sendMessage(bookingId, { message: text });
       setTimeout(() => {
-        flatListRef.current?.scrollToEnd({animated: true});
+        flatListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     } catch (error: any) {
       setMessageText(text);
@@ -64,7 +65,7 @@ export const ArbChatScreen: React.FC = () => {
     });
   };
 
-  const renderMessage = ({item}: {item: ArbMessage}) => {
+  const renderMessage = ({ item }: { item: ArbMessage }) => {
     const isMe = item.senderType === 'customer'; // TODO: Get current user ID
     return (
       <View
@@ -229,4 +230,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

@@ -53,4 +53,3 @@ export interface MatchingResult {
   distanceKm?: number;
   matchId: string;
 }
-

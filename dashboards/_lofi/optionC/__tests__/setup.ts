@@ -57,4 +57,3 @@ afterEach(() => {
   localStorage.clear();
   jest.clearAllMocks();
 });
-

@@ -30,4 +30,3 @@ export class Migration20250215000000_CreateRuntimeConfigTable extends Migration 
     this.addSql(`DROP TABLE IF EXISTS runtime_config CASCADE;`);
   }
 }
-

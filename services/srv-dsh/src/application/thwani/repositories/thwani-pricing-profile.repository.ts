@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
-import { ThwaniPricingProfileEntity, ThwaniPricingScope } from '../entities/thwani-pricing-profile.entity';
+import {
+  ThwaniPricingProfileEntity,
+  ThwaniPricingScope,
+} from '../entities/thwani-pricing-profile.entity';
 
 @Injectable()
 export class ThwaniPricingProfileRepository {
@@ -104,4 +107,3 @@ export class ThwaniPricingProfileRepository {
     return profile;
   }
 }
-

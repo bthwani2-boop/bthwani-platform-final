@@ -29,14 +29,9 @@ export class AttendanceService {
   /**
    * Record attendance for an employee
    */
-  async recordAttendance(
-    input: RecordAttendanceInput,
-  ): Promise<AttendanceRecordEntity> {
+  async recordAttendance(input: RecordAttendanceInput): Promise<AttendanceRecordEntity> {
     // Check if record already exists
-    const existing = await this.attendanceRepo.findByEmployeeAndDate(
-      input.employeeId,
-      input.date,
-    );
+    const existing = await this.attendanceRepo.findByEmployeeAndDate(input.employeeId, input.date);
 
     if (existing) {
       // Update existing record
@@ -71,9 +66,7 @@ export class AttendanceService {
   /**
    * Calculate attendance metrics (work hours, late minutes, status)
    */
-  private async calculateAttendanceMetrics(
-    record: AttendanceRecordEntity,
-  ): Promise<void> {
+  private async calculateAttendanceMetrics(record: AttendanceRecordEntity): Promise<void> {
     if (!record.check_in || !record.check_out) {
       record.status = AttendanceStatus.ABSENT;
       record.work_hours = 0;
@@ -131,23 +124,11 @@ export class AttendanceService {
     );
 
     const totalDays = records.length;
-    const presentDays = records.filter(
-      (r) => r.status === AttendanceStatus.PRESENT,
-    ).length;
-    const absentDays = records.filter(
-      (r) => r.status === AttendanceStatus.ABSENT,
-    ).length;
-    const lateDays = records.filter(
-      (r) => r.status === AttendanceStatus.LATE,
-    ).length;
-    const totalWorkHours = records.reduce(
-      (sum, r) => sum + (r.work_hours || 0),
-      0,
-    );
-    const totalLateMinutes = records.reduce(
-      (sum, r) => sum + (r.late_minutes || 0),
-      0,
-    );
+    const presentDays = records.filter((r) => r.status === AttendanceStatus.PRESENT).length;
+    const absentDays = records.filter((r) => r.status === AttendanceStatus.ABSENT).length;
+    const lateDays = records.filter((r) => r.status === AttendanceStatus.LATE).length;
+    const totalWorkHours = records.reduce((sum, r) => sum + (r.work_hours || 0), 0);
+    const totalLateMinutes = records.reduce((sum, r) => sum + (r.late_minutes || 0), 0);
 
     return {
       totalDays,
@@ -159,4 +140,3 @@ export class AttendanceService {
     };
   }
 }
-

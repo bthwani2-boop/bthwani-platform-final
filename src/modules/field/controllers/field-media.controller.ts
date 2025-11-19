@@ -62,4 +62,3 @@ export class FieldMediaController {
     return this.mediaService.listPartnerMedia(partnerId, user.sub, type);
   }
 }
-

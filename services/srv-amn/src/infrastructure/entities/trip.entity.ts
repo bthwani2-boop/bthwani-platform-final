@@ -3,7 +3,7 @@ import { randomUUID } from 'crypto';
 
 /**
  * AMN Trip Status Enum
- * 
+ *
  * State machine:
  * PENDING -> SEARCHING -> ACCEPTED -> ARRIVED -> ONBOARD -> IN_TRIP -> COMPLETED
  * PENDING -> CANCELLED
@@ -78,4 +78,3 @@ export class TripEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

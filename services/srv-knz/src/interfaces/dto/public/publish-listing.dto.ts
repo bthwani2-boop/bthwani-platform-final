@@ -7,4 +7,3 @@ export class PublishListingDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

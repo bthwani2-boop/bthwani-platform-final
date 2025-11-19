@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,17 +7,17 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useMrfStore} from '../../store/mrfStore';
-import {MrfMatch} from '../../types/mrf';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useMrfStore } from '../../store/mrfStore';
+import { MrfMatch } from '../../types/mrf';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const MrfMatchesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute();
-  const {reportId} = route.params as {reportId: string};
-  const {matches, matchesLoading, fetchMatches} = useMrfStore();
+  const { reportId } = route.params as { reportId: string };
+  const { matches, matchesLoading, fetchMatches } = useMrfStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -31,10 +31,10 @@ export const MrfMatchesScreen: React.FC = () => {
   };
 
   const handleMatchPress = (match: MrfMatch) => {
-    navigation.navigate('MrfMatchDetails', {matchId: match.id});
+    navigation.navigate('MrfMatchDetails', { matchId: match.id });
   };
 
-  const renderMatch = ({item}: {item: MrfMatch}) => (
+  const renderMatch = ({ item }: { item: MrfMatch }) => (
     <TouchableOpacity
       style={styles.matchCard}
       onPress={() => handleMatchPress(item)}>
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -126,4 +126,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

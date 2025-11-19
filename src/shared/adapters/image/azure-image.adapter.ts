@@ -97,8 +97,9 @@ export class AzureImageAdapter implements BaseImageAdapter {
           imageLength: imageData.length,
         },
       );
-      throw new Error(`Azure Vision tag extraction failed: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `Azure Vision tag extraction failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 }
-

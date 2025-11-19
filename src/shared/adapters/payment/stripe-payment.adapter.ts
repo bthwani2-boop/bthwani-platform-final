@@ -22,10 +22,7 @@ export class StripePaymentAdapter extends BasePaymentAdapter {
   private readonly stripeSecretKey: string;
   private readonly stripePublishableKey: string;
 
-  constructor(
-    logger: LoggerService,
-    configService: ConfigService,
-  ) {
+  constructor(logger: LoggerService, configService: ConfigService) {
     super(logger, configService);
     this.stripeSecretKey = this.configService.get<string>('STRIPE_SECRET_KEY', '');
     this.stripePublishableKey = this.configService.get<string>('STRIPE_PUBLISHABLE_KEY', '');
@@ -138,4 +135,3 @@ export class StripePaymentAdapter extends BasePaymentAdapter {
     }
   }
 }
-

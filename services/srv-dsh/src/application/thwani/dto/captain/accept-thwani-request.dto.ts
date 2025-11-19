@@ -8,4 +8,3 @@ export class AcceptThwaniRequestDto {
   @MaxLength(500)
   notes?: string;
 }
-

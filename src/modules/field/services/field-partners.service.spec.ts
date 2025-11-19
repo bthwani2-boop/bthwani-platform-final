@@ -74,9 +74,7 @@ describe('FieldPartnersService', () => {
     }).compile();
 
     service = module.get<FieldPartnersService>(FieldPartnersService);
-    partnerAdapter = module.get<FieldPartnerOnboardingAdapter>(
-      FieldPartnerOnboardingAdapter,
-    );
+    partnerAdapter = module.get<FieldPartnerOnboardingAdapter>(FieldPartnerOnboardingAdapter);
     taskAdapter = module.get<FieldTaskEngineAdapter>(FieldTaskEngineAdapter);
     auditLogger = module.get<FieldAuditLogger>(FieldAuditLogger);
   });
@@ -97,18 +95,14 @@ describe('FieldPartnersService', () => {
         category: 'retail',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
         contacts: [],
       };
       const expected = { id: 'partner-123' };
 
       mockPartnerAdapter.createPartnerLead.mockResolvedValue(expected);
 
-      const result = await service.createPartnerLead(
-        'agent-123',
-        dto,
-        'idempotency-key-123',
-      );
+      const result = await service.createPartnerLead('agent-123', dto, 'idempotency-key-123');
 
       expect(result).toEqual(expected);
       expect(partnerAdapter.createPartnerLead).toHaveBeenCalled();
@@ -161,7 +155,7 @@ describe('FieldPartnersService', () => {
         name: 'Test Store',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
       };
       const expected = { id: 'store-123' };
 
@@ -196,18 +190,15 @@ describe('FieldPartnersService', () => {
       const result = await service.getPartner('partner-123', 'agent-123');
 
       expect(result).toEqual(expected);
-      expect(partnerAdapter.getPartner).toHaveBeenCalledWith(
-        'partner-123',
-        'agent-123',
-      );
+      expect(partnerAdapter.getPartner).toHaveBeenCalledWith('partner-123', 'agent-123');
     });
 
     it('should throw NotFoundException if partner not found', async () => {
       mockPartnerAdapter.getPartner.mockResolvedValue(null);
 
-      await expect(
-        service.getPartner('partner-123', 'agent-123'),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.getPartner('partner-123', 'agent-123')).rejects.toThrow(
+        NotFoundException,
+      );
     });
   });
 
@@ -269,4 +260,3 @@ describe('FieldPartnersService', () => {
     });
   });
 });
-

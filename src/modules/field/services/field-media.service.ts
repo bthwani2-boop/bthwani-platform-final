@@ -67,12 +67,7 @@ export class FieldMediaService {
     return result;
   }
 
-  async listPartnerMedia(
-    partnerId: string,
-    agentId: string,
-    type?: string,
-  ): Promise<unknown> {
+  async listPartnerMedia(partnerId: string, agentId: string, type?: string): Promise<unknown> {
     return this.mediaStoreAdapter.listPartnerMedia(partnerId, agentId, type);
   }
 }
-

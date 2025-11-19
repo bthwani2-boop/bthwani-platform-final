@@ -18,4 +18,3 @@ export * from './captain/accept-trip.dto';
 export * from './captain/respond-offer.dto';
 export * from './captain/update-trip-status.dto';
 export * from './captain/confirm-payment.dto';
-

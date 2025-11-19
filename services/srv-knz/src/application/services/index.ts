@@ -12,4 +12,3 @@ export * from './reporting-query.service';
 export * from './dls-bridge.service';
 export * from './ssot-bridge.service';
 export * from './wallet-bridge.service';
-

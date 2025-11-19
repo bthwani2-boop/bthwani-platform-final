@@ -17,4 +17,3 @@ export class RespondOfferDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

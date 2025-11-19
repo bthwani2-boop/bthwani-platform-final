@@ -22,4 +22,3 @@ export class PricingProfileRepository {
     return this.repository.findOne({ zone_id: zoneId });
   }
 }
-

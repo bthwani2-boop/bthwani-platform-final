@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,13 +7,13 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {DshStackParamList} from '../../types';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {CancelOrderModal} from '../../components/dsh/CancelOrderModal';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { DshStackParamList } from '../../types';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { CancelOrderModal } from '../../components/dsh/CancelOrderModal';
 
 type NavigationProp = NativeStackNavigationProp<
   DshStackParamList,
@@ -23,7 +23,7 @@ type NavigationProp = NativeStackNavigationProp<
 export const DshOrderDetailsScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
+  const { orderId } = route.params as { orderId: string };
   const {
     selectedOrder,
     ordersLoading,
@@ -61,39 +61,39 @@ export const DshOrderDetailsScreen: React.FC = () => {
   };
 
   const handleTrack = () => {
-    navigation.navigate('DshTracking', {orderId});
+    navigation.navigate('DshTracking', { orderId });
   };
 
   const handleChat = () => {
-    navigation.navigate('DshChat', {orderId});
+    navigation.navigate('DshChat', { orderId });
   };
 
   const handleViewETA = () => {
-    navigation.navigate('DshEta', {orderId});
+    navigation.navigate('DshEta', { orderId });
   };
 
   const handleUpdate = () => {
-    navigation.navigate('DshOrderUpdate', {orderId});
+    navigation.navigate('DshOrderUpdate', { orderId });
   };
 
   const handleReorder = () => {
-    navigation.navigate('DshReorder', {orderId});
+    navigation.navigate('DshReorder', { orderId });
   };
 
   const handleViewReceipt = () => {
-    navigation.navigate('DshReceipt', {orderId});
+    navigation.navigate('DshReceipt', { orderId });
   };
 
   const handleViewTimeline = () => {
-    navigation.navigate('DshTimeline', {orderId});
+    navigation.navigate('DshTimeline', { orderId });
   };
 
   const handleViewNotes = () => {
-    navigation.navigate('DshNotes', {orderId});
+    navigation.navigate('DshNotes', { orderId });
   };
 
   const handleViewFeedback = () => {
-    navigation.navigate('DshFeedback', {orderId});
+    navigation.navigate('DshFeedback', { orderId });
   };
 
   if (ordersLoading && !selectedOrder) {
@@ -101,7 +101,12 @@ export const DshOrderDetailsScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+    return (
+      <ErrorView
+        message={ordersError}
+        onRetry={() => fetchOrderDetails(orderId)}
+      />
+    );
   }
 
   if (!selectedOrder) {
@@ -135,8 +140,8 @@ export const DshOrderDetailsScreen: React.FC = () => {
             {selectedOrder.paymentMethod === 'wallet'
               ? 'المحفظة'
               : selectedOrder.paymentMethod === 'cash'
-              ? 'نقدي'
-              : 'بطاقة'}
+                ? 'نقدي'
+                : 'بطاقة'}
           </Text>
         </View>
       </View>
@@ -401,4 +406,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

@@ -25,4 +25,3 @@ export const KWD_CONFIG = {
 } as const;
 
 export type KwdConfig = typeof KWD_CONFIG;
-

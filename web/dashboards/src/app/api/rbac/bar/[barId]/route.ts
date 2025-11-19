@@ -9,7 +9,7 @@ const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.bthwani.
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: Promise<{ barId: string }> }
+  { params }: { params: Promise<{ barId: string }> },
 ) {
   try {
     const { barId } = await params;
@@ -19,7 +19,7 @@ export async function POST(
     if (!barId) {
       return NextResponse.json(
         { error: 'Bad Request', message: 'Bar ID is required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -33,7 +33,7 @@ export async function POST(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(token && { 'Authorization': `Bearer ${token}` }),
+        ...(token && { Authorization: `Bearer ${token}` }),
       },
       credentials: 'include',
       body: JSON.stringify({ role, surface, userId }),
@@ -44,7 +44,7 @@ export async function POST(
     if (!response.ok) {
       return NextResponse.json(
         { error: data.error || 'Bar access check failed', message: data.message },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -56,8 +56,7 @@ export async function POST(
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

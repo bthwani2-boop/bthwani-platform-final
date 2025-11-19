@@ -1,25 +1,21 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {
-  NotFoundException,
-  BadRequestException,
-  ForbiddenException,
-} from '@nestjs/common';
-import {BookingAmendmentService} from './booking-amendment.service';
-import {BookingAmendmentRepository} from '../../infrastructure/repositories/booking-amendment.repository';
-import {BookingRepository} from '../../infrastructure/repositories/booking.repository';
-import {OfferRepository} from '../../infrastructure/repositories/offer.repository';
-import {ArbNotificationAdapter} from '../../infrastructure/adapters/notification.adapter';
-import {ArbAuditLogger} from './audit-logger.service';
-import {EscrowEngineService} from './escrow-engine.service';
-import {LoggerService} from '@core/services/logger.service';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
+import { BookingAmendmentService } from './booking-amendment.service';
+import { BookingAmendmentRepository } from '../../infrastructure/repositories/booking-amendment.repository';
+import { BookingRepository } from '../../infrastructure/repositories/booking.repository';
+import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
+import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
+import { ArbAuditLogger } from './audit-logger.service';
+import { EscrowEngineService } from './escrow-engine.service';
+import { LoggerService } from '@core/services/logger.service';
 import {
   BookingAmendmentEntity,
   AmendmentType,
   AmendmentStatus,
 } from '../../infrastructure/entities/booking-amendment.entity';
-import {BookingEntity, BookingStatus} from '../../infrastructure/entities/booking.entity';
-import {OfferEntity, OfferStatus} from '../../infrastructure/entities/offer.entity';
-import {CreateAmendmentDto} from '../../interfaces/dto/amendments/create-amendment.dto';
+import { BookingEntity, BookingStatus } from '../../infrastructure/entities/booking.entity';
+import { OfferEntity, OfferStatus } from '../../infrastructure/entities/offer.entity';
+import { CreateAmendmentDto } from '../../interfaces/dto/amendments/create-amendment.dto';
 
 describe('BookingAmendmentService', () => {
   let service: BookingAmendmentService;
@@ -37,8 +33,8 @@ describe('BookingAmendmentService', () => {
     customer_id: 'customer-1',
     partner_id: 'partner-1',
     status: BookingStatus.CONFIRMED,
-    deposit_amount: {amount: '1000', currency: 'YER'},
-    final_amount: {amount: '1000', currency: 'YER'},
+    deposit_amount: { amount: '1000', currency: 'YER' },
+    final_amount: { amount: '1000', currency: 'YER' },
     created_at: new Date(),
     updated_at: new Date(),
   } as BookingEntity;
@@ -137,7 +133,7 @@ describe('BookingAmendmentService', () => {
     const createDto: CreateAmendmentDto = {
       type: AmendmentType.PRICE_QUOTE,
       price_change: {
-        new_amount: {amount: '1200', currency: 'YER'},
+        new_amount: { amount: '1200', currency: 'YER' },
         reason: 'Additional services',
       },
     };
@@ -178,7 +174,7 @@ describe('BookingAmendmentService', () => {
 
     it('should throw BadRequestException when booking status does not allow amendments', async () => {
       amendmentRepository.findByIdempotencyKey.mockResolvedValue(null);
-      const cancelledBooking = {...mockBooking, status: BookingStatus.CANCELLED};
+      const cancelledBooking = { ...mockBooking, status: BookingStatus.CANCELLED };
       bookingRepository.findOne.mockResolvedValue(cancelledBooking);
 
       await expect(
@@ -189,9 +185,7 @@ describe('BookingAmendmentService', () => {
     it('should throw BadRequestException when pending amendment exists', async () => {
       amendmentRepository.findByIdempotencyKey.mockResolvedValue(null);
       bookingRepository.findOne.mockResolvedValue(mockBooking);
-      amendmentRepository.findPendingByBooking.mockResolvedValue([
-        new BookingAmendmentEntity(),
-      ]);
+      amendmentRepository.findPendingByBooking.mockResolvedValue([new BookingAmendmentEntity()]);
 
       await expect(
         service.createAmendment('booking-1', 'customer-1', createDto, 'key-1'),
@@ -210,12 +204,7 @@ describe('BookingAmendmentService', () => {
       saved.status = AmendmentStatus.PENDING;
       amendmentRepository.create.mockResolvedValue(saved);
 
-      const result = await service.createAmendment(
-        'booking-1',
-        'customer-1',
-        createDto,
-        'key-1',
-      );
+      const result = await service.createAmendment('booking-1', 'customer-1', createDto, 'key-1');
 
       expect(result).toEqual(saved);
       expect(amendmentRepository.create).toHaveBeenCalled();
@@ -243,12 +232,7 @@ describe('BookingAmendmentService', () => {
       saved.status = AmendmentStatus.PENDING;
       amendmentRepository.create.mockResolvedValue(saved);
 
-      const result = await service.createAmendment(
-        'booking-1',
-        'customer-1',
-        scheduleDto,
-        'key-2',
-      );
+      const result = await service.createAmendment('booking-1', 'customer-1', scheduleDto, 'key-2');
 
       expect(result).toEqual(saved);
       expect(amendmentRepository.create).toHaveBeenCalled();
@@ -264,8 +248,8 @@ describe('BookingAmendmentService', () => {
       amendment.status = AmendmentStatus.PENDING;
       amendment.type = AmendmentType.PRICE_QUOTE;
       amendment.price_change = {
-        old_amount: {amount: '1000', currency: 'YER'},
-        new_amount: {amount: '1200', currency: 'YER'},
+        old_amount: { amount: '1000', currency: 'YER' },
+        new_amount: { amount: '1200', currency: 'YER' },
         reason: 'Additional services',
       };
       amendment.expired_at = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
@@ -276,11 +260,7 @@ describe('BookingAmendmentService', () => {
       amendmentRepository.update.mockResolvedValue(amendment);
       bookingRepository.update.mockResolvedValue(mockBooking);
 
-      const result = await service.acceptAmendment(
-        'amendment-1',
-        'partner-1',
-        'key-1',
-      );
+      const result = await service.acceptAmendment('amendment-1', 'partner-1', 'key-1');
 
       expect(result.status).toBe(AmendmentStatus.ACCEPTED);
       expect(amendmentRepository.update).toHaveBeenCalled();
@@ -293,9 +273,9 @@ describe('BookingAmendmentService', () => {
       amendmentRepository.findByIdempotencyKey.mockResolvedValue(null);
       amendmentRepository.findOne.mockResolvedValue(null);
 
-      await expect(
-        service.acceptAmendment('amendment-1', 'partner-1', 'key-1'),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.acceptAmendment('amendment-1', 'partner-1', 'key-1')).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('should throw BadRequestException when amendment is not pending', async () => {
@@ -304,9 +284,9 @@ describe('BookingAmendmentService', () => {
       amendmentRepository.findByIdempotencyKey.mockResolvedValue(null);
       amendmentRepository.findOne.mockResolvedValue(amendment);
 
-      await expect(
-        service.acceptAmendment('amendment-1', 'partner-1', 'key-1'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.acceptAmendment('amendment-1', 'partner-1', 'key-1')).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('should throw BadRequestException when amendment expired', async () => {
@@ -316,9 +296,9 @@ describe('BookingAmendmentService', () => {
       amendmentRepository.findByIdempotencyKey.mockResolvedValue(null);
       amendmentRepository.findOne.mockResolvedValue(amendment);
 
-      await expect(
-        service.acceptAmendment('amendment-1', 'partner-1', 'key-1'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.acceptAmendment('amendment-1', 'partner-1', 'key-1')).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 
@@ -335,11 +315,7 @@ describe('BookingAmendmentService', () => {
       bookingRepository.findOne.mockResolvedValue(mockBooking);
       amendmentRepository.update.mockResolvedValue(amendment);
 
-      const result = await service.rejectAmendment(
-        'amendment-1',
-        'partner-1',
-        'key-1',
-      );
+      const result = await service.rejectAmendment('amendment-1', 'partner-1', 'key-1');
 
       expect(result.status).toBe(AmendmentStatus.REJECTED);
       expect(amendmentRepository.update).toHaveBeenCalled();
@@ -363,10 +339,9 @@ describe('BookingAmendmentService', () => {
     it('should throw ForbiddenException when user is not participant', async () => {
       bookingRepository.findOne.mockResolvedValue(mockBooking);
 
-      await expect(
-        service.getAmendments('booking-1', 'other-user'),
-      ).rejects.toThrow(ForbiddenException);
+      await expect(service.getAmendments('booking-1', 'other-user')).rejects.toThrow(
+        ForbiddenException,
+      );
     });
   });
 });
-

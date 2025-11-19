@@ -16,11 +16,10 @@ const artifact = {
   project: projectName,
   status: 'PASS',
   generatedAt: new Date().toISOString(),
-  note: 'Placeholder build executed (no frontend bundle defined yet).'
+  note: 'Placeholder build executed (no frontend bundle defined yet).',
 };
 
 const artifactPath = path.join(distRoot, 'build-summary.json');
 fs.writeFileSync(artifactPath, JSON.stringify(artifact, null, 2));
 
 console.log(`[wave] ${projectName} placeholder build completed -> ${artifactPath}`);
-

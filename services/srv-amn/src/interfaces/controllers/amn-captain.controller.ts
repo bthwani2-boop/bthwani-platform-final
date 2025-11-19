@@ -71,7 +71,12 @@ export class AmnCaptainController {
     @Query('cursor') cursor?: string,
     @Query('limit') limit?: number,
   ): Promise<unknown> {
-    const queryOptions: { status?: string; cursor?: string; limit?: number; role?: 'captain' | 'passenger' } = {
+    const queryOptions: {
+      status?: string;
+      cursor?: string;
+      limit?: number;
+      role?: 'captain' | 'passenger';
+    } = {
       limit: limit ? parseInt(limit.toString(), 10) : 20,
       role: 'captain',
     };
@@ -103,11 +108,7 @@ export class AmnCaptainController {
     @Body() respondDto: RespondToNegotiationDto,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.negotiationService.respondToNegotiation(
-      params.id,
-      user.sub,
-      respondDto.response,
-    );
+    return this.negotiationService.respondToNegotiation(params.id, user.sub, respondDto.response);
   }
 
   @Get('negotiations/:id')
@@ -149,4 +150,3 @@ export class AmnCaptainController {
     return { negotiations: [] };
   }
 }
-

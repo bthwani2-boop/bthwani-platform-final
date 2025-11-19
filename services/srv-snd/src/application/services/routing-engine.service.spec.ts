@@ -1,17 +1,17 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {BadRequestException} from '@nestjs/common';
-import {RoutingEngineService} from './routing-engine.service';
-import {SndRequestRepository} from '../repositories/request.repository';
-import {SndConfigRepository} from '../repositories/snd-config.repository';
-import {SndProviderService} from './provider.service';
-import {LoggerService} from '@core/services/logger.service';
+import { Test, TestingModule } from '@nestjs/testing';
+import { BadRequestException } from '@nestjs/common';
+import { RoutingEngineService } from './routing-engine.service';
+import { SndRequestRepository } from '../repositories/request.repository';
+import { SndConfigRepository } from '../repositories/snd-config.repository';
+import { SndProviderService } from './provider.service';
+import { LoggerService } from '@core/services/logger.service';
 import {
   SndRequestEntity,
   SndRequestType,
   SndRoutingType,
   SndRequestStatus,
 } from '../entities/request.entity';
-import {SndConfigEntity, SndConfigScope} from '../entities/snd-config.entity';
+import { SndConfigEntity, SndConfigScope } from '../entities/snd-config.entity';
 
 describe('RoutingEngineService', () => {
   let service: RoutingEngineService;
@@ -88,7 +88,7 @@ describe('RoutingEngineService', () => {
 
       const config = new SndConfigEntity();
       config.key = 'routing.policy';
-      config.value = {policy: 'manual'};
+      config.value = { policy: 'manual' };
       config.scope = SndConfigScope.GLOBAL;
 
       configRepository.findByKey.mockResolvedValueOnce(null);
@@ -116,7 +116,7 @@ describe('RoutingEngineService', () => {
       request.category_id = 'category-1';
 
       providerService.validateProvider.mockResolvedValue(true);
-      const provider = {id: 'provider-1', category_ids: ['category-1']};
+      const provider = { id: 'provider-1', category_ids: ['category-1'] };
       providerService.getProvider.mockResolvedValue(provider as any);
       requestRepository.update.mockResolvedValue(request);
 
@@ -145,7 +145,7 @@ describe('RoutingEngineService', () => {
       request.category_id = 'category-1';
 
       providerService.validateProvider.mockResolvedValue(true);
-      const provider = {id: 'provider-1', category_ids: ['category-2']};
+      const provider = { id: 'provider-1', category_ids: ['category-2'] };
       providerService.getProvider.mockResolvedValue(provider as any);
 
       await expect(service.assignProvider(request, 'provider-1')).rejects.toThrow(
@@ -154,4 +154,3 @@ describe('RoutingEngineService', () => {
     });
   });
 });
-

@@ -1,11 +1,11 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {BrowseService} from './browse.service';
-import {CategoryRepository} from '../repositories/category.repository';
-import {ListingRepository} from '../repositories/listing.repository';
-import {CategoryEntity, CategoryStatus} from '../entities/category.entity';
-import {ListingEntity, ListingStatus} from '../entities/listing.entity';
-import {HomeFeedDto} from '../dto/public/home-feed.dto';
-import {SearchListingsDto} from '../dto/public/search-listings.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { BrowseService } from './browse.service';
+import { CategoryRepository } from '../repositories/category.repository';
+import { ListingRepository } from '../repositories/listing.repository';
+import { CategoryEntity, CategoryStatus } from '../entities/category.entity';
+import { ListingEntity, ListingStatus } from '../entities/listing.entity';
+import { HomeFeedDto } from '../dto/public/home-feed.dto';
+import { SearchListingsDto } from '../dto/public/search-listings.dto';
 
 describe('BrowseService', () => {
   let service: BrowseService;
@@ -48,7 +48,7 @@ describe('BrowseService', () => {
       categoryRepository.findAll.mockResolvedValue(categories);
       listingRepository.findAll.mockResolvedValue(listings);
 
-      const query: HomeFeedDto = {limit: 20};
+      const query: HomeFeedDto = { limit: 20 };
       const result = await service.getHomeFeed(query);
 
       expect(result.categories).toBeDefined();
@@ -62,7 +62,7 @@ describe('BrowseService', () => {
       const listings = [new ListingEntity()];
       listingRepository.findAll.mockResolvedValue(listings);
 
-      const query: SearchListingsDto = {q: 'test', limit: 20};
+      const query: SearchListingsDto = { q: 'test', limit: 20 };
       const result = await service.searchListings(query);
 
       expect(result.items).toBeDefined();
@@ -71,13 +71,12 @@ describe('BrowseService', () => {
     it('should filter by category', async () => {
       listingRepository.findAll.mockResolvedValue([]);
 
-      const query: SearchListingsDto = {category_id: 'category-1', limit: 20};
+      const query: SearchListingsDto = { category_id: 'category-1', limit: 20 };
       await service.searchListings(query);
 
       expect(listingRepository.findAll).toHaveBeenCalledWith(
-        expect.objectContaining({category_id: 'category-1'}),
+        expect.objectContaining({ category_id: 'category-1' }),
       );
     });
   });
 });
-

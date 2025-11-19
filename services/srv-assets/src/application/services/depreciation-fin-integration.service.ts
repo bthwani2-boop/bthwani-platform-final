@@ -30,15 +30,9 @@ export class DepreciationFinIntegrationService {
    * Post depreciation entries to FIN journal entries
    * This is called after depreciation is calculated for a period
    */
-  async postDepreciationToLedger(
-    period: string,
-    postedBy: string,
-  ): Promise<void> {
+  async postDepreciationToLedger(period: string, postedBy: string): Promise<void> {
     // Get all depreciation entries for the period (with asset relation)
-    const entries = await this.depreciationRepo.find(
-      { period },
-      { populate: ['asset'] },
-    );
+    const entries = await this.depreciationRepo.find({ period }, { populate: ['asset'] });
 
     if (entries.length === 0) {
       return; // No depreciation to post
@@ -61,10 +55,7 @@ export class DepreciationFinIntegrationService {
     // Create journal entry for each asset (or aggregate all)
     // For simplicity, we'll create one entry per asset
     for (const [assetId, assetEntries] of entriesByAsset.entries()) {
-      const totalDepreciation = assetEntries.reduce(
-        (sum, e) => sum + Number(e.amount),
-        0,
-      );
+      const totalDepreciation = assetEntries.reduce((sum, e) => sum + Number(e.amount), 0);
 
       // Get asset to find ledger accounts
       const asset = await this.assetRepo.findOne({ id: assetId });
@@ -74,8 +65,7 @@ export class DepreciationFinIntegrationService {
       // TODO: Get ledger account IDs from asset or config
       const depreciationExpenseAccountId =
         asset.ledger_account_depr_id || 'DEPRECIATION_EXPENSE_ACCOUNT_ID';
-      const accumulatedDepreciationAccountId =
-        'ACCUMULATED_DEPRECIATION_ACCOUNT_ID'; // TODO: Get from COA
+      const accumulatedDepreciationAccountId = 'ACCUMULATED_DEPRECIATION_ACCOUNT_ID'; // TODO: Get from COA
 
       // Create journal entry
       const journalEntry = await this.postingEngine.createJournalEntry({
@@ -109,4 +99,3 @@ export class DepreciationFinIntegrationService {
     await this.em.flush();
   }
 }
-

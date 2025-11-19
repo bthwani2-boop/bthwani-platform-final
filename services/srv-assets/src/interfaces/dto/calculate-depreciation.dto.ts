@@ -12,4 +12,3 @@ export class CalculateDepreciationDto {
   @IsString({ each: true })
   asset_ids?: string[];
 }
-

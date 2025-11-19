@@ -59,12 +59,7 @@ const output = [
     : '❌ FAIL: Some contract tests failed',
   '',
   ...(checkSummary.length > 0
-    ? [
-        '## Checks',
-        '',
-        ...checkSummary.map((c) => `- ${c.check}: ${c.count}`),
-        '',
-      ]
+    ? ['## Checks', '', ...checkSummary.map((c) => `- ${c.check}: ${c.count}`), '']
     : []),
   ...(failures.length > 0
     ? [

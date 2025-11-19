@@ -103,10 +103,7 @@ export class CoaMappingService {
     return this.coaMap[code] || null;
   }
 
-  getCoAMappingByCategory(
-    category: EntryCategory,
-    serviceRef?: string,
-  ): CoAMapping | null {
+  getCoAMappingByCategory(category: EntryCategory, serviceRef?: string): CoAMapping | null {
     const code = this.getCoACode(category, serviceRef);
     if (!code) {
       return null;
@@ -114,4 +111,3 @@ export class CoaMappingService {
     return this.getCoAMapping(code);
   }
 }
-

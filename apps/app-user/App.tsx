@@ -1,10 +1,10 @@
 import React from 'react';
-import {SafeAreaProvider} from 'react-native-safe-area-context';
-import {NavigationContainer} from '@react-navigation/native';
-import {I18nextProvider} from 'react-i18next';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { I18nextProvider } from 'react-i18next';
 import i18n from './src/utils/i18n';
-import {RootNavigator} from './src/navigation/RootNavigator';
-import {StatusBar} from 'react-native';
+import { RootNavigator } from './src/navigation/RootNavigator';
+import { StatusBar } from 'react-native';
 
 function App(): React.JSX.Element {
   return (
@@ -20,4 +20,3 @@ function App(): React.JSX.Element {
 }
 
 export default App;
-

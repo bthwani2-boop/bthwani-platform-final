@@ -1,13 +1,4 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-  Query,
-} from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { PartyService } from '../../application/services/party.service';
 import { CreatePartyDto } from '../dto/create-party.dto';
@@ -44,4 +35,3 @@ export class FinPartyController {
     return this.partyService.findOne(id);
   }
 }
-

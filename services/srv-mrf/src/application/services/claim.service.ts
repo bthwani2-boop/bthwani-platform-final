@@ -8,7 +8,10 @@ import { MatchStatus } from '../../infrastructure/entities/match.entity';
 import { CreateClaimDto } from '../../interfaces/dto/claims/create-claim.dto';
 import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
-import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
+import {
+  MrfAuditEntityType,
+  MrfAuditAction,
+} from '../../infrastructure/entities/mrf-audit-log.entity';
 
 @Injectable()
 export class ClaimService {
@@ -230,4 +233,3 @@ export class ClaimService {
     return claim;
   }
 }
-

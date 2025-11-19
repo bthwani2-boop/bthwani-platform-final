@@ -18,4 +18,3 @@ export class UpdateThwaniRequestStatusDto {
   @Min(0)
   price_final_yer?: number;
 }
-

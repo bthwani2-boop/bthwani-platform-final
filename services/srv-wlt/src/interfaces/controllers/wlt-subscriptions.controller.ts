@@ -10,7 +10,14 @@ import {
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiHeader, ApiBearerAuth, ApiParam, ApiQuery } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiHeader,
+  ApiBearerAuth,
+  ApiParam,
+  ApiQuery,
+} from '@nestjs/swagger';
 import { SubscriptionService } from '../../application/services/subscription.service';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
@@ -83,7 +90,8 @@ export class WltSubscriptionsController {
       {
         plan_code: body.plan_code,
         billing_cycle: body.billing_cycle,
-        payment_method: body.payment_method !== undefined ? body.payment_method : 'settlement_deduction',
+        payment_method:
+          body.payment_method !== undefined ? body.payment_method : 'settlement_deduction',
       },
       idempotencyKey,
     );
@@ -100,7 +108,12 @@ export class WltSubscriptionsController {
 
   @Get('invoices')
   @ApiOperation({ summary: 'List partner subscription invoices' })
-  @ApiQuery({ name: 'limit', required: false, type: Number, description: 'Number of items to return' })
+  @ApiQuery({
+    name: 'limit',
+    required: false,
+    type: Number,
+    description: 'Number of items to return',
+  })
   @ApiQuery({ name: 'cursor', required: false, type: String, description: 'Cursor for pagination' })
   async getInvoices(
     @CurrentUser() user: JwtPayload,
@@ -205,4 +218,3 @@ export class WltSubscriptionsController {
     };
   }
 }
-

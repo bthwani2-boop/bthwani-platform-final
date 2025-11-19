@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * G-CODE-QUALITY
- * 
+ *
  * حارس حاكم للتحقق من جودة الكود بدقة 100%
  * يفحص: TypeScript strict mode, ESLint, Prettier, Test coverage, Code complexity
  */
@@ -23,7 +23,8 @@ function checkTypeScriptConfig(): GuardIssue[] {
       severity: 'error_manual_dec' as GuardSeverity,
       file: 'tsconfig.json',
       problem: 'Missing tsconfig.json',
-      explanation_ar: 'ملف tsconfig.json غير موجود. يجب إنشاء ملف tsconfig.json مع إعدادات TypeScript الصحيحة.',
+      explanation_ar:
+        'ملف tsconfig.json غير موجود. يجب إنشاء ملف tsconfig.json مع إعدادات TypeScript الصحيحة.',
       fix_hint_ar: 'أنشئ ملف tsconfig.json في الجذر مع strict mode مفعّل.',
     });
     return issues;
@@ -95,7 +96,7 @@ function checkESLintConfig(): GuardIssue[] {
     'eslint.config.js',
   ];
 
-  const hasESLint = eslintPaths.some(p => fs.existsSync(path.join(process.cwd(), p)));
+  const hasESLint = eslintPaths.some((p) => fs.existsSync(path.join(process.cwd(), p)));
 
   if (!hasESLint) {
     issues.push({
@@ -124,7 +125,7 @@ function checkPrettierConfig(): GuardIssue[] {
     'prettier.config.js',
   ];
 
-  const hasPrettier = prettierPaths.some(p => fs.existsSync(path.join(process.cwd(), p)));
+  const hasPrettier = prettierPaths.some((p) => fs.existsSync(path.join(process.cwd(), p)));
 
   if (!hasPrettier) {
     issues.push({
@@ -190,7 +191,15 @@ function checkTestCoverage(): GuardIssue[] {
 /**
  * حساب إجمالي التغطية
  */
-function calculateTotalCoverage(coverage: any): number {
+interface FileCoverage {
+  s?: Record<string, number>;
+}
+
+interface CoverageReport {
+  [file: string]: FileCoverage;
+}
+
+function calculateTotalCoverage(coverage: CoverageReport): number {
   let totalStatements = 0;
   let coveredStatements = 0;
 
@@ -198,7 +207,9 @@ function calculateTotalCoverage(coverage: any): number {
     const fileCoverage = coverage[file];
     if (fileCoverage.s) {
       totalStatements += Object.keys(fileCoverage.s).length;
-      coveredStatements += Object.values(fileCoverage.s).filter((count: any) => count > 0).length;
+      coveredStatements += Object.values(fileCoverage.s).filter(
+        (count: number) => count > 0,
+      ).length;
     }
   }
 
@@ -258,10 +269,12 @@ export async function runCodeQualityGuard(): Promise<GuardResult> {
   // حساب الملخص
   const summary = {
     total: issues.length,
-    errors: issues.filter(i => i.severity === 'error_auto_fixable' || i.severity === 'error_manual_dec').length,
-    warnings: issues.filter(i => i.severity === 'warning').length,
-    auto_fixable: issues.filter(i => i.severity === 'error_auto_fixable').length,
-    manual_dec: issues.filter(i => i.severity === 'error_manual_dec').length,
+    errors: issues.filter(
+      (i) => i.severity === 'error_auto_fixable' || i.severity === 'error_manual_dec',
+    ).length,
+    warnings: issues.filter((i) => i.severity === 'warning').length,
+    auto_fixable: issues.filter((i) => i.severity === 'error_auto_fixable').length,
+    manual_dec: issues.filter((i) => i.severity === 'error_manual_dec').length,
   };
 
   const endTime = Date.now();
@@ -279,13 +292,12 @@ export async function runCodeQualityGuard(): Promise<GuardResult> {
 // تشغيل الحارس إذا تم استدعاؤه مباشرة
 if (require.main === module) {
   runCodeQualityGuard()
-    .then(result => {
+    .then((result) => {
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.summary.errors > 0 ? 1 : 0);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error running guard:', error);
       process.exit(1);
     });
 }
-

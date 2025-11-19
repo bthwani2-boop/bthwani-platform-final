@@ -32,4 +32,3 @@ export class Migration20250201000008_CreateWltPaymentIntentsTable extends Migrat
     this.addSql(`DROP TABLE IF EXISTS wlt_payment_intents CASCADE;`);
   }
 }
-

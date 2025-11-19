@@ -25,10 +25,7 @@ export class PayrollFinIntegrationService {
    * Post payroll run to FIN journal entries
    * This is called automatically when payroll is locked
    */
-  async postPayrollToLedger(
-    payrollRunId: string,
-    postedBy: string,
-  ): Promise<void> {
+  async postPayrollToLedger(payrollRunId: string, postedBy: string): Promise<void> {
     // Get payroll run with items
     const payrollRun = await this.payrollRunRepo.findOne(
       { id: payrollRunId },
@@ -40,9 +37,7 @@ export class PayrollFinIntegrationService {
     }
 
     if (payrollRun.status !== PayrollRunStatus.LOCKED) {
-      throw new Error(
-        `Payroll run must be locked before posting: ${payrollRun.status}`,
-      );
+      throw new Error(`Payroll run must be locked before posting: ${payrollRun.status}`);
     }
 
     // TODO: Get ledger account IDs from config or entity
@@ -76,4 +71,3 @@ export class PayrollFinIntegrationService {
     });
   }
 }
-

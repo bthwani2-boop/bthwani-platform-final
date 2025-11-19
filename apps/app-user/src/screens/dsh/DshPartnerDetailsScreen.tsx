@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,9 +8,9 @@ import {
   Image,
   Alert,
 } from 'react-native';
-import {useRoute, useNavigation} from '@react-navigation/native';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export interface DshPartner {
   id: string;
@@ -47,7 +47,7 @@ export interface DshPartner {
 export const DshPartnerDetailsScreen: React.FC = () => {
   const route = useRoute();
   const navigation = useNavigation<any>();
-  const {partnerId} = route.params as {partnerId: string};
+  const { partnerId } = route.params as { partnerId: string };
 
   const [partner, setPartner] = useState<DshPartner | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,7 +64,7 @@ export const DshPartnerDetailsScreen: React.FC = () => {
       // TODO: Replace with actual API call
       // const partnerData = await dshService.getPartnerDetails(partnerId);
       // setPartner(partnerData);
-      
+
       // Mock data for now
       const mockPartner: DshPartner = {
         id: partnerId,
@@ -92,7 +92,7 @@ export const DshPartnerDetailsScreen: React.FC = () => {
   };
 
   const handleViewProducts = () => {
-    navigation.navigate('DshProducts', {partnerId});
+    navigation.navigate('DshProducts', { partnerId });
   };
 
   const handleViewPolicies = () => {
@@ -121,7 +121,7 @@ export const DshPartnerDetailsScreen: React.FC = () => {
     <ScrollView style={styles.container}>
       {partner.coverImageUrl ? (
         <Image
-          source={{uri: partner.coverImageUrl}}
+          source={{ uri: partner.coverImageUrl }}
           style={styles.coverImage}
         />
       ) : (
@@ -131,12 +131,10 @@ export const DshPartnerDetailsScreen: React.FC = () => {
       <View style={styles.content}>
         <View style={styles.header}>
           {partner.logoUrl ? (
-            <Image source={{uri: partner.logoUrl}} style={styles.logo} />
+            <Image source={{ uri: partner.logoUrl }} style={styles.logo} />
           ) : (
             <View style={styles.logoPlaceholder}>
-              <Text style={styles.logoText}>
-                {partner.nameAr.charAt(0)}
-              </Text>
+              <Text style={styles.logoText}>{partner.nameAr.charAt(0)}</Text>
             </View>
           )}
           <View style={styles.headerInfo}>
@@ -389,4 +387,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

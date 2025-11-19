@@ -1,11 +1,4 @@
-import {
-  IsString,
-  IsOptional,
-  IsEmail,
-  Matches,
-  IsObject,
-  Length,
-} from 'class-validator';
+import { IsString, IsOptional, IsEmail, Matches, IsObject, Length } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UpdateStoreDto {
@@ -57,4 +50,3 @@ export class UpdateStoreDto {
   @IsObject()
   operating_hours?: Record<string, unknown>;
 }
-

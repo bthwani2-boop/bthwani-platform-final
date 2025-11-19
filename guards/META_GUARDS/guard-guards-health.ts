@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * G-GUARDS-HEALTH
- * 
+ *
  * حارس حاكم لمراقبة صحة الحراس وأدائها
  */
 
@@ -27,7 +27,7 @@ interface GuardHealthMetrics {
  */
 function readHealthReport(): Record<string, GuardHealthMetrics> {
   const reportPath = path.join(process.cwd(), 'guards', 'REPORTS', 'guards-health-report.json');
-  
+
   if (!fs.existsSync(reportPath)) {
     return {};
   }
@@ -47,23 +47,26 @@ function readHealthReport(): Record<string, GuardHealthMetrics> {
  */
 function readGuardsInventory(): string[] {
   const inventoryPath = path.join(process.cwd(), 'guards', 'GUARDS_INVENTORY.csv');
-  
+
   if (!fs.existsSync(inventoryPath)) {
     return [];
   }
 
   try {
     const content = fs.readFileSync(inventoryPath, 'utf-8');
-    const lines = content.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
-    
+    const lines = content.split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#'));
+
     if (lines.length === 0) {
       return [];
     }
-    
-    return lines.slice(1).map(line => {
-      const values = line.split(',');
-      return values[0]?.trim() || '';
-    }).filter(id => id && id.length > 0);
+
+    return lines
+      .slice(1)
+      .map((line) => {
+        const values = line.split(',');
+        return values[0]?.trim() || '';
+      })
+      .filter((id) => id && id.length > 0);
   } catch (error) {
     console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
     return [];
@@ -98,7 +101,7 @@ export async function runGuardsHealthGuard(): Promise<GuardResult> {
   for (const [guardId, metrics] of Object.entries(healthMetrics)) {
     if (metrics.execution_count > 10) {
       const failureRate = metrics.failure_count / metrics.execution_count;
-      
+
       if (failureRate > 0.5) {
         issues.push({
           guard_id: 'G-GUARDS-HEALTH',
@@ -141,7 +144,7 @@ export async function runGuardsHealthGuard(): Promise<GuardResult> {
   }
 
   // 5. كشف الحراس التي لم تُشغّل منذ فترة طويلة (>30 يوم)
-  const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
+  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
   for (const [guardId, metrics] of Object.entries(healthMetrics)) {
     if (metrics.last_execution) {
       const lastExecution = new Date(metrics.last_execution).getTime();
@@ -163,10 +166,10 @@ export async function runGuardsHealthGuard(): Promise<GuardResult> {
 
   const summary = {
     total: issues.length,
-    errors: issues.filter(i => i.severity.startsWith('error')).length,
-    warnings: issues.filter(i => i.severity === 'warning').length,
-    auto_fixable: issues.filter(i => i.severity === 'error_auto_fixable').length,
-    manual_dec: issues.filter(i => i.severity === 'error_manual_dec').length,
+    errors: issues.filter((i) => i.severity.startsWith('error')).length,
+    warnings: issues.filter((i) => i.severity === 'warning').length,
+    auto_fixable: issues.filter((i) => i.severity === 'error_auto_fixable').length,
+    manual_dec: issues.filter((i) => i.severity === 'error_manual_dec').length,
   };
 
   return {
@@ -180,13 +183,12 @@ export async function runGuardsHealthGuard(): Promise<GuardResult> {
 
 if (require.main === module) {
   runGuardsHealthGuard()
-    .then(result => {
+    .then((result) => {
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.summary.errors > 0 ? 1 : 0);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error:', error);
       process.exit(1);
     });
 }
-

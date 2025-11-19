@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { EmployeeRepository } from '../../infrastructure/repositories/employee.repository';
 import { CreateEmployeeDto } from '../dto/create-employee.dto';
@@ -64,4 +56,3 @@ export class HrEmployeeController {
     return employee;
   }
 }
-

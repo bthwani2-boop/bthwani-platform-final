@@ -167,7 +167,7 @@ describe('APP-PARTNER Subscriptions (e2e)', () => {
   describe('GET /subscriptions/invoices/:invoice_id', () => {
     it('should return invoice details', () => {
       const invoiceId = 'test_invoice_123';
-      
+
       return request(app.getHttpServer())
         .get(`/subscriptions/invoices/${invoiceId}`)
         .set('Authorization', `Bearer ${authToken}`)
@@ -192,9 +192,7 @@ describe('APP-PARTNER Subscriptions (e2e)', () => {
 
   describe('Error Handling', () => {
     it('should return 401 without authentication', () => {
-      return request(app.getHttpServer())
-        .get('/subscriptions/status')
-        .expect(401);
+      return request(app.getHttpServer()).get('/subscriptions/status').expect(401);
     });
 
     it('should return 400 for invalid plan code', () => {
@@ -210,4 +208,3 @@ describe('APP-PARTNER Subscriptions (e2e)', () => {
     });
   });
 });
-

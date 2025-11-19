@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   AmnQuote,
   AmnTrip,
@@ -54,10 +54,9 @@ class AmnService {
   // Places
   async searchPlaces(query: string): Promise<AmnPlace[]> {
     return apiClient.get(API_ENDPOINTS.AMN.PLACES, {
-      params: {q: query},
+      params: { q: query },
     });
   }
 }
 
 export const amnService = new AmnService();
-

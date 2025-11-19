@@ -50,10 +50,7 @@ export class DshCategoriesController {
   @Get('featured')
   @ApiOperation({ summary: 'List featured DSH categories' })
   @ApiResponse({ status: 200, description: 'Featured categories listed' })
-  async listFeatured(
-    @Query('region') region?: string,
-    @Query('city') city?: string,
-  ) {
+  async listFeatured(@Query('region') region?: string, @Query('city') city?: string) {
     return this.categoryService.findFeatured({ region, city });
   }
 
@@ -64,4 +61,3 @@ export class DshCategoriesController {
     return this.categoryService.findByCode(code);
   }
 }
-

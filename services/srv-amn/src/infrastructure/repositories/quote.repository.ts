@@ -26,4 +26,3 @@ export class QuoteRepository {
     return this.repository.findOne({ idempotency_key: idempotencyKey });
   }
 }
-

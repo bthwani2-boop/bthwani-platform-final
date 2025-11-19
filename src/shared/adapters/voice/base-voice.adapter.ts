@@ -21,4 +21,3 @@ export interface VoiceTranscribeOptions {
   encoding?: 'LINEAR16' | 'MP3' | 'FLAC' | 'OGG_OPUS';
   autoDetectLanguage?: boolean;
 }
-

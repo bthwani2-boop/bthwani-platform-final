@@ -149,4 +149,3 @@ if (overallPass) {
   console.log(`📊 Report: ${path.join(DIST_DIR, 'STATIC_CHECKS.md')}`);
   process.exit(1);
 }
-

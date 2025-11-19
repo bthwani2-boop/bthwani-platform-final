@@ -1,12 +1,12 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {ArbAuditLogger} from './audit-logger.service';
-import {ArbAuditLogRepository} from '../repositories/arb-audit-log.repository';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ArbAuditLogger } from './audit-logger.service';
+import { ArbAuditLogRepository } from '../repositories/arb-audit-log.repository';
 import {
   ArbAuditLogEntity,
   ArbAuditEntityType,
   ArbAuditAction,
 } from '../entities/arb-audit-log.entity';
-import {Request} from 'express';
+import { Request } from 'express';
 
 describe('ArbAuditLogger', () => {
   let service: ArbAuditLogger;
@@ -105,7 +105,7 @@ describe('ArbAuditLogger', () => {
         },
         method: 'POST',
         path: '/api/arb/bookings',
-        query: {param: 'value'},
+        query: { param: 'value' },
       } as unknown as Request;
 
       await service.log({
@@ -130,13 +130,13 @@ describe('ArbAuditLogger', () => {
         entityType: ArbAuditEntityType.BOOKING,
         entityId: 'booking-1',
         action: ArbAuditAction.UPDATE,
-        oldValues: {status: 'pending'},
-        newValues: {status: 'confirmed'},
+        oldValues: { status: 'pending' },
+        newValues: { status: 'confirmed' },
       });
 
       const callArgs = auditLogRepository.create.mock.calls[0][0];
-      expect(callArgs.old_values).toEqual({status: 'pending'});
-      expect(callArgs.new_values).toEqual({status: 'confirmed'});
+      expect(callArgs.old_values).toEqual({ status: 'pending' });
+      expect(callArgs.new_values).toEqual({ status: 'confirmed' });
     });
 
     it('should include reason when provided', async () => {
@@ -155,4 +155,3 @@ describe('ArbAuditLogger', () => {
     });
   });
 });
-

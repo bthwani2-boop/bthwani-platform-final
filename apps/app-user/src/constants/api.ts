@@ -137,4 +137,3 @@ export const API_ENDPOINTS = {
     SUPPORT: '/profile/support',
   },
 } as const;
-

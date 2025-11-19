@@ -74,9 +74,11 @@ export class EsfDonorProfileService {
     }
 
     // Validation: If setting is_available to true, abo_type and rh_factor must be present
-    const finalIsAvailable = updateDto.is_available !== undefined ? updateDto.is_available : profile.is_available;
+    const finalIsAvailable =
+      updateDto.is_available !== undefined ? updateDto.is_available : profile.is_available;
     const finalAboType = updateDto.abo_type !== undefined ? updateDto.abo_type : profile.abo_type;
-    const finalRhFactor = updateDto.rh_factor !== undefined ? updateDto.rh_factor : profile.rh_factor;
+    const finalRhFactor =
+      updateDto.rh_factor !== undefined ? updateDto.rh_factor : profile.rh_factor;
 
     if (finalIsAvailable && (!finalAboType || !finalRhFactor)) {
       throw new BadRequestException({
@@ -84,7 +86,8 @@ export class EsfDonorProfileService {
         title: 'Missing Blood Type Information',
         status: 400,
         code: 'ESF-400-MISSING-BLOOD-TYPE',
-        detail: 'Blood type (abo_type) and Rh factor (rh_factor) are required when setting is_available to true',
+        detail:
+          'Blood type (abo_type) and Rh factor (rh_factor) are required when setting is_available to true',
       });
     }
 

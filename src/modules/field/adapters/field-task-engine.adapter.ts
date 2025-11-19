@@ -27,8 +27,7 @@ export class FieldTaskEngineAdapter {
     private readonly logger: LoggerService,
   ) {
     this.taskEngineBaseUrl =
-      this.configService.get<string>('TASK_ENGINE_SERVICE_URL') ||
-      'http://localhost:3002';
+      this.configService.get<string>('TASK_ENGINE_SERVICE_URL') || 'http://localhost:3002';
   }
 
   async getAssignedZones(agentId: string): Promise<Array<{ id: string; name: string }>> {
@@ -38,9 +37,13 @@ export class FieldTaskEngineAdapter {
       );
       return response.data.zones || [];
     } catch (error) {
-      this.logger.error('Task engine adapter: Get zones failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Get zones failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       return [];
     }
   }
@@ -57,9 +60,13 @@ export class FieldTaskEngineAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: List tasks failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: List tasks failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -76,9 +83,13 @@ export class FieldTaskEngineAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: Get today tasks failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Get today tasks failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -92,10 +103,14 @@ export class FieldTaskEngineAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: Get task failed', error instanceof Error ? error.message : 'Unknown error', {
-        taskId,
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Get task failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          taskId,
+          agentId,
+        },
+      );
       return null;
     }
   }
@@ -122,10 +137,14 @@ export class FieldTaskEngineAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: Update task status failed', error instanceof Error ? error.message : 'Unknown error', {
-        taskId,
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Update task status failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          taskId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -138,30 +157,26 @@ export class FieldTaskEngineAdapter {
   ): Promise<unknown> {
     try {
       const response = await firstValueFrom(
-        this.httpService.post(
-          `${this.taskEngineBaseUrl}/tasks/${taskId}/visit/start`,
-          visitData,
-          {
-            headers: { 'idempotency-key': idempotencyKey },
-            params: { agent_id: agentId },
-          },
-        ),
+        this.httpService.post(`${this.taskEngineBaseUrl}/tasks/${taskId}/visit/start`, visitData, {
+          headers: { 'idempotency-key': idempotencyKey },
+          params: { agent_id: agentId },
+        }),
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: Start visit failed', error instanceof Error ? error.message : 'Unknown error', {
-        taskId,
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Start visit failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          taskId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
 
-  async finishVisit(
-    taskId: string,
-    agentId: string,
-    idempotencyKey: string,
-  ): Promise<unknown> {
+  async finishVisit(taskId: string, agentId: string, idempotencyKey: string): Promise<unknown> {
     try {
       const response = await firstValueFrom(
         this.httpService.post(
@@ -175,10 +190,14 @@ export class FieldTaskEngineAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: Finish visit failed', error instanceof Error ? error.message : 'Unknown error', {
-        taskId,
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Finish visit failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          taskId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -195,18 +214,18 @@ export class FieldTaskEngineAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Task engine adapter: Get optimized route failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Get optimized route failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
 
-  async createFollowupTask(
-    partnerId: string,
-    agentId: string,
-    notes: string,
-  ): Promise<void> {
+  async createFollowupTask(partnerId: string, agentId: string, notes: string): Promise<void> {
     try {
       await firstValueFrom(
         this.httpService.post(`${this.taskEngineBaseUrl}/tasks/followup`, {
@@ -216,11 +235,14 @@ export class FieldTaskEngineAdapter {
         }),
       );
     } catch (error) {
-      this.logger.error('Task engine adapter: Create followup task failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Task engine adapter: Create followup task failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
     }
   }
 }
-

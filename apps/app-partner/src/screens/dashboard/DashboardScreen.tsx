@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {wltService} from '../../services/wlt/wltService';
-import {dshService} from '../../services/dsh/dshService';
-import {FinanceOverview} from '../../types/wlt';
-import {Order} from '../../types/dsh';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { wltService } from '../../services/wlt/wltService';
+import { dshService } from '../../services/dsh/dshService';
+import { FinanceOverview } from '../../types/wlt';
+import { Order } from '../../types/dsh';
 
 export const DashboardScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
   const [financeOverview, setFinanceOverview] = useState<FinanceOverview | null>(null);
@@ -81,12 +81,14 @@ export const DashboardScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>{t('dashboard.quickActions')}</Text>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Orders', {screen: 'OrdersList'})}>
+          onPress={() => navigation.navigate('Orders', { screen: 'OrdersList' })}
+        >
           <Text style={styles.actionButtonText}>{t('dashboard.acceptOrder')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Finance', {screen: 'FinanceHome'})}>
+          onPress={() => navigation.navigate('Finance', { screen: 'FinanceHome' })}
+        >
           <Text style={styles.actionButtonText}>{t('dashboard.viewFinance')}</Text>
         </TouchableOpacity>
       </View>
@@ -158,4 +160,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

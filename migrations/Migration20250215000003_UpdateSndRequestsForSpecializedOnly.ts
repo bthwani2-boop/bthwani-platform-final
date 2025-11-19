@@ -105,4 +105,3 @@ export class Migration20250215000003_UpdateSndRequestsForSpecializedOnly extends
     `);
   }
 }
-

@@ -78,13 +78,9 @@ export const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
       aria-live="polite"
     >
       {icon || defaultIcon}
-      <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-100">
-        {title}
-      </h3>
+      <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
       {description && (
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 max-w-md">
-          {description}
-        </p>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 max-w-md">{description}</p>
       )}
       <div className="mt-6 flex gap-3">
         {primaryAction && (
@@ -109,4 +105,3 @@ export const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
 };
 
 export default EmptyStateCard;
-

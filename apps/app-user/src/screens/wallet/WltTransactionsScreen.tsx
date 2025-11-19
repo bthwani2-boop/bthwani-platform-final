@@ -1,16 +1,10 @@
-import React, {useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  RefreshControl,
-} from 'react-native';
-import {useWltStore} from '../../store/wltStore';
-import {WalletTransaction} from '../../types/wlt';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, StyleSheet, RefreshControl } from 'react-native';
+import { useWltStore } from '../../store/wltStore';
+import { WalletTransaction } from '../../types/wlt';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const WltTransactionsScreen: React.FC = () => {
   const {
@@ -41,12 +35,10 @@ export const WltTransactionsScreen: React.FC = () => {
     }
   };
 
-  const renderTransaction = ({item}: {item: WalletTransaction}) => (
+  const renderTransaction = ({ item }: { item: WalletTransaction }) => (
     <View style={styles.transactionCard}>
       <View style={styles.transactionInfo}>
-        <Text style={styles.transactionDescription}>
-          {item.descriptionAr}
-        </Text>
+        <Text style={styles.transactionDescription}>{item.descriptionAr}</Text>
         <Text style={styles.transactionDate}>
           {new Date(item.createdAt).toLocaleString('ar-YE')}
         </Text>
@@ -84,10 +76,10 @@ export const WltTransactionsScreen: React.FC = () => {
             {item.status === 'completed'
               ? 'مكتمل'
               : item.status === 'pending'
-              ? 'قيد المعالجة'
-              : item.status === 'failed'
-              ? 'فشل'
-              : 'ملغى'}
+                ? 'قيد المعالجة'
+                : item.status === 'failed'
+                  ? 'فشل'
+                  : 'ملغى'}
           </Text>
         </View>
       </View>
@@ -99,7 +91,12 @@ export const WltTransactionsScreen: React.FC = () => {
   }
 
   if (transactionsError && transactions.length === 0) {
-    return <ErrorView message={transactionsError} onRetry={() => fetchTransactions(1)} />;
+    return (
+      <ErrorView
+        message={transactionsError}
+        onRetry={() => fetchTransactions(1)}
+      />
+    );
   }
 
   if (transactions.length === 0) {
@@ -146,7 +143,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -217,4 +214,3 @@ const styles = StyleSheet.create({
     color: '#ff4444',
   },
 });
-

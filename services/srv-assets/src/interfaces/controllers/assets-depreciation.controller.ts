@@ -1,10 +1,4 @@
-import {
-  Controller,
-  Post,
-  Body,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { DepreciationEngine } from '../../application/services/depreciation-engine.service';
 import { DepreciationFinIntegrationService } from '../../application/services/depreciation-fin-integration.service';
@@ -36,13 +30,9 @@ export class AssetsDepreciationController {
 
     // Post to FIN ledger after calculation
     if (entries.length > 0) {
-      await this.depreciationFinIntegration.postDepreciationToLedger(
-        dto.period,
-        userId,
-      );
+      await this.depreciationFinIntegration.postDepreciationToLedger(dto.period, userId);
     }
 
     return entries;
   }
 }
-

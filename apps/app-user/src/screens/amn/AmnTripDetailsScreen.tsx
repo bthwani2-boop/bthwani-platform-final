@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useAmnStore} from '../../store/amnStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useAmnStore } from '../../store/amnStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const AmnTripDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute();
-  const {tripId} = route.params as {tripId: string};
+  const { tripId } = route.params as { tripId: string };
   const {
     selectedTrip,
     tripsLoading,
@@ -30,12 +30,12 @@ export const AmnTripDetailsScreen: React.FC = () => {
   }, [tripId, fetchTripDetails]);
 
   const handleTrack = () => {
-    navigation.navigate('AmnTripTracking', {tripId});
+    navigation.navigate('AmnTripTracking', { tripId });
   };
 
   const handleCancel = () => {
     Alert.alert('إلغاء الرحلة', 'هل تريد إلغاء هذه الرحلة؟', [
-      {text: 'لا', style: 'cancel'},
+      { text: 'لا', style: 'cancel' },
       {
         text: 'نعم',
         style: 'destructive',
@@ -54,7 +54,7 @@ export const AmnTripDetailsScreen: React.FC = () => {
 
   const handleSOS = () => {
     Alert.alert('تفعيل SOS', 'هل تريد تفعيل SOS؟', [
-      {text: 'إلغاء', style: 'cancel'},
+      { text: 'إلغاء', style: 'cancel' },
       {
         text: 'تفعيل',
         style: 'destructive',
@@ -71,7 +71,7 @@ export const AmnTripDetailsScreen: React.FC = () => {
   };
 
   const handleRate = () => {
-    navigation.navigate('AmnTripRate', {tripId});
+    navigation.navigate('AmnTripRate', { tripId });
   };
 
   if (tripsLoading && !selectedTrip) {
@@ -80,7 +80,10 @@ export const AmnTripDetailsScreen: React.FC = () => {
 
   if (tripsError) {
     return (
-      <ErrorView message={tripsError} onRetry={() => fetchTripDetails(tripId)} />
+      <ErrorView
+        message={tripsError}
+        onRetry={() => fetchTripDetails(tripId)}
+      />
     );
   }
 
@@ -114,9 +117,7 @@ export const AmnTripDetailsScreen: React.FC = () => {
       {selectedTrip.captainNameAr && (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>الكابتن</Text>
-          <Text style={styles.captainName}>
-            {selectedTrip.captainNameAr}
-          </Text>
+          <Text style={styles.captainName}>{selectedTrip.captainNameAr}</Text>
           {selectedTrip.captainRating && (
             <Text style={styles.captainRating}>
               ⭐ {selectedTrip.captainRating.toFixed(1)}
@@ -276,4 +277,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

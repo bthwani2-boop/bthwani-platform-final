@@ -70,7 +70,7 @@ describe('Sidebar Integration Tests', () => {
     const pinButtons = screen.getAllByLabelText(/pin|تثبيت/i);
     if (pinButtons.length > 0) {
       fireEvent.click(pinButtons[0]);
-      
+
       await waitFor(() => {
         const pinned = JSON.parse(localStorage.getItem('dashboard_pinned') || '[]');
         expect(pinned).toContain('HUB_DASH_ADMIN');
@@ -102,7 +102,7 @@ describe('Sidebar Integration Tests', () => {
 
     // Should show OPS dashboard (user has ops role)
     expect(screen.getByText('Operations Dashboard')).toBeInTheDocument();
-    
+
     // Should not show ADMIN dashboard (user lacks admin role)
     // Note: This depends on how the component handles restricted access
   });
@@ -120,9 +120,8 @@ describe('Sidebar Integration Tests', () => {
 
     // Re-render and verify persistence
     render(<Sidebar userRoles={['admin']} locale="en" />);
-    
+
     expect(screen.getByText(/pinned|مثبت/i)).toBeInTheDocument();
     expect(screen.getByText(/recent|حديث/i)).toBeInTheDocument();
   });
 });
-

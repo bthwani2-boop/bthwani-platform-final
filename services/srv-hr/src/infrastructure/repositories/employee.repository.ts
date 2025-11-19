@@ -23,4 +23,3 @@ export class EmployeeRepository extends EntityRepository<EmployeeEntity> {
     return this.find({ status: EmployeeStatus.ACTIVE });
   }
 }
-

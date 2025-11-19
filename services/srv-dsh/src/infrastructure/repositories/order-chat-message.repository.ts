@@ -34,9 +34,7 @@ export class OrderChatMessageRepository {
     });
   }
 
-  async findByIdempotencyKey(
-    idempotencyKey: string,
-  ): Promise<OrderChatMessageEntity | null> {
+  async findByIdempotencyKey(idempotencyKey: string): Promise<OrderChatMessageEntity | null> {
     return this.repository.findOne({ idempotency_key: idempotencyKey });
   }
 
@@ -49,4 +47,3 @@ export class OrderChatMessageRepository {
     }
   }
 }
-

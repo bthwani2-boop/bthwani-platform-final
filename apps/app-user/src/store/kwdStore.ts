@@ -1,10 +1,6 @@
-import {create} from 'zustand';
-import {
-  KwdJob,
-  CreateJobRequest,
-  ReportAbuseRequest,
-} from '../types/kwd';
-import {kwdService} from '../services/kwd/kwdService';
+import { create } from 'zustand';
+import { KwdJob, CreateJobRequest, ReportAbuseRequest } from '../types/kwd';
+import { kwdService } from '../services/kwd/kwdService';
 
 interface KwdState {
   // Jobs
@@ -14,7 +10,10 @@ interface KwdState {
   jobsError: string | null;
 
   // Actions
-  searchJobs: (query: string, params?: {category?: string; location?: string}) => Promise<void>;
+  searchJobs: (
+    query: string,
+    params?: { category?: string; location?: string },
+  ) => Promise<void>;
   fetchJobDetails: (jobId: string) => Promise<void>;
   createJob: (request: CreateJobRequest) => Promise<KwdJob>;
   reportAbuse: (jobId: string, request: ReportAbuseRequest) => Promise<void>;
@@ -33,7 +32,7 @@ export const useKwdStore = create<KwdState>((set, get) => ({
 
   // Actions
   searchJobs: async (query: string, params = {}) => {
-    set({jobsLoading: true, jobsError: null});
+    set({ jobsLoading: true, jobsError: null });
     try {
       const jobs = await kwdService.searchJobs(query, params);
       set({
@@ -49,7 +48,7 @@ export const useKwdStore = create<KwdState>((set, get) => ({
   },
 
   fetchJobDetails: async (jobId: string) => {
-    set({jobsLoading: true, jobsError: null});
+    set({ jobsLoading: true, jobsError: null });
     try {
       const job = await kwdService.getJobDetails(jobId);
       set({
@@ -65,7 +64,7 @@ export const useKwdStore = create<KwdState>((set, get) => ({
   },
 
   createJob: async (request: CreateJobRequest) => {
-    set({jobsLoading: true, jobsError: null});
+    set({ jobsLoading: true, jobsError: null });
     try {
       const job = await kwdService.createJob(request);
       set({
@@ -94,11 +93,10 @@ export const useKwdStore = create<KwdState>((set, get) => ({
 
   // Utils
   setSelectedJob: (job: KwdJob | null) => {
-    set({selectedJob: job});
+    set({ selectedJob: job });
   },
 
   clearError: () => {
-    set({jobsError: null});
+    set({ jobsError: null });
   },
 }));
-

@@ -1,10 +1,14 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException} from '@nestjs/common';
-import {ReportQueryService} from './report-query.service';
-import {ReportRepository} from '../../infrastructure/repositories/report.repository';
-import {MatchRepository} from '../../infrastructure/repositories/match.repository';
-import {ReportEntity, ReportType, ReportStatus} from '../../infrastructure/entities/report.entity';
-import {ListReportsDto} from '../../interfaces/dto/reports/list-reports.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
+import { ReportQueryService } from './report-query.service';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
+import { MatchRepository } from '../../infrastructure/repositories/match.repository';
+import {
+  ReportEntity,
+  ReportType,
+  ReportStatus,
+} from '../../infrastructure/entities/report.entity';
+import { ListReportsDto } from '../../interfaces/dto/reports/list-reports.dto';
 
 describe('ReportQueryService', () => {
   let service: ReportQueryService;
@@ -107,4 +111,3 @@ describe('ReportQueryService', () => {
     });
   });
 });
-

@@ -81,10 +81,7 @@ export class BannerRepository {
     return this.repository.find(where, {
       limit: options?.limit,
       offset: options?.offset,
-      orderBy: [
-        { priority: 'DESC' },
-        { created_at: 'DESC' },
-      ],
+      orderBy: [{ priority: 'DESC' }, { created_at: 'DESC' }],
     });
   }
 
@@ -113,4 +110,3 @@ export class BannerRepository {
     }
   }
 }
-

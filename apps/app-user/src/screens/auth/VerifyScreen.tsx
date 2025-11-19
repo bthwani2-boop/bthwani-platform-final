@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,16 +8,16 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {useAuthStore} from '../../store/authStore';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '../../store/authStore';
 
 export const VerifyScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const route = useRoute();
-  const {phoneNumber} = route.params as {phoneNumber: string};
-  const {verify, isLoading, error} = useAuthStore();
+  const { phoneNumber } = route.params as { phoneNumber: string };
+  const { verify, isLoading, error } = useAuthStore();
   const [code, setCode] = useState('');
 
   const handleVerify = async () => {
@@ -27,7 +27,7 @@ export const VerifyScreen: React.FC = () => {
     }
 
     try {
-      await verify({phoneNumber, code: code.trim()});
+      await verify({ phoneNumber, code: code.trim() });
       // Navigation will be handled by RootNavigator after successful auth
     } catch (err) {
       Alert.alert('خطأ', error || 'فشل التحقق من الرمز');
@@ -128,4 +128,3 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
-

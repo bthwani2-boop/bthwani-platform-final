@@ -17,10 +17,7 @@ export class SmtpEmailAdapter extends BaseEmailAdapter {
   private readonly smtpPassword: string;
   private readonly smtpFrom: string;
 
-  constructor(
-    logger: LoggerService,
-    configService: ConfigService,
-  ) {
+  constructor(logger: LoggerService, configService: ConfigService) {
     super(logger, configService);
     this.smtpHost = this.configService.get<string>('SMTP_HOST', 'localhost');
     this.smtpPort = this.configService.get<number>('SMTP_PORT', 587);
@@ -56,4 +53,3 @@ export class SmtpEmailAdapter extends BaseEmailAdapter {
     }
   }
 }
-

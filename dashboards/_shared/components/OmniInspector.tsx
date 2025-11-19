@@ -37,11 +37,7 @@ interface OmniInspectorProps {
   onClose: () => void;
 }
 
-export const OmniInspector: React.FC<OmniInspectorProps> = ({
-  entityId,
-  entityType,
-  onClose,
-}) => {
+export const OmniInspector: React.FC<OmniInspectorProps> = ({ entityId, entityType, onClose }) => {
   const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<'relations' | 'audit' | 'vars' | 'evidence'>(
     'relations',
@@ -180,8 +176,7 @@ export const OmniInspector: React.FC<OmniInspectorProps> = ({
                             {Object.entries(entry.changes).map(([key, change]) => (
                               <div key={key} className="mt-1">
                                 <span className="font-medium">{key}:</span>{' '}
-                                <span className="text-red-600">{JSON.stringify(change.old)}</span>{' '}
-                                →{' '}
+                                <span className="text-red-600">{JSON.stringify(change.old)}</span> →{' '}
                                 <span className="text-green-600">{JSON.stringify(change.new)}</span>
                               </div>
                             ))}
@@ -199,10 +194,7 @@ export const OmniInspector: React.FC<OmniInspectorProps> = ({
                     <p className="text-gray-500">{t('omni_inspector.no_variables')}</p>
                   ) : (
                     variables.map((variable) => (
-                      <div
-                        key={variable.key}
-                        className="p-4 border border-gray-200 rounded-lg"
-                      >
+                      <div key={variable.key} className="p-4 border border-gray-200 rounded-lg">
                         <div className="font-medium">{variable.key}</div>
                         <div className="text-sm text-gray-500">{variable.type}</div>
                         <div className="mt-2 text-sm font-mono bg-gray-50 p-2 rounded">
@@ -245,4 +237,3 @@ export const OmniInspector: React.FC<OmniInspectorProps> = ({
     </div>
   );
 };
-

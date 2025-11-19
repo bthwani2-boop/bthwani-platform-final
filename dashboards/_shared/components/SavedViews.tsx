@@ -40,9 +40,7 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
     const fetchViews = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch(
-          `/api/saved-views?role=${currentRole}&scope=${currentScope}`,
-        );
+        const response = await fetch(`/api/saved-views?role=${currentRole}&scope=${currentScope}`);
         const data = await response.json();
         setViews(data.views || []);
       } catch (error) {
@@ -82,9 +80,7 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
     try {
       // TODO: Replace with actual API call
       await fetch(`/api/saved-views/${viewId}/set-default`, { method: 'POST' });
-      setViews((prev) =>
-        prev.map((v) => ({ ...v, isDefault: v.id === viewId })),
-      );
+      setViews((prev) => prev.map((v) => ({ ...v, isDefault: v.id === viewId })));
     } catch (error) {
       console.error('Failed to set default view:', error);
     }
@@ -146,14 +142,10 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <div className="font-medium text-sm">{name}</div>
-                      {view.isDefault && (
-                        <span className="text-xs text-primary">★</span>
-                      )}
+                      {view.isDefault && <span className="text-xs text-primary">★</span>}
                     </div>
                     {view.isShared && (
-                      <div className="text-xs text-gray-500 mt-1">
-                        {t('saved_views.shared')}
-                      </div>
+                      <div className="text-xs text-gray-500 mt-1">{t('saved_views.shared')}</div>
                     )}
                     <button
                       onClick={(e) => {
@@ -162,9 +154,7 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
                       }}
                       className="mt-1 text-xs text-primary hover:underline"
                     >
-                      {view.isDefault
-                        ? t('saved_views.is_default')
-                        : t('saved_views.set_default')}
+                      {view.isDefault ? t('saved_views.is_default') : t('saved_views.set_default')}
                     </button>
                   </div>
                 );
@@ -176,4 +166,3 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
     </div>
   );
 };
-

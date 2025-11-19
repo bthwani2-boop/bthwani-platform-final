@@ -34,4 +34,3 @@ export class Migration20250201000002_CreateWltJournalEntriesTable extends Migrat
     this.addSql(`DROP TABLE IF EXISTS wlt_journal_entries CASCADE;`);
   }
 }
-

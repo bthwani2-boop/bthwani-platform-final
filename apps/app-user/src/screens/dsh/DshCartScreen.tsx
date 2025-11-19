@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,9 +9,9 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export interface CartItem {
   id: string;
@@ -42,14 +42,14 @@ export const DshCartScreen: React.FC = () => {
     // TODO: Update quantity in store
     setCartItems(items =>
       items.map(item =>
-        item.id === itemId ? {...item, quantity: newQuantity} : item,
+        item.id === itemId ? { ...item, quantity: newQuantity } : item,
       ),
     );
   };
 
   const handleRemoveItem = (itemId: string) => {
     Alert.alert('إزالة المنتج', 'هل تريد إزالة هذا المنتج من السلة؟', [
-      {text: 'إلغاء', style: 'cancel'},
+      { text: 'إلغاء', style: 'cancel' },
       {
         text: 'إزالة',
         style: 'destructive',
@@ -89,10 +89,7 @@ export const DshCartScreen: React.FC = () => {
   };
 
   const calculateSubtotal = (): number => {
-    return cartItems.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0,
-    );
+    return cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   };
 
   const calculateTotal = (): number => {
@@ -103,7 +100,7 @@ export const DshCartScreen: React.FC = () => {
   const renderCartItem = (item: CartItem) => (
     <View key={item.id} style={styles.cartItem}>
       {item.imageUrl ? (
-        <Image source={{uri: item.imageUrl}} style={styles.itemImage} />
+        <Image source={{ uri: item.imageUrl }} style={styles.itemImage} />
       ) : (
         <View style={styles.itemImagePlaceholder}>
           <Text style={styles.itemImageText}>صورة</Text>
@@ -145,10 +142,7 @@ export const DshCartScreen: React.FC = () => {
   if (cartItems.length === 0) {
     return (
       <View style={styles.container}>
-        <EmptyState
-          title="السلة فارغة"
-          message="أضف منتجات إلى السلة للبدء"
-        />
+        <EmptyState title="السلة فارغة" message="أضف منتجات إلى السلة للبدء" />
         <TouchableOpacity
           style={styles.browseButton}
           onPress={() => navigation.navigate('DshCategories')}>
@@ -178,7 +172,10 @@ export const DshCartScreen: React.FC = () => {
           </Text>
         </View>
         <TouchableOpacity
-          style={[styles.checkoutButton, loading && styles.checkoutButtonDisabled]}
+          style={[
+            styles.checkoutButton,
+            loading && styles.checkoutButtonDisabled,
+          ]}
           onPress={handleCheckout}
           disabled={loading}>
           {loading ? (
@@ -209,7 +206,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     flexDirection: 'row',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -364,4 +361,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

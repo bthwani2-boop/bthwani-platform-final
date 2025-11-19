@@ -1,6 +1,6 @@
 /**
  * مثال عملي لاستخدام Dashboard Hub Grid
- * 
+ *
  * هذا الملف يوضح كيفية استخدام النظام بشكل كامل
  */
 
@@ -27,7 +27,7 @@ export default function DashboardExample() {
     const fetchUser = async () => {
       // في التطبيق الحقيقي، استخدم API أو Context
       // const userData = await fetch('/api/user').then(r => r.json());
-      
+
       // مثال بيانات
       const mockUser: User = {
         id: 'user-123',
@@ -62,11 +62,7 @@ export default function DashboardExample() {
   }
 
   return (
-    <Shell
-      userRoles={user.roles}
-      locale={user.locale}
-      currentHubId={currentHubId}
-    >
+    <Shell userRoles={user.roles} locale={user.locale} currentHubId={currentHubId}>
       <DashboardContent user={user} />
     </Shell>
   );
@@ -83,7 +79,7 @@ function DashboardContent({ user }: { user: User }) {
     };
 
     const result = checkDashboardAccess(dashboard.rbac_required, user.roles);
-    
+
     console.log('Access Check:', {
       hasAccess: result.hasAccess,
       warning: result.warning,
@@ -110,8 +106,7 @@ function DashboardContent({ user }: { user: User }) {
               {user.roles.join(', ')}
             </p>
             <p>
-              <strong>{user.locale === 'ar' ? 'اللغة:' : 'Locale:'}</strong>{' '}
-              {user.locale}
+              <strong>{user.locale === 'ar' ? 'اللغة:' : 'Locale:'}</strong> {user.locale}
             </p>
           </div>
         </div>
@@ -144,4 +139,3 @@ function DashboardContent({ user }: { user: User }) {
     </div>
   );
 }
-

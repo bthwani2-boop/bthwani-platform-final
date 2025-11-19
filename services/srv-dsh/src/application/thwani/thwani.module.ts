@@ -61,4 +61,3 @@ import { ThwaniUserController, ThwaniCaptainController } from './controllers';
   exports: [ThwaniRequestQueryService],
 })
 export class ThwaniModule {}
-

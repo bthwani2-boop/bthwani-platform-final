@@ -1,9 +1,4 @@
-import {
-  Injectable,
-  CanActivate,
-  ExecutionContext,
-  BadRequestException,
-} from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext, BadRequestException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
 /**
@@ -23,13 +18,11 @@ export class LedgerInvariantsGuard implements CanActivate {
       if (body.lines && Array.isArray(body.lines)) {
         // Calculate total debits and credits
         const totalDebit = body.lines.reduce(
-          (sum: number, line: { debit?: number }) =>
-            sum + (line.debit || 0),
+          (sum: number, line: { debit?: number }) => sum + (line.debit || 0),
           0,
         );
         const totalCredit = body.lines.reduce(
-          (sum: number, line: { credit?: number }) =>
-            sum + (line.credit || 0),
+          (sum: number, line: { credit?: number }) => sum + (line.credit || 0),
           0,
         );
 
@@ -75,4 +68,3 @@ export class LedgerInvariantsGuard implements CanActivate {
     return true;
   }
 }
-

@@ -83,7 +83,12 @@ export class MrfAdminController {
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
     // Admin can update any report status
-    return this.reportCommandService.updateReportStatus(params.id, user.sub, status, idempotencyKey);
+    return this.reportCommandService.updateReportStatus(
+      params.id,
+      user.sub,
+      status,
+      idempotencyKey,
+    );
   }
 
   @Get('claims')
@@ -133,4 +138,3 @@ export class MrfAdminController {
     return this.claimService.updateClaimStatus(params.id, ClaimStatus.REJECTED, user.sub, reason);
   }
 }
-

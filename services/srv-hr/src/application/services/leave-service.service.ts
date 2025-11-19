@@ -28,9 +28,7 @@ export class LeaveService {
   /**
    * Create leave request
    */
-  async createLeaveRequest(
-    input: CreateLeaveRequestInput,
-  ): Promise<LeaveRequestEntity> {
+  async createLeaveRequest(input: CreateLeaveRequestInput): Promise<LeaveRequestEntity> {
     const employee = await this.employeeRepo.findOne({ id: input.employeeId });
     if (!employee) {
       throw new NotFoundException(`Employee not found: ${input.employeeId}`);
@@ -42,16 +40,12 @@ export class LeaveService {
     }
 
     // Calculate leave days
-    const leaveDays = Math.ceil(
-      (input.endDate.getTime() - input.startDate.getTime()) /
-        (1000 * 60 * 60 * 24),
-    ) + 1;
+    const leaveDays =
+      Math.ceil((input.endDate.getTime() - input.startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
 
     // Check leave balance (if annual leave)
     if (input.type === LeaveType.ANNUAL) {
-      const usedAnnualLeave = await this.getUsedAnnualLeave(
-        input.employeeId,
-      );
+      const usedAnnualLeave = await this.getUsedAnnualLeave(input.employeeId);
       const availableAnnualLeave = HR_CONFIG.ANNUAL_LEAVE_DAYS;
       if (usedAnnualLeave + leaveDays > availableAnnualLeave) {
         throw new BadRequestException(
@@ -73,9 +67,7 @@ export class LeaveService {
     });
 
     if (overlapping.length > 0) {
-      throw new BadRequestException(
-        'Overlapping leave request already exists',
-      );
+      throw new BadRequestException('Overlapping leave request already exists');
     }
 
     const leaveRequest = new LeaveRequestEntity();
@@ -101,15 +93,11 @@ export class LeaveService {
   ): Promise<LeaveRequestEntity> {
     const leaveRequest = await this.leaveRepo.findOne({ id: leaveRequestId });
     if (!leaveRequest) {
-      throw new NotFoundException(
-        `Leave request not found: ${leaveRequestId}`,
-      );
+      throw new NotFoundException(`Leave request not found: ${leaveRequestId}`);
     }
 
     if (leaveRequest.status !== LeaveRequestStatus.PENDING) {
-      throw new BadRequestException(
-        `Leave request is not pending: ${leaveRequest.status}`,
-      );
+      throw new BadRequestException(`Leave request is not pending: ${leaveRequest.status}`);
     }
 
     leaveRequest.status = LeaveRequestStatus.APPROVED;
@@ -132,12 +120,10 @@ export class LeaveService {
     });
 
     return approvedLeaves.reduce((total, leave) => {
-      const days = Math.ceil(
-        (leave.end_date.getTime() - leave.start_date.getTime()) /
-          (1000 * 60 * 60 * 24),
-      ) + 1;
+      const days =
+        Math.ceil((leave.end_date.getTime() - leave.start_date.getTime()) / (1000 * 60 * 60 * 24)) +
+        1;
       return total + days;
     }, 0);
   }
 }
-

@@ -37,12 +37,7 @@ import {
       BankTransferEntity,
     ]),
   ],
-  controllers: [
-    FinJournalController,
-    FinLedgerController,
-    FinPartyController,
-    FinExportController,
-  ],
+  controllers: [FinJournalController, FinLedgerController, FinPartyController, FinExportController],
   providers: [
     LedgerAccountRepository,
     JournalEntryRepository,
@@ -54,12 +49,6 @@ import {
     PartyService,
     ExportService,
   ],
-  exports: [
-    PostingEngine,
-    LedgerAccountService,
-    PartyService,
-    ExportService,
-  ],
+  exports: [PostingEngine, LedgerAccountService, PartyService, ExportService],
 })
 export class FinModule {}
-

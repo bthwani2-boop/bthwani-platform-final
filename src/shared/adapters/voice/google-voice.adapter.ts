@@ -73,8 +73,9 @@ export class GoogleVoiceAdapter implements BaseVoiceAdapter {
 
       if (response.data.results && response.data.results.length > 0) {
         const transcript = response.data.results
-          .map((result: { alternatives: Array<{ transcript: string }> }) =>
-            result.alternatives[0]?.transcript,
+          .map(
+            (result: { alternatives: Array<{ transcript: string }> }) =>
+              result.alternatives[0]?.transcript,
           )
           .filter(Boolean)
           .join(' ');
@@ -98,7 +99,9 @@ export class GoogleVoiceAdapter implements BaseVoiceAdapter {
           audioLength: audioData.length,
         },
       );
-      throw new Error(`Google Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `Google Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 
@@ -107,9 +110,8 @@ export class GoogleVoiceAdapter implements BaseVoiceAdapter {
       LINEAR16: 'LINEAR16',
       MP3: 'MP3',
       FLAC: 'FLAC',
-      'OGG_OPUS': 'OGG_OPUS',
+      OGG_OPUS: 'OGG_OPUS',
     };
     return encodingMap[encoding] || 'LINEAR16';
   }
 }
-

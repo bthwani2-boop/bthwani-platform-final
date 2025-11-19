@@ -118,4 +118,3 @@ export class Migration20250215000001_CreateMrfTables extends Migration {
     `);
   }
 }
-

@@ -204,7 +204,6 @@ G-PROVIDER,Provider,final_operational,medium,active,runtime,all,platform-team,,f
 G-PROVIDER-FAILOVER,Provider Failover,experiments_providers,medium,active,runtime,all,platform-team,,false,false,Guard G-PROVIDER-FAILOVER - Provider Failover
 G-PUSH-TOKEN,Push Token,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PUSH-TOKEN - Push Token
 G-QUERY,Query,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-QUERY - Query
-G-QUERY,Query,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-QUERY - Query
 G-QUERY-PLAN-REGRESSION,Query Plan Regression,data_db,medium,active,runtime,all,platform-team,,false,false,Guard G-QUERY-PLAN-REGRESSION - Query Plan Regression
 G-QUIET-HOURS,Quiet Hours,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-QUIET-HOURS - Quiet Hours
 G-QUIET-HOURS-STRICT,Quiet Hours Strict,notifications_observability,medium,active,runtime,all,platform-team,,false,false,Guard G-QUIET-HOURS-STRICT - Quiet Hours Strict
@@ -240,6 +239,7 @@ G-SLO/SLA-GUARDS,Slo/Sla Guards,final_operational,medium,active,runtime,all,plat
 G-SLO/SLA-GUARDS-ENFORCED,Slo/Sla Guards Enforced,notifications_observability,medium,enforced,runtime,all,platform-team,,false,false,Guard G-SLO/SLA-GUARDS-ENFORCED - Slo/Sla Guards Enforced
 G-SND-CLOSE-PROOF,Snd Close Proof,service_specific,medium,active,runtime,all,platform-team,,false,false,Guard G-SND-CLOSE-PROOF - Snd Close Proof
 G-SOURCE-CORRECTNESS,Source Correctness,build_structure,medium,active,runtime,all,platform-team,,false,false,Guard G-SOURCE-CORRECTNESS - Source Correctness
+G-SSOT-CHECKSUM,SSOT CHECKSUM,Security,Critical,active,runtime,all,security-team,DEC-GUARDS-PLACEHOLDER,true,true,Critical guard - SSOT checksum verification
 G-STEPUP,Stepup,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-STEPUP - Stepup
 G-STEPUP-GUARD,Step-Up Authentication,Security,Critical,active,runtime,all,security-team,DEC-SEC-004,true,true,Enhanced authentication for sensitive operations
 G-STORE-POLICY-CHECK,Store Policy Check,ui_web_mobile,medium,active,runtime,all,platform-team,,false,false,Guard G-STORE-POLICY-CHECK - Store Policy Check

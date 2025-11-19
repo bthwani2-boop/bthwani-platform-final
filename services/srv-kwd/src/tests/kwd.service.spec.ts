@@ -10,11 +10,7 @@ describe('KWD Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        ListingCommandService,
-        ListingQueryService,
-        RankingEngineService,
-      ],
+      providers: [ListingCommandService, ListingQueryService, RankingEngineService],
     }).compile();
 
     listingCommandService = module.get<ListingCommandService>(ListingCommandService);
@@ -28,4 +24,3 @@ describe('KWD Service', () => {
     expect(rankingEngineService).toBeDefined();
   });
 });
-

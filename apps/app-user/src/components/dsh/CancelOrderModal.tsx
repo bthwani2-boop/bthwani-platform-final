@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,7 +9,7 @@ import {
   TextInput,
   ActivityIndicator,
 } from 'react-native';
-import {DshCancelReason} from '../../types/dsh';
+import { DshCancelReason } from '../../types/dsh';
 
 interface CancelOrderModalProps {
   visible: boolean;
@@ -69,9 +69,7 @@ export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
       <View style={styles.overlay}>
         <View style={styles.modalContent}>
           <Text style={styles.title}>إلغاء الطلب</Text>
-          <Text style={styles.subtitle}>
-            الرجاء اختيار سبب الإلغاء
-          </Text>
+          <Text style={styles.subtitle}>الرجاء اختيار سبب الإلغاء</Text>
 
           {loading && (
             <View style={styles.loadingContainer}>
@@ -82,7 +80,7 @@ export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
           {!loading && (
             <FlatList
               data={reasons}
-              renderItem={({item}) => (
+              renderItem={({ item }) => (
                 <TouchableOpacity
                   style={[
                     styles.reasonCard,
@@ -248,4 +246,3 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 });
-

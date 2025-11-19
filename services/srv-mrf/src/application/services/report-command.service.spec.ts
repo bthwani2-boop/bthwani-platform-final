@@ -1,11 +1,15 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {ReportCommandService} from './report-command.service';
-import {ReportRepository} from '../../infrastructure/repositories/report.repository';
-import {MatchingService} from './matching.service';
-import {LoggerService} from '@core/services/logger.service';
-import {MrfAuditLogger} from './mrf-audit-logger.service';
-import {ReportEntity, ReportType, ReportStatus} from '../../infrastructure/entities/report.entity';
-import {CreateReportDto} from '../../interfaces/dto/reports/create-report.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ReportCommandService } from './report-command.service';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
+import { MatchingService } from './matching.service';
+import { LoggerService } from '@core/services/logger.service';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import {
+  ReportEntity,
+  ReportType,
+  ReportStatus,
+} from '../../infrastructure/entities/report.entity';
+import { CreateReportDto } from '../../interfaces/dto/reports/create-report.dto';
 
 describe('ReportCommandService', () => {
   let service: ReportCommandService;
@@ -99,4 +103,3 @@ describe('ReportCommandService', () => {
     });
   });
 });
-

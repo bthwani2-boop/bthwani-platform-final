@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   ArbOffer,
   ArbBooking,
@@ -7,7 +7,7 @@ import {
   SendMessageRequest,
   EscrowStatus,
 } from '../types/arb';
-import {arbService} from '../services/arb/arbService';
+import { arbService } from '../services/arb/arbService';
 
 interface ArbState {
   // Offers
@@ -27,7 +27,10 @@ interface ArbState {
   messagesLoading: boolean;
 
   // Actions - Offers
-  fetchOffers: (params?: {search?: string; category?: string}) => Promise<void>;
+  fetchOffers: (params?: {
+    search?: string;
+    category?: string;
+  }) => Promise<void>;
   fetchOfferDetails: (offerId: string) => Promise<void>;
 
   // Bookings
@@ -38,7 +41,10 @@ interface ArbState {
 
   // Messages
   fetchMessages: (bookingId: string) => Promise<void>;
-  sendMessage: (bookingId: string, request: SendMessageRequest) => Promise<void>;
+  sendMessage: (
+    bookingId: string,
+    request: SendMessageRequest,
+  ) => Promise<void>;
 
   // Escrow
   fetchEscrowStatus: (bookingId: string) => Promise<void>;
@@ -66,7 +72,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
 
   // Offers
   fetchOffers: async (params = {}) => {
-    set({offersLoading: true, offersError: null});
+    set({ offersLoading: true, offersError: null });
     try {
       const offers = await arbService.getOffers(params);
       set({
@@ -82,7 +88,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
   },
 
   fetchOfferDetails: async (offerId: string) => {
-    set({offersLoading: true, offersError: null});
+    set({ offersLoading: true, offersError: null });
     try {
       const offer = await arbService.getOfferDetails(offerId);
       set({
@@ -99,7 +105,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
 
   // Bookings
   fetchBookings: async () => {
-    set({bookingsLoading: true, bookingsError: null});
+    set({ bookingsLoading: true, bookingsError: null });
     try {
       const bookings = await arbService.getBookings();
       set({
@@ -115,7 +121,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
   },
 
   fetchBookingDetails: async (bookingId: string) => {
-    set({bookingsLoading: true, bookingsError: null});
+    set({ bookingsLoading: true, bookingsError: null });
     try {
       const booking = await arbService.getBookingDetails(bookingId);
       set({
@@ -131,7 +137,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
   },
 
   createBooking: async (request: CreateBookingRequest) => {
-    set({bookingsLoading: true, bookingsError: null});
+    set({ bookingsLoading: true, bookingsError: null });
     try {
       const booking = await arbService.createBooking(request);
       set({
@@ -150,11 +156,11 @@ export const useArbStore = create<ArbState>((set, get) => ({
   },
 
   cancelBooking: async (bookingId: string) => {
-    set({bookingsLoading: true, bookingsError: null});
+    set({ bookingsLoading: true, bookingsError: null });
     try {
       await arbService.cancelBooking(bookingId);
       await get().fetchBookingDetails(bookingId);
-      set({bookingsLoading: false});
+      set({ bookingsLoading: false });
     } catch (error: any) {
       set({
         bookingsLoading: false,
@@ -166,7 +172,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
 
   // Messages
   fetchMessages: async (bookingId: string) => {
-    set({messagesLoading: true});
+    set({ messagesLoading: true });
     try {
       const messages = await arbService.getMessages(bookingId);
       set({
@@ -174,7 +180,7 @@ export const useArbStore = create<ArbState>((set, get) => ({
         messagesLoading: false,
       });
     } catch (error: any) {
-      set({messagesLoading: false});
+      set({ messagesLoading: false });
       console.error('Messages error:', error);
     }
   },
@@ -196,7 +202,10 @@ export const useArbStore = create<ArbState>((set, get) => ({
       const booking = get().selectedBooking;
       if (booking) {
         set({
-          selectedBooking: {...booking, escrowStatus: status.status as EscrowStatus},
+          selectedBooking: {
+            ...booking,
+            escrowStatus: status.status as EscrowStatus,
+          },
         });
       }
     } catch (error: any) {
@@ -206,15 +215,14 @@ export const useArbStore = create<ArbState>((set, get) => ({
 
   // Utils
   setSelectedOffer: (offer: ArbOffer | null) => {
-    set({selectedOffer: offer});
+    set({ selectedOffer: offer });
   },
 
   setSelectedBooking: (booking: ArbBooking | null) => {
-    set({selectedBooking: booking});
+    set({ selectedBooking: booking });
   },
 
   clearError: () => {
-    set({offersError: null, bookingsError: null});
+    set({ offersError: null, bookingsError: null });
   },
 }));
-

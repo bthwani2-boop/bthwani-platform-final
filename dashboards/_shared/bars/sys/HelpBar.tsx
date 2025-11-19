@@ -79,4 +79,3 @@ export const HelpBar: React.FC<HelpBarProps> = ({
     </>
   );
 };
-

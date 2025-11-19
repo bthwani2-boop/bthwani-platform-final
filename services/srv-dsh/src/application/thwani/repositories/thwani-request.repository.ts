@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
-import { ThwaniRequestEntity, ThwaniRequestStatus, ThwaniRoutingType } from '../entities/thwani-request.entity';
+import {
+  ThwaniRequestEntity,
+  ThwaniRequestStatus,
+  ThwaniRoutingType,
+} from '../entities/thwani-request.entity';
 
 @Injectable()
 export class ThwaniRequestRepository {
@@ -128,7 +132,11 @@ export class ThwaniRequestRepository {
   }): Promise<ThwaniRequestEntity[]> {
     const where: Record<string, unknown> = {
       status: {
-        $in: [ThwaniRequestStatus.PENDING, ThwaniRequestStatus.PRICING_REVIEW, ThwaniRequestStatus.ROUTED],
+        $in: [
+          ThwaniRequestStatus.PENDING,
+          ThwaniRequestStatus.PRICING_REVIEW,
+          ThwaniRequestStatus.ROUTED,
+        ],
       },
     };
     if (options?.categoryId) {
@@ -157,4 +165,3 @@ export class ThwaniRequestRepository {
     return this.repository.count({ status });
   }
 }
-

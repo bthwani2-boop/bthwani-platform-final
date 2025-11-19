@@ -71,20 +71,10 @@ export const Banner: React.FC<BannerProps> = ({
       />
     ),
     error: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M6 18L18 6M6 6l12 12"
-      />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
     ),
     success: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M5 13l4 4L19 7"
-      />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
     ),
   };
 
@@ -125,4 +115,3 @@ export const Banner: React.FC<BannerProps> = ({
 };
 
 export default Banner;
-

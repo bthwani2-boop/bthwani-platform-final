@@ -34,10 +34,7 @@ export class FieldTasksController {
   constructor(private readonly tasksService: FieldTasksService) {}
 
   @Get()
-  async listTasks(
-    @Query() query: ListTasksDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async listTasks(@Query() query: ListTasksDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     return this.tasksService.listTasks(user.sub, {
       ...(query.cursor !== undefined && { cursor: query.cursor }),
       ...(query.limit !== undefined && { limit: query.limit }),
@@ -59,10 +56,7 @@ export class FieldTasksController {
   }
 
   @Get(':task_id')
-  async getTask(
-    @Param() params: GetTaskDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async getTask(@Param() params: GetTaskDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     return this.tasksService.getTask(params.task_id, user.sub);
   }
 
@@ -74,12 +68,7 @@ export class FieldTasksController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.tasksService.updateTaskStatus(
-      params.task_id,
-      user.sub,
-      updateDto,
-      idempotencyKey,
-    );
+    return this.tasksService.updateTaskStatus(params.task_id, user.sub, updateDto, idempotencyKey);
   }
 
   @Post(':task_id/visit/start')
@@ -91,12 +80,7 @@ export class FieldTasksController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.tasksService.startVisit(
-      params.task_id,
-      user.sub,
-      startDto,
-      idempotencyKey,
-    );
+    return this.tasksService.startVisit(params.task_id, user.sub, startDto, idempotencyKey);
   }
 
   @Post(':task_id/visit/finish')
@@ -107,11 +91,7 @@ export class FieldTasksController {
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.tasksService.finishVisit(
-      params.task_id,
-      user.sub,
-      idempotencyKey,
-    );
+    return this.tasksService.finishVisit(params.task_id, user.sub, idempotencyKey);
   }
 
   @Get('route/optimize')
@@ -125,4 +105,3 @@ export class FieldTasksController {
     });
   }
 }
-

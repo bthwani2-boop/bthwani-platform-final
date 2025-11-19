@@ -1,17 +1,17 @@
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {MainTabParamList} from '../types';
-import {HomeScreen} from '../screens/home/HomeScreen';
-import {OrdersScreen} from '../screens/orders/OrdersScreen';
-import {WltNavigator} from './WltNavigator';
-import {ProfileNavigator} from './ProfileNavigator';
-import {NotificationsNavigator} from './NotificationsNavigator';
-import {useTranslation} from 'react-i18next';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { MainTabParamList } from '../types';
+import { HomeScreen } from '../screens/home/HomeScreen';
+import { OrdersScreen } from '../screens/orders/OrdersScreen';
+import { WltNavigator } from './WltNavigator';
+import { ProfileNavigator } from './ProfileNavigator';
+import { NotificationsNavigator } from './NotificationsNavigator';
+import { useTranslation } from 'react-i18next';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export const MainNavigator: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Tab.Navigator
@@ -65,4 +65,3 @@ export const MainNavigator: React.FC = () => {
     </Tab.Navigator>
   );
 };
-

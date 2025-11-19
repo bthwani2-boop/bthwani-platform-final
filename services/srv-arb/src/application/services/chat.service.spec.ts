@@ -1,17 +1,17 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {ArbChatService} from './chat.service';
-import {BookingChatMessageRepository} from '../repositories/booking-chat-message.repository';
-import {BookingRepository} from '../repositories/booking.repository';
-import {ArbNotificationAdapter} from '../../infrastructure/adapters/notification.adapter';
-import {LoggerService} from '@core/services/logger.service';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { ArbChatService } from './chat.service';
+import { BookingChatMessageRepository } from '../repositories/booking-chat-message.repository';
+import { BookingRepository } from '../repositories/booking.repository';
+import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
+import { LoggerService } from '@core/services/logger.service';
 import {
   BookingChatMessageEntity,
   BookingChatMessageDirection,
 } from '../entities/booking-chat-message.entity';
-import {BookingEntity, BookingStatus} from '../entities/booking.entity';
-import {CreateChatMessageDto} from '../dto/chat/create-message.dto';
-import {ListChatMessagesDto} from '../dto/chat/list-messages.dto';
+import { BookingEntity, BookingStatus } from '../entities/booking.entity';
+import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
+import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
 
 describe('ArbChatService', () => {
   let service: ArbChatService;
@@ -96,7 +96,7 @@ describe('ArbChatService', () => {
       });
       chatMessageRepository.findByParticipants.mockResolvedValue([mockMessage]);
 
-      const query: ListChatMessagesDto = {limit: 50};
+      const query: ListChatMessagesDto = { limit: 50 };
       const result = await service.getMessages('booking-1', 'customer-1', query);
 
       expect(result.items).toBeDefined();
@@ -106,19 +106,19 @@ describe('ArbChatService', () => {
     it('should throw NotFoundException when booking not found', async () => {
       bookingRepository.findOne.mockResolvedValue(null);
 
-      const query: ListChatMessagesDto = {limit: 50};
-      await expect(
-        service.getMessages('booking-1', 'customer-1', query),
-      ).rejects.toThrow(NotFoundException);
+      const query: ListChatMessagesDto = { limit: 50 };
+      await expect(service.getMessages('booking-1', 'customer-1', query)).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('should throw BadRequestException when user is not authorized', async () => {
       bookingRepository.findOne.mockResolvedValue(mockBooking);
 
-      const query: ListChatMessagesDto = {limit: 50};
-      await expect(
-        service.getMessages('booking-1', 'other-user', query),
-      ).rejects.toThrow(BadRequestException);
+      const query: ListChatMessagesDto = { limit: 50 };
+      await expect(service.getMessages('booking-1', 'other-user', query)).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('should support cursor pagination', async () => {
@@ -184,12 +184,7 @@ describe('ArbChatService', () => {
       saved.direction = BookingChatMessageDirection.CUSTOMER_TO_PARTNER;
       chatMessageRepository.create.mockResolvedValue(saved);
 
-      const result = await service.createMessage(
-        'booking-1',
-        'customer-1',
-        createDto,
-        'key-1',
-      );
+      const result = await service.createMessage('booking-1', 'customer-1', createDto, 'key-1');
 
       expect(result).toBeDefined();
       expect(chatMessageRepository.create).toHaveBeenCalled();
@@ -252,4 +247,3 @@ describe('ArbChatService', () => {
     });
   });
 });
-

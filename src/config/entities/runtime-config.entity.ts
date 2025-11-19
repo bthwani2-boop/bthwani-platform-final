@@ -44,4 +44,3 @@ export class RuntimeConfigEntity {
   @Property({ type: 'varchar', length: 255, nullable: true })
   updatedBy: string | null = null;
 }
-

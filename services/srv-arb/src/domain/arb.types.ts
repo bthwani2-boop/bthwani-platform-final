@@ -38,4 +38,3 @@ export interface EscrowDetails {
   holdUntil?: Date;
   releaseConditions?: string[];
 }
-

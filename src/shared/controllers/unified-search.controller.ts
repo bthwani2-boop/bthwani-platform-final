@@ -49,10 +49,7 @@ export class UnifiedSearchController {
   @Get('suggestions')
   @ApiOperation({ summary: 'Get search suggestions (Typeahead)' })
   @ApiResponse({ status: 200, description: 'Suggestions returned' })
-  async getSuggestions(
-    @Query() query: SuggestionsQueryDto,
-    @CurrentUser() user?: JwtPayload,
-  ) {
+  async getSuggestions(@Query() query: SuggestionsQueryDto, @CurrentUser() user?: JwtPayload) {
     return this.searchService.getSuggestions(query.q, {
       region: query.region,
       city: query.city,
@@ -126,4 +123,3 @@ export class UnifiedSearchController {
     });
   }
 }
-

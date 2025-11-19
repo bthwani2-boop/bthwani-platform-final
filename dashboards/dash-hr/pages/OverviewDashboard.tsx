@@ -57,9 +57,7 @@ export default function HROverviewDashboard() {
               <h3 className="text-sm font-medium text-gray-500 mb-2">
                 {t('hr.overview.totalEmployees', 'إجمالي الموظفين')}
               </h3>
-              <p className="text-2xl font-bold text-blue-600">
-                {overview?.totalEmployees}
-              </p>
+              <p className="text-2xl font-bold text-blue-600">{overview?.totalEmployees}</p>
             </div>
 
             {/* Active Employees */}
@@ -67,9 +65,7 @@ export default function HROverviewDashboard() {
               <h3 className="text-sm font-medium text-gray-500 mb-2">
                 {t('hr.overview.activeEmployees', 'الموظفين النشطين')}
               </h3>
-              <p className="text-2xl font-bold text-green-600">
-                {overview?.activeEmployees}
-              </p>
+              <p className="text-2xl font-bold text-green-600">{overview?.activeEmployees}</p>
             </div>
 
             {/* On Leave */}
@@ -77,9 +73,7 @@ export default function HROverviewDashboard() {
               <h3 className="text-sm font-medium text-gray-500 mb-2">
                 {t('hr.overview.onLeave', 'في إجازة')}
               </h3>
-              <p className="text-2xl font-bold text-yellow-600">
-                {overview?.onLeaveEmployees}
-              </p>
+              <p className="text-2xl font-bold text-yellow-600">{overview?.onLeaveEmployees}</p>
             </div>
 
             {/* Pending Leave Requests */}
@@ -87,9 +81,7 @@ export default function HROverviewDashboard() {
               <h3 className="text-sm font-medium text-gray-500 mb-2">
                 {t('hr.overview.pendingLeaves', 'طلبات إجازة معلقة')}
               </h3>
-              <p className="text-2xl font-bold text-orange-600">
-                {overview?.pendingLeaveRequests}
-              </p>
+              <p className="text-2xl font-bold text-orange-600">{overview?.pendingLeaveRequests}</p>
             </div>
 
             {/* Attendance Today */}
@@ -99,25 +91,19 @@ export default function HROverviewDashboard() {
               </h3>
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <p className="text-sm text-gray-500">
-                    {t('hr.overview.present', 'حاضر')}
-                  </p>
+                  <p className="text-sm text-gray-500">{t('hr.overview.present', 'حاضر')}</p>
                   <p className="text-xl font-bold text-green-600">
                     {overview?.attendanceToday.present}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500">
-                    {t('hr.overview.absent', 'غائب')}
-                  </p>
+                  <p className="text-sm text-gray-500">{t('hr.overview.absent', 'غائب')}</p>
                   <p className="text-xl font-bold text-red-600">
                     {overview?.attendanceToday.absent}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500">
-                    {t('hr.overview.late', 'متأخر')}
-                  </p>
+                  <p className="text-sm text-gray-500">{t('hr.overview.late', 'متأخر')}</p>
                   <p className="text-xl font-bold text-yellow-600">
                     {overview?.attendanceToday.late}
                   </p>
@@ -130,9 +116,7 @@ export default function HROverviewDashboard() {
               <h3 className="text-sm font-medium text-gray-500 mb-2">
                 {t('hr.overview.pendingPayroll', 'عمليات راتب معلقة')}
               </h3>
-              <p className="text-2xl font-bold text-purple-600">
-                {overview?.pendingPayrollRuns}
-              </p>
+              <p className="text-2xl font-bold text-purple-600">{overview?.pendingPayrollRuns}</p>
             </div>
           </div>
         )}
@@ -176,4 +160,3 @@ export default function HROverviewDashboard() {
     </DashboardShell>
   );
 }
-

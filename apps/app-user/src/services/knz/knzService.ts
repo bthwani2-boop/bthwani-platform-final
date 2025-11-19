@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   KnzListing,
   KnzOrder,
@@ -12,7 +12,7 @@ import {
   SendMessageRequest,
   ReportAbuseRequest,
 } from '../../types/knz';
-import {PaginatedResponse} from '../../types';
+import { PaginatedResponse } from '../../types';
 
 class KnzService {
   // Listings
@@ -22,12 +22,12 @@ class KnzService {
     page?: number;
     limit?: number;
   }): Promise<PaginatedResponse<KnzListing> | KnzListing[]> {
-    return apiClient.get(API_ENDPOINTS.KNZ.LISTINGS, {params});
+    return apiClient.get(API_ENDPOINTS.KNZ.LISTINGS, { params });
   }
 
   async getFeaturedListings(): Promise<KnzListing[]> {
     return apiClient.get(API_ENDPOINTS.KNZ.LISTINGS, {
-      params: {featured: true},
+      params: { featured: true },
     });
   }
 
@@ -37,7 +37,7 @@ class KnzService {
 
   async searchListings(query: string): Promise<KnzListing[]> {
     return apiClient.get(API_ENDPOINTS.KNZ.LISTING_SEARCH, {
-      params: {q: query},
+      params: { q: query },
     });
   }
 
@@ -75,7 +75,7 @@ class KnzService {
   // Orders
   async getOrders(page = 1, limit = 20): Promise<PaginatedResponse<KnzOrder>> {
     return apiClient.get(API_ENDPOINTS.KNZ.ORDERS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -84,7 +84,7 @@ class KnzService {
     limit = 20,
   ): Promise<PaginatedResponse<KnzOrder>> {
     return apiClient.get(API_ENDPOINTS.KNZ.SELLER_ORDERS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -132,7 +132,7 @@ class KnzService {
   }
 
   async addToFavorites(listingId: string): Promise<void> {
-    return apiClient.post(API_ENDPOINTS.KNZ.FAVORITES, {listingId});
+    return apiClient.post(API_ENDPOINTS.KNZ.FAVORITES, { listingId });
   }
 
   async removeFromFavorites(listingId: string): Promise<void> {
@@ -148,4 +148,3 @@ class KnzService {
 }
 
 export const knzService = new KnzService();
-

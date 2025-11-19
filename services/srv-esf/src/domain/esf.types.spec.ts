@@ -382,4 +382,3 @@ describe('canDonateTo', () => {
     });
   });
 });
-

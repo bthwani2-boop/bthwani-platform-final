@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   MrfReport,
   MrfMatch,
@@ -8,7 +8,7 @@ import {
   CreateClaimRequest,
   SendMessageRequest,
 } from '../types/mrf';
-import {mrfService} from '../services/mrf/mrfService';
+import { mrfService } from '../services/mrf/mrfService';
 
 interface MrfState {
   // Reports
@@ -41,7 +41,10 @@ interface MrfState {
 
   // Claims
   fetchClaims: (matchId: string) => Promise<void>;
-  createClaim: (matchId: string, request: CreateClaimRequest) => Promise<MrfClaim>;
+  createClaim: (
+    matchId: string,
+    request: CreateClaimRequest,
+  ) => Promise<MrfClaim>;
 
   // Messages
   fetchMessages: (matchId: string) => Promise<void>;
@@ -72,7 +75,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
 
   // Reports
   fetchReports: async () => {
-    set({reportsLoading: true, reportsError: null});
+    set({ reportsLoading: true, reportsError: null });
     try {
       const reports = await mrfService.getReports();
       set({
@@ -88,7 +91,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
   },
 
   fetchReportDetails: async (reportId: string) => {
-    set({reportsLoading: true, reportsError: null});
+    set({ reportsLoading: true, reportsError: null });
     try {
       const report = await mrfService.getReportDetails(reportId);
       set({
@@ -104,7 +107,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
   },
 
   createReport: async (request: CreateReportRequest) => {
-    set({reportsLoading: true, reportsError: null});
+    set({ reportsLoading: true, reportsError: null });
     try {
       const report = await mrfService.createReport(request);
       set({
@@ -124,7 +127,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
 
   // Matches
   fetchMatches: async (reportId: string) => {
-    set({matchesLoading: true});
+    set({ matchesLoading: true });
     try {
       const matches = await mrfService.getMatches(reportId);
       set({
@@ -132,13 +135,13 @@ export const useMrfStore = create<MrfState>((set, get) => ({
         matchesLoading: false,
       });
     } catch (error: any) {
-      set({matchesLoading: false});
+      set({ matchesLoading: false });
       console.error('Matches error:', error);
     }
   },
 
   fetchMatchDetails: async (matchId: string) => {
-    set({matchesLoading: true});
+    set({ matchesLoading: true });
     try {
       const match = await mrfService.getMatchDetails(matchId);
       set({
@@ -146,14 +149,14 @@ export const useMrfStore = create<MrfState>((set, get) => ({
         matchesLoading: false,
       });
     } catch (error: any) {
-      set({matchesLoading: false});
+      set({ matchesLoading: false });
       console.error('Match details error:', error);
     }
   },
 
   // Claims
   fetchClaims: async (matchId: string) => {
-    set({claimsLoading: true});
+    set({ claimsLoading: true });
     try {
       const claims = await mrfService.getClaims(matchId);
       set({
@@ -161,13 +164,13 @@ export const useMrfStore = create<MrfState>((set, get) => ({
         claimsLoading: false,
       });
     } catch (error: any) {
-      set({claimsLoading: false});
+      set({ claimsLoading: false });
       console.error('Claims error:', error);
     }
   },
 
   createClaim: async (matchId: string, request: CreateClaimRequest) => {
-    set({claimsLoading: true});
+    set({ claimsLoading: true });
     try {
       const claim = await mrfService.createClaim(matchId, request);
       set({
@@ -176,7 +179,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
       });
       return claim;
     } catch (error: any) {
-      set({claimsLoading: false});
+      set({ claimsLoading: false });
       console.error('Create claim error:', error);
       throw error;
     }
@@ -184,7 +187,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
 
   // Messages
   fetchMessages: async (matchId: string) => {
-    set({messagesLoading: true});
+    set({ messagesLoading: true });
     try {
       const messages = await mrfService.getMessages(matchId);
       set({
@@ -192,7 +195,7 @@ export const useMrfStore = create<MrfState>((set, get) => ({
         messagesLoading: false,
       });
     } catch (error: any) {
-      set({messagesLoading: false});
+      set({ messagesLoading: false });
       console.error('Messages error:', error);
     }
   },
@@ -209,15 +212,14 @@ export const useMrfStore = create<MrfState>((set, get) => ({
 
   // Utils
   setSelectedReport: (report: MrfReport | null) => {
-    set({selectedReport: report});
+    set({ selectedReport: report });
   },
 
   setSelectedMatch: (match: MrfMatch | null) => {
-    set({selectedMatch: match});
+    set({ selectedMatch: match });
   },
 
   clearError: () => {
-    set({reportsError: null});
+    set({ reportsError: null });
   },
 }));
-

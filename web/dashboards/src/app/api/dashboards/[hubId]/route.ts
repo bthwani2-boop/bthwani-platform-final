@@ -10,7 +10,7 @@ const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.bthwani.
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ hubId: string }> }
+  { params }: { params: Promise<{ hubId: string }> },
 ) {
   try {
     const { hubId } = await params;
@@ -18,7 +18,7 @@ export async function GET(
     if (!hubId) {
       return NextResponse.json(
         { error: 'Bad Request', message: 'Hub ID is required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -33,7 +33,7 @@ export async function GET(
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          ...(token && { 'Authorization': `Bearer ${token}` }),
+          ...(token && { Authorization: `Bearer ${token}` }),
         },
         credentials: 'include',
       });
@@ -48,14 +48,12 @@ export async function GET(
     }
 
     // Fallback: Return from local IA_MAP
-    const dashboard = iaMapData.structure.dashboards.find(
-      (d) => d.hub_id === hubId
-    );
+    const dashboard = iaMapData.structure.dashboards.find((d) => d.hub_id === hubId);
 
     if (!dashboard) {
       return NextResponse.json(
         { error: 'Not Found', message: `Dashboard ${hubId} not found` },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -64,7 +62,7 @@ export async function GET(
         ...dashboard,
         source: 'local',
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error('Dashboard API error:', error);
@@ -73,8 +71,7 @@ export async function GET(
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

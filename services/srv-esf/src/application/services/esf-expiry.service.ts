@@ -58,7 +58,9 @@ export class EsfExpiryService {
         this.logger.log(`Closed expired request: ${request.id}`);
       }
 
-      this.logger.log(`Completed expired requests processing. Closed ${expiredRequests.length} requests`);
+      this.logger.log(
+        `Completed expired requests processing. Closed ${expiredRequests.length} requests`,
+      );
     } catch (error) {
       this.logger.error('Error processing expired requests', error);
       this.loggerService.error('Error processing expired requests', { error });
@@ -75,9 +77,7 @@ export class EsfExpiryService {
     this.logger.log('Starting expired matches processing...');
 
     try {
-      const expiredMatches = await this.matchRepository.findExpiredMatches(
-        this.matchExpiryHours,
-      );
+      const expiredMatches = await this.matchRepository.findExpiredMatches(this.matchExpiryHours);
 
       this.logger.log(`Found ${expiredMatches.length} expired matches`);
 
@@ -189,4 +189,3 @@ export class EsfExpiryService {
     await this.matchingService.matchRequest(requestId);
   }
 }
-

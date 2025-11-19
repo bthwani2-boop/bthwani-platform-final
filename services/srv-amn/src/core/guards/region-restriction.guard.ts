@@ -4,10 +4,10 @@ import { RuntimeVariablesService } from '@shared/services/runtime-variables.serv
 
 /**
  * Region Restriction Guard for AMN Service
- * 
+ *
  * Ensures that trips/quotes are only created in allowed regions.
  * Uses VAR_AMN_ALLOWED_REGIONS with Control priority: Zone > City > Region > Global
- * 
+ *
  * Guard: G-AMN-REGION-RESTRICTION
  */
 @Injectable()
@@ -107,4 +107,3 @@ export class RegionRestrictionGuard implements CanActivate {
     }
   }
 }
-

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const DshPodScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {selectedOrder, fetchOrderDetails, verifyPoD, ordersLoading} =
+  const { orderId } = route.params as { orderId: string };
+  const { selectedOrder, fetchOrderDetails, verifyPoD, ordersLoading } =
     useDshStore();
 
   const [code, setCode] = useState('');
@@ -81,9 +81,7 @@ export const DshPodScreen: React.FC = () => {
             textAlign="center"
             autoFocus
           />
-          <Text style={styles.hint}>
-            الرمز مكون من 6 أرقام
-          </Text>
+          <Text style={styles.hint}>الرمز مكون من 6 أرقام</Text>
         </View>
 
         <TouchableOpacity
@@ -105,9 +103,7 @@ export const DshPodScreen: React.FC = () => {
           <Text style={styles.infoText}>
             • تأكد من تلقي الطلب بالكامل قبل إدخال الرمز
           </Text>
-          <Text style={styles.infoText}>
-            • لا تشارك الرمز مع أي شخص آخر
-          </Text>
+          <Text style={styles.infoText}>• لا تشارك الرمز مع أي شخص آخر</Text>
           <Text style={styles.infoText}>
             • في حالة وجود مشكلة، اتصل بالدعم الفوري
           </Text>
@@ -204,4 +200,3 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
-

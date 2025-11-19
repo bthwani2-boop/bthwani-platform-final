@@ -45,4 +45,3 @@ export class UpdateListingDto {
   @IsString()
   contact_phone?: string;
 }
-

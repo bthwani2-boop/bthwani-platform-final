@@ -20,4 +20,3 @@ export interface ImageExtractOptions {
   maxResults?: number;
   minConfidence?: number; // 0.0 to 1.0
 }
-

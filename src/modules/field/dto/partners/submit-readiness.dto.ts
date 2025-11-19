@@ -61,4 +61,3 @@ export class SubmitReadinessDto {
   @IsString()
   followup_notes?: string;
 }
-

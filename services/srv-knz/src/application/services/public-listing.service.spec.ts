@@ -1,10 +1,10 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException} from '@nestjs/common';
-import {PublicListingService} from './public-listing.service';
-import {ListingRepository} from '../repositories/listing.repository';
-import {FavoriteRepository} from '../repositories/favorite.repository';
-import {ListingEntity, ListingStatus} from '../entities/listing.entity';
-import {FavoriteEntity} from '../entities/favorite.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
+import { PublicListingService } from './public-listing.service';
+import { ListingRepository } from '../repositories/listing.repository';
+import { FavoriteRepository } from '../repositories/favorite.repository';
+import { ListingEntity, ListingStatus } from '../entities/listing.entity';
+import { FavoriteEntity } from '../entities/favorite.entity';
 
 describe('PublicListingService', () => {
   let service: PublicListingService;
@@ -69,7 +69,7 @@ describe('PublicListingService', () => {
     });
 
     it('should throw NotFoundException when listing is not active', async () => {
-      const inactiveListing = {...mockListing, status: ListingStatus.SOFT_DISABLED};
+      const inactiveListing = { ...mockListing, status: ListingStatus.SOFT_DISABLED };
       listingRepository.findOne.mockResolvedValue(inactiveListing);
 
       await expect(service.getListing('listing-1')).rejects.toThrow(NotFoundException);
@@ -107,11 +107,10 @@ describe('PublicListingService', () => {
       const favorites = [new FavoriteEntity()];
       favoriteRepository.findByUser.mockResolvedValue(favorites);
 
-      const result = await service.getFavorites('user-1', {limit: 20});
+      const result = await service.getFavorites('user-1', { limit: 20 });
 
       expect(result.items).toEqual(favorites);
       expect(favoriteRepository.findByUser).toHaveBeenCalled();
     });
   });
 });
-

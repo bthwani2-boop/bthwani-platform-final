@@ -38,4 +38,3 @@ export class SosEventEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

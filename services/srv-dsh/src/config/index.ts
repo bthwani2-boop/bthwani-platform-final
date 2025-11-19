@@ -4,4 +4,3 @@
  */
 export * from './dsh.config';
 export * from './dsh-incentives.config';
-

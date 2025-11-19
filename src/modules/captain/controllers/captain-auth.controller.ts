@@ -86,4 +86,3 @@ export class CaptainAuthController {
     return this.authService.logout(user.sub, idempotencyKey);
   }
 }
-

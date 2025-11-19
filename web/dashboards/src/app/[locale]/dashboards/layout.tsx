@@ -1,6 +1,6 @@
 /**
  * Dashboard Layout - Production Ready
- * 
+ *
  * Layout رئيسي لجميع صفحات Dashboards
  */
 
@@ -11,11 +11,7 @@ import { usePathname } from 'next/navigation';
 import { Shell } from '@/components/dashboards';
 import { useAuth } from '../../../hooks/useAuth';
 
-export default function DashboardsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, isLoading } = useAuth();
 
@@ -48,13 +44,8 @@ export default function DashboardsLayout({
   }
 
   return (
-    <Shell
-      userRoles={user.roles || []}
-      locale={locale}
-      currentHubId={currentHubId}
-    >
+    <Shell userRoles={user.roles || []} locale={locale} currentHubId={currentHubId}>
       {children}
     </Shell>
   );
 }
-

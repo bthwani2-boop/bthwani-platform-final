@@ -191,4 +191,3 @@ export class KnzSearchAdapter implements BaseSearchAdapter {
     return score;
   }
 }
-

@@ -1,8 +1,8 @@
 import React from 'react';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {SndStackParamList} from '../types';
-import {SndRequestScreen} from '../screens/snd/SndRequestScreen';
-import {SndTrackingScreen} from '../screens/snd/SndTrackingScreen';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SndStackParamList } from '../types';
+import { SndRequestScreen } from '../screens/snd/SndRequestScreen';
+import { SndTrackingScreen } from '../screens/snd/SndTrackingScreen';
 
 const Stack = createNativeStackNavigator<SndStackParamList>();
 
@@ -17,14 +17,13 @@ export const SndNavigator: React.FC = () => {
       <Stack.Screen
         name="SndRequest"
         component={SndRequestScreen}
-        options={{title: 'طلب مساعدة'}}
+        options={{ title: 'طلب مساعدة' }}
       />
       <Stack.Screen
         name="SndTracking"
         component={SndTrackingScreen}
-        options={{title: 'تتبع الطلب'}}
+        options={{ title: 'تتبع الطلب' }}
       />
     </Stack.Navigator>
   );
 };
-

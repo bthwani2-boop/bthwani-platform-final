@@ -37,4 +37,3 @@ import { PartnerBranchEntity } from './entities/partner-branch.entity';
   exports: [PartnerAuthService, PartnerRoleService, PartnerRepository],
 })
 export class PartnerModule {}
-

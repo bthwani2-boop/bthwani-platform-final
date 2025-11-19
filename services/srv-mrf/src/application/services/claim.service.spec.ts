@@ -1,16 +1,16 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {ClaimService} from './claim.service';
-import {MatchRepository} from '../../infrastructure/repositories/match.repository';
-import {ClaimRepository} from '../../infrastructure/repositories/claim.repository';
-import {ReportRepository} from '../../infrastructure/repositories/report.repository';
-import {LoggerService} from '@core/services/logger.service';
-import {MrfNotificationAdapter} from '../../infrastructure/adapters/mrf-notification.adapter';
-import {MrfAuditLogger} from './mrf-audit-logger.service';
-import {ClaimEntity, ClaimStatus} from '../../infrastructure/entities/claim.entity';
-import {MatchEntity, MatchStatus} from '../../infrastructure/entities/match.entity';
-import {ReportEntity, ReportType} from '../../infrastructure/entities/report.entity';
-import {CreateClaimDto} from '../../interfaces/dto/claims/create-claim.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { ClaimService } from './claim.service';
+import { MatchRepository } from '../../infrastructure/repositories/match.repository';
+import { ClaimRepository } from '../../infrastructure/repositories/claim.repository';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
+import { LoggerService } from '@core/services/logger.service';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { ClaimEntity, ClaimStatus } from '../../infrastructure/entities/claim.entity';
+import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.entity';
+import { ReportEntity, ReportType } from '../../infrastructure/entities/report.entity';
+import { CreateClaimDto } from '../../interfaces/dto/claims/create-claim.dto';
 
 describe('ClaimService', () => {
   let service: ClaimService;
@@ -120,7 +120,7 @@ describe('ClaimService', () => {
     });
 
     it('should throw BadRequestException when match is not accepted', async () => {
-      const pendingMatch = {...mockMatch, status: MatchStatus.PENDING};
+      const pendingMatch = { ...mockMatch, status: MatchStatus.PENDING };
       claimRepository.findByMatch.mockResolvedValue(null);
       matchRepository.findOne.mockResolvedValue(pendingMatch);
 
@@ -145,9 +145,7 @@ describe('ClaimService', () => {
         type: ReportType.FOUND,
       } as ReportEntity;
 
-      reportRepository.findOne
-        .mockResolvedValueOnce(lostReport)
-        .mockResolvedValueOnce(foundReport);
+      reportRepository.findOne.mockResolvedValueOnce(lostReport).mockResolvedValueOnce(foundReport);
 
       const saved = new ClaimEntity();
       saved.id = 'claim-1';
@@ -163,4 +161,3 @@ describe('ClaimService', () => {
     });
   });
 });
-

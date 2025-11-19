@@ -95,4 +95,3 @@ export class ArbIdentityAdapter {
     return `${maskedLocal}@${domain}`;
   }
 }
-

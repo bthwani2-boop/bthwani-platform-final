@@ -11,7 +11,7 @@ export enum NegotiationStatus {
 
 /**
  * AMN Negotiation Session Entity
- * 
+ *
  * Tracks fare negotiation between passenger and captain.
  * SSOT: 2 rounds max, 90s timeout per round, 80-120% range
  */
@@ -81,4 +81,3 @@ export class NegotiationSessionEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

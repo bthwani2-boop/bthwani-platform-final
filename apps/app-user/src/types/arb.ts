@@ -2,7 +2,13 @@
  * ARB (Escrow & Bookings) Types
  */
 
-export type BookingStatus = 'pending' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled' | 'disputed';
+export type BookingStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'in_progress'
+  | 'completed'
+  | 'cancelled'
+  | 'disputed';
 export type EscrowStatus = 'pending' | 'held' | 'released' | 'refunded';
 
 export interface ArbOffer {
@@ -72,4 +78,3 @@ export interface CreateBookingRequest {
 export interface SendMessageRequest {
   message: string;
 }
-

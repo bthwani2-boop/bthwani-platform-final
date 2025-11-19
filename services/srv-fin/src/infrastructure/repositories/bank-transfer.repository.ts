@@ -7,9 +7,7 @@ export class BankTransferRepository extends EntityRepository<BankTransferEntity>
     super(em, BankTransferEntity);
   }
 
-  async findBySettlementBatchId(
-    settlementBatchId: string,
-  ): Promise<BankTransferEntity[]> {
+  async findBySettlementBatchId(settlementBatchId: string): Promise<BankTransferEntity[]> {
     return this.find({ settlement_batch_id: settlementBatchId });
   }
 
@@ -17,13 +15,9 @@ export class BankTransferRepository extends EntityRepository<BankTransferEntity>
     return this.find({ status });
   }
 
-  async findByDateRange(
-    startDate: Date,
-    endDate: Date,
-  ): Promise<BankTransferEntity[]> {
+  async findByDateRange(startDate: Date, endDate: Date): Promise<BankTransferEntity[]> {
     return this.find({
       created_at: { $gte: startDate, $lte: endDate },
     });
   }
 }
-

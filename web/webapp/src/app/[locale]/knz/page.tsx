@@ -27,9 +27,7 @@ export default function KNZPage() {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900">
-        {t('title')}
-      </h1>
+      <h1 className="text-4xl font-bold mb-8 text-gray-900">{t('title')}</h1>
 
       {isBrowseOnly && (
         <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
@@ -42,12 +40,12 @@ export default function KNZPage() {
           <h3 className="text-xl font-bold mb-2 text-primary">{t('categories.electronics')}</h3>
           <p className="text-gray-600 text-sm">{t('categories.electronicsDesc')}</p>
         </Card>
-        
+
         <Card hover>
           <h3 className="text-xl font-bold mb-2 text-primary">{t('categories.appliances')}</h3>
           <p className="text-gray-600 text-sm">{t('categories.appliancesDesc')}</p>
         </Card>
-        
+
         <Card hover>
           <h3 className="text-xl font-bold mb-2 text-primary">{t('categories.furniture')}</h3>
           <p className="text-gray-600 text-sm">{t('categories.furnitureDesc')}</p>
@@ -56,12 +54,9 @@ export default function KNZPage() {
 
       {!isBrowseOnly && (
         <div className="mt-12 text-center">
-          <Button size="lg">
-            {t('createListing')}
-          </Button>
+          <Button size="lg">{t('createListing')}</Button>
         </div>
       )}
     </div>
   );
 }
-

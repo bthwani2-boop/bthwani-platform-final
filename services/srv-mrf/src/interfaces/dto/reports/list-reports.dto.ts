@@ -14,4 +14,3 @@ export class ListReportsDto extends CursorPaginationDto {
   @IsEnum(ReportStatus)
   status?: ReportStatus;
 }
-

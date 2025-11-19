@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,20 +6,16 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const DshTrackingScreen: React.FC = () => {
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {
-    tracking,
-    trackingLoading,
-    fetchTracking,
-    selectedOrder,
-  } = useDshStore();
+  const { orderId } = route.params as { orderId: string };
+  const { tracking, trackingLoading, fetchTracking, selectedOrder } =
+    useDshStore();
 
   useEffect(() => {
     fetchTracking(orderId);
@@ -199,4 +195,3 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
-

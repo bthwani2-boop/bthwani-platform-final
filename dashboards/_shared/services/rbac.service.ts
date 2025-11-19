@@ -1,6 +1,6 @@
 /**
  * RBAC Service for Bars
- * 
+ *
  * Provides role-based access control for dashboard bars and actions
  * Integrates with RBAC_MATRIX.csv and backend RBAC system
  */
@@ -230,13 +230,7 @@ export class RbacService {
       if (!bar) return [];
 
       for (const action of bar.actions || []) {
-        const permission = await this.checkBarAction(
-          barId,
-          action.id,
-          userRole,
-          screenId,
-          service,
-        );
+        const permission = await this.checkBarAction(barId, action.id, userRole, screenId, service);
 
         if (permission.allowed) {
           allowedActions.push(action.id);
@@ -253,4 +247,3 @@ export class RbacService {
 
 // Singleton instance
 export const rbacService = new RbacService();
-

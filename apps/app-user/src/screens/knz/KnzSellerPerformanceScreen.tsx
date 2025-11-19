@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -6,12 +6,12 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useKnzStore} from '../../store/knzStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useKnzStore } from '../../store/knzStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const KnzSellerPerformanceScreen: React.FC = () => {
-  const {getSellerPerformance} = useKnzStore();
+  const { getSellerPerformance } = useKnzStore();
   const [performance, setPerformance] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -63,9 +63,7 @@ export const KnzSellerPerformanceScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>إحصائيات الأداء</Text>
         <View style={styles.statCard}>
           <Text style={styles.statLabel}>إجمالي القوائم</Text>
-          <Text style={styles.statValue}>
-            {performance.totalListings || 0}
-          </Text>
+          <Text style={styles.statValue}>{performance.totalListings || 0}</Text>
         </View>
         <View style={styles.statCard}>
           <Text style={styles.statLabel}>القوائم النشطة</Text>
@@ -75,9 +73,7 @@ export const KnzSellerPerformanceScreen: React.FC = () => {
         </View>
         <View style={styles.statCard}>
           <Text style={styles.statLabel}>إجمالي الطلبات</Text>
-          <Text style={styles.statValue}>
-            {performance.totalOrders || 0}
-          </Text>
+          <Text style={styles.statValue}>{performance.totalOrders || 0}</Text>
         </View>
         <View style={styles.statCard}>
           <Text style={styles.statLabel}>الطلبات المكتملة</Text>
@@ -133,4 +129,3 @@ const styles = StyleSheet.create({
     color: '#0066CC',
   },
 });
-

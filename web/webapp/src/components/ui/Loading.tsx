@@ -16,13 +16,7 @@ export default function Loading({ size = 'md', className }: LoadingProps) {
 
   return (
     <div className={cn('flex items-center justify-center', className)}>
-      <div
-        className={cn(
-          'animate-spin rounded-full border-b-2 border-primary',
-          sizes[size]
-        )}
-      />
+      <div className={cn('animate-spin rounded-full border-b-2 border-primary', sizes[size])} />
     </div>
   );
 }
-

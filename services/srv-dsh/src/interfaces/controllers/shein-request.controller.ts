@@ -49,12 +49,7 @@ export class SheinRequestController {
     @Query('cursor') cursor?: string,
     @Query('limit') limit?: number,
   ): Promise<unknown> {
-    return this.sheinRequestService.listUserRequests(
-      user.sub,
-      status as any,
-      cursor,
-      limit || 20,
-    );
+    return this.sheinRequestService.listUserRequests(user.sub, status as any, cursor, limit || 20);
   }
 
   @Get(':request_id')
@@ -88,4 +83,3 @@ export class SheinRequestController {
     return this.sheinRequestService.cancelByUser(requestId, user.sub);
   }
 }
-

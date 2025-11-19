@@ -1,10 +1,10 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, ConflictException, BadRequestException} from '@nestjs/common';
-import {SndProviderService} from './provider.service';
-import {SndProviderRepository} from '../../infrastructure/repositories/provider.repository';
-import {SndAuditLogger} from './audit-logger.service';
-import {LoggerService} from '@core/services/logger.service';
-import {SndProviderEntity} from '../../infrastructure/entities/provider.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
+import { SndProviderService } from './provider.service';
+import { SndProviderRepository } from '../../infrastructure/repositories/provider.repository';
+import { SndAuditLogger } from './audit-logger.service';
+import { LoggerService } from '@core/services/logger.service';
+import { SndProviderEntity } from '../../infrastructure/entities/provider.entity';
 
 describe('SndProviderService', () => {
   let service: SndProviderService;
@@ -82,9 +82,7 @@ describe('SndProviderService', () => {
       const existing = new SndProviderEntity();
       providerRepository.findByUserId.mockResolvedValue(existing);
 
-      await expect(service.createProvider(createDto, 'admin-1')).rejects.toThrow(
-        ConflictException,
-      );
+      await expect(service.createProvider(createDto, 'admin-1')).rejects.toThrow(ConflictException);
     });
   });
 
@@ -131,4 +129,3 @@ describe('SndProviderService', () => {
     });
   });
 });
-

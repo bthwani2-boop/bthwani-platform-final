@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,11 +8,11 @@ import {
   Image,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export interface DshCategory {
   id: string;
@@ -44,7 +44,7 @@ export const DshCategoriesScreen: React.FC = () => {
       // TODO: Replace with actual API call
       // const response = await dshService.getCategories();
       // setCategories(response);
-      
+
       // Mock data for now
       const mockCategories: DshCategory[] = [
         {
@@ -127,20 +127,18 @@ export const DshCategoriesScreen: React.FC = () => {
 
   const handleCategoryPress = (category: DshCategory) => {
     // Navigate to products browser for this category
-    navigation.navigate('DshProducts', {categoryCode: category.code});
+    navigation.navigate('DshProducts', { categoryCode: category.code });
   };
 
-  const renderCategoryItem = ({item}: {item: DshCategory}) => (
+  const renderCategoryItem = ({ item }: { item: DshCategory }) => (
     <TouchableOpacity
       style={styles.categoryCard}
       onPress={() => handleCategoryPress(item)}>
       {item.imageUrl ? (
-        <Image source={{uri: item.imageUrl}} style={styles.categoryImage} />
+        <Image source={{ uri: item.imageUrl }} style={styles.categoryImage} />
       ) : (
         <View style={styles.categoryIcon}>
-          <Text style={styles.categoryIconText}>
-            {item.nameAr.charAt(0)}
-          </Text>
+          <Text style={styles.categoryIconText}>{item.nameAr.charAt(0)}</Text>
         </View>
       )}
       <View style={styles.categoryInfo}>
@@ -233,7 +231,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -285,4 +283,3 @@ const styles = StyleSheet.create({
     color: '#000',
   },
 });
-

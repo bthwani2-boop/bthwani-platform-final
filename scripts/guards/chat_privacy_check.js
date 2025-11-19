@@ -5,7 +5,7 @@ const fs = require('node:fs');
 function parseArgs() {
   const args = process.argv.slice(2);
   const result = { booking: 'TEST123', send: '' };
-  
+
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--booking' && args[i + 1]) {
       result.booking = args[i + 1];
@@ -15,7 +15,7 @@ function parseArgs() {
       i++;
     }
   }
-  
+
   return result;
 }
 
@@ -44,7 +44,11 @@ for (const filePath of sourceFiles) {
   const content = fs.readFileSync(filePath, 'utf8');
 
   if (filePath.includes('chat.service')) {
-    if (content.includes('encryptMessage') || content.includes('aes-256-gcm') || content.includes('AES-GCM')) {
+    if (
+      content.includes('encryptMessage') ||
+      content.includes('aes-256-gcm') ||
+      content.includes('AES-GCM')
+    ) {
       checks.encryption_implemented = true;
       findings.push('Encryption (AES-GCM) found in chat service');
     }
@@ -52,7 +56,11 @@ for (const filePath of sourceFiles) {
       checks.phone_masking_implemented = true;
       findings.push('Phone masking found in chat service');
     }
-    if (content.includes('maskLinks') || content.includes('links_masked') || content.includes('extractAndMaskLinks')) {
+    if (
+      content.includes('maskLinks') ||
+      content.includes('links_masked') ||
+      content.includes('extractAndMaskLinks')
+    ) {
       checks.link_masking_implemented = true;
       findings.push('Link masking found in chat service');
     }
@@ -60,7 +68,11 @@ for (const filePath of sourceFiles) {
       checks.content_filtering_implemented = true;
       findings.push('Content filtering found in chat service');
     }
-    if (content.includes('booking_id') && content.includes('customer_id') && content.includes('partner_id')) {
+    if (
+      content.includes('booking_id') &&
+      content.includes('customer_id') &&
+      content.includes('partner_id')
+    ) {
       checks.scope_restriction_implemented = true;
       findings.push('Scope restriction (booking-scoped) found in chat service');
     }
@@ -99,15 +111,11 @@ const output = [
   '',
   '## Status',
   '',
-  Object.values(checks).every(v => v)
+  Object.values(checks).every((v) => v)
     ? '✅ PASS: All chat privacy requirements met'
     : '❌ FAIL: Some chat privacy requirements missing',
   '',
-  ...(findings.length > 0 ? [
-    '## Findings',
-    '',
-    ...findings.map(f => `- ${f}`),
-  ] : []),
+  ...(findings.length > 0 ? ['## Findings', '', ...findings.map((f) => `- ${f}`)] : []),
   '',
   '## Test Message Analysis',
   '',
@@ -117,4 +125,4 @@ const output = [
 ].join('\n');
 
 console.log(output);
-process.exit(Object.values(checks).every(v => v) ? 0 : 1);
+process.exit(Object.values(checks).every((v) => v) ? 0 : 1);

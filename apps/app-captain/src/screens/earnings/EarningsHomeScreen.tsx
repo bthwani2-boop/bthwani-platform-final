@@ -1,17 +1,11 @@
-import React, {useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {wltService} from '../../services/wlt/wltService';
-import {Earnings} from '../../types/wlt';
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { wltService } from '../../services/wlt/wltService';
+import { Earnings } from '../../types/wlt';
 
 export const EarningsHomeScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [earnings, setEarnings] = useState<Earnings | null>(null);
 
@@ -99,4 +93,3 @@ const styles = StyleSheet.create({
     color: '#0066CC',
   },
 });
-

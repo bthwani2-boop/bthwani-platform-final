@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          ...(token && { 'Authorization': `Bearer ${token}` }),
+          ...(token && { Authorization: `Bearer ${token}` }),
         },
         credentials: 'include',
       });
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
         dashboards: iaMapData.structure.dashboards,
         source: 'local',
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error('Dashboards API error:', error);
@@ -50,8 +50,7 @@ export async function GET(request: NextRequest) {
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

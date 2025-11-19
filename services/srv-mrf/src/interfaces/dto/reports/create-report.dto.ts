@@ -1,4 +1,12 @@
-import { IsString, IsNotEmpty, IsOptional, IsEnum, IsArray, ValidateNested, IsDateString } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsEnum,
+  IsArray,
+  ValidateNested,
+  IsDateString,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { ReportType } from '../../../infrastructure/entities/report.entity';
@@ -50,7 +58,11 @@ export class CreateReportDto {
   @IsString({ each: true })
   item_images?: string[];
 
-  @ApiProperty({ description: 'Location where item was lost/found', type: GeoLocationDto, required: false })
+  @ApiProperty({
+    description: 'Location where item was lost/found',
+    type: GeoLocationDto,
+    required: false,
+  })
   @IsOptional()
   @ValidateNested()
   @Type(() => GeoLocationDto)
@@ -71,4 +83,3 @@ export class CreateReportDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

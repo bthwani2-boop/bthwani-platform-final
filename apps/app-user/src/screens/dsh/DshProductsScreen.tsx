@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,10 +9,10 @@ import {
   RefreshControl,
   TextInput,
 } from 'react-native';
-import {useRoute, useNavigation} from '@react-navigation/native';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export interface DshProduct {
   id: string;
@@ -34,7 +34,7 @@ export interface DshProduct {
 export const DshProductsScreen: React.FC = () => {
   const route = useRoute();
   const navigation = useNavigation<any>();
-  const {categoryCode, partnerId} = route.params as {
+  const { categoryCode, partnerId } = route.params as {
     categoryCode?: string;
     partnerId?: string;
   };
@@ -56,7 +56,7 @@ export const DshProductsScreen: React.FC = () => {
       // TODO: Replace with actual API call
       // const response = await dshService.getProducts({categoryCode, partnerId});
       // setProducts(response);
-      
+
       // Mock data for now
       const mockProducts: DshProduct[] = [
         {
@@ -98,17 +98,18 @@ export const DshProductsScreen: React.FC = () => {
     // navigation.navigate('DshCart');
   };
 
-  const filteredProducts = products.filter(product =>
-    product.nameAr.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.name.toLowerCase().includes(searchQuery.toLowerCase()),
+  const filteredProducts = products.filter(
+    product =>
+      product.nameAr.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const renderProductItem = ({item}: {item: DshProduct}) => (
+  const renderProductItem = ({ item }: { item: DshProduct }) => (
     <TouchableOpacity
       style={styles.productCard}
       onPress={() => handleProductPress(item)}>
       {item.imageUrl ? (
-        <Image source={{uri: item.imageUrl}} style={styles.productImage} />
+        <Image source={{ uri: item.imageUrl }} style={styles.productImage} />
       ) : (
         <View style={styles.productImagePlaceholder}>
           <Text style={styles.productImageText}>صورة</Text>
@@ -130,11 +131,14 @@ export const DshProductsScreen: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.addButton,
-            (!item.available || (item.stock !== undefined && item.stock === 0)) &&
+            (!item.available ||
+              (item.stock !== undefined && item.stock === 0)) &&
               styles.addButtonDisabled,
           ]}
           onPress={() => handleAddToCart(item)}
-          disabled={!item.available || (item.stock !== undefined && item.stock === 0)}>
+          disabled={
+            !item.available || (item.stock !== undefined && item.stock === 0)
+          }>
           <Text style={styles.addButtonText}>إضافة للسلة</Text>
         </TouchableOpacity>
       </View>
@@ -215,7 +219,7 @@ const styles = StyleSheet.create({
     margin: 4,
     overflow: 'hidden',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -283,4 +287,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

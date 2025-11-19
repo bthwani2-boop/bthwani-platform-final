@@ -8,4 +8,3 @@ export * from './webhook.dto';
 export * from './payment-intent-create.dto';
 export * from './payment-intent-confirm.dto';
 export * from './capture-adjust.dto';
-

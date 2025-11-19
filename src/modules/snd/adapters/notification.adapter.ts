@@ -143,7 +143,10 @@ export class SndNotificationAdapter {
     }
   }
 
-  async notifyProviderRequestAssigned(request: SndRequestEntity, providerId: string): Promise<void> {
+  async notifyProviderRequestAssigned(
+    request: SndRequestEntity,
+    providerId: string,
+  ): Promise<void> {
     try {
       await this.httpClient.post(
         `${this.notificationsApiUrl}/api/notifications/snd/provider/request/assigned`,

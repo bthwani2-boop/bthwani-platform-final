@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,14 +7,14 @@ import {
   TouchableOpacity,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {useWltStore} from '../../store/wltStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { useWltStore } from '../../store/wltStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const WalletScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const {
     wallet,
@@ -93,7 +93,9 @@ export const WalletScreen: React.FC = () => {
                     {transaction.descriptionAr}
                   </Text>
                   <Text style={styles.transactionDate}>
-                    {new Date(transaction.createdAt).toLocaleDateString('ar-YE')}
+                    {new Date(transaction.createdAt).toLocaleDateString(
+                      'ar-YE',
+                    )}
                   </Text>
                 </View>
                 <Text
@@ -178,7 +180,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -241,4 +243,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

@@ -58,4 +58,3 @@ export class SubmitKycDocsDto {
   @IsString()
   notes?: string;
 }
-

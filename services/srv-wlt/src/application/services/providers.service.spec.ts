@@ -151,9 +151,12 @@ describe('ProvidersService', () => {
 
       await service.charge(request);
 
-      expect(logger.log).toHaveBeenCalledWith('Charging via provider', expect.objectContaining({
-        provider: 'kuraimi_epay',
-      }));
+      expect(logger.log).toHaveBeenCalledWith(
+        'Charging via provider',
+        expect.objectContaining({
+          provider: 'kuraimi_epay',
+        }),
+      );
     });
   });
 
@@ -233,4 +236,3 @@ describe('ProvidersService', () => {
     });
   });
 });
-

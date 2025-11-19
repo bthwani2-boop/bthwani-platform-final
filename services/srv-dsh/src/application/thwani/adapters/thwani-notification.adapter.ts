@@ -128,7 +128,10 @@ export class ThwaniNotificationAdapter {
     }
   }
 
-  async notifyNewMessage(request: ThwaniRequestEntity, message: ThwaniChatMessageEntity): Promise<void> {
+  async notifyNewMessage(
+    request: ThwaniRequestEntity,
+    message: ThwaniChatMessageEntity,
+  ): Promise<void> {
     try {
       await this.httpClient.post(
         `${this.notificationsApiUrl}/api/notifications/dsh/thwani/chat/message`,
@@ -148,4 +151,3 @@ export class ThwaniNotificationAdapter {
     }
   }
 }
-

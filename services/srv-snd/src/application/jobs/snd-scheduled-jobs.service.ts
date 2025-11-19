@@ -25,10 +25,7 @@ export class SndScheduledJobsService {
   async processExpiredRequests(): Promise<void> {
     this.logger.log('Starting expired requests processing job');
 
-    const expiryHours = parseInt(
-      process.env.VAR_SND_REQUEST_EXPIRY_HOURS || '48',
-      10,
-    ); // Default 48 hours
+    const expiryHours = parseInt(process.env.VAR_SND_REQUEST_EXPIRY_HOURS || '48', 10); // Default 48 hours
     const cutoffDate = new Date(Date.now() - expiryHours * 60 * 60 * 1000);
 
     try {
@@ -105,10 +102,7 @@ export class SndScheduledJobsService {
   async cleanupChatMessages(): Promise<void> {
     this.logger.log('Starting chat retention cleanup job');
 
-    const retentionDays = parseInt(
-      process.env.VAR_SND_CHAT_RETENTION_DAYS || '30',
-      10,
-    ); // Default 30 days
+    const retentionDays = parseInt(process.env.VAR_SND_CHAT_RETENTION_DAYS || '30', 10); // Default 30 days
     const cutoffDate = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000);
 
     try {
@@ -146,4 +140,3 @@ export class SndScheduledJobsService {
     }
   }
 }
-

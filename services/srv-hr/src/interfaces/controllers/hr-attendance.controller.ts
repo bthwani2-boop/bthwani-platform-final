@@ -1,13 +1,4 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-  Query,
-} from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { AttendanceService } from '../../application/services/attendance-service.service';
 import { RecordAttendanceDto } from '../dto/record-attendance.dto';
@@ -48,4 +39,3 @@ export class HrAttendanceController {
     );
   }
 }
-

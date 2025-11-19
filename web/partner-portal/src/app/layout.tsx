@@ -7,11 +7,7 @@ export const metadata = {
   robots: 'noindex, nofollow', // Protected portal - no indexing
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html suppressHydrationWarning lang="ar" dir="rtl">
       <head>
@@ -22,12 +18,7 @@ export default function RootLayout({
         <meta name="robots" content={metadata.robots} />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body suppressHydrationWarning>
-        {children}
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
-
-
-

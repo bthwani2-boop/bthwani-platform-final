@@ -8,7 +8,10 @@ import { CreateMessageDto } from '../../interfaces/dto/chat/create-message.dto';
 import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
 import { MRF_CONFIG } from '../../config/mrf.config';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
-import { MrfAuditEntityType, MrfAuditAction } from '../../infrastructure/entities/mrf-audit-log.entity';
+import {
+  MrfAuditEntityType,
+  MrfAuditAction,
+} from '../../infrastructure/entities/mrf-audit-log.entity';
 import * as crypto from 'crypto';
 
 @Injectable()
@@ -82,7 +85,8 @@ export class ChatService {
       const lostReport = await this.reportRepository.findOne(match.lost_report_id);
       const foundReport = await this.reportRepository.findOne(match.found_report_id);
       if (lostReport && foundReport) {
-        const recipientId = lostReport.user_id === userId ? foundReport.user_id : lostReport.user_id;
+        const recipientId =
+          lostReport.user_id === userId ? foundReport.user_id : lostReport.user_id;
         this.notificationAdapter
           .notifyNewMessage(recipientId, matchId, savedMessage.id)
           .catch((error) => {
@@ -164,4 +168,3 @@ export class ChatService {
     return decrypted;
   }
 }
-

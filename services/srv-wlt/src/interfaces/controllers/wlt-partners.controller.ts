@@ -39,11 +39,22 @@ export class WltPartnersController {
   @ApiOperation({ summary: 'Get partner finance overview' })
   async getFinanceOverview(@CurrentUser() user: JwtPayload): Promise<unknown> {
     // Get partner account
-    const account = await this.accountService.getAccountByOwnerAndType(user.sub, AccountType.PARTNER);
+    const account = await this.accountService.getAccountByOwnerAndType(
+      user.sub,
+      AccountType.PARTNER,
+    );
     if (!account) {
       return {
-        total_sales: { dsh: { amount: '0', currency: 'YER' }, arb: { amount: '0', currency: 'YER' }, total: { amount: '0', currency: 'YER' } },
-        total_commissions: { dsh: { amount: '0', currency: 'YER' }, arb: { amount: '0', currency: 'YER' }, total: { amount: '0', currency: 'YER' } },
+        total_sales: {
+          dsh: { amount: '0', currency: 'YER' },
+          arb: { amount: '0', currency: 'YER' },
+          total: { amount: '0', currency: 'YER' },
+        },
+        total_commissions: {
+          dsh: { amount: '0', currency: 'YER' },
+          arb: { amount: '0', currency: 'YER' },
+          total: { amount: '0', currency: 'YER' },
+        },
         net_payable: { amount: '0', currency: 'YER' },
         pending_balance: { amount: '0', currency: 'YER' },
         next_settlement: null,
@@ -111,7 +122,10 @@ export class WltPartnersController {
     @Query('date_to') dateTo?: string,
   ): Promise<unknown> {
     // Get partner account
-    const account = await this.accountService.getAccountByOwnerAndType(user.sub, AccountType.PARTNER);
+    const account = await this.accountService.getAccountByOwnerAndType(
+      user.sub,
+      AccountType.PARTNER,
+    );
     if (!account) {
       return { items: [], next_cursor: null, prev_cursor: null };
     }
@@ -154,7 +168,10 @@ export class WltPartnersController {
     @Query('limit') limit?: number,
   ): Promise<unknown> {
     // Get partner account
-    const account = await this.accountService.getAccountByOwnerAndType(user.sub, AccountType.PARTNER);
+    const account = await this.accountService.getAccountByOwnerAndType(
+      user.sub,
+      AccountType.PARTNER,
+    );
     if (!account) {
       return { items: [], next_cursor: null, prev_cursor: null };
     }
@@ -167,17 +184,21 @@ export class WltPartnersController {
     });
 
     // Transform settlements to partner view
-    const items = (settlements as any).items?.map((batch: any) => ({
-      id: batch.id,
-      period_start: batch.period_start?.toISOString().split('T')[0],
-      period_end: batch.period_end?.toISOString().split('T')[0],
-      total_sales: { amount: '0', currency: 'YER' }, // TODO: Calculate from transactions
-      total_commissions: { amount: '0', currency: 'YER' }, // TODO: Calculate from transactions
-      net_amount: { amount: batch.total_amount?.toString() || '0', currency: batch.currency || 'YER' },
-      status: batch.status,
-      bank_reference: null, // TODO: Add bank reference (masked)
-      created_at: batch.created_at?.toISOString(),
-    })) || [];
+    const items =
+      (settlements as any).items?.map((batch: any) => ({
+        id: batch.id,
+        period_start: batch.period_start?.toISOString().split('T')[0],
+        period_end: batch.period_end?.toISOString().split('T')[0],
+        total_sales: { amount: '0', currency: 'YER' }, // TODO: Calculate from transactions
+        total_commissions: { amount: '0', currency: 'YER' }, // TODO: Calculate from transactions
+        net_amount: {
+          amount: batch.total_amount?.toString() || '0',
+          currency: batch.currency || 'YER',
+        },
+        status: batch.status,
+        bank_reference: null, // TODO: Add bank reference (masked)
+        created_at: batch.created_at?.toISOString(),
+      })) || [];
 
     return {
       items,
@@ -193,7 +214,10 @@ export class WltPartnersController {
     @Param('settlement_id') settlementId: string,
   ): Promise<unknown> {
     // Get partner account
-    const account = await this.accountService.getAccountByOwnerAndType(user.sub, AccountType.PARTNER);
+    const account = await this.accountService.getAccountByOwnerAndType(
+      user.sub,
+      AccountType.PARTNER,
+    );
     if (!account) {
       throw new Error('Partner account not found');
     }
@@ -214,7 +238,10 @@ export class WltPartnersController {
       period_end: (batch as any).period_end?.toISOString().split('T')[0],
       total_sales: { amount: '0', currency: 'YER' }, // TODO: Calculate from transactions
       total_commissions: { amount: '0', currency: 'YER' }, // TODO: Calculate from transactions
-      net_amount: { amount: (batch as any).total_amount?.toString() || '0', currency: (batch as any).currency || 'YER' },
+      net_amount: {
+        amount: (batch as any).total_amount?.toString() || '0',
+        currency: (batch as any).currency || 'YER',
+      },
       status: (batch as any).status,
       bank_reference: null, // TODO: Add bank reference (masked)
       transactions: transactions.items.map((tx) => ({
@@ -250,7 +277,10 @@ export class WltPartnersController {
     },
   ): Promise<unknown> {
     // Get partner account
-    const account = await this.accountService.getAccountByOwnerAndType(user.sub, AccountType.PARTNER);
+    const account = await this.accountService.getAccountByOwnerAndType(
+      user.sub,
+      AccountType.PARTNER,
+    );
     if (!account) {
       throw new Error('Partner account not found');
     }
@@ -261,7 +291,7 @@ export class WltPartnersController {
       dateTo: new Date(body.period_end),
       privacyLevel: 'masked', // Always masked for partners
       userId: user.sub,
-      userRole: (user.roles && user.roles.length > 0 && user.roles[0]) ? user.roles[0] : 'partner',
+      userRole: user.roles && user.roles.length > 0 && user.roles[0] ? user.roles[0] : 'partner',
     });
 
     return {
@@ -271,4 +301,3 @@ export class WltPartnersController {
     };
   }
 }
-

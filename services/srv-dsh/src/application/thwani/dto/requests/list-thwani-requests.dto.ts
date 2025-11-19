@@ -9,4 +9,3 @@ export class ListThwaniRequestsDto extends CursorPaginationDto {
   @IsEnum(ThwaniRequestStatus)
   status?: ThwaniRequestStatus;
 }
-

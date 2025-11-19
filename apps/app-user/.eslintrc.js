@@ -14,12 +14,11 @@ module.exports = {
     'react-native/no-inline-styles': 'warn',
     '@typescript-eslint/no-unused-vars': [
       'error',
-      {argsIgnorePattern: '^_', varsIgnorePattern: '^_'},
+      { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
     ],
-    'no-console': ['warn', {allow: ['warn', 'error']}],
+    'no-console': ['warn', { allow: ['warn', 'error'] }],
   },
   env: {
     'react-native/react-native': true,
   },
 };
-

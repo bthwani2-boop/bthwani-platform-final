@@ -26,4 +26,3 @@ export class SubmitConsentDto {
   @IsString()
   terms_version?: string;
 }
-

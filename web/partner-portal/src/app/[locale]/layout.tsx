@@ -17,7 +17,7 @@ export default async function LocaleLayout({
 }) {
   // In Next.js 16, params is a Promise and must be awaited
   const { locale } = await params;
-  
+
   // Validate locale
   if (!locales.includes(locale as any)) {
     notFound();
@@ -34,6 +34,3 @@ export default async function LocaleLayout({
     </NextIntlClientProvider>
   );
 }
-
-
-

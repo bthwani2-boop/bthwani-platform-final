@@ -1,12 +1,12 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {MrfAuditLogger} from './mrf-audit-logger.service';
-import {MrfAuditLogRepository} from '../../infrastructure/repositories/mrf-audit-log.repository';
+import { Test, TestingModule } from '@nestjs/testing';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { MrfAuditLogRepository } from '../../infrastructure/repositories/mrf-audit-log.repository';
 import {
   MrfAuditLogEntity,
   MrfAuditEntityType,
   MrfAuditAction,
 } from '../../infrastructure/entities/mrf-audit-log.entity';
-import {Request} from 'express';
+import { Request } from 'express';
 
 describe('MrfAuditLogger', () => {
   let service: MrfAuditLogger;
@@ -84,7 +84,7 @@ describe('MrfAuditLogger', () => {
         },
         method: 'POST',
         path: '/api/mrf/reports',
-        query: {param: 'value'},
+        query: { param: 'value' },
       } as unknown as Request;
 
       await service.log({
@@ -102,4 +102,3 @@ describe('MrfAuditLogger', () => {
     });
   });
 });
-

@@ -14,7 +14,7 @@ export class StartVisitDto {
 
   @ApiPropertyOptional({
     description: 'Longitude of visit location',
-    example: 44.1910,
+    example: 44.191,
   })
   @IsOptional()
   @IsNumber()
@@ -30,4 +30,3 @@ export class StartVisitDto {
   @IsString()
   notes?: string;
 }
-

@@ -124,18 +124,10 @@ export class FieldTasksService {
     return result;
   }
 
-  async finishVisit(
-    taskId: string,
-    agentId: string,
-    idempotencyKey: string,
-  ): Promise<unknown> {
+  async finishVisit(taskId: string, agentId: string, idempotencyKey: string): Promise<unknown> {
     this.logger.log('Visit finished', { taskId, agentId });
 
-    const result = await this.taskEngineAdapter.finishVisit(
-      taskId,
-      agentId,
-      idempotencyKey,
-    );
+    const result = await this.taskEngineAdapter.finishVisit(taskId, agentId, idempotencyKey);
 
     await this.auditLogger.log({
       entityType: 'task',
@@ -151,4 +143,3 @@ export class FieldTasksService {
     return this.taskEngineAdapter.getOptimizedRoute(agentId, options);
   }
 }
-

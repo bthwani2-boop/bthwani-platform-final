@@ -17,4 +17,3 @@ export class CursorPaginationDto {
   @Type(() => Number)
   limit?: number = 20;
 }
-

@@ -9,8 +9,17 @@ import { LedgerEngine } from './ledger-engine.service';
 import { BalanceService } from './balance.service';
 import { AuditLoggerService } from './audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
-import { SubscriptionEntity, SubscriptionStatus, SubscriptionBillingCycle, SubscriptionPaymentMethod } from '../../infrastructure/entities/subscription.entity';
-import { SubscriptionInvoiceEntity, InvoiceStatus, InvoicePaymentMethod } from '../../infrastructure/entities/subscription-invoice.entity';
+import {
+  SubscriptionEntity,
+  SubscriptionStatus,
+  SubscriptionBillingCycle,
+  SubscriptionPaymentMethod,
+} from '../../infrastructure/entities/subscription.entity';
+import {
+  SubscriptionInvoiceEntity,
+  InvoiceStatus,
+  InvoicePaymentMethod,
+} from '../../infrastructure/entities/subscription-invoice.entity';
 import { SubscriptionRepository } from '../../infrastructure/repositories/subscription.repository';
 import { SubscriptionInvoiceRepository } from '../../infrastructure/repositories/subscription-invoice.repository';
 import { AccountType } from '../../infrastructure/entities/account.entity';
@@ -146,12 +155,12 @@ describe('SubscriptionService', () => {
   describe('getPlans', () => {
     it('should return plans with runtime variables', async () => {
       const plans = await service.getPlans();
-      
+
       expect(plans).toBeDefined();
       expect(plans.length).toBeGreaterThan(0);
-      expect(plans.find(p => p.code === 'partner_pro')).toBeDefined();
-      
-      const proPlan = plans.find(p => p.code === 'partner_pro');
+      expect(plans.find((p) => p.code === 'partner_pro')).toBeDefined();
+
+      const proPlan = plans.find((p) => p.code === 'partner_pro');
       expect(proPlan?.price.amount).toBe('50000'); // From runtime variable
     });
   });
@@ -202,9 +211,9 @@ describe('SubscriptionService', () => {
 
     it('should throw NotFoundException when plan not found', async () => {
       configService.get.mockReturnValue('0'); // Make plan not found
-      
+
       await expect(
-        service.checkout(partnerId, { ...request, plan_code: 'invalid_plan' }, idempotencyKey)
+        service.checkout(partnerId, { ...request, plan_code: 'invalid_plan' }, idempotencyKey),
       ).rejects.toThrow(NotFoundException);
     });
 
@@ -251,7 +260,7 @@ describe('SubscriptionService', () => {
       const status = await service.checkout(
         partnerId,
         { ...request, payment_method: 'settlement_deduction' },
-        idempotencyKey
+        idempotencyKey,
       );
 
       expect(status.plan_code).toBe('partner_pro');
@@ -272,9 +281,9 @@ describe('SubscriptionService', () => {
       subscriptionRepo.findByPartnerId.mockResolvedValue(null);
       invoiceRepo.generateInvoiceNumber.mockResolvedValue('INV-202501-000001');
 
-      await expect(
-        service.checkout(partnerId, request, idempotencyKey)
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.checkout(partnerId, request, idempotencyKey)).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('should cancel existing subscription before creating new one', async () => {
@@ -309,9 +318,9 @@ describe('SubscriptionService', () => {
     it('should throw NotFoundException when no active subscription exists', async () => {
       subscriptionRepo.findActiveByPartnerId.mockResolvedValue(null);
 
-      await expect(
-        service.cancelSubscription('partner_123', 'Reason', true)
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.cancelSubscription('partner_123', 'Reason', true)).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('should cancel subscription at period end', async () => {
@@ -377,7 +386,7 @@ describe('SubscriptionService', () => {
       invoiceRepo.findOne.mockResolvedValue(null);
 
       await expect(
-        service.processInvoicePayment('inv_123', InvoicePaymentMethod.WALLET_BALANCE)
+        service.processInvoicePayment('inv_123', InvoicePaymentMethod.WALLET_BALANCE),
       ).rejects.toThrow(NotFoundException);
     });
 
@@ -412,7 +421,10 @@ describe('SubscriptionService', () => {
       ledgerEngine.post.mockResolvedValue(undefined);
       em.persistAndFlush.mockResolvedValue(undefined);
 
-      const result = await service.processInvoicePayment('inv_123', InvoicePaymentMethod.WALLET_BALANCE);
+      const result = await service.processInvoicePayment(
+        'inv_123',
+        InvoicePaymentMethod.WALLET_BALANCE,
+      );
 
       expect(result.status).toBe(InvoiceStatus.PAID);
       expect(result.paid_amount).toBe(50000);
@@ -428,7 +440,10 @@ describe('SubscriptionService', () => {
 
       invoiceRepo.findOne.mockResolvedValue(invoice);
 
-      const result = await service.processInvoicePayment('inv_123', InvoicePaymentMethod.WALLET_BALANCE);
+      const result = await service.processInvoicePayment(
+        'inv_123',
+        InvoicePaymentMethod.WALLET_BALANCE,
+      );
 
       expect(result.status).toBe(InvoiceStatus.PAID);
       expect(ledgerEngine.post).not.toHaveBeenCalled(); // No duplicate payment
@@ -458,7 +473,7 @@ describe('SubscriptionService', () => {
       balanceService.getBalance.mockResolvedValue(mockBalance as any);
 
       await expect(
-        service.processInvoicePayment('inv_123', InvoicePaymentMethod.WALLET_BALANCE)
+        service.processInvoicePayment('inv_123', InvoicePaymentMethod.WALLET_BALANCE),
       ).rejects.toThrow(BadRequestException);
     });
   });
@@ -559,4 +574,3 @@ describe('SubscriptionService', () => {
     });
   });
 });
-

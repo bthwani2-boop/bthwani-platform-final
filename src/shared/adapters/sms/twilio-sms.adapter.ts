@@ -15,10 +15,7 @@ export class TwilioSmsAdapter extends BaseSmsAdapter {
   private readonly twilioAuthToken: string;
   private readonly twilioFrom: string;
 
-  constructor(
-    logger: LoggerService,
-    configService: ConfigService,
-  ) {
+  constructor(logger: LoggerService, configService: ConfigService) {
     super(logger, configService);
     this.twilioAccountSid = this.configService.get<string>('TWILIO_ACCOUNT_SID', '');
     this.twilioAuthToken = this.configService.get<string>('TWILIO_AUTH_TOKEN', '');
@@ -51,4 +48,3 @@ export class TwilioSmsAdapter extends BaseSmsAdapter {
     }
   }
 }
-

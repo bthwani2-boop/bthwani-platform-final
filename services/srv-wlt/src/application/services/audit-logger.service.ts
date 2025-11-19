@@ -25,8 +25,8 @@ export class AuditLoggerService {
     log.action = 'create';
     if (params.userId !== undefined) {
       if (params.userId !== undefined) {
-      log.user_id = params.userId;
-    }
+        log.user_id = params.userId;
+      }
     }
     log.user_role = 'system';
     log.after_state = {

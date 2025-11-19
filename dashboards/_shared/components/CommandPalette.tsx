@@ -83,13 +83,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return searchText.toLowerCase().includes(query.toLowerCase());
   });
 
-  const groupedCommands = filteredCommands.reduce((acc, cmd) => {
-    if (!acc[cmd.category]) {
-      acc[cmd.category] = [];
-    }
-    acc[cmd.category].push(cmd);
-    return acc;
-  }, {} as Record<string, Command[]>);
+  const groupedCommands = filteredCommands.reduce(
+    (acc, cmd) => {
+      if (!acc[cmd.category]) {
+        acc[cmd.category] = [];
+      }
+      acc[cmd.category].push(cmd);
+      return acc;
+    },
+    {} as Record<string, Command[]>,
+  );
 
   useEffect(() => {
     if (isOpen) {
@@ -206,9 +209,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       }`}
                     >
                       <div className="font-medium">{label}</div>
-                      {cmd.shortcut && (
-                        <div className="text-xs text-gray-500">{cmd.shortcut}</div>
-                      )}
+                      {cmd.shortcut && <div className="text-xs text-gray-500">{cmd.shortcut}</div>}
                     </button>
                   );
                 })}
@@ -220,4 +221,3 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     </div>
   );
 };
-

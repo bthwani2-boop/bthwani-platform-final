@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,15 +9,15 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useAmnStore} from '../../store/amnStore';
-import {RateTripRequest} from '../../types/amn';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useAmnStore } from '../../store/amnStore';
+import { RateTripRequest } from '../../types/amn';
 
 export const AmnTripRateScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {tripId} = route.params as {tripId: string};
-  const {rateTrip} = useAmnStore();
+  const { tripId } = route.params as { tripId: string };
+  const { rateTrip } = useAmnStore();
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -60,9 +60,7 @@ export const AmnTripRateScreen: React.FC = () => {
               key={star}
               onPress={() => setRating(star)}
               style={styles.starButton}>
-              <Text style={styles.starText}>
-                {star <= rating ? '⭐' : '☆'}
-              </Text>
+              <Text style={styles.starText}>{star <= rating ? '⭐' : '☆'}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -83,7 +81,10 @@ export const AmnTripRateScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -166,4 +167,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

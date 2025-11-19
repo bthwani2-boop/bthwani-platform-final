@@ -32,7 +32,7 @@ export class SubmitSiteSurveyDto {
 
   @ApiProperty({
     description: 'Longitude',
-    example: 44.1910,
+    example: 44.191,
   })
   @IsNumber()
   @Min(-180)
@@ -73,4 +73,3 @@ export class SubmitSiteSurveyDto {
   @IsString()
   notes?: string;
 }
-

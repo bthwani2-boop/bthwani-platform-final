@@ -21,4 +21,3 @@ export class DepreciationEntryRepository extends EntityRepository<DepreciationEn
     return this.findOne({ asset_id: assetId, period });
   }
 }
-

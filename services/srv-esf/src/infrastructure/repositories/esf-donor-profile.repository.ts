@@ -70,12 +70,7 @@ export class EsfDonorProfileRepository {
       }
 
       // Check ABO/Rh compatibility
-      return canDonateTo(
-        donor.abo_type,
-        donor.rh_factor,
-        requesterAboType,
-        requesterRhFactor,
-      );
+      return canDonateTo(donor.abo_type, donor.rh_factor, requesterAboType, requesterRhFactor);
     });
 
     if (options?.limit) {
@@ -122,14 +117,7 @@ export class EsfDonorProfileRepository {
       }
 
       // Check ABO/Rh compatibility
-      if (
-        !canDonateTo(
-          donor.abo_type,
-          donor.rh_factor,
-          requesterAboType,
-          requesterRhFactor,
-        )
-      ) {
+      if (!canDonateTo(donor.abo_type, donor.rh_factor, requesterAboType, requesterRhFactor)) {
         return false;
       }
 

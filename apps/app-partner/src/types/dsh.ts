@@ -117,7 +117,7 @@ export interface Zone {
   id: string;
   name: string;
   nameAr?: string;
-  polygon: Array<{lat: number; lng: number}>;
+  polygon: Array<{ lat: number; lng: number }>;
   enabled: boolean;
   deliveryFee?: number;
   minOrderAmount?: number;
@@ -161,4 +161,3 @@ export interface OrderActionRequest {
 export interface SendMessageRequest {
   content: string;
 }
-

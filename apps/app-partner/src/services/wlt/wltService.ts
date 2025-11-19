@@ -1,12 +1,7 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
-import {
-  Wallet,
-  Transaction,
-  Settlement,
-  FinanceOverview,
-} from '../../types/wlt';
-import {PaginatedResponse} from '../../types';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
+import { Wallet, Transaction, Settlement, FinanceOverview } from '../../types/wlt';
+import { PaginatedResponse } from '../../types';
 
 class WltService {
   // Wallet
@@ -14,17 +9,14 @@ class WltService {
     return apiClient.get(API_ENDPOINTS.WLT.WALLET);
   }
 
-  async getBalance(): Promise<{balance: number; currency: string}> {
+  async getBalance(): Promise<{ balance: number; currency: string }> {
     return apiClient.get(API_ENDPOINTS.WLT.BALANCE);
   }
 
   // Transactions
-  async getTransactions(
-    page = 1,
-    limit = 20,
-  ): Promise<PaginatedResponse<Transaction>> {
+  async getTransactions(page = 1, limit = 20): Promise<PaginatedResponse<Transaction>> {
     return apiClient.get(API_ENDPOINTS.WLT.TRANSACTIONS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -34,12 +26,9 @@ class WltService {
   }
 
   // Settlements
-  async getSettlements(
-    page = 1,
-    limit = 20,
-  ): Promise<PaginatedResponse<Settlement>> {
+  async getSettlements(page = 1, limit = 20): Promise<PaginatedResponse<Settlement>> {
     return apiClient.get(API_ENDPOINTS.WLT.SETTLEMENTS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -49,4 +38,3 @@ class WltService {
 }
 
 export const wltService = new WltService();
-

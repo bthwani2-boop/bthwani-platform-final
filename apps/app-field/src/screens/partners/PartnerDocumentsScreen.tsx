@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,14 +7,14 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {partnerService} from '../../services/partner/partnerService';
-import {Document} from '../../types/partner';
+import { useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { partnerService } from '../../services/partner/partnerService';
+import { Document } from '../../types/partner';
 
 export const PartnerDocumentsScreen: React.FC = () => {
-  const {t} = useTranslation();
-  const route = useRoute<{params: {partnerId: string}}>();
+  const { t } = useTranslation();
+  const route = useRoute<{ params: { partnerId: string } }>();
   const [loading, setLoading] = useState(true);
   const [documents, setDocuments] = useState<Document[]>([]);
 
@@ -34,7 +34,7 @@ export const PartnerDocumentsScreen: React.FC = () => {
     }
   };
 
-  const renderDocument = ({item}: {item: Document}) => (
+  const renderDocument = ({ item }: { item: Document }) => (
     <View style={styles.documentCard}>
       <Text style={styles.documentName}>{item.name}</Text>
       <Text style={styles.documentType}>{item.type}</Text>
@@ -55,7 +55,7 @@ export const PartnerDocumentsScreen: React.FC = () => {
       <FlatList
         data={documents}
         renderItem={renderDocument}
-        keyExtractor={item => item.id}
+        keyExtractor={(item) => item.id}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>لا توجد مستندات</Text>
@@ -109,4 +109,3 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
-

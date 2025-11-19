@@ -1,12 +1,12 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {ChatService} from './chat.service';
-import {ChatMessageRepository} from '../repositories/chat-message.repository';
-import {KnzOrderRepository} from '../repositories/knz-order.repository';
-import {ChatMessageEntity} from '../entities/chat-message.entity';
-import {KnzOrderEntity, KnzOrderStatus} from '../entities/knz-order.entity';
-import {CreateMessageDto} from '../dto/chat/create-message.dto';
-import {ListMessagesDto} from '../dto/chat/list-messages.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { ChatService } from './chat.service';
+import { ChatMessageRepository } from '../repositories/chat-message.repository';
+import { KnzOrderRepository } from '../repositories/knz-order.repository';
+import { ChatMessageEntity } from '../entities/chat-message.entity';
+import { KnzOrderEntity, KnzOrderStatus } from '../entities/knz-order.entity';
+import { CreateMessageDto } from '../dto/chat/create-message.dto';
+import { ListMessagesDto } from '../dto/chat/list-messages.dto';
 
 describe('ChatService', () => {
   let service: ChatService;
@@ -67,7 +67,7 @@ describe('ChatService', () => {
       });
       chatMessageRepository.findByOrder.mockResolvedValue([mockMessage]);
 
-      const query: ListMessagesDto = {limit: 50};
+      const query: ListMessagesDto = { limit: 50 };
       const result = await service.getMessages('order-1', 'buyer-1', query);
 
       expect(result.items).toBeDefined();
@@ -77,7 +77,7 @@ describe('ChatService', () => {
     it('should throw NotFoundException when order not found', async () => {
       orderRepository.findOne.mockResolvedValue(null);
 
-      const query: ListMessagesDto = {limit: 50};
+      const query: ListMessagesDto = { limit: 50 };
       await expect(service.getMessages('order-1', 'buyer-1', query)).rejects.toThrow(
         NotFoundException,
       );
@@ -86,7 +86,7 @@ describe('ChatService', () => {
     it('should throw BadRequestException when user is not authorized', async () => {
       orderRepository.findOne.mockResolvedValue(mockOrder);
 
-      const query: ListMessagesDto = {limit: 50};
+      const query: ListMessagesDto = { limit: 50 };
       await expect(service.getMessages('order-1', 'other-user', query)).rejects.toThrow(
         BadRequestException,
       );
@@ -119,4 +119,3 @@ describe('ChatService', () => {
     });
   });
 });
-

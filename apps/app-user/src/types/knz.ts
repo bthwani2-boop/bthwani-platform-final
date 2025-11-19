@@ -2,7 +2,12 @@
  * KNZ (Marketplace) Types
  */
 
-export type ListingStatus = 'draft' | 'active' | 'sold' | 'archived' | 'reported';
+export type ListingStatus =
+  | 'draft'
+  | 'active'
+  | 'sold'
+  | 'archived'
+  | 'reported';
 
 export type OrderStatus =
   | 'pending'
@@ -168,4 +173,3 @@ export interface ReportAbuseRequest {
   reason: string;
   description?: string;
 }
-

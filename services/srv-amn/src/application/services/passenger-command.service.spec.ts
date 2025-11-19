@@ -16,4 +16,3 @@ describe('PassengerCommandService', () => {
     expect(service).toBeDefined();
   });
 });
-

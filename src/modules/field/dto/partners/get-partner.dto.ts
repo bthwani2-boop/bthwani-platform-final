@@ -13,4 +13,3 @@ export class GetPartnerDto {
   })
   partner_id: string;
 }
-

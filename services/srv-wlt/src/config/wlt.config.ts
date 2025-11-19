@@ -10,7 +10,10 @@ export const WLT_CONFIG = {
   MIN_BALANCE: parseInt(process.env.VAR_WLT_MIN_BALANCE || '0', 10),
 
   // Hold configuration
-  DEFAULT_HOLD_DURATION_HOURS: parseInt(process.env.VAR_WLT_DEFAULT_HOLD_DURATION_HOURS || '24', 10),
+  DEFAULT_HOLD_DURATION_HOURS: parseInt(
+    process.env.VAR_WLT_DEFAULT_HOLD_DURATION_HOURS || '24',
+    10,
+  ),
   MAX_HOLD_DURATION_HOURS: parseInt(process.env.VAR_WLT_MAX_HOLD_DURATION_HOURS || '168', 10), // 7 days
 
   // Settlement configuration
@@ -25,4 +28,3 @@ export const WLT_CONFIG = {
 } as const;
 
 export type WltConfig = typeof WLT_CONFIG;
-

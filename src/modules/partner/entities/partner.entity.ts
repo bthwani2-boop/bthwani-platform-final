@@ -70,4 +70,3 @@ export class PartnerEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

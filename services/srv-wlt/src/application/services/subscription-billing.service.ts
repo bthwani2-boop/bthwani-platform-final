@@ -5,7 +5,7 @@ import { LoggerService } from '@core/services/logger.service';
 
 /**
  * Subscription Billing Service
- * 
+ *
  * Handles automatic subscription renewals and billing cycles.
  * Runs scheduled jobs to:
  * - Process pending renewals
@@ -27,10 +27,10 @@ export class SubscriptionBillingService {
   @Cron(CronExpression.EVERY_DAY_AT_2AM)
   async processRenewals(): Promise<void> {
     this.logger.log('Starting subscription renewals processing');
-    
+
     try {
       const result = await this.subscriptionService.processRenewals();
-      
+
       this.logger.log('Subscription renewals processing completed', {
         processed: result.processed,
         failed: result.failed,
@@ -50,7 +50,7 @@ export class SubscriptionBillingService {
   @Cron(CronExpression.EVERY_DAY_AT_3AM)
   async markExpiredSubscriptions(): Promise<void> {
     this.logger.log('Starting expired subscriptions marking');
-    
+
     try {
       // This would need to be implemented in SubscriptionService
       // For now, just log
@@ -70,7 +70,7 @@ export class SubscriptionBillingService {
   @Cron(CronExpression.EVERY_DAY_AT_4AM)
   async processOverdueInvoices(): Promise<void> {
     this.logger.log('Starting overdue invoices processing');
-    
+
     try {
       // This would need to be implemented in SubscriptionService
       // For now, just log
@@ -83,4 +83,3 @@ export class SubscriptionBillingService {
     }
   }
 }
-

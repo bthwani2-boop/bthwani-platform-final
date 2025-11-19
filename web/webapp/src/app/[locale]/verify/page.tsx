@@ -20,7 +20,7 @@ export default function VerifyPage() {
 
   const handleCodeChange = (index: number, value: string) => {
     if (value.length > 1) return;
-    
+
     const newCode = [...code];
     newCode[index] = value;
     setCode(newCode);
@@ -45,10 +45,10 @@ export default function VerifyPage() {
         phone: new URLSearchParams(window.location.search).get('phone'),
         code: verificationCode,
       });
-      
+
       // Store token and user
       login(response.data.token, response.data.user);
-      
+
       // Redirect to home
       router.push(`/${locale}`);
     } catch (err: any) {
@@ -62,13 +62,9 @@ export default function VerifyPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-md mx-auto">
         <Card>
-          <h1 className="text-3xl font-bold mb-6 text-center text-gray-900">
-            {t('verify')}
-          </h1>
+          <h1 className="text-3xl font-bold mb-6 text-center text-gray-900">{t('verify')}</h1>
 
-          <p className="text-center text-gray-600 mb-8">
-            {t('verifyDescription')}
-          </p>
+          <p className="text-center text-gray-600 mb-8">{t('verifyDescription')}</p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="flex justify-center gap-3">
@@ -99,13 +95,10 @@ export default function VerifyPage() {
           </form>
 
           <div className="mt-6 text-center text-sm text-gray-600">
-            <button className="text-primary hover:underline">
-              {t('resendCode')}
-            </button>
+            <button className="text-primary hover:underline">{t('resendCode')}</button>
           </div>
         </Card>
       </div>
     </div>
   );
 }
-

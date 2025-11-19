@@ -81,9 +81,7 @@ export default function DashboardPage({
               {isRTL ? 'لوحة غير موجودة' : 'Dashboard Not Found'}
             </h2>
             <p className="text-red-600">
-              {isRTL
-                ? `اللوحة "${hubId}" غير موجودة`
-                : `Dashboard "${hubId}" not found`}
+              {isRTL ? `اللوحة "${hubId}" غير موجودة` : `Dashboard "${hubId}" not found`}
             </p>
             <button
               onClick={() => router.push('/dashboards')}
@@ -145,9 +143,7 @@ export default function DashboardPage({
             </div>
             <div>
               <h1 className="text-3xl font-bold text-gray-900">{name}</h1>
-              {description && (
-                <p className="text-gray-600 mt-1">{description}</p>
-              )}
+              {description && <p className="text-gray-600 mt-1">{description}</p>}
             </div>
           </div>
 
@@ -200,17 +196,10 @@ export default function DashboardPage({
         {/* Content */}
         <div className="bg-white rounded-lg shadow p-6">
           {activeTab ? (
-            <TabContent
-              tabId={activeTab}
-              dashboard={dashboard}
-              locale={locale}
-              isRTL={isRTL}
-            />
+            <TabContent tabId={activeTab} dashboard={dashboard} locale={locale} isRTL={isRTL} />
           ) : (
             <div className="text-center py-12 text-gray-500">
-              {isRTL
-                ? 'اختر تبويباً لعرض المحتوى'
-                : 'Select a tab to view content'}
+              {isRTL ? 'اختر تبويباً لعرض المحتوى' : 'Select a tab to view content'}
             </div>
           )}
         </div>
@@ -249,9 +238,7 @@ function TabContent({
       {/* Placeholder Content */}
       <div className="space-y-4">
         <div className="bg-gray-50 rounded-lg p-6">
-          <h3 className="font-semibold mb-2">
-            {isRTL ? 'محتوى التبويب' : 'Tab Content'}
-          </h3>
+          <h3 className="font-semibold mb-2">{isRTL ? 'محتوى التبويب' : 'Tab Content'}</h3>
           <p className="text-gray-600 text-sm">
             {isRTL
               ? 'هذا محتوى تجريبي. استبدله بمحتوى حقيقي للتبويب.'
@@ -311,4 +298,3 @@ function getIconEmoji(icon: string): string {
   };
   return iconMap[icon] || '📋';
 }
-

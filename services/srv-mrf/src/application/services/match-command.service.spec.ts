@@ -1,14 +1,18 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {MatchCommandService} from './match-command.service';
-import {ReportRepository} from '../../infrastructure/repositories/report.repository';
-import {MatchRepository} from '../../infrastructure/repositories/match.repository';
-import {LoggerService} from '@core/services/logger.service';
-import {MrfNotificationAdapter} from '../../infrastructure/adapters/mrf-notification.adapter';
-import {MrfAuditLogger} from './mrf-audit-logger.service';
-import {MatchEntity, MatchStatus} from '../../infrastructure/entities/match.entity';
-import {ReportEntity, ReportType, ReportStatus} from '../../infrastructure/entities/report.entity';
-import {RespondMatchDto} from '../../interfaces/dto/matches/respond-match.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { MatchCommandService } from './match-command.service';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
+import { MatchRepository } from '../../infrastructure/repositories/match.repository';
+import { LoggerService } from '@core/services/logger.service';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.entity';
+import {
+  ReportEntity,
+  ReportType,
+  ReportStatus,
+} from '../../infrastructure/entities/report.entity';
+import { RespondMatchDto } from '../../interfaces/dto/matches/respond-match.dto';
 
 describe('MatchCommandService', () => {
   let service: MatchCommandService;
@@ -108,7 +112,7 @@ describe('MatchCommandService', () => {
       matchRepository.update.mockResolvedValue(mockMatch);
       reportRepository.update.mockResolvedValue(mockLostReport);
 
-      const respondDto: RespondMatchDto = {response: MatchStatus.ACCEPTED};
+      const respondDto: RespondMatchDto = { response: MatchStatus.ACCEPTED };
 
       const result = await service.respondToMatch('match-1', 'user-1', respondDto);
 
@@ -121,11 +125,11 @@ describe('MatchCommandService', () => {
     it('should throw NotFoundException when match not found', async () => {
       matchRepository.findOne.mockResolvedValue(null);
 
-      const respondDto: RespondMatchDto = {response: MatchStatus.ACCEPTED};
+      const respondDto: RespondMatchDto = { response: MatchStatus.ACCEPTED };
 
-      await expect(
-        service.respondToMatch('match-1', 'user-1', respondDto),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.respondToMatch('match-1', 'user-1', respondDto)).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('should throw BadRequestException when user does not own match', async () => {
@@ -134,12 +138,11 @@ describe('MatchCommandService', () => {
         .mockResolvedValueOnce(mockLostReport)
         .mockResolvedValueOnce(mockFoundReport);
 
-      const respondDto: RespondMatchDto = {response: MatchStatus.ACCEPTED};
+      const respondDto: RespondMatchDto = { response: MatchStatus.ACCEPTED };
 
-      await expect(
-        service.respondToMatch('match-1', 'other-user', respondDto),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.respondToMatch('match-1', 'other-user', respondDto)).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 });
-

@@ -1,7 +1,7 @@
-import {create} from 'zustand';
-import {Partner, LoginRequest, VerifyRequest, AuthResponse} from '../types';
-import {apiClient} from '../services/api/client';
-import {API_ENDPOINTS} from '../constants/api';
+import { create } from 'zustand';
+import { Partner, LoginRequest, VerifyRequest, AuthResponse } from '../types';
+import { apiClient } from '../services/api/client';
+import { API_ENDPOINTS } from '../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface AuthState {
@@ -31,10 +31,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   error: null,
 
   login: async (request: LoginRequest) => {
-    set({isLoading: true, error: null});
+    set({ isLoading: true, error: null });
     try {
       await apiClient.post(API_ENDPOINTS.AUTH.LOGIN, request);
-      set({isLoading: false});
+      set({ isLoading: false });
     } catch (error: any) {
       set({
         isLoading: false,
@@ -45,13 +45,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   verify: async (request: VerifyRequest) => {
-    set({isLoading: true, error: null});
+    set({ isLoading: true, error: null });
     try {
-      const response = await apiClient.post<AuthResponse>(
-        API_ENDPOINTS.AUTH.VERIFY,
-        request,
-      );
-      const {token, user} = response;
+      const response = await apiClient.post<AuthResponse>(API_ENDPOINTS.AUTH.VERIFY, request);
+      const { token, user } = response;
 
       // Save to storage
       await AsyncStorage.setItem(TOKEN_KEY, token);
@@ -91,14 +88,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   setUser: (user: Partner | null) => {
-    set({user});
+    set({ user });
     if (user) {
       AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
     }
   },
 
   setToken: (token: string | null) => {
-    set({token});
+    set({ token });
     if (token) {
       AsyncStorage.setItem(TOKEN_KEY, token);
       apiClient.setAuthToken(token);
@@ -106,7 +103,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   loadAuthState: async () => {
-    set({isLoading: true});
+    set({ isLoading: true });
     try {
       const token = await AsyncStorage.getItem(TOKEN_KEY);
       const userStr = await AsyncStorage.getItem(USER_KEY);
@@ -121,16 +118,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           isLoading: false,
         });
       } else {
-        set({isLoading: false});
+        set({ isLoading: false });
       }
     } catch (error) {
       console.error('Load auth state error:', error);
-      set({isLoading: false});
+      set({ isLoading: false });
     }
   },
 
   clearError: () => {
-    set({error: null});
+    set({ error: null });
   },
 }));
-

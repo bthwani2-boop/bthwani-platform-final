@@ -1,11 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  IsEnum,
-  Matches,
-  IsOptional,
-  Length,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsEnum, Matches, IsOptional, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum FileType {
@@ -50,4 +43,3 @@ export class GetPresignedUrlDto {
   @IsNotEmpty()
   content_type: string;
 }
-

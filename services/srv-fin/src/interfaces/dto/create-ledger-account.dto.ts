@@ -38,4 +38,3 @@ export class CreateLedgerAccountDto {
   @IsString()
   description?: string;
 }
-

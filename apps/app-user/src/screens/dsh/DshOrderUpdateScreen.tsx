@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,16 +9,16 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {UpdateOrderRequest} from '../../types/dsh';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { UpdateOrderRequest } from '../../types/dsh';
 
 export const DshOrderUpdateScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
+  const { orderId } = route.params as { orderId: string };
   const {
     selectedOrder,
     fetchOrderDetails,
@@ -58,10 +58,7 @@ export const DshOrderUpdateScreen: React.FC = () => {
       selectedOrder.status === 'confirmed';
 
     if (!canUpdate) {
-      Alert.alert(
-        'خطأ',
-        'لا يمكن تعديل الطلب في هذه المرحلة',
-      );
+      Alert.alert('خطأ', 'لا يمكن تعديل الطلب في هذه المرحلة');
       return;
     }
 
@@ -99,7 +96,12 @@ export const DshOrderUpdateScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+    return (
+      <ErrorView
+        message={ordersError}
+        onRetry={() => fetchOrderDetails(orderId)}
+      />
+    );
   }
 
   if (!selectedOrder) {
@@ -137,7 +139,11 @@ export const DshOrderUpdateScreen: React.FC = () => {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>فترة التوصيل</Text>
           {slotsLoading && (
-            <ActivityIndicator size="small" color="#0066CC" style={styles.loader} />
+            <ActivityIndicator
+              size="small"
+              color="#0066CC"
+              style={styles.loader}
+            />
           )}
           {slots.map(slot => (
             <TouchableOpacity
@@ -316,4 +322,3 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
-

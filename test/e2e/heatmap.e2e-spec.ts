@@ -2,7 +2,11 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
 import { AppModule } from '../../src/app.module';
-import { HeatmapType, TimeBucket, ServiceFilter } from '../../src/modules/heatmap/dto/heatmap-query.dto';
+import {
+  HeatmapType,
+  TimeBucket,
+  ServiceFilter,
+} from '../../src/modules/heatmap/dto/heatmap-query.dto';
 
 describe('Heatmap E2E', () => {
   let app: INestApplication;
@@ -145,4 +149,3 @@ describe('Heatmap E2E', () => {
     });
   });
 });
-

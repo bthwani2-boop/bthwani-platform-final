@@ -50,9 +50,7 @@ describe('FieldPartnerOnboardingAdapter', () => {
       ],
     }).compile();
 
-    adapter = module.get<FieldPartnerOnboardingAdapter>(
-      FieldPartnerOnboardingAdapter,
-    );
+    adapter = module.get<FieldPartnerOnboardingAdapter>(FieldPartnerOnboardingAdapter);
     httpService = module.get<HttpService>(HttpService);
     configService = module.get<ConfigService>(ConfigService);
   });
@@ -73,20 +71,14 @@ describe('FieldPartnerOnboardingAdapter', () => {
         category: 'retail',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
         contacts: [],
       };
       const expected = { id: 'partner-123' };
 
-      mockHttpService.post.mockReturnValue(
-        of({ data: expected, status: 201 }),
-      );
+      mockHttpService.post.mockReturnValue(of({ data: expected, status: 201 }));
 
-      const result = await adapter.createPartnerLead(
-        data,
-        'agent-123',
-        'idempotency-key-123',
-      );
+      const result = await adapter.createPartnerLead(data, 'agent-123', 'idempotency-key-123');
 
       expect(result).toEqual(expected);
       expect(mockHttpService.post).toHaveBeenCalledWith(
@@ -108,13 +100,11 @@ describe('FieldPartnerOnboardingAdapter', () => {
         category: 'retail',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
         contacts: [],
       };
 
-      mockHttpService.post.mockReturnValue(
-        throwError(() => new Error('Network error')),
-      );
+      mockHttpService.post.mockReturnValue(throwError(() => new Error('Network error')));
 
       await expect(
         adapter.createPartnerLead(data, 'agent-123', 'idempotency-key-123'),
@@ -133,9 +123,7 @@ describe('FieldPartnerOnboardingAdapter', () => {
       };
       const expected = { success: true };
 
-      mockHttpService.post.mockReturnValue(
-        of({ data: expected, status: 200 }),
-      );
+      mockHttpService.post.mockReturnValue(of({ data: expected, status: 200 }));
 
       const result = await adapter.submitIdentity(
         'partner-123',
@@ -164,13 +152,11 @@ describe('FieldPartnerOnboardingAdapter', () => {
         name: 'Test Store',
         address: 'Test Address',
         latitude: 15.3694,
-        longitude: 44.1910,
+        longitude: 44.191,
       };
       const expected = { id: 'store-123' };
 
-      mockHttpService.post.mockReturnValue(
-        of({ data: expected, status: 201 }),
-      );
+      mockHttpService.post.mockReturnValue(of({ data: expected, status: 201 }));
 
       const result = await adapter.createStore(
         'partner-123',
@@ -200,24 +186,17 @@ describe('FieldPartnerOnboardingAdapter', () => {
           {
             name: 'Zone 1',
             polygon: [
-              { latitude: 15.3694, longitude: 44.1910 },
-              { latitude: 15.3700, longitude: 44.1920 },
+              { latitude: 15.3694, longitude: 44.191 },
+              { latitude: 15.37, longitude: 44.192 },
             ],
           },
         ],
       };
       const expected = { success: true };
 
-      mockHttpService.put.mockReturnValue(
-        of({ data: expected, status: 200 }),
-      );
+      mockHttpService.put.mockReturnValue(of({ data: expected, status: 200 }));
 
-      const result = await adapter.setZones(
-        'store-123',
-        data,
-        'agent-123',
-        'idempotency-key-123',
-      );
+      const result = await adapter.setZones('store-123', data, 'agent-123', 'idempotency-key-123');
 
       expect(result).toEqual(expected);
       expect(mockHttpService.put).toHaveBeenCalledWith(
@@ -237,9 +216,7 @@ describe('FieldPartnerOnboardingAdapter', () => {
     it('should call DSH service with correct endpoint', async () => {
       const expected = { success: true, status: 'approved' };
 
-      mockHttpService.post.mockReturnValue(
-        of({ data: expected, status: 200 }),
-      );
+      mockHttpService.post.mockReturnValue(of({ data: expected, status: 200 }));
 
       const result = await adapter.approvePartner(
         'partner-123',
@@ -260,4 +237,3 @@ describe('FieldPartnerOnboardingAdapter', () => {
     });
   });
 });
-

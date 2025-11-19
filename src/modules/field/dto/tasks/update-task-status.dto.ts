@@ -18,4 +18,3 @@ export class UpdateTaskStatusDto {
   @IsString()
   notes?: string;
 }
-

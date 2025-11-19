@@ -15,4 +15,3 @@ export class SosDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

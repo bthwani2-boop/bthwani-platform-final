@@ -5,7 +5,7 @@ const http = require('node:http');
 function parseArgs() {
   const args = process.argv.slice(2);
   const result = { base: 'http://127.0.0.1:4420', endpoints: [] };
-  
+
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--base' && args[i + 1]) {
       result.base = args[i + 1];
@@ -15,7 +15,7 @@ function parseArgs() {
       i++;
     }
   }
-  
+
   return result;
 }
 
@@ -102,7 +102,7 @@ async function runProbes() {
 
   for (const endpoint of endpointsToTest) {
     results.probes.push(await probe(endpoint));
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
 
   const durations = results.probes
@@ -114,7 +114,7 @@ async function runProbes() {
     const p50Index = Math.floor(durations.length * 0.5);
     const p75Index = Math.floor(durations.length * 0.75);
     const p90Index = Math.floor(durations.length * 0.9);
-    
+
     results.summary = {
       total_probes: results.probes.length,
       successful: results.probes.filter((p) => p.success).length,

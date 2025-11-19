@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useKwdStore} from '../../store/kwdStore';
-import {CreateJobRequest} from '../../types/kwd';
+import { useNavigation } from '@react-navigation/native';
+import { useKwdStore } from '../../store/kwdStore';
+import { CreateJobRequest } from '../../types/kwd';
 
 export const KwdCreateScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {createJob, jobsLoading} = useKwdStore();
+  const { createJob, jobsLoading } = useKwdStore();
   const [submitting, setSubmitting] = useState(false);
 
   const [formData, setFormData] = useState<CreateJobRequest>({
@@ -69,7 +69,7 @@ export const KwdCreateScreen: React.FC = () => {
           placeholder="أدخل عنوان الوظيفة"
           placeholderTextColor="#999"
           value={formData.titleAr}
-          onChangeText={text => setFormData({...formData, titleAr: text})}
+          onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
         />
 
@@ -80,7 +80,7 @@ export const KwdCreateScreen: React.FC = () => {
           placeholderTextColor="#999"
           value={formData.descriptionAr}
           onChangeText={text =>
-            setFormData({...formData, descriptionAr: text})
+            setFormData({ ...formData, descriptionAr: text })
           }
           multiline
           numberOfLines={6}
@@ -179,7 +179,10 @@ export const KwdCreateScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -250,4 +253,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

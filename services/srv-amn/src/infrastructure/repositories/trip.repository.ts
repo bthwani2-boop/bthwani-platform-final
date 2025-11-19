@@ -75,4 +75,3 @@ export class TripRepository {
     return trip;
   }
 }
-

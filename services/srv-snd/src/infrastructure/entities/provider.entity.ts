@@ -46,4 +46,3 @@ export class SndProviderEntity {
   @Property({ type: 'timestamp', onUpdate: () => new Date() })
   updated_at: Date = new Date();
 }
-

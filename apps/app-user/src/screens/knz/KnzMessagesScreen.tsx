@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,14 +8,14 @@ import {
   Image,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {KnzStackParamList} from '../../types';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzMessageThread} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { KnzStackParamList } from '../../types';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzMessageThread } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -24,7 +24,8 @@ type NavigationProp = NativeStackNavigationProp<
 
 export const KnzMessagesScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
-  const {messageThreads, messagesLoading, fetchMessageThreads} = useKnzStore();
+  const { messageThreads, messagesLoading, fetchMessageThreads } =
+    useKnzStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export const KnzMessagesScreen: React.FC = () => {
   };
 
   const handleThreadPress = (thread: KnzMessageThread) => {
-    navigation.navigate('KnzChatThread', {threadId: thread.id});
+    navigation.navigate('KnzChatThread', { threadId: thread.id });
   };
 
   const formatTime = (dateString?: string): string => {
@@ -62,13 +63,13 @@ export const KnzMessagesScreen: React.FC = () => {
     return date.toLocaleDateString('ar-YE');
   };
 
-  const renderThreadItem = ({item}: {item: KnzMessageThread}) => (
+  const renderThreadItem = ({ item }: { item: KnzMessageThread }) => (
     <TouchableOpacity
       style={styles.threadCard}
       onPress={() => handleThreadPress(item)}>
       {item.listingImage ? (
         <Image
-          source={{uri: item.listingImage}}
+          source={{ uri: item.listingImage }}
           style={styles.threadImage}
           resizeMode="cover"
         />
@@ -116,10 +117,7 @@ export const KnzMessagesScreen: React.FC = () => {
   if (messageThreads.length === 0) {
     return (
       <View style={styles.container}>
-        <EmptyState
-          title="لا توجد رسائل"
-          message="لم تبدأ أي محادثات بعد"
-        />
+        <EmptyState title="لا توجد رسائل" message="لم تبدأ أي محادثات بعد" />
       </View>
     );
   }
@@ -154,7 +152,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -226,4 +224,3 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
 });
-

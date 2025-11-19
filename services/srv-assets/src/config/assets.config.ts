@@ -14,4 +14,3 @@ export const ASSETS_CONFIG = {
 } as const;
 
 export type AssetsConfig = typeof ASSETS_CONFIG;
-

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,16 +9,16 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useKnzStore} from '../../store/knzStore';
-import {UpdateListingRequest} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useKnzStore } from '../../store/knzStore';
+import { UpdateListingRequest } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const KnzEditListingScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {listingId} = route.params as {listingId: string};
+  const { listingId } = route.params as { listingId: string };
   const {
     selectedListing,
     listingsLoading,
@@ -83,7 +83,10 @@ export const KnzEditListingScreen: React.FC = () => {
 
   if (listingsError) {
     return (
-      <ErrorView message={listingsError} onRetry={() => fetchListingDetails(listingId)} />
+      <ErrorView
+        message={listingsError}
+        onRetry={() => fetchListingDetails(listingId)}
+      />
     );
   }
 
@@ -102,7 +105,7 @@ export const KnzEditListingScreen: React.FC = () => {
           placeholder="أدخل عنوان القائمة"
           placeholderTextColor="#999"
           value={formData.titleAr}
-          onChangeText={text => setFormData({...formData, titleAr: text})}
+          onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
         />
 
@@ -113,7 +116,7 @@ export const KnzEditListingScreen: React.FC = () => {
           placeholderTextColor="#999"
           value={formData.descriptionAr}
           onChangeText={text =>
-            setFormData({...formData, descriptionAr: text})
+            setFormData({ ...formData, descriptionAr: text })
           }
           multiline
           numberOfLines={6}
@@ -133,7 +136,7 @@ export const KnzEditListingScreen: React.FC = () => {
           }
           onChangeText={text => {
             const price = parseFloat(text) || 0;
-            setFormData({...formData, price});
+            setFormData({ ...formData, price });
           }}
           keyboardType="decimal-pad"
           textAlign="right"
@@ -150,7 +153,7 @@ export const KnzEditListingScreen: React.FC = () => {
                   styles.categoryChipSelected,
               ]}
               onPress={() =>
-                setFormData({...formData, categoryId: category.id})
+                setFormData({ ...formData, categoryId: category.id })
               }>
               <Text
                 style={[
@@ -174,7 +177,7 @@ export const KnzEditListingScreen: React.FC = () => {
                 formData.condition === condition &&
                   styles.conditionButtonSelected,
               ]}
-              onPress={() => setFormData({...formData, condition})}>
+              onPress={() => setFormData({ ...formData, condition })}>
               <Text
                 style={[
                   styles.conditionButtonText,
@@ -184,8 +187,8 @@ export const KnzEditListingScreen: React.FC = () => {
                 {condition === 'new'
                   ? 'جديد'
                   : condition === 'used'
-                  ? 'مستعمل'
-                  : 'مجدّد'}
+                    ? 'مستعمل'
+                    : 'مجدّد'}
               </Text>
             </TouchableOpacity>
           ))}
@@ -194,7 +197,10 @@ export const KnzEditListingScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -317,4 +323,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

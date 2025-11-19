@@ -44,12 +44,12 @@ export class HeatmapRepository {
 
       // Build WHERE clause
       const whereConditions: string[] = [];
-      
+
       // Time range filter
       whereConditions.push(`time_bucket >= $${paramIndex}`);
       queryParams.push(params.timeRange.from);
       paramIndex++;
-      
+
       whereConditions.push(`time_bucket <= $${paramIndex}`);
       queryParams.push(params.timeRange.to);
       paramIndex++;
@@ -141,59 +141,64 @@ export class HeatmapRepository {
       const result = await this.em.getConnection().execute(query, queryParams);
 
       // Transform results to DTOs
-      const tiles: HeatmapTileDto[] = result.rows.map((row: any) => {
-        const tile: HeatmapTileDto = {
-          tile_id: row.tile_id,
-          bounds: this.calculateBoundsFromTileId(row.tile_id, params.tileSize),
-          timestamp: row.time_bucket?.toISOString() || new Date().toISOString(),
-        };
-
-        if (params.type === HeatmapType.DEMAND || params.type === HeatmapType.BALANCE) {
-          tile.demand = {
-            total_orders: parseInt(row.total_orders) || 0,
-            pending_orders: parseInt(row.pending_orders) || 0,
-            in_progress_orders: parseInt(row.in_progress_orders) || 0,
-            completed_orders: parseInt(row.completed_orders) || 0,
-            dsh_orders: parseInt(row.dsh_orders) || 0,
-            amn_orders: parseInt(row.amn_orders) || 0,
+      const tiles: HeatmapTileDto[] = result.rows
+        .map((row: any) => {
+          const tile: HeatmapTileDto = {
+            tile_id: row.tile_id,
+            bounds: this.calculateBoundsFromTileId(row.tile_id, params.tileSize),
+            timestamp: row.time_bucket?.toISOString() || new Date().toISOString(),
           };
-        }
 
-        if (params.type === HeatmapType.SUPPLY || params.type === HeatmapType.BALANCE) {
-          tile.supply = {
-            total_captains: parseInt(row.total_captains) || 0,
-            available_captains: parseInt(row.available_captains) || 0,
-            busy_captains: parseInt(row.busy_captains) || 0,
-            dsh_captains: parseInt(row.dsh_captains) || 0,
-            amn_captains: parseInt(row.amn_captains) || 0,
-          };
-        }
-
-        if (params.type === HeatmapType.BALANCE && tile.demand && tile.supply) {
-          const ratio = tile.supply.total_captains > 0
-            ? tile.demand.total_orders / tile.supply.total_captains
-            : tile.demand.total_orders > 0 ? 999 : 0;
-          
-          tile.balance = {
-            ratio,
-            status: ratio >= 1.5 ? 'hot' : ratio <= 0.7 ? 'cold' : 'balanced',
-          };
-        }
-
-        // Filter by bounds if provided
-        if (params.bounds && tile.bounds) {
-          if (
-            tile.bounds.north > params.bounds.north ||
-            tile.bounds.south < params.bounds.south ||
-            tile.bounds.east > params.bounds.east ||
-            tile.bounds.west < params.bounds.west
-          ) {
-            return null;
+          if (params.type === HeatmapType.DEMAND || params.type === HeatmapType.BALANCE) {
+            tile.demand = {
+              total_orders: parseInt(row.total_orders) || 0,
+              pending_orders: parseInt(row.pending_orders) || 0,
+              in_progress_orders: parseInt(row.in_progress_orders) || 0,
+              completed_orders: parseInt(row.completed_orders) || 0,
+              dsh_orders: parseInt(row.dsh_orders) || 0,
+              amn_orders: parseInt(row.amn_orders) || 0,
+            };
           }
-        }
 
-        return tile;
-      }).filter((tile): tile is HeatmapTileDto => tile !== null);
+          if (params.type === HeatmapType.SUPPLY || params.type === HeatmapType.BALANCE) {
+            tile.supply = {
+              total_captains: parseInt(row.total_captains) || 0,
+              available_captains: parseInt(row.available_captains) || 0,
+              busy_captains: parseInt(row.busy_captains) || 0,
+              dsh_captains: parseInt(row.dsh_captains) || 0,
+              amn_captains: parseInt(row.amn_captains) || 0,
+            };
+          }
+
+          if (params.type === HeatmapType.BALANCE && tile.demand && tile.supply) {
+            const ratio =
+              tile.supply.total_captains > 0
+                ? tile.demand.total_orders / tile.supply.total_captains
+                : tile.demand.total_orders > 0
+                  ? 999
+                  : 0;
+
+            tile.balance = {
+              ratio,
+              status: ratio >= 1.5 ? 'hot' : ratio <= 0.7 ? 'cold' : 'balanced',
+            };
+          }
+
+          // Filter by bounds if provided
+          if (params.bounds && tile.bounds) {
+            if (
+              tile.bounds.north > params.bounds.north ||
+              tile.bounds.south < params.bounds.south ||
+              tile.bounds.east > params.bounds.east ||
+              tile.bounds.west < params.bounds.west
+            ) {
+              return null;
+            }
+          }
+
+          return tile;
+        })
+        .filter((tile): tile is HeatmapTileDto => tile !== null);
 
       return tiles;
     } catch (error) {
@@ -206,7 +211,9 @@ export class HeatmapRepository {
   /**
    * Get customer origin data for partner
    */
-  async getPartnerCustomerOrigins(params: GetPartnerCustomerOriginsParams): Promise<CustomerOriginDto[]> {
+  async getPartnerCustomerOrigins(
+    params: GetPartnerCustomerOriginsParams,
+  ): Promise<CustomerOriginDto[]> {
     this.logger.log(`Getting partner customer origins: partnerId=${params.partnerId}`);
 
     try {
@@ -229,13 +236,15 @@ export class HeatmapRepository {
         LIMIT 100
       `;
 
-      const result = await this.em.getConnection().execute(query, [
-        params.tileSize,
-        params.partnerId,
-        params.timeRange.from,
-        params.timeRange.to,
-        params.minPoints,
-      ]);
+      const result = await this.em
+        .getConnection()
+        .execute(query, [
+          params.tileSize,
+          params.partnerId,
+          params.timeRange.from,
+          params.timeRange.to,
+          params.minPoints,
+        ]);
 
       return result.rows.map((row: any) => ({
         tile_id: row.tile_id,
@@ -255,7 +264,10 @@ export class HeatmapRepository {
    * Calculate bounds from tile_id
    * tile_id format: tile_{lat_index}_{lng_index}
    */
-  private calculateBoundsFromTileId(tileId: string, tileSize: number): {
+  private calculateBoundsFromTileId(
+    tileId: string,
+    tileSize: number,
+  ): {
     north: number;
     south: number;
     east: number;
@@ -286,4 +298,3 @@ export class HeatmapRepository {
     };
   }
 }
-

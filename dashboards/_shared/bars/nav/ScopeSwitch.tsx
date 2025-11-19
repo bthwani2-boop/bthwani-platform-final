@@ -59,4 +59,3 @@ export const ScopeSwitch: React.FC<ScopeSwitchProps> = ({
     </div>
   );
 };
-

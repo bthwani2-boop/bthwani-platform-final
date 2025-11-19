@@ -27,7 +27,11 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onMenuClick}
           className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-          aria-label={sidebarOpen ? t('header.closeMenu', 'إغلاق القائمة') : t('header.openMenu', 'فتح القائمة')}
+          aria-label={
+            sidebarOpen
+              ? t('header.closeMenu', 'إغلاق القائمة')
+              : t('header.openMenu', 'فتح القائمة')
+          }
         >
           <svg
             className="w-6 h-6 text-gray-600"
@@ -69,9 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* User Roles Badge */}
         {userRoles.length > 0 && (
           <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-gray-100 rounded-lg">
-            <span className="text-xs text-gray-600">
-              {t('header.roles', 'الأدوار')}:
-            </span>
+            <span className="text-xs text-gray-600">{t('header.roles', 'الأدوار')}:</span>
             <div className="flex gap-1">
               {userRoles.slice(0, 2).map((role) => (
                 <span
@@ -115,4 +117,3 @@ export const Header: React.FC<HeaderProps> = ({
 };
 
 export default Header;
-

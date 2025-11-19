@@ -60,11 +60,7 @@ export class PricingEngineService {
 
     // Calculate night surcharge if applicable
     const now = new Date();
-    const nightSurcharge = this.calculateNightSurcharge(
-      now,
-      baseFare + distanceFare,
-      pricingVars,
-    );
+    const nightSurcharge = this.calculateNightSurcharge(now, baseFare + distanceFare, pricingVars);
 
     // Total before minimum fare check
     const totalBeforeMin = baseFare + distanceFare + nightSurcharge;
@@ -252,14 +248,11 @@ export class PricingEngineService {
     },
   ): number {
     // Get local time in Yemen (Asia/Aden timezone)
-    const localTime = new Date(
-      timestamp.toLocaleString('en-US', { timeZone: 'Asia/Aden' }),
-    );
+    const localTime = new Date(timestamp.toLocaleString('en-US', { timeZone: 'Asia/Aden' }));
     const hour = localTime.getHours();
 
     // Check if within night hours (20:00-06:00)
-    const isNightTime =
-      hour >= vars.nightStartHour || hour < vars.nightEndHour;
+    const isNightTime = hour >= vars.nightStartHour || hour < vars.nightEndHour;
 
     if (!isNightTime) {
       return 0;
@@ -287,4 +280,3 @@ export class PricingEngineService {
     return degrees * (Math.PI / 180);
   }
 }
-

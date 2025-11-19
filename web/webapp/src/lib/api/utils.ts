@@ -21,11 +21,11 @@ export function getErrorMessage(error: unknown): string {
       return error.response.statusText;
     }
   }
-  
+
   if (error instanceof Error) {
     return error.message;
   }
-  
+
   return 'An unknown error occurred';
 }
 
@@ -42,7 +42,7 @@ export function getErrorCode(error: unknown): string | null {
       return `ERR_${error.response.status}`;
     }
   }
-  
+
   return null;
 }
 
@@ -65,4 +65,3 @@ export function isTimeoutError(error: unknown): boolean {
   }
   return false;
 }
-

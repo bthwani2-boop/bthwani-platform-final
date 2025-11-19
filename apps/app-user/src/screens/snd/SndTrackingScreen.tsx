@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   RefreshControl,
   ActivityIndicator,
 } from 'react-native';
-import {useRoute, useNavigation} from '@react-navigation/native';
-import {useSndStore} from '../../store/sndStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { useSndStore } from '../../store/sndStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const SndTrackingScreen: React.FC = () => {
   const route = useRoute();
   const navigation = useNavigation();
-  const {requestId} = route.params as {requestId: string};
+  const { requestId } = route.params as { requestId: string };
   const {
     selectedRequest,
     trackingInfo,
@@ -32,7 +32,7 @@ export const SndTrackingScreen: React.FC = () => {
   useEffect(() => {
     fetchRequestDetails(requestId);
     startTracking(requestId);
-    
+
     return () => {
       stopTracking();
     };
@@ -40,7 +40,10 @@ export const SndTrackingScreen: React.FC = () => {
 
   const handleRefresh = async () => {
     setRefreshing(true);
-    await Promise.all([fetchRequestDetails(requestId), fetchTracking(requestId)]);
+    await Promise.all([
+      fetchRequestDetails(requestId),
+      fetchTracking(requestId),
+    ]);
     setRefreshing(false);
   };
 
@@ -190,4 +193,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

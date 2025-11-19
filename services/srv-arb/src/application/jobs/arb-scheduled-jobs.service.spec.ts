@@ -6,7 +6,11 @@ import { EscrowEngineService } from '../services/escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { LoggerService } from '@core/services/logger.service';
 import { ConfigService } from '@nestjs/config';
-import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import {
+  BookingEntity,
+  BookingStatus,
+  EscrowStatus,
+} from '../../infrastructure/entities/booking.entity';
 
 describe('ArbScheduledJobsService', () => {
   let service: ArbScheduledJobsService;
@@ -179,4 +183,3 @@ describe('ArbScheduledJobsService', () => {
     });
   });
 });
-

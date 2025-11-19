@@ -16,4 +16,3 @@ describe('TripRepository', () => {
     expect(repository).toBeDefined();
   });
 });
-

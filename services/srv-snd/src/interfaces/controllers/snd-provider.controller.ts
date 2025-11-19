@@ -41,10 +41,7 @@ export class SndProviderController {
   @Get('requests')
   @ApiOperation({ summary: 'List available specialized requests for provider' })
   @ApiResponse({ status: 200, description: 'List of requests' })
-  async listRequests(
-    @CurrentUser() user: JwtPayload,
-    @Query() query: ListRequestsDto,
-  ) {
+  async listRequests(@CurrentUser() user: JwtPayload, @Query() query: ListRequestsDto) {
     // Get provider by user_id
     const provider = await this.providerService.getProviderByUserId(user.sub);
     if (!provider) {
@@ -156,4 +153,3 @@ export class SndProviderController {
     return this.completionService.completeByProvider(requestId, provider.id);
   }
 }
-

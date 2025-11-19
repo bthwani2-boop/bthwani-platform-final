@@ -10,11 +10,7 @@ describe('ESF Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        EsfRequestService,
-        EsfMatchingService,
-        EsfChatService,
-      ],
+      providers: [EsfRequestService, EsfMatchingService, EsfChatService],
     }).compile();
 
     requestService = module.get<EsfRequestService>(EsfRequestService);
@@ -28,4 +24,3 @@ describe('ESF Service', () => {
     expect(chatService).toBeDefined();
   });
 });
-

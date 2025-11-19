@@ -143,4 +143,3 @@ export class Migration20250115000001_CreateEsfTables extends Migration {
     `);
   }
 }
-

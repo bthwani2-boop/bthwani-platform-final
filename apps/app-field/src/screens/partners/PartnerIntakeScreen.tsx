@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {partnerService} from '../../services/partner/partnerService';
-import {PartnerIntakeRequest} from '../../types/partner';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { partnerService } from '../../services/partner/partnerService';
+import { PartnerIntakeRequest } from '../../types/partner';
 
 export const PartnerIntakeScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState<PartnerIntakeRequest>({
@@ -35,7 +35,7 @@ export const PartnerIntakeScreen: React.FC = () => {
     try {
       setLoading(true);
       const partner = await partnerService.createPartnerIntake(formData);
-      navigation.navigate('PartnerDetails', {partnerId: partner.id});
+      navigation.navigate('PartnerDetails', { partnerId: partner.id });
     } catch (error) {
       Alert.alert('خطأ', 'فشل تسجيل الشريك');
     } finally {
@@ -49,38 +49,39 @@ export const PartnerIntakeScreen: React.FC = () => {
         style={styles.input}
         placeholder="رقم الهاتف"
         value={formData.phoneNumber}
-        onChangeText={text => setFormData({...formData, phoneNumber: text})}
+        onChangeText={(text) => setFormData({ ...formData, phoneNumber: text })}
         keyboardType="phone-pad"
       />
       <TextInput
         style={styles.input}
         placeholder="الاسم"
         value={formData.name}
-        onChangeText={text => setFormData({...formData, name: text})}
+        onChangeText={(text) => setFormData({ ...formData, name: text })}
       />
       <TextInput
         style={styles.input}
         placeholder="البريد الإلكتروني"
         value={formData.email}
-        onChangeText={text => setFormData({...formData, email: text})}
+        onChangeText={(text) => setFormData({ ...formData, email: text })}
         keyboardType="email-address"
       />
       <TextInput
         style={styles.input}
         placeholder="اسم العمل"
         value={formData.businessName}
-        onChangeText={text => setFormData({...formData, businessName: text})}
+        onChangeText={(text) => setFormData({ ...formData, businessName: text })}
       />
       <TextInput
         style={styles.input}
         placeholder="نوع العمل"
         value={formData.businessType}
-        onChangeText={text => setFormData({...formData, businessType: text})}
+        onChangeText={(text) => setFormData({ ...formData, businessType: text })}
       />
       <TouchableOpacity
         style={[styles.button, loading && styles.buttonDisabled]}
         onPress={handleSubmit}
-        disabled={loading}>
+        disabled={loading}
+      >
         {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
@@ -122,4 +123,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

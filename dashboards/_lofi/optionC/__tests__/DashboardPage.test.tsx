@@ -73,9 +73,7 @@ describe('DashboardPage Component', () => {
   });
 
   it('should show access denied when user lacks required roles', () => {
-    render(
-      <DashboardPage hubId="HUB_DASH_ADMIN" userRoles={['ops']} locale="en" />
-    );
+    render(<DashboardPage hubId="HUB_DASH_ADMIN" userRoles={['ops']} locale="en" />);
     expect(screen.getByText(/Access Denied|لا يوجد وصول/i)).toBeInTheDocument();
   });
 
@@ -87,7 +85,7 @@ describe('DashboardPage Component', () => {
 
   it('should switch tabs when clicked', async () => {
     render(<DashboardPage {...defaultProps} />);
-    
+
     const servicesTab = screen.getByText('Services');
     fireEvent.click(servicesTab);
 
@@ -113,4 +111,3 @@ describe('DashboardPage Component', () => {
     expect(container).toHaveAttribute('dir', 'rtl');
   });
 });
-

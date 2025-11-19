@@ -25,4 +25,3 @@ export class Migration20250201000001_CreateWltAccountsTable extends Migration {
     this.addSql(`DROP TABLE IF EXISTS wlt_accounts CASCADE;`);
   }
 }
-

@@ -18,4 +18,3 @@ export class ZoneRepository {
     return this.repository.findAll();
   }
 }
-

@@ -101,8 +101,15 @@ export class MrfAuditLogger {
   }
 
   private looksLikeSecret(key: string): boolean {
-    const secretKeys = ['password', 'secret', 'token', 'key', 'api_key', 'access_token', 'encryption_key'];
+    const secretKeys = [
+      'password',
+      'secret',
+      'token',
+      'key',
+      'api_key',
+      'access_token',
+      'encryption_key',
+    ];
     return secretKeys.some((sk) => key.toLowerCase().includes(sk));
   }
 }
-

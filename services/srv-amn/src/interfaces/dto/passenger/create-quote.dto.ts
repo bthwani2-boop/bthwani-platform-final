@@ -21,4 +21,3 @@ export class CreateQuoteDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

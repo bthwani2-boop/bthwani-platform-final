@@ -89,4 +89,3 @@ export class ReportRepository {
     return report;
   }
 }
-

@@ -1,16 +1,16 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException} from '@nestjs/common';
-import {ChatService} from './chat.service';
-import {MatchRepository} from '../../infrastructure/repositories/match.repository';
-import {ChatMessageRepository} from '../../infrastructure/repositories/chat-message.repository';
-import {ReportRepository} from '../../infrastructure/repositories/report.repository';
-import {LoggerService} from '@core/services/logger.service';
-import {MrfNotificationAdapter} from '../../infrastructure/adapters/mrf-notification.adapter';
-import {MrfAuditLogger} from './mrf-audit-logger.service';
-import {ChatMessageEntity} from '../../infrastructure/entities/chat-message.entity';
-import {MatchEntity, MatchStatus} from '../../infrastructure/entities/match.entity';
-import {ReportEntity, ReportType} from '../../infrastructure/entities/report.entity';
-import {CreateMessageDto} from '../../interfaces/dto/chat/create-message.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
+import { ChatService } from './chat.service';
+import { MatchRepository } from '../../infrastructure/repositories/match.repository';
+import { ChatMessageRepository } from '../../infrastructure/repositories/chat-message.repository';
+import { ReportRepository } from '../../infrastructure/repositories/report.repository';
+import { LoggerService } from '@core/services/logger.service';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
+import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { ChatMessageEntity } from '../../infrastructure/entities/chat-message.entity';
+import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.entity';
+import { ReportEntity, ReportType } from '../../infrastructure/entities/report.entity';
+import { CreateMessageDto } from '../../interfaces/dto/chat/create-message.dto';
 
 describe('ChatService', () => {
   let service: ChatService;
@@ -125,9 +125,7 @@ describe('ChatService', () => {
         type: ReportType.FOUND,
       } as ReportEntity;
 
-      reportRepository.findOne
-        .mockResolvedValueOnce(lostReport)
-        .mockResolvedValueOnce(foundReport);
+      reportRepository.findOne.mockResolvedValueOnce(lostReport).mockResolvedValueOnce(foundReport);
 
       const saved = new ChatMessageEntity();
       saved.id = 'msg-1';
@@ -142,4 +140,3 @@ describe('ChatService', () => {
     });
   });
 });
-

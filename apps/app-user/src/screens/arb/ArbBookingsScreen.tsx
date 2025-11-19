@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,16 +7,16 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useArbStore} from '../../store/arbStore';
-import {ArbBooking} from '../../types/arb';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useArbStore } from '../../store/arbStore';
+import { ArbBooking } from '../../types/arb';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const ArbBookingsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {bookings, bookingsLoading, bookingsError, fetchBookings} =
+  const { bookings, bookingsLoading, bookingsError, fetchBookings } =
     useArbStore();
   const [refreshing, setRefreshing] = useState(false);
 
@@ -31,7 +31,7 @@ export const ArbBookingsScreen: React.FC = () => {
   };
 
   const handleBookingPress = (booking: ArbBooking) => {
-    navigation.navigate('ArbBookingDetails', {bookingId: booking.id});
+    navigation.navigate('ArbBookingDetails', { bookingId: booking.id });
   };
 
   const getStatusText = (status: string): string => {
@@ -46,20 +46,16 @@ export const ArbBookingsScreen: React.FC = () => {
     return statusMap[status] || status;
   };
 
-  const renderBooking = ({item}: {item: ArbBooking}) => (
+  const renderBooking = ({ item }: { item: ArbBooking }) => (
     <TouchableOpacity
       style={styles.bookingCard}
       onPress={() => handleBookingPress(item)}>
       <View style={styles.bookingInfo}>
-        <Text style={styles.bookingNumber}>
-          حجز #{item.bookingNumber}
-        </Text>
+        <Text style={styles.bookingNumber}>حجز #{item.bookingNumber}</Text>
         <Text style={styles.bookingTitle} numberOfLines={2}>
           {item.offerTitleAr}
         </Text>
-        <Text style={styles.bookingProvider}>
-          {item.providerNameAr}
-        </Text>
+        <Text style={styles.bookingProvider}>{item.providerNameAr}</Text>
         <View style={styles.bookingFooter}>
           <Text style={styles.bookingPrice}>
             {item.price.toFixed(2)} {item.currency}
@@ -132,7 +128,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -193,4 +189,3 @@ const styles = StyleSheet.create({
     color: '#ff4444',
   },
 });
-

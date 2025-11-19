@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * G-GUARDS-REGISTRY
- * 
+ *
  * حارس حاكم للتأكد من تطابق GUARDS_INVENTORY.csv مع GUARDS_REGISTRY.json
  */
 
@@ -32,7 +32,7 @@ interface GuardRegistry {
   status?: string;
   enabled?: boolean;
   autoActivate?: boolean;
-  [key: string]: any;
+  [key: string]: string | boolean | undefined;
 }
 
 /**
@@ -40,40 +40,40 @@ interface GuardRegistry {
  */
 function readGuardsInventory(): GuardInventory[] {
   const inventoryPath = path.join(process.cwd(), 'guards', 'GUARDS_INVENTORY.csv');
-  
+
   if (!fs.existsSync(inventoryPath)) {
     return [];
   }
 
   try {
     const content = fs.readFileSync(inventoryPath, 'utf-8');
-    const lines = content.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
-    const headers = lines[0]?.split(',').map(h => h.trim()) || [];
-    
+    const lines = content.split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#'));
+    const headers = lines[0]?.split(',').map((h) => h.trim()) || [];
+
     if (headers.length === 0) {
       return [];
     }
-    
+
     const guards: GuardInventory[] = [];
-    
+
     for (let i = 1; i < lines.length; i++) {
       const line = lines[i];
       if (!line) continue;
-      
+
       const values = line.split(',');
       const guard: Partial<GuardInventory> = {};
-      
+
       headers.forEach((header, index) => {
         const key = header as keyof GuardInventory;
         const value = values[index];
         guard[key] = (value?.trim() ?? '') as string;
       });
-      
+
       if (guard.guard_id && guard.guard_id.length > 0) {
         guards.push(guard as GuardInventory);
       }
     }
-    
+
     return guards;
   } catch (error) {
     console.error(`Error reading GUARDS_INVENTORY.csv: ${error}`);
@@ -86,7 +86,7 @@ function readGuardsInventory(): GuardInventory[] {
  */
 function readGuardsRegistry(): GuardRegistry[] {
   const registryPath = path.join(process.cwd(), 'registry', 'GUARDS_REGISTRY.json');
-  
+
   if (!fs.existsSync(registryPath)) {
     return [];
   }
@@ -94,7 +94,7 @@ function readGuardsRegistry(): GuardRegistry[] {
   try {
     const content = fs.readFileSync(registryPath, 'utf-8');
     const data = JSON.parse(content);
-    
+
     return Array.isArray(data.guards) ? data.guards : [];
   } catch (error) {
     console.error(`Error reading GUARDS_REGISTRY.json: ${error}`);
@@ -105,14 +105,17 @@ function readGuardsRegistry(): GuardRegistry[] {
 /**
  * مقارنة القيم
  */
-function compareValues(inventoryValue: string, registryValue: any): boolean {
+function compareValues(
+  inventoryValue: string,
+  registryValue: string | boolean | undefined,
+): boolean {
   if (registryValue === undefined || registryValue === null) {
     return true; // Registry قد لا يحتوي على كل الحقول
   }
-  
+
   const normalizedInventory = inventoryValue.toLowerCase().trim();
   const normalizedRegistry = String(registryValue).toLowerCase().trim();
-  
+
   return normalizedInventory === normalizedRegistry;
 }
 
@@ -126,8 +129,8 @@ export async function runGuardsRegistryGuard(): Promise<GuardResult> {
   const inventory = readGuardsInventory();
   const registry = readGuardsRegistry();
 
-  const inventoryMap = new Map(inventory.map(g => [g.guard_id, g]));
-  const registryMap = new Map(registry.map(g => [g.id, g]));
+  const inventoryMap = new Map(inventory.map((g) => [g.guard_id, g]));
+  const registryMap = new Map(registry.map((g) => [g.id, g]));
 
   // 1. حراس في Inventory غير موجودة في Registry
   for (const guard of inventory) {
@@ -160,7 +163,7 @@ export async function runGuardsRegistryGuard(): Promise<GuardResult> {
   // 3. مقارنة القيم المشتركة
   for (const guard of inventory) {
     const registryGuard = registryMap.get(guard.guard_id);
-    
+
     if (registryGuard) {
       // مقارنة الاسم
       if (!compareValues(guard.name, registryGuard.name)) {
@@ -187,7 +190,8 @@ export async function runGuardsRegistryGuard(): Promise<GuardResult> {
       }
 
       // مقارنة الحالة
-      const registryStatus = registryGuard.status || (registryGuard.enabled ? 'active' : 'disabled');
+      const registryStatus =
+        registryGuard.status || (registryGuard.enabled ? 'active' : 'disabled');
       if (!compareValues(guard.status, registryStatus)) {
         issues.push({
           guard_id: 'G-GUARDS-REGISTRY',
@@ -200,7 +204,8 @@ export async function runGuardsRegistryGuard(): Promise<GuardResult> {
       }
 
       // مقارنة auto_activate
-      const registryAutoActivate = registryGuard.autoActivate !== undefined ? String(registryGuard.autoActivate) : '';
+      const registryAutoActivate =
+        registryGuard.autoActivate !== undefined ? String(registryGuard.autoActivate) : '';
       if (registryAutoActivate && !compareValues(guard.auto_activate, registryAutoActivate)) {
         issues.push({
           guard_id: 'G-GUARDS-REGISTRY',
@@ -219,10 +224,10 @@ export async function runGuardsRegistryGuard(): Promise<GuardResult> {
 
   const summary = {
     total: issues.length,
-    errors: issues.filter(i => i.severity.startsWith('error')).length,
-    warnings: issues.filter(i => i.severity === 'warning').length,
-    auto_fixable: issues.filter(i => i.severity === 'error_auto_fixable').length,
-    manual_dec: issues.filter(i => i.severity === 'error_manual_dec').length,
+    errors: issues.filter((i) => i.severity.startsWith('error')).length,
+    warnings: issues.filter((i) => i.severity === 'warning').length,
+    auto_fixable: issues.filter((i) => i.severity === 'error_auto_fixable').length,
+    manual_dec: issues.filter((i) => i.severity === 'error_manual_dec').length,
   };
 
   return {
@@ -236,13 +241,12 @@ export async function runGuardsRegistryGuard(): Promise<GuardResult> {
 
 if (require.main === module) {
   runGuardsRegistryGuard()
-    .then(result => {
+    .then((result) => {
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.summary.errors > 0 ? 1 : 0);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error:', error);
       process.exit(1);
     });
 }
-

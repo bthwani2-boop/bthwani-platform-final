@@ -61,4 +61,3 @@ export const LedgerBar: React.FC<LedgerBarProps> = ({
     </div>
   );
 };
-

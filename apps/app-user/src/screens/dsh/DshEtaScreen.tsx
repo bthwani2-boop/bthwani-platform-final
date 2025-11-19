@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -6,17 +6,17 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const DshEtaScreen: React.FC = () => {
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {selectedOrder, fetchOrderDetails, ordersLoading, ordersError} =
+  const { orderId } = route.params as { orderId: string };
+  const { selectedOrder, fetchOrderDetails, ordersLoading, ordersError } =
     useDshStore();
-  const [eta, setEta] = useState<{eta: string; minutes: number} | null>(null);
+  const [eta, setEta] = useState<{ eta: string; minutes: number } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export const DshEtaScreen: React.FC = () => {
       fetchOrderDetails(orderId);
     }
     fetchETA();
-    
+
     // Poll ETA every 30 seconds
     const interval = setInterval(() => {
       fetchETA();
@@ -39,7 +39,7 @@ export const DshEtaScreen: React.FC = () => {
       // TODO: Replace with actual API call
       // const etaData = await dshService.getETA(orderId);
       // setEta(etaData);
-      
+
       // Mock data for now
       if (selectedOrder?.estimatedDeliveryAt) {
         const estimatedDate = new Date(selectedOrder.estimatedDeliveryAt);
@@ -90,7 +90,12 @@ export const DshEtaScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+    return (
+      <ErrorView
+        message={ordersError}
+        onRetry={() => fetchOrderDetails(orderId)}
+      />
+    );
   }
 
   if (!selectedOrder) {
@@ -117,9 +122,7 @@ export const DshEtaScreen: React.FC = () => {
             <Text style={styles.etaLabel}>الوقت المتوقع</Text>
             <Text style={styles.etaValue}>{formatETA(eta.minutes)}</Text>
             {eta.eta && (
-              <Text style={styles.etaDateTime}>
-                {formatDateTime(eta.eta)}
-              </Text>
+              <Text style={styles.etaDateTime}>{formatDateTime(eta.eta)}</Text>
             )}
           </View>
 
@@ -128,9 +131,7 @@ export const DshEtaScreen: React.FC = () => {
             <Text style={styles.infoText}>
               • الوقت المتوقع قد يتغير حسب حركة المرور
             </Text>
-            <Text style={styles.infoText}>
-              • سيتم إشعارك عند وصول الكابتن
-            </Text>
+            <Text style={styles.infoText}>• سيتم إشعارك عند وصول الكابتن</Text>
             <Text style={styles.infoText}>
               • يمكنك تتبع الطلب في الوقت الفعلي
             </Text>
@@ -140,9 +141,7 @@ export const DshEtaScreen: React.FC = () => {
 
       {selectedOrder.status === 'in_transit' && (
         <View style={styles.trackingSection}>
-          <Text style={styles.trackingText}>
-            الطلب قيد التوصيل الآن
-          </Text>
+          <Text style={styles.trackingText}>الطلب قيد التوصيل الآن</Text>
         </View>
       )}
 
@@ -202,7 +201,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 24,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 4},
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 5,
@@ -274,4 +273,3 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
-

@@ -97,4 +97,3 @@ export class SheinRequestEntity {
   @Property({ type: 'varchar', length: 500, nullable: true })
   ops_notes?: string;
 }
-

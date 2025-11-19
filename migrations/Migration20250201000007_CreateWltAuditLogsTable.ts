@@ -31,4 +31,3 @@ export class Migration20250201000007_CreateWltAuditLogsTable extends Migration {
     this.addSql(`DROP TABLE IF EXISTS wlt_audit_logs CASCADE;`);
   }
 }
-

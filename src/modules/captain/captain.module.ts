@@ -43,4 +43,3 @@ import { WltModule } from '../wlt/wlt.module';
   ],
 })
 export class CaptainModule {}
-

@@ -58,4 +58,3 @@ export class CreatePayoutRequestDto {
   @IsEnum(PayoutChannel)
   channel!: PayoutChannel;
 }
-

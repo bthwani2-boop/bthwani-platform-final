@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {partnerService} from '../../services/partner/partnerService';
-import {Partner} from '../../types/partner';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { partnerService } from '../../services/partner/partnerService';
+import { Partner } from '../../types/partner';
 
 export const PartnerDetailsScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
-  const route = useRoute<{params: {partnerId: string}}>();
+  const route = useRoute<{ params: { partnerId: string } }>();
   const [loading, setLoading] = useState(true);
   const [partner, setPartner] = useState<Partner | null>(null);
 
@@ -57,32 +57,27 @@ export const PartnerDetailsScreen: React.FC = () => {
 
       <View style={styles.section}>
         <Text style={styles.label}>الحالة</Text>
-        <Text style={styles.value}>
-          {t(`partners.status.${partner.status}`)}
-        </Text>
+        <Text style={styles.value}>{t(`partners.status.${partner.status}`)}</Text>
       </View>
 
       <View style={styles.actions}>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() =>
-            navigation.navigate('PartnerKYC', {partnerId: partner.id})
-          }>
+          onPress={() => navigation.navigate('PartnerKYC', { partnerId: partner.id })}
+        >
           <Text style={styles.actionButtonText}>{t('partners.kyc')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() =>
-            navigation.navigate('PartnerDocuments', {partnerId: partner.id})
-          }>
+          onPress={() => navigation.navigate('PartnerDocuments', { partnerId: partner.id })}
+        >
           <Text style={styles.actionButtonText}>{t('partners.documents')}</Text>
         </TouchableOpacity>
         {partner.status === 'pending_approval' && (
           <TouchableOpacity
             style={styles.actionButton}
-            onPress={() =>
-              navigation.navigate('PartnerApprove', {partnerId: partner.id})
-            }>
+            onPress={() => navigation.navigate('PartnerApprove', { partnerId: partner.id })}
+          >
             <Text style={styles.actionButtonText}>{t('partners.approve')}</Text>
           </TouchableOpacity>
         )}
@@ -133,4 +128,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

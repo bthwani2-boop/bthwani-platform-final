@@ -5,7 +5,11 @@ import { BookingChatMessageRepository } from '../../infrastructure/repositories/
 import { EscrowEngineService } from '../services/escrow-engine.service';
 import { ArbNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
 import { LoggerService } from '@core/services/logger.service';
-import { BookingEntity, BookingStatus, EscrowStatus } from '../../infrastructure/entities/booking.entity';
+import {
+  BookingEntity,
+  BookingStatus,
+  EscrowStatus,
+} from '../../infrastructure/entities/booking.entity';
 import { ConfigService } from '@nestjs/config';
 
 @Injectable()
@@ -27,10 +31,7 @@ export class ArbScheduledJobsService {
   async processEscrowTimeout(): Promise<void> {
     this.logger.log('Starting escrow timeout job');
 
-    const timeoutMinutes = parseInt(
-      process.env.VAR_ARB_ESCROW_TIMEOUT_MINUTES || '1440',
-      10,
-    ); // Default 24 hours
+    const timeoutMinutes = parseInt(process.env.VAR_ARB_ESCROW_TIMEOUT_MINUTES || '1440', 10); // Default 24 hours
     const timeoutDate = new Date(Date.now() - timeoutMinutes * 60 * 1000);
 
     try {
@@ -206,10 +207,7 @@ export class ArbScheduledJobsService {
   async cleanupChatMessages(): Promise<void> {
     this.logger.log('Starting chat retention cleanup job');
 
-    const retentionDays = parseInt(
-      process.env.VAR_ARB_CHAT_RETENTION_DAYS || '30',
-      10,
-    ); // Default 30 days
+    const retentionDays = parseInt(process.env.VAR_ARB_CHAT_RETENTION_DAYS || '30', 10); // Default 30 days
     const cutoffDate = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000);
 
     try {
@@ -272,4 +270,3 @@ export class ArbScheduledJobsService {
     }
   }
 }
-

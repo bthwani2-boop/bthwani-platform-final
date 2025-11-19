@@ -42,29 +42,16 @@ function ErrorFallback({ error }: { error: Error | null }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center max-w-md px-4">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          {t('title')}
-        </h1>
-        <p className="text-gray-600 mb-8">
-          {t('description')}
-        </p>
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('title')}</h1>
+        <p className="text-gray-600 mb-8">{t('description')}</p>
         {error && (
           <details className="mb-8 text-left">
-            <summary className="cursor-pointer text-sm text-gray-500 mb-2">
-              {t('details')}
-            </summary>
-            <pre className="text-xs bg-gray-100 p-4 rounded overflow-auto">
-              {error.message}
-            </pre>
+            <summary className="cursor-pointer text-sm text-gray-500 mb-2">{t('details')}</summary>
+            <pre className="text-xs bg-gray-100 p-4 rounded overflow-auto">{error.message}</pre>
           </details>
         )}
-        <Button
-          onClick={() => window.location.reload()}
-        >
-          {t('reload')}
-        </Button>
+        <Button onClick={() => window.location.reload()}>{t('reload')}</Button>
       </div>
     </div>
   );
 }
-

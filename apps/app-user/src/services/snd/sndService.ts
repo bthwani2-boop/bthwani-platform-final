@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   SndRequest,
   TrackingInfo,
@@ -20,7 +20,9 @@ class SndService {
   }
 
   async cancelRequest(requestId: string): Promise<void> {
-    return apiClient.post(`${API_ENDPOINTS.SND.REQUEST_DETAILS(requestId)}/cancel`);
+    return apiClient.post(
+      `${API_ENDPOINTS.SND.REQUEST_DETAILS(requestId)}/cancel`,
+    );
   }
 
   async getTracking(requestId: string): Promise<TrackingInfo> {
@@ -29,4 +31,3 @@ class SndService {
 }
 
 export const sndService = new SndService();
-

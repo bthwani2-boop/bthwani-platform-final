@@ -21,4 +21,3 @@ export class VerifyOtpDto {
   @Matches(/^\d+$/, { message: 'OTP must contain only digits' })
   otp: string;
 }
-

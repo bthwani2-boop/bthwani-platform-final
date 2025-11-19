@@ -10,11 +10,7 @@ describe('SND Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        SndRequestCommandService,
-        SndRequestQueryService,
-        PricingEngineService,
-      ],
+      providers: [SndRequestCommandService, SndRequestQueryService, PricingEngineService],
     }).compile();
 
     requestCommandService = module.get<SndRequestCommandService>(SndRequestCommandService);
@@ -28,4 +24,3 @@ describe('SND Service', () => {
     expect(pricingEngineService).toBeDefined();
   });
 });
-

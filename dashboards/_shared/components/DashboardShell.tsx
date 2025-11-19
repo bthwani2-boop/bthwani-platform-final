@@ -46,9 +46,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   const [omniInspectorOpen, setOmniInspectorOpen] = useState(false);
   const [selectedEntity, setSelectedEntity] = useState<{ id: string; type: string } | null>(null);
   const [stepUpRequired, setStepUpRequired] = useState(false);
-  const [stepUpAction, setStepUpAction] = useState<{ action: string; reason: string } | null>(
-    null,
-  );
+  const [stepUpAction, setStepUpAction] = useState<{ action: string; reason: string } | null>(null);
   const dir = i18n.dir();
 
   useEffect(() => {
@@ -98,20 +96,63 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   };
 
   const topBars = [
-    { id: 'BAR.SYS.GATES', component: GatesBar, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev'] },
-    { id: 'BAR.SYS.SEARCH', component: SearchBar, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'] },
-    { id: 'BAR.NAV.SCOPE_SWITCH', component: ScopeSwitch, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev'] },
-    { id: 'BAR.SYS.FEATURE_FLAGS', component: FeatureFlagsBar, surfaceScope: ['admin', 'dev', 'ops'] },
-    { id: 'BAR.SYS.HELP', component: HelpBar, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'] },
+    {
+      id: 'BAR.SYS.GATES',
+      component: GatesBar,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev'],
+    },
+    {
+      id: 'BAR.SYS.SEARCH',
+      component: SearchBar,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'],
+    },
+    {
+      id: 'BAR.NAV.SCOPE_SWITCH',
+      component: ScopeSwitch,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev'],
+    },
+    {
+      id: 'BAR.SYS.FEATURE_FLAGS',
+      component: FeatureFlagsBar,
+      surfaceScope: ['admin', 'dev', 'ops'],
+    },
+    {
+      id: 'BAR.SYS.HELP',
+      component: HelpBar,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'],
+    },
   ];
 
   const contextBars = [
-    { id: 'BAR.PRIVACY', component: PrivacyBar, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'], conditional: true },
-    { id: 'BAR.TBL.TOOLBAR', component: TableToolbar, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'], conditional: true },
-    { id: 'BAR.FORM.TOOLBAR', component: FormToolbar, surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'], conditional: true },
+    {
+      id: 'BAR.PRIVACY',
+      component: PrivacyBar,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'],
+      conditional: true,
+    },
+    {
+      id: 'BAR.TBL.TOOLBAR',
+      component: TableToolbar,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'],
+      conditional: true,
+    },
+    {
+      id: 'BAR.FORM.TOOLBAR',
+      component: FormToolbar,
+      surfaceScope: ['admin', 'ops', 'support', 'security', 'dev', 'finance'],
+      conditional: true,
+    },
     { id: 'BAR.RELEASE', component: ReleaseBar, surfaceScope: ['admin', 'dev', 'ops'] },
-    { id: 'BAR.INCIDENT', component: IncidentBar, surfaceScope: ['admin', 'ops', 'support', 'security'] },
-    { id: 'BAR.RBAC_VISUALIZER', component: RbacVisualizerBar, surfaceScope: ['admin', 'security'] },
+    {
+      id: 'BAR.INCIDENT',
+      component: IncidentBar,
+      surfaceScope: ['admin', 'ops', 'support', 'security'],
+    },
+    {
+      id: 'BAR.RBAC_VISUALIZER',
+      component: RbacVisualizerBar,
+      surfaceScope: ['admin', 'security'],
+    },
     { id: 'BAR.WEB', component: WebHeadersBar, surfaceScope: ['admin', 'security', 'dev'] },
     { id: 'BAR.JOBS_QUEUE', component: JobsQueueBar, surfaceScope: ['admin', 'ops', 'dev'] },
   ];
@@ -140,7 +181,12 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
           })}
         </div>
         <div className="flex items-center gap-2">
-          <SavedViews currentRole={role} currentScope={scope} onLoadView={() => {}} onSaveView={async () => {}} />
+          <SavedViews
+            currentRole={role}
+            currentScope={scope}
+            onLoadView={() => {}}
+            onSaveView={async () => {}}
+          />
           <TabsWarehouse onTabRestore={() => {}} />
         </div>
       </div>
@@ -196,10 +242,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
       )}
 
       {/* Command Palette */}
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-      />
+      <CommandPalette isOpen={commandPaletteOpen} onClose={() => setCommandPaletteOpen(false)} />
 
       {/* Omni Inspector */}
       {omniInspectorOpen && selectedEntity && (
@@ -215,4 +258,3 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
     </div>
   );
 };
-

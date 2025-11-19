@@ -43,4 +43,3 @@ export interface Transaction {
   reference: string;
   metadata?: Record<string, unknown>;
 }
-

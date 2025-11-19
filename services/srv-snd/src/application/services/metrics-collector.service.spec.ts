@@ -1,9 +1,9 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {SndMetricsCollectorService} from './metrics-collector.service';
-import {SndRequestRepository} from '../repositories/request.repository';
-import {SndAuditLogRepository} from '../repositories/snd-audit-log.repository';
-import {LoggerService} from '@core/services/logger.service';
-import {SndRequestStatus, SndRequestType} from '../entities/request.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { SndMetricsCollectorService } from './metrics-collector.service';
+import { SndRequestRepository } from '../repositories/request.repository';
+import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
+import { LoggerService } from '@core/services/logger.service';
+import { SndRequestStatus, SndRequestType } from '../entities/request.entity';
 
 describe('SndMetricsCollectorService', () => {
   let service: SndMetricsCollectorService;
@@ -64,10 +64,7 @@ describe('SndMetricsCollectorService', () => {
         status: SndRequestStatus.CANCELLED,
       };
 
-      requestRepository.findByStatus.mockResolvedValue([
-        completedRequest,
-        cancelledRequest,
-      ] as any);
+      requestRepository.findByStatus.mockResolvedValue([completedRequest, cancelledRequest] as any);
       requestRepository.countByType.mockResolvedValue(2);
       requestRepository.countByStatus.mockResolvedValue(1);
       auditLogRepository.findByAction.mockResolvedValue([]);
@@ -81,8 +78,8 @@ describe('SndMetricsCollectorService', () => {
 
     it('should calculate average resolution time', async () => {
       const requests = [
-        {id: 'r1', status: SndRequestStatus.COMPLETED, resolution_time_minutes: 30},
-        {id: 'r2', status: SndRequestStatus.COMPLETED, resolution_time_minutes: 60},
+        { id: 'r1', status: SndRequestStatus.COMPLETED, resolution_time_minutes: 30 },
+        { id: 'r2', status: SndRequestStatus.COMPLETED, resolution_time_minutes: 60 },
       ];
 
       requestRepository.findByStatus.mockResolvedValue(requests as any);
@@ -97,8 +94,8 @@ describe('SndMetricsCollectorService', () => {
 
     it('should calculate SLA compliance rate', async () => {
       const requests = [
-        {id: 'r1', status: SndRequestStatus.COMPLETED},
-        {id: 'r2', status: SndRequestStatus.PENDING},
+        { id: 'r1', status: SndRequestStatus.COMPLETED },
+        { id: 'r2', status: SndRequestStatus.PENDING },
       ];
 
       requestRepository.findByStatus.mockResolvedValue(requests as any);
@@ -112,4 +109,3 @@ describe('SndMetricsCollectorService', () => {
     });
   });
 });
-

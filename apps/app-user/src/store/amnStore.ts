@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   AmnQuote,
   AmnTrip,
@@ -9,7 +9,7 @@ import {
   RateTripRequest,
   TrackingInfo,
 } from '../types/amn';
-import {amnService} from '../services/amn/amnService';
+import { amnService } from '../services/amn/amnService';
 
 interface AmnState {
   // Quotes
@@ -86,7 +86,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
 
   // Quotes
   createQuote: async (request: CreateQuoteRequest) => {
-    set({quotesLoading: true, quotesError: null});
+    set({ quotesLoading: true, quotesError: null });
     try {
       const quote = await amnService.createQuote(request);
       set({
@@ -105,12 +105,12 @@ export const useAmnStore = create<AmnState>((set, get) => ({
   },
 
   clearQuote: () => {
-    set({selectedQuote: null});
+    set({ selectedQuote: null });
   },
 
   // Trips
   fetchTrips: async () => {
-    set({tripsLoading: true, tripsError: null});
+    set({ tripsLoading: true, tripsError: null });
     try {
       const trips = await amnService.getTrips();
       set({
@@ -126,7 +126,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
   },
 
   fetchTripDetails: async (tripId: string) => {
-    set({tripsLoading: true, tripsError: null});
+    set({ tripsLoading: true, tripsError: null });
     try {
       const trip = await amnService.getTripDetails(tripId);
       set({
@@ -142,7 +142,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
   },
 
   createTrip: async (request: CreateTripRequest) => {
-    set({tripsLoading: true, tripsError: null});
+    set({ tripsLoading: true, tripsError: null });
     try {
       const trip = await amnService.createTrip(request);
       set({
@@ -161,11 +161,11 @@ export const useAmnStore = create<AmnState>((set, get) => ({
   },
 
   cancelTrip: async (tripId: string) => {
-    set({tripsLoading: true, tripsError: null});
+    set({ tripsLoading: true, tripsError: null });
     try {
       await amnService.cancelTrip(tripId);
       await get().fetchTripDetails(tripId);
-      set({tripsLoading: false});
+      set({ tripsLoading: false });
     } catch (error: any) {
       set({
         tripsLoading: false,
@@ -196,7 +196,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
 
   // Rides
   fetchRides: async () => {
-    set({ridesLoading: true});
+    set({ ridesLoading: true });
     try {
       const rides = await amnService.getRides();
       set({
@@ -204,7 +204,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
         ridesLoading: false,
       });
     } catch (error: any) {
-      set({ridesLoading: false});
+      set({ ridesLoading: false });
       console.error('Rides error:', error);
     }
   },
@@ -213,7 +213,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
   fetchTracking: async (tripId: string) => {
     try {
       const tracking = await amnService.getTracking(tripId);
-      set({trackingInfo: tracking});
+      set({ trackingInfo: tracking });
     } catch (error: any) {
       console.error('Tracking error:', error);
     }
@@ -231,12 +231,12 @@ export const useAmnStore = create<AmnState>((set, get) => ({
 
   stopTracking: () => {
     // Stop polling
-    set({trackingInfo: null});
+    set({ trackingInfo: null });
   },
 
   // Places
   searchPlaces: async (query: string) => {
-    set({placesLoading: true});
+    set({ placesLoading: true });
     try {
       const places = await amnService.searchPlaces(query);
       set({
@@ -245,7 +245,7 @@ export const useAmnStore = create<AmnState>((set, get) => ({
       });
       return places;
     } catch (error: any) {
-      set({placesLoading: false});
+      set({ placesLoading: false });
       console.error('Places search error:', error);
       throw error;
     }
@@ -253,15 +253,14 @@ export const useAmnStore = create<AmnState>((set, get) => ({
 
   // Utils
   setSelectedQuote: (quote: AmnQuote | null) => {
-    set({selectedQuote: quote});
+    set({ selectedQuote: quote });
   },
 
   setSelectedTrip: (trip: AmnTrip | null) => {
-    set({selectedTrip: trip});
+    set({ selectedTrip: trip });
   },
 
   clearError: () => {
-    set({quotesError: null, tripsError: null});
+    set({ quotesError: null, tripsError: null });
   },
 }));
-

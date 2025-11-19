@@ -68,7 +68,11 @@ export class SndCompletionService {
 
     const updated = await this.requestRepository.update(request);
 
-    await this.notificationAdapter.notifyStatusChange(request, oldStatus, SndRequestStatus.COMPLETED);
+    await this.notificationAdapter.notifyStatusChange(
+      request,
+      oldStatus,
+      SndRequestStatus.COMPLETED,
+    );
 
     await this.auditLogger.log({
       entityType: 'request',
@@ -128,7 +132,11 @@ export class SndCompletionService {
 
     const updated = await this.requestRepository.update(request);
 
-    await this.notificationAdapter.notifyStatusChange(request, oldStatus, SndRequestStatus.COMPLETED);
+    await this.notificationAdapter.notifyStatusChange(
+      request,
+      oldStatus,
+      SndRequestStatus.COMPLETED,
+    );
 
     await this.auditLogger.log({
       entityType: 'request',
@@ -142,4 +150,3 @@ export class SndCompletionService {
     return updated;
   }
 }
-

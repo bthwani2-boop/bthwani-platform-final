@@ -117,11 +117,7 @@ export class AmnNotificationAdapter {
     }
   }
 
-  async sendOfferNotification(
-    captainId: string,
-    tripId: string,
-    fareYer: number,
-  ): Promise<void> {
+  async sendOfferNotification(captainId: string, tripId: string, fareYer: number): Promise<void> {
     try {
       await this.sendPushNotification(captainId, {
         type: 'amn_offer_available',
@@ -170,15 +166,11 @@ export class AmnNotificationAdapter {
       });
 
       if (!response.ok) {
-        this.logger.error(
-          'Failed to send push notification',
-          undefined,
-          {
-            userId,
-            status: response.status,
-            statusText: response.statusText,
-          },
-        );
+        this.logger.error('Failed to send push notification', undefined, {
+          userId,
+          status: response.status,
+          statusText: response.statusText,
+        });
       }
     } catch (error) {
       this.logger.error(
@@ -208,7 +200,10 @@ export class AmnNotificationAdapter {
     // For now, return empty array - will be configured per city
     const adminIdsEnv = process.env.VAR_AMN_OPS_ADMIN_IDS || '';
     if (adminIdsEnv) {
-      return adminIdsEnv.split(',').map((id) => id.trim()).filter(Boolean);
+      return adminIdsEnv
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean);
     }
     return [];
   }
@@ -216,10 +211,11 @@ export class AmnNotificationAdapter {
   private getEmergencyContacts(cityCode?: string): Array<{ type: string; value: string }> {
     // TODO: Get from VAR_AMN_SOS_EMERGENCY_CONTACTS_{CITY} runtime variable
     // Format: JSON array of {type: "phone"|"whatsapp"|"email", value: "..."}
-    const contactsEnv = process.env[`VAR_AMN_SOS_EMERGENCY_CONTACTS_${cityCode?.toUpperCase()}`] ||
+    const contactsEnv =
+      process.env[`VAR_AMN_SOS_EMERGENCY_CONTACTS_${cityCode?.toUpperCase()}`] ||
       process.env.VAR_AMN_SOS_EMERGENCY_CONTACTS_DEFAULT ||
       '[]';
-    
+
     try {
       return JSON.parse(contactsEnv);
     } catch {
@@ -227,4 +223,3 @@ export class AmnNotificationAdapter {
     }
   }
 }
-

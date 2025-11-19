@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   Wallet,
   WalletTransaction,
@@ -8,7 +8,7 @@ import {
   CreatePaymentIntentRequest,
   ConfirmPaymentIntentRequest,
 } from '../types/wlt';
-import {wltService} from '../services/wlt/wltService';
+import { wltService } from '../services/wlt/wltService';
 
 interface WltState {
   // Wallet
@@ -45,9 +45,14 @@ interface WltState {
   setDefaultPaymentMethod: (methodId: string) => Promise<void>;
 
   // Payment Intents
-  createPaymentIntent: (request: CreatePaymentIntentRequest) => Promise<PaymentIntent>;
+  createPaymentIntent: (
+    request: CreatePaymentIntentRequest,
+  ) => Promise<PaymentIntent>;
   fetchPaymentIntent: (intentId: string) => Promise<void>;
-  confirmPaymentIntent: (intentId: string, request: ConfirmPaymentIntentRequest) => Promise<PaymentIntent>;
+  confirmPaymentIntent: (
+    intentId: string,
+    request: ConfirmPaymentIntentRequest,
+  ) => Promise<PaymentIntent>;
   pollPaymentStatus: (intentId: string) => Promise<PaymentIntentStatus>;
 
   // Utils
@@ -74,7 +79,7 @@ export const useWltStore = create<WltState>((set, get) => ({
 
   // Wallet
   fetchWallet: async () => {
-    set({walletLoading: true, walletError: null});
+    set({ walletLoading: true, walletError: null });
     try {
       const wallet = await wltService.getWallet();
       set({
@@ -96,7 +101,7 @@ export const useWltStore = create<WltState>((set, get) => ({
       const wallet = get().wallet;
       if (wallet) {
         set({
-          wallet: {...wallet, balance, availableBalance: balance},
+          wallet: { ...wallet, balance, availableBalance: balance },
         });
       }
       return balance;
@@ -108,11 +113,12 @@ export const useWltStore = create<WltState>((set, get) => ({
 
   // Transactions
   fetchTransactions: async (page = 1, limit = 20) => {
-    set({transactionsLoading: true, transactionsError: null});
+    set({ transactionsLoading: true, transactionsError: null });
     try {
       const transactions = await wltService.getTransactions(page, limit);
       set({
-        transactions: page === 1 ? transactions : [...get().transactions, ...transactions],
+        transactions:
+          page === 1 ? transactions : [...get().transactions, ...transactions],
         transactionsLoading: false,
       });
     } catch (error: any) {
@@ -125,7 +131,7 @@ export const useWltStore = create<WltState>((set, get) => ({
 
   // Payment Methods
   fetchPaymentMethods: async () => {
-    set({paymentMethodsLoading: true});
+    set({ paymentMethodsLoading: true });
     try {
       const methods = await wltService.getPaymentMethods();
       set({
@@ -133,7 +139,7 @@ export const useWltStore = create<WltState>((set, get) => ({
         paymentMethodsLoading: false,
       });
     } catch (error: any) {
-      set({paymentMethodsLoading: false});
+      set({ paymentMethodsLoading: false });
       console.error('Payment methods error:', error);
     }
   },
@@ -180,7 +186,7 @@ export const useWltStore = create<WltState>((set, get) => ({
 
   // Payment Intents
   createPaymentIntent: async (request: CreatePaymentIntentRequest) => {
-    set({paymentIntentsLoading: true, paymentIntentsError: null});
+    set({ paymentIntentsLoading: true, paymentIntentsError: null });
     try {
       const intent = await wltService.createPaymentIntent(request);
       set({
@@ -199,7 +205,7 @@ export const useWltStore = create<WltState>((set, get) => ({
   },
 
   fetchPaymentIntent: async (intentId: string) => {
-    set({paymentIntentsLoading: true, paymentIntentsError: null});
+    set({ paymentIntentsLoading: true, paymentIntentsError: null });
     try {
       const intent = await wltService.getPaymentIntent(intentId);
       set({
@@ -218,7 +224,7 @@ export const useWltStore = create<WltState>((set, get) => ({
     intentId: string,
     request: ConfirmPaymentIntentRequest,
   ) => {
-    set({paymentIntentsLoading: true, paymentIntentsError: null});
+    set({ paymentIntentsLoading: true, paymentIntentsError: null });
     try {
       const intent = await wltService.confirmPaymentIntent(intentId, request);
       set({
@@ -263,4 +269,3 @@ export const useWltStore = create<WltState>((set, get) => ({
     });
   },
 }));
-

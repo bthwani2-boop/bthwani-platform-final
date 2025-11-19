@@ -61,4 +61,3 @@ export class PaymentIntentCreateDto {
   @IsObject()
   metadata?: Record<string, unknown>;
 }
-

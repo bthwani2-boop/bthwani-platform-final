@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   Alert,
   Share,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const DshReceiptScreen: React.FC = () => {
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {selectedOrder, fetchOrderDetails, ordersLoading, ordersError} =
+  const { orderId } = route.params as { orderId: string };
+  const { selectedOrder, fetchOrderDetails, ordersLoading, ordersError } =
     useDshStore();
   const [receipt, setReceipt] = useState<any>(null);
 
@@ -34,7 +34,8 @@ export const DshReceiptScreen: React.FC = () => {
     }
 
     try {
-      const receiptText = `فاتورة طلب #${selectedOrder.orderNumber}\n` +
+      const receiptText =
+        `فاتورة طلب #${selectedOrder.orderNumber}\n` +
         `المتجر: ${selectedOrder.partnerNameAr}\n` +
         `المجموع: ${selectedOrder.total.toFixed(2)} ${selectedOrder.currency}\n` +
         `التاريخ: ${new Date(selectedOrder.createdAt).toLocaleDateString('ar-YE')}`;
@@ -64,7 +65,12 @@ export const DshReceiptScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+    return (
+      <ErrorView
+        message={ordersError}
+        onRetry={() => fetchOrderDetails(orderId)}
+      />
+    );
   }
 
   if (!selectedOrder) {
@@ -113,7 +119,8 @@ export const DshReceiptScreen: React.FC = () => {
               <View style={styles.itemInfo}>
                 <Text style={styles.itemName}>{item.productNameAr}</Text>
                 <Text style={styles.itemQuantity}>
-                  {item.quantity} × {item.unitPrice.toFixed(2)} {selectedOrder.currency}
+                  {item.quantity} × {item.unitPrice.toFixed(2)}{' '}
+                  {selectedOrder.currency}
                 </Text>
               </View>
               <Text style={styles.itemTotal}>
@@ -151,7 +158,9 @@ export const DshReceiptScreen: React.FC = () => {
             <Text style={styles.addressText}>
               {selectedOrder.deliveryAddress.address}
             </Text>
-            <Text style={styles.cityText}>{selectedOrder.deliveryAddress.city}</Text>
+            <Text style={styles.cityText}>
+              {selectedOrder.deliveryAddress.city}
+            </Text>
           </View>
         )}
 
@@ -180,7 +189,7 @@ const styles = StyleSheet.create({
     padding: 24,
     borderRadius: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -330,4 +339,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

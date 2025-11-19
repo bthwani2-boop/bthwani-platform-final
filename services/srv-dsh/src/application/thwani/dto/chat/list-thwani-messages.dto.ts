@@ -16,4 +16,3 @@ export class ListThwaniMessagesDto {
   @Type(() => Number)
   limit?: number = 50;
 }
-

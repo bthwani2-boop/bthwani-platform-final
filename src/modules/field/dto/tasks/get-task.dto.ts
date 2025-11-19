@@ -13,4 +13,3 @@ export class GetTaskDto {
   })
   task_id: string;
 }
-

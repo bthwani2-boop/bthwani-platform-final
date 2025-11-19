@@ -84,27 +84,18 @@ export class PricingService {
 
   private calculateDeliveryFee(deliveryAddress?: PricingRequest['deliveryAddress']): number {
     // قراءة المتغيرات runtime مع قيم افتراضية آمنة
-    const baseFee =
-      parseInt(process.env.VAR_DSH_DELIV_BASE_FEE_YER || '500', 10) || 500; // YER
+    const baseFee = parseInt(process.env.VAR_DSH_DELIV_BASE_FEE_YER || '500', 10) || 500; // YER
 
-    const band1MaxKm =
-      parseFloat(process.env.VAR_DSH_DELIV_BAND1_MAX_KM || '3') || 3;
-    const band2MaxKm =
-      parseFloat(process.env.VAR_DSH_DELIV_BAND2_MAX_KM || '7') || 7;
-    const band3MaxKm =
-      parseFloat(process.env.VAR_DSH_DELIV_BAND3_MAX_KM || '15') || 15;
+    const band1MaxKm = parseFloat(process.env.VAR_DSH_DELIV_BAND1_MAX_KM || '3') || 3;
+    const band2MaxKm = parseFloat(process.env.VAR_DSH_DELIV_BAND2_MAX_KM || '7') || 7;
+    const band3MaxKm = parseFloat(process.env.VAR_DSH_DELIV_BAND3_MAX_KM || '15') || 15;
 
-    const perKmBand1 =
-      parseInt(process.env.VAR_DSH_DELIV_PER_KM_BAND1_YER || '150', 10) || 150;
-    const perKmBand2 =
-      parseInt(process.env.VAR_DSH_DELIV_PER_KM_BAND2_YER || '200', 10) || 200;
-    const perKmBand3 =
-      parseInt(process.env.VAR_DSH_DELIV_PER_KM_BAND3_YER || '250', 10) || 250;
+    const perKmBand1 = parseInt(process.env.VAR_DSH_DELIV_PER_KM_BAND1_YER || '150', 10) || 150;
+    const perKmBand2 = parseInt(process.env.VAR_DSH_DELIV_PER_KM_BAND2_YER || '200', 10) || 200;
+    const perKmBand3 = parseInt(process.env.VAR_DSH_DELIV_PER_KM_BAND3_YER || '250', 10) || 250;
 
-    const minFee =
-      parseInt(process.env.VAR_DSH_DELIV_MIN_FEE_YER || '0', 10) || 0;
-    const maxFee =
-      parseInt(process.env.VAR_DSH_DELIV_MAX_FEE_YER || '0', 10) || 0;
+    const minFee = parseInt(process.env.VAR_DSH_DELIV_MIN_FEE_YER || '0', 10) || 0;
+    const maxFee = parseInt(process.env.VAR_DSH_DELIV_MAX_FEE_YER || '0', 10) || 0;
 
     // TODO: في المستقبل يجب حساب المسافة الفعلية من المتجر إلى العميل باستخدام الـRouting Engine.
     // في الإصدار الحالي، إن لم تُوفر مسافة حقيقية، نفترض مسافة ضمن Band1 كتقريب آمن.

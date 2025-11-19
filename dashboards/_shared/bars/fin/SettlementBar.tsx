@@ -60,4 +60,3 @@ export const SettlementBar: React.FC<SettlementBarProps> = ({
     </div>
   );
 };
-

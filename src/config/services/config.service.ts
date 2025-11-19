@@ -76,10 +76,7 @@ export class ConfigService implements OnModuleInit {
    * Check if configuration key exists
    */
   has(key: string): boolean {
-    return (
-      this.runtimeConfigCache.has(key) ||
-      this.nestConfigService.get(key) !== undefined
-    );
+    return this.runtimeConfigCache.has(key) || this.nestConfigService.get(key) !== undefined;
   }
 
   /**
@@ -218,4 +215,3 @@ export class ConfigService implements OnModuleInit {
     return this.cacheInitialized;
   }
 }
-

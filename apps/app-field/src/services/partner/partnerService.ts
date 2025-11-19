@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   Partner,
   PartnerIntakeRequest,
@@ -9,17 +9,13 @@ import {
   Document,
   Store,
 } from '../../types/partner';
-import {PaginatedResponse} from '../../types';
+import { PaginatedResponse } from '../../types';
 
 class PartnerService {
   // Partners
-  async getPartners(
-    status?: string,
-    page = 1,
-    limit = 20,
-  ): Promise<PaginatedResponse<Partner>> {
+  async getPartners(status?: string, page = 1, limit = 20): Promise<PaginatedResponse<Partner>> {
     return apiClient.get(API_ENDPOINTS.PARTNER.LIST, {
-      params: {status, page, limit},
+      params: { status, page, limit },
     });
   }
 
@@ -27,9 +23,7 @@ class PartnerService {
     return apiClient.get(API_ENDPOINTS.PARTNER.DETAILS(partnerId));
   }
 
-  async createPartnerIntake(
-    request: PartnerIntakeRequest,
-  ): Promise<Partner> {
+  async createPartnerIntake(request: PartnerIntakeRequest): Promise<Partner> {
     return apiClient.post(API_ENDPOINTS.PARTNER.INTAKE, request);
   }
 
@@ -37,10 +31,7 @@ class PartnerService {
     return apiClient.post(API_ENDPOINTS.PARTNER.CREATE, request);
   }
 
-  async updatePartner(
-    partnerId: string,
-    data: Partial<Partner>,
-  ): Promise<Partner> {
+  async updatePartner(partnerId: string, data: Partial<Partner>): Promise<Partner> {
     return apiClient.patch(API_ENDPOINTS.PARTNER.UPDATE(partnerId), data);
   }
 
@@ -58,10 +49,7 @@ class PartnerService {
     return apiClient.get(API_ENDPOINTS.PARTNER.DOCUMENTS(partnerId));
   }
 
-  async uploadDocument(
-    partnerId: string,
-    request: DocumentUploadRequest,
-  ): Promise<Document> {
+  async uploadDocument(partnerId: string, request: DocumentUploadRequest): Promise<Document> {
     const formData = new FormData();
     formData.append('type', request.type);
     formData.append('name', request.name);
@@ -75,33 +63,22 @@ class PartnerService {
   }
 
   // Store
-  async createStore(
-    partnerId: string,
-    request: StoreCreateRequest,
-  ): Promise<Store> {
+  async createStore(partnerId: string, request: StoreCreateRequest): Promise<Store> {
     return apiClient.post(API_ENDPOINTS.PARTNER.STORE_CREATE(partnerId), request);
   }
 
-  async updateStore(
-    partnerId: string,
-    storeId: string,
-    data: Partial<Store>,
-  ): Promise<Store> {
-    return apiClient.patch(
-      API_ENDPOINTS.PARTNER.STORE_UPDATE(partnerId, storeId),
-      data,
-    );
+  async updateStore(partnerId: string, storeId: string, data: Partial<Store>): Promise<Store> {
+    return apiClient.patch(API_ENDPOINTS.PARTNER.STORE_UPDATE(partnerId, storeId), data);
   }
 
   // Approval
   async approvePartner(partnerId: string, notes?: string): Promise<void> {
-    return apiClient.post(API_ENDPOINTS.PARTNER.APPROVE(partnerId), {notes});
+    return apiClient.post(API_ENDPOINTS.PARTNER.APPROVE(partnerId), { notes });
   }
 
   async rejectPartner(partnerId: string, reason: string): Promise<void> {
-    return apiClient.post(API_ENDPOINTS.PARTNER.REJECT(partnerId), {reason});
+    return apiClient.post(API_ENDPOINTS.PARTNER.REJECT(partnerId), { reason });
   }
 }
 
 export const partnerService = new PartnerService();
-

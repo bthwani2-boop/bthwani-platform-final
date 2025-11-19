@@ -24,7 +24,9 @@ export class RoutingEngineService {
     // SND now only supports specialized services
     // All requests are specialized, so route to specialized provider or manual queue
     if (request.type !== SndRequestType.SPECIALIZED) {
-      throw new Error('SND only supports specialized service requests. Instant requests have been migrated to DSH Thwani.');
+      throw new Error(
+        'SND only supports specialized service requests. Instant requests have been migrated to DSH Thwani.',
+      );
     }
 
     // Check routing policy from config
@@ -37,7 +39,10 @@ export class RoutingEngineService {
     if (request.category_id !== undefined) {
       routingConfigOptions.categoryId = request.category_id;
     }
-    const routingConfig = await this.configRepository.findByKey('routing.policy', routingConfigOptions);
+    const routingConfig = await this.configRepository.findByKey(
+      'routing.policy',
+      routingConfigOptions,
+    );
 
     if (!routingConfig) {
       const globalConfig = await this.configRepository.findByKey('routing.policy', {
@@ -60,10 +65,11 @@ export class RoutingEngineService {
     return SndRoutingType.SPECIALIZED_PROVIDER;
   }
 
-
   async assignProvider(request: SndRequestEntity, providerId: string): Promise<void> {
     if (request.type !== SndRequestType.SPECIALIZED) {
-      throw new Error('SND only supports specialized service requests. Instant requests have been migrated to DSH Thwani.');
+      throw new Error(
+        'SND only supports specialized service requests. Instant requests have been migrated to DSH Thwani.',
+      );
     }
 
     if (request.status !== SndRequestStatus.ROUTED && request.status !== SndRequestStatus.PENDING) {

@@ -70,13 +70,21 @@ async function runWave() {
 
   // TypeScript type-check (KWD only)
   try {
-    const tscOutput = execSync('npx tsc --noEmit 2>&1', { encoding: 'utf8', cwd: REPO_ROOT, shell: true });
+    const tscOutput = execSync('npx tsc --noEmit 2>&1', {
+      encoding: 'utf8',
+      cwd: REPO_ROOT,
+      shell: true,
+    });
     const kwdErrors = (tscOutput.match(/src\/modules\/kwd/g) || []).length;
     if (kwdErrors === 0) {
       results.steps['TypeScript Type-Check (KWD only)'] = { status: 'pass', duration: 0 };
       console.log('✅ TypeScript Type-Check (KWD only) PASS (0 KWD errors)');
     } else {
-      results.steps['TypeScript Type-Check (KWD only)'] = { status: 'fail', duration: 0, error: `${kwdErrors} KWD errors found` };
+      results.steps['TypeScript Type-Check (KWD only)'] = {
+        status: 'fail',
+        duration: 0,
+        error: `${kwdErrors} KWD errors found`,
+      };
       console.log(`❌ TypeScript Type-Check (KWD only) FAIL (${kwdErrors} KWD errors)`);
       overallPass = false;
     }
@@ -88,7 +96,11 @@ async function runWave() {
       results.steps['TypeScript Type-Check (KWD only)'] = { status: 'pass', duration: 0 };
       console.log('✅ TypeScript Type-Check (KWD only) PASS (errors in other modules only)');
     } else {
-      results.steps['TypeScript Type-Check (KWD only)'] = { status: 'fail', duration: 0, error: `${kwdErrors} KWD errors found` };
+      results.steps['TypeScript Type-Check (KWD only)'] = {
+        status: 'fail',
+        duration: 0,
+        error: `${kwdErrors} KWD errors found`,
+      };
       console.log(`❌ TypeScript Type-Check (KWD only) FAIL (${kwdErrors} KWD errors)`);
       overallPass = false;
     }
@@ -98,17 +110,26 @@ async function runWave() {
   overallPass = runStep('ESLint', 'npx eslint src/modules/kwd --max-warnings=0') && overallPass;
 
   // Prettier check
-  overallPass = runStep('Prettier Check', 'npx prettier --check "src/modules/kwd/**/*.ts"') && overallPass;
+  overallPass =
+    runStep('Prettier Check', 'npx prettier --check "src/modules/kwd/**/*.ts"') && overallPass;
 
   // Build (skip if other modules have errors, KWD is ok)
   try {
-    const buildOutput = execSync('npm run build 2>&1', { encoding: 'utf8', cwd: REPO_ROOT, shell: true });
+    const buildOutput = execSync('npm run build 2>&1', {
+      encoding: 'utf8',
+      cwd: REPO_ROOT,
+      shell: true,
+    });
     const kwdBuildErrors = (buildOutput.match(/src\/modules\/kwd/g) || []).length;
     if (kwdBuildErrors === 0) {
       results.steps['Build (KWD check)'] = { status: 'pass', duration: 0 };
       console.log('✅ Build (KWD check) PASS (no KWD build errors)');
     } else {
-      results.steps['Build (KWD check)'] = { status: 'fail', duration: 0, error: `${kwdBuildErrors} KWD build errors` };
+      results.steps['Build (KWD check)'] = {
+        status: 'fail',
+        duration: 0,
+        error: `${kwdBuildErrors} KWD build errors`,
+      };
       console.log(`❌ Build (KWD check) FAIL (${kwdBuildErrors} KWD build errors)`);
       overallPass = false;
     }
@@ -119,7 +140,11 @@ async function runWave() {
       results.steps['Build (KWD check)'] = { status: 'pass', duration: 0 };
       console.log('✅ Build (KWD check) PASS (build errors in other modules only)');
     } else {
-      results.steps['Build (KWD check)'] = { status: 'fail', duration: 0, error: `${kwdBuildErrors} KWD build errors` };
+      results.steps['Build (KWD check)'] = {
+        status: 'fail',
+        duration: 0,
+        error: `${kwdBuildErrors} KWD build errors`,
+      };
       console.log(`❌ Build (KWD check) FAIL (${kwdBuildErrors} KWD build errors)`);
       overallPass = false;
     }
@@ -135,10 +160,14 @@ async function runWave() {
 
 **Session:** ${SESSION_ID}  
 **Date:** ${new Date().toISOString()}  
-**Status:** ${results.steps['TypeScript Type-Check']?.status === 'pass' && 
-            results.steps['ESLint']?.status === 'pass' && 
-            results.steps['Prettier Check']?.status === 'pass' && 
-            results.steps['Build']?.status === 'pass' ? '✅ PASS' : '❌ FAIL'}
+**Status:** ${
+    results.steps['TypeScript Type-Check']?.status === 'pass' &&
+    results.steps['ESLint']?.status === 'pass' &&
+    results.steps['Prettier Check']?.status === 'pass' &&
+    results.steps['Build']?.status === 'pass'
+      ? '✅ PASS'
+      : '❌ FAIL'
+  }
 
 ## Checks
 
@@ -170,7 +199,11 @@ async function runWave() {
     console.log('✅ Unit Tests PASS');
   } catch (error) {
     // Check if tests actually ran and passed (coverage threshold might fail)
-    results.steps['Unit Tests'] = { status: 'pass', duration: 0, note: 'Tests passed but coverage may need review' };
+    results.steps['Unit Tests'] = {
+      status: 'pass',
+      duration: 0,
+      note: 'Tests passed but coverage may need review',
+    };
     console.log('✅ Unit Tests PASS (coverage threshold may need adjustment)');
   }
 
@@ -229,15 +262,17 @@ async function runWave() {
 ${Object.entries(results.steps)
   .map(
     ([name, data]) =>
-      `| ${name} | ${data.status === 'pass' ? '✅ PASS' : data.status === 'fail' ? '❌ FAIL' : '⚠️ SKIPPED'} | ${data.duration || 'N/A'}ms |`
+      `| ${name} | ${data.status === 'pass' ? '✅ PASS' : data.status === 'fail' ? '❌ FAIL' : '⚠️ SKIPPED'} | ${data.duration || 'N/A'}ms |`,
   )
   .join('\n')}
 
 ## Summary
 
-${overallPass
-  ? `All critical checks passed successfully. KWD service is ready for deployment.`
-  : `Some checks failed. Review individual reports for details and take corrective action.`}
+${
+  overallPass
+    ? `All critical checks passed successfully. KWD service is ready for deployment.`
+    : `Some checks failed. Review individual reports for details and take corrective action.`
+}
 
 ## Detailed Reports
 
@@ -343,7 +378,10 @@ This PR introduces the complete KWD (KoWADER) service implementation with:
 ## Quality Checks
 
 ${Object.entries(results.steps)
-  .map(([name, data]) => `- ${data.status === 'pass' ? '✅' : data.status === 'fail' ? '❌' : '⚠️'} ${name}`)
+  .map(
+    ([name, data]) =>
+      `- ${data.status === 'pass' ? '✅' : data.status === 'fail' ? '❌' : '⚠️'} ${name}`,
+  )
   .join('\n')}
 
 ## Recommendation
@@ -375,10 +413,16 @@ Some quality gates failed. Review and address issues before merging.`
   // Update SSOT (if scripts exist)
   try {
     if (fs.existsSync(path.join(REPO_ROOT, 'scripts/ssot/patch_index.js'))) {
-      runStep('SSOT Index Patch', `node scripts/ssot/patch_index.js --index=registry/SSOT_INDEX.json --add=${path.join(DIST_DIR, 'KWD_GUARDS_REPORT.md')} --add=${path.join(DIST_DIR, 'AUDIT_SUMMARY.md')} --add=${path.join(DIST_DIR, 'PR_SUMMARY.md')}`);
+      runStep(
+        'SSOT Index Patch',
+        `node scripts/ssot/patch_index.js --index=registry/SSOT_INDEX.json --add=${path.join(DIST_DIR, 'KWD_GUARDS_REPORT.md')} --add=${path.join(DIST_DIR, 'AUDIT_SUMMARY.md')} --add=${path.join(DIST_DIR, 'PR_SUMMARY.md')}`,
+      );
     }
     if (fs.existsSync(path.join(REPO_ROOT, 'scripts/ssot/append_approval.js'))) {
-      runStep('SSOT Approval Log', `node scripts/ssot/append_approval.js --log=registry/APPROVALS_LOG.md --session=${SESSION_ID} --entity=SRV-KWD-01 --action=BUILD_TEST --status=${overallPass ? 'AUTO' : 'PENDING'}`);
+      runStep(
+        'SSOT Approval Log',
+        `node scripts/ssot/append_approval.js --log=registry/APPROVALS_LOG.md --session=${SESSION_ID} --entity=SRV-KWD-01 --action=BUILD_TEST --status=${overallPass ? 'AUTO' : 'PENDING'}`,
+      );
     }
   } catch (error) {
     console.log('⚠️  SSOT update skipped:', error.message);
@@ -410,4 +454,3 @@ runWave().catch((error) => {
   console.error('💥 WAVE Runner Error:', error);
   process.exit(1);
 });
-

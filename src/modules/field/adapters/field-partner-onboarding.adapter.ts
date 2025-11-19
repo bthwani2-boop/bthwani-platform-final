@@ -66,9 +66,13 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Create lead failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Create lead failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -96,10 +100,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Update lead failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Update lead failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -131,10 +139,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Submit identity failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Submit identity failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -170,10 +182,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Submit site survey failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Submit site survey failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -204,10 +220,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Submit KYC docs failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Submit KYC docs failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -239,10 +259,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Submit consent failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Submit consent failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -278,10 +302,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Submit readiness failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Submit readiness failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -289,10 +317,11 @@ export class FieldPartnerOnboardingAdapter {
   async listPartners(agentId: string, options: ListPartnersOptions): Promise<unknown> {
     try {
       // Use pending endpoint if status is 'pending', otherwise use general list
-      const endpoint = options.status === 'pending'
-        ? `${this.dshServiceBaseUrl}/api/dls/partners/pending`
-        : `${this.dshServiceBaseUrl}/api/dls/partners`;
-      
+      const endpoint =
+        options.status === 'pending'
+          ? `${this.dshServiceBaseUrl}/api/dls/partners/pending`
+          : `${this.dshServiceBaseUrl}/api/dls/partners`;
+
       const response = await firstValueFrom(
         this.httpService.get(endpoint, {
           params: {
@@ -305,9 +334,13 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: List partners failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: List partners failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -315,19 +348,20 @@ export class FieldPartnerOnboardingAdapter {
   async getPartner(partnerId: string, agentId: string): Promise<unknown> {
     try {
       const response = await firstValueFrom(
-        this.httpService.get(
-          `${this.dshServiceBaseUrl}/api/dls/partners/${partnerId}`,
-          {
-            params: { agent_id: agentId },
-          },
-        ),
+        this.httpService.get(`${this.dshServiceBaseUrl}/api/dls/partners/${partnerId}`, {
+          params: { agent_id: agentId },
+        }),
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Get partner failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Get partner failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       return null;
     }
   }
@@ -350,9 +384,13 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Create unplanned visit failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Create unplanned visit failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+        },
+      );
       throw error;
     }
   }
@@ -387,10 +425,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Create store failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Create store failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -422,10 +464,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Update store failed', error instanceof Error ? error.message : 'Unknown error', {
-        storeId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Update store failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          storeId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -433,19 +479,20 @@ export class FieldPartnerOnboardingAdapter {
   async getStore(storeId: string, agentId: string): Promise<unknown> {
     try {
       const response = await firstValueFrom(
-        this.httpService.get(
-          `${this.dshServiceBaseUrl}/api/dls/stores/${storeId}`,
-          {
-            params: { agent_id: agentId },
-          },
-        ),
+        this.httpService.get(`${this.dshServiceBaseUrl}/api/dls/stores/${storeId}`, {
+          params: { agent_id: agentId },
+        }),
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Get store failed', error instanceof Error ? error.message : 'Unknown error', {
-        storeId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Get store failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          storeId,
+          agentId,
+        },
+      );
       return null;
     }
   }
@@ -476,10 +523,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Set zones failed', error instanceof Error ? error.message : 'Unknown error', {
-        storeId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Set zones failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          storeId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -511,10 +562,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Set delivery modes failed', error instanceof Error ? error.message : 'Unknown error', {
-        storeId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Set delivery modes failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          storeId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -544,10 +599,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Set commission failed', error instanceof Error ? error.message : 'Unknown error', {
-        storeId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Set commission failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          storeId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -578,10 +637,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Set bank details failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Set bank details failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -611,10 +674,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Invite manager failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Invite manager failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -638,10 +705,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Submit for review failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Submit for review failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -665,10 +736,14 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Approve partner failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Approve partner failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
@@ -694,12 +769,15 @@ export class FieldPartnerOnboardingAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Partner onboarding adapter: Reject partner failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Partner onboarding adapter: Reject partner failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
 }
-

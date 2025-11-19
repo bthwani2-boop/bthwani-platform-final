@@ -10,11 +10,7 @@ describe('KNZ Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        PublicListingService,
-        PublicOrderService,
-        ChatService,
-      ],
+      providers: [PublicListingService, PublicOrderService, ChatService],
     }).compile();
 
     listingService = module.get<PublicListingService>(PublicListingService);
@@ -28,4 +24,3 @@ describe('KNZ Service', () => {
     expect(chatService).toBeDefined();
   });
 });
-

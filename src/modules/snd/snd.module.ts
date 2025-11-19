@@ -66,12 +66,7 @@ import {
       SndProviderEntity,
     ]),
   ],
-  controllers: [
-    SndUserController,
-    SndAdminController,
-    SndSupportController,
-    SndProviderController,
-  ],
+  controllers: [SndUserController, SndAdminController, SndSupportController, SndProviderController],
   providers: [
     // Repositories
     SndRequestRepository,

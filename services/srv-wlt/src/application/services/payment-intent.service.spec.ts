@@ -7,7 +7,10 @@ import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { PaymentIntentEntity, PaymentIntentStatus } from '../../infrastructure/entities/payment-intent.entity';
+import {
+  PaymentIntentEntity,
+  PaymentIntentStatus,
+} from '../../infrastructure/entities/payment-intent.entity';
 import { AccountEntity, AccountType } from '../../infrastructure/entities/account.entity';
 
 describe('PaymentIntentService', () => {
@@ -122,7 +125,9 @@ describe('PaymentIntentService', () => {
       const result = await service.createIntent(request, 'idempotency_123');
 
       expect(result).toEqual(createdIntent);
-      expect(paymentIntentRepository.findByOrderReference).toHaveBeenCalledWith(request.orderReference);
+      expect(paymentIntentRepository.findByOrderReference).toHaveBeenCalledWith(
+        request.orderReference,
+      );
       expect(accountService.getOrCreateAccount).toHaveBeenCalledWith({
         ownerId: request.customerId,
         accountType: AccountType.USER,
@@ -299,7 +304,10 @@ describe('PaymentIntentService', () => {
       const result = await service.captureAdjust(intentId, request, 'idempotency_123');
 
       expect(result).toEqual(intent);
-      expect(paymentIntentRepository.updateCaptureAmount).toHaveBeenCalledWith(intentId, request.deltaAmount);
+      expect(paymentIntentRepository.updateCaptureAmount).toHaveBeenCalledWith(
+        intentId,
+        request.deltaAmount,
+      );
       expect(ledgerEngine.post).toHaveBeenCalled();
     });
 
@@ -325,4 +333,3 @@ describe('PaymentIntentService', () => {
     });
   });
 });
-

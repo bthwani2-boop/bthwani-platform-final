@@ -25,10 +25,7 @@ export abstract class BaseSmsAdapter {
   protected readonly logger: LoggerService;
   protected readonly configService: ConfigService;
 
-  constructor(
-    logger: LoggerService,
-    configService: ConfigService,
-  ) {
+  constructor(logger: LoggerService, configService: ConfigService) {
     this.logger = logger;
     this.configService = configService;
   }
@@ -67,4 +64,3 @@ export abstract class BaseSmsAdapter {
     return phoneRegex.test(phone.replace(/\s/g, ''));
   }
 }
-

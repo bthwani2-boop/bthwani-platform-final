@@ -4,13 +4,13 @@ import { ConfigService } from '@nestjs/config';
 
 /**
  * Family/Mahram Validator Service
- * 
+ *
  * Validates family mode and mahram requirements for AMN trips.
  * SSOT requirements:
  * - Family mode: families only
  * - Mahram required: mahram must be present
  * - Max male age: 14 years (males above 14 not allowed without mahram)
- * 
+ *
  * Guard: G-AMN-FAMILY-MAHRAM
  */
 @Injectable()
@@ -62,10 +62,13 @@ export class FamilyMahramValidatorService {
         // NOTE: Future enhancement - integrate with IDENTITY service to verify mahram relationships
         // For v1, we rely on passenger declaration and age validation
         // When IDENTITY service provides relationship verification API, integrate here
-        this.logger.debug('Mahram required - relationship verification pending IDENTITY service integration', {
-          passengerId,
-          familyMembersCount: family_members.length,
-        });
+        this.logger.debug(
+          'Mahram required - relationship verification pending IDENTITY service integration',
+          {
+            passengerId,
+            familyMembersCount: family_members.length,
+          },
+        );
       } else {
         // If mahram not required, check male ages
         const males = family_members.filter((m) => m.gender === 'male');
@@ -102,4 +105,3 @@ export class FamilyMahramValidatorService {
     return this.maxMaleAgeWithoutMahram;
   }
 }
-

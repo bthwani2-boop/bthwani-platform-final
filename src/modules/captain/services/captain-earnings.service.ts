@@ -1,9 +1,6 @@
 import { Injectable, UnprocessableEntityException } from '@nestjs/common';
 import { LoggerService } from '../../../core/services/logger.service';
-import {
-  GetEarningsQueryDto,
-  CreatePayoutRequestDto,
-} from '../dto/earnings/earnings.dto';
+import { GetEarningsQueryDto, CreatePayoutRequestDto } from '../dto/earnings/earnings.dto';
 import { CaptainWalletAdapter } from '../adapters/captain-wallet.adapter';
 import { IdempotencyService } from '../../wlt/services/idempotency.service';
 
@@ -189,4 +186,3 @@ export class CaptainEarningsService {
     }
   }
 }
-

@@ -78,11 +78,7 @@ export class MrfNotificationAdapter {
     });
   }
 
-  async notifyClaimCreated(
-    otherPartyId: string,
-    claimId: string,
-    matchId: string,
-  ): Promise<void> {
+  async notifyClaimCreated(otherPartyId: string, claimId: string, matchId: string): Promise<void> {
     await this.sendPushNotification(otherPartyId, {
       type: 'mrf_claim_created',
       claim_id: claimId,
@@ -98,11 +94,7 @@ export class MrfNotificationAdapter {
     });
   }
 
-  async notifyClaimApproved(
-    claimantId: string,
-    claimId: string,
-    matchId: string,
-  ): Promise<void> {
+  async notifyClaimApproved(claimantId: string, claimId: string, matchId: string): Promise<void> {
     await this.sendPushNotification(claimantId, {
       type: 'mrf_claim_approved',
       claim_id: claimId,
@@ -140,11 +132,7 @@ export class MrfNotificationAdapter {
     });
   }
 
-  async notifyNewMessage(
-    recipientId: string,
-    matchId: string,
-    messageId: string,
-  ): Promise<void> {
+  async notifyNewMessage(recipientId: string, matchId: string, messageId: string): Promise<void> {
     await this.sendPushNotification(recipientId, {
       type: 'mrf_message',
       match_id: matchId,
@@ -198,4 +186,3 @@ export class MrfNotificationAdapter {
     }
   }
 }
-

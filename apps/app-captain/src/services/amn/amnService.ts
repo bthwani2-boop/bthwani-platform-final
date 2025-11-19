@@ -1,22 +1,13 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
-import {
-  Trip,
-  TripTracking,
-  Quote,
-  TripActionRequest,
-} from '../../types/amn';
-import {PaginatedResponse} from '../../types';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
+import { Trip, TripTracking, Quote, TripActionRequest } from '../../types/amn';
+import { PaginatedResponse } from '../../types';
 
 class AmnService {
   // Trips
-  async getTrips(
-    status?: string,
-    page = 1,
-    limit = 20,
-  ): Promise<PaginatedResponse<Trip>> {
+  async getTrips(status?: string, page = 1, limit = 20): Promise<PaginatedResponse<Trip>> {
     return apiClient.get(API_ENDPOINTS.AMN.TRIPS, {
-      params: {status, page, limit},
+      params: { status, page, limit },
     });
   }
 
@@ -24,10 +15,7 @@ class AmnService {
     return apiClient.get(API_ENDPOINTS.AMN.TRIP_DETAILS(tripId));
   }
 
-  async acceptTrip(
-    tripId: string,
-    request?: TripActionRequest,
-  ): Promise<Trip> {
+  async acceptTrip(tripId: string, request?: TripActionRequest): Promise<Trip> {
     return apiClient.post(API_ENDPOINTS.AMN.TRIP_ACCEPT(tripId), request);
   }
 
@@ -35,17 +23,11 @@ class AmnService {
     return apiClient.post(API_ENDPOINTS.AMN.TRIP_REJECT(tripId), request);
   }
 
-  async startTrip(
-    tripId: string,
-    request?: TripActionRequest,
-  ): Promise<Trip> {
+  async startTrip(tripId: string, request?: TripActionRequest): Promise<Trip> {
     return apiClient.post(API_ENDPOINTS.AMN.TRIP_START(tripId), request);
   }
 
-  async completeTrip(
-    tripId: string,
-    request?: TripActionRequest,
-  ): Promise<Trip> {
+  async completeTrip(tripId: string, request?: TripActionRequest): Promise<Trip> {
     return apiClient.post(API_ENDPOINTS.AMN.TRIP_COMPLETE(tripId), request);
   }
 
@@ -64,4 +46,3 @@ class AmnService {
 }
 
 export const amnService = new AmnService();
-

@@ -73,4 +73,3 @@ export const JobsQueueBar: React.FC<JobsQueueBarProps> = ({
     </div>
   );
 };
-

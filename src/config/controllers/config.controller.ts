@@ -68,9 +68,7 @@ export class ConfigController {
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Create or update configuration' })
   @ApiResponse({ status: 201, description: 'Configuration created/updated' })
-  async createOrUpdateConfig(
-    @Body() dto: CreateConfigDto,
-  ): Promise<RuntimeConfigEntity> {
+  async createOrUpdateConfig(@Body() dto: CreateConfigDto): Promise<RuntimeConfigEntity> {
     return this.configService.updateConfig(dto.key, dto.value, {
       description: dto.description,
       isSensitive: dto.isSensitive,
@@ -100,4 +98,3 @@ export class ConfigController {
     return this.configService.deleteConfig(key);
   }
 }
-

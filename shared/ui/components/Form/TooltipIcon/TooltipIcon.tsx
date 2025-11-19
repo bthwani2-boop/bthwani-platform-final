@@ -153,4 +153,3 @@ export const TooltipIcon: React.FC<TooltipIconProps> = ({
 };
 
 export default TooltipIcon;
-

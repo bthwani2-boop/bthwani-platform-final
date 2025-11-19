@@ -7,15 +7,15 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {useAppStore} from '../../store/appStore';
-import {Service, ServiceCode} from '../../types';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { useAppStore } from '../../store/appStore';
+import { Service, ServiceCode } from '../../types';
 
 export const HomeScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
-  const {services} = useAppStore();
+  const { services } = useAppStore();
 
   const handleServicePress = (serviceCode: ServiceCode) => {
     switch (serviceCode) {
@@ -69,7 +69,7 @@ export const HomeScreen: React.FC = () => {
     }
   };
 
-  const renderServiceCard = ({item}: {item: Service}) => {
+  const renderServiceCard = ({ item }: { item: Service }) => {
     if (!item.enabled) {
       return null;
     }
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     margin: 6,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -181,4 +181,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

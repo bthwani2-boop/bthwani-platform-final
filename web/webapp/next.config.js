@@ -1,4 +1,5 @@
 const createNextIntlPlugin = require('next-intl/plugin');
+const path = require('path');
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -8,6 +9,10 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  // Turbopack configuration to fix workspace root detection
+  turbopack: {
+    root: path.resolve(__dirname),
+  },
   // PWA configuration
   // i18n configuration will be handled by next-intl
   // Security headers
@@ -52,4 +57,3 @@ const nextConfig = {
 };
 
 module.exports = withNextIntl(nextConfig);
-

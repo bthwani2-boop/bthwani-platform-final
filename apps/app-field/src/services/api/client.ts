@@ -1,5 +1,5 @@
-import axios, {AxiosInstance, AxiosRequestConfig, AxiosError} from 'axios';
-import {API_BASE_URL} from '../../constants/api';
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
+import { API_BASE_URL } from '../../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const TOKEN_KEY = '@bthwani:auth_token';
@@ -21,16 +21,14 @@ export class ApiClient {
 
   private setupInterceptors(): void {
     this.client.interceptors.request.use(
-      async config => {
+      async (config) => {
         const token = await AsyncStorage.getItem(TOKEN_KEY);
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
 
         if (
-          ['post', 'put', 'patch', 'delete'].includes(
-            config.method?.toLowerCase() || '',
-          ) &&
+          ['post', 'put', 'patch', 'delete'].includes(config.method?.toLowerCase() || '') &&
           !config.headers['Idempotency-Key']
         ) {
           const idempotencyKey = this.generateIdempotencyKey();
@@ -45,7 +43,7 @@ export class ApiClient {
     );
 
     this.client.interceptors.response.use(
-      response => response,
+      (response) => response,
       async (error: AxiosError) => {
         if (error.response?.status === 401) {
           await AsyncStorage.removeItem(TOKEN_KEY);
@@ -76,29 +74,17 @@ export class ApiClient {
     return response.data;
   }
 
-  async post<T>(
-    url: string,
-    data?: any,
-    config?: AxiosRequestConfig,
-  ): Promise<T> {
+  async post<T>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> {
     const response = await this.client.post<T>(url, data, config);
     return response.data;
   }
 
-  async put<T>(
-    url: string,
-    data?: any,
-    config?: AxiosRequestConfig,
-  ): Promise<T> {
+  async put<T>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> {
     const response = await this.client.put<T>(url, data, config);
     return response.data;
   }
 
-  async patch<T>(
-    url: string,
-    data?: any,
-    config?: AxiosRequestConfig,
-  ): Promise<T> {
+  async patch<T>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> {
     const response = await this.client.patch<T>(url, data, config);
     return response.data;
   }
@@ -110,4 +96,3 @@ export class ApiClient {
 }
 
 export const apiClient = new ApiClient();
-

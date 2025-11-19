@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     if (!refreshToken) {
       return NextResponse.json(
         { error: 'Bad Request', message: 'Refresh token is required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     if (!response.ok) {
       return NextResponse.json(
         { error: data.error || 'Token refresh failed', message: data.message },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -67,8 +67,7 @@ export async function POST(request: NextRequest) {
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

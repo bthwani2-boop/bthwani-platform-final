@@ -1,2 +1,1 @@
 export { useBarAction } from './useBarAction';
-

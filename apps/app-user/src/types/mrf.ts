@@ -82,4 +82,3 @@ export interface CreateClaimRequest {
 export interface SendMessageRequest {
   message: string;
 }
-

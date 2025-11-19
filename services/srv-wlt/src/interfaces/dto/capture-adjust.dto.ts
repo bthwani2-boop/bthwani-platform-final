@@ -33,4 +33,3 @@ export class CaptureAdjustDto {
   @MaxLength(256)
   notes?: string;
 }
-

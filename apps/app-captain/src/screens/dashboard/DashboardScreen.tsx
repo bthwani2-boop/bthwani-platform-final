@@ -1,18 +1,11 @@
-import React, {useState} from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  Switch,
-} from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {useAuthStore} from '../../store/authStore';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '../../store/authStore';
 
 export const DashboardScreen: React.FC = () => {
-  const {t} = useTranslation();
-  const {user} = useAuthStore();
+  const { t } = useTranslation();
+  const { user } = useAuthStore();
   const [isOnline, setIsOnline] = useState(user?.availability === 'online');
 
   return (
@@ -88,4 +81,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

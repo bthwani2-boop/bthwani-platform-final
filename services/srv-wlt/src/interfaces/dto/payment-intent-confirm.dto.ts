@@ -17,4 +17,3 @@ export class PaymentIntentConfirmDto {
   @IsString()
   reconciliation_reference?: string;
 }
-

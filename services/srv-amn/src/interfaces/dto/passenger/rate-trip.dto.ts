@@ -13,4 +13,3 @@ export class RateTripDto {
   @IsString()
   comment?: string;
 }
-

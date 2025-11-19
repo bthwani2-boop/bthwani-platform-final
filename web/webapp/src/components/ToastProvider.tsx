@@ -15,23 +15,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     type: 'success' | 'error' | 'warning' | 'info';
   } | null>(null);
 
-  const showToast = (
-    message: string,
-    type: 'success' | 'error' | 'warning' | 'info' = 'info'
-  ) => {
+  const showToast = (message: string, type: 'success' | 'error' | 'warning' | 'info' = 'info') => {
     setToast({ message, type });
   };
 
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      {toast && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onClose={() => setToast(null)}
-        />
-      )}
+      {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
     </ToastContext.Provider>
   );
 }
@@ -43,4 +34,3 @@ export function useToast() {
   }
   return context;
 }
-

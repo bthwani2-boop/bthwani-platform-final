@@ -8,4 +8,3 @@ export * from './audit-log.entity';
 export * from './payment-intent.entity';
 export * from './subscription.entity';
 export * from './subscription-invoice.entity';
-

@@ -158,7 +158,9 @@ export class HoldService {
     const txnRef = `release_${holdId}`;
 
     const effectiveReleaseToBalance = releaseToBalance !== undefined ? releaseToBalance : true;
-    const targetAccount = effectiveReleaseToBalance ? hold.account_id : targetAccountId || hold.account_id;
+    const targetAccount = effectiveReleaseToBalance
+      ? hold.account_id
+      : targetAccountId || hold.account_id;
 
     const releaseEntry: {
       accountId: string;

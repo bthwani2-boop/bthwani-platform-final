@@ -87,4 +87,3 @@ export class TripLifecycleManagerService {
     return trip;
   }
 }
-

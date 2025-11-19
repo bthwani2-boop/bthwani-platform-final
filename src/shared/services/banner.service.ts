@@ -96,4 +96,3 @@ export class BannerService {
     return typeof value === 'number' ? value : parseInt(String(value), 10);
   }
 }
-

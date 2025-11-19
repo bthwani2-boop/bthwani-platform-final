@@ -2,7 +2,12 @@
  * SND (On-demand Services) Types
  */
 
-export type RequestStatus = 'pending' | 'accepted' | 'in_progress' | 'completed' | 'cancelled';
+export type RequestStatus =
+  | 'pending'
+  | 'accepted'
+  | 'in_progress'
+  | 'completed'
+  | 'cancelled';
 export type RequestType = 'instant' | 'scheduled';
 
 export interface SndRequest {
@@ -68,4 +73,3 @@ export interface CreateRequestRequest {
   };
   scheduledAt?: string;
 }
-

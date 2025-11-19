@@ -6,18 +6,11 @@ export class JournalLineRepository extends EntityRepository<JournalLineEntity> {
     super(em, JournalLineEntity);
   }
 
-  async findByJournalEntryId(
-    journalEntryId: string,
-  ): Promise<JournalLineEntity[]> {
-    return this.find(
-      { journal_entry_id: journalEntryId },
-      { orderBy: { line_number: 'ASC' } },
-    );
+  async findByJournalEntryId(journalEntryId: string): Promise<JournalLineEntity[]> {
+    return this.find({ journal_entry_id: journalEntryId }, { orderBy: { line_number: 'ASC' } });
   }
 
-  async findByLedgerAccountId(
-    ledgerAccountId: string,
-  ): Promise<JournalLineEntity[]> {
+  async findByLedgerAccountId(ledgerAccountId: string): Promise<JournalLineEntity[]> {
     return this.find({ ledger_account_id: ledgerAccountId });
   }
 
@@ -38,4 +31,3 @@ export class JournalLineRepository extends EntityRepository<JournalLineEntity> {
     return { debit, credit, balance };
   }
 }
-

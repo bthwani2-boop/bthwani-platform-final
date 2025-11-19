@@ -119,6 +119,7 @@ const isValid = stepUpService.isSessionValid('export_table');
 
 ## Documentation
 
+- **[DASHBOARD_ARCHITECTURE_DETAILED.md](../DASHBOARD_ARCHITECTURE_DETAILED.md)** - ✅ **الوثيقة المعتمدة** - شرح شامل لجميع مكونات لوحة التحكم (845 سطر)
 - [BARS_DESIGN_GUIDE.md](../../docs/BARS_DESIGN_GUIDE.md) - Complete design guide
 - [BARS_IMPLEMENTATION_REPORT.md](../../reports/dash-00/p2/BARS_IMPLEMENTATION_REPORT.md) - Implementation report
 

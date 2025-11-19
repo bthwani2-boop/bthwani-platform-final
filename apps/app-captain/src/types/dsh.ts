@@ -86,4 +86,3 @@ export interface PODVerificationRequest {
   signature?: string;
   photo?: string;
 }
-

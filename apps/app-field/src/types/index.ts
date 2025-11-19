@@ -67,7 +67,7 @@ export type RootStackParamList = {
 
 export type AuthStackParamList = {
   Login: undefined;
-  Verify: {phoneNumber: string};
+  Verify: { phoneNumber: string };
 };
 
 export type MainTabParamList = {
@@ -85,16 +85,16 @@ export type DashboardStackParamList = {
 export type PartnersStackParamList = {
   PartnersList: undefined;
   PartnerIntake: undefined;
-  PartnerDetails: {partnerId: string};
-  PartnerKYC: {partnerId: string};
-  PartnerDocuments: {partnerId: string};
-  PartnerStore: {partnerId: string};
-  PartnerApprove: {partnerId: string};
+  PartnerDetails: { partnerId: string };
+  PartnerKYC: { partnerId: string };
+  PartnerDocuments: { partnerId: string };
+  PartnerStore: { partnerId: string };
+  PartnerApprove: { partnerId: string };
 };
 
 export type TasksStackParamList = {
   TasksList: undefined;
-  TaskDetails: {taskId: string};
+  TaskDetails: { taskId: string };
 };
 
 export type ProfileStackParamList = {
@@ -102,4 +102,3 @@ export type ProfileStackParamList = {
   Settings: undefined;
   Notifications: undefined;
 };
-

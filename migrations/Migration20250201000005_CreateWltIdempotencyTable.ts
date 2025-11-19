@@ -23,4 +23,3 @@ export class Migration20250201000005_CreateWltIdempotencyTable extends Migration
     this.addSql(`DROP TABLE IF EXISTS wlt_idempotency CASCADE;`);
   }
 }
-

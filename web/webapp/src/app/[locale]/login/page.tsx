@@ -26,12 +26,13 @@ export default function LoginPage() {
     try {
       // TODO: Replace with actual API endpoint
       const response = await apiClient.post('/auth/login', { phone });
-      
+
       // Store token and user
       login(response.data.token, response.data.user);
-      
+
       // Redirect to home or return URL
-      const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || `/${locale}`;
+      const returnUrl =
+        new URLSearchParams(window.location.search).get('returnUrl') || `/${locale}`;
       router.push(returnUrl);
     } catch (err: any) {
       setError(err.response?.data?.message || t('loginError'));
@@ -44,9 +45,7 @@ export default function LoginPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-md mx-auto">
         <Card>
-          <h1 className="text-3xl font-bold mb-6 text-center text-gray-900">
-            {t('login')}
-          </h1>
+          <h1 className="text-3xl font-bold mb-6 text-center text-gray-900">{t('login')}</h1>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
@@ -77,13 +76,10 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center text-sm text-gray-600">
             <p>{t('noAccount')}</p>
-            <button className="text-primary hover:underline mt-2">
-              {t('register')}
-            </button>
+            <button className="text-primary hover:underline mt-2">{t('register')}</button>
           </div>
         </Card>
       </div>
     </div>
   );
 }
-

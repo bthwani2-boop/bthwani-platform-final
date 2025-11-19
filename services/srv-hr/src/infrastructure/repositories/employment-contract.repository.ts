@@ -14,4 +14,3 @@ export class EmploymentContractRepository extends EntityRepository<EmploymentCon
     return this.find({ is_active: true });
   }
 }
-

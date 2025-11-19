@@ -6,4 +6,3 @@ export * from './requests/update-thwani-request-status.dto';
 export * from './chat/create-thwani-message.dto';
 export * from './chat/list-thwani-messages.dto';
 export * from './captain/accept-thwani-request.dto';
-

@@ -4,8 +4,17 @@ import { AccountRepository } from '../../infrastructure/repositories/account.rep
 import { JournalEntryRepository } from '../../infrastructure/repositories/journal-entry.repository';
 import { AccountService } from './account.service';
 import { LoggerService } from '@core/services/logger.service';
-import { AccountEntity, AccountType, AccountStatus } from '../../infrastructure/entities/account.entity';
-import { JournalEntryEntity, EntryStatus, EntryCategory, EntryType } from '../../infrastructure/entities/journal-entry.entity';
+import {
+  AccountEntity,
+  AccountType,
+  AccountStatus,
+} from '../../infrastructure/entities/account.entity';
+import {
+  JournalEntryEntity,
+  EntryStatus,
+  EntryCategory,
+  EntryType,
+} from '../../infrastructure/entities/journal-entry.entity';
 
 describe('BalanceService', () => {
   let service: BalanceService;
@@ -349,4 +358,3 @@ describe('BalanceService', () => {
     });
   });
 });
-

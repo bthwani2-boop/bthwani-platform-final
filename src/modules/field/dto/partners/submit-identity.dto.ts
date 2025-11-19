@@ -1,10 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  Length,
-  Matches,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, Length, Matches } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class SubmitIdentityDto {
@@ -53,4 +47,3 @@ export class SubmitIdentityDto {
   @Length(5, 50)
   owner_id: string;
 }
-

@@ -77,4 +77,3 @@ export const PrivacyBar: React.FC<PrivacyBarProps> = ({
     </div>
   );
 };
-

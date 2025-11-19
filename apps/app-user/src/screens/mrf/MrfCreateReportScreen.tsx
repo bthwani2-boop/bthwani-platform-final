@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useMrfStore} from '../../store/mrfStore';
-import {CreateReportRequest, ReportType} from '../../types/mrf';
+import { useNavigation } from '@react-navigation/native';
+import { useMrfStore } from '../../store/mrfStore';
+import { CreateReportRequest, ReportType } from '../../types/mrf';
 
 export const MrfCreateReportScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {createReport, reportsLoading} = useMrfStore();
+  const { createReport, reportsLoading } = useMrfStore();
   const [submitting, setSubmitting] = useState(false);
   const [reportType, setReportType] = useState<ReportType>('lost');
 
@@ -43,7 +43,7 @@ export const MrfCreateReportScreen: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const request = {...formData, type: reportType};
+      const request = { ...formData, type: reportType };
       await createReport(request);
       Alert.alert('نجح', 'تم إنشاء البلاغ بنجاح', [
         {
@@ -101,7 +101,7 @@ export const MrfCreateReportScreen: React.FC = () => {
           placeholder="أدخل عنوان البلاغ"
           placeholderTextColor="#999"
           value={formData.titleAr}
-          onChangeText={text => setFormData({...formData, titleAr: text})}
+          onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
         />
 
@@ -112,7 +112,7 @@ export const MrfCreateReportScreen: React.FC = () => {
           placeholderTextColor="#999"
           value={formData.descriptionAr}
           onChangeText={text =>
-            setFormData({...formData, descriptionAr: text})
+            setFormData({ ...formData, descriptionAr: text })
           }
           multiline
           numberOfLines={6}
@@ -161,7 +161,10 @@ export const MrfCreateReportScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -258,4 +261,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

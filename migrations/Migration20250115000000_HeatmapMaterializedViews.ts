@@ -2,11 +2,11 @@ import { Migration } from '@mikro-orm/migrations';
 
 /**
  * Migration: Create Materialized Views for Heatmap
- * 
+ *
  * This migration creates Materialized Views for heatmap data aggregation:
  * - heatmap_tiles_demand: Aggregated order data by tile
  * - heatmap_tiles_supply: Aggregated captain data by tile
- * 
+ *
  * These views are refreshed periodically (every 5 minutes by default)
  * to ensure performance (G-BAR-PERF≤150ms guard).
  */
@@ -139,7 +139,8 @@ export class Migration20250115000000_HeatmapMaterializedViews extends Migration 
     this.addSql(`DROP MATERIALIZED VIEW IF EXISTS heatmap_tiles_supply CASCADE;`);
     this.addSql(`DROP MATERIALIZED VIEW IF EXISTS heatmap_tiles_demand CASCADE;`);
     this.addSql(`DROP FUNCTION IF EXISTS refresh_heatmap_materialized_views() CASCADE;`);
-    this.addSql(`DROP FUNCTION IF EXISTS calculate_tile_id(DOUBLE PRECISION, DOUBLE PRECISION, INTEGER) CASCADE;`);
+    this.addSql(
+      `DROP FUNCTION IF EXISTS calculate_tile_id(DOUBLE PRECISION, DOUBLE PRECISION, INTEGER) CASCADE;`,
+    );
   }
 }
-

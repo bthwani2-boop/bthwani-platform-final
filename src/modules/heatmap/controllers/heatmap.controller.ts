@@ -1,18 +1,5 @@
-import {
-  Controller,
-  Get,
-  Query,
-  UseGuards,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiBearerAuth,
-  ApiResponse,
-  ApiQuery,
-} from '@nestjs/swagger';
+import { Controller, Get, Query, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse, ApiQuery } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { Roles } from '../../../core/guards/rbac.guard';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
@@ -99,8 +86,14 @@ export class HeatmapController {
     type: PartnerHeatmapResponseDto,
   })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
-  @ApiResponse({ status: 403, description: 'Forbidden - partner role with Pro subscription required' })
-  @ApiResponse({ status: 404, description: 'Heatmap feature disabled or Pro subscription not found' })
+  @ApiResponse({
+    status: 403,
+    description: 'Forbidden - partner role with Pro subscription required',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Heatmap feature disabled or Pro subscription not found',
+  })
   async getPartnerHeatmap(
     @Query() query: PartnerHeatmapQueryDto,
     @CurrentUser() user: JwtPayload,
@@ -114,4 +107,3 @@ export class HeatmapController {
     return this.heatmapService.getPartnerHeatmap(user.sub, query);
   }
 }
-

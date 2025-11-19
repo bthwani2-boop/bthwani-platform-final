@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -9,15 +9,15 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzMessage} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useRoute } from '@react-navigation/native';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzMessage } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const KnzChatThreadScreen: React.FC = () => {
   const route = useRoute();
-  const {threadId} = route.params as {threadId: string};
+  const { threadId } = route.params as { threadId: string };
   const {
     messages,
     currentThread,
@@ -33,7 +33,7 @@ export const KnzChatThreadScreen: React.FC = () => {
   useEffect(() => {
     fetchThreadMessages(threadId);
     markThreadAsRead(threadId);
-    
+
     // Auto-refresh messages every 5 seconds
     const interval = setInterval(() => {
       fetchThreadMessages(threadId);
@@ -52,10 +52,10 @@ export const KnzChatThreadScreen: React.FC = () => {
     setSending(true);
 
     try {
-      await sendMessage(threadId, {message: text});
+      await sendMessage(threadId, { message: text });
       // Scroll to bottom
       setTimeout(() => {
-        flatListRef.current?.scrollToEnd({animated: true});
+        flatListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     } catch (error: any) {
       // Restore message text on error
@@ -74,7 +74,7 @@ export const KnzChatThreadScreen: React.FC = () => {
     });
   };
 
-  const renderMessage = ({item}: {item: KnzMessage}) => {
+  const renderMessage = ({ item }: { item: KnzMessage }) => {
     const isMe = item.senderType === 'buyer'; // TODO: Get current user ID
     return (
       <View
@@ -240,4 +240,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

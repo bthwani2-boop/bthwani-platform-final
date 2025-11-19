@@ -22,25 +22,15 @@ import {
 @Module({
   imports: [
     forwardRef(() => FinModule),
-    MikroOrmModule.forFeature([
-      AssetEntity,
-      AssetAssignmentEntity,
-      DepreciationEntryEntity,
-    ]),
+    MikroOrmModule.forFeature([AssetEntity, AssetAssignmentEntity, DepreciationEntryEntity]),
   ],
-  controllers: [
-    AssetsAssetController,
-    AssetsDepreciationController,
-  ],
+  controllers: [AssetsAssetController, AssetsDepreciationController],
   providers: [
     AssetRepository,
     DepreciationEntryRepository,
     DepreciationEngine,
     DepreciationFinIntegrationService,
   ],
-  exports: [
-    DepreciationEngine,
-  ],
+  exports: [DepreciationEngine],
 })
 export class AssetsModule {}
-

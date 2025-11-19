@@ -76,4 +76,3 @@ export const TableToolbar: React.FC<TableToolbarProps> = ({
     </div>
   );
 };
-

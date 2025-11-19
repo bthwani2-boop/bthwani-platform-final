@@ -34,4 +34,3 @@ export interface RankingScore {
   textScore: number;
   total: number;
 }
-

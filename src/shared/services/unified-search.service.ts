@@ -20,7 +20,14 @@ import {
 
 export interface SearchResult {
   service: string;
-  type: 'dsh_category' | 'dsh_store' | 'dsh_product' | 'knz_listing' | 'arb_offer' | 'amn_ride' | 'kwd_job';
+  type:
+    | 'dsh_category'
+    | 'dsh_store'
+    | 'dsh_product'
+    | 'knz_listing'
+    | 'arb_offer'
+    | 'amn_ride'
+    | 'kwd_job';
   id: string;
   title_ar: string;
   title_en: string;
@@ -116,11 +123,14 @@ export class UnifiedSearchService {
   /**
    * Get search suggestions (Typeahead)
    */
-  async getSuggestions(query: string, options?: {
-    region?: string;
-    city?: string;
-    service?: 'dsh' | 'knz' | 'arb' | 'all';
-  }): Promise<SearchSuggestions> {
+  async getSuggestions(
+    query: string,
+    options?: {
+      region?: string;
+      city?: string;
+      service?: 'dsh' | 'knz' | 'arb' | 'all';
+    },
+  ): Promise<SearchSuggestions> {
     if (!this.autosuggestEnabled || query.length < this.autosuggestMinChars) {
       return { products: [], categories: [], stores: [] };
     }
@@ -131,9 +141,8 @@ export class UnifiedSearchService {
       stores: [],
     };
 
-    const services = options?.service === 'all' || !options?.service
-      ? ['dsh', 'knz', 'arb']
-      : [options.service];
+    const services =
+      options?.service === 'all' || !options?.service ? ['dsh', 'knz', 'arb'] : [options.service];
 
     for (const service of services) {
       const adapter = this.adapters.get(service);
@@ -188,9 +197,8 @@ export class UnifiedSearchService {
   }> {
     const results: SearchResult[] = [];
 
-    const services = query.service === 'all' || !query.service
-      ? ['dsh', 'knz', 'arb']
-      : [query.service];
+    const services =
+      query.service === 'all' || !query.service ? ['dsh', 'knz', 'arb'] : [query.service];
 
     // Search in each service
     for (const service of services) {
@@ -265,7 +273,9 @@ export class UnifiedSearchService {
 
     const adapter = this.voiceAdapters.get(provider);
     if (!adapter) {
-      throw new Error(`Unsupported voice provider: ${provider}. Available: ${Array.from(this.voiceAdapters.keys()).join(', ')}`);
+      throw new Error(
+        `Unsupported voice provider: ${provider}. Available: ${Array.from(this.voiceAdapters.keys()).join(', ')}`,
+      );
     }
 
     this.logger.log('Converting voice to text', {
@@ -312,7 +322,9 @@ export class UnifiedSearchService {
 
     const adapter = this.imageAdapters.get(provider);
     if (!adapter) {
-      throw new Error(`Unsupported image provider: ${provider}. Available: ${Array.from(this.imageAdapters.keys()).join(', ')}`);
+      throw new Error(
+        `Unsupported image provider: ${provider}. Available: ${Array.from(this.imageAdapters.keys()).join(', ')}`,
+      );
     }
 
     this.logger.log('Extracting tags from image', {
@@ -337,4 +349,3 @@ export class UnifiedSearchService {
     }
   }
 }
-

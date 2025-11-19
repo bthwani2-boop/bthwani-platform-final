@@ -23,11 +23,17 @@ export class MatchRepository {
   }
 
   async findByLostReport(lostReportId: string): Promise<MatchEntity[]> {
-    return this.repository.find({ lost_report_id: lostReportId }, { orderBy: { created_at: 'DESC' } });
+    return this.repository.find(
+      { lost_report_id: lostReportId },
+      { orderBy: { created_at: 'DESC' } },
+    );
   }
 
   async findByFoundReport(foundReportId: string): Promise<MatchEntity[]> {
-    return this.repository.find({ found_report_id: foundReportId }, { orderBy: { created_at: 'DESC' } });
+    return this.repository.find(
+      { found_report_id: foundReportId },
+      { orderBy: { created_at: 'DESC' } },
+    );
   }
 
   async findByReports(lostReportId: string, foundReportId: string): Promise<MatchEntity | null> {
@@ -52,4 +58,3 @@ export class MatchRepository {
     return match;
   }
 }
-

@@ -36,4 +36,3 @@ export class QuoteEntity {
   @Property({ type: 'timestamp', default: 'now()' })
   created_at: Date = new Date();
 }
-

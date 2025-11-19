@@ -37,7 +37,9 @@ export default function FinOverviewDashboard() {
   return (
     <DashboardShell surface="finance" role="finance" screenId="fin.overview.dashboard">
       <div className="p-6" dir={i18n.dir()}>
-        <h1 className="text-2xl font-bold mb-6">{t('fin.overview.title', 'لوحة التحكم المالية')}</h1>
+        <h1 className="text-2xl font-bold mb-6">
+          {t('fin.overview.title', 'لوحة التحكم المالية')}
+        </h1>
 
         {loading ? (
           <div className="flex items-center justify-center h-64">
@@ -146,4 +148,3 @@ export default function FinOverviewDashboard() {
     </DashboardShell>
   );
 }
-

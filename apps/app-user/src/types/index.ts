@@ -54,7 +54,16 @@ export interface User {
 /**
  * Service Types
  */
-export type ServiceCode = 'DSH' | 'KNZ' | 'AMN' | 'WLT' | 'ARB' | 'KWD' | 'MRF' | 'ESF' | 'SND';
+export type ServiceCode =
+  | 'DSH'
+  | 'KNZ'
+  | 'AMN'
+  | 'WLT'
+  | 'ARB'
+  | 'KWD'
+  | 'MRF'
+  | 'ESF'
+  | 'SND';
 
 export interface Service {
   code: ServiceCode;
@@ -85,7 +94,7 @@ export type RootStackParamList = {
 
 export type AuthStackParamList = {
   Login: undefined;
-  Verify: {phoneNumber: string};
+  Verify: { phoneNumber: string };
 };
 
 export type MainTabParamList = {
@@ -105,51 +114,51 @@ export type ProfileStackParamList = {
 
 export type NotificationsStackParamList = {
   Notifications: undefined;
-  NotificationDetails: {notificationId: string};
+  NotificationDetails: { notificationId: string };
 };
 
 export type DshStackParamList = {
   DshHome: undefined;
   DshOrders: undefined;
-  DshOrderDetails: {orderId: string};
+  DshOrderDetails: { orderId: string };
   DshCheckout: undefined;
-  DshTracking: {orderId: string};
-  DshChat: {orderId: string};
+  DshTracking: { orderId: string };
+  DshChat: { orderId: string };
   DshQuote: {
     partnerId: string;
-    items?: Array<{productId: string; quantity: number}>;
+    items?: Array<{ productId: string; quantity: number }>;
     deliveryAddressId?: string;
     channel?: 'platform' | 'pickup' | 'partner';
   };
-  DshTimeline: {orderId: string};
-  DshNotes: {orderId: string};
-  DshReceipt: {orderId: string};
-  DshFeedback: {orderId: string};
-  DshPod: {orderId: string};
-  DshPickupClose: {orderId: string};
-  DshOrderUpdate: {orderId: string};
-  DshReorder: {orderId: string};
+  DshTimeline: { orderId: string };
+  DshNotes: { orderId: string };
+  DshReceipt: { orderId: string };
+  DshFeedback: { orderId: string };
+  DshPod: { orderId: string };
+  DshPickupClose: { orderId: string };
+  DshOrderUpdate: { orderId: string };
+  DshReorder: { orderId: string };
   DshCategories: undefined;
-  DshProducts: {categoryCode?: string; partnerId?: string};
-  DshPartnerDetails: {partnerId: string};
+  DshProducts: { categoryCode?: string; partnerId?: string };
+  DshPartnerDetails: { partnerId: string };
   DshCart: undefined;
-  DshPayment: {orderId: string; intentId?: string};
-  DshEta: {orderId: string};
+  DshPayment: { orderId: string; intentId?: string };
+  DshEta: { orderId: string };
 };
 
 export type KnzStackParamList = {
   KnzHome: undefined;
   KnzCategories: undefined;
   KnzSearch: undefined;
-  KnzListingDetails: {listingId: string};
+  KnzListingDetails: { listingId: string };
   KnzCreateListing: undefined;
-  KnzEditListing: {listingId: string};
-  KnzCreateOrder: {listingId: string};
+  KnzEditListing: { listingId: string };
+  KnzCreateOrder: { listingId: string };
   KnzOrders: undefined;
   KnzSellerOrders: undefined;
   KnzMessages: undefined;
   KnzSellerMessages: undefined;
-  KnzChatThread: {threadId: string};
+  KnzChatThread: { threadId: string };
   KnzFavorites: undefined;
   KnzMyListings: undefined;
   KnzSellerPerformance: undefined;
@@ -159,50 +168,49 @@ export type WltStackParamList = {
   WltWallet: undefined;
   WltTransactions: undefined;
   WltPaymentMethods: undefined;
-  WltPaymentIntent: {intentId: string; orderId?: string};
+  WltPaymentIntent: { intentId: string; orderId?: string };
 };
 
 export type AmnStackParamList = {
   AmnQuote: undefined;
   AmnTrips: undefined;
-  AmnTripDetails: {tripId: string};
-  AmnTripTracking: {tripId: string};
-  AmnTripRate: {tripId: string};
+  AmnTripDetails: { tripId: string };
+  AmnTripTracking: { tripId: string };
+  AmnTripRate: { tripId: string };
   AmnRides: undefined;
 };
 
 export type ArbStackParamList = {
   ArbOffers: undefined;
   ArbBookings: undefined;
-  ArbBookingDetails: {bookingId: string};
-  ArbChat: {bookingId: string};
-  ArbEscrowStatus: {bookingId: string};
+  ArbBookingDetails: { bookingId: string };
+  ArbChat: { bookingId: string };
+  ArbEscrowStatus: { bookingId: string };
 };
 
 export type KwdStackParamList = {
   KwdSearch: undefined;
-  KwdDetails: {jobId: string};
+  KwdDetails: { jobId: string };
   KwdCreate: undefined;
 };
 
 export type MrfStackParamList = {
   MrfReports: undefined;
-  MrfReportDetails: {reportId: string};
-  MrfMatches: {reportId: string};
-  MrfMatchDetails: {matchId: string};
-  MrfChat: {matchId: string};
+  MrfReportDetails: { reportId: string };
+  MrfMatches: { reportId: string };
+  MrfMatchDetails: { matchId: string };
+  MrfChat: { matchId: string };
   MrfCreateReport: undefined;
 };
 
 export type EsfStackParamList = {
   EsfRequest: undefined;
   EsfMatches: undefined;
-  EsfChat: {matchId: string};
+  EsfChat: { matchId: string };
   EsfAvailability: undefined;
 };
 
 export type SndStackParamList = {
   SndRequest: undefined;
-  SndTracking: {requestId: string};
+  SndTracking: { requestId: string };
 };
-

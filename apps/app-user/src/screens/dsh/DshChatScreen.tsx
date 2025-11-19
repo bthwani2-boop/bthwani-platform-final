@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,16 +9,16 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {DshChatMessage} from '../../types/dsh';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {useAuthStore} from '../../store/authStore';
+import { useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { DshChatMessage } from '../../types/dsh';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { useAuthStore } from '../../store/authStore';
 
 export const DshChatScreen: React.FC = () => {
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {user} = useAuthStore();
+  const { orderId } = route.params as { orderId: string };
+  const { user } = useAuthStore();
   const {
     chatMessages,
     chatLoading,
@@ -31,7 +31,7 @@ export const DshChatScreen: React.FC = () => {
   useEffect(() => {
     fetchChatMessages(orderId);
     markChatAsRead(orderId);
-    
+
     // Poll for new messages every 5 seconds
     const interval = setInterval(() => {
       fetchChatMessages(orderId);
@@ -53,7 +53,7 @@ export const DshChatScreen: React.FC = () => {
     }
   };
 
-  const renderMessage = ({item}: {item: DshChatMessage}) => {
+  const renderMessage = ({ item }: { item: DshChatMessage }) => {
     const isUser = item.senderType === 'user';
     const isCurrentUser = item.senderId === user?.id;
 
@@ -104,7 +104,10 @@ export const DshChatScreen: React.FC = () => {
           textAlign="right"
         />
         <TouchableOpacity
-          style={[styles.sendButton, !message.trim() && styles.sendButtonDisabled]}
+          style={[
+            styles.sendButton,
+            !message.trim() && styles.sendButtonDisabled,
+          ]}
           onPress={handleSend}
           disabled={!message.trim()}>
           <Text style={styles.sendButtonText}>إرسال</Text>
@@ -187,4 +190,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

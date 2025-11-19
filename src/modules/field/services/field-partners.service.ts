@@ -133,9 +133,12 @@ export class FieldPartnersService {
       latitude: surveyDto.latitude,
       longitude: surveyDto.longitude,
     };
-    if (surveyDto.accuracy_meters !== undefined) surveyData.accuracy_meters = surveyDto.accuracy_meters;
-    if (surveyDto.facility_basics !== undefined) surveyData.facility_basics = surveyDto.facility_basics;
-    if (surveyDto.photo_media_ids !== undefined) surveyData.photo_media_ids = surveyDto.photo_media_ids;
+    if (surveyDto.accuracy_meters !== undefined)
+      surveyData.accuracy_meters = surveyDto.accuracy_meters;
+    if (surveyDto.facility_basics !== undefined)
+      surveyData.facility_basics = surveyDto.facility_basics;
+    if (surveyDto.photo_media_ids !== undefined)
+      surveyData.photo_media_ids = surveyDto.photo_media_ids;
     if (surveyDto.notes !== undefined) surveyData.notes = surveyDto.notes;
 
     const result = await this.partnerOnboardingAdapter.submitSiteSurvey(
@@ -202,8 +205,10 @@ export class FieldPartnersService {
     } = {
       consent_given: consentDto.consent_given,
     };
-    if (consentDto.signature_media_id !== undefined) consentData.signature_media_id = consentDto.signature_media_id;
-    if (consentDto.terms_version !== undefined) consentData.terms_version = consentDto.terms_version;
+    if (consentDto.signature_media_id !== undefined)
+      consentData.signature_media_id = consentDto.signature_media_id;
+    if (consentDto.terms_version !== undefined)
+      consentData.terms_version = consentDto.terms_version;
 
     const result = await this.partnerOnboardingAdapter.submitConsent(
       partnerId,
@@ -245,7 +250,8 @@ export class FieldPartnersService {
       })),
       status: readinessDto.status,
     };
-    if (readinessDto.followup_notes !== undefined) readinessData.followup_notes = readinessDto.followup_notes;
+    if (readinessDto.followup_notes !== undefined)
+      readinessData.followup_notes = readinessDto.followup_notes;
 
     const result = await this.partnerOnboardingAdapter.submitReadiness(
       partnerId,
@@ -619,4 +625,3 @@ export class FieldPartnersService {
     return result;
   }
 }
-

@@ -1,6 +1,6 @@
 /**
  * Locale Layout - Production Ready
- * 
+ *
  * Layout لكل locale مع RTL support
  */
 
@@ -34,4 +34,3 @@ export default async function LocaleLayout({
     </html>
   );
 }
-

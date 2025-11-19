@@ -44,7 +44,7 @@ export class WltExportsController {
       dateFrom: new Date(dto.date_from),
       dateTo: new Date(dto.date_to),
       userId: user.sub,
-      userRole: (user.roles && user.roles.length > 0 && user.roles[0]) ? user.roles[0] : 'user',
+      userRole: user.roles && user.roles.length > 0 && user.roles[0] ? user.roles[0] : 'user',
     };
     if (dto.account_ids !== undefined) {
       exportRequest.accountIds = dto.account_ids;

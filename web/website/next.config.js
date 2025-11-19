@@ -17,7 +17,10 @@ const nextConfig = {
   // Security headers (only work in non-static mode)
   async headers() {
     // Only add headers if not in static export mode
-    if (process.env.NEXT_PHASE === 'phase-production-build' && process.env.STATIC_EXPORT === 'true') {
+    if (
+      process.env.NEXT_PHASE === 'phase-production-build' &&
+      process.env.STATIC_EXPORT === 'true'
+    ) {
       return [];
     }
     return [
@@ -70,4 +73,3 @@ const nextConfig = {
 };
 
 module.exports = withNextIntl(nextConfig);
-

@@ -50,4 +50,3 @@ export class SetDeliveryModesDto {
   @Type(() => DeliveryModeDto)
   modes: DeliveryModeDto[];
 }
-

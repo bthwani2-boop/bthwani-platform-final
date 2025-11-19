@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,9 +8,9 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useEsfStore} from '../../store/esfStore';
-import {UpdateAvailabilityRequest} from '../../types/esf';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useEsfStore } from '../../store/esfStore';
+import { UpdateAvailabilityRequest } from '../../types/esf';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const EsfAvailabilityScreen: React.FC = () => {
   const {
@@ -57,9 +57,7 @@ export const EsfAvailabilityScreen: React.FC = () => {
     <ScrollView style={styles.container}>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>حالة التوفر للتبرع</Text>
-        <Text style={styles.sectionDescription}>
-          حدد حالتك كمتبرع بالدم
-        </Text>
+        <Text style={styles.sectionDescription}>حدد حالتك كمتبرع بالدم</Text>
       </View>
 
       <View style={styles.section}>
@@ -112,7 +110,10 @@ export const EsfAvailabilityScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleUpdate}
           disabled={submitting}>
           {submitting ? (
@@ -197,4 +198,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

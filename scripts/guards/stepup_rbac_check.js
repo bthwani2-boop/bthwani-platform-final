@@ -6,14 +6,14 @@ const path = require('node:path');
 function parseArgs() {
   const args = process.argv.slice(2);
   const result = { paths: [] };
-  
+
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--paths' && args[i + 1]) {
-      result.paths = args[i + 1].split(',').map(p => p.trim());
+      result.paths = args[i + 1].split(',').map((p) => p.trim());
       i++;
     }
   }
-  
+
   return result;
 }
 
@@ -74,16 +74,22 @@ const output = [
   '',
   '## Status',
   '',
-  checks.stepup_guard_used && checks.rbac_enforced && checks.admin_paths_protected && checks.support_paths_protected
+  checks.stepup_guard_used &&
+  checks.rbac_enforced &&
+  checks.admin_paths_protected &&
+  checks.support_paths_protected
     ? '✅ PASS: All sensitive operations protected with Step-Up and RBAC'
     : '❌ FAIL: Some sensitive operations not properly protected',
   '',
-  ...(findings.length > 0 ? [
-    '## Findings',
-    '',
-    ...findings.map(f => `- ${f}`),
-  ] : []),
+  ...(findings.length > 0 ? ['## Findings', '', ...findings.map((f) => `- ${f}`)] : []),
 ].join('\n');
 
 console.log(output);
-process.exit(checks.stepup_guard_used && checks.rbac_enforced && checks.admin_paths_protected && checks.support_paths_protected ? 0 : 1);
+process.exit(
+  checks.stepup_guard_used &&
+    checks.rbac_enforced &&
+    checks.admin_paths_protected &&
+    checks.support_paths_protected
+    ? 0
+    : 1,
+);

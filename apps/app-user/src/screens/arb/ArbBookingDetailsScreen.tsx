@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useArbStore} from '../../store/arbStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useArbStore } from '../../store/arbStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const ArbBookingDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute();
-  const {bookingId} = route.params as {bookingId: string};
+  const { bookingId } = route.params as { bookingId: string };
   const {
     selectedBooking,
     bookingsLoading,
@@ -31,16 +31,16 @@ export const ArbBookingDetailsScreen: React.FC = () => {
   }, [bookingId, fetchBookingDetails, fetchEscrowStatus]);
 
   const handleChat = () => {
-    navigation.navigate('ArbChat', {bookingId});
+    navigation.navigate('ArbChat', { bookingId });
   };
 
   const handleEscrowStatus = () => {
-    navigation.navigate('ArbEscrowStatus', {bookingId});
+    navigation.navigate('ArbEscrowStatus', { bookingId });
   };
 
   const handleCancel = () => {
     Alert.alert('إلغاء الحجز', 'هل تريد إلغاء هذا الحجز؟', [
-      {text: 'لا', style: 'cancel'},
+      { text: 'لا', style: 'cancel' },
       {
         text: 'نعم',
         style: 'destructive',
@@ -222,4 +222,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

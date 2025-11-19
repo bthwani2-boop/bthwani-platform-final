@@ -1,6 +1,6 @@
 /**
  * Hook to read runtime variables
- * 
+ *
  * In production, these would be fetched from the control panel API
  * For now, we use environment variables or defaults
  */
@@ -30,9 +30,9 @@ export function useRuntimeVar(key: string, defaultValue: string): string {
 export function useServiceMode(service: string): ServiceMode {
   const mode = useRuntimeVar(
     `VAR_WEBAPP_FEATURE_${service.toUpperCase()}_MODE`,
-    getDefaultServiceMode(service)
+    getDefaultServiceMode(service),
   );
-  
+
   return mode as ServiceMode;
 }
 
@@ -51,7 +51,7 @@ function getDefaultServiceMode(service: string): ServiceMode {
     ARB: 'full',
     WLT: 'embedded_only',
   };
-  
+
   return defaults[service.toUpperCase()] || 'hidden';
 }
 
@@ -62,4 +62,3 @@ export function useServiceEnabled(service: string): boolean {
   const mode = useServiceMode(service);
   return mode !== 'hidden';
 }
-

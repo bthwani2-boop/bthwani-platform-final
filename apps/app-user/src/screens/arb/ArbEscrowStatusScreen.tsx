@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,14 +6,14 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useArbStore} from '../../store/arbStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useRoute } from '@react-navigation/native';
+import { useArbStore } from '../../store/arbStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const ArbEscrowStatusScreen: React.FC = () => {
   const route = useRoute();
-  const {bookingId} = route.params as {bookingId: string};
+  const { bookingId } = route.params as { bookingId: string };
   const {
     selectedBooking,
     bookingsLoading,
@@ -88,12 +88,12 @@ export const ArbEscrowStatusScreen: React.FC = () => {
         <View
           style={[
             styles.statusCard,
-            {borderColor: getStatusColor(selectedBooking.escrowStatus)},
+            { borderColor: getStatusColor(selectedBooking.escrowStatus) },
           ]}>
           <Text
             style={[
               styles.statusText,
-              {color: getStatusColor(selectedBooking.escrowStatus)},
+              { color: getStatusColor(selectedBooking.escrowStatus) },
             ]}>
             {getEscrowStatusText(selectedBooking.escrowStatus)}
           </Text>
@@ -115,17 +115,15 @@ export const ArbEscrowStatusScreen: React.FC = () => {
             {selectedBooking.status === 'completed'
               ? 'مكتمل'
               : selectedBooking.status === 'cancelled'
-              ? 'ملغى'
-              : 'قيد التنفيذ'}
+                ? 'ملغى'
+                : 'قيد التنفيذ'}
           </Text>
         </View>
       </View>
 
       <View style={styles.infoSection}>
         <Text style={styles.infoTitle}>معلومات مهمة:</Text>
-        <Text style={styles.infoText}>
-          • العربون محجوز لحين إكمال الحجز
-        </Text>
+        <Text style={styles.infoText}>• العربون محجوز لحين إكمال الحجز</Text>
         <Text style={styles.infoText}>
           • سيتم إفراج العربون تلقائياً عند إكمال الحجز
         </Text>
@@ -202,4 +200,3 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
-

@@ -6,7 +6,11 @@ import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { AccountEntity, AccountType, AccountStatus } from '../../infrastructure/entities/account.entity';
+import {
+  AccountEntity,
+  AccountType,
+  AccountStatus,
+} from '../../infrastructure/entities/account.entity';
 
 describe('TransferService', () => {
   let service: TransferService;
@@ -107,9 +111,7 @@ describe('TransferService', () => {
       toAccount.id = 'account_2';
       toAccount.status = AccountStatus.ACTIVE;
 
-      accountService.getAccount
-        .mockResolvedValueOnce(fromAccount)
-        .mockResolvedValueOnce(toAccount);
+      accountService.getAccount.mockResolvedValueOnce(fromAccount).mockResolvedValueOnce(toAccount);
       ledgerEngine.post.mockResolvedValue([]);
       auditLogger.logTransfer.mockResolvedValue(undefined);
 
@@ -135,12 +137,15 @@ describe('TransferService', () => {
         }),
       );
       expect(auditLogger.logTransfer).toHaveBeenCalled();
-      expect(logger.log).toHaveBeenCalledWith('Internal transfer completed', expect.objectContaining({
-        fromAccountId: 'account_1',
-        toAccountId: 'account_2',
-        amount: 10000,
-        currency: 'YER',
-      }));
+      expect(logger.log).toHaveBeenCalledWith(
+        'Internal transfer completed',
+        expect.objectContaining({
+          fromAccountId: 'account_1',
+          toAccountId: 'account_2',
+          amount: 10000,
+          currency: 'YER',
+        }),
+      );
     });
 
     it('should throw BadRequestException when amount is zero or negative', async () => {
@@ -169,9 +174,7 @@ describe('TransferService', () => {
       toAccount.id = 'account_2';
       toAccount.status = AccountStatus.ACTIVE;
 
-      accountService.getAccount
-        .mockResolvedValueOnce(fromAccount)
-        .mockResolvedValueOnce(toAccount);
+      accountService.getAccount.mockResolvedValueOnce(fromAccount).mockResolvedValueOnce(toAccount);
 
       await expect(service.transfer(request)).rejects.toThrow(BadRequestException);
       await expect(service.transfer(request)).rejects.toThrow('Both accounts must be active');
@@ -192,9 +195,7 @@ describe('TransferService', () => {
       toAccount.id = 'account_2';
       toAccount.status = AccountStatus.CLOSED;
 
-      accountService.getAccount
-        .mockResolvedValueOnce(fromAccount)
-        .mockResolvedValueOnce(toAccount);
+      accountService.getAccount.mockResolvedValueOnce(fromAccount).mockResolvedValueOnce(toAccount);
 
       await expect(service.transfer(request)).rejects.toThrow(BadRequestException);
       await expect(service.transfer(request)).rejects.toThrow('Both accounts must be active');
@@ -216,9 +217,7 @@ describe('TransferService', () => {
       toAccount.id = 'account_2';
       toAccount.status = AccountStatus.ACTIVE;
 
-      accountService.getAccount
-        .mockResolvedValueOnce(fromAccount)
-        .mockResolvedValueOnce(toAccount);
+      accountService.getAccount.mockResolvedValueOnce(fromAccount).mockResolvedValueOnce(toAccount);
       ledgerEngine.post.mockResolvedValue([]);
       auditLogger.logTransfer.mockResolvedValue(undefined);
 
@@ -249,9 +248,7 @@ describe('TransferService', () => {
       toAccount.id = 'account_2';
       toAccount.status = AccountStatus.ACTIVE;
 
-      accountService.getAccount
-        .mockResolvedValueOnce(fromAccount)
-        .mockResolvedValueOnce(toAccount);
+      accountService.getAccount.mockResolvedValueOnce(fromAccount).mockResolvedValueOnce(toAccount);
       ledgerEngine.post.mockResolvedValue([]);
       auditLogger.logTransfer.mockResolvedValue(undefined);
 
@@ -289,9 +286,7 @@ describe('TransferService', () => {
       toAccount.id = 'account_2';
       toAccount.status = AccountStatus.ACTIVE;
 
-      accountService.getAccount
-        .mockResolvedValueOnce(fromAccount)
-        .mockResolvedValueOnce(toAccount);
+      accountService.getAccount.mockResolvedValueOnce(fromAccount).mockResolvedValueOnce(toAccount);
       ledgerEngine.post.mockResolvedValue([]);
       auditLogger.logTransfer.mockResolvedValue(undefined);
 
@@ -309,4 +304,3 @@ describe('TransferService', () => {
     });
   });
 });
-

@@ -19,8 +19,7 @@ export class FieldNotificationsAdapter {
     private readonly logger: LoggerService,
   ) {
     this.notificationsBaseUrl =
-      this.configService.get<string>('NOTIFICATIONS_SERVICE_URL') ||
-      'http://localhost:3005';
+      this.configService.get<string>('NOTIFICATIONS_SERVICE_URL') || 'http://localhost:3005';
   }
 
   async sendTaskNotification(
@@ -31,49 +30,54 @@ export class FieldNotificationsAdapter {
   ): Promise<void> {
     try {
       await firstValueFrom(
-        this.httpService.post(
-          `${this.notificationsBaseUrl}/notifications/push`,
-          {
-            recipient_id: agentId,
-            channel: 'field_app',
-            type: `task_${type}`,
-            data: {
-              task_id: taskId,
-              ...data,
-            },
+        this.httpService.post(`${this.notificationsBaseUrl}/notifications/push`, {
+          recipient_id: agentId,
+          channel: 'field_app',
+          type: `task_${type}`,
+          data: {
+            task_id: taskId,
+            ...data,
           },
-        ),
+        }),
       );
     } catch (error) {
-      this.logger.error('Notifications adapter: Send task notification failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-        taskId,
-      });
+      this.logger.error(
+        'Notifications adapter: Send task notification failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+          taskId,
+        },
+      );
     }
   }
 
-  async sendSlaAlert(agentId: string, taskId: string, slaInfo: Record<string, unknown>): Promise<void> {
+  async sendSlaAlert(
+    agentId: string,
+    taskId: string,
+    slaInfo: Record<string, unknown>,
+  ): Promise<void> {
     try {
       await firstValueFrom(
-        this.httpService.post(
-          `${this.notificationsBaseUrl}/notifications/push`,
-          {
-            recipient_id: agentId,
-            channel: 'field_app',
-            type: 'sla_alert',
-            data: {
-              task_id: taskId,
-              ...slaInfo,
-            },
+        this.httpService.post(`${this.notificationsBaseUrl}/notifications/push`, {
+          recipient_id: agentId,
+          channel: 'field_app',
+          type: 'sla_alert',
+          data: {
+            task_id: taskId,
+            ...slaInfo,
           },
-        ),
+        }),
       );
     } catch (error) {
-      this.logger.error('Notifications adapter: Send SLA alert failed', error instanceof Error ? error.message : 'Unknown error', {
-        agentId,
-        taskId,
-      });
+      this.logger.error(
+        'Notifications adapter: Send SLA alert failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          agentId,
+          taskId,
+        },
+      );
     }
   }
 }
-

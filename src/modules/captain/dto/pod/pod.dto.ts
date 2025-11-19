@@ -29,4 +29,3 @@ export class SubmitPodPhotoDto {
   @IsString()
   notes?: string;
 }
-

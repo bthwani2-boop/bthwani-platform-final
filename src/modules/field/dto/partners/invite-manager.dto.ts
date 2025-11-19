@@ -1,10 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  IsEmail,
-  Length,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, IsEmail, Length } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class InviteManagerDto {
@@ -34,4 +28,3 @@ export class InviteManagerDto {
   @IsString()
   role?: string;
 }
-

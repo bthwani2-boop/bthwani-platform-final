@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,12 +9,12 @@ import {
   Alert,
   FlatList,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {KnzStackParamList} from '../../types';
-import {useKnzStore} from '../../store/knzStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { KnzStackParamList } from '../../types';
+import { useKnzStore } from '../../store/knzStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -24,7 +24,7 @@ type NavigationProp = NativeStackNavigationProp<
 export const KnzListingDetailsScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute();
-  const {listingId} = route.params as {listingId: string};
+  const { listingId } = route.params as { listingId: string };
   const {
     selectedListing,
     listingsLoading,
@@ -59,7 +59,7 @@ export const KnzListingDetailsScreen: React.FC = () => {
   };
 
   const handleCreateOrder = () => {
-    navigation.navigate('KnzCreateOrder', {listingId});
+    navigation.navigate('KnzCreateOrder', { listingId });
   };
 
   const handleContactSeller = () => {
@@ -72,10 +72,10 @@ export const KnzListingDetailsScreen: React.FC = () => {
       'الإبلاغ عن إساءة',
       'الرجاء إدخال سبب الإبلاغ',
       [
-        {text: 'إلغاء', style: 'cancel'},
+        { text: 'إلغاء', style: 'cancel' },
         {
           text: 'إرسال',
-          onPress: async (reason) => {
+          onPress: async reason => {
             if (reason && reason.trim()) {
               try {
                 await reportAbuse(listingId, {
@@ -99,7 +99,10 @@ export const KnzListingDetailsScreen: React.FC = () => {
 
   if (listingsError) {
     return (
-      <ErrorView message={listingsError} onRetry={() => fetchListingDetails(listingId)} />
+      <ErrorView
+        message={listingsError}
+        onRetry={() => fetchListingDetails(listingId)}
+      />
     );
   }
 
@@ -113,14 +116,14 @@ export const KnzListingDetailsScreen: React.FC = () => {
         <View style={styles.imagesSection}>
           <FlatList
             data={selectedListing.images}
-            renderItem={({item}) => (
-              <Image source={{uri: item}} style={styles.mainImage} />
+            renderItem={({ item }) => (
+              <Image source={{ uri: item }} style={styles.mainImage} />
             )}
             keyExtractor={(item, index) => index.toString()}
             horizontal
             pagingEnabled
             showsHorizontalScrollIndicator={false}
-            onMomentumScrollEnd={(event) => {
+            onMomentumScrollEnd={event => {
               const index = Math.round(
                 event.nativeEvent.contentOffset.x /
                   event.nativeEvent.layoutMeasurement.width,
@@ -157,7 +160,9 @@ export const KnzListingDetailsScreen: React.FC = () => {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>الوصف</Text>
-          <Text style={styles.description}>{selectedListing.descriptionAr}</Text>
+          <Text style={styles.description}>
+            {selectedListing.descriptionAr}
+          </Text>
         </View>
 
         <View style={styles.section}>
@@ -168,8 +173,8 @@ export const KnzListingDetailsScreen: React.FC = () => {
               {selectedListing.condition === 'new'
                 ? 'جديد'
                 : selectedListing.condition === 'used'
-                ? 'مستعمل'
-                : 'مجدّد'}
+                  ? 'مستعمل'
+                  : 'مجدّد'}
             </Text>
           </View>
           {selectedListing.categoryNameAr && (
@@ -375,4 +380,3 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
-

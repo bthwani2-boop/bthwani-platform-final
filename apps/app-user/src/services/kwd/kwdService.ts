@@ -1,18 +1,14 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
-import {
-  KwdJob,
-  CreateJobRequest,
-  ReportAbuseRequest,
-} from '../../types/kwd';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
+import { KwdJob, CreateJobRequest, ReportAbuseRequest } from '../../types/kwd';
 
 class KwdService {
   async searchJobs(
     query: string,
-    params?: {category?: string; location?: string},
+    params?: { category?: string; location?: string },
   ): Promise<KwdJob[]> {
     return apiClient.get(API_ENDPOINTS.KWD.SEARCH, {
-      params: {q: query, ...params},
+      params: { q: query, ...params },
     });
   }
 
@@ -30,4 +26,3 @@ class KwdService {
 }
 
 export const kwdService = new KwdService();
-

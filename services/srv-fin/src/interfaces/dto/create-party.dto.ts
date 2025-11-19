@@ -45,4 +45,3 @@ export class CreatePartyDto {
     swift?: string;
   };
 }
-

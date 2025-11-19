@@ -56,14 +56,12 @@ export default function ChartOfAccountsPage() {
           }`}
           onClick={() => hasChildren && toggleNode(account.id)}
         >
-          {hasChildren && (
-            <span className="mr-2 w-4 text-center">
-              {isExpanded ? '▼' : '▶'}
-            </span>
-          )}
+          {hasChildren && <span className="mr-2 w-4 text-center">{isExpanded ? '▼' : '▶'}</span>}
           {!hasChildren && <span className="mr-2 w-4"></span>}
           <span className="font-mono text-sm text-gray-600 w-20">{account.code}</span>
-          <span className="flex-1">{i18n.language === 'ar' ? account.name_ar : account.name_en}</span>
+          <span className="flex-1">
+            {i18n.language === 'ar' ? account.name_ar : account.name_en}
+          </span>
           <span className="text-xs text-gray-500">{account.type}</span>
           {account.is_postable && (
             <span className="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
@@ -72,9 +70,7 @@ export default function ChartOfAccountsPage() {
           )}
         </div>
         {hasChildren && isExpanded && (
-          <div>
-            {account.children!.map((child) => renderAccountTree(child, level + 1))}
-          </div>
+          <div>{account.children!.map((child) => renderAccountTree(child, level + 1))}</div>
         )}
       </div>
     );
@@ -84,9 +80,7 @@ export default function ChartOfAccountsPage() {
     <DashboardShell surface="finance" role="finance" screenId="fin.ledger.chart_of_accounts">
       <div className="p-6" dir={i18n.dir()}>
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold">
-            {t('fin.coa.title', 'شجرة الحسابات')}
-          </h1>
+          <h1 className="text-2xl font-bold">{t('fin.coa.title', 'شجرة الحسابات')}</h1>
           <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
             {t('fin.coa.addAccount', 'إضافة حساب')}
           </button>
@@ -103,21 +97,14 @@ export default function ChartOfAccountsPage() {
                 <span className="font-mono text-sm text-gray-600 w-20">
                   {t('fin.coa.code', 'الكود')}
                 </span>
-                <span className="flex-1 font-medium">
-                  {t('fin.coa.name', 'الاسم')}
-                </span>
-                <span className="text-xs text-gray-500">
-                  {t('fin.coa.type', 'النوع')}
-                </span>
+                <span className="flex-1 font-medium">{t('fin.coa.name', 'الاسم')}</span>
+                <span className="text-xs text-gray-500">{t('fin.coa.type', 'النوع')}</span>
               </div>
             </div>
-            <div className="divide-y">
-              {accounts.map((account) => renderAccountTree(account))}
-            </div>
+            <div className="divide-y">{accounts.map((account) => renderAccountTree(account))}</div>
           </div>
         )}
       </div>
     </DashboardShell>
   );
 }
-

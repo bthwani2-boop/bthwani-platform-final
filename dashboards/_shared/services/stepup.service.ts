@@ -1,6 +1,6 @@
 /**
  * Step-Up Authentication Service
- * 
+ *
  * Manages step-up authentication for sensitive actions
  * Integrates with backend StepUpGuard
  */
@@ -210,4 +210,3 @@ export class StepUpService {
 
 // Singleton instance
 export const stepUpService = new StepUpService();
-

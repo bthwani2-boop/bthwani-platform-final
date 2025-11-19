@@ -19,8 +19,7 @@ export class FieldMediaStoreAdapter {
     private readonly logger: LoggerService,
   ) {
     this.mediaStoreBaseUrl =
-      this.configService.get<string>('MEDIA_STORE_SERVICE_URL') ||
-      'http://localhost:3004';
+      this.configService.get<string>('MEDIA_STORE_SERVICE_URL') || 'http://localhost:3004';
   }
 
   async generatePresignedUrl(data: {
@@ -36,16 +35,17 @@ export class FieldMediaStoreAdapter {
   }> {
     try {
       const response = await firstValueFrom(
-        this.httpService.post(
-          `${this.mediaStoreBaseUrl}/media/presigned-url`,
-          data,
-        ),
+        this.httpService.post(`${this.mediaStoreBaseUrl}/media/presigned-url`, data),
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Media store adapter: Generate presigned URL failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId: data.partner_id,
-      });
+      this.logger.error(
+        'Media store adapter: Generate presigned URL failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId: data.partner_id,
+        },
+      );
       throw error;
     }
   }
@@ -59,39 +59,39 @@ export class FieldMediaStoreAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Media store adapter: Verify upload failed', error instanceof Error ? error.message : 'Unknown error', {
-        mediaId,
-        agentId,
-      });
+      this.logger.error(
+        'Media store adapter: Verify upload failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          mediaId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
 
-  async listPartnerMedia(
-    partnerId: string,
-    agentId: string,
-    type?: string,
-  ): Promise<unknown> {
+  async listPartnerMedia(partnerId: string, agentId: string, type?: string): Promise<unknown> {
     try {
       const response = await firstValueFrom(
-        this.httpService.get(
-          `${this.mediaStoreBaseUrl}/media/partners/${partnerId}`,
-          {
-            params: {
-              agent_id: agentId,
-              ...(type && { type }),
-            },
+        this.httpService.get(`${this.mediaStoreBaseUrl}/media/partners/${partnerId}`, {
+          params: {
+            agent_id: agentId,
+            ...(type && { type }),
           },
-        ),
+        }),
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Media store adapter: List partner media failed', error instanceof Error ? error.message : 'Unknown error', {
-        partnerId,
-        agentId,
-      });
+      this.logger.error(
+        'Media store adapter: List partner media failed',
+        error instanceof Error ? error.message : 'Unknown error',
+        {
+          partnerId,
+          agentId,
+        },
+      );
       throw error;
     }
   }
 }
-

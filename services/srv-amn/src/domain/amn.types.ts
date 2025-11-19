@@ -6,7 +6,7 @@
 
 /**
  * AMN Trip Status Enum
- * 
+ *
  * State machine:
  * PENDING -> SEARCHING -> ACCEPTED -> ARRIVED -> ONBOARD -> IN_TRIP -> COMPLETED
  * PENDING -> CANCELLED
@@ -47,4 +47,3 @@ export interface TripRoute {
   dropoff: GeoPoint;
   waypoints?: GeoPoint[];
 }
-

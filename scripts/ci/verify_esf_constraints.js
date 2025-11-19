@@ -14,8 +14,9 @@ const migrationContent = fs.readFileSync(migrationPath, 'utf8');
 
 const checks = {
   abo_rh_strict: {
-    pass: /CHECK.*abo_type.*IN.*\(.*'A'.*'B'.*'AB'.*'O'\)/i.test(migrationContent) &&
-          /CHECK.*rh_factor.*IN.*\(.*'\+'.*'-'\)/i.test(migrationContent),
+    pass:
+      /CHECK.*abo_type.*IN.*\(.*'A'.*'B'.*'AB'.*'O'\)/i.test(migrationContent) &&
+      /CHECK.*rh_factor.*IN.*\(.*'\+'.*'-'\)/i.test(migrationContent),
     detail: 'ABO/Rh strict enum constraints',
   },
   cooldown: {
@@ -27,8 +28,9 @@ const checks = {
     detail: 'Location/radius support',
   },
   indexes: {
-    pass: /CREATE INDEX.*esf_requests/i.test(migrationContent) &&
-          /CREATE INDEX.*esf_donor_profiles/i.test(migrationContent),
+    pass:
+      /CREATE INDEX.*esf_requests/i.test(migrationContent) &&
+      /CREATE INDEX.*esf_donor_profiles/i.test(migrationContent),
     detail: 'Performance indexes',
   },
 };
@@ -46,4 +48,3 @@ const output = {
 
 console.log(JSON.stringify(output, null, 2));
 process.exit(allPass ? 0 : 1);
-

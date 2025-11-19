@@ -31,4 +31,3 @@ export class PartnerRepository {
     return this.repository.findOne({ id });
   }
 }
-

@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   EsfRequest,
   EsfMatch,
@@ -7,7 +7,7 @@ import {
   UpdateAvailabilityRequest,
   SendMessageRequest,
 } from '../types/esf';
-import {esfService} from '../services/esf/esfService';
+import { esfService } from '../services/esf/esfService';
 
 interface EsfState {
   // Requests
@@ -78,7 +78,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
 
   // Requests
   fetchRequests: async () => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       const requests = await esfService.getRequests();
       set({
@@ -94,7 +94,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
   },
 
   createRequest: async (request: CreateRequestRequest) => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       const newRequest = await esfService.createRequest(request);
       set({
@@ -113,11 +113,11 @@ export const useEsfStore = create<EsfState>((set, get) => ({
   },
 
   cancelRequest: async (requestId: string) => {
-    set({requestsLoading: true, requestsError: null});
+    set({ requestsLoading: true, requestsError: null });
     try {
       await esfService.cancelRequest(requestId);
       await get().fetchRequests();
-      set({requestsLoading: false});
+      set({ requestsLoading: false });
     } catch (error: any) {
       set({
         requestsLoading: false,
@@ -129,7 +129,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
 
   // Matches
   fetchMatches: async () => {
-    set({matchesLoading: true});
+    set({ matchesLoading: true });
     try {
       const matches = await esfService.getMatches();
       set({
@@ -137,7 +137,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
         matchesLoading: false,
       });
     } catch (error: any) {
-      set({matchesLoading: false});
+      set({ matchesLoading: false });
       console.error('Matches error:', error);
     }
   },
@@ -145,13 +145,13 @@ export const useEsfStore = create<EsfState>((set, get) => ({
   selectMatch: async (matchId: string) => {
     const match = get().matches.find(m => m.id === matchId);
     if (match) {
-      set({selectedMatch: match});
+      set({ selectedMatch: match });
     }
   },
 
   // Messages
   fetchMessages: async (matchId: string) => {
-    set({messagesLoading: true});
+    set({ messagesLoading: true });
     try {
       const messages = await esfService.getMessages(matchId);
       set({
@@ -159,7 +159,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
         messagesLoading: false,
       });
     } catch (error: any) {
-      set({messagesLoading: false});
+      set({ messagesLoading: false });
       console.error('Messages error:', error);
     }
   },
@@ -176,7 +176,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
 
   // Availability
   fetchAvailability: async () => {
-    set({availabilityLoading: true});
+    set({ availabilityLoading: true });
     try {
       const availability = await esfService.getAvailability();
       set({
@@ -184,13 +184,13 @@ export const useEsfStore = create<EsfState>((set, get) => ({
         availabilityLoading: false,
       });
     } catch (error: any) {
-      set({availabilityLoading: false});
+      set({ availabilityLoading: false });
       console.error('Availability error:', error);
     }
   },
 
   updateAvailability: async (request: UpdateAvailabilityRequest) => {
-    set({availabilityLoading: true});
+    set({ availabilityLoading: true });
     try {
       const availability = await esfService.updateAvailability(request);
       set({
@@ -198,7 +198,7 @@ export const useEsfStore = create<EsfState>((set, get) => ({
         availabilityLoading: false,
       });
     } catch (error: any) {
-      set({availabilityLoading: false});
+      set({ availabilityLoading: false });
       console.error('Update availability error:', error);
       throw error;
     }
@@ -206,15 +206,14 @@ export const useEsfStore = create<EsfState>((set, get) => ({
 
   // Utils
   setSelectedRequest: (request: EsfRequest | null) => {
-    set({selectedRequest: request});
+    set({ selectedRequest: request });
   },
 
   setSelectedMatch: (match: EsfMatch | null) => {
-    set({selectedMatch: match});
+    set({ selectedMatch: match });
   },
 
   clearError: () => {
-    set({requestsError: null});
+    set({ requestsError: null });
   },
 }));
-

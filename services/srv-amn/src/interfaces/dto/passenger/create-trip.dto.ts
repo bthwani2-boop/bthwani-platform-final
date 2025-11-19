@@ -1,4 +1,14 @@
-import { IsUUID, IsNotEmpty, IsString, IsOptional, ValidateNested, IsBoolean, IsArray, IsNumber, IsEnum } from 'class-validator';
+import {
+  IsUUID,
+  IsNotEmpty,
+  IsString,
+  IsOptional,
+  ValidateNested,
+  IsBoolean,
+  IsArray,
+  IsNumber,
+  IsEnum,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -13,7 +23,11 @@ export class FamilyMemberDto {
   @IsNumber()
   age?: number;
 
-  @ApiProperty({ description: 'Gender of family member', enum: ['male', 'female'], required: false })
+  @ApiProperty({
+    description: 'Gender of family member',
+    enum: ['male', 'female'],
+    required: false,
+  })
   @IsOptional()
   @IsEnum(['male', 'female'])
   gender?: 'male' | 'female';
@@ -39,7 +53,10 @@ export class TripPreferencesDto {
 }
 
 export class CreateTripDto {
-  @ApiProperty({ description: 'Quote ID to create trip from', example: '123e4567-e89b-12d3-a456-426614174000' })
+  @ApiProperty({
+    description: 'Quote ID to create trip from',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
   @IsUUID()
   @IsNotEmpty()
   quote_id!: string;
@@ -60,10 +77,13 @@ export class CreateTripDto {
   @IsString()
   notes_for_captain?: string;
 
-  @ApiProperty({ description: 'Trip preferences (family mode, mahram)', type: TripPreferencesDto, required: false })
+  @ApiProperty({
+    description: 'Trip preferences (family mode, mahram)',
+    type: TripPreferencesDto,
+    required: false,
+  })
   @IsOptional()
   @ValidateNested()
   @Type(() => TripPreferencesDto)
   preferences?: TripPreferencesDto;
 }
-

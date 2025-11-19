@@ -61,4 +61,3 @@ export class CaptainPodController {
     return this.podService.submitPodPhoto(user.sub, jobId, submitDto, idempotencyKey);
   }
 }
-

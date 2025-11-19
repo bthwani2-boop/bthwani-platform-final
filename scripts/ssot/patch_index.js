@@ -8,7 +8,8 @@ const fs = require('fs');
 const path = require('path');
 
 const args = process.argv.slice(2);
-const indexPath = args.find((arg) => arg.startsWith('--index'))?.split('=')[1] || 'registry/SSOT_INDEX.json';
+const indexPath =
+  args.find((arg) => arg.startsWith('--index'))?.split('=')[1] || 'registry/SSOT_INDEX.json';
 const addArgs = args.filter((arg) => arg.startsWith('--add')).map((arg) => arg.split('=')[1]);
 
 console.log('📝 Patching SSOT Index...');
@@ -106,4 +107,3 @@ fs.writeFileSync(indexPath, JSON.stringify(index, null, 2));
 console.log(`\n✅ Index updated: ${indexPath}`);
 console.log(`Total services: ${index.services.length}`);
 console.log(`KWD artifacts: ${Object.keys(kwdService.artifacts).length}`);
-

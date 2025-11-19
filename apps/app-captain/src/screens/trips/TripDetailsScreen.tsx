@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {amnService} from '../../services/amn/amnService';
-import {Trip} from '../../types/amn';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { amnService } from '../../services/amn/amnService';
+import { Trip } from '../../types/amn';
 
 export const TripDetailsScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
-  const route = useRoute<{params: {tripId: string}}>();
+  const route = useRoute<{ params: { tripId: string } }>();
   const [loading, setLoading] = useState(true);
   const [trip, setTrip] = useState<Trip | null>(null);
 
@@ -71,9 +71,8 @@ export const TripDetailsScreen: React.FC = () => {
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.sosButton}
-            onPress={() =>
-              navigation.navigate('TripSOS', {tripId: trip.id})
-            }>
+            onPress={() => navigation.navigate('TripSOS', { tripId: trip.id })}
+          >
             <Text style={styles.buttonText}>{t('trips.sos')}</Text>
           </TouchableOpacity>
         </View>
@@ -133,4 +132,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

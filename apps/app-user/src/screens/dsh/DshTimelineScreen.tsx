@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,17 +7,17 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {DshTimelineEvent} from '../../types/dsh';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { DshTimelineEvent } from '../../types/dsh';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const DshTimelineScreen: React.FC = () => {
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {timeline, timelineLoading, fetchTimeline} = useDshStore();
+  const { orderId } = route.params as { orderId: string };
+  const { timeline, timelineLoading, fetchTimeline } = useDshStore();
 
   useEffect(() => {
     fetchTimeline(orderId);
@@ -56,7 +56,13 @@ export const DshTimelineScreen: React.FC = () => {
     return colors[type] || '#666';
   };
 
-  const renderTimelineItem = ({item, index}: {item: DshTimelineEvent; index: number}) => {
+  const renderTimelineItem = ({
+    item,
+    index,
+  }: {
+    item: DshTimelineEvent;
+    index: number;
+  }) => {
     const isLast = index === timeline.length - 1;
 
     return (
@@ -66,7 +72,7 @@ export const DshTimelineScreen: React.FC = () => {
           <View
             style={[
               styles.timelineDot,
-              {backgroundColor: getEventColor(item.type)},
+              { backgroundColor: getEventColor(item.type) },
             ]}>
             <Text style={styles.timelineIcon}>{getEventIcon(item.type)}</Text>
           </View>
@@ -97,10 +103,7 @@ export const DshTimelineScreen: React.FC = () => {
 
   if (timeline.length === 0) {
     return (
-      <EmptyState
-        title="لا توجد أحداث"
-        message="لم يتم تسجيل أي أحداث بعد"
-      />
+      <EmptyState title="لا توجد أحداث" message="لم يتم تسجيل أي أحداث بعد" />
     );
   }
 
@@ -149,7 +152,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: '#fff',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 3,
@@ -163,7 +166,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 8,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 2,
@@ -203,4 +206,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

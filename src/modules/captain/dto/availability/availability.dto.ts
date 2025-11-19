@@ -26,4 +26,3 @@ export class UpdateAvailabilityDto {
   @IsEnum(ServiceType, { each: true })
   activeServices?: ServiceType[];
 }
-

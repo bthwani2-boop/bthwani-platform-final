@@ -2,9 +2,15 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { LoggerService } from '@core/services/logger.service';
 import { TripRepository } from '../../infrastructure/repositories/trip.repository';
 import { OfferRepository } from '../../infrastructure/repositories/offer.repository';
-import { UpdateTripStatusDto, TripStatus } from '../../interfaces/dto/captain/update-trip-status.dto';
+import {
+  UpdateTripStatusDto,
+  TripStatus,
+} from '../../interfaces/dto/captain/update-trip-status.dto';
 import { CaptainRespondOfferDto } from '../../interfaces/dto/captain/respond-offer.dto';
-import { TripEntity, TripStatus as TripStatusEnum } from '../../infrastructure/entities/trip.entity';
+import {
+  TripEntity,
+  TripStatus as TripStatusEnum,
+} from '../../infrastructure/entities/trip.entity';
 import { AmnOfferEntity, OfferStatus } from '../../infrastructure/entities/offer.entity';
 
 @Injectable()
@@ -75,8 +81,8 @@ export class CaptainCommandService {
         });
       }
 
-    // Check trip status
-    if (trip.status !== TripStatusEnum.PENDING) {
+      // Check trip status
+      if (trip.status !== TripStatusEnum.PENDING) {
         throw new BadRequestException({
           type: 'https://errors.bthwani.com/amn/trip_not_available',
           title: 'Trip Not Available',
@@ -94,12 +100,12 @@ export class CaptainCommandService {
       // Update trip (use ACCEPTED instead of ASSIGNED to match unified enum)
       trip.captain_id = captainId;
       trip.status = TripStatusEnum.ACCEPTED;
-      
+
       // If offer has negotiated fare, update trip fare
       if (offer.negotiated_fare_yer) {
         trip.fare_yer = offer.negotiated_fare_yer;
       }
-      
+
       await this.tripRepository.update(trip);
 
       // Reject other offers for this trip
@@ -220,4 +226,3 @@ export class CaptainCommandService {
     }
   }
 }
-

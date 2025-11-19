@@ -179,4 +179,3 @@ export const ContextPanel: React.FC<ContextPanelProps> = ({
 };
 
 export default ContextPanel;
-

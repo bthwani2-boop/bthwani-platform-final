@@ -25,4 +25,3 @@ export class UpdateTripStatusDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

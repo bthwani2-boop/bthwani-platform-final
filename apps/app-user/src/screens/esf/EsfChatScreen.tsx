@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -9,23 +9,24 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useEsfStore} from '../../store/esfStore';
-import {EsfMessage} from '../../types/esf';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useRoute } from '@react-navigation/native';
+import { useEsfStore } from '../../store/esfStore';
+import { EsfMessage } from '../../types/esf';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const EsfChatScreen: React.FC = () => {
   const route = useRoute();
-  const {matchId} = route.params as {matchId: string};
-  const {messages, messagesLoading, fetchMessages, sendMessage} = useEsfStore();
+  const { matchId } = route.params as { matchId: string };
+  const { messages, messagesLoading, fetchMessages, sendMessage } =
+    useEsfStore();
   const [messageText, setMessageText] = useState('');
   const [sending, setSending] = useState(false);
   const flatListRef = useRef<FlatList>(null);
 
   useEffect(() => {
     fetchMessages(matchId);
-    
+
     const interval = setInterval(() => {
       fetchMessages(matchId);
     }, 5000);
@@ -43,9 +44,9 @@ export const EsfChatScreen: React.FC = () => {
     setSending(true);
 
     try {
-      await sendMessage(matchId, {message: text});
+      await sendMessage(matchId, { message: text });
       setTimeout(() => {
-        flatListRef.current?.scrollToEnd({animated: true});
+        flatListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     } catch (error: any) {
       setMessageText(text);
@@ -63,7 +64,7 @@ export const EsfChatScreen: React.FC = () => {
     });
   };
 
-  const renderMessage = ({item}: {item: EsfMessage}) => {
+  const renderMessage = ({ item }: { item: EsfMessage }) => {
     const isMe = item.senderType === 'requester'; // TODO: Get current user ID
     return (
       <View
@@ -228,4 +229,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

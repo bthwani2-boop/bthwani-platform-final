@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,13 +8,13 @@ import {
   Image,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {KnzStackParamList} from '../../types';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzListing} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { KnzStackParamList } from '../../types';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzListing } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -23,7 +23,7 @@ type NavigationProp = NativeStackNavigationProp<
 
 export const KnzFavoritesScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
-  const {favorites, favoritesLoading, fetchFavorites} = useKnzStore();
+  const { favorites, favoritesLoading, fetchFavorites } = useKnzStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -37,16 +37,16 @@ export const KnzFavoritesScreen: React.FC = () => {
   };
 
   const handleListingPress = (listing: KnzListing) => {
-    navigation.navigate('KnzListingDetails', {listingId: listing.id});
+    navigation.navigate('KnzListingDetails', { listingId: listing.id });
   };
 
-  const renderListingItem = ({item}: {item: KnzListing}) => (
+  const renderListingItem = ({ item }: { item: KnzListing }) => (
     <TouchableOpacity
       style={styles.listingCard}
       onPress={() => handleListingPress(item)}>
       {item.images && item.images.length > 0 ? (
         <Image
-          source={{uri: item.images[0]}}
+          source={{ uri: item.images[0] }}
           style={styles.listingImage}
           resizeMode="cover"
         />
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     margin: 4,
     overflow: 'hidden',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -160,4 +160,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

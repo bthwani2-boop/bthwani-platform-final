@@ -50,9 +50,7 @@ export class ExportService {
     });
 
     if (!payrollRun) {
-      throw new BadRequestException(
-        `Payroll run not found: ${input.payrollRunId}`,
-      );
+      throw new BadRequestException(`Payroll run not found: ${input.payrollRunId}`);
     }
 
     if (payrollRun.status !== 'locked' && payrollRun.status !== 'approved') {
@@ -61,12 +59,9 @@ export class ExportService {
       );
     }
 
-    const privacyLevel =
-      input.privacyLevel || HR_CONFIG.PAYROLL_EXPORT_PRIVACY_LEVEL;
+    const privacyLevel = input.privacyLevel || HR_CONFIG.PAYROLL_EXPORT_PRIVACY_LEVEL;
 
-    const items = await this.payrollItemRepo.findByPayrollRunId(
-      payrollRun.id,
-    );
+    const items = await this.payrollItemRepo.findByPayrollRunId(payrollRun.id);
 
     // Build CSV/Excel data
     const headers = [
@@ -178,4 +173,3 @@ export class ExportService {
     return iban.substring(0, 2) + '**' + iban.substring(iban.length - 2);
   }
 }
-

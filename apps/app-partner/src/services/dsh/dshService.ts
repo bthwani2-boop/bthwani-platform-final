@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   Order,
   Product,
@@ -12,17 +12,13 @@ import {
   OrderNote,
   ChatMessage,
 } from '../../types/dsh';
-import {PaginatedResponse} from '../../types';
+import { PaginatedResponse } from '../../types';
 
 class DshService {
   // Orders
-  async getOrders(
-    status?: string,
-    page = 1,
-    limit = 20,
-  ): Promise<PaginatedResponse<Order>> {
+  async getOrders(status?: string, page = 1, limit = 20): Promise<PaginatedResponse<Order>> {
     return apiClient.get(API_ENDPOINTS.DSH.ORDERS, {
-      params: {status, page, limit},
+      params: { status, page, limit },
     });
   }
 
@@ -30,45 +26,27 @@ class DshService {
     return apiClient.get(API_ENDPOINTS.DSH.ORDER_DETAILS(orderId));
   }
 
-  async acceptOrder(
-    orderId: string,
-    request?: OrderActionRequest,
-  ): Promise<Order> {
+  async acceptOrder(orderId: string, request?: OrderActionRequest): Promise<Order> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_ACCEPT(orderId), request);
   }
 
-  async rejectOrder(
-    orderId: string,
-    request: OrderActionRequest,
-  ): Promise<void> {
+  async rejectOrder(orderId: string, request: OrderActionRequest): Promise<void> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_REJECT(orderId), request);
   }
 
-  async prepareOrder(
-    orderId: string,
-    request?: OrderActionRequest,
-  ): Promise<Order> {
+  async prepareOrder(orderId: string, request?: OrderActionRequest): Promise<Order> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_PREPARE(orderId), request);
   }
 
-  async markReady(
-    orderId: string,
-    request?: OrderActionRequest,
-  ): Promise<Order> {
+  async markReady(orderId: string, request?: OrderActionRequest): Promise<Order> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_READY(orderId), request);
   }
 
-  async dispatchOrder(
-    orderId: string,
-    request?: OrderActionRequest,
-  ): Promise<Order> {
+  async dispatchOrder(orderId: string, request?: OrderActionRequest): Promise<Order> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_DISPATCH(orderId), request);
   }
 
-  async cancelOrder(
-    orderId: string,
-    request: OrderActionRequest,
-  ): Promise<void> {
+  async cancelOrder(orderId: string, request: OrderActionRequest): Promise<void> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_CANCEL(orderId), request);
   }
 
@@ -79,7 +57,7 @@ class DshService {
   // Products
   async getProducts(page = 1, limit = 20): Promise<PaginatedResponse<Product>> {
     return apiClient.get(API_ENDPOINTS.DSH.PRODUCTS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -91,10 +69,7 @@ class DshService {
     return apiClient.post(API_ENDPOINTS.DSH.PRODUCT_CREATE, data);
   }
 
-  async updateProduct(
-    productId: string,
-    data: Partial<Product>,
-  ): Promise<Product> {
+  async updateProduct(productId: string, data: Partial<Product>): Promise<Product> {
     return apiClient.patch(API_ENDPOINTS.DSH.PRODUCT_UPDATE(productId), data);
   }
 
@@ -107,10 +82,7 @@ class DshService {
     return apiClient.get(API_ENDPOINTS.DSH.INVENTORY);
   }
 
-  async updateInventory(
-    inventoryId: string,
-    data: Partial<InventoryItem>,
-  ): Promise<InventoryItem> {
+  async updateInventory(inventoryId: string, data: Partial<InventoryItem>): Promise<InventoryItem> {
     return apiClient.patch(API_ENDPOINTS.DSH.INVENTORY_UPDATE(inventoryId), data);
   }
 
@@ -146,10 +118,7 @@ class DshService {
     return apiClient.get(API_ENDPOINTS.DSH.ORDER_CHAT(orderId));
   }
 
-  async sendChatMessage(
-    orderId: string,
-    request: SendMessageRequest,
-  ): Promise<ChatMessage> {
+  async sendChatMessage(orderId: string, request: SendMessageRequest): Promise<ChatMessage> {
     return apiClient.post(API_ENDPOINTS.DSH.ORDER_CHAT_SEND(orderId), request);
   }
 
@@ -161,14 +130,14 @@ class DshService {
   // Analytics
   async getAnalytics(period?: string): Promise<any> {
     return apiClient.get(API_ENDPOINTS.DSH.ANALYTICS, {
-      params: {period},
+      params: { period },
     });
   }
 
   // Settlements
   async getSettlements(page = 1, limit = 20): Promise<PaginatedResponse<any>> {
     return apiClient.get(API_ENDPOINTS.DSH.SETTLEMENTS, {
-      params: {page, limit},
+      params: { page, limit },
     });
   }
 
@@ -178,4 +147,3 @@ class DshService {
 }
 
 export const dshService = new DshService();
-

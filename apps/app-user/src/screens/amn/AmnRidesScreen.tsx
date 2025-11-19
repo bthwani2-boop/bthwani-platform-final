@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useAmnStore} from '../../store/amnStore';
-import {AmnRide} from '../../types/amn';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useAmnStore } from '../../store/amnStore';
+import { AmnRide } from '../../types/amn';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const AmnRidesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {rides, ridesLoading, fetchRides} = useAmnStore();
+  const { rides, ridesLoading, fetchRides } = useAmnStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -29,10 +29,10 @@ export const AmnRidesScreen: React.FC = () => {
   };
 
   const handleRidePress = (ride: AmnRide) => {
-    navigation.navigate('AmnTripDetails', {tripId: ride.tripId});
+    navigation.navigate('AmnTripDetails', { tripId: ride.tripId });
   };
 
-  const renderRide = ({item}: {item: AmnRide}) => (
+  const renderRide = ({ item }: { item: AmnRide }) => (
     <TouchableOpacity
       style={styles.rideCard}
       onPress={() => handleRidePress(item)}>
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -134,4 +134,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

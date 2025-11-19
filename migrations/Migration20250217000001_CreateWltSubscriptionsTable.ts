@@ -2,7 +2,7 @@ import { Migration } from '@mikro-orm/migrations';
 
 /**
  * Migration: Create wlt_subscriptions table for Partner Pro subscriptions
- * 
+ *
  * This migration creates the subscriptions table to store partner subscription data
  * including plan information, billing cycles, payment methods, and subscription status.
  */
@@ -45,4 +45,3 @@ export class Migration20250217000001_CreateWltSubscriptionsTable extends Migrati
     this.addSql(`DROP TABLE IF EXISTS wlt_subscriptions CASCADE;`);
   }
 }
-

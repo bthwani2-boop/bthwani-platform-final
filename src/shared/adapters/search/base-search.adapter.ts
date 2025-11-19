@@ -29,11 +29,14 @@ export interface BaseSearchAdapter {
   /**
    * Get search suggestions (Typeahead)
    */
-  getSuggestions(query: string, options?: {
-    region?: string;
-    city?: string;
-    limit?: number;
-  }): Promise<SearchSuggestion[]>;
+  getSuggestions(
+    query: string,
+    options?: {
+      region?: string;
+      city?: string;
+      limit?: number;
+    },
+  ): Promise<SearchSuggestion[]>;
 
   /**
    * Perform search
@@ -48,4 +51,3 @@ export interface BaseSearchAdapter {
    */
   getServiceName(): string;
 }
-

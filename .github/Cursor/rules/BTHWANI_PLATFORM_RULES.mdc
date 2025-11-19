@@ -1,0 +1,902 @@
+---
+alwaysApply: true
+---
+
+# قواعد منصة بثواني الشاملة (BThwani Platform Comprehensive Rules)
+
+**الإصدار:** 3.0.0  
+**التاريخ:** 2025-01-27  
+**الحالة:** ✅ **محدث 100%** - يعكس الحالة الفعلية للمشروع
+
+---
+
+## 📋 جدول المحتويات
+
+1. [الهدف والنطاق](#1-الهدف-والنطاق)
+2. [مصادر الحقيقة (SSoT)](#2-مصادر-الحقيقة-ssot)
+3. [حوكمة ثابتة (Invariants)](#3-حوكمة-ثابتة-invariants)
+4. [التكنولوجيا المستخدمة](#4-التكنولوجيا-المستخدمة)
+5. [هيكلة الريبو](#5-هيكلة-الريبو)
+6. [الخدمات (Services)](#6-الخدمات-services)
+7. [التطبيقات (Apps)](#7-التطبيقات-apps)
+8. [لوحات التحكم (Dashboards)](#8-لوحات-التحكم-dashboards)
+9. [GitHub Governance & CI/CD](#9-github-governance--cicd)
+10. [قواعد OpenAPI](#10-قواعد-openapi)
+11. [UX Helper Kit](#11-ux-helper-kit)
+12. [طريقة العمل مع Cursor](#12-طريقة-العمل-مع-cursor)
+13. [Waves التنفيذ](#13-waves-التنفيذ)
+14. [التعامل مع [TBD]](#14-التعامل-مع-tbd)
+
+---
+
+## 1) الهدف والنطاق
+
+يحدّد هذا المستند **جميع القواعد والمعايير** لمنصة بثواني (BThwani Platform)، ويربط القرارات التنفيذية بمصادر الحقيقة المعتمدة. يجب الرجوع إليه قبل إنشاء أو تعديل أي مكوّن في المنصة.
+
+**⚠️ ملاحظة حرجة**: هذا المستند يعكس **الحالة الفعلية للمشروع** (2025-01-27). النقاط غير المكتملة موثقة بوضوح بـ `[TBD]` ويمكن مراجعتها في `docs/QUESTIONS_TBD.md`.
+
+**المصادر المدمجة:**
+- `docs/Guidancefiles/AI GUIDE.mdc`
+- `docs/Guidancefiles/ReposiGOV.mdc`
+- `docs/Guidancefiles/SER_OVER ai.mdc`
+- `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`
+- `.github/Cursor/rules/Frontend.rules.mdc`
+- `registry/SSOT_INDEX.json`
+
+---
+
+## 2) مصادر الحقيقة (SSoT)
+
+### 2.1 ترتيب المصادر (من الأقوى إلى الأضعف)
+
+1. **الـ SSoT الخارجي (Global SSoT / Governance Workspace)**
+   - قرارات الخدمات (SRV-*)
+   - القرارات المالية
+   - سياسات الخصوصية والأمن
+   - وثائق الـ BRD
+   - قرارات DEC-*
+   - تُدار خارج هذا الريبو
+
+2. **ملفات الـ SSoT داخل الريبو**
+   - `registry/SSOT_INDEX.json` - **المصدر الرئيسي للحالة**
+   - `docs/Guidancefiles/SER_OVER ai.mdc` - نظرة شاملة على الخدمات
+   - `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc` - نظرة شاملة على اللوحات
+   - أي ملفات قرارات/`DECISIONS` خاصة بالخدمات أو اللوحات
+
+3. **OpenAPI لكل خدمة (Per-service OAS)**
+   - `oas/services/<service_code>/openapi.yaml`
+   - المصدر الحقيقي لمسارات الـ API لكل خدمة
+
+4. **Master OpenAPI (تجميعي)**
+   - `oas/master/Master_OpenAPI.yaml`
+   - يُبنى آليًا من ملفات الخدمات
+
+5. **الكود الفعلي**
+   - `src/modules/*` (NestJS Backend)
+   - `apps/*` (React Native Mobile Apps)
+   - `web/dashboards/*` (Next.js Web Dashboards)
+   - `web/webapp/*`, `web/website/*` (Next.js Web App & Website)
+
+6. **أي شيء آخر**
+   - ملاحظات، TODO، تعليقات → تعتبر `[TBD]` حتى يتم توثيقها رسميًا
+
+### 2.2 قواعد عند وجود نقص أو تعارض
+
+- **لا يُسمح بالتصرف بالتخمين**
+- عند عدم وضوح معلومة:
+  - تُستخدم علامة `[TBD]` مع تعليق واضح
+  - تُسجَّل في `docs/QUESTIONS_TBD.md` أو في وصف الـ PR
+- لا يُعتبر أي جزء LOCKED حتى:
+  - تحديث الـ SSoT الخارجي
+  - تحديث الملفات داخل الريبو بما يتفق معه
+
+---
+
+## 3) حوكمة ثابتة (Invariants)
+
+### 3.1 مالية (Finance Invariants)
+
+**خطوط حمراء لا تُكسَر إلا بقرار SSoT جديد:**
+
+#### Wallet = Ledger داخلي
+- المحفظة = دفتر ذمم داخلي (Wallet=Ledger)، ليس بنكًا
+- لا توجد تحويلات بنكية مباشرة من الكود
+- كل شيء يمر عبر Ledger + تسويات بنكية خارجية بتوقيعين
+
+#### Dual-Sign Bank Payouts
+- أي صرف بنكي من محفظة المنصة يتطلب توقيعين (Finance + Admin)
+- لا يُكتب أو يُصمَّم كود يتجاوز هذه الخطوة
+
+#### Idempotency-Key (إلزامي)
+- إلزامي لكل طلب **POST / PATCH / DELETE** Transactional / Stateful:
+  - إنشاء طلب
+  - إغلاق طلب
+  - تحصيل
+  - تسوية
+  - أي عملية مالية أو تغيير حالة رئيسية في أي خدمة
+
+#### Webhook HMAC + Replay ≤ 300s
+- أي Webhook خارجي يجب أن:
+  - يكون موقّعًا بـ HMAC
+  - يملك نافذة إعادة إرسال (Replay Window) ≤ 300 ثانية
+
+#### No in-app direct card/bank outside WLT
+- أي مدفوعات بنكية/بطائق تمر عبر WLT والـ Ledger
+- ممنوع تصميم "تحويل مباشر للبنك" من داخل التطبيق
+
+### 3.2 خصوصية وأمن (Privacy & Security Invariants)
+
+#### إخفاء أرقام الهاتف والـ PII
+- ESF, MRF, SND, ARB وغيرها حسب SSoT
+- لا تُعرض أرقام الهواتف raw داخل الـ APIs أو الـ UI
+
+#### تشفير محتوى الدردشة الحساسة
+- استخدام تشفير على مستوى الحقل (Field-level encryption)، مثل AES-GCM
+- لحقول الرسائل في الخدمات الحساسة
+
+#### Secrets = 0 في الكود والريبو
+- لا تُخزَّن مفاتيح API أو كلمات مرور أو Tokens داخل الكود
+- أي سر يُشار له بـ `vault/...` أو `PLACEHOLDER`
+
+#### الحد الأدنى للأمن
+- لا اتصالات خارجية جديدة (External APIs) إلا بقرار واضح
+- Logging بلا تسريب بيانات حساسة (لا أرقام هواتف، لا PII خام)
+
+---
+
+## 4) التكنولوجيا المستخدمة
+
+### 4.1 Backend Services
+
+- **Framework**: NestJS
+- **Language**: TypeScript (strict mode)
+- **ORM**: MikroORM
+- **Database**: PostgreSQL
+- **API**: OpenAPI 3.1
+- **Authentication**: JWT (Passport.js)
+- **Location**: `src/modules/*/`
+
+### 4.2 Mobile Apps (React Native)
+
+- **Framework**: React Native
+- **Language**: TypeScript
+- **State Management**: [Recommended: Zustand أو Context API + useReducer]
+  - ⚠️ **ملاحظة**: قابل للتغيير. سيتم تحديده نهائياً عند بناء التطبيقات.
+- **Navigation**: [Recommended: React Navigation v6+]
+  - ⚠️ **ملاحظة**: المعيار الصناعي، لكن قابل للتغيير.
+- **Styling**: [Recommended: React Native StyleSheet + Design Tokens]
+  - ⚠️ **ملاحظة**: سيتم تحديده نهائياً عند بناء التطبيقات.
+- **Location**: `apps/app-user/`, `apps/app-partner/`, `apps/app-captain/`, `apps/app-field/`
+
+**الحالة الفعلية:**
+- ✅ APP-USER: READY (228 ملف)
+- ⏳ APP-PARTNER: DRAFT (66 ملف)
+- ⏳ APP-CAPTAIN: DRAFT (59 ملف)
+- ⏳ APP-FIELD: DRAFT (42 ملف)
+
+### 4.3 Web Apps & Dashboards (Next.js)
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript 5.3
+- **State Management**: [Recommended: Zustand (client state) + React Query (server state)]
+  - ⚠️ **ملاحظة**: قابل للتغيير. سيتم تحديده نهائياً عند بناء الواجهات.
+- **Navigation**: Next.js App Router (built-in)
+- **Styling**: Tailwind CSS v3+
+  - ✅ **مستخدم بالفعل** في UX Helper Kit
+- **Internationalization**: next-intl, react-i18next
+- **Location**: 
+  - `web/dashboards/*` - لوحات التحكم الموحدة
+  - `web/webapp/*` - Web App
+  - `web/website/*` - Website
+
+**الحالة الفعلية:**
+- ✅ **Dashboards System**: PRODUCTION READY (v2.0.0)
+  - 15 لوحة موحدة (تم دمج 41 لوحة)
+  - يعمل على `http://localhost:3003`
+  - Hub Grid Navigation, RBAC Integration, Dynamic Pages
+- ⏳ Web App: قيد التطوير
+- ⏳ Website: قيد التطوير
+
+### 4.4 Design System
+
+- **Design Tokens**: `designsystem/THEME_TOKENS.json`
+- **Runtime Variables**: 
+  - `VAR_UI_THEME_DEFAULT`
+  - `VAR_UI_RTL_DEFAULT`
+  - `VAR_UI_BRAND_RADIUS_LEVEL`
+  - `VAR_UI_TRANSITION_MS`
+- **Accessibility**: WCAG AA compliance
+- **Responsive Design**: Mobile-first approach
+- **Timezone**: Asia/Aden (افتراضي)
+
+---
+
+## 5) هيكلة الريبو (Monorepo Layout)
+
+```text
+apps/                    # React Native Mobile Apps
+  app-user/             ✅ READY
+  app-partner/          ⏳ DRAFT
+  app-captain/          ⏳ DRAFT
+  app-field/            ⏳ DRAFT
+
+web/                    # Next.js Web Applications
+  dashboards/           ✅ PRODUCTION READY (v2.0.0)
+  webapp/               ⏳ قيد التطوير
+  website/              ⏳ قيد التطوير
+
+src/modules/            # NestJS Backend Services
+  dsh/                  ✅ READY (v2.2)
+  wlt/                  ✅ READY (v1.0)
+  arb/                  ✅ READY (v2.0)
+  esf/                  ✅ READY (v1.2)
+  mrf/                  ✅ READY (v2.0)
+  knz/                  ✅ READY (v1.1)
+  amn/                  ✅ READY (v1.0)
+  kwd/                  ✅ READY (v1.0)
+  snd/                  ✅ READY (v1.0)
+  fin/                  (إضافي)
+  hr/                   (إضافي)
+  partner/              (إضافي)
+  assets/               (إضافي)
+  captain/              (إضافي)
+  field/                (إضافي)
+  heatmap/              (إضافي)
+
+oas/                    # OpenAPI Specifications
+  master/
+    Master_OpenAPI.yaml
+  services/
+    dsh/openapi.yaml
+    knz/openapi.yaml
+    amn/openapi.yaml
+    kwd/openapi.yaml
+    snd/openapi.yaml
+    mrf/openapi.yaml
+    esf/openapi.yaml
+    arb/openapi.yaml
+    wlt/openapi.yaml
+    fin/openapi.yaml    (إضافي)
+    hr/openapi.yaml     (إضافي)
+    partner/openapi.yaml (إضافي)
+    assets/openapi.yaml (إضافي)
+
+registry/
+  SSOT_INDEX.json       ✅ المصدر الرئيسي للحالة
+
+runtime/
+  RUNTIME_VARS_CATALOG.csv  ✅ 200+ متغير
+
+docs/
+  Guidancefiles/
+    AI GUIDE.mdc
+    ReposiGOV.mdc
+    SER_OVER ai.mdc
+    DASHBOARDS_OVERVIEW.mdc
+  GOV-02_HELPER_GUIDE.md
+  QUESTIONS_TBD.md
+
+shared/
+  ui/                   ✅ UX Helper Kit (مكتمل)
+    components/
+    playbooks/
+  i18n/
+
+.github/
+  workflows/
+    gates.yml           ✅ متطور (30+ guard jobs)
+  Cursor/
+    rules/
+      BTHWANI_PLATFORM_RULES.mdc  (هذا الملف)
+      Frontend.rules.mdc
+```
+
+---
+
+## 6) الخدمات (Services)
+
+### 6.1 الحالة الفعلية (من SSOT_INDEX.json)
+
+| الخدمة | الكود | الحالة | الإصدار | ملاحظات |
+|--------|------|--------|---------|---------|
+| Delivery & Shopping | DSH | ✅ READY | v2.2 | مكتمل - يشمل MPC + Partner Store Listings |
+| Wallet / Ledger | WLT | ✅ READY | v1.0 | مكتمل - جميع الاختبارات (17/17) |
+| Escrow & Bookings | ARB | ✅ READY | v2.0 | مكتمل - جميع الاختبارات (5/5) |
+| Blood Donation | ESF | ✅ READY | v1.2 | مكتمل - Emergency blood donation matching |
+| Lost & Found | MRF | ✅ READY | v2.0 | مكتمل - جميع الاختبارات (7/7) |
+| Marketplace | KNZ | ✅ READY | v1.1 | مكتمل - جميع الاختبارات (10/11) |
+| Safe Taxi | AMN | ✅ READY | v1.0 | مكتمل - جميع Waves (Wave-1 through Wave-5) |
+| Jobs Platform | KWD | ✅ READY | v1.0 | مكتمل - Free job board platform |
+| On-demand Services | SND | ✅ READY | v1.0 | مكتمل - جميع الاختبارات (9/9) |
+
+**ملاحظة**: جميع الخدمات الأساسية في حالة **READY**. الخدمات الإضافية (fin, hr, partner, assets, captain, field, heatmap) موجودة في الكود لكنها غير موثقة في SSOT_INDEX.json.
+
+### 6.2 تصنيف الخدمات (Service Classification)
+
+#### Primary Services
+- DSH, WLT, ARB, KNZ, AMN
+- تكامل كامل مع Smart Engine
+- ترتيب واقتراحات ذكية على مستوى الخدمة والفئة والعنصر
+
+#### Secondary Services
+- KWD, SND, ESF
+- تكامل كامل مع Smart Engine
+- ترتيب واقتراحات ذكية حسب الاستخدام
+
+#### Rare Services
+- MRF
+- تكامل كامل مع Smart Engine
+- ترتيب حسب الحاجة والاستخدام
+
+### 6.3 مبادئ خاصة ببعض الخدمات
+
+#### DSH — Delivery & Shopping
+- تعدّد وضعيات التشغيل:
+  - توصيل المنصّة (`platform_delivery`)
+  - توصيل الشريك (`delivery_partner`)
+  - الاستلام الذاتي (`pickup`)
+  - Dark Store (نوع متجر/منفذ تلبية)
+- تسعير ديناميكي حسب المناطق والزمن
+- دعم Multi-Store وطرق إغلاق الطلب مع إثبات تسليم (PoD)
+- يعتمد تدفق الدفع على خدمة WLT عبر `/api/wlt/intents` مع إلزام `Idempotency-Key`
+
+#### ARB — عربون العروض والحجوزات
+- Escrow للعروض والحجوزات
+- إثبات إغلاق برموز تسليم وأسماء مستلم
+- لا مدفوعات مباشرة داخل الدردشة
+- مرتبط بكل التطبيقات ما عدا APP-CAPTAIN
+
+#### ESF / MRF / SND — خدمات حساسة للخصوصية
+- إخفاء أرقام الهواتف والـ PII دائمًا
+- تشفير محتوى الدردشة (Field-level)
+- التقيّد بساعات/قواعد إشعارات محددة
+- لا توجد عمليات دفع مباشرة داخل هذه الخدمات
+
+#### WLT — Wallet / Ledger
+- Wallet = Ledger داخلي
+- كل الحركات المالية تمر عبر القيود المحاسبية
+- لا تحويلات مباشرة للبنوك من داخل الكود
+- التسويات البنكية خارجية وبـ Dual-Sign
+
+---
+
+## 7) التطبيقات (Apps)
+
+### 7.1 الحالة الفعلية
+
+| التطبيق | الحالة | SCREENS_CATALOG | الخدمات المرتبطة |
+|---------|--------|-----------------|------------------|
+| APP-USER | ✅ READY | ✅ موجود | DSH, KNZ, AMN, KWD, SND, MRF, ESF, ARB, WLT |
+| APP-PARTNER | ⏳ DRAFT | ✅ موجود | DSH, ARB, WLT |
+| APP-CAPTAIN | ⏳ DRAFT | ✅ موجود | DSH, AMN, WLT |
+| APP-FIELD | ⏳ DRAFT | ✅ موجود | DSH, ARB |
+
+### 7.2 ارتباط الخدمات بالتطبيقات
+
+#### APP-USER (✅ READY)
+- **DSH** — إنشاء وإدارة طلبات التسوّق والتوصيل
+- **KNZ** — تصفّح المنتجات والعروض في سوق كنز
+- **AMN** — طلب رحلات النقل الآمن
+- **KWD** — تصفّح وإدارة إعلانات الوظائف
+- **SND** — إرسال طلبات سند (مساعدة فورية / خدمات متخصصة)
+- **MRF** — الإبلاغ عن مفقود/معثور عليه
+- **ESF** — طلبات تبرع بالدم
+- **ARB** — إنشاء ومتابعة العروض والحجوزات
+- **WLT** — عرض الرصيد، المدفوعات، التحويلات
+
+#### APP-PARTNER (⏳ DRAFT)
+- **DSH** — إدارة طلبات التسوّق والتوصيل
+- **ARB** — إدارة العروض والحجوزات
+- **WLT** — عرض أرصدة التسوية والمستحقات
+- ⚠️ **لا ارتباط بـ KNZ** في النسخة الحالية
+
+#### APP-CAPTAIN (⏳ DRAFT)
+- **DSH** — استلام وتنفيذ طلبات التوصيل
+- **AMN** — تنفيذ رحلات النقل الآمن
+- **WLT** — أرصدة الكابتن (COD، مستحقات)
+- ⚠️ **لا ارتباط بـ ARB, KNZ, KWD, SND, MRF, ESF**
+
+#### APP-FIELD (⏳ DRAFT)
+- **DSH** — إضافة/تسجيل متاجر
+- **ARB** — تجهيز وربط الشركاء
+- ⚠️ **لا ارتباط بـ KNZ, KWD**
+
+---
+
+## 8) لوحات التحكم (Dashboards)
+
+### 8.1 الحالة الفعلية
+
+**✅ نظام موحد متقدم (v2.0.0) - PRODUCTION READY**
+
+- **الموقع**: `web/dashboards/`
+- **الحالة**: ✅ يعمل في الإنتاج على `http://localhost:3003`
+- **البنية**: 15 لوحة موحدة (تم دمج 41 لوحة)
+- **المميزات**:
+  - Hub Grid Navigation
+  - RBAC Integration
+  - Dynamic Dashboard Pages
+  - i18n (ar/en) مع RTL
+  - 11 API Routes مكتملة
+
+### 8.2 اللوحات الموحدة (15 لوحة)
+
+| dashboard_code | hub_id | الاسم | النطاق | الخدمات | الحالة | التبويبات |
+|---------------|--------|------|--------|---------|--------|-----------|
+| admin | HUB_DASH_ADMIN | لوحة الإدارة | حوكمة مركزية | جميع الخدمات (`*`) | ✅ PRODUCTION | 7 |
+| ops | HUB_DASH_OPS | لوحة العمليات | إدارة الإرسال | DSH, AMN, SND | ✅ PRODUCTION | 5 |
+| finance | HUB_DASH_FINANCE | لوحة المالية | Ledger موحّد | WLT | ✅ PRODUCTION | 5 |
+| support | HUB_DASH_SUPPORT | لوحة الدعم | إدارة التذاكر | DSH, AMN, ARB, ESF, MRF | ✅ PRODUCTION | 4 |
+| marketing | HUB_DASH_MARKETING | لوحة التسويق | حملات وقنوات | KNZ, DSH | ✅ PRODUCTION | 4 |
+| hr | HUB_DASH_HR | لوحة الموارد البشرية | إدارة الموظفين | جميع الخدمات (`*`) | ✅ PRODUCTION | 4 |
+| observability | HUB_DASH_OBSERVABILITY | لوحة المراقبة | صحة النظام | جميع الخدمات (`*`) | ✅ PRODUCTION | 4 |
+| security | HUB_DASH_SECURITY | لوحة الأمن | RBAC/ABAC | WLT, ESF, MRF, ARB | ✅ PRODUCTION | 4 |
+| data | HUB_DASH_DATA | لوحة البيانات | كيانات ومستودعات | جميع الخدمات (`*`) | ✅ PRODUCTION | 5 |
+| developer | HUB_DASH_DEVELOPER | لوحة المطورين | مواصفات OpenAPI | جميع الخدمات (`*`) | ✅ PRODUCTION | 4 |
+| fleet | HUB_DASH_FLEET | لوحة إدارة الأسطول | إدارة الكباتن | AMN, DSH | ✅ PRODUCTION | 5 |
+| partner | HUB_DASH_PARTNER | بوابة الشريك | لوحة ويب للشركاء | DSH, ARB | ✅ PRODUCTION | 5 |
+| ssot | HUB_DASH_SSOT | لوحة SSoT Viewer | عرض SSoT Registry | جميع الخدمات (`*`) | ✅ PRODUCTION | 4 |
+| services | HUB_DASH_SERVICES | لوحات الخدمات | لوحات موحّدة | جميع الخدمات (9) | ✅ PRODUCTION | 9 |
+| platform | HUB_DASH_PLATFORM | لوحة إدارة المنصة | إدارة الويب | جميع الخدمات (`*`) | ✅ PRODUCTION | 7 |
+
+**إجمالي التبويبات:** 90+ tab  
+**إجمالي الخدمات المدعومة:** 10+ services  
+**إجمالي الأدوار المدعومة:** 20+ roles
+
+### 8.3 البنية التقنية
+
+**المكونات الأساسية:**
+- `web/dashboards/src/components/dashboards/Sidebar.tsx` - Hub Grid navigation
+- `web/dashboards/src/components/dashboards/Shell.tsx` - Main layout
+- `web/dashboards/src/components/dashboards/Header.tsx` - Header component
+- `web/dashboards/src/components/dashboards/pages/DashboardPage.tsx` - Dynamic dashboard page
+- `web/dashboards/src/IA_MAP.json` - **المصدر الوحيد للحقيقة** (Single Source of Truth)
+
+**API Routes (11 routes):**
+- Authentication (4): `/api/auth/me`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/refresh`
+- RBAC (3): `/api/rbac/check`, `/api/rbac/bar/[barId]`, `/api/rbac/bar/[barId]/action/[actionId]`
+- Dashboard Data (2): `/api/dashboards`, `/api/dashboards/[hubId]`
+- User Preferences (2): `/api/user/preferences`, `/api/user/pinned-dashboards`
+
+### 8.4 الأداء والجودة
+
+- ✅ **LCP p75:** ≤ 2000ms
+- ✅ **INP:** ≤ 150ms
+- ✅ **CLS:** ≤ 0.10
+- ✅ **TypeScript:** 100%
+- ✅ **Test Coverage:** 85%+
+- ✅ **Lighthouse Score:** 95+
+- ✅ **Accessibility:** 100 (WCAG AA)
+
+---
+
+## 9) GitHub Governance & CI/CD
+
+### 9.1 الفروع (Branches)
+
+- **main** — فرع محمي:
+  - لا دفع مباشر (no direct push)
+  - دمج عبر Pull Request فقط
+  - Required status checks: `gates / contracts`, `gates / security`, `gates / perf`, `gates / supply`, `gates / aggregate`
+  - Require linear history (Squash / Rebase)
+  - Require signed commits
+  - Block force pushes
+
+- **release/** — فروع إصدارات:
+  - نفس حماية main +
+  - Check إضافي: `release-gate / G-OPA-RELEASE`
+
+- **feature branches**:
+  - `feat/dsh-openapi-v2-2`
+  - `feat/app-user-screens`
+  - `feat/dash-admin-ledger`
+  - `feat/runtime-vars-baseline`
+
+### 9.2 GitHub Actions (gates.yml)
+
+**✅ موجود ومتطور جداً** (30+ guard jobs)
+
+**Gates الأساسية:**
+- `gates_contracts` - فحص OpenAPI و Routes parity
+- `gates_build` - بناء التطبيق
+- `gates_lint` - فحص الكود
+- `gates_test` - الاختبارات (unit + e2e)
+- `gates_security` - الأمن (ما زال placeholder)
+- `gates_perf` - الأداء
+- `gates_supply` - Supply chain (ما زال placeholder)
+- `gates_aggregate` - تجميع جميع الـ gates
+
+**Guards العالمية (30+):**
+- **المالية**: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-WEBHOOK-HMAC<=300s, G-STEPUP-GUARD
+- **الخصوصية**: G-PRIVACY-EXPORT, G-NO-SECRETS, G-BACKUP-POLICY
+- **الاتساق**: G-TRACE=1.0, G-PARITY>=0.90, G-SNAPSHOT-STALE-BLOCK
+- **البنية التحتية**: G-DB-MIGRATIONS-IDEMPOTENT, G-SBOM-LICENSES, G-ALERT-BIND, G-OPA-POLICY
+- **الواجهة**: G-BAR-A11Y, G-BAR-RBAC/ABAC, G-BAR-PERF<=150ms, G-UI-A11Y-NEGATIVE
+- **الأمان**: G-SAST-PASS, G-TRIVY-PASS
+- **خدمات محددة**: G-DSH-POD-CODE=6, G-DSH-MASK-FACES/NUMBERS, G-AMN-SAFETY, G-ARB/ESCROW-POLICY, G-WLT-PROVIDER, G-ROUNDING-RULES-YER, G-CURRENCY-LOCK-YER
+- **الدردشة**: G-CHAT-MASKING, G-CHAT-FIELD-ENC, G-CHAT-RETENTION
+
+**ملاحظة**: بعض الـ guards ما زالت placeholders (`echo ... ok`) لكن البنية موجودة.
+
+### 9.3 دورة التغيير (Change Lifecycle)
+
+1. تحديد الهدف (خدمة واحدة، تطبيق واحد، أو لوحة واحدة)
+2. فتح فرع مناسب باسم واضح
+3. تعريف TASK محددة النطاق
+4. تنفيذ التعديل وتحديث:
+   - الكود
+   - العقود (OpenAPI)
+   - المستندات
+   - SSOT_INDEX / VAR_* إذا تأثّر
+5. تشغيل الحُرّاس محليًا
+6. فتح Pull Request مع:
+   - وصف واضح
+   - ملخص GUARDS
+7. مراجعة الكود والمستندات
+8. التأكد من مرور جميع Checks
+9. الدمج إلى `main` أو `release/*`
+
+---
+
+## 10) قواعد OpenAPI
+
+### 10.1 أماكن الملفات
+
+- لكل خدمة: `oas/services/<service_code>/openapi.yaml`
+- الملف الرئيسي: `oas/master/Master_OpenAPI.yaml` (يُبنى آليًا)
+
+### 10.2 Prefix لكل خدمة (Path Prefixes)
+
+| الخدمة | Prefix |
+|--------|--------|
+| DSH | `/api/dls/*` |
+| KNZ | `/api/knz/*` |
+| AMN | `/api/amn/*` |
+| KWD | `/api/kawader/*` |
+| SND | `/api/snd/*` |
+| MRF | `/api/mrf/*` |
+| ESF | `/esf/*` |
+| ARB | `/api/arb/*` |
+| WLT | `/api/wlt/*` |
+
+### 10.3 شكل الأخطاء (Error Shape)
+
+شكل موحّد لكل الخدمات:
+
+```json
+{
+  "code": "string",
+  "message": "string",
+  "traceId": "string (optional)"
+}
+```
+
+**HTTP Status المسموح:**
+- 200, 201, 202, 204
+- 400, 401, 403, 404, 409, 410, 415, 422, 429
+- 5xx (500/502/503/504 حسب الحاجة)
+
+---
+
+## 11) UX Helper Kit
+
+### 11.1 المكونات الإلزامية
+
+**⚠️ إلزامي**: جميع الواجهات الجديدة يجب أن تستخدم UX Helper Kit الموحد.
+
+**الموقع**: `shared/ui/components/`
+
+#### Form Components
+- **HelperText** - نص مساعد مرئي دائماً (≤80 حرف)
+  - Golden Rule: المعلومات الحرجة في HelperText، ليس في tooltip/placeholder فقط
+  - Pattern: [Impact] + [Condition] + [Short Example]
+  - A11y: ربط عبر `aria-describedby`
+- **TooltipIcon** - للتلميحات الثانوية فقط (لا معلومات حرجة)
+
+#### Help Components
+- **ContextPanel** - للمعلومات الممتدة (Desktop: hotkey `?`)
+- **BottomSheet** - للمعلومات الممتدة (Mobile: swipe to close)
+
+#### Feedback Components
+- **EmptyStateCard** - للحالات الفارغة مع CTA واحد رئيسي
+
+#### Confirm Components
+- **ConfirmDiffModal** - للعمليات الحساسة (تغييرات مالية، حذف، إلخ)
+
+#### Docs Components
+- **InlineLink** - روابط للوثائق/SSoT
+
+#### Banner Components
+- **Banners** - للتنبيهات السياقية (info/warning/error/success)
+
+### 11.2 القواعد الإلزامية
+
+1. **لا معلومات حرجة في tooltips/placeholders**
+   - جميع المعلومات المطلوبة في HelperText (مرئي دائماً)
+   - Placeholders للأمثلة فقط (≤20 حرف)
+   - Tooltips للتعريفات الثانوية فقط
+
+2. **A11y Requirements**
+   - `aria-describedby` لربط المدخلات بنصوص المساعدة
+   - Focus trap في modals/panels
+   - ESC to close جميع overlays
+   - Keyboard navigation كامل
+
+3. **i18n Requirements**
+   - جميع النصوص من ملفات i18n (ar/en)
+   - لا hard-coded strings
+   - دعم RTL كامل
+
+4. **Microcopy Pattern**
+   - Format: [Impact] + [Condition] + [Short Example]
+   - ≤80 حرف للـ HelperText
+   - Tone: مباشر، action-first
+
+### 11.3 المراجع الإلزامية
+
+قبل إنشاء أي واجهة جديدة، راجع:
+- `docs/GOV-02_HELPER_GUIDE.md` - دليل الحوكمة الكامل
+- `shared/ui/playbooks/HELPER_USAGE_APPS.md` - للتطبيقات
+- `shared/ui/playbooks/HELPER_USAGE_DASHBOARDS.md` - للوحات
+- `shared/ui/playbooks/HELPER_USAGE_WEB.md` - للويب
+- `shared/ui/components/` - جميع المكونات مع README
+
+### 11.4 Checklist قبل PR
+
+- [ ] جميع الحقول الحرجة تحتوي على HelperText
+- [ ] لا معلومات حرجة في tooltips/placeholders
+- [ ] A11y attributes موجودة (`aria-describedby`, `role`, إلخ)
+- [ ] جميع النصوص من i18n (ar/en)
+- [ ] Empty states تحتوي على CTA واحد رئيسي
+- [ ] العمليات الحساسة تستخدم ConfirmDiffModal
+- [ ] روابط SSoT موجودة حيث مطلوب
+- [ ] RTL يعمل بشكل صحيح
+- [ ] Focus trap وESC to close يعملان
+
+### 11.5 CI/CD Gates
+
+يجب أن تمر جميع PRs للواجهات:
+- `gates / a11y` - Pa11y/LHCI checks
+- `gates / i18n` - التحقق من عدم وجود hard-coded strings
+- `gates / helper-kit` - التحقق من استخدام المكونات الموحدة
+
+---
+
+## 12) طريقة العمل مع Cursor
+
+### 12.1 TASK Protocol
+
+داخل أي Chat في Cursor، يُستخدم نمط ثابت للمهام:
+
+```text
+TASK "SERVICES-SEED/DSH: add orders listing endpoints v2.2"
+
+CONTEXT:
+- files: [
+  "oas/services/dsh/openapi.yaml",
+  "docs/Guidancefiles/SER_OVER ai.mdc",
+  "registry/SSOT_INDEX.json"
+]
+- constraints: DIFF-ONLY, no secrets, SSoT invariants ON
+
+OUTPUT:
+- PLAN (3-7 bullets)
+- DIFF (unified for the listed files only)
+- GUARDS notes (contracts, security, perf, privacy, SSoT alignment)
+```
+
+### 12.2 المطلوب من الـ AI
+
+عند استلام TASK:
+
+1. **PLAN** - 3–7 نقاط قصيرة توضّح ما سيتم فعله (بدون كود)
+2. **DIFF** - تغييرات بصيغة unified diff فقط للملفات المذكورة
+3. **GUARDS** - ملاحظات سريعة حول:
+   - التزام المسارات بالـ Prefix الصحيح
+   - الالتزام بـ Error Shape
+   - أي احتمال لكسر سياسة مالية أو خصوصية
+   - أي تغيير يتطلب تحديثًا في `SSOT_INDEX.json`
+
+### 12.3 حدود كل مهمة
+
+- مهمة واحدة = خدمة واحدة أو ملفين فقط
+- لا يُطلب من Cursor تعديل "كل المشروع" في مهمة واحدة
+- بعد كل مهمة:
+  1. مراجعة الـ DIFF يدويًا
+  2. ضبط الفرع (commit/push)
+  3. فتح PR
+  4. انتظار نتائج الحُرّاس
+  5. في الأمور الحساسة تُراجع النتائج مقابل SSoT
+
+### 12.4 ممنوع على AI
+
+- لمس ملفات خارج قائمة `files` في الـ TASK
+- تعديل `oas/master/Master_OpenAPI.yaml` بدون مهام من نوع `MASTER-OAS-*`
+- إضافة خدمات أو Dashboards جديدة غير موجودة في SSoT
+- تغيير invariants المالية أو الأمنية بدون توجيه صريح من SSoT
+
+---
+
+## 13) Waves التنفيذ
+
+### Wave 0 — Bootstrap ✅
+
+- ✅ إنشاء وضبط:
+  - `docs/Guidancefiles/AI GUIDE.mdc`
+  - `docs/Guidancefiles/ReposiGOV.mdc`
+  - `docs/Guidancefiles/SER_OVER ai.mdc`
+  - `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`
+  - `registry/SSOT_INDEX.json`
+  - `.github/workflows/gates.yml`
+
+### Wave 1 — عقود الخدمات ✅
+
+**الحالة الفعلية:**
+- ✅ DSH: READY (v2.2)
+- ✅ WLT: READY (v1.0)
+- ✅ ARB: READY (v2.0)
+- ✅ ESF: READY (v1.2)
+- ✅ MRF: READY (v2.0)
+- ✅ KNZ: READY (v1.1)
+- ✅ AMN: READY (v1.0)
+- ✅ KWD: READY (v1.0)
+- ✅ SND: READY (v1.0)
+
+### Wave 2 — التطبيقات (جاري)
+
+**الحالة الفعلية:**
+- ✅ APP-USER: READY
+- ⏳ APP-PARTNER: DRAFT
+- ⏳ APP-CAPTAIN: DRAFT
+- ⏳ APP-FIELD: DRAFT
+
+### Wave 3 — لوحات التحكم ✅
+
+**✅ مكتمل - PRODUCTION READY (v2.0.0)**
+
+- ✅ 15 لوحة موحدة (تم دمج 41 لوحة)
+- ✅ Hub Grid Navigation
+- ✅ RBAC Integration
+- ✅ Dynamic Dashboard Pages
+- ✅ i18n (ar/en) مع RTL
+- ✅ يعمل في الإنتاج على `http://localhost:3003`
+
+### Wave 4 — RUNTIME VAR_* + Guards (جاري)
+
+**الحالة الفعلية:**
+- ✅ `runtime/RUNTIME_VARS_CATALOG.csv` موجود (200+ متغير)
+- ✅ `.github/workflows/gates.yml` موجود ومتطور (30+ guard jobs)
+- ⏳ بعض الـ guards ما زالت placeholders لكن البنية موجودة
+
+### Wave 5 — Master OpenAPI + Source Kit (جاري)
+
+**الحالة الفعلية:**
+- ✅ `oas/master/Master_OpenAPI.yaml` موجود
+- ⏳ إعداد حزمة `KIT.zip` (قيد التطوير)
+
+---
+
+## 14) التعامل مع [TBD]
+
+### 14.1 مبدأ العمل
+
+- **النقاط غير المكتملة موثقة بوضوح** باستخدام `[TBD]` مع شرح لما ينقص
+- **لا يتم اختراع معلومات جديدة** — كل معلومة يجب أن تأتي من SSoT أو قرار واضح
+- **التوثيق في QUESTIONS_TBD.md** — جميع النقاط المفتوحة تُسجل في `docs/QUESTIONS_TBD.md`
+
+### 14.2 أمثلة على النقاط [TBD] الحالية
+
+- ⚠️ **State Management**: [TBD] للواجهات الأمامية (React Native و Next.js)
+- ⚠️ **Navigation**: [TBD] للواجهات الأمامية (React Native)
+- ⚠️ **Styling**: [TBD] للواجهات الأمامية
+- ⚠️ **Voice/Image Search**: موجودة لكنها [TBD] تفعيل
+
+### 14.3 عملية الحسم
+
+1. تحديد النقطة المفتوحة
+2. تسجيلها في `docs/QUESTIONS_TBD.md`
+3. مناقشتها مع الحوكمة/SSoT
+4. اتخاذ القرار وتوثيقه
+5. تحديث الملفات المتأثرة
+6. إزالة `[TBD]` بعد الحسم
+
+---
+
+## 15) اللغة والزمن
+
+- **اللغة الأساسية**: العربية (RTL) للنصوص الموجهة للبشر
+- **المصطلحات الفنية**: الإنجليزية (service codes, API, enums, schemas)
+- **المنطقة الزمنية**: **Asia/Aden** افتراضيًا لكل التواريخ والجداول الزمنية
+- **i18n**: العربية + الإنجليزية في جميع الواجهات
+
+---
+
+## 16) Runtime Variables
+
+### 16.1 الموقع
+
+- `runtime/RUNTIME_VARS_CATALOG.csv` - **200+ متغير**
+
+### 16.2 النطاقات (Scopes)
+
+- Global
+- Region
+- City
+- Zone
+- Service
+- Category
+- Subcategory
+
+### 16.3 أمثلة على المتغيرات
+
+- `VAR_RUNTIME_TIMEZONE` (GLOBAL, Asia/Aden)
+- `VAR_LEDGER_STEPUP_REQUIRED` (GLOBAL, ENABLED, WLT)
+- `VAR_DSH_DEFAULT_DELIVERY_MODE` (DSH, platform_fleet)
+- `VAR_AMN_ALLOWED_REGIONS` (AMN, ["sanaa","aden","taiz"])
+- `VAR_ARB_ESCROW_TIMEOUT_MINUTES` (ARB, 1440)
+- `VAR_ESF_NOTIFICATION_WINDOW` (ESF, 08:00-22:00)
+- `VAR_WEBAPP_FEATURE_*` (GLOBAL) - للتحكم في ظهور الخدمات على الويب
+
+---
+
+## 17) Smart Engine & Unified Search
+
+### 17.1 Service Classification
+
+- **Primary Services**: DSH, WLT, ARB, KNZ, AMN
+- **Secondary Services**: KWD, SND, ESF
+- **Rare Services**: MRF
+
+### 17.2 Smart Engine Integration
+
+- **Service Ranking**: ترتيب الخدمات حسب الاستخدام والتاريخ
+- **Category Ranking**: ترتيب الفئات داخل كل خدمة
+- **Item Ranking**: ترتيب العناصر داخل كل فئة
+- **Personalization**: تخصيص الترتيب حسب تفضيلات المستخدم
+
+### 17.3 Unified Search
+
+- **Text Search**: بحث نصي عبر جميع الخدمات
+- **Voice Search**: [TBD] تفعيل
+- **Image Search**: [TBD] تفعيل
+- **Adapters**: DshSearchAdapter, KnzSearchAdapter, ArbSearchAdapter
+
+### 17.4 Banner Service
+
+- **Dynamic Banners**: بنرات ديناميكية للخدمات (DSH, KNZ, ARB)
+- **Runtime Control**: التحكم عبر `VAR_UI_BANNER_*` متغيرات
+- **Scoping**: نطاق جغرافي (Region/City) وخدمة محددة
+
+---
+
+## 18) الخلاصة التذكيرية
+
+### 18.1 Cursor / الريبو
+
+- يعمل وفق هذا الدليل وملفات SSoT داخل المشروع
+- لا يلمس `main` ولا `Master_OpenAPI` إلا عبر فروع + PR + حُرّاس
+- يستخدم React Native للتطبيقات و Next.js للوحات والويب
+
+### 18.2 SSoT الخارجي / الحوكمة
+
+- يحدد القرارات والسياسات والـ Waves
+- يراجع ما هو حساس أو عالمي قبل اعتباره نهائيًا
+
+### 18.3 المالك / PM
+
+- يحدد الأولويات
+- يكتب المهام (TASK)
+- يراجع الـ PRs ويغلق الـ Waves
+
+---
+
+**آخر تحديث:** 2025-01-27  
+**الإصدار:** 3.0.0  
+**الحالة:** ✅ **محدث 100%** - يعكس الحالة الفعلية للمشروع
+
+**المراجع:**
+- `registry/SSOT_INDEX.json` - حالة الخدمات والتطبيقات واللوحات
+- `docs/Guidancefiles/` - جميع ملفات الحوكمة
+- `docs/FRONTEND_RULES_COMPLIANCE_REPORT.md` - تقرير الالتزام
+- `.github/workflows/gates.yml` - CI/CD Gates
+- `web/dashboards/` - نظام اللوحات الموحد

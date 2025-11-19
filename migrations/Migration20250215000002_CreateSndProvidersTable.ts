@@ -33,4 +33,3 @@ export class Migration20250215000002_CreateSndProvidersTable extends Migration {
     `);
   }
 }
-

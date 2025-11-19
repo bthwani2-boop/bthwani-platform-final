@@ -20,14 +20,15 @@ const results = {
 
 function checkOperation(pathItem, method, operation) {
   if (!operation || typeof operation !== 'object') return;
-  
+
   const operationId = operation.operationId || `${method} ${pathItem}`;
   results.total++;
 
   if (['POST', 'PATCH', 'PUT'].includes(method.toUpperCase())) {
     const params = operation.parameters || [];
     const hasIdempotency = params.some(
-      (p) => (p.name === 'Idempotency-Key' || p.$ref?.includes('Idempotency-Key')) && p.in === 'header'
+      (p) =>
+        (p.name === 'Idempotency-Key' || p.$ref?.includes('Idempotency-Key')) && p.in === 'header',
     );
 
     if (hasIdempotency) {
@@ -40,7 +41,7 @@ function checkOperation(pathItem, method, operation) {
 
 for (const [pathItem, pathDef] of Object.entries(doc.paths || {})) {
   if (typeof pathDef !== 'object') continue;
-  
+
   for (const [method, operation] of Object.entries(pathDef)) {
     if (['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) {
       checkOperation(pathItem, method, operation);
@@ -61,4 +62,3 @@ const output = {
 
 console.log(JSON.stringify(output, null, 2));
 process.exit(results.missing.length > 0 ? 1 : 0);
-

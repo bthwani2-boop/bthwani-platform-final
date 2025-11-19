@@ -10,10 +10,7 @@ interface ProtectedRouteProps {
   redirectTo?: string;
 }
 
-export default function ProtectedRoute({
-  children,
-  redirectTo = '/login',
-}: ProtectedRouteProps) {
+export default function ProtectedRoute({ children, redirectTo = '/login' }: ProtectedRouteProps) {
   const { isAuthenticated } = useAuth();
   const router = useRouter();
 
@@ -34,4 +31,3 @@ export default function ProtectedRoute({
 
   return <>{children}</>;
 }
-

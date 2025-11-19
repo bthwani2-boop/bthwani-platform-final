@@ -2,7 +2,12 @@
  * AMN (Safe Taxi) Types
  */
 
-export type TripStatus = 'pending' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled';
+export type TripStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'in_progress'
+  | 'completed'
+  | 'cancelled';
 export type QuoteStatus = 'pending' | 'accepted' | 'rejected' | 'expired';
 
 export interface AmnPlace {
@@ -115,4 +120,3 @@ export interface TrackingInfo {
   estimatedArrival?: number;
   currentStep?: string;
 }
-

@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Body,
-  Param,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { AssetRepository } from '../../infrastructure/repositories/asset.repository';
 import { CreateAssetDto } from '../dto/create-asset.dto';
@@ -72,4 +64,3 @@ export class AssetsAssetController {
     return asset;
   }
 }
-

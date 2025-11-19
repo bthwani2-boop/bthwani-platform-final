@@ -186,4 +186,3 @@ export class PartnerHeatmapResponseDto {
   @ApiProperty({ description: 'وقت التوليد', example: '2025-01-15T10:30:05Z' })
   generated_at: string;
 }
-

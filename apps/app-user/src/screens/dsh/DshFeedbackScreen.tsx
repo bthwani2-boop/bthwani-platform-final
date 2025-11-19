@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,15 +9,15 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const DshFeedbackScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {selectedOrder, fetchOrderDetails, submitFeedback, ordersLoading} =
+  const { orderId } = route.params as { orderId: string };
+  const { selectedOrder, fetchOrderDetails, submitFeedback, ordersLoading } =
     useDshStore();
 
   const [partnerRating, setPartnerRating] = useState<number | undefined>();
@@ -81,12 +81,12 @@ export const DshFeedbackScreen: React.FC = () => {
           {rating === 1
             ? 'سيء جداً'
             : rating === 2
-            ? 'سيء'
-            : rating === 3
-            ? 'متوسط'
-            : rating === 4
-            ? 'جيد'
-            : 'ممتاز'}
+              ? 'سيء'
+              : rating === 3
+                ? 'متوسط'
+                : rating === 4
+                  ? 'جيد'
+                  : 'ممتاز'}
         </Text>
       )}
     </View>
@@ -106,11 +106,7 @@ export const DshFeedbackScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>تقييم الطلب</Text>
         <Text style={styles.orderNumber}>طلب #{selectedOrder.orderNumber}</Text>
 
-        {renderStarRating(
-          partnerRating,
-          setPartnerRating,
-          'تقييم المتجر',
-        )}
+        {renderStarRating(partnerRating, setPartnerRating, 'تقييم المتجر')}
 
         {selectedOrder.channel === 'platform' &&
           renderStarRating(captainRating, setCaptainRating, 'تقييم الكابتن')}
@@ -241,4 +237,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

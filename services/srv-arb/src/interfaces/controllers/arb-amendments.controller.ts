@@ -95,4 +95,3 @@ export class ArbAmendmentsController {
     return this.amendmentService.rejectAmendment(amendmentId, user.sub, idempotencyKey, req);
   }
 }
-

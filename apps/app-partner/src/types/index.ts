@@ -70,7 +70,7 @@ export type RootStackParamList = {
 
 export type AuthStackParamList = {
   Login: undefined;
-  Verify: {phoneNumber: string};
+  Verify: { phoneNumber: string };
 };
 
 export type MainTabParamList = {
@@ -90,17 +90,17 @@ export type DashboardStackParamList = {
 
 export type OrdersStackParamList = {
   OrdersList: undefined;
-  OrderDetails: {orderId: string};
-  OrderChat: {orderId: string};
-  OrderNotes: {orderId: string};
+  OrderDetails: { orderId: string };
+  OrderChat: { orderId: string };
+  OrderNotes: { orderId: string };
 };
 
 export type StoreStackParamList = {
   StoreHome: undefined;
   Products: undefined;
-  ProductDetails: {productId: string};
+  ProductDetails: { productId: string };
   ProductCreate: undefined;
-  ProductEdit: {productId: string};
+  ProductEdit: { productId: string };
   Inventory: undefined;
   Zones: undefined;
   Policies: undefined;
@@ -112,13 +112,13 @@ export type FinanceStackParamList = {
   Wallet: undefined;
   Transactions: undefined;
   Settlements: undefined;
-  SettlementDetails: {settlementId: string};
+  SettlementDetails: { settlementId: string };
 };
 
 export type BookingsStackParamList = {
   BookingsList: undefined;
-  BookingDetails: {bookingId: string};
-  BookingChat: {bookingId: string};
+  BookingDetails: { bookingId: string };
+  BookingChat: { bookingId: string };
 };
 
 export type ProfileStackParamList = {
@@ -128,4 +128,3 @@ export type ProfileStackParamList = {
   Documents: undefined;
   Notifications: undefined;
 };
-

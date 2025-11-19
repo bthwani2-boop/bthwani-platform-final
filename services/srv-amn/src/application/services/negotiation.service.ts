@@ -30,12 +30,12 @@ export interface NegotiationResponse {
 
 /**
  * Negotiation Service
- * 
+ *
  * Implements fare negotiation FSM according to SSOT:
  * - 2 rounds max (VAR_AMN_NEGOTIATION_MAX_ROUNDS)
  * - 90 seconds timeout per round (VAR_AMN_NEGOTIATION_ROUND_TIMEOUT_SECONDS)
  * - 80-120% range (VAR_AMN_NEGOTIATION_MIN_PCT - VAR_AMN_NEGOTIATION_MAX_PCT)
- * 
+ *
  * Guard: G-AMN-NEGOTIATION
  */
 @Injectable()
@@ -267,10 +267,7 @@ export class NegotiationService {
   /**
    * Propose next round (passenger proposes new fare)
    */
-  async proposeNextRound(
-    sessionId: string,
-    proposedFareYer: number,
-  ): Promise<NegotiationResponse> {
+  async proposeNextRound(sessionId: string, proposedFareYer: number): Promise<NegotiationResponse> {
     const session = await this.negotiationRepository.findOne(sessionId);
     if (!session) {
       throw new NotFoundException({
@@ -425,4 +422,3 @@ export class NegotiationService {
     return response;
   }
 }
-

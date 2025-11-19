@@ -1,5 +1,5 @@
-import {apiClient} from '../api/client';
-import {API_ENDPOINTS} from '../../constants/api';
+import { apiClient } from '../api/client';
+import { API_ENDPOINTS } from '../../constants/api';
 import {
   EsfRequest,
   EsfMatch,
@@ -33,7 +33,10 @@ class EsfService {
     return apiClient.get(API_ENDPOINTS.ESF.MATCH_CHAT(matchId));
   }
 
-  async sendMessage(matchId: string, request: SendMessageRequest): Promise<EsfMessage> {
+  async sendMessage(
+    matchId: string,
+    request: SendMessageRequest,
+  ): Promise<EsfMessage> {
     return apiClient.post(API_ENDPOINTS.ESF.MATCH_CHAT(matchId), request);
   }
 
@@ -62,4 +65,3 @@ class EsfService {
 }
 
 export const esfService = new EsfService();
-

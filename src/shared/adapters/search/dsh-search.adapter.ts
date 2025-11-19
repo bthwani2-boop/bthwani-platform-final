@@ -121,7 +121,8 @@ export class DshSearchAdapter implements BaseSearchAdapter {
     }
     items = items.slice(0, limit);
 
-    const nextCursor = results.length > limit && items.length > 0 ? items[items.length - 1]?.id : undefined;
+    const nextCursor =
+      results.length > limit && items.length > 0 ? items[items.length - 1]?.id : undefined;
 
     return {
       items,
@@ -156,4 +157,3 @@ export class DshSearchAdapter implements BaseSearchAdapter {
     return score;
   }
 }
-

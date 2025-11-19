@@ -27,4 +27,3 @@ export class PartnerBranchRepository {
     return this.repository.findOne({ id });
   }
 }
-

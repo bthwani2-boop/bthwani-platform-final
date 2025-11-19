@@ -7,17 +7,17 @@ const YAML = require('yaml');
 function parseArgs() {
   const args = process.argv.slice(2);
   const result = { paths: [], oas: null };
-  
+
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--paths' && args[i + 1]) {
-      result.paths = args[i + 1].split(',').map(p => p.trim());
+      result.paths = args[i + 1].split(',').map((p) => p.trim());
       i++;
     } else if (args[i] === '--oas' && args[i + 1]) {
       result.oas = args[i + 1];
       i++;
     }
   }
-  
+
   return result;
 }
 
@@ -38,7 +38,7 @@ const results = {
 
 function matchesPath(pathItem, patterns) {
   if (!patterns || patterns.length === 0) return true;
-  return patterns.some(pattern => {
+  return patterns.some((pattern) => {
     const regex = new RegExp(pattern.replace(/\*\*/g, '.*').replace(/\*/g, '[^/]*'));
     return regex.test(pathItem);
   });
@@ -46,33 +46,39 @@ function matchesPath(pathItem, patterns) {
 
 function checkOperation(pathItem, method, operation) {
   if (!operation || typeof operation !== 'object') return;
-  
+
   if (!matchesPath(pathItem, paths)) return;
-  
+
   const operationId = operation.operationId || `${method.toUpperCase()} ${pathItem}`;
-  
+
   if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(method.toUpperCase())) {
     results.total++;
     const params = operation.parameters || [];
-    const hasIdempotency = params.some(
-      (p) => {
-        if (typeof p === 'string') return false;
-        const name = p.name || (p.$ref ? p.$ref.split('/').pop() : '');
-        return (name === 'Idempotency-Key' || name === 'idempotency-key') && p.in === 'header';
-      }
-    );
+    const hasIdempotency = params.some((p) => {
+      if (typeof p === 'string') return false;
+      const name = p.name || (p.$ref ? p.$ref.split('/').pop() : '');
+      return (name === 'Idempotency-Key' || name === 'idempotency-key') && p.in === 'header';
+    });
 
     if (hasIdempotency) {
-      results.present.push({ operation: operationId, path: pathItem, method: method.toUpperCase() });
+      results.present.push({
+        operation: operationId,
+        path: pathItem,
+        method: method.toUpperCase(),
+      });
     } else {
-      results.missing.push({ operation: operationId, path: pathItem, method: method.toUpperCase() });
+      results.missing.push({
+        operation: operationId,
+        path: pathItem,
+        method: method.toUpperCase(),
+      });
     }
   }
 }
 
 for (const [pathItem, pathDef] of Object.entries(doc.paths || {})) {
   if (typeof pathDef !== 'object') continue;
-  
+
   for (const [method, operation] of Object.entries(pathDef)) {
     if (['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) {
       checkOperation(pathItem, method, operation);
@@ -90,14 +96,13 @@ const output = [
   '',
   '## Operations WITH Idempotency-Key',
   '',
-  ...results.present.map(item => `- ✅ ${item.method} ${item.path} (${item.operation})`),
+  ...results.present.map((item) => `- ✅ ${item.method} ${item.path} (${item.operation})`),
   '',
   '## Operations MISSING Idempotency-Key',
   '',
-  ...(results.missing.length > 0 
-    ? results.missing.map(item => `- ❌ ${item.method} ${item.path} (${item.operation})`)
-    : ['- None (all operations properly require Idempotency-Key)']
-  ),
+  ...(results.missing.length > 0
+    ? results.missing.map((item) => `- ❌ ${item.method} ${item.path} (${item.operation})`)
+    : ['- None (all operations properly require Idempotency-Key)']),
 ].join('\n');
 
 console.log(output);

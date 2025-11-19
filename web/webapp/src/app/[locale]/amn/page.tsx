@@ -27,16 +27,12 @@ export default function AMNPage() {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900">
-        {t('title')}
-      </h1>
+      <h1 className="text-4xl font-bold mb-8 text-gray-900">{t('title')}</h1>
 
       {isInfoOnly && (
         <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-blue-800 mb-4">{t('infoOnlyNotice')}</p>
-          <Button variant="primary">
-            {t('openInApp')}
-          </Button>
+          <Button variant="primary">{t('openInApp')}</Button>
         </div>
       )}
 
@@ -45,7 +41,7 @@ export default function AMNPage() {
           <h3 className="text-xl font-bold mb-2 text-primary">{t('features.safe')}</h3>
           <p className="text-gray-600">{t('features.safeDesc')}</p>
         </Card>
-        
+
         <Card>
           <h3 className="text-xl font-bold mb-2 text-primary">{t('features.reliable')}</h3>
           <p className="text-gray-600">{t('features.reliableDesc')}</p>
@@ -54,12 +50,9 @@ export default function AMNPage() {
 
       {!isInfoOnly && (
         <div className="mt-12 text-center">
-          <Button size="lg">
-            {t('bookRide')}
-          </Button>
+          <Button size="lg">{t('bookRide')}</Button>
         </div>
       )}
     </div>
   );
 }
-

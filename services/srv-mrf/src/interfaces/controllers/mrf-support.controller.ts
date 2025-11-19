@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Param, Query, UseGuards, NotFoundException } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+  NotFoundException,
+} from '@nestjs/common';
 import { ReportRepository } from '../../infrastructure/repositories/report.repository';
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { ClaimRepository } from '../../infrastructure/repositories/claim.repository';
@@ -86,4 +95,3 @@ export class MrfSupportController {
     return claim;
   }
 }
-

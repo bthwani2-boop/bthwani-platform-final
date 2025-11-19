@@ -40,15 +40,11 @@ export class PayrollEngine {
   /**
    * Calculate payroll for a period
    */
-  async calculatePayroll(
-    input: CalculatePayrollInput,
-  ): Promise<PayrollRunEntity> {
+  async calculatePayroll(input: CalculatePayrollInput): Promise<PayrollRunEntity> {
     // Check if cycle already exists
     const existing = await this.payrollRunRepo.findByCycle(input.cycle);
     if (existing) {
-      throw new BadRequestException(
-        `Payroll run for cycle ${input.cycle} already exists`,
-      );
+      throw new BadRequestException(`Payroll run for cycle ${input.cycle} already exists`);
     }
 
     // Get employees
@@ -81,44 +77,32 @@ export class PayrollEngine {
       }
 
       // Get attendance records for period
-      const attendanceRecords =
-        await this.attendanceRepo.findByEmployeeAndDateRange(
-          employee.id,
-          input.periodStart,
-          input.periodEnd,
-        );
+      const attendanceRecords = await this.attendanceRepo.findByEmployeeAndDateRange(
+        employee.id,
+        input.periodStart,
+        input.periodEnd,
+      );
 
       // Calculate work days and hours
       const workDays = attendanceRecords.filter(
         (r) => r.status === AttendanceStatus.PRESENT,
       ).length;
 
-      const totalWorkHours = attendanceRecords.reduce(
-        (sum, r) => sum + (r.work_hours || 0),
-        0,
-      );
+      const totalWorkHours = attendanceRecords.reduce((sum, r) => sum + (r.work_hours || 0), 0);
 
       // Calculate late minutes
-      const totalLateMinutes = attendanceRecords.reduce(
-        (sum, r) => sum + (r.late_minutes || 0),
-        0,
-      );
+      const totalLateMinutes = attendanceRecords.reduce((sum, r) => sum + (r.late_minutes || 0), 0);
 
       // Calculate base salary (prorated if needed)
       const daysInPeriod = Math.ceil(
-        (input.periodEnd.getTime() - input.periodStart.getTime()) /
-          (1000 * 60 * 60 * 24),
+        (input.periodEnd.getTime() - input.periodStart.getTime()) / (1000 * 60 * 60 * 24),
       );
       const baseSalary = contract.base_salary;
-      const proratedSalary =
-        (baseSalary / daysInPeriod) * workDays;
+      const proratedSalary = (baseSalary / daysInPeriod) * workDays;
 
       // Calculate allowances
       const allowances = contract.allowances || {};
-      const allowancesTotal = Object.values(allowances).reduce(
-        (sum, val) => sum + (val || 0),
-        0,
-      );
+      const allowancesTotal = Object.values(allowances).reduce((sum, val) => sum + (val || 0), 0);
 
       // Calculate overtime (if applicable)
       const standardHours = workDays * HR_CONFIG.ATTENDANCE_WORK_HOURS_PER_DAY;
@@ -166,10 +150,7 @@ export class PayrollEngine {
   /**
    * Approve payroll run
    */
-  async approvePayrollRun(
-    payrollRunId: string,
-    approvedBy: string,
-  ): Promise<PayrollRunEntity> {
+  async approvePayrollRun(payrollRunId: string, approvedBy: string): Promise<PayrollRunEntity> {
     const payrollRun = await this.payrollRunRepo.findOne({ id: payrollRunId });
     if (!payrollRun) {
       throw new NotFoundException(`Payroll run not found: ${payrollRunId}`);
@@ -193,10 +174,7 @@ export class PayrollEngine {
    * Lock payroll run (immutable after lock)
    * Note: Integration with FIN should be called after this
    */
-  async lockPayrollRun(
-    payrollRunId: string,
-    lockedBy: string,
-  ): Promise<PayrollRunEntity> {
+  async lockPayrollRun(payrollRunId: string, lockedBy: string): Promise<PayrollRunEntity> {
     const payrollRun = await this.payrollRunRepo.findOne(
       { id: payrollRunId },
       { populate: ['items'] },
@@ -220,4 +198,3 @@ export class PayrollEngine {
     return payrollRun;
   }
 }
-

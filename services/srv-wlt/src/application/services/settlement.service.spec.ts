@@ -6,7 +6,10 @@ import { JournalEntryRepository } from '../../infrastructure/repositories/journa
 import { LedgerEngine } from './ledger-engine.service';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { SettlementBatchEntity, BatchStatus } from '../../infrastructure/entities/settlement-batch.entity';
+import {
+  SettlementBatchEntity,
+  BatchStatus,
+} from '../../infrastructure/entities/settlement-batch.entity';
 
 describe('SettlementService', () => {
   let service: SettlementService;
@@ -287,7 +290,9 @@ describe('SettlementService', () => {
       settlementBatchRepository.findOne.mockResolvedValue(batch);
 
       await expect(service.approveBatch(request)).rejects.toThrow(BadRequestException);
-      await expect(service.approveBatch(request)).rejects.toThrow('Second approver must be different');
+      await expect(service.approveBatch(request)).rejects.toThrow(
+        'Second approver must be different',
+      );
     });
   });
 
@@ -393,4 +398,3 @@ describe('SettlementService', () => {
     });
   });
 });
-

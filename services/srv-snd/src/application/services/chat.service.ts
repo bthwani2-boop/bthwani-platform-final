@@ -57,9 +57,7 @@ export class SndChatService {
       });
     }
 
-    const otherUserId = isRequester
-      ? request.assigned_provider_id
-      : request.requester_id;
+    const otherUserId = isRequester ? request.assigned_provider_id : request.requester_id;
 
     if (!otherUserId) {
       return { items: [] };

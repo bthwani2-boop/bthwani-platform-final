@@ -27,7 +27,7 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       token: null,
       isAuthenticated: false,
-      
+
       login: (token: string, user: User) => {
         set({
           token,
@@ -35,7 +35,7 @@ export const useAuthStore = create<AuthState>()(
           isAuthenticated: true,
         });
       },
-      
+
       logout: () => {
         set({
           token: null,
@@ -43,7 +43,7 @@ export const useAuthStore = create<AuthState>()(
           isAuthenticated: false,
         });
       },
-      
+
       updateUser: (user: Partial<User>) => {
         set((state) => ({
           user: state.user ? { ...state.user, ...user } : null,
@@ -52,7 +52,6 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: 'auth-storage',
-    }
-  )
+    },
+  ),
 );
-

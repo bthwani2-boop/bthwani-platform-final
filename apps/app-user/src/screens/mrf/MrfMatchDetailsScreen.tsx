@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,50 +7,42 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useMrfStore} from '../../store/mrfStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useMrfStore } from '../../store/mrfStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const MrfMatchDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const route = useRoute();
-  const {matchId} = route.params as {matchId: string};
-  const {
-    selectedMatch,
-    matchesLoading,
-    fetchMatchDetails,
-    createClaim,
-  } = useMrfStore();
+  const { matchId } = route.params as { matchId: string };
+  const { selectedMatch, matchesLoading, fetchMatchDetails, createClaim } =
+    useMrfStore();
 
   useEffect(() => {
     fetchMatchDetails(matchId);
   }, [matchId, fetchMatchDetails]);
 
   const handleCreateClaim = () => {
-    Alert.prompt(
-      'إنشاء مطالبة',
-      'هل تريد المطالبة بهذا العنصر؟',
-      [
-        {text: 'إلغاء', style: 'cancel'},
-        {
-          text: 'نعم',
-          onPress: async () => {
-            try {
-              await createClaim(matchId, {});
-              Alert.alert('نجح', 'تم إنشاء المطالبة بنجاح');
-              navigation.goBack();
-            } catch (error: any) {
-              Alert.alert('خطأ', error.message || 'فشل إنشاء المطالبة');
-            }
-          },
+    Alert.prompt('إنشاء مطالبة', 'هل تريد المطالبة بهذا العنصر؟', [
+      { text: 'إلغاء', style: 'cancel' },
+      {
+        text: 'نعم',
+        onPress: async () => {
+          try {
+            await createClaim(matchId, {});
+            Alert.alert('نجح', 'تم إنشاء المطالبة بنجاح');
+            navigation.goBack();
+          } catch (error: any) {
+            Alert.alert('خطأ', error.message || 'فشل إنشاء المطالبة');
+          }
         },
-      ],
-    );
+      },
+    ]);
   };
 
   const handleChat = () => {
-    navigation.navigate('MrfChat', {matchId});
+    navigation.navigate('MrfChat', { matchId });
   };
 
   if (matchesLoading && !selectedMatch) {
@@ -169,4 +161,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

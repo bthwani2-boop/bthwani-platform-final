@@ -27,17 +27,17 @@ async function runMetaGuards(): Promise<GuardResult[]> {
   console.log('  ✓ G-GUARDS-DUPLICATION...');
   const duplicationResult = await runGuardsDuplicationGuard();
   results.push(duplicationResult);
-  
+
   // تشغيل G-GUARDS-HEALTH
   console.log('  ✓ G-GUARDS-HEALTH...');
   const healthResult = await runGuardsHealthGuard();
   results.push(healthResult);
-  
+
   // تشغيل G-GUARDS-INVENTORY
   console.log('  ✓ G-GUARDS-INVENTORY...');
   const inventoryResult = await runGuardsInventoryGuard();
   results.push(inventoryResult);
-  
+
   // تشغيل G-GUARDS-REGISTRY
   console.log('  ✓ G-GUARDS-REGISTRY...');
   const registryResult = await runGuardsRegistryGuard();
@@ -66,22 +66,21 @@ async function runMetaGuards(): Promise<GuardResult[]> {
 // تشغيل حراس حكام إذا تم استدعاؤها مباشرة
 if (require.main === module) {
   runMetaGuards()
-    .then(results => {
+    .then((results) => {
       console.log(JSON.stringify(results, null, 2));
-      
+
       const totalErrors = results.reduce((sum, r) => sum + r.summary.errors, 0);
-      
+
       if (totalErrors > 0) {
         process.exit(1);
       } else {
         process.exit(0);
       }
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error:', error);
       process.exit(1);
     });
 }
 
 export { runMetaGuards };
-

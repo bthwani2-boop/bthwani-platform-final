@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,26 +7,21 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {DshStackParamList} from '../../types';
-import {useDshStore} from '../../store/dshStore';
-import {DshOrder} from '../../types/dsh';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { DshStackParamList } from '../../types';
+import { useDshStore } from '../../store/dshStore';
+import { DshOrder } from '../../types/dsh';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 type NavigationProp = NativeStackNavigationProp<DshStackParamList, 'DshOrders'>;
 
 export const DshOrdersScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
-  const {
-    orders,
-    ordersLoading,
-    ordersError,
-    fetchOrders,
-    setSelectedOrder,
-  } = useDshStore();
+  const { orders, ordersLoading, ordersError, fetchOrders, setSelectedOrder } =
+    useDshStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -41,7 +36,7 @@ export const DshOrdersScreen: React.FC = () => {
 
   const handleOrderPress = (order: DshOrder) => {
     setSelectedOrder(order);
-    navigation.navigate('DshOrderDetails', {orderId: order.id});
+    navigation.navigate('DshOrderDetails', { orderId: order.id });
   };
 
   const getStatusLabel = (status: string): string => {
@@ -77,7 +72,7 @@ export const DshOrdersScreen: React.FC = () => {
     return colorMap[status] || '#666';
   };
 
-  const renderOrderItem = ({item}: {item: DshOrder}) => (
+  const renderOrderItem = ({ item }: { item: DshOrder }) => (
     <TouchableOpacity
       style={styles.orderCard}
       onPress={() => handleOrderPress(item)}>
@@ -86,7 +81,7 @@ export const DshOrdersScreen: React.FC = () => {
         <View
           style={[
             styles.statusBadge,
-            {backgroundColor: getStatusColor(item.status)},
+            { backgroundColor: getStatusColor(item.status) },
           ]}>
           <Text style={styles.statusText}>{getStatusLabel(item.status)}</Text>
         </View>
@@ -115,9 +110,7 @@ export const DshOrdersScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return (
-      <ErrorView message={ordersError} onRetry={() => fetchOrders()} />
-    );
+    return <ErrorView message={ordersError} onRetry={() => fetchOrders()} />;
   }
 
   return (
@@ -160,7 +153,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -213,4 +206,3 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
-

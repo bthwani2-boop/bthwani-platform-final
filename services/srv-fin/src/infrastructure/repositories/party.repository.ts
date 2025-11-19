@@ -11,9 +11,7 @@ export class PartyRepository extends EntityRepository<PartyEntity> {
     return this.find({ type, is_active: true });
   }
 
-  async findByExternalRef(
-    externalRef: string,
-  ): Promise<PartyEntity | null> {
+  async findByExternalRef(externalRef: string): Promise<PartyEntity | null> {
     return this.findOne({ external_ref: externalRef });
   }
 
@@ -24,4 +22,3 @@ export class PartyRepository extends EntityRepository<PartyEntity> {
     });
   }
 }
-

@@ -1,6 +1,6 @@
 /**
  * RBAC Helper - Production Ready
- * 
+ *
  * Client-side RBAC helper for dashboard access control
  * Fully integrated with backend RBAC service
  */
@@ -51,7 +51,7 @@ export async function verifyDashboardAccess(
 ): Promise<RbacCheckResult> {
   // First do client-side check
   const clientCheck = checkDashboardAccess(requiredRoles, userRoles);
-  
+
   if (!clientCheck.hasAccess) {
     return clientCheck;
   }
@@ -59,15 +59,19 @@ export async function verifyDashboardAccess(
   // Optional: Verify with backend for additional security
   if (userId) {
     try {
-      const result = await apiPost<RbacCheckResult>('/api/rbac/check', {
-        resource: 'dashboard',
-        action: 'view',
-        roles: userRoles,
-        userId,
-      }, {
-        retries: 1,
-        retryDelay: 500,
-      });
+      const result = await apiPost<RbacCheckResult>(
+        '/api/rbac/check',
+        {
+          resource: 'dashboard',
+          action: 'view',
+          roles: userRoles,
+          userId,
+        },
+        {
+          retries: 1,
+          retryDelay: 500,
+        },
+      );
 
       return result;
     } catch (error) {
@@ -104,7 +108,7 @@ export async function canViewBar(
       {
         retries: 2,
         retryDelay: 500,
-      }
+      },
     );
 
     return result.allowed ?? false;
@@ -119,7 +123,7 @@ export async function canViewBar(
       console.warn('RBAC bar check failed, allowing access:', error);
       return true;
     }
-    
+
     // Unknown error = allow (graceful degradation)
     console.error('Failed to check bar access:', error);
     return true;
@@ -158,7 +162,7 @@ export async function checkBarAction(
       {
         retries: 2,
         retryDelay: 500,
-      }
+      },
     );
 
     return result;
@@ -173,10 +177,9 @@ export async function checkBarAction(
       console.warn('RBAC bar action check failed, denying access:', error);
       return { allowed: false };
     }
-    
+
     // Unknown error = deny (secure by default)
     console.error('Failed to check bar action:', error);
     return { allowed: false };
   }
 }
-

@@ -216,4 +216,3 @@ export class ArbNotificationAdapter {
     return (hours || 0) * 60 + (minutes || 0);
   }
 }
-

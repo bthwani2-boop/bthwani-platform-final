@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,10 +7,10 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 const onboardingData = [
   {
@@ -74,7 +74,7 @@ export const OnboardingScreen: React.FC = () => {
           setCurrentPage(page);
         }}>
         {onboardingData.map((item, index) => (
-          <View key={index} style={[styles.page, {width}]}>
+          <View key={index} style={[styles.page, { width }]}>
             <Text style={styles.icon}>{item.icon}</Text>
             <Text style={styles.title}>{item.title}</Text>
             <Text style={styles.description}>{item.description}</Text>
@@ -87,19 +87,14 @@ export const OnboardingScreen: React.FC = () => {
           {onboardingData.map((_, index) => (
             <View
               key={index}
-              style={[
-                styles.dot,
-                currentPage === index && styles.dotActive,
-              ]}
+              style={[styles.dot, currentPage === index && styles.dotActive]}
             />
           ))}
         </View>
 
         <View style={styles.buttons}>
           {currentPage < onboardingData.length - 1 && (
-            <TouchableOpacity
-              style={styles.skipButton}
-              onPress={handleSkip}>
+            <TouchableOpacity style={styles.skipButton} onPress={handleSkip}>
               <Text style={styles.skipText}>تخطي</Text>
             </TouchableOpacity>
           )}
@@ -187,4 +182,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

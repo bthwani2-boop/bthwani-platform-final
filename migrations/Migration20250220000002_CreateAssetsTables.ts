@@ -68,4 +68,3 @@ export class Migration20250220000002_CreateAssetsTables extends Migration {
     this.addSql(`DROP TABLE IF EXISTS assets_assets CASCADE;`);
   }
 }
-

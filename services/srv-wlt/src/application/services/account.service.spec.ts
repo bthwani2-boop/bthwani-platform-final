@@ -4,7 +4,11 @@ import { AccountService } from './account.service';
 import { AccountRepository } from '../../infrastructure/repositories/account.repository';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
-import { AccountEntity, AccountType, AccountStatus } from '../../infrastructure/entities/account.entity';
+import {
+  AccountEntity,
+  AccountType,
+  AccountStatus,
+} from '../../infrastructure/entities/account.entity';
 
 describe('AccountService', () => {
   let service: AccountService;
@@ -91,14 +95,16 @@ describe('AccountService', () => {
       const result = await service.createAccount(request);
 
       expect(result).toEqual(createdAccount);
-      expect(accountRepository.create).toHaveBeenCalledWith(expect.objectContaining({
-        account_type: AccountType.USER,
-        owner_id: 'user_123',
-        service_ref: 'DSH',
-        status: AccountStatus.ACTIVE,
-        limits: request.limits,
-        attributes: request.attributes,
-      }));
+      expect(accountRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          account_type: AccountType.USER,
+          owner_id: 'user_123',
+          service_ref: 'DSH',
+          status: AccountStatus.ACTIVE,
+          limits: request.limits,
+          attributes: request.attributes,
+        }),
+      );
       expect(auditLogger.logAccountCreation).toHaveBeenCalledWith({
         accountId: 'account_123',
         accountType: AccountType.USER,
@@ -127,10 +133,12 @@ describe('AccountService', () => {
       const result = await service.createAccount(request);
 
       expect(result).toEqual(createdAccount);
-      expect(accountRepository.create).toHaveBeenCalledWith(expect.objectContaining({
-        account_type: AccountType.PLATFORM,
-        status: AccountStatus.ACTIVE,
-      }));
+      expect(accountRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          account_type: AccountType.PLATFORM,
+          status: AccountStatus.ACTIVE,
+        }),
+      );
       expect(auditLogger.logAccountCreation).toHaveBeenCalledWith({
         accountId: 'account_456',
         accountType: AccountType.PLATFORM,
@@ -184,7 +192,9 @@ describe('AccountService', () => {
       accountRepository.findOne.mockResolvedValue(null);
 
       await expect(service.getAccount(accountId)).rejects.toThrow(NotFoundException);
-      await expect(service.getAccount(accountId)).rejects.toThrow('Account not found: non_existent');
+      await expect(service.getAccount(accountId)).rejects.toThrow(
+        'Account not found: non_existent',
+      );
     });
   });
 
@@ -235,7 +245,10 @@ describe('AccountService', () => {
       const result = await service.getOrCreateAccount(request);
 
       expect(result).toEqual(existingAccount);
-      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith('user_123', AccountType.USER);
+      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith(
+        'user_123',
+        AccountType.USER,
+      );
       expect(accountRepository.create).not.toHaveBeenCalled();
     });
 
@@ -261,7 +274,10 @@ describe('AccountService', () => {
       const result = await service.getOrCreateAccount(request);
 
       expect(result).toEqual(newAccount);
-      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith('user_456', AccountType.USER);
+      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith(
+        'user_456',
+        AccountType.USER,
+      );
       expect(accountRepository.create).toHaveBeenCalled();
     });
 
@@ -285,7 +301,10 @@ describe('AccountService', () => {
       const result = await service.getOrCreateAccount(request);
 
       expect(result).toEqual(newAccount);
-      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith('user_789', AccountType.PARTNER);
+      expect(accountRepository.findByOwnerAndType).toHaveBeenCalledWith(
+        'user_789',
+        AccountType.PARTNER,
+      );
     });
 
     it('should create account without ownerId', async () => {
@@ -331,10 +350,12 @@ describe('AccountService', () => {
 
       expect(result.status).toBe(newStatus);
       expect(accountRepository.findOne).toHaveBeenCalledWith(accountId);
-      expect(accountRepository.update).toHaveBeenCalledWith(expect.objectContaining({
-        id: accountId,
-        status: newStatus,
-      }));
+      expect(accountRepository.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: accountId,
+          status: newStatus,
+        }),
+      );
       expect(auditLogger.logAccountStatusChange).toHaveBeenCalledWith({
         accountId,
         previousStatus: AccountStatus.ACTIVE,
@@ -376,8 +397,9 @@ describe('AccountService', () => {
 
       accountRepository.findOne.mockResolvedValue(null);
 
-      await expect(service.updateAccountStatus(accountId, newStatus)).rejects.toThrow(NotFoundException);
+      await expect(service.updateAccountStatus(accountId, newStatus)).rejects.toThrow(
+        NotFoundException,
+      );
     });
   });
 });
-

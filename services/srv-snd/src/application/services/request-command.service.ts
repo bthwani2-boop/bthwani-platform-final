@@ -89,7 +89,8 @@ export class SndRequestCommandService {
         title: 'Invalid Request Type',
         status: 400,
         code: 'SND-400-INVALID-REQUEST-TYPE',
-        detail: 'Only specialized service requests are supported. Instant help requests have been migrated to DSH Thwani.',
+        detail:
+          'Only specialized service requests are supported. Instant help requests have been migrated to DSH Thwani.',
       });
     }
 

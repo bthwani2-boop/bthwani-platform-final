@@ -1,4 +1,4 @@
-import {create} from 'zustand';
+import { create } from 'zustand';
 import {
   DshOrder,
   DshQuote,
@@ -10,8 +10,8 @@ import {
   DshOrderNote,
   OrderStatus,
 } from '../types/dsh';
-import {PaginatedResponse} from '../types';
-import {dshService} from '../services/dsh/dshService';
+import { PaginatedResponse } from '../types';
+import { dshService } from '../services/dsh/dshService';
 
 interface DshState {
   // Orders
@@ -19,70 +19,74 @@ interface DshState {
   selectedOrder: DshOrder | null;
   ordersLoading: boolean;
   ordersError: string | null;
-  
+
   // Quote
   currentQuote: DshQuote | null;
   quoteLoading: boolean;
   quoteError: string | null;
-  
+
   // Tracking
   tracking: DshTracking | null;
   trackingLoading: boolean;
-  
+
   // Timeline
   timeline: DshTimelineEvent[];
   timelineLoading: boolean;
-  
+
   // Slots
   slots: DshSlot[];
   slotsLoading: boolean;
-  
+
   // Cancel Reasons
   cancelReasons: DshCancelReason[];
   cancelReasonsLoading: boolean;
-  
+
   // Chat
   chatMessages: DshChatMessage[];
   chatLoading: boolean;
-  
+
   // Notes
   notes: DshOrderNote[];
   notesLoading: boolean;
-  
+
   // Actions
   fetchOrders: (page?: number, limit?: number) => Promise<void>;
   fetchOrderDetails: (orderId: string) => Promise<void>;
   createOrder: (request: any) => Promise<DshOrder>;
   updateOrder: (orderId: string, request: any) => Promise<DshOrder>;
-  cancelOrder: (orderId: string, reasonId: string, note?: string) => Promise<void>;
+  cancelOrder: (
+    orderId: string,
+    reasonId: string,
+    note?: string,
+  ) => Promise<void>;
   reorder: (orderId: string) => Promise<DshOrder>;
-  
+
   // Quote
   createQuote: (request: any) => Promise<DshQuote>;
   clearQuote: () => void;
-  
+
   // Tracking
   fetchTracking: (orderId: string) => Promise<void>;
   clearTracking: () => void;
-  
+
   // Timeline
   fetchTimeline: (orderId: string) => Promise<void>;
-  
+
   // Slots
   fetchSlots: () => Promise<void>;
-  
+
   // Cancel Reasons
   fetchCancelReasons: () => Promise<void>;
-  
+
   // Chat
   fetchChatMessages: (orderId: string) => Promise<void>;
   sendChatMessage: (orderId: string, message: string) => Promise<void>;
   markChatAsRead: (orderId: string) => Promise<void>;
-  
+
   // Notes
   fetchNotes: (orderId: string) => Promise<void>;
   createNote: (orderId: string, note: string) => Promise<void>;
-  
+
   // Feedback
   submitFeedback: (
     orderId: string,
@@ -96,7 +100,7 @@ interface DshState {
   // PoD & Pickup
   verifyPoD: (orderId: string, code?: string) => Promise<void>;
   closePickup: (orderId: string, code: string) => Promise<void>;
-  
+
   // Utils
   setSelectedOrder: (order: DshOrder | null) => void;
   clearError: () => void;
@@ -108,32 +112,32 @@ export const useDshStore = create<DshState>((set, get) => ({
   selectedOrder: null,
   ordersLoading: false,
   ordersError: null,
-  
+
   currentQuote: null,
   quoteLoading: false,
   quoteError: null,
-  
+
   tracking: null,
   trackingLoading: false,
-  
+
   timeline: [],
   timelineLoading: false,
-  
+
   slots: [],
   slotsLoading: false,
-  
+
   cancelReasons: [],
   cancelReasonsLoading: false,
-  
+
   chatMessages: [],
   chatLoading: false,
-  
+
   notes: [],
   notesLoading: false,
-  
+
   // Orders
   fetchOrders: async (page = 1, limit = 20) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const response = await dshService.getOrders(page, limit);
       set({
@@ -147,9 +151,9 @@ export const useDshStore = create<DshState>((set, get) => ({
       });
     }
   },
-  
+
   fetchOrderDetails: async (orderId: string) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const order = await dshService.getOrderDetails(orderId);
       set({
@@ -163,9 +167,9 @@ export const useDshStore = create<DshState>((set, get) => ({
       });
     }
   },
-  
+
   createOrder: async (request: any) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const order = await dshService.createOrder(request);
       set({
@@ -180,9 +184,9 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   updateOrder: async (orderId: string, request: any) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const order = await dshService.updateOrder(orderId, request);
       set({
@@ -198,14 +202,14 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   cancelOrder: async (orderId: string, reasonId: string, note?: string) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       await dshService.cancelOrder(orderId, reasonId, note);
       // Refresh order details
       await get().fetchOrderDetails(orderId);
-      set({ordersLoading: false});
+      set({ ordersLoading: false });
     } catch (error: any) {
       set({
         ordersLoading: false,
@@ -214,12 +218,12 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   reorder: async (orderId: string) => {
-    set({ordersLoading: true, ordersError: null});
+    set({ ordersLoading: true, ordersError: null });
     try {
       const order = await dshService.reorder(orderId);
-      set({ordersLoading: false});
+      set({ ordersLoading: false });
       return order;
     } catch (error: any) {
       set({
@@ -229,10 +233,10 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   // Quote
   createQuote: async (request: any) => {
-    set({quoteLoading: true, quoteError: null});
+    set({ quoteLoading: true, quoteError: null });
     try {
       const quote = await dshService.createQuote(request);
       set({
@@ -248,14 +252,14 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   clearQuote: () => {
-    set({currentQuote: null, quoteError: null});
+    set({ currentQuote: null, quoteError: null });
   },
-  
+
   // Tracking
   fetchTracking: async (orderId: string) => {
-    set({trackingLoading: true});
+    set({ trackingLoading: true });
     try {
       const tracking = await dshService.getTracking(orderId);
       set({
@@ -263,18 +267,18 @@ export const useDshStore = create<DshState>((set, get) => ({
         trackingLoading: false,
       });
     } catch (error: any) {
-      set({trackingLoading: false});
+      set({ trackingLoading: false });
       console.error('Tracking error:', error);
     }
   },
-  
+
   clearTracking: () => {
-    set({tracking: null});
+    set({ tracking: null });
   },
-  
+
   // Timeline
   fetchTimeline: async (orderId: string) => {
-    set({timelineLoading: true});
+    set({ timelineLoading: true });
     try {
       const timeline = await dshService.getTimeline(orderId);
       set({
@@ -282,14 +286,14 @@ export const useDshStore = create<DshState>((set, get) => ({
         timelineLoading: false,
       });
     } catch (error: any) {
-      set({timelineLoading: false});
+      set({ timelineLoading: false });
       console.error('Timeline error:', error);
     }
   },
-  
+
   // Slots
   fetchSlots: async () => {
-    set({slotsLoading: true});
+    set({ slotsLoading: true });
     try {
       const slots = await dshService.getSlots();
       set({
@@ -297,14 +301,14 @@ export const useDshStore = create<DshState>((set, get) => ({
         slotsLoading: false,
       });
     } catch (error: any) {
-      set({slotsLoading: false});
+      set({ slotsLoading: false });
       console.error('Slots error:', error);
     }
   },
-  
+
   // Cancel Reasons
   fetchCancelReasons: async () => {
-    set({cancelReasonsLoading: true});
+    set({ cancelReasonsLoading: true });
     try {
       const reasons = await dshService.getCancelReasons();
       set({
@@ -312,14 +316,14 @@ export const useDshStore = create<DshState>((set, get) => ({
         cancelReasonsLoading: false,
       });
     } catch (error: any) {
-      set({cancelReasonsLoading: false});
+      set({ cancelReasonsLoading: false });
       console.error('Cancel reasons error:', error);
     }
   },
-  
+
   // Chat
   fetchChatMessages: async (orderId: string) => {
-    set({chatLoading: true});
+    set({ chatLoading: true });
     try {
       const messages = await dshService.getChatMessages(orderId);
       set({
@@ -327,11 +331,11 @@ export const useDshStore = create<DshState>((set, get) => ({
         chatLoading: false,
       });
     } catch (error: any) {
-      set({chatLoading: false});
+      set({ chatLoading: false });
       console.error('Chat messages error:', error);
     }
   },
-  
+
   sendChatMessage: async (orderId: string, message: string) => {
     try {
       await dshService.sendChatMessage(orderId, message);
@@ -342,7 +346,7 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   markChatAsRead: async (orderId: string) => {
     try {
       await dshService.markChatAsRead(orderId);
@@ -350,10 +354,10 @@ export const useDshStore = create<DshState>((set, get) => ({
       console.error('Mark chat as read error:', error);
     }
   },
-  
+
   // Notes
   fetchNotes: async (orderId: string) => {
-    set({notesLoading: true});
+    set({ notesLoading: true });
     try {
       const notes = await dshService.getNotes(orderId);
       set({
@@ -361,11 +365,11 @@ export const useDshStore = create<DshState>((set, get) => ({
         notesLoading: false,
       });
     } catch (error: any) {
-      set({notesLoading: false});
+      set({ notesLoading: false });
       console.error('Notes error:', error);
     }
   },
-  
+
   createNote: async (orderId: string, note: string) => {
     try {
       await dshService.createNote(orderId, note);
@@ -376,7 +380,7 @@ export const useDshStore = create<DshState>((set, get) => ({
       throw error;
     }
   },
-  
+
   // Feedback
   submitFeedback: async (
     orderId: string,
@@ -415,11 +419,10 @@ export const useDshStore = create<DshState>((set, get) => ({
 
   // Utils
   setSelectedOrder: (order: DshOrder | null) => {
-    set({selectedOrder: order});
+    set({ selectedOrder: order });
   },
-  
+
   clearError: () => {
-    set({ordersError: null, quoteError: null});
+    set({ ordersError: null, quoteError: null });
   },
 }));
-

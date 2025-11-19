@@ -65,9 +65,7 @@ export const FeatureFlagsBar: React.FC<FeatureFlagsBarProps> = ({
         }
       }
 
-      setFlags((prev) =>
-        prev.map((f) => (f.id === flag.id ? { ...f, enabled: !f.enabled } : f)),
-      );
+      setFlags((prev) => prev.map((f) => (f.id === flag.id ? { ...f, enabled: !f.enabled } : f)));
       // TODO: Emit telemetry event
     } catch (error) {
       console.error('Failed to toggle flag:', error);
@@ -77,14 +75,17 @@ export const FeatureFlagsBar: React.FC<FeatureFlagsBarProps> = ({
   };
 
   const groupedFlags = groupByCategory
-    ? flags.reduce((acc, flag) => {
-        const category = flag.category || 'other';
-        if (!acc[category]) {
-          acc[category] = [];
-        }
-        acc[category].push(flag);
-        return acc;
-      }, {} as Record<string, FeatureFlag[]>)
+    ? flags.reduce(
+        (acc, flag) => {
+          const category = flag.category || 'other';
+          if (!acc[category]) {
+            acc[category] = [];
+          }
+          acc[category].push(flag);
+          return acc;
+        },
+        {} as Record<string, FeatureFlag[]>,
+      )
     : { all: flags };
 
   if (isLoading) {
@@ -109,28 +110,29 @@ export const FeatureFlagsBar: React.FC<FeatureFlagsBarProps> = ({
     >
       <span className="text-sm font-medium">{t('bars.sys.feature_flags.title')}</span>
       <div className="flex items-center gap-2">
-        {Object.entries(groupedFlags).slice(0, showAll ? undefined : 3).map(([category, categoryFlags]) => (
-          <div key={category} className="flex items-center gap-1">
-            {categoryFlags.map((flag) => (
-              <button
-                key={flag.id}
-                onClick={() => handleToggle(flag)}
-                disabled={isToggling === flag.id}
-                className={`px-2 py-1 text-xs rounded transition-colors ${
-                  flag.enabled
-                    ? 'bg-green-100 text-green-700 hover:bg-green-200'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                } disabled:opacity-50`}
-                title={flag.description || flag.name}
-                aria-label={`${flag.name}: ${flag.enabled ? 'enabled' : 'disabled'}`}
-              >
-                {flag.name}
-              </button>
-            ))}
-          </div>
-        ))}
+        {Object.entries(groupedFlags)
+          .slice(0, showAll ? undefined : 3)
+          .map(([category, categoryFlags]) => (
+            <div key={category} className="flex items-center gap-1">
+              {categoryFlags.map((flag) => (
+                <button
+                  key={flag.id}
+                  onClick={() => handleToggle(flag)}
+                  disabled={isToggling === flag.id}
+                  className={`px-2 py-1 text-xs rounded transition-colors ${
+                    flag.enabled
+                      ? 'bg-green-100 text-green-700 hover:bg-green-200'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  } disabled:opacity-50`}
+                  title={flag.description || flag.name}
+                  aria-label={`${flag.name}: ${flag.enabled ? 'enabled' : 'disabled'}`}
+                >
+                  {flag.name}
+                </button>
+              ))}
+            </div>
+          ))}
       </div>
     </div>
   );
 };
-

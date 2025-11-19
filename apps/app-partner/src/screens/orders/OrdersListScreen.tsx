@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,13 +7,13 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {dshService} from '../../services/dsh/dshService';
-import {Order} from '../../types/dsh';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { dshService } from '../../services/dsh/dshService';
+import { Order } from '../../types/dsh';
 
 export const OrdersListScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -35,12 +35,11 @@ export const OrdersListScreen: React.FC = () => {
     }
   };
 
-  const renderOrder = ({item}: {item: Order}) => (
+  const renderOrder = ({ item }: { item: Order }) => (
     <TouchableOpacity
       style={styles.orderCard}
-      onPress={() =>
-        navigation.navigate('OrderDetails', {orderId: item.id})
-      }>
+      onPress={() => navigation.navigate('OrderDetails', { orderId: item.id })}
+    >
       <Text style={styles.orderNumber}>{item.orderNumber}</Text>
       <Text style={styles.orderStatus}>{item.status}</Text>
       <Text style={styles.orderAmount}>
@@ -62,7 +61,7 @@ export const OrdersListScreen: React.FC = () => {
       <FlatList
         data={orders}
         renderItem={renderOrder}
-        keyExtractor={item => item.id}
+        keyExtractor={(item) => item.id}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>{t('orders.noOrders')}</Text>
@@ -119,4 +118,3 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
-

@@ -1,13 +1,13 @@
-import React, {useEffect} from 'react';
-import {View, Text, StyleSheet, ActivityIndicator} from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {useAmnStore} from '../../store/amnStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import React, { useEffect } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { useRoute } from '@react-navigation/native';
+import { useAmnStore } from '../../store/amnStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const AmnTripTrackingScreen: React.FC = () => {
   const route = useRoute();
-  const {tripId} = route.params as {tripId: string};
-  const {trackingInfo, fetchTracking, startTracking, stopTracking} =
+  const { tripId } = route.params as { tripId: string };
+  const { trackingInfo, fetchTracking, startTracking, stopTracking } =
     useAmnStore();
 
   useEffect(() => {
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -69,4 +69,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

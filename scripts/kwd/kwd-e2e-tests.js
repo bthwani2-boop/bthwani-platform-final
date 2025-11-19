@@ -83,4 +83,3 @@ ${error.message}
   fs.writeFileSync(path.join(DIST_DIR, 'E2E_TESTS_SUMMARY.md'), failureReport);
   process.exit(1);
 }
-

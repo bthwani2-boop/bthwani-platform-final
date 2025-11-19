@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
 export const DocumentsScreen: React.FC = () => {
   return (
@@ -20,4 +20,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

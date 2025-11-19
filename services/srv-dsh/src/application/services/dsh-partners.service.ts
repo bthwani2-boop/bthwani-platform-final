@@ -71,9 +71,7 @@ export class DshPartnersService {
     const order = await this.getOrder(partnerId, orderId);
 
     if (order.status !== OrderStatus.PENDING) {
-      throw new BadRequestException(
-        `Order cannot be accepted in current status: ${order.status}`,
-      );
+      throw new BadRequestException(`Order cannot be accepted in current status: ${order.status}`);
     }
 
     // Check idempotency
@@ -104,9 +102,7 @@ export class DshPartnersService {
     const order = await this.getOrder(partnerId, orderId);
 
     if (order.status !== OrderStatus.PENDING) {
-      throw new BadRequestException(
-        `Order cannot be rejected in current status: ${order.status}`,
-      );
+      throw new BadRequestException(`Order cannot be rejected in current status: ${order.status}`);
     }
 
     if (!reason || reason.trim().length === 0) {
@@ -142,9 +138,7 @@ export class DshPartnersService {
     const order = await this.getOrder(partnerId, orderId);
 
     if (order.status !== OrderStatus.CONFIRMED && order.status !== OrderStatus.PENDING) {
-      throw new BadRequestException(
-        `Order cannot be prepared in current status: ${order.status}`,
-      );
+      throw new BadRequestException(`Order cannot be prepared in current status: ${order.status}`);
     }
 
     // Check idempotency

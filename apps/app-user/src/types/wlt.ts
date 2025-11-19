@@ -3,9 +3,19 @@
  */
 
 export type TransactionType = 'credit' | 'debit';
-export type TransactionStatus = 'pending' | 'completed' | 'failed' | 'cancelled';
+export type TransactionStatus =
+  | 'pending'
+  | 'completed'
+  | 'failed'
+  | 'cancelled';
 export type PaymentMethodType = 'card' | 'bank_account' | 'wallet' | 'cash';
-export type PaymentIntentStatus = 'pending' | 'processing' | 'succeeded' | 'failed' | 'cancelled' | 'requires_action';
+export type PaymentIntentStatus =
+  | 'pending'
+  | 'processing'
+  | 'succeeded'
+  | 'failed'
+  | 'cancelled'
+  | 'requires_action';
 
 export interface Wallet {
   id: string;
@@ -80,4 +90,3 @@ export interface ConfirmPaymentIntentRequest {
   paymentMethodId?: string;
   actionData?: any;
 }
-

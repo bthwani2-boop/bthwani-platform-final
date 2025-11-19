@@ -22,4 +22,3 @@ export enum AssignmentStatus {
   ACTIVE = 'active',
   RETURNED = 'returned',
 }
-

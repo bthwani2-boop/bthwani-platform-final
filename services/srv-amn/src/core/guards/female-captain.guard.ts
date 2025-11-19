@@ -4,10 +4,10 @@ import { CaptainIdentityAdapter } from '@modules/captain/adapters/captain-identi
 
 /**
  * Female Captain Guard for AMN Service
- * 
+ *
  * Ensures that only female captains (AMN-eligible) can access AMN endpoints.
  * This guard enforces SSOT requirement: "female captains only" for AMN service.
- * 
+ *
  * Guard: G-AMN-FEMALE-ONLY
  */
 @Injectable()
@@ -36,7 +36,7 @@ export class FemaleCaptainGuard implements CanActivate {
     try {
       // Check AMN eligibility (female only)
       const eligibility = await this.identityAdapter.getCaptainEligibility(captainId);
-      
+
       if (!eligibility.amn.eligible) {
         this.logger.warn('AMN access denied: captain not eligible', {
           captainId,
@@ -76,4 +76,3 @@ export class FemaleCaptainGuard implements CanActivate {
     }
   }
 }
-

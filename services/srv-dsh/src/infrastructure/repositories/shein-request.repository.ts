@@ -26,7 +26,10 @@ export class SheinRequestRepository {
     if (status) {
       where.status = status;
     }
-    const query = this.repository.createQueryBuilder('sr').where(where).orderBy({ created_at: 'DESC' });
+    const query = this.repository
+      .createQueryBuilder('sr')
+      .where(where)
+      .orderBy({ created_at: 'DESC' });
     if (cursor) {
       query.andWhere({ created_at: { $lt: new Date(cursor) } });
     }
@@ -54,4 +57,3 @@ export class SheinRequestRepository {
     return entity;
   }
 }
-

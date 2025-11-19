@@ -23,7 +23,7 @@ export class ZonePointDto {
 
   @ApiProperty({
     description: 'Longitude of zone boundary point',
-    example: 44.1910,
+    example: 44.191,
   })
   @IsNumber()
   @Min(-180)
@@ -45,9 +45,9 @@ export class ZoneDto {
     description: 'Zone polygon coordinates (minimum 3 points)',
     type: [ZonePointDto],
     example: [
-      { latitude: 15.3694, longitude: 44.1910 },
-      { latitude: 15.3700, longitude: 44.1920 },
-      { latitude: 15.3680, longitude: 44.1930 },
+      { latitude: 15.3694, longitude: 44.191 },
+      { latitude: 15.37, longitude: 44.192 },
+      { latitude: 15.368, longitude: 44.193 },
     ],
   })
   @IsArray()
@@ -66,4 +66,3 @@ export class SetZonesDto {
   @Type(() => ZoneDto)
   zones: ZoneDto[];
 }
-

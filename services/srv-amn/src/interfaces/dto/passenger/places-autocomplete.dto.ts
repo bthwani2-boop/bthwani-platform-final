@@ -21,4 +21,3 @@ export class PlacesAutocompleteDto {
   @Max(180)
   lng?: number;
 }
-

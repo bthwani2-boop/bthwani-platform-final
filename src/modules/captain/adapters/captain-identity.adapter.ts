@@ -19,8 +19,7 @@ export class CaptainIdentityAdapter {
     private readonly logger: LoggerService,
   ) {
     this.identityBaseUrl =
-      this.configService.get<string>('IDENTITY_SERVICE_URL') ||
-      'http://localhost:3001';
+      this.configService.get<string>('IDENTITY_SERVICE_URL') || 'http://localhost:3001';
   }
 
   async requestOtp(phone: string): Promise<{ expires_in: number }> {
@@ -130,10 +129,9 @@ export class CaptainIdentityAdapter {
   async logout(captainId: string): Promise<void> {
     try {
       await firstValueFrom(
-        this.httpService.post(
-          `${this.identityBaseUrl}/auth/captain/logout`,
-          { captain_id: captainId },
-        ),
+        this.httpService.post(`${this.identityBaseUrl}/auth/captain/logout`, {
+          captain_id: captainId,
+        }),
       );
     } catch (error) {
       this.logger.error('Identity adapter: Logout failed', {
@@ -144,4 +142,3 @@ export class CaptainIdentityAdapter {
     }
   }
 }
-

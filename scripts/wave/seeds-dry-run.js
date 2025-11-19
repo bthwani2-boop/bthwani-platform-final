@@ -56,7 +56,7 @@ function main() {
     ...results.map((item) => {
       const symbol = item.status === 'PASS' ? '✅' : item.status === 'WARN' ? '⚠️' : '❌';
       return `${symbol} ${path.relative(process.cwd(), item.file)}${item.detail ? ` — ${item.detail}` : ''}`;
-    })
+    }),
   ].join('\n');
   fs.writeFileSync(reportPath, payload, 'utf8');
   console.log(payload);
@@ -66,4 +66,3 @@ function main() {
 }
 
 main();
-

@@ -80,7 +80,9 @@ export class AccountService {
   }): Promise<AccountEntity> {
     const accountTypeEnum =
       typeof request.accountType === 'string'
-        ? (AccountType[request.accountType.toUpperCase() as keyof typeof AccountType] as AccountType)
+        ? (AccountType[
+            request.accountType.toUpperCase() as keyof typeof AccountType
+          ] as AccountType)
         : request.accountType;
 
     if (request.ownerId) {

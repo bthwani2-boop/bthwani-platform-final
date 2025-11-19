@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
-import {dshService} from '../../services/dsh/dshService';
-import {Order} from '../../types/dsh';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { dshService } from '../../services/dsh/dshService';
+import { Order } from '../../types/dsh';
 
 export const OrderDetailsScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
-  const route = useRoute<{params: {orderId: string}}>();
+  const route = useRoute<{ params: { orderId: string } }>();
   const [loading, setLoading] = useState(true);
   const [order, setOrder] = useState<Order | null>(null);
 
@@ -78,9 +78,8 @@ export const OrderDetailsScreen: React.FC = () => {
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.chatButton}
-            onPress={() =>
-              navigation.navigate('OrderChat', {orderId: order.id})
-            }>
+            onPress={() => navigation.navigate('OrderChat', { orderId: order.id })}
+          >
             <Text style={styles.buttonText}>{t('orders.chat')}</Text>
           </TouchableOpacity>
         </View>
@@ -140,4 +139,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

@@ -1,20 +1,20 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, BadRequestException} from '@nestjs/common';
-import {SndRequestCommandService} from './request-command.service';
-import {SndRequestRepository} from '../repositories/request.repository';
-import {SndCategoryRepository} from '../repositories/category.repository';
-import {RoutingEngineService} from './routing-engine.service';
-import {SndNotificationAdapter} from '../adapters/notification.adapter';
-import {SndAuditLogger} from './audit-logger.service';
-import {LoggerService} from '@core/services/logger.service';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
+import { SndRequestCommandService } from './request-command.service';
+import { SndRequestRepository } from '../repositories/request.repository';
+import { SndCategoryRepository } from '../repositories/category.repository';
+import { RoutingEngineService } from './routing-engine.service';
+import { SndNotificationAdapter } from '../adapters/notification.adapter';
+import { SndAuditLogger } from './audit-logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import {
   SndRequestEntity,
   SndRequestType,
   SndRequestStatus,
   SndRoutingType,
 } from '../entities/request.entity';
-import {SndCategoryEntity} from '../entities/category.entity';
-import {CreateRequestDto} from '../dto/requests/create-request.dto';
+import { SndCategoryEntity } from '../entities/category.entity';
+import { CreateRequestDto } from '../dto/requests/create-request.dto';
 
 describe('SndRequestCommandService', () => {
   let service: SndRequestCommandService;
@@ -119,9 +119,9 @@ describe('SndRequestCommandService', () => {
       requestRepository.findByIdempotencyKey.mockResolvedValue(null);
       categoryRepository.findOne.mockResolvedValue(null);
 
-      await expect(
-        service.createRequest('requester-1', createDto, 'key-1'),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.createRequest('requester-1', createDto, 'key-1')).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('should throw BadRequestException when category is inactive', async () => {
@@ -132,9 +132,9 @@ describe('SndRequestCommandService', () => {
       requestRepository.findByIdempotencyKey.mockResolvedValue(null);
       categoryRepository.findOne.mockResolvedValue(category);
 
-      await expect(
-        service.createRequest('requester-1', createDto, 'key-1'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.createRequest('requester-1', createDto, 'key-1')).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('should throw BadRequestException for non-specialized requests', async () => {
@@ -146,9 +146,9 @@ describe('SndRequestCommandService', () => {
 
       requestRepository.findByIdempotencyKey.mockResolvedValue(null);
 
-      await expect(
-        service.createRequest('requester-1', invalidDto, 'key-1'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.createRequest('requester-1', invalidDto, 'key-1')).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('should create specialized request successfully', async () => {
@@ -175,4 +175,3 @@ describe('SndRequestCommandService', () => {
     });
   });
 });
-

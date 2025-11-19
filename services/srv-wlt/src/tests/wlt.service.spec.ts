@@ -10,11 +10,7 @@ describe('WLT Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        AccountService,
-        LedgerEngine,
-        TransferService,
-      ],
+      providers: [AccountService, LedgerEngine, TransferService],
     }).compile();
 
     accountService = module.get<AccountService>(AccountService);
@@ -28,4 +24,3 @@ describe('WLT Service', () => {
     expect(transferService).toBeDefined();
   });
 });
-

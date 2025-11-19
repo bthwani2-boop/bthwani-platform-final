@@ -26,4 +26,3 @@ export class SosEventRepository {
     return this.repository.find({ trip_id: tripId }, { orderBy: { created_at: 'DESC' } });
   }
 }
-

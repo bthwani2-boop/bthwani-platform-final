@@ -122,4 +122,3 @@ export class ThwaniUserController {
     return this.chatService.createMessage(requestId, user.sub, createDto, idempotencyKey);
   }
 }
-

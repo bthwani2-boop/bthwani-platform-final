@@ -1,5 +1,5 @@
-import axios, {AxiosInstance, AxiosRequestConfig, AxiosError} from 'axios';
-import {API_BASE_URL} from '../../constants/api';
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
+import { API_BASE_URL } from '../../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const TOKEN_KEY = '@bthwani:auth_token';
@@ -117,4 +117,3 @@ export class ApiClient {
 }
 
 export const apiClient = new ApiClient();
-

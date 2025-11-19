@@ -26,10 +26,7 @@ export class JournalEntryRepository extends EntityRepository<JournalEntryEntity>
     return this.find({ status }, { populate: ['lines'] });
   }
 
-  async findByDateRange(
-    startDate: Date,
-    endDate: Date,
-  ): Promise<JournalEntryEntity[]> {
+  async findByDateRange(startDate: Date, endDate: Date): Promise<JournalEntryEntity[]> {
     return this.find(
       {
         date: { $gte: startDate, $lte: endDate },
@@ -38,4 +35,3 @@ export class JournalEntryRepository extends EntityRepository<JournalEntryEntity>
     );
   }
 }
-

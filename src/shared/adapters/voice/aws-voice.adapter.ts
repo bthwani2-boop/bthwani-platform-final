@@ -54,9 +54,10 @@ export class AwsVoiceAdapter implements BaseVoiceAdapter {
     // const response = await client.send(command);
     // return response.TranscriptionJob?.Transcript?.TranscriptFileUri || '';
 
-    this.logger.warn('AWS Transcribe is not yet implemented. Please install @aws-sdk/client-transcribe');
+    this.logger.warn(
+      'AWS Transcribe is not yet implemented. Please install @aws-sdk/client-transcribe',
+    );
 
     throw new Error('AWS Transcribe is not yet implemented');
   }
 }
-

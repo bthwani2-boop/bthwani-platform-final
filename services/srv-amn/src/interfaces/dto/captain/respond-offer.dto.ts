@@ -17,4 +17,3 @@ export class CaptainRespondOfferDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

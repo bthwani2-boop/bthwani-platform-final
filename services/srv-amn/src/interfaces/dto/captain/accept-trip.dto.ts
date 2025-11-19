@@ -7,4 +7,3 @@ export class AcceptTripDto {
   @IsNotEmpty()
   idempotency_key!: string;
 }
-

@@ -2,9 +2,7 @@
  * API Configuration Constants for Captain App
  */
 
-export const API_BASE_URL = __DEV__
-  ? 'http://localhost:3000/api'
-  : 'https://api.bthwani.com/api';
+export const API_BASE_URL = __DEV__ ? 'http://localhost:3000/api' : 'https://api.bthwani.com/api';
 
 export const API_ENDPOINTS = {
   // Authentication
@@ -65,4 +63,3 @@ export const API_ENDPOINTS = {
     SETTINGS: '/notifications/settings',
   },
 } as const;
-

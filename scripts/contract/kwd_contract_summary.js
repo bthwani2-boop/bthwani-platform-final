@@ -28,7 +28,7 @@ try {
   if (fs.existsSync(reportPath)) {
     const reportContent = fs.readFileSync(reportPath, 'utf8');
     report = JSON.parse(reportContent);
-    
+
     // Process Schemathesis report format
     if (report.statistic) {
       summary.total = report.statistic.total || 0;
@@ -67,12 +67,16 @@ const markdown = `# KWD Contract Tests Summary
 
 ## Details
 
-${summary.failed > 0 || summary.errors > 0 ? `
+${
+  summary.failed > 0 || summary.errors > 0
+    ? `
 ### Failed Tests
 
 ${summary.checks.map((check) => `- ❌ ${check}`).join('\n')}
 
-` : 'All contract tests passed successfully. ✅'}
+`
+    : 'All contract tests passed successfully. ✅'
+}
 
 ## Report
 
@@ -96,4 +100,3 @@ console.log(`\nStatus: ${status}`);
 console.log(`Total: ${summary.total}, Passed: ${summary.passed}, Failed: ${summary.failed}`);
 
 process.exit(summary.failed > 0 || summary.errors > 0 ? 1 : 0);
-

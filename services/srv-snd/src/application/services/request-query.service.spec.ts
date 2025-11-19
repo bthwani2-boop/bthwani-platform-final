@@ -1,13 +1,9 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException, ForbiddenException} from '@nestjs/common';
-import {SndRequestQueryService} from './request-query.service';
-import {SndRequestRepository} from '../repositories/request.repository';
-import {
-  SndRequestEntity,
-  SndRequestStatus,
-  SndRequestType,
-} from '../entities/request.entity';
-import {ListRequestsDto} from '../dto/requests/list-requests.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, ForbiddenException } from '@nestjs/common';
+import { SndRequestQueryService } from './request-query.service';
+import { SndRequestRepository } from '../repositories/request.repository';
+import { SndRequestEntity, SndRequestStatus, SndRequestType } from '../entities/request.entity';
+import { ListRequestsDto } from '../dto/requests/list-requests.dto';
 
 describe('SndRequestQueryService', () => {
   let service: SndRequestQueryService;
@@ -85,7 +81,7 @@ describe('SndRequestQueryService', () => {
       const requests = [mockRequest];
       requestRepository.findByRequester.mockResolvedValue(requests);
 
-      const query: ListRequestsDto = {limit: 20};
+      const query: ListRequestsDto = { limit: 20 };
       const result = await service.findRequestsByRequester('requester-1', query);
 
       expect(result.items).toEqual(requests);
@@ -93,10 +89,10 @@ describe('SndRequestQueryService', () => {
     });
 
     it('should return nextCursor when has more items', async () => {
-      const requests = [mockRequest, {...mockRequest, id: 'request-2'}];
+      const requests = [mockRequest, { ...mockRequest, id: 'request-2' }];
       requestRepository.findByRequester.mockResolvedValue(requests);
 
-      const query: ListRequestsDto = {limit: 1};
+      const query: ListRequestsDto = { limit: 1 };
       const result = await service.findRequestsByRequester('requester-1', query);
 
       expect(result.items).toHaveLength(1);
@@ -106,7 +102,7 @@ describe('SndRequestQueryService', () => {
     it('should filter by status', async () => {
       requestRepository.findByRequester.mockResolvedValue([]);
 
-      const query: ListRequestsDto = {status: SndRequestStatus.COMPLETED, limit: 20};
+      const query: ListRequestsDto = { status: SndRequestStatus.COMPLETED, limit: 20 };
       await service.findRequestsByRequester('requester-1', query);
 
       expect(requestRepository.findByRequester).toHaveBeenCalledWith('requester-1', {
@@ -121,7 +117,7 @@ describe('SndRequestQueryService', () => {
       const requests = [mockRequest];
       requestRepository.findByProvider.mockResolvedValue(requests);
 
-      const query: ListRequestsDto = {limit: 20};
+      const query: ListRequestsDto = { limit: 20 };
       const result = await service.findRequestsByProvider('provider-1', query);
 
       expect(result.items).toEqual(requests);
@@ -129,4 +125,3 @@ describe('SndRequestQueryService', () => {
     });
   });
 });
-

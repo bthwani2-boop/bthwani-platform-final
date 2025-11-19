@@ -39,4 +39,3 @@ export const RequireValidConfig = () => {
     // Implementation can be extended
   };
 };
-

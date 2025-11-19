@@ -61,4 +61,3 @@ export interface Earnings {
     estimatedAmount: number;
   };
 }
-

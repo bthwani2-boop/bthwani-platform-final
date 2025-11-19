@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,25 +8,21 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
 
 export const DshPaymentScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {orderId, intentId} = route.params as {
+  const { orderId, intentId } = route.params as {
     orderId: string;
     intentId?: string;
   };
 
-  const {
-    selectedOrder,
-    fetchOrderDetails,
-    ordersLoading,
-    ordersError,
-  } = useDshStore();
+  const { selectedOrder, fetchOrderDetails, ordersLoading, ordersError } =
+    useDshStore();
   const [processing, setProcessing] = useState(false);
   const [paymentStatus, setPaymentStatus] = useState<
     'pending' | 'processing' | 'succeeded' | 'failed'
@@ -65,19 +61,15 @@ export const DshPaymentScreen: React.FC = () => {
       // });
 
       // Navigate to payment processing
-      Alert.alert(
-        'نجح',
-        'تم بدء عملية الدفع. سيتم توجيهك لصفحة الدفع.',
-        [
-          {
-            text: 'حسناً',
-            onPress: () => {
-              // Navigate to payment processing or external payment gateway
-              navigation.goBack();
-            },
+      Alert.alert('نجح', 'تم بدء عملية الدفع. سيتم توجيهك لصفحة الدفع.', [
+        {
+          text: 'حسناً',
+          onPress: () => {
+            // Navigate to payment processing or external payment gateway
+            navigation.goBack();
           },
-        ],
-      );
+        },
+      ]);
     } catch (error: any) {
       Alert.alert('خطأ', error.message || 'فشل بدء عملية الدفع');
     } finally {
@@ -90,7 +82,12 @@ export const DshPaymentScreen: React.FC = () => {
   }
 
   if (ordersError) {
-    return <ErrorView message={ordersError} onRetry={() => fetchOrderDetails(orderId)} />;
+    return (
+      <ErrorView
+        message={ordersError}
+        onRetry={() => fetchOrderDetails(orderId)}
+      />
+    );
   }
 
   if (!selectedOrder) {
@@ -119,15 +116,14 @@ export const DshPaymentScreen: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.paymentMethod,
-            selectedOrder.paymentMethod === 'wallet' && styles.paymentMethodSelected,
+            selectedOrder.paymentMethod === 'wallet' &&
+              styles.paymentMethodSelected,
           ]}
           onPress={() => handlePayment('wallet')}
           disabled={processing}>
           <View style={styles.paymentMethodInfo}>
             <Text style={styles.paymentMethodName}>المحفظة</Text>
-            <Text style={styles.paymentMethodDesc}>
-              الدفع من رصيد المحفظة
-            </Text>
+            <Text style={styles.paymentMethodDesc}>الدفع من رصيد المحفظة</Text>
           </View>
           {processing && <ActivityIndicator size="small" color="#0066CC" />}
         </TouchableOpacity>
@@ -135,7 +131,8 @@ export const DshPaymentScreen: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.paymentMethod,
-            selectedOrder.paymentMethod === 'cash' && styles.paymentMethodSelected,
+            selectedOrder.paymentMethod === 'cash' &&
+              styles.paymentMethodSelected,
           ]}
           onPress={() => handlePayment('cash')}
           disabled={processing}>
@@ -151,7 +148,8 @@ export const DshPaymentScreen: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.paymentMethod,
-            selectedOrder.paymentMethod === 'card' && styles.paymentMethodSelected,
+            selectedOrder.paymentMethod === 'card' &&
+              styles.paymentMethodSelected,
           ]}
           onPress={() => handlePayment('card')}
           disabled={processing}>
@@ -300,4 +298,3 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
-

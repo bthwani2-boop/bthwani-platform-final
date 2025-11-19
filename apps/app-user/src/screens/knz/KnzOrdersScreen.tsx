@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,16 +8,16 @@ import {
   Image,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useKnzStore} from '../../store/knzStore';
-import {KnzOrder} from '../../types/knz';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useKnzStore } from '../../store/knzStore';
+import { KnzOrder } from '../../types/knz';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const KnzOrdersScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {orders, ordersLoading, ordersError, fetchOrders} = useKnzStore();
+  const { orders, ordersLoading, ordersError, fetchOrders } = useKnzStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -49,13 +49,13 @@ export const KnzOrdersScreen: React.FC = () => {
     return statusMap[status] || status;
   };
 
-  const renderOrderItem = ({item}: {item: KnzOrder}) => (
+  const renderOrderItem = ({ item }: { item: KnzOrder }) => (
     <TouchableOpacity
       style={styles.orderCard}
       onPress={() => handleOrderPress(item)}>
       {item.listingImage ? (
         <Image
-          source={{uri: item.listingImage}}
+          source={{ uri: item.listingImage }}
           style={styles.orderImage}
           resizeMode="cover"
         />
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -216,4 +216,3 @@ const styles = StyleSheet.create({
     color: '#ff4444',
   },
 });
-

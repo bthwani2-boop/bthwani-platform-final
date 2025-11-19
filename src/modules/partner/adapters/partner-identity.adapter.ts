@@ -19,8 +19,7 @@ export class PartnerIdentityAdapter {
     private readonly logger: LoggerService,
   ) {
     this.identityBaseUrl =
-      this.configService.get<string>('IDENTITY_SERVICE_URL') ||
-      'http://localhost:3003';
+      this.configService.get<string>('IDENTITY_SERVICE_URL') || 'http://localhost:3003';
   }
 
   async requestOtp(phone: string): Promise<{ expires_in: number }> {
@@ -77,9 +76,7 @@ export class PartnerIdentityAdapter {
   }> {
     try {
       const response = await firstValueFrom(
-        this.httpService.get(
-          `${this.identityBaseUrl}/api/identity/partners/${partnerId}`,
-        ),
+        this.httpService.get(`${this.identityBaseUrl}/api/identity/partners/${partnerId}`),
       );
       return response.data;
     } catch (error) {
@@ -110,4 +107,3 @@ export class PartnerIdentityAdapter {
     }
   }
 }
-

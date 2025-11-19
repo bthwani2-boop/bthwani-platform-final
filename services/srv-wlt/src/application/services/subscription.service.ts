@@ -7,8 +7,17 @@ import { BalanceService } from './balance.service';
 import { ConfigService } from '@nestjs/config';
 import { AccountType, AccountEntity } from '../../infrastructure/entities/account.entity';
 import { EntryType, EntryCategory } from '../../infrastructure/entities/journal-entry.entity';
-import { SubscriptionEntity, SubscriptionStatus, SubscriptionBillingCycle, SubscriptionPaymentMethod } from '../../infrastructure/entities/subscription.entity';
-import { SubscriptionInvoiceEntity, InvoiceStatus, InvoicePaymentMethod } from '../../infrastructure/entities/subscription-invoice.entity';
+import {
+  SubscriptionEntity,
+  SubscriptionStatus,
+  SubscriptionBillingCycle,
+  SubscriptionPaymentMethod,
+} from '../../infrastructure/entities/subscription.entity';
+import {
+  SubscriptionInvoiceEntity,
+  InvoiceStatus,
+  InvoicePaymentMethod,
+} from '../../infrastructure/entities/subscription-invoice.entity';
 import { SubscriptionRepository } from '../../infrastructure/repositories/subscription.repository';
 import { SubscriptionInvoiceRepository } from '../../infrastructure/repositories/subscription-invoice.repository';
 import { LoggerService } from '@core/services/logger.service';
@@ -86,11 +95,7 @@ export class SubscriptionService {
       name_ar: 'شريك مميز+',
       price: { amount: '0', currency: 'YER' }, // TODO: Set actual price
       billing_cycle: 'monthly',
-      benefits: [
-        'All Pro benefits',
-        'Shared marketing campaigns',
-        'Performance consulting',
-      ],
+      benefits: ['All Pro benefits', 'Shared marketing campaigns', 'Performance consulting'],
       commission_discount_pct: 6, // Example: 6% instead of 12%
       base_commission_pct: 6,
       default_commission_pct_without_plan: 12,
@@ -132,7 +137,7 @@ export class SubscriptionService {
 
   async getStatus(partnerId: string): Promise<SubscriptionStatus> {
     const subscription = await this.subscriptionRepo.findActiveByPartnerId(partnerId);
-    
+
     if (!subscription) {
       // Return default free plan
       return {
@@ -185,7 +190,8 @@ export class SubscriptionService {
 
     // Calculate price based on billing cycle
     const price = this.calculatePrice(plan, request.billing_cycle);
-    const paymentMethod = (request.payment_method || 'settlement_deduction') as SubscriptionPaymentMethod;
+    const paymentMethod = (request.payment_method ||
+      'settlement_deduction') as SubscriptionPaymentMethod;
 
     // Cancel or update existing subscription if any
     const existingSubscription = await this.subscriptionRepo.findByPartnerId(partnerId);
@@ -266,10 +272,9 @@ export class SubscriptionService {
   ): Promise<SubscriptionInvoiceEntity> {
     const invoiceNumber = await this.invoiceRepo.generateInvoiceNumber();
     const periodStart = subscription.last_billed_date || subscription.start_date;
-    const periodEnd = subscription.next_billing_date || this.calculateNextBillingDate(
-      subscription.billing_cycle,
-      periodStart,
-    );
+    const periodEnd =
+      subscription.next_billing_date ||
+      this.calculateNextBillingDate(subscription.billing_cycle, periodStart);
 
     const invoice = new SubscriptionInvoiceEntity();
     invoice.subscription_id = subscription.id;
@@ -445,8 +450,16 @@ export class SubscriptionService {
   }
 
   private formatPeriod(start: Date, end: Date): string {
-    const startStr = start.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
-    const endStr = end.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+    const startStr = start.toLocaleDateString('ar-SA', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+    const endStr = end.toLocaleDateString('ar-SA', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
     return `${startStr} - ${endStr}`;
   }
 
@@ -539,7 +552,10 @@ export class SubscriptionService {
     const endDate = this.calculateEndDate(subscription.billing_cycle);
 
     // Create new invoice
-    const invoice = await this.createInvoice(subscription, `renewal_${subscription.id}_${Date.now()}`);
+    const invoice = await this.createInvoice(
+      subscription,
+      `renewal_${subscription.id}_${Date.now()}`,
+    );
 
     // Process payment based on subscription payment method
     if (subscription.payment_method === SubscriptionPaymentMethod.WALLET_BALANCE) {
@@ -554,4 +570,3 @@ export class SubscriptionService {
     await this.em.persistAndFlush(subscription);
   }
 }
-

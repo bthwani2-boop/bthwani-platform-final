@@ -1,9 +1,9 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {ReportingQueryService} from './reporting-query.service';
-import {KnzOrderRepository} from '../repositories/knz-order.repository';
-import {ListingRepository} from '../repositories/listing.repository';
-import {KnzOrderEntity, KnzOrderStatus} from '../entities/knz-order.entity';
-import {ListingEntity, ListingStatus} from '../entities/listing.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { ReportingQueryService } from './reporting-query.service';
+import { KnzOrderRepository } from '../repositories/knz-order.repository';
+import { ListingRepository } from '../repositories/listing.repository';
+import { KnzOrderEntity, KnzOrderStatus } from '../entities/knz-order.entity';
+import { ListingEntity, ListingStatus } from '../entities/listing.entity';
 
 describe('ReportingQueryService', () => {
   let service: ReportingQueryService;
@@ -65,4 +65,3 @@ describe('ReportingQueryService', () => {
     });
   });
 });
-

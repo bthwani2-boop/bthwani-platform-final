@@ -92,4 +92,3 @@ export class SndProviderRepository {
     return this.repository.count(where);
   }
 }
-

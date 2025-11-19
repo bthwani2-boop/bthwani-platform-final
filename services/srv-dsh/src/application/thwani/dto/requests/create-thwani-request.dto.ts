@@ -63,4 +63,3 @@ export class CreateThwaniRequestDto {
   @MaxLength(255)
   region?: string;
 }
-

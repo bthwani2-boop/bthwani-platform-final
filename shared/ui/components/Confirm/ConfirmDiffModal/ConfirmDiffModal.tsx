@@ -160,9 +160,7 @@ export const ConfirmDiffModal: React.FC<ConfirmDiffModalProps> = ({
           <div className="p-6 space-y-4">
             {/* Before */}
             <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Before
-              </h3>
+              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Before</h3>
               <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3">
                 <code className="text-sm text-red-900 dark:text-red-200 whitespace-pre-wrap">
                   {diffBefore}
@@ -189,9 +187,7 @@ export const ConfirmDiffModal: React.FC<ConfirmDiffModalProps> = ({
 
             {/* After */}
             <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                After
-              </h3>
+              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">After</h3>
               <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded p-3">
                 <code className="text-sm text-green-900 dark:text-green-200 whitespace-pre-wrap">
                   {diffAfter}
@@ -234,4 +230,3 @@ export const ConfirmDiffModal: React.FC<ConfirmDiffModalProps> = ({
 };
 
 export default ConfirmDiffModal;
-

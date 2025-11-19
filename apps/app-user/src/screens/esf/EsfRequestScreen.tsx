@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useEsfStore} from '../../store/esfStore';
-import {CreateRequestRequest} from '../../types/esf';
+import { useNavigation } from '@react-navigation/native';
+import { useEsfStore } from '../../store/esfStore';
+import { CreateRequestRequest } from '../../types/esf';
 
 export const EsfRequestScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {createRequest, requestsLoading} = useEsfStore();
+  const { createRequest, requestsLoading } = useEsfStore();
   const [submitting, setSubmitting] = useState(false);
 
   const [formData, setFormData] = useState<CreateRequestRequest>({
@@ -70,12 +70,11 @@ export const EsfRequestScreen: React.FC = () => {
                 styles.bloodTypeButton,
                 formData.bloodType === type && styles.bloodTypeButtonSelected,
               ]}
-              onPress={() => setFormData({...formData, bloodType: type})}>
+              onPress={() => setFormData({ ...formData, bloodType: type })}>
               <Text
                 style={[
                   styles.bloodTypeText,
-                  formData.bloodType === type &&
-                    styles.bloodTypeTextSelected,
+                  formData.bloodType === type && styles.bloodTypeTextSelected,
                 ]}>
                 {type}
               </Text>
@@ -95,7 +94,7 @@ export const EsfRequestScreen: React.FC = () => {
           }
           onChangeText={text => {
             const quantity = parseInt(text) || 0;
-            setFormData({...formData, quantity});
+            setFormData({ ...formData, quantity });
           }}
           keyboardType="number-pad"
           textAlign="right"
@@ -110,7 +109,7 @@ export const EsfRequestScreen: React.FC = () => {
                 styles.urgencyButton,
                 formData.urgency === urgency && styles.urgencyButtonSelected,
               ]}
-              onPress={() => setFormData({...formData, urgency})}>
+              onPress={() => setFormData({ ...formData, urgency })}>
               <Text
                 style={[
                   styles.urgencyButtonText,
@@ -120,10 +119,10 @@ export const EsfRequestScreen: React.FC = () => {
                 {urgency === 'low'
                   ? 'منخفضة'
                   : urgency === 'medium'
-                  ? 'متوسطة'
-                  : urgency === 'high'
-                  ? 'عالية'
-                  : 'حرجة'}
+                    ? 'متوسطة'
+                    : urgency === 'high'
+                      ? 'عالية'
+                      : 'حرجة'}
               </Text>
             </TouchableOpacity>
           ))}
@@ -173,7 +172,7 @@ export const EsfRequestScreen: React.FC = () => {
           placeholder="أضف ملاحظات..."
           placeholderTextColor="#999"
           value={formData.notesAr || ''}
-          onChangeText={text => setFormData({...formData, notesAr: text})}
+          onChangeText={text => setFormData({ ...formData, notesAr: text })}
           multiline
           numberOfLines={4}
           textAlign="right"
@@ -183,7 +182,10 @@ export const EsfRequestScreen: React.FC = () => {
 
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+          style={[
+            styles.submitButton,
+            submitting && styles.submitButtonDisabled,
+          ]}
           onPress={handleSubmit}
           disabled={submitting}>
           {submitting ? (
@@ -309,4 +311,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-

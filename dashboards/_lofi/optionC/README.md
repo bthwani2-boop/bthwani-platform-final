@@ -4,6 +4,10 @@
 
 This implementation consolidates 41 dashboard boards into 15 unified hubs with a modern grid-based navigation system.
 
+## 📚 Documentation
+
+- **[DASHBOARD_ARCHITECTURE_DETAILED.md](../../DASHBOARD_ARCHITECTURE_DETAILED.md)** - ✅ **الوثيقة المعتمدة** - شرح شامل ومفصل لجميع مكونات لوحة التحكم الرئيسية (845 سطر)
+
 ## Completed Phases
 
 ### ✅ Phase 1: IA_MAP.json Update

@@ -41,8 +41,7 @@ export class CaptainWalletAdapter {
     private readonly logger: LoggerService,
   ) {
     this.walletBaseUrl =
-      this.configService.get<string>('WLT_SERVICE_URL') ||
-      'http://localhost:3002';
+      this.configService.get<string>('WLT_SERVICE_URL') || 'http://localhost:3002';
   }
 
   async getBalance(captainId: string): Promise<WalletBalance> {
@@ -139,9 +138,7 @@ export class CaptainWalletAdapter {
       if (filters.limit) params.append('limit', filters.limit.toString());
 
       const response = await firstValueFrom(
-        this.httpService.get(
-          `${this.walletBaseUrl}/wallet/payouts?${params.toString()}`,
-        ),
+        this.httpService.get(`${this.walletBaseUrl}/wallet/payouts?${params.toString()}`),
       );
       return response.data;
     } catch (error) {
@@ -154,4 +151,3 @@ export class CaptainWalletAdapter {
     }
   }
 }
-

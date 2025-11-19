@@ -13,9 +13,7 @@ interface TabsWarehouseProps {
   onTabRestore?: (tabId: string) => void;
 }
 
-export const TabsWarehouse: React.FC<TabsWarehouseProps> = ({
-  onTabRestore,
-}) => {
+export const TabsWarehouse: React.FC<TabsWarehouseProps> = ({ onTabRestore }) => {
   const { t, i18n } = useTranslation();
   const [counters, setCounters] = useState<TabCounter[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -86,4 +84,3 @@ export const TabsWarehouse: React.FC<TabsWarehouseProps> = ({
     </div>
   );
 };
-

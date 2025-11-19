@@ -1,6 +1,6 @@
 /**
  * i18n Configuration for Website (bthwani.com)
- * 
+ *
  * Uses next-intl for internationalization with:
  * - Routing: /ar and /en subpaths
  * - Default: Arabic (RTL)
@@ -32,4 +32,3 @@ export default getRequestConfig(async ({ locale }) => {
     timeZone: 'Asia/Aden',
   };
 });
-

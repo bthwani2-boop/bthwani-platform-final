@@ -74,7 +74,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       setIsSearching(true);
       try {
         // TODO: Replace with actual API call
-        const response = await fetch(`/api/search?q=${encodeURIComponent(searchQuery)}&limit=${maxResults}`);
+        const response = await fetch(
+          `/api/search?q=${encodeURIComponent(searchQuery)}&limit=${maxResults}`,
+        );
         const data = await response.json();
         setResults(data.results || []);
         setIsOpen(true);
@@ -101,14 +103,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   }, [query, autosuggest, minChars, performSearch]);
 
   const groupedResults = groupByService
-    ? results.reduce((acc, result) => {
-        const service = result.service || 'other';
-        if (!acc[service]) {
-          acc[service] = [];
-        }
-        acc[service].push(result);
-        return acc;
-      }, {} as Record<string, SearchResult[]>)
+    ? results.reduce(
+        (acc, result) => {
+          const service = result.service || 'other';
+          if (!acc[service]) {
+            acc[service] = [];
+          }
+          acc[service].push(result);
+          return acc;
+        },
+        {} as Record<string, SearchResult[]>,
+      )
     : { all: results };
 
   return (
@@ -141,7 +146,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           role="listbox"
         >
           {isSearching ? (
-            <div className="px-4 py-8 text-center text-gray-500">{t('bars.sys.search.searching')}</div>
+            <div className="px-4 py-8 text-center text-gray-500">
+              {t('bars.sys.search.searching')}
+            </div>
           ) : (
             <>
               {Object.entries(groupedResults).map(([service, serviceResults]) => (
@@ -177,4 +184,3 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     </div>
   );
 };
-

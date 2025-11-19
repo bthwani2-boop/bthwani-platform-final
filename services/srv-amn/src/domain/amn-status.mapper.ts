@@ -79,4 +79,3 @@ export function isValidOpenApiStatus(status: string): status is OpenApiTripStatu
   ];
   return validStatuses.includes(status as OpenApiTripStatus);
 }
-

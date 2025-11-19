@@ -1,16 +1,10 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslation} from 'react-i18next';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 export const DashboardScreen: React.FC = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
 
   return (
@@ -19,12 +13,14 @@ export const DashboardScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>{t('dashboard.partners')}</Text>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Partners', {screen: 'PartnersList'})}>
+          onPress={() => navigation.navigate('Partners', { screen: 'PartnersList' })}
+        >
           <Text style={styles.actionButtonText}>{t('partners.list')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Partners', {screen: 'PartnerIntake'})}>
+          onPress={() => navigation.navigate('Partners', { screen: 'PartnerIntake' })}
+        >
           <Text style={styles.actionButtonText}>{t('partners.intake')}</Text>
         </TouchableOpacity>
       </View>
@@ -33,7 +29,8 @@ export const DashboardScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>{t('dashboard.tasks')}</Text>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate('Tasks', {screen: 'TasksList'})}>
+          onPress={() => navigation.navigate('Tasks', { screen: 'TasksList' })}
+        >
           <Text style={styles.actionButtonText}>{t('dashboard.tasks')}</Text>
         </TouchableOpacity>
       </View>
@@ -70,4 +67,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-

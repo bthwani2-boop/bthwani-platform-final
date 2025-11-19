@@ -244,4 +244,3 @@ export class SndProviderService {
     return provider !== null && provider.is_active && provider.is_verified;
   }
 }
-

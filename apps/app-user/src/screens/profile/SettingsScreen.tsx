@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,11 +7,11 @@ import {
   StyleSheet,
   Switch,
 } from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {useNavigation} from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import { useNavigation } from '@react-navigation/native';
 
 export const SettingsScreen: React.FC = () => {
-  const {t, i18n} = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigation = useNavigation();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [locationEnabled, setLocationEnabled] = useState(true);
@@ -43,7 +43,7 @@ export const SettingsScreen: React.FC = () => {
           <Switch
             value={notificationsEnabled}
             onValueChange={setNotificationsEnabled}
-            trackColor={{false: '#ddd', true: '#0066CC'}}
+            trackColor={{ false: '#ddd', true: '#0066CC' }}
           />
         </View>
 
@@ -52,7 +52,7 @@ export const SettingsScreen: React.FC = () => {
           <Switch
             value={locationEnabled}
             onValueChange={setLocationEnabled}
-            trackColor={{false: '#ddd', true: '#0066CC'}}
+            trackColor={{ false: '#ddd', true: '#0066CC' }}
           />
         </View>
       </View>
@@ -151,4 +151,3 @@ const styles = StyleSheet.create({
     color: '#999',
   },
 });
-

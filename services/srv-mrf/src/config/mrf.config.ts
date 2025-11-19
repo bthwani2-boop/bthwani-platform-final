@@ -35,4 +35,3 @@ export const MRF_CONFIG = {
 } as const;
 
 export type MrfConfig = typeof MRF_CONFIG;
-

@@ -24,4 +24,3 @@ export const ESF_CONFIG = {
 } as const;
 
 export type EsfConfig = typeof ESF_CONFIG;
-

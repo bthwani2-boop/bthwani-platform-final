@@ -13,4 +13,3 @@ export class CreateThwaniMessageDto {
   @IsBoolean()
   is_urgent?: boolean = false;
 }
-

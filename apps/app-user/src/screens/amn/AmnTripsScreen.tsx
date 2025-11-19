@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,16 +7,16 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useAmnStore} from '../../store/amnStore';
-import {AmnTrip} from '../../types/amn';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {ErrorView} from '../../components/common/ErrorView';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { useAmnStore } from '../../store/amnStore';
+import { AmnTrip } from '../../types/amn';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { ErrorView } from '../../components/common/ErrorView';
+import { EmptyState } from '../../components/common/EmptyState';
 
 export const AmnTripsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  const {trips, tripsLoading, tripsError, fetchTrips} = useAmnStore();
+  const { trips, tripsLoading, tripsError, fetchTrips } = useAmnStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export const AmnTripsScreen: React.FC = () => {
   };
 
   const handleTripPress = (trip: AmnTrip) => {
-    navigation.navigate('AmnTripDetails', {tripId: trip.id});
+    navigation.navigate('AmnTripDetails', { tripId: trip.id });
   };
 
   const getStatusText = (status: string): string => {
@@ -44,7 +44,7 @@ export const AmnTripsScreen: React.FC = () => {
     return statusMap[status] || status;
   };
 
-  const renderTrip = ({item}: {item: AmnTrip}) => (
+  const renderTrip = ({ item }: { item: AmnTrip }) => (
     <TouchableOpacity
       style={styles.tripCard}
       onPress={() => handleTripPress(item)}>
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -180,4 +180,3 @@ const styles = StyleSheet.create({
     color: '#ff4444',
   },
 });
-

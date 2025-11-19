@@ -7,11 +7,7 @@ export const metadata = {
   robots: 'noindex, nofollow', // Controlled via VAR_WEBAPP_ROBOTS_INDEX
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Root layout contains html/body tags
   // Note: lang and dir will be set dynamically by next-intl middleware
   return (
@@ -25,10 +21,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body suppressHydrationWarning>
-        {children}
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
-

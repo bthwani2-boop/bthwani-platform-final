@@ -1,13 +1,13 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {NotFoundException} from '@nestjs/common';
-import {AbuseModerationService} from './abuse-moderation.service';
-import {AbuseReportRepository} from '../repositories/abuse-report.repository';
-import {ListingRepository} from '../repositories/listing.repository';
-import {AuditLogService} from './audit-log.service';
-import {AbuseReportEntity, AbuseReportStatus} from '../entities/abuse-report.entity';
-import {ListingEntity, ListingStatus} from '../entities/listing.entity';
-import {ModerateListingDto, ModerationAction} from '../dto/abuse/moderate-listing.dto';
-import {ResolveReportDto, ResolutionAction} from '../dto/abuse/resolve-report.dto';
+import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
+import { AbuseModerationService } from './abuse-moderation.service';
+import { AbuseReportRepository } from '../repositories/abuse-report.repository';
+import { ListingRepository } from '../repositories/listing.repository';
+import { AuditLogService } from './audit-log.service';
+import { AbuseReportEntity, AbuseReportStatus } from '../entities/abuse-report.entity';
+import { ListingEntity, ListingStatus } from '../entities/listing.entity';
+import { ModerateListingDto, ModerationAction } from '../dto/abuse/moderate-listing.dto';
+import { ResolveReportDto, ResolutionAction } from '../dto/abuse/resolve-report.dto';
 
 describe('AbuseModerationService', () => {
   let service: AbuseModerationService;
@@ -106,16 +106,10 @@ describe('AbuseModerationService', () => {
         reason: 'No violation',
       };
 
-      const result = await service.resolveReport(
-        'report-1',
-        resolveDto,
-        'user-1',
-        'user@test.com',
-      );
+      const result = await service.resolveReport('report-1', resolveDto, 'user-1', 'user@test.com');
 
       expect(result).toEqual(report);
       expect(abuseReportRepository.update).toHaveBeenCalled();
     });
   });
 });
-

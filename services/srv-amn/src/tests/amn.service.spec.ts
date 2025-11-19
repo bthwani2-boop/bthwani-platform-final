@@ -10,11 +10,7 @@ describe('AMN Service', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        PassengerCommandService,
-        CaptainCommandService,
-        PricingEngineService,
-      ],
+      providers: [PassengerCommandService, CaptainCommandService, PricingEngineService],
     }).compile();
 
     passengerCommandService = module.get<PassengerCommandService>(PassengerCommandService);
@@ -28,4 +24,3 @@ describe('AMN Service', () => {
     expect(pricingEngineService).toBeDefined();
   });
 });
-

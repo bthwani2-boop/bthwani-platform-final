@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * G-INTEGRATION-COMPLETE
- * 
+ *
  * حارس حاكم للتحقق من اكتمال التكامل بدقة 100%
  * يفحص: Service-to-service integration, External integrations, Integration tests
  */
@@ -23,16 +23,18 @@ function checkServiceIntegrations(): GuardIssue[] {
 
   // قائمة التكاملات المطلوبة
   const requiredIntegrations: Record<string, string[]> = {
-    'DSH': ['WLT', 'NOTIFICATIONS'],
-    'ARB': ['WLT', 'DSH'],
-    'KNZ': ['WLT', 'DSH', 'ARB'],
-    'SND': ['WLT', 'DSH'],
-    'MRF': ['DSH', 'WLT'],
+    DSH: ['WLT', 'NOTIFICATIONS'],
+    ARB: ['WLT', 'DSH'],
+    KNZ: ['WLT', 'DSH', 'ARB'],
+    SND: ['WLT', 'DSH'],
+    MRF: ['DSH', 'WLT'],
   };
 
-  const serviceDirs = fs.readdirSync(servicesDir).filter(dir => 
-    dir.startsWith('srv-') && fs.statSync(path.join(servicesDir, dir)).isDirectory()
-  );
+  const serviceDirs = fs
+    .readdirSync(servicesDir)
+    .filter(
+      (dir) => dir.startsWith('srv-') && fs.statSync(path.join(servicesDir, dir)).isDirectory(),
+    );
 
   for (const serviceDir of serviceDirs) {
     const serviceCode = serviceDir.replace('srv-', '').toUpperCase();
@@ -41,13 +43,14 @@ function checkServiceIntegrations(): GuardIssue[] {
     const adaptersPath = path.join(srcPath, 'application', 'adapters');
 
     const required = requiredIntegrations[serviceCode] || [];
-    
+
     for (const requiredIntegration of required) {
       // البحث عن adapters أو services التي تشير إلى التكامل
-      const hasAdapter = fs.existsSync(adaptersPath) && 
-        fs.readdirSync(adaptersPath).some(file => 
-          file.toLowerCase().includes(requiredIntegration.toLowerCase())
-        );
+      const hasAdapter =
+        fs.existsSync(adaptersPath) &&
+        fs
+          .readdirSync(adaptersPath)
+          .some((file) => file.toLowerCase().includes(requiredIntegration.toLowerCase()));
 
       // البحث في الكود عن استخدامات التكامل
       let hasIntegration = false;
@@ -78,14 +81,17 @@ function checkServiceIntegrations(): GuardIssue[] {
 function searchForIntegration(dirPath: string, integrationName: string): boolean {
   try {
     const files = fs.readdirSync(dirPath, { recursive: true });
-    
+
     for (const file of files) {
-      if (file.endsWith('.ts') || file.endsWith('.tsx')) {
-        const filePath = path.join(dirPath, file);
+      const fileStr = typeof file === 'string' ? file : file.toString();
+      if (fileStr.endsWith('.ts') || fileStr.endsWith('.tsx')) {
+        const filePath = path.join(dirPath, fileStr);
         try {
           const content = fs.readFileSync(filePath, 'utf-8');
-          if (content.includes(integrationName) || 
-              content.toLowerCase().includes(integrationName.toLowerCase())) {
+          if (
+            content.includes(integrationName) ||
+            content.toLowerCase().includes(integrationName.toLowerCase())
+          ) {
             return true;
           }
         } catch {
@@ -113,15 +119,16 @@ function checkIntegrationTests(): GuardIssue[] {
       severity: 'warning' as GuardSeverity,
       file: 'test/integration',
       problem: 'Integration tests directory missing',
-      explanation_ar: 'مجلد integration tests غير موجود. يجب إضافة integration tests لضمان التكامل الصحيح.',
+      explanation_ar:
+        'مجلد integration tests غير موجود. يجب إضافة integration tests لضمان التكامل الصحيح.',
       fix_hint_ar: 'أنشئ مجلد test/integration/ وأضف integration tests لجميع التكاملات.',
     });
     return issues;
   }
 
-  const testFiles = fs.readdirSync(testDir).filter(file => 
-    file.endsWith('.spec.ts') || file.endsWith('.test.ts')
-  );
+  const testFiles = fs
+    .readdirSync(testDir)
+    .filter((file) => file.endsWith('.spec.ts') || file.endsWith('.test.ts'));
 
   if (testFiles.length === 0) {
     issues.push({
@@ -146,9 +153,9 @@ function checkExternalIntegrations(): GuardIssue[] {
 
   // قائمة التكاملات الخارجية المطلوبة
   const requiredExternalIntegrations = [
-    'EMAIL',         // Email providers
-    'SMS',           // SMS providers
-    'PAYMENT',       // Payment gateways
+    'EMAIL', // Email providers
+    'SMS', // SMS providers
+    'PAYMENT', // Payment gateways
   ];
 
   if (!fs.existsSync(sharedDir)) {
@@ -169,10 +176,10 @@ function checkExternalIntegrations(): GuardIssue[] {
   }
 
   const adapters = fs.readdirSync(adaptersDir);
-  
+
   for (const integration of requiredExternalIntegrations) {
-    const hasAdapter = adapters.some(adapter => 
-      adapter.toLowerCase().includes(integration.toLowerCase())
+    const hasAdapter = adapters.some((adapter) =>
+      adapter.toLowerCase().includes(integration.toLowerCase()),
     );
 
     if (!hasAdapter) {
@@ -205,10 +212,12 @@ export async function runIntegrationCompleteGuard(): Promise<GuardResult> {
   // حساب الملخص
   const summary = {
     total: issues.length,
-    errors: issues.filter(i => i.severity === 'error_auto_fixable' || i.severity === 'error_manual_dec').length,
-    warnings: issues.filter(i => i.severity === 'warning').length,
-    auto_fixable: issues.filter(i => i.severity === 'error_auto_fixable').length,
-    manual_dec: issues.filter(i => i.severity === 'error_manual_dec').length,
+    errors: issues.filter(
+      (i) => i.severity === 'error_auto_fixable' || i.severity === 'error_manual_dec',
+    ).length,
+    warnings: issues.filter((i) => i.severity === 'warning').length,
+    auto_fixable: issues.filter((i) => i.severity === 'error_auto_fixable').length,
+    manual_dec: issues.filter((i) => i.severity === 'error_manual_dec').length,
   };
 
   const endTime = Date.now();
@@ -226,13 +235,12 @@ export async function runIntegrationCompleteGuard(): Promise<GuardResult> {
 // تشغيل الحارس إذا تم استدعاؤه مباشرة
 if (require.main === module) {
   runIntegrationCompleteGuard()
-    .then(result => {
+    .then((result) => {
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.summary.errors > 0 ? 1 : 0);
     })
-    .catch(error => {
+    .catch((error) => {
       console.error('Error running guard:', error);
       process.exit(1);
     });
 }
-

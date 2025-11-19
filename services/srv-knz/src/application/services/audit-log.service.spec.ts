@@ -1,7 +1,7 @@
-import {Test, TestingModule} from '@nestjs/testing';
-import {AuditLogService} from './audit-log.service';
-import {AuditLogRepository} from '../repositories/audit-log.repository';
-import {AuditLogEntity, AuditAction, AuditEntityType} from '../entities/audit-log.entity';
+import { Test, TestingModule } from '@nestjs/testing';
+import { AuditLogService } from './audit-log.service';
+import { AuditLogRepository } from '../repositories/audit-log.repository';
+import { AuditLogEntity, AuditAction, AuditEntityType } from '../entities/audit-log.entity';
 
 describe('AuditLogService', () => {
   let service: AuditLogService;
@@ -48,4 +48,3 @@ describe('AuditLogService', () => {
     });
   });
 });
-

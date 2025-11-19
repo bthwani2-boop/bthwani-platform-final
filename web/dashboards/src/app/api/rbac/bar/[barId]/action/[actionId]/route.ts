@@ -9,7 +9,7 @@ const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.bthwani.
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: Promise<{ barId: string; actionId: string }> }
+  { params }: { params: Promise<{ barId: string; actionId: string }> },
 ) {
   try {
     const { barId, actionId } = await params;
@@ -19,7 +19,7 @@ export async function POST(
     if (!barId || !actionId) {
       return NextResponse.json(
         { error: 'Bad Request', message: 'Bar ID and Action ID are required' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -29,25 +29,22 @@ export async function POST(
     const token = authHeader?.replace('Bearer ', '') || cookieToken;
 
     // Forward request to backend
-    const response = await fetch(
-      `${BACKEND_API_URL}/api/rbac/bar/${barId}/action/${actionId}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token && { 'Authorization': `Bearer ${token}` }),
-        },
-        credentials: 'include',
-        body: JSON.stringify({ role, screenId, service, userId }),
-      }
-    );
+    const response = await fetch(`${BACKEND_API_URL}/api/rbac/bar/${barId}/action/${actionId}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+      credentials: 'include',
+      body: JSON.stringify({ role, screenId, service, userId }),
+    });
 
     const data = await response.json();
 
     if (!response.ok) {
       return NextResponse.json(
         { error: data.error || 'Bar action check failed', message: data.message },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -59,8 +56,7 @@ export async function POST(
         error: 'Internal Server Error',
         message: error instanceof Error ? error.message : 'Unknown error',
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

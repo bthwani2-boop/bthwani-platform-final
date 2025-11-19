@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,9 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
-import {EmptyState} from '../../components/common/EmptyState';
+import { useNavigation } from '@react-navigation/native';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { EmptyState } from '../../components/common/EmptyState';
 
 interface Notification {
   id: string;
@@ -48,7 +48,9 @@ export const NotificationsScreen: React.FC = () => {
   };
 
   const handleNotificationPress = (notification: Notification) => {
-    navigation.navigate('NotificationDetails', {notificationId: notification.id});
+    navigation.navigate('NotificationDetails', {
+      notificationId: notification.id,
+    });
   };
 
   const getNotificationIcon = (type: string): string => {
@@ -66,7 +68,7 @@ export const NotificationsScreen: React.FC = () => {
     }
   };
 
-  const renderNotification = ({item}: {item: Notification}) => (
+  const renderNotification = ({ item }: { item: Notification }) => (
     <TouchableOpacity
       style={[
         styles.notificationCard,
@@ -98,10 +100,7 @@ export const NotificationsScreen: React.FC = () => {
   if (notifications.length === 0) {
     return (
       <View style={styles.container}>
-        <EmptyState
-          title="لا توجد إشعارات"
-          message="لم تتلق أي إشعارات بعد"
-        />
+        <EmptyState title="لا توجد إشعارات" message="لم تتلق أي إشعارات بعد" />
       </View>
     );
   }
@@ -136,7 +135,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
@@ -178,4 +177,3 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 });
-

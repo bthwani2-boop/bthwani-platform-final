@@ -98,4 +98,3 @@ export async function checkBarAction(
   // Fallback: deny if no backend available
   return { allowed: false };
 }
-

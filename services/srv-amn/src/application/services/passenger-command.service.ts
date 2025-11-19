@@ -23,10 +23,7 @@ export class PassengerCommandService {
     private readonly logger: LoggerService,
   ) {}
 
-  async createQuote(
-    passengerId: string,
-    createDto: CreateQuoteDto,
-  ): Promise<QuoteEntity> {
+  async createQuote(passengerId: string, createDto: CreateQuoteDto): Promise<QuoteEntity> {
     // Check idempotency
     const existing = await this.quoteRepository.findByIdempotencyKey(createDto.idempotency_key);
     if (existing) {
@@ -71,10 +68,7 @@ export class PassengerCommandService {
     return savedQuote;
   }
 
-  async createTrip(
-    passengerId: string,
-    createDto: CreateTripDto,
-  ): Promise<TripEntity> {
+  async createTrip(passengerId: string, createDto: CreateTripDto): Promise<TripEntity> {
     // Check idempotency
     const existing = await this.tripRepository.findByIdempotencyKey(createDto.idempotency_key);
     if (existing) {
@@ -117,10 +111,7 @@ export class PassengerCommandService {
 
     // Validate family/mahram requirements
     if (createDto.preferences) {
-      await this.familyMahramValidator.validateFamilyMahram(
-        passengerId,
-        createDto.preferences,
-      );
+      await this.familyMahramValidator.validateFamilyMahram(passengerId, createDto.preferences);
     }
 
     // Validate region restriction
@@ -164,9 +155,12 @@ export class PassengerCommandService {
   /**
    * Validate region restriction for location
    */
-  private async validateRegionRestriction(
-    location?: { lat: number; lng: number; city?: string; region?: string },
-  ): Promise<void> {
+  private async validateRegionRestriction(location?: {
+    lat: number;
+    lng: number;
+    city?: string;
+    region?: string;
+  }): Promise<void> {
     if (!location) {
       return;
     }
@@ -236,4 +230,3 @@ export class PassengerCommandService {
     }
   }
 }
-

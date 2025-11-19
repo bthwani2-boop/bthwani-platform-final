@@ -49,4 +49,3 @@ export enum PayrollRunStatus {
   LOCKED = 'locked',
   EXPORTED = 'exported',
 }
-

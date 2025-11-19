@@ -7,16 +7,8 @@ import { BannerService } from './services/banner.service';
 import { DshSearchAdapter } from './adapters/search/dsh-search.adapter';
 import { KnzSearchAdapter } from './adapters/search/knz-search.adapter';
 import { ArbSearchAdapter } from './adapters/search/arb-search.adapter';
-import {
-  GoogleVoiceAdapter,
-  AzureVoiceAdapter,
-  AwsVoiceAdapter,
-} from './adapters/voice';
-import {
-  GoogleImageAdapter,
-  AzureImageAdapter,
-  AwsImageAdapter,
-} from './adapters/image';
+import { GoogleVoiceAdapter, AzureVoiceAdapter, AwsVoiceAdapter } from './adapters/voice';
+import { GoogleImageAdapter, AzureImageAdapter, AwsImageAdapter } from './adapters/image';
 import { forwardRef } from '@nestjs/common';
 import { DshModule } from '../modules/dsh/dsh.module';
 import { KnzModule } from '../modules/knz/knz.module';

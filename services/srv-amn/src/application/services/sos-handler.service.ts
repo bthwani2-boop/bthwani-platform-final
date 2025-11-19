@@ -16,11 +16,7 @@ export class SosHandlerService {
     private readonly logger: LoggerService,
   ) {}
 
-  async triggerSOS(
-    tripId: string,
-    userId: string,
-    sosDto: SosDto,
-  ): Promise<SosEventEntity> {
+  async triggerSOS(tripId: string, userId: string, sosDto: SosDto): Promise<SosEventEntity> {
     // Check idempotency
     const existing = await this.sosEventRepository.findOne(sosDto.idempotency_key);
     if (existing) {
@@ -67,17 +63,13 @@ export class SosHandlerService {
 
     // Send SOS alerts (non-blocking)
     // Determine city code from trip location (if available in metadata or pickup location)
-    const cityCode = (trip.metadata as { city_code?: string })?.city_code || 
-                     (sosDto.location as { city?: string })?.city || 
-                     undefined;
+    const cityCode =
+      (trip.metadata as { city_code?: string })?.city_code ||
+      (sosDto.location as { city?: string })?.city ||
+      undefined;
 
     if (sosDto.location) {
-      await this.notificationAdapter.sendSOSAlert(
-        tripId,
-        sosDto.location,
-        userId,
-        cityCode,
-      );
+      await this.notificationAdapter.sendSOSAlert(tripId, sosDto.location, userId, cityCode);
     }
 
     // Notify the other party (passenger if captain triggered, captain if passenger triggered)
@@ -127,4 +119,3 @@ export class SosHandlerService {
     return sosEvent;
   }
 }
-

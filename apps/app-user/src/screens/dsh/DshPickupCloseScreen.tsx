@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import {useDshStore} from '../../store/dshStore';
-import {LoadingSpinner} from '../../components/common/LoadingSpinner';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useDshStore } from '../../store/dshStore';
+import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
 export const DshPickupCloseScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {orderId} = route.params as {orderId: string};
-  const {selectedOrder, fetchOrderDetails, closePickup, ordersLoading} =
+  const { orderId } = route.params as { orderId: string };
+  const { selectedOrder, fetchOrderDetails, closePickup, ordersLoading } =
     useDshStore();
 
   const [code, setCode] = useState('');
@@ -204,4 +204,3 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
-

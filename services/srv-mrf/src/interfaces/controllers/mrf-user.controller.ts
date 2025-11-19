@@ -54,10 +54,7 @@ export class MrfUserController {
 
   @Get('reports/:id')
   @UseGuards(JwtAuthGuard)
-  async getReport(
-    @Param() params: IdParamDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async getReport(@Param() params: IdParamDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     return this.reportQueryService.getReport(params.id, user.sub);
   }
 
@@ -72,10 +69,7 @@ export class MrfUserController {
 
   @Get('reports/:id/matches')
   @UseGuards(JwtAuthGuard)
-  async getMatches(
-    @Param() params: IdParamDto,
-    @CurrentUser() user: JwtPayload,
-  ): Promise<unknown> {
+  async getMatches(@Param() params: IdParamDto, @CurrentUser() user: JwtPayload): Promise<unknown> {
     return this.reportQueryService.getMatchesForReport(params.id, user.sub);
   }
 
@@ -126,4 +120,3 @@ export class MrfUserController {
     });
   }
 }
-

@@ -24,13 +24,9 @@ export class AttendanceRecordRepository extends EntityRepository<AttendanceRecor
     });
   }
 
-  async findByDateRange(
-    startDate: Date,
-    endDate: Date,
-  ): Promise<AttendanceRecordEntity[]> {
+  async findByDateRange(startDate: Date, endDate: Date): Promise<AttendanceRecordEntity[]> {
     return this.find({
       date: { $gte: startDate, $lte: endDate },
     });
   }
 }
-

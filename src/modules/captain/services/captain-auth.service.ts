@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  UnauthorizedException,
-  BadRequestException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import { LoggerService } from '../../../core/services/logger.service';
 import { LoginDto, VerifyOtpDto } from '../dto/auth/login.dto';
 import { CaptainIdentityAdapter } from '../adapters/captain-identity.adapter';
@@ -72,10 +68,7 @@ export class CaptainAuthService {
     }
 
     try {
-      const authResult = await this.identityAdapter.verifyOtp(
-        verifyDto.phone,
-        verifyDto.code,
-      );
+      const authResult = await this.identityAdapter.verifyOtp(verifyDto.phone, verifyDto.code);
 
       if (!authResult.authenticated) {
         throw new UnauthorizedException({
@@ -87,9 +80,7 @@ export class CaptainAuthService {
         });
       }
 
-      const profile = await this.identityAdapter.getCaptainProfile(
-        authResult.captain_id,
-      );
+      const profile = await this.identityAdapter.getCaptainProfile(authResult.captain_id);
 
       const response = {
         access_token: authResult.access_token,
@@ -214,4 +205,3 @@ export class CaptainAuthService {
     }
   }
 }
-
