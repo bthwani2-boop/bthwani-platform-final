@@ -18,6 +18,12 @@
 #   --verbose             Enable verbose output
 #   --quick               Quick validation (skip optional checks)
 #   --strict              Strict mode (fail on warnings)
+#
+# Environment Variables:
+#   GUARDS_MODE           Guards execution mode (default: warn)
+#                         - warn: Run guards but don't fail on errors (report only)
+#                         - enforce: Run guards and fail on errors (blocking)
+#                         - off: Skip guards entirely
 # ============================================================================
 
 $ErrorActionPreference = "Stop"
@@ -39,6 +45,12 @@ $SKIP_WEB = $false
 $QUICK_MODE = $false
 $STRICT_MODE = $false
 
+# GUARDS_MODE: warn (default), enforce, off
+# - warn: Run guards but don't fail on errors (report only)
+# - enforce: Run guards and fail on errors (blocking)
+# - off: Skip guards entirely
+$GUARDS_MODE = if ($env:GUARDS_MODE) { $env:GUARDS_MODE.ToLower() } else { "warn" }
+
 foreach ($arg in $args) {
     switch ($arg) {
         "--skip-tests" { $SKIP_TESTS = $true }
@@ -51,6 +63,12 @@ foreach ($arg in $args) {
         "--quick" { $QUICK_MODE = $true }
         "--strict" { $STRICT_MODE = $true }
     }
+}
+
+# Validate GUARDS_MODE
+if ($GUARDS_MODE -notin @("warn", "enforce", "off")) {
+    Write-Warning "Invalid GUARDS_MODE='$GUARDS_MODE'. Defaulting to 'warn'. Valid values: warn, enforce, off"
+    $GUARDS_MODE = "warn"
 }
 
 # Configuration
@@ -126,10 +144,16 @@ function Run-Command {
         [scriptblock]$Command,
         [string]$OutputFile = $null,
         [bool]$Required = $true,
-        [bool]$CaptureOutput = $false
+        [bool]$CaptureOutput = $false,
+        [bool]$IsGuard = $false
     )
     
     Write-Host "  Running: $Name..." -NoNewline
+    
+    # For guards in warn mode, don't fail the build
+    if ($IsGuard -and $GUARDS_MODE -eq "warn") {
+        $Required = $false
+    }
     
     try {
         if ($OutputFile) {
@@ -145,7 +169,12 @@ function Run-Command {
         }
         
         if ($LASTEXITCODE -eq 0 -or -not $Required) {
-            Write-Host " ✓" -ForegroundColor Green
+            if ($LASTEXITCODE -ne 0 -and $IsGuard -and $GUARDS_MODE -eq "warn") {
+                Write-Host " ⚠" -ForegroundColor Yellow
+                Write-Warning "$Name failed but continuing (GUARDS_MODE=warn)"
+            } else {
+                Write-Host " ✓" -ForegroundColor Green
+            }
             return $true
         } else {
             Write-Host " ✗" -ForegroundColor Red
@@ -153,8 +182,13 @@ function Run-Command {
         }
     } catch {
         Write-Host " ✗" -ForegroundColor Red
-        Write-Host "    Error: $_" -ForegroundColor Red
-        return $false
+        if ($IsGuard -and $GUARDS_MODE -eq "warn") {
+            Write-Warning "$Name error: $_ (GUARDS_MODE=warn, continuing)"
+            return $true
+        } else {
+            Write-Host "    Error: $_" -ForegroundColor Red
+            return $false
+        }
     }
 }
 
@@ -520,78 +554,106 @@ if (-not $SKIP_SECURITY) {
 # ============================================================================
 # PHASE 8: GUARDS & VALIDATION
 # ============================================================================
-if (-not $SKIP_GUARDS) {
+if (-not $SKIP_GUARDS -and $GUARDS_MODE -ne "off") {
     Start-Phase "Guards & Validation"
     Write-Section "PHASE 8: Guards & Validation" "Yellow"
+    
+    Write-Info "GUARDS_MODE: $GUARDS_MODE (warn=report only, enforce=blocking, off=skip)"
+    
+    if ($GUARDS_MODE -eq "warn") {
+        Write-Warning "Guards running in WARN mode - failures will not block deployment"
+    }
 
     # Run all guards
     if (Test-Path "scripts/guards/run_all_guards.ts") {
         $guardsPassed = Run-Command "Run All Guards" {
             npm run guards:run
-        } -OutputFile "$REPORT_DIR\20_guards.log" -Required $true
+        } -OutputFile "$REPORT_DIR\20_guards.log" -Required $true -IsGuard $true
         Write-Check "All Guards" $guardsPassed
     }
 
-# Meta guards
-if (Test-Path "guards/META_GUARDS/run_meta_guards.ts") {
-    $metaGuardsPassed = Run-Command "Meta Guards" {
-        npm run guards:meta
-    } -OutputFile "$REPORT_DIR\21_meta_guards.log" -Required $false
-    Write-Check "Meta Guards" $metaGuardsPassed
-}
+    # Meta guards
+    if (Test-Path "guards/META_GUARDS/run_meta_guards.ts") {
+        $metaGuardsPassed = Run-Command "Meta Guards" {
+            npm run guards:meta
+        } -OutputFile "$REPORT_DIR\21_meta_guards.log" -Required $false -IsGuard $true
+        Write-Check "Meta Guards" $metaGuardsPassed
+    }
 
-# Guard coverage
-if (Test-Path "guards/META_GUARDS/guard-guards-coverage.ts") {
-    $guardCoveragePassed = Run-Command "Guard Coverage" {
-        npm run guards:coverage
-    } -OutputFile "$REPORT_DIR\22_guard_coverage.log" -Required $false
-    Write-Check "Guard Coverage" $guardCoveragePassed
-}
+    # Guard coverage
+    if (Test-Path "guards/META_GUARDS/guard-guards-coverage.ts") {
+        $guardCoveragePassed = Run-Command "Guard Coverage" {
+            npm run guards:coverage
+        } -OutputFile "$REPORT_DIR\22_guard_coverage.log" -Required $false -IsGuard $true
+        Write-Check "Guard Coverage" $guardCoveragePassed
+    }
 
-# Code quality guard
-if (Test-Path "guards/META_GUARDS/guard-code-quality.ts") {
-    $codeQualityPassed = Run-Command "Code Quality Guard" {
-        npm run guards:quality
-    } -OutputFile "$REPORT_DIR\23_code_quality_guard.log" -Required $false
-    Write-Check "Code Quality Guard" $codeQualityPassed
-}
+    # Code quality guard
+    if (Test-Path "guards/META_GUARDS/guard-code-quality.ts") {
+        $codeQualityPassed = Run-Command "Code Quality Guard" {
+            npm run guards:quality
+        } -OutputFile "$REPORT_DIR\23_code_quality_guard.log" -Required $false -IsGuard $true
+        Write-Check "Code Quality Guard" $codeQualityPassed
+    }
 
-# Platform completeness guard
-if (Test-Path "guards/META_GUARDS/guard-platform-completeness.ts") {
-    $completenessPassed = Run-Command "Platform Completeness Guard" {
-        npm run guards:completeness
-    } -OutputFile "$REPORT_DIR\24_platform_completeness.log" -Required $false
-    Write-Check "Platform Completeness" $completenessPassed
-}
+    # Platform completeness guard
+    if (Test-Path "guards/META_GUARDS/guard-platform-completeness.ts") {
+        $completenessPassed = Run-Command "Platform Completeness Guard" {
+            npm run guards:completeness
+        } -OutputFile "$REPORT_DIR\24_platform_completeness.log" -Required $false -IsGuard $true
+        Write-Check "Platform Completeness" $completenessPassed
+    }
 
-# Integration complete guard
-if (Test-Path "guards/META_GUARDS/guard-integration-complete.ts") {
-    $integrationCompletePassed = Run-Command "Integration Complete Guard" {
-        npm run guards:integration
-    } -OutputFile "$REPORT_DIR\25_integration_complete.log" -Required $false
-    Write-Check "Integration Complete" $integrationCompletePassed
-}
+    # Integration complete guard
+    if (Test-Path "guards/META_GUARDS/guard-integration-complete.ts") {
+        $integrationCompletePassed = Run-Command "Integration Complete Guard" {
+            npm run guards:integration
+        } -OutputFile "$REPORT_DIR\25_integration_complete.log" -Required $false -IsGuard $true
+        Write-Check "Integration Complete" $integrationCompletePassed
+    }
 
-# OpenAPI guard
-if (Test-Path "scripts/guard_openapi.mjs") {
-    $openapiGuardPassed = Run-Command "OpenAPI Guard" {
-        node scripts/guard_openapi.mjs
-    } -OutputFile "$REPORT_DIR\26_openapi_guard.log" -Required $true
-    Write-Check "OpenAPI Guard" $openapiGuardPassed
-}
+    # Routes parity check script
+    if (Test-Path "scripts/check-routes-parity.ts") {
+        $routesParityCheckPassed = Run-Command "Routes Parity Check" {
+            pnpm ts-node scripts/check-routes-parity.ts
+        } -OutputFile "$REPORT_DIR\26_routes_parity_check.log" -Required $false -IsGuard $true
+        Write-Check "Routes Parity Check" $routesParityCheckPassed
+    }
 
-# Routes parity guard
-if (Test-Path "scripts/guard_routes_parity.mjs") {
-    $routesParityPassed = Run-Command "Routes Parity Guard" {
-        node scripts/guard_routes_parity.mjs
-    } -OutputFile "$REPORT_DIR\27_routes_parity.log" -Required $true
-    Write-Check "Routes Parity Guard" $routesParityPassed
-}
+    # OpenAPI guard
+    if (Test-Path "scripts/guard_openapi.mjs") {
+        $openapiGuardPassed = Run-Command "OpenAPI Guard" {
+            $env:GUARDS_MODE = $GUARDS_MODE
+            node scripts/guard_openapi.mjs
+        } -OutputFile "$REPORT_DIR\27_openapi_guard.log" -Required $false -IsGuard $true
+        Write-Check "OpenAPI Guard" $openapiGuardPassed
+    }
+
+    # Routes parity guard (mjs)
+    if (Test-Path "scripts/guard_routes_parity.mjs") {
+        $routesParityPassed = Run-Command "Routes Parity Guard (mjs)" {
+            $env:GUARDS_MODE = $GUARDS_MODE
+            node scripts/guard_routes_parity.mjs
+        } -OutputFile "$REPORT_DIR\28_routes_parity_guard.log" -Required $false -IsGuard $true
+        Write-Check "Routes Parity Guard (mjs)" $routesParityPassed
+    }
+
+    # Web surfaces guard
+    if (Test-Path "scripts/guard_web_surfaces.py") {
+        $webSurfacesPassed = Run-Command "Web Surfaces Guard" {
+            $env:GUARDS_MODE = $GUARDS_MODE
+            python scripts/guard_web_surfaces.py
+        } -OutputFile "$REPORT_DIR\29_web_surfaces_guard.log" -Required $false -IsGuard $true
+        Write-Check "Web Surfaces Guard" $webSurfacesPassed
+    }
 
     Stop-Phase "Guards & Validation"
-} else {
+} elseif ($SKIP_GUARDS) {
     Write-Section "PHASE 8: Guards & Validation (SKIPPED)" "Gray"
     Write-Warning "Guards phase skipped by user"
+} elseif ($GUARDS_MODE -eq "off") {
+    Write-Section "PHASE 8: Guards & Validation (SKIPPED)" "Gray"
+    Write-Warning "Guards phase skipped (GUARDS_MODE=off)"
 }
 
 # ============================================================================

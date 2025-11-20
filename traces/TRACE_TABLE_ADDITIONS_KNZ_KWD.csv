@@ -1,0 +1,24 @@
+surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
+APP-USER,APP_USER_KNZ_HOME,get_home_feed,knz_get_home_feed,GET,/knz/home-feed,user,TRUE,الصفحة الرئيسية للسوق
+APP-USER,APP_USER_KNZ_SEARCH,search_listings,knz_search_listings,GET,/knz/search,user,TRUE,البحث في القوائم
+APP-USER,APP_USER_KNZ_CATEGORIES,get_categories,knz_get_categories,GET,/knz/categories,user,TRUE,قائمة الفئات
+APP-USER,APP_USER_KNZ_LISTING_DETAILS,get_listing,knz_get_listing,GET,/knz/listings/{listing_id},user,TRUE,تفاصيل القائمة
+APP-USER,APP_USER_KNZ_FAVORITES,toggle_favorite,knz_toggle_favorite,POST,/knz/listings/{listing_id},user,TRUE,إضافة/إزالة من المفضلة
+APP-USER,APP_USER_KNZ_FAVORITES,get_favorites,knz_get_favorites,GET,/knz/listings/favorites,user,TRUE,قائمة المفضلة
+APP-USER,APP_USER_KNZ_ORDERS,list_orders,knz_list_orders,GET,/knz/orders,user,TRUE,قائمة الطلبات
+APP-USER,APP_USER_KNZ_CREATE_ORDER,create_order,knz_create_order,POST,/knz/orders,user,TRUE,إنشاء طلب جديد
+APP-USER,APP_USER_KNZ_ORDER_DETAILS,get_order,knz_get_order,GET,/knz/orders/{id},user,TRUE,تفاصيل الطلب
+APP-USER,APP_USER_KNZ_ORDER_FUND,fund_escrow,knz_fund_escrow,POST,/knz/orders/{id},user,TRUE,تمويل العربون
+APP-USER,APP_USER_KNZ_ORDER_DISPATCH,dispatch_dls,knz_dispatch_dls,POST,/knz/orders/{id}/dispatch-dls,user,TRUE,إرسال الطلب للتوصيل
+APP-USER,APP_USER_KNZ_ORDER_CANCEL,cancel_order,knz_cancel_order,POST,/knz/orders/{id}/cancel,user,TRUE,إلغاء الطلب
+APP-USER,APP_USER_KNZ_CHAT_THREAD,list_messages,knz_list_chat_messages,GET,/knz/listings/{listing_id}/chat/messages,user,TRUE,استعراض رسائل الدردشة
+APP-USER,APP_USER_KNZ_CHAT_THREAD,send_message,knz_send_chat_message,POST,/knz/listings/{listing_id}/chat/messages,user,TRUE,إرسال رسالة في الدردشة
+APP-USER,APP_USER_KNZ_CHAT_THREAD,mark_read,knz_mark_messages_read,PUT,/knz/listings/{listing_id}/chat/messages/read,user,TRUE,تأشير الرسائل كمقروءة
+APP-USER,APP_USER_KNZ_REPORT_ABUSE,create_report,knz_create_abuse_report,POST,/knz/reports,user,TRUE,الإبلاغ عن إساءة استخدام
+APP-USER,APP_USER_KWD_SEARCH,search_listings,kwd_listings_search,GET,/api/kawader/search,user,TRUE,البحث في الوظائف
+APP-USER,APP_USER_KWD_DETAILS,get_listing,kwd_listing_get,GET,/api/kawader/{id},user,TRUE,تفاصيل الوظيفة
+APP-USER,APP_USER_KWD_CREATE,create_listing,kwd_listing_create,POST,/api/kawader,user,TRUE,إنشاء إعلان وظيفة
+APP-USER,APP_USER_KWD_EDIT,update_listing,kwd_listing_update,PATCH,/api/kawader/{id},user,TRUE,تحديث إعلان وظيفة
+APP-USER,APP_USER_KWD_DELETE,delete_listing,kwd_listing_delete,DELETE,/api/kawader/{id},user,TRUE,حذف إعلان وظيفة
+APP-USER,APP_USER_KWD_REPORT,report_listing,kwd_listing_report,POST,/api/kawader/{id}/report,user,TRUE,الإبلاغ عن إعلان وظيفة
+

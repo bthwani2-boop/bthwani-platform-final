@@ -9,6 +9,7 @@ export * from './abuse-moderation.service';
 export * from './audit-log.service';
 export * from './export.service';
 export * from './reporting-query.service';
+export * from './metrics-collector.service';
 export * from './dls-bridge.service';
 export * from './ssot-bridge.service';
 export * from './wallet-bridge.service';

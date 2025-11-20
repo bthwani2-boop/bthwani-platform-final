@@ -2,7 +2,7 @@
 
 **Service Code:** `SRV-KNZ-01`  
 **Version:** `1.1.0`  
-**Status:** DRAFT
+**Status:** 🟢 **READY**
 
 ---
 

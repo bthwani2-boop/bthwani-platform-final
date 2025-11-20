@@ -1,0 +1,19 @@
+/**
+ * HTTP Core Library - Unified HTTP client for BThwani Platform
+ * 
+ * This library provides a single, unified HTTP client that is used
+ * by all orval-generated API clients across the platform.
+ */
+
+export {
+  httpClient,
+  createHttpClient,
+  setTokenProvider,
+  type HttpClientConfig,
+  type TokenProvider,
+  type AxiosInstance,
+  type AxiosRequestConfig,
+  type AxiosResponse,
+  type AxiosError,
+} from './httpClient';
+

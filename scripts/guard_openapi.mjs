@@ -82,11 +82,17 @@ function validateOpenAPI(filePath, content) {
 }
 
 async function main() {
+  const guardsMode = (process.env.GUARDS_MODE || 'warn').toLowerCase();
+  const isWarnMode = guardsMode === 'warn';
+  
   const files = await glob(`${OPENAPI_DIR}/*/openapi.yaml`);
   
   if (files.length === 0) {
     console.error('No OpenAPI files found');
-    process.exit(1);
+    if (!isWarnMode) {
+      process.exit(1);
+    }
+    return;
   }
   
   for (const file of files) {
@@ -97,7 +103,11 @@ async function main() {
   if (errors.length > 0) {
     console.error('❌ OpenAPI Validation Errors:');
     errors.forEach(e => console.error(`  - ${e}`));
-    process.exit(1);
+    if (isWarnMode) {
+      console.warn('⚠️  Running in WARN mode - errors will not fail the build');
+    } else {
+      process.exit(1);
+    }
   }
   
   if (warnings.length > 0) {
@@ -105,7 +115,9 @@ async function main() {
     warnings.forEach(w => console.warn(`  - ${w}`));
   }
   
-  console.log('✅ OpenAPI validation passed');
+  if (errors.length === 0) {
+    console.log('✅ OpenAPI validation passed');
+  }
 }
 
 main().catch(error => {

@@ -62,6 +62,9 @@ async function extractCodeRoutes(serviceCode) {
 }
 
 async function main() {
+  const guardsMode = (process.env.GUARDS_MODE || 'warn').toLowerCase();
+  const isWarnMode = guardsMode === 'warn';
+  
   const services = ['dsh', 'wlt', 'arb', 'knz', 'amn', 'esf', 'snd', 'mrf', 'kwd'];
   let warnings = [];
   
@@ -82,6 +85,11 @@ async function main() {
   if (warnings.length > 0) {
     console.warn('⚠️  Routes Parity Warnings:');
     warnings.forEach(w => console.warn(`  - ${w}`));
+    if (isWarnMode) {
+      console.warn('⚠️  Running in WARN mode - warnings will not fail the build');
+    } else {
+      process.exit(1);
+    }
   } else {
     console.log('✅ Routes parity check passed');
   }

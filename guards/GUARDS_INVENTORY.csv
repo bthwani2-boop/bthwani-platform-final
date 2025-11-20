@@ -195,6 +195,7 @@ G-PAGINATION-HARD-LIMIT,Pagination Hard Limit,data_db,medium,active,runtime,all,
 G-PARITY,BE/FE Parity,Quality,High,active,ci,all,qa-team,DEC-QA-002,true,false,BE/FE parity ≥0.90 for all surfaces
 G-PII-DATA-RESIDENCY,Pii Data Residency,data_db,critical,active,runtime,all,platform-team,,false,false,Guard G-PII-DATA-RESIDENCY - Pii Data Residency
 G-PLATFORM-COMPLETENESS,Platform Completeness,Quality,Critical,active,ci,all,qa-team,DEC-QA-003,true,true,Platform completeness validation - checks all services
+G-ROUTES-PARITY,Routes Parity & Traceability,Quality,Critical,active,ci,all,backend-team,DEC-ROUTES-2025-11-19-A1,true,true,Routes parity & traceability validation - ensures backend-frontend routes alignment
 G-POLICY-AS-CODE,Policy As Code,advanced_rbac_abac,medium,active,runtime,all,platform-team,,false,false,Guard G-POLICY-AS-CODE - Policy As Code
 G-PRIV-DIFF,Priv Diff,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PRIV-DIFF - Priv Diff
 G-PRIV-K-ANON,Priv K Anon,final_operational,medium,active,runtime,all,platform-team,,false,false,Guard G-PRIV-K-ANON - Priv K Anon

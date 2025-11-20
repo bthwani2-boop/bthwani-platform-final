@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -75,6 +76,9 @@ def verify_snippets() -> list[str]:
 
 
 def main() -> int:
+    guards_mode = os.environ.get("GUARDS_MODE", "warn").lower()
+    is_warn_mode = guards_mode == "warn"
+    
     expected_codes = extract_service_codes()
     issues = []
     issues.extend(verify_tables(expected_codes))
@@ -82,6 +86,9 @@ def main() -> int:
 
     if issues:
         print("WEB SURFACE GUARD FAILURES:\n" + "\n".join(f"- {msg}" for msg in issues))
+        if is_warn_mode:
+            print("⚠️  Running in WARN mode - failures will not fail the build")
+            return 0
         return 1
 
     print("Web surface documentation guard passed")

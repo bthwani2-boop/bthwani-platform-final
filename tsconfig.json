@@ -27,7 +27,13 @@
       "@core/*": ["src/core/*"],
       "@shared/*": ["src/shared/*"],
       "@modules/*": ["src/modules/*"],
-      "@services/*": ["services/*"]
+      "@services/*": ["services/*"],
+      "@bthwani/api-types": ["libs/shared/api-types/src/index.ts"],
+      "@bthwani/api-types/*": ["libs/shared/api-types/src/*"],
+      "@bthwani/api-clients": ["libs/shared/api-clients/src/index.ts"],
+      "@bthwani/api-clients/*": ["libs/shared/api-clients/src/*"],
+      "@bthwani/http-core": ["libs/shared/http-core/src/index.ts"],
+      "@bthwani/http-core/*": ["libs/shared/http-core/src/*"]
     }
   },
   "include": ["src/**/*", "services/**/*", "test/**/*"],

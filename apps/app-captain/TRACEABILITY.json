@@ -1,14 +1,10 @@
 {
   "meta": {
     "entity_code": "APP-CAPTAIN",
-    "version": "2025-11-15.r2",
+    "version": "2025-11-20.100-percent-accuracy-fixed",
     "description": "Traceability map linking screens to API endpoints for APP-CAPTAIN"
   },
   "traceability_map": [
-    {
-      "screen_id": "screen.captain_auth_landing",
-      "endpoints": []
-    },
     {
       "screen_id": "screen.captain_login",
       "endpoints": [
@@ -30,136 +26,198 @@
     {
       "screen_id": "screen.captain_documents_upload",
       "endpoints": [
-        "PATCH /api/identity/captains/docs"
+        "PATCH /identity/captains/docs"
       ]
     },
     {
       "screen_id": "screen.captain_onboarding_status",
       "endpoints": [
-        "GET /api/identity/captains/eligibility"
+        "GET /identity/captains/eligibility"
+      ]
+    },
+    {
+      "screen_id": "CAPTAIN_DSH_AVAILABILITY",
+      "endpoints": [
+        "POST /dls/captain/availability"
+      ]
+    },
+    {
+      "screen_id": "CAPTAIN_AMN_TRIPS_LIST",
+      "endpoints": [
+        "GET /amn/captain/trips"
       ]
     },
     {
       "screen_id": "screen.home_status",
       "endpoints": [
-        "GET /api/dls/availability",
-        "GET /api/amn/availability",
         "POST /notify/register"
       ]
     },
     {
-      "screen_id": "screen.jobs_offers_list",
+      "screen_id": "CAPTAIN_DSH_ORDERS_LIST",
       "endpoints": [
-        "GET /api/dls/jobs/offers",
-        "GET /api/amn/offers"
+        "GET /dls/captain/orders"
       ]
     },
     {
-      "screen_id": "screen.job_offer_dsh",
+      "screen_id": "CAPTAIN_AMN_OFFERS_LIST",
       "endpoints": [
-        "GET /api/dls/jobs/offers",
-        "POST /api/dls/jobs/:id/accept",
-        "POST /api/dls/jobs/:id/reject"
+        "GET /amn/captain/offers"
+      ]
+    },
+    {
+      "screen_id": "CAPTAIN_DSH_ORDER_ACCEPT",
+      "endpoints": [
+        "POST /dls/captain/orders/{order_id}/accept"
+      ]
+    },
+    {
+      "screen_id": "CAPTAIN_DSH_ORDER_REJECT",
+      "endpoints": [
+        "POST /dls/captain/orders/{order_id}/reject"
       ]
     },
     {
       "screen_id": "screen.job_detail_dsh",
       "endpoints": [
-        "PATCH /api/dls/jobs/:id/status",
-        "POST /api/dls/location"
+        "PATCH /dls/captain/orders/{order_id}/status"
       ]
     },
     {
-      "screen_id": "screen.job_offer_amn",
+      "screen_id": "CAPTAIN_DSH_LOCATION",
       "endpoints": [
-        "GET /api/amn/offers",
-        "POST /api/amn/trips/:id/accept"
+        "POST /dls/captain/location"
       ]
     },
     {
-      "screen_id": "screen.job_detail_amn",
+      "screen_id": "CAPTAIN_DSH_ORDER_ARRIVED_CUSTOMER",
       "endpoints": [
-        "PATCH /api/amn/trips/:id/status",
-        "POST /api/amn/trips/:id/negotiate"
+        "POST /dls/captain/orders/{order_id}/arrived-customer"
       ]
     },
     {
-      "screen_id": "screen.job_navigation",
-      "endpoints": []
-    },
-    {
-      "screen_id": "screen.job_pod_code",
+      "screen_id": "CAPTAIN_DSH_ORDER_ARRIVED_STORE",
       "endpoints": [
-        "POST /api/dls/jobs/:id/pod/code"
+        "POST /dls/captain/orders/{order_id}/arrived-store"
       ]
     },
     {
-      "screen_id": "screen.job_pod_photo",
+      "screen_id": "CAPTAIN_DSH_ORDER_PICKED_UP",
       "endpoints": [
-        "POST /api/dls/jobs/:id/pod/photo"
+        "POST /dls/captain/orders/{order_id}/picked-up"
       ]
     },
     {
-      "screen_id": "screen.job_fare_summary",
-      "endpoints": []
-    },
-    {
-      "screen_id": "screen.job_sos_panel",
+      "screen_id": "CAPTAIN_DSH_ORDER_DELIVERED",
       "endpoints": [
-        "POST /api/amn/trips/:id/sos"
+        "POST /dls/captain/orders/{order_id}/delivered"
       ]
     },
     {
-      "screen_id": "screen.earnings_home",
+      "screen_id": "CAPTAIN_AMN_OFFER_ACCEPT",
       "endpoints": [
-        "GET /wallet/me/balance",
-        "GET /wallet/me/earnings"
+        "POST /amn/captain/offers/{offer_id}/accept"
       ]
     },
     {
-      "screen_id": "screen.earnings_breakdown",
+      "screen_id": "CAPTAIN_AMN_TRIP_UPDATE_STATUS",
       "endpoints": [
-        "GET /wallet/me/earnings"
+        "POST /amn/captain/trips/{trip_id}/status"
       ]
     },
     {
-      "screen_id": "screen.payout_request",
+      "screen_id": "CAPTAIN_AMN_TRIP_STATUS_UPDATE",
       "endpoints": [
-        "GET /wallet/me/balance",
-        "POST /wallet/payouts"
+        "POST /amn/driver/trips/{trip_id}/status"
       ]
     },
     {
-      "screen_id": "screen.payout_history",
-      "endpoints": []
+      "screen_id": "CAPTAIN_AMN_TRIP_PAYMENT_CONFIRM",
+      "endpoints": [
+        "POST /amn/driver/trips/{trip_id}/payment-confirm"
+      ]
     },
     {
-      "screen_id": "screen.captain_more",
-      "endpoints": []
+      "screen_id": "CAPTAIN_AMN_OFFER_RESPOND",
+      "endpoints": [
+        "POST /amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
+      ]
+    },
+    {
+      "screen_id": "CAPTAIN_AMN_TRIP_SOS",
+      "endpoints": [
+        "POST /amn/driver/trips/{trip_id}/sos"
+      ]
+    },
+    {
+      "screen_id": "CAPTAIN_DSH_EARNINGS",
+      "endpoints": [
+        "GET /dls/captain/earnings"
+      ]
     },
     {
       "screen_id": "screen.captain_profile",
       "endpoints": [
-        "GET /api/identity/captains/me"
+        "GET /identity/captains/me"
       ]
     },
     {
       "screen_id": "screen.captain_vehicle",
       "endpoints": [
-        "GET /api/identity/captains/me"
+        "GET /identity/captains/me"
       ]
     },
     {
       "screen_id": "screen.captain_documents_status",
       "endpoints": [
-        "GET /api/identity/captains/me",
-        "PATCH /api/identity/captains/docs"
+        "GET /identity/captains/me",
+        "PATCH /identity/captains/docs"
       ]
     },
     {
-      "screen_id": "screen.captain_support_center",
-      "endpoints": []
+      "screen_id": "APP_USER_AMN_QUOTE",
+      "endpoints": [
+        "/amn/quotes"
+      ]
+    },
+    {
+      "screen_id": "APP_USER_AMN_TRIPS",
+      "endpoints": [
+        "/amn/trips/captain",
+        "/amn/trips/{order_id}",
+        "/amn/trips/{order_id}/accept",
+        "/amn/trips/{order_id}/complete",
+        "/amn/trips/{order_id}/reject",
+        "/amn/trips/{order_id}/sos",
+        "/amn/trips/{order_id}/start",
+        "/amn/trips/{order_id}/tracking"
+      ]
+    },
+    {
+      "screen_id": "APP_USER_DSH_ORDERS",
+      "endpoints": [
+        "/dls/orders/captain",
+        "/dls/orders/{order_id}",
+        "/dls/orders/{order_id}/accept",
+        "/dls/orders/{order_id}/chat/messages",
+        "/dls/orders/{order_id}/deliver",
+        "/dls/orders/{order_id}/eta",
+        "/dls/orders/{order_id}/pickup",
+        "/dls/orders/{order_id}/pod/verify",
+        "/dls/orders/{order_id}/reject",
+        "/dls/orders/{order_id}/tracking"
+      ]
+    },
+    {
+      "screen_id": "unknown",
+      "endpoints": [
+        "/wlt/earnings",
+        "/wlt/settlements",
+        "/wlt/settlements/{order_id}",
+        "/wlt/wallet",
+        "/wlt/wallet/balance",
+        "/wlt/wallet/transactions"
+      ]
     }
   ]
 }
-
