@@ -1,0 +1,62 @@
+# ROUTES_MIGRATION_MAP.yaml
+# Migration map for legacy routes → new routes
+# Single Source of Truth (SSoT) for route migrations per DEC-ROUTES-PARITY
+
+# Format:
+# migrations:
+#   - old_path: "/api/legacy/path"
+#     new_path: "/api/service/new/path"
+#     method: "GET|POST|PUT|PATCH|DELETE"
+#     confidence: "high|medium|low"
+#     status: "migrated|pending|needs_decision"
+#     surface_tags: ["APP-USER", "APP-PARTNER"]
+#     notes: "string"
+#     migration_date: "2025-01-XX"  # When migration was completed
+# 
+# orphans:
+#   - path: "/api/unknown/path"
+#     method: "GET|POST|PUT|PATCH|DELETE"
+#     status: "requires_product_decision|requires_backend_decision|deprecated"
+#     suggested_path: "/api/service/suggested/path"  # Optional
+#     surface_tags: ["APP-USER"]
+#     notes: "string"
+#     discovered_date: "2025-01-XX"
+
+migrations:
+  # Example migrations (to be populated during Phase 1 & 2)
+  # - old_path: "/api/dls/jobs/offers"
+  #   new_path: "/api/dls/captain/orders"
+  #   method: "GET"
+  #   confidence: "high"
+  #   status: "pending"
+  #   surface_tags: ["APP-CAPTAIN"]
+  #   notes: "Unified captain orders endpoint under /captain/orders"
+  #   migration_date: null
+  
+  # - old_path: "/wallet/me/balance"
+  #   new_path: "/api/wlt/accounts/me/balance"
+  #   method: "GET"
+  #   confidence: "medium"
+  #   status: "pending"
+  #   surface_tags: ["APP-CAPTAIN"]
+  #   notes: "Needs verification against Master_OpenAPI.yaml"
+  #   migration_date: null
+
+orphans:
+  # Example orphans (to be populated during Phase 1 & 2)
+  # - path: "/api/partner/heatmap/pro"
+  #   method: "GET"
+  #   status: "requires_product_decision"
+  #   suggested_path: "/api/dls/partners/me/analytics/heatmap"
+  #   surface_tags: ["APP-PARTNER"]
+  #   notes: "Pro feature - needs product decision"
+  #   discovered_date: "2025-01-XX"
+
+# Notes:
+# - This file will be populated during Phase 1 (Discovery) and Phase 2 (Classification)
+# - Migrations: Legacy routes with known replacements
+# - Orphans: Routes without clear replacements, requiring decisions
+# - Status values:
+#   - migrations: "migrated" (completed), "pending" (planned), "needs_decision" (requires review)
+#   - orphans: "requires_product_decision", "requires_backend_decision", "deprecated"
+

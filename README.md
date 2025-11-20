@@ -21,13 +21,13 @@ This repository follows a **mono-repo architecture** where **everything** relate
 | Service             | Code | Status       | Version | Notes                                                                                                               |
 | ------------------- | ---- | ------------ | ------- | ------------------------------------------------------------------------------------------------------------------- |
 | Delivery & Shopping | DSH  | 🟢 **READY** | 2.2     | **Runtime implementation complete** - Database, JWT auth, Orders/Captains/Partners/Customers APIs, CI/CD integrated |
-| Wallet / Ledger     | WLT  | DRAFT        | 1.0     | Under development                                                                                                   |
-| Escrow & Bookings   | ARB  | DRAFT        | 2.0     | Under development                                                                                                   |
-| Marketplace         | KNZ  | DRAFT        | 1.1     | Under development                                                                                                   |
+| Wallet / Ledger     | WLT  | 🟢 **READY** | 1.0     | **Runtime implementation complete** - Double-entry ledger, account management, payment processing, escrow holds, settlements, provider reconciliation, COD policy, runtime config, audit logs, 18 test files (100%) |
+| Escrow & Bookings   | ARB  | 🟢 **READY** | 2.0     | **Runtime implementation complete** - Booking lifecycle, escrow engine, offer system, chat service, amendments, scheduled jobs, 10 test files (100%) |
+| Marketplace         | KNZ  | 🟢 **READY** | 1.1     | **Runtime implementation complete** - Listings management, categories, orders, chat, fees, abuse reporting, moderation, 10 test files (100%) |
 | Safe Taxi           | AMN  | DRAFT        | 1.0     | Under development                                                                                                   |
 | Jobs Platform       | KWD  | DRAFT        | 1.0     | Under development                                                                                                   |
 | On-demand Services  | SND  | 🟢 **READY** | 1.0     | **Runtime implementation complete** - Instant help + specialized services, pricing engine, routing, chat, proof-of-close, wallet integration |
-| Lost & Found        | MRF  | DRAFT        | 2.0     | Under development                                                                                                   |
+| Lost & Found        | MRF  | 🟢 **READY** | 2.0     | **Runtime implementation complete** - Report creation, item matching, encrypted chat, claim management, recovery coordination, 8 test files (100%) |
 | Blood Donation      | ESF  | DRAFT        | 1.2     | Under development                                                                                                   |
 
 ### Known Issues

@@ -30,7 +30,11 @@ guards/
 │   ├── guard-guards-duplication.ts
 │   ├── guard-guards-health.ts
 │   ├── guard-guards-inventory.ts
-│   └── guard-guards-registry.ts
+│   ├── guard-guards-registry.ts
+│   ├── guard-platform-completeness.ts
+│   ├── guard-code-quality.ts
+│   ├── guard-integration-complete.ts
+│   └── guard-routes-parity.ts ⭐ جديد
 ├── REPORTS/ (تقارير الحراس)
 │   ├── guards-health-report.json
 │   ├── guards-coverage-report.json
@@ -69,6 +73,28 @@ guards/
 **الدور:** التأكد من تطابق GUARDS_INVENTORY.csv مع GUARDS_REGISTRY.json
 
 **الهدف:** ضمان التزامن بين السجلات
+
+### 6. G-PLATFORM-COMPLETENESS
+**الدور:** التحقق من اكتمال المنصة (جميع الخدمات)
+
+**الهدف:** ضمان عدم وجود خدمات مفقودة
+
+### 7. G-CODE-QUALITY
+**الدور:** التحقق من جودة الكود (TypeScript strict mode, ESLint, Prettier)
+
+**الهدف:** ضمان جودة الكود
+
+### 8. G-INTEGRATION-COMPLETE
+**الدور:** التحقق من اكتمال التكامل (خدمة-خدمة والتكاملات الخارجية)
+
+**الهدف:** ضمان اكتمال التكامل
+
+### 9. G-ROUTES-PARITY ⭐ جديد
+**الدور:** التحقق من تطابق المسارات بين Backend (OpenAPI) و Frontend (Traceability)
+
+**الهدف:** ضمان تطابق Routes & Traceability
+
+**المرجع:** `traces/DEC_ROUTES_PARITY.md`
 
 ---
 

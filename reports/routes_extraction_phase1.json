@@ -1,0 +1,3043 @@
+{
+  "meta": {
+    "extracted_at": "2025-11-20T00:43:03.972Z",
+    "source": "Master_OpenAPI.yaml",
+    "services": [
+      "dls",
+      "amn"
+    ],
+    "total_operations": 104,
+    "dls_count": 79,
+    "amn_count": 25
+  },
+  "operations": [
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/cancel-reasons",
+      "operationId": "dls_cancel_reasons_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "List allowed cancel reasons.",
+      "description": "List allowed cancel reasons.",
+      "canonicalKey": "GET /api/dls/cancel-reasons"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/availability",
+      "operationId": "dls_cap_availability_set",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Set on-duty/off-duty and service zones.",
+      "description": "Set on-duty/off-duty and service zones.",
+      "canonicalKey": "POST /api/dls/captain/availability"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/captain/earnings",
+      "operationId": "dls_cap_earnings_get",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Captain earnings summary.",
+      "description": "Captain earnings summary.",
+      "canonicalKey": "GET /api/dls/captain/earnings"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/location",
+      "operationId": "dls_cap_location_update",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Periodic captain location heartbeat.",
+      "description": "Periodic captain location heartbeat.",
+      "canonicalKey": "POST /api/dls/captain/location"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/captain/orders",
+      "operationId": "dls_cap_orders_list",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "List assigned/available orders for captain (cursor/limit).",
+      "description": "List assigned/available orders for captain (cursor/limit).",
+      "canonicalKey": "GET /api/dls/captain/orders"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}",
+      "operationId": "dls_cap_orders_get",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Get order details and current state.",
+      "description": "Get order details and current state.",
+      "canonicalKey": "GET /api/dls/captain/orders/{order_id}"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/accept",
+      "operationId": "dls_cap_orders_accept",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Accept an available order.",
+      "description": "Accept an available order.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/accept"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+      "operationId": "dls_cap_orders_arrived_customer",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Mark arrived at customer location.",
+      "description": "Mark arrived at customer location.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/arrived-customer"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+      "operationId": "dls_cap_orders_arrived_store",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Mark arrived at store.",
+      "description": "Mark arrived at store.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/arrived-store"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+      "operationId": "dls_cap_chat_list",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Chat history with masking and pagination.",
+      "description": "Chat history with masking and pagination.",
+      "canonicalKey": "GET /api/dls/captain/orders/{order_id}/chat/messages"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+      "operationId": "dls_cap_chat_send",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Send chat message with phone/links masking.",
+      "description": "Send chat message with phone/links masking.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/chat/messages"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+      "operationId": "dls_cap_chat_read_ack",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Mark chat messages as read.",
+      "description": "Mark chat messages as read.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/chat/read-ack"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/delivered",
+      "operationId": "dls_cap_orders_delivered",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Close order with PoD code when required.",
+      "description": "Close order with PoD code when required.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/delivered"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/picked-up",
+      "operationId": "dls_cap_orders_picked_up",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Confirm items picked up.",
+      "description": "Confirm items picked up.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/picked-up"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/reject",
+      "operationId": "dls_cap_orders_reject",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "Reject an offered order.",
+      "description": "Reject an offered order.",
+      "canonicalKey": "POST /api/dls/captain/orders/{order_id}/reject"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/timeline",
+      "operationId": "dls_cap_orders_timeline_get",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "surfaceTags": [
+        "APP-CAPTAIN"
+      ],
+      "summary": "View order event timeline.",
+      "description": "View order event timeline.",
+      "canonicalKey": "GET /api/dls/captain/orders/{order_id}/timeline"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/inbound/messages",
+      "operationId": "dls_inbound_messages_webhook",
+      "tags": [
+        "SYSTEM",
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Inbound provider messages webhook.",
+      "description": "Inbound provider messages webhook.",
+      "canonicalKey": "POST /api/dls/inbound/messages"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders",
+      "operationId": "dls_orders_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "List user orders with pagination.",
+      "description": "List user orders with pagination.",
+      "canonicalKey": "GET /api/dls/orders"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders",
+      "operationId": "dls_orders_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Create order according to channel and payment.",
+      "description": "Create order according to channel and payment.",
+      "canonicalKey": "POST /api/dls/orders"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}",
+      "operationId": "dls_orders_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get order details including state history.",
+      "description": "Get order details including state history.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}"
+    },
+    {
+      "service": "dls",
+      "method": "PATCH",
+      "path": "/api/dls/orders/{order_id}",
+      "operationId": "dls_orders_update",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Confirm Dark-Store slot or update order minor fields.",
+      "description": "Confirm Dark-Store slot or update order minor fields.",
+      "canonicalKey": "PATCH /api/dls/orders/{order_id}"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/cancel",
+      "operationId": "dls_orders_cancel",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Cancel order within free window if allowed.",
+      "description": "Cancel order within free window if allowed.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/cancel"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "operationId": "dls_chat_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "List chat messages with cursor pagination.",
+      "description": "List chat messages with cursor pagination.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}/chat/messages"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "operationId": "dls_chat_send",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Send chat message with masking and field encryption.",
+      "description": "Send chat message with masking and field encryption.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/chat/messages"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/read-ack",
+      "operationId": "dls_chat_read_ack",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Acknowledge chat messages as read.",
+      "description": "Acknowledge chat messages as read.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/chat/read-ack"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/eta",
+      "operationId": "dls_orders_eta_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get ETA independent of tracking UI.",
+      "description": "Get ETA independent of tracking UI.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}/eta"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/feedback",
+      "operationId": "dls_feedback_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Submit feedback for order/store/captain.",
+      "description": "Submit feedback for order/store/captain.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/feedback"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "operationId": "dls_order_notes_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "List order notes with pagination.",
+      "description": "List order notes with pagination.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}/notes"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "operationId": "dls_order_notes_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Add short encrypted note to order timeline.",
+      "description": "Add short encrypted note to order timeline.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/notes"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/pickup/close",
+      "operationId": "dls_pickup_close",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Close pickup using 6-digit code.",
+      "description": "Close pickup using 6-digit code.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/pickup/close"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/pod/verify",
+      "operationId": "dls_pod_verify",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Verify proof of delivery for platform channel.",
+      "description": "Verify proof of delivery for platform channel.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/pod/verify"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/receipt",
+      "operationId": "dls_receipt_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get final receipt for the order.",
+      "description": "Get final receipt for the order.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}/receipt"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/reorder",
+      "operationId": "dls_orders_reorder",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Reorder quickly from a previous order.",
+      "description": "Reorder quickly from a previous order.",
+      "canonicalKey": "POST /api/dls/orders/{order_id}/reorder"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/timeline",
+      "operationId": "dls_orders_timeline_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get order timeline with timestamps and notes.",
+      "description": "Get order timeline with timestamps and notes.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}/timeline"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/tracking",
+      "operationId": "dls_tracking_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get delivery tracking info.",
+      "description": "Get delivery tracking info.",
+      "canonicalKey": "GET /api/dls/orders/{order_id}/tracking"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/inbound/status",
+      "operationId": "dls_partner_inbound_status_webhook",
+      "tags": [
+        "SYSTEM"
+      ],
+      "surfaceTags": [],
+      "summary": "Inbound status webhook from external partner middleware.",
+      "description": "Inbound status webhook from external partner middleware.",
+      "canonicalKey": "POST /api/dls/partner/inbound/status"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partner/orders",
+      "operationId": "dls_partner_orders_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner orders with cursor/limit and filters.",
+      "description": "List partner orders with cursor/limit and filters.",
+      "canonicalKey": "GET /api/dls/partner/orders"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}",
+      "operationId": "dls_partner_orders_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get order details including items and timeline pointer.",
+      "description": "Get order details including items and timeline pointer.",
+      "canonicalKey": "GET /api/dls/partner/orders/{order_id}"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/accept",
+      "operationId": "dls_partner_orders_accept",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Accept order for fulfillment (partner or pickup modes).",
+      "description": "Accept order for fulfillment (partner or pickup modes).",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/accept"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "operationId": "dls_partner_chat_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List chat messages with pagination.",
+      "description": "List chat messages with pagination.",
+      "canonicalKey": "GET /api/dls/partner/orders/{order_id}/chat/messages"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "operationId": "dls_partner_chat_send",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Send chat message with masking and AES-GCM field encryption.",
+      "description": "Send chat message with masking and AES-GCM field encryption.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/chat/messages"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+      "operationId": "dls_partner_chat_read_ack",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Acknowledge chat read status.",
+      "description": "Acknowledge chat read status.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/chat/read-ack"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/handoff",
+      "operationId": "dls_partner_orders_handoff",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Confirm handoff to platform captain with PoD token scan if applicable.",
+      "description": "Confirm handoff to platform captain with PoD token scan if applicable.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/handoff"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "operationId": "dls_partner_order_notes_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List order notes with pagination.",
+      "description": "List order notes with pagination.",
+      "canonicalKey": "GET /api/dls/partner/orders/{order_id}/notes"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "operationId": "dls_partner_order_notes_create",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Create encrypted short note visible to staff and user as policy allows.",
+      "description": "Create encrypted short note visible to staff and user as policy allows.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/notes"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+      "operationId": "dls_partner_pickup_close",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Close pickup by verifying 6-digit code from customer.",
+      "description": "Close pickup by verifying 6-digit code from customer.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/pickup/close"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/ready",
+      "operationId": "dls_partner_orders_ready",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Mark order as ready for pickup/hand-off.",
+      "description": "Mark order as ready for pickup/hand-off.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/ready"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+      "operationId": "dls_partner_receipt_issue",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Issue final receipt payload after fulfillment review.",
+      "description": "Issue final receipt payload after fulfillment review.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/receipt/issue"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/reject",
+      "operationId": "dls_partner_orders_reject",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Reject order with a standard reason catalog.",
+      "description": "Reject order with a standard reason catalog.",
+      "canonicalKey": "POST /api/dls/partner/orders/{order_id}/reject"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/timeline",
+      "operationId": "dls_partner_orders_timeline_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "View order timeline for auditing.",
+      "description": "View order timeline for auditing.",
+      "canonicalKey": "GET /api/dls/partner/orders/{order_id}/timeline"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/intake",
+      "operationId": "dls_partner_intake_start",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Start partner intake case and create a provisional partner record.",
+      "description": "Start partner intake case and create a provisional partner record.",
+      "canonicalKey": "POST /api/dls/partners/intake"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/me/inventory/adjust",
+      "operationId": "dls_partner_inventory_adjust",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Adjust stock/count for specific SKUs (optional profile).",
+      "description": "Adjust stock/count for specific SKUs (optional profile).",
+      "canonicalKey": "POST /api/dls/partners/me/inventory/adjust"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/me/policies",
+      "operationId": "dls_partner_policies_me_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get active delivery modes/platform-partner-pickup policy toggles.",
+      "description": "Get active delivery modes/platform-partner-pickup policy toggles.",
+      "canonicalKey": "GET /api/dls/partners/me/policies"
+    },
+    {
+      "service": "dls",
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/policies",
+      "operationId": "dls_partner_policies_update",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update partner policy toggles subject to admin approval gates.",
+      "description": "Update partner policy toggles subject to admin approval gates.",
+      "canonicalKey": "PATCH /api/dls/partners/me/policies"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/me/slots",
+      "operationId": "dls_partner_slots_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "List partner-defined pickup/delivery time slots for dark-store mode.",
+      "description": "List partner-defined pickup/delivery time slots for dark-store mode.",
+      "canonicalKey": "GET /api/dls/partners/me/slots"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/me/slots",
+      "operationId": "dls_partner_slots_upsert",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Create or update a time slot definition.",
+      "description": "Create or update a time slot definition.",
+      "canonicalKey": "POST /api/dls/partners/me/slots"
+    },
+    {
+      "service": "dls",
+      "method": "DELETE",
+      "path": "/api/dls/partners/me/slots/{slot_id}",
+      "operationId": "dls_partner_slots_delete",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Delete an existing time slot definition.",
+      "description": "Delete an existing time slot definition.",
+      "canonicalKey": "DELETE /api/dls/partners/me/slots/{slot_id}"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/me/zones",
+      "operationId": "dls_partner_zones_me_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Get coverage zones of the store.",
+      "description": "Get coverage zones of the store.",
+      "canonicalKey": "GET /api/dls/partners/me/zones"
+    },
+    {
+      "service": "dls",
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/zones",
+      "operationId": "dls_partner_zones_update",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "surfaceTags": [
+        "APP-PARTNER"
+      ],
+      "summary": "Update coverage zones subject to review/approval if flagged.",
+      "description": "Update coverage zones subject to review/approval if flagged.",
+      "canonicalKey": "PATCH /api/dls/partners/me/zones"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/pending",
+      "operationId": "dls_partner_pending_list",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "List pending partner intakes with pagination.",
+      "description": "List pending partner intakes with pagination.",
+      "canonicalKey": "GET /api/dls/partners/pending"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}",
+      "operationId": "dls_partner_get",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Get partner details.",
+      "description": "Get partner details.",
+      "canonicalKey": "GET /api/dls/partners/{partner_id}"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/approve",
+      "operationId": "dls_partner_approve",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Approve partner; requires step-up; writes immutable audit.",
+      "description": "Approve partner; requires step-up; writes immutable audit.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/approve"
+    },
+    {
+      "service": "dls",
+      "method": "PUT",
+      "path": "/api/dls/partners/{partner_id}/bank",
+      "operationId": "dls_partner_bank_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Set payout bank details with step-up verification.",
+      "description": "Set payout bank details with step-up verification.",
+      "canonicalKey": "PUT /api/dls/partners/{partner_id}/bank"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/documents",
+      "operationId": "dls_partner_doc_upload",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Upload KYC/permit documents with AV scan and immutable audit trail.",
+      "description": "Upload KYC/permit documents with AV scan and immutable audit trail.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/documents"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/identity",
+      "operationId": "dls_partner_identity_submit",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Submit legal name, CRN, tax id, owner info. Sensitive fields masked",
+      "description": "Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/identity"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/notifications",
+      "operationId": "dls_partner_notifications_dispatch",
+      "tags": [
+        "SYSTEM",
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Dispatch SMS/WhatsApp notification to partner.",
+      "description": "Dispatch SMS/WhatsApp notification to partner.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/notifications"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}/policies",
+      "operationId": "dls_partner_policies_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get partner policies for platform/partner/pickup modes.",
+      "description": "Get partner policies for platform/partner/pickup modes.",
+      "canonicalKey": "GET /api/dls/partners/{partner_id}/policies"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/reject",
+      "operationId": "dls_partner_reject",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Reject with reason; ticket remains for follow up.",
+      "description": "Reject with reason; ticket remains for follow up.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/reject"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/stores",
+      "operationId": "dls_store_create",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Create a store under the partner.",
+      "description": "Create a store under the partner.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/stores"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/submit-review",
+      "operationId": "dls_partner_submit_review",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Submit partner onboarding package for Ops review.",
+      "description": "Submit partner onboarding package for Ops review.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/submit-review"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/users/invite",
+      "operationId": "dls_partner_manager_invite",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Invite partner manager to Partner App.",
+      "description": "Invite partner manager to Partner App.",
+      "canonicalKey": "POST /api/dls/partners/{partner_id}/users/invite"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}/zones",
+      "operationId": "dls_partner_zones_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Get partner coverage zones.",
+      "description": "Get partner coverage zones.",
+      "canonicalKey": "GET /api/dls/partners/{partner_id}/zones"
+    },
+    {
+      "service": "dls",
+      "method": "POST",
+      "path": "/api/dls/quotes",
+      "operationId": "dls_quotes_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "Create preliminary quote or slot for Dark-Store.",
+      "description": "Create preliminary quote or slot for Dark-Store.",
+      "canonicalKey": "POST /api/dls/quotes"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/slots",
+      "operationId": "dls_slots_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "surfaceTags": [
+        "APP-USER"
+      ],
+      "summary": "List general Dark-Store delivery/pickup slots.",
+      "description": "List general Dark-Store delivery/pickup slots.",
+      "canonicalKey": "GET /api/dls/slots"
+    },
+    {
+      "service": "dls",
+      "method": "GET",
+      "path": "/api/dls/stores/{store_id}",
+      "operationId": "dls_store_get",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Get store details.",
+      "description": "Get store details.",
+      "canonicalKey": "GET /api/dls/stores/{store_id}"
+    },
+    {
+      "service": "dls",
+      "method": "PATCH",
+      "path": "/api/dls/stores/{store_id}",
+      "operationId": "dls_store_update",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Update store profile, hours, contacts.",
+      "description": "Update store profile, hours, contacts.",
+      "canonicalKey": "PATCH /api/dls/stores/{store_id}"
+    },
+    {
+      "service": "dls",
+      "method": "PUT",
+      "path": "/api/dls/stores/{store_id}/commission",
+      "operationId": "dls_store_commission_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Set sales commission policy; write to audit logs.",
+      "description": "Set sales commission policy; write to audit logs.",
+      "canonicalKey": "PUT /api/dls/stores/{store_id}/commission"
+    },
+    {
+      "service": "dls",
+      "method": "PUT",
+      "path": "/api/dls/stores/{store_id}/delivery-modes",
+      "operationId": "dls_store_modes_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Enable platform/partner/pickup modes as agreed with the partner.",
+      "description": "Enable platform/partner/pickup modes as agreed with the partner.",
+      "canonicalKey": "PUT /api/dls/stores/{store_id}/delivery-modes"
+    },
+    {
+      "service": "dls",
+      "method": "PUT",
+      "path": "/api/dls/stores/{store_id}/zones",
+      "operationId": "dls_store_zones_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "surfaceTags": [
+        "APP-FIELD"
+      ],
+      "summary": "Define delivery coverage zones for the store.",
+      "description": "Define delivery coverage zones for the store.",
+      "canonicalKey": "PUT /api/dls/stores/{store_id}/zones"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/quotes",
+      "operationId": "amn_quote_create",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Create price quote and estimated arrival time",
+      "description": "Create a price quote for a trip between pickup and dropoff locations",
+      "canonicalKey": "POST /api/amn/quotes"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/trips",
+      "operationId": "amn_trips_list",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "List passenger trips",
+      "description": "List trips for the authenticated passenger with cursor-based pagination",
+      "canonicalKey": "GET /api/amn/trips"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/trips",
+      "operationId": "amn_trip_create",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Create new trip from accepted quote",
+      "description": "Create a new trip based on an accepted quote",
+      "canonicalKey": "POST /api/amn/trips"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/trips/{trip_id}",
+      "operationId": "amn_trip_get",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Get trip details",
+      "description": "Get current status and details of a specific trip",
+      "canonicalKey": "GET /api/amn/trips/{trip_id}"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/cancel",
+      "operationId": "amn_trip_cancel",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Cancel trip (passenger)",
+      "description": "Cancel a pending or in-progress trip",
+      "canonicalKey": "POST /api/amn/trips/{trip_id}/cancel"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/rating",
+      "operationId": "amn_trip_rate",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Rate completed trip",
+      "description": "Submit rating and feedback for a completed trip",
+      "canonicalKey": "POST /api/amn/trips/{trip_id}/rating"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/sos",
+      "operationId": "amn_trip_sos",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Create SOS event (passenger)",
+      "description": "Trigger an SOS event for an in-progress trip",
+      "canonicalKey": "POST /api/amn/trips/{trip_id}/sos"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers",
+      "operationId": "amn_trip_offer_create",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Create counter offer (passenger)",
+      "description": "Create a counter offer for trip pricing",
+      "canonicalKey": "POST /api/amn/trips/{trip_id}/offers"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "operationId": "amn_trip_offer_accept",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Accept captain's offer (passenger)",
+      "description": "Accept a counter offer from captain",
+      "canonicalKey": "POST /api/amn/trips/{trip_id}/offers/{offer_id}/accept"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/places/suggestions",
+      "operationId": "amn_places_autocomplete",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Autocomplete places",
+      "description": "Get place suggestions for pickup/dropoff locations",
+      "canonicalKey": "GET /api/amn/places/suggestions"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/driver/trips/{trip_id}",
+      "operationId": "amn_trip_get_assigned",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Get assigned trip details (captain)",
+      "description": "Get details of assigned trip for captain",
+      "canonicalKey": "GET /api/amn/driver/trips/{trip_id}"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/accept",
+      "operationId": "amn_trip_accept",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Accept assigned trip (captain)",
+      "description": "Accept an assigned trip",
+      "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/accept"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/status",
+      "operationId": "amn_trip_update_status",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Update trip status (captain)",
+      "description": "Update trip status (arrived, onboard, in_trip, completed)",
+      "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/status"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+      "operationId": "amn_trip_confirm_payment",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Confirm payment (captain)",
+      "description": "Confirm payment receipt (cash) or verify wallet payment",
+      "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/payment-confirm"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/sos",
+      "operationId": "amn_trip_sos_driver",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Create SOS event (captain)",
+      "description": "Trigger an SOS event for an in-progress trip (captain)",
+      "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/sos"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+      "operationId": "amn_trip_offer_respond",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Respond to passenger offer (captain)",
+      "description": "Accept, reject, or counter passenger's offer",
+      "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/captain/offers",
+      "operationId": "amn_captain_offers_list",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "List pending offers (captain)",
+      "description": "List pending trip offers for the authenticated captain",
+      "canonicalKey": "GET /api/amn/captain/offers"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/captain/offers/{offer_id}/accept",
+      "operationId": "amn_captain_offer_accept",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Accept offer (captain)",
+      "description": "Accept a trip offer",
+      "canonicalKey": "POST /api/amn/captain/offers/{offer_id}/accept"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/captain/trips",
+      "operationId": "amn_captain_trips_list",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "List captain trips",
+      "description": "List trips for the authenticated captain with cursor-based pagination",
+      "canonicalKey": "GET /api/amn/captain/trips"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/captain/trips/{trip_id}/status",
+      "operationId": "amn_captain_trip_update_status",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Update trip status (captain)",
+      "description": "Update trip status (arrived, onboard, in_trip, completed)",
+      "canonicalKey": "POST /api/amn/captain/trips/{trip_id}/status"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/negotiations",
+      "operationId": "amn_negotiation_start",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Start fare negotiation (passenger)",
+      "description": "Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range",
+      "canonicalKey": "POST /api/amn/negotiations"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/negotiations/{session_id}",
+      "operationId": "amn_negotiation_get",
+      "tags": [
+        "Passenger",
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Get negotiation session",
+      "description": "Get negotiation session details",
+      "canonicalKey": "GET /api/amn/negotiations/{session_id}"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/negotiations/{session_id}/propose",
+      "operationId": "amn_negotiation_propose_next",
+      "tags": [
+        "Passenger"
+      ],
+      "surfaceTags": [],
+      "summary": "Propose next round (passenger)",
+      "description": "Propose a new fare for the next negotiation round",
+      "canonicalKey": "POST /api/amn/negotiations/{session_id}/propose"
+    },
+    {
+      "service": "amn",
+      "method": "POST",
+      "path": "/api/amn/captain/negotiations/{session_id}/respond",
+      "operationId": "amn_captain_negotiation_respond",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "Respond to negotiation (captain)",
+      "description": "Accept or reject a negotiation proposal",
+      "canonicalKey": "POST /api/amn/captain/negotiations/{session_id}/respond"
+    },
+    {
+      "service": "amn",
+      "method": "GET",
+      "path": "/api/amn/captain/negotiations",
+      "operationId": "amn_captain_negotiations_list",
+      "tags": [
+        "Captain"
+      ],
+      "surfaceTags": [],
+      "summary": "List negotiations (captain)",
+      "description": "List negotiation sessions for the authenticated captain",
+      "canonicalKey": "GET /api/amn/captain/negotiations"
+    }
+  ],
+  "grouped": {
+    "dls": [
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/cancel-reasons",
+        "operationId": "dls_cancel_reasons_list",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "List allowed cancel reasons.",
+        "description": "List allowed cancel reasons.",
+        "canonicalKey": "GET /api/dls/cancel-reasons"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/availability",
+        "operationId": "dls_cap_availability_set",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Set on-duty/off-duty and service zones.",
+        "description": "Set on-duty/off-duty and service zones.",
+        "canonicalKey": "POST /api/dls/captain/availability"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/captain/earnings",
+        "operationId": "dls_cap_earnings_get",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Captain earnings summary.",
+        "description": "Captain earnings summary.",
+        "canonicalKey": "GET /api/dls/captain/earnings"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/location",
+        "operationId": "dls_cap_location_update",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Periodic captain location heartbeat.",
+        "description": "Periodic captain location heartbeat.",
+        "canonicalKey": "POST /api/dls/captain/location"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/captain/orders",
+        "operationId": "dls_cap_orders_list",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "List assigned/available orders for captain (cursor/limit).",
+        "description": "List assigned/available orders for captain (cursor/limit).",
+        "canonicalKey": "GET /api/dls/captain/orders"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/captain/orders/{order_id}",
+        "operationId": "dls_cap_orders_get",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Get order details and current state.",
+        "description": "Get order details and current state.",
+        "canonicalKey": "GET /api/dls/captain/orders/{order_id}"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/accept",
+        "operationId": "dls_cap_orders_accept",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Accept an available order.",
+        "description": "Accept an available order.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/accept"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+        "operationId": "dls_cap_orders_arrived_customer",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Mark arrived at customer location.",
+        "description": "Mark arrived at customer location.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/arrived-customer"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+        "operationId": "dls_cap_orders_arrived_store",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Mark arrived at store.",
+        "description": "Mark arrived at store.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/arrived-store"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "operationId": "dls_cap_chat_list",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Chat history with masking and pagination.",
+        "description": "Chat history with masking and pagination.",
+        "canonicalKey": "GET /api/dls/captain/orders/{order_id}/chat/messages"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+        "operationId": "dls_cap_chat_send",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Send chat message with phone/links masking.",
+        "description": "Send chat message with phone/links masking.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/chat/messages"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+        "operationId": "dls_cap_chat_read_ack",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Mark chat messages as read.",
+        "description": "Mark chat messages as read.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/chat/read-ack"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/delivered",
+        "operationId": "dls_cap_orders_delivered",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Close order with PoD code when required.",
+        "description": "Close order with PoD code when required.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/delivered"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/picked-up",
+        "operationId": "dls_cap_orders_picked_up",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Confirm items picked up.",
+        "description": "Confirm items picked up.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/picked-up"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/captain/orders/{order_id}/reject",
+        "operationId": "dls_cap_orders_reject",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "Reject an offered order.",
+        "description": "Reject an offered order.",
+        "canonicalKey": "POST /api/dls/captain/orders/{order_id}/reject"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/captain/orders/{order_id}/timeline",
+        "operationId": "dls_cap_orders_timeline_get",
+        "tags": [
+          "APP-CAPTAIN"
+        ],
+        "surfaceTags": [
+          "APP-CAPTAIN"
+        ],
+        "summary": "View order event timeline.",
+        "description": "View order event timeline.",
+        "canonicalKey": "GET /api/dls/captain/orders/{order_id}/timeline"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/inbound/messages",
+        "operationId": "dls_inbound_messages_webhook",
+        "tags": [
+          "SYSTEM",
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Inbound provider messages webhook.",
+        "description": "Inbound provider messages webhook.",
+        "canonicalKey": "POST /api/dls/inbound/messages"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders",
+        "operationId": "dls_orders_list",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "List user orders with pagination.",
+        "description": "List user orders with pagination.",
+        "canonicalKey": "GET /api/dls/orders"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders",
+        "operationId": "dls_orders_create",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Create order according to channel and payment.",
+        "description": "Create order according to channel and payment.",
+        "canonicalKey": "POST /api/dls/orders"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}",
+        "operationId": "dls_orders_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get order details including state history.",
+        "description": "Get order details including state history.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}"
+      },
+      {
+        "service": "dls",
+        "method": "PATCH",
+        "path": "/api/dls/orders/{order_id}",
+        "operationId": "dls_orders_update",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Confirm Dark-Store slot or update order minor fields.",
+        "description": "Confirm Dark-Store slot or update order minor fields.",
+        "canonicalKey": "PATCH /api/dls/orders/{order_id}"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/cancel",
+        "operationId": "dls_orders_cancel",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Cancel order within free window if allowed.",
+        "description": "Cancel order within free window if allowed.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/cancel"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}/chat/messages",
+        "operationId": "dls_chat_list",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "List chat messages with cursor pagination.",
+        "description": "List chat messages with cursor pagination.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}/chat/messages"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/chat/messages",
+        "operationId": "dls_chat_send",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Send chat message with masking and field encryption.",
+        "description": "Send chat message with masking and field encryption.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/chat/messages"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/chat/read-ack",
+        "operationId": "dls_chat_read_ack",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Acknowledge chat messages as read.",
+        "description": "Acknowledge chat messages as read.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/chat/read-ack"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}/eta",
+        "operationId": "dls_orders_eta_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get ETA independent of tracking UI.",
+        "description": "Get ETA independent of tracking UI.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}/eta"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/feedback",
+        "operationId": "dls_feedback_create",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Submit feedback for order/store/captain.",
+        "description": "Submit feedback for order/store/captain.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/feedback"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}/notes",
+        "operationId": "dls_order_notes_list",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "List order notes with pagination.",
+        "description": "List order notes with pagination.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}/notes"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/notes",
+        "operationId": "dls_order_notes_create",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Add short encrypted note to order timeline.",
+        "description": "Add short encrypted note to order timeline.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/notes"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/pickup/close",
+        "operationId": "dls_pickup_close",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Close pickup using 6-digit code.",
+        "description": "Close pickup using 6-digit code.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/pickup/close"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/pod/verify",
+        "operationId": "dls_pod_verify",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Verify proof of delivery for platform channel.",
+        "description": "Verify proof of delivery for platform channel.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/pod/verify"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}/receipt",
+        "operationId": "dls_receipt_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get final receipt for the order.",
+        "description": "Get final receipt for the order.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}/receipt"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/orders/{order_id}/reorder",
+        "operationId": "dls_orders_reorder",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Reorder quickly from a previous order.",
+        "description": "Reorder quickly from a previous order.",
+        "canonicalKey": "POST /api/dls/orders/{order_id}/reorder"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}/timeline",
+        "operationId": "dls_orders_timeline_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get order timeline with timestamps and notes.",
+        "description": "Get order timeline with timestamps and notes.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}/timeline"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/orders/{order_id}/tracking",
+        "operationId": "dls_tracking_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get delivery tracking info.",
+        "description": "Get delivery tracking info.",
+        "canonicalKey": "GET /api/dls/orders/{order_id}/tracking"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/inbound/status",
+        "operationId": "dls_partner_inbound_status_webhook",
+        "tags": [
+          "SYSTEM"
+        ],
+        "surfaceTags": [],
+        "summary": "Inbound status webhook from external partner middleware.",
+        "description": "Inbound status webhook from external partner middleware.",
+        "canonicalKey": "POST /api/dls/partner/inbound/status"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partner/orders",
+        "operationId": "dls_partner_orders_list",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "List partner orders with cursor/limit and filters.",
+        "description": "List partner orders with cursor/limit and filters.",
+        "canonicalKey": "GET /api/dls/partner/orders"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partner/orders/{order_id}",
+        "operationId": "dls_partner_orders_get",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Get order details including items and timeline pointer.",
+        "description": "Get order details including items and timeline pointer.",
+        "canonicalKey": "GET /api/dls/partner/orders/{order_id}"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/accept",
+        "operationId": "dls_partner_orders_accept",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Accept order for fulfillment (partner or pickup modes).",
+        "description": "Accept order for fulfillment (partner or pickup modes).",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/accept"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+        "operationId": "dls_partner_chat_list",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "List chat messages with pagination.",
+        "description": "List chat messages with pagination.",
+        "canonicalKey": "GET /api/dls/partner/orders/{order_id}/chat/messages"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+        "operationId": "dls_partner_chat_send",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Send chat message with masking and AES-GCM field encryption.",
+        "description": "Send chat message with masking and AES-GCM field encryption.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/chat/messages"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+        "operationId": "dls_partner_chat_read_ack",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Acknowledge chat read status.",
+        "description": "Acknowledge chat read status.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/chat/read-ack"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/handoff",
+        "operationId": "dls_partner_orders_handoff",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Confirm handoff to platform captain with PoD token scan if applicable.",
+        "description": "Confirm handoff to platform captain with PoD token scan if applicable.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/handoff"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partner/orders/{order_id}/notes",
+        "operationId": "dls_partner_order_notes_list",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "List order notes with pagination.",
+        "description": "List order notes with pagination.",
+        "canonicalKey": "GET /api/dls/partner/orders/{order_id}/notes"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/notes",
+        "operationId": "dls_partner_order_notes_create",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Create encrypted short note visible to staff and user as policy allows.",
+        "description": "Create encrypted short note visible to staff and user as policy allows.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/notes"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+        "operationId": "dls_partner_pickup_close",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Close pickup by verifying 6-digit code from customer.",
+        "description": "Close pickup by verifying 6-digit code from customer.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/pickup/close"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/ready",
+        "operationId": "dls_partner_orders_ready",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Mark order as ready for pickup/hand-off.",
+        "description": "Mark order as ready for pickup/hand-off.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/ready"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+        "operationId": "dls_partner_receipt_issue",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Issue final receipt payload after fulfillment review.",
+        "description": "Issue final receipt payload after fulfillment review.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/receipt/issue"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partner/orders/{order_id}/reject",
+        "operationId": "dls_partner_orders_reject",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Reject order with a standard reason catalog.",
+        "description": "Reject order with a standard reason catalog.",
+        "canonicalKey": "POST /api/dls/partner/orders/{order_id}/reject"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partner/orders/{order_id}/timeline",
+        "operationId": "dls_partner_orders_timeline_get",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "View order timeline for auditing.",
+        "description": "View order timeline for auditing.",
+        "canonicalKey": "GET /api/dls/partner/orders/{order_id}/timeline"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/intake",
+        "operationId": "dls_partner_intake_start",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Start partner intake case and create a provisional partner record.",
+        "description": "Start partner intake case and create a provisional partner record.",
+        "canonicalKey": "POST /api/dls/partners/intake"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/me/inventory/adjust",
+        "operationId": "dls_partner_inventory_adjust",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Adjust stock/count for specific SKUs (optional profile).",
+        "description": "Adjust stock/count for specific SKUs (optional profile).",
+        "canonicalKey": "POST /api/dls/partners/me/inventory/adjust"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/me/policies",
+        "operationId": "dls_partner_policies_me_get",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Get active delivery modes/platform-partner-pickup policy toggles.",
+        "description": "Get active delivery modes/platform-partner-pickup policy toggles.",
+        "canonicalKey": "GET /api/dls/partners/me/policies"
+      },
+      {
+        "service": "dls",
+        "method": "PATCH",
+        "path": "/api/dls/partners/me/policies",
+        "operationId": "dls_partner_policies_update",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Update partner policy toggles subject to admin approval gates.",
+        "description": "Update partner policy toggles subject to admin approval gates.",
+        "canonicalKey": "PATCH /api/dls/partners/me/policies"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/me/slots",
+        "operationId": "dls_partner_slots_list",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "List partner-defined pickup/delivery time slots for dark-store mode.",
+        "description": "List partner-defined pickup/delivery time slots for dark-store mode.",
+        "canonicalKey": "GET /api/dls/partners/me/slots"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/me/slots",
+        "operationId": "dls_partner_slots_upsert",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Create or update a time slot definition.",
+        "description": "Create or update a time slot definition.",
+        "canonicalKey": "POST /api/dls/partners/me/slots"
+      },
+      {
+        "service": "dls",
+        "method": "DELETE",
+        "path": "/api/dls/partners/me/slots/{slot_id}",
+        "operationId": "dls_partner_slots_delete",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Delete an existing time slot definition.",
+        "description": "Delete an existing time slot definition.",
+        "canonicalKey": "DELETE /api/dls/partners/me/slots/{slot_id}"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/me/zones",
+        "operationId": "dls_partner_zones_me_get",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Get coverage zones of the store.",
+        "description": "Get coverage zones of the store.",
+        "canonicalKey": "GET /api/dls/partners/me/zones"
+      },
+      {
+        "service": "dls",
+        "method": "PATCH",
+        "path": "/api/dls/partners/me/zones",
+        "operationId": "dls_partner_zones_update",
+        "tags": [
+          "APP-PARTNER"
+        ],
+        "surfaceTags": [
+          "APP-PARTNER"
+        ],
+        "summary": "Update coverage zones subject to review/approval if flagged.",
+        "description": "Update coverage zones subject to review/approval if flagged.",
+        "canonicalKey": "PATCH /api/dls/partners/me/zones"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/pending",
+        "operationId": "dls_partner_pending_list",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "List pending partner intakes with pagination.",
+        "description": "List pending partner intakes with pagination.",
+        "canonicalKey": "GET /api/dls/partners/pending"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/{partner_id}",
+        "operationId": "dls_partner_get",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Get partner details.",
+        "description": "Get partner details.",
+        "canonicalKey": "GET /api/dls/partners/{partner_id}"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/approve",
+        "operationId": "dls_partner_approve",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Approve partner; requires step-up; writes immutable audit.",
+        "description": "Approve partner; requires step-up; writes immutable audit.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/approve"
+      },
+      {
+        "service": "dls",
+        "method": "PUT",
+        "path": "/api/dls/partners/{partner_id}/bank",
+        "operationId": "dls_partner_bank_set",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Set payout bank details with step-up verification.",
+        "description": "Set payout bank details with step-up verification.",
+        "canonicalKey": "PUT /api/dls/partners/{partner_id}/bank"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/documents",
+        "operationId": "dls_partner_doc_upload",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Upload KYC/permit documents with AV scan and immutable audit trail.",
+        "description": "Upload KYC/permit documents with AV scan and immutable audit trail.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/documents"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/identity",
+        "operationId": "dls_partner_identity_submit",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Submit legal name, CRN, tax id, owner info. Sensitive fields masked",
+        "description": "Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/identity"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/notifications",
+        "operationId": "dls_partner_notifications_dispatch",
+        "tags": [
+          "SYSTEM",
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Dispatch SMS/WhatsApp notification to partner.",
+        "description": "Dispatch SMS/WhatsApp notification to partner.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/notifications"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/{partner_id}/policies",
+        "operationId": "dls_partner_policies_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get partner policies for platform/partner/pickup modes.",
+        "description": "Get partner policies for platform/partner/pickup modes.",
+        "canonicalKey": "GET /api/dls/partners/{partner_id}/policies"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/reject",
+        "operationId": "dls_partner_reject",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Reject with reason; ticket remains for follow up.",
+        "description": "Reject with reason; ticket remains for follow up.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/reject"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/stores",
+        "operationId": "dls_store_create",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Create a store under the partner.",
+        "description": "Create a store under the partner.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/stores"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/submit-review",
+        "operationId": "dls_partner_submit_review",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Submit partner onboarding package for Ops review.",
+        "description": "Submit partner onboarding package for Ops review.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/submit-review"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/partners/{partner_id}/users/invite",
+        "operationId": "dls_partner_manager_invite",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Invite partner manager to Partner App.",
+        "description": "Invite partner manager to Partner App.",
+        "canonicalKey": "POST /api/dls/partners/{partner_id}/users/invite"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/partners/{partner_id}/zones",
+        "operationId": "dls_partner_zones_get",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Get partner coverage zones.",
+        "description": "Get partner coverage zones.",
+        "canonicalKey": "GET /api/dls/partners/{partner_id}/zones"
+      },
+      {
+        "service": "dls",
+        "method": "POST",
+        "path": "/api/dls/quotes",
+        "operationId": "dls_quotes_create",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "Create preliminary quote or slot for Dark-Store.",
+        "description": "Create preliminary quote or slot for Dark-Store.",
+        "canonicalKey": "POST /api/dls/quotes"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/slots",
+        "operationId": "dls_slots_list",
+        "tags": [
+          "APP-USER"
+        ],
+        "surfaceTags": [
+          "APP-USER"
+        ],
+        "summary": "List general Dark-Store delivery/pickup slots.",
+        "description": "List general Dark-Store delivery/pickup slots.",
+        "canonicalKey": "GET /api/dls/slots"
+      },
+      {
+        "service": "dls",
+        "method": "GET",
+        "path": "/api/dls/stores/{store_id}",
+        "operationId": "dls_store_get",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Get store details.",
+        "description": "Get store details.",
+        "canonicalKey": "GET /api/dls/stores/{store_id}"
+      },
+      {
+        "service": "dls",
+        "method": "PATCH",
+        "path": "/api/dls/stores/{store_id}",
+        "operationId": "dls_store_update",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Update store profile, hours, contacts.",
+        "description": "Update store profile, hours, contacts.",
+        "canonicalKey": "PATCH /api/dls/stores/{store_id}"
+      },
+      {
+        "service": "dls",
+        "method": "PUT",
+        "path": "/api/dls/stores/{store_id}/commission",
+        "operationId": "dls_store_commission_set",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Set sales commission policy; write to audit logs.",
+        "description": "Set sales commission policy; write to audit logs.",
+        "canonicalKey": "PUT /api/dls/stores/{store_id}/commission"
+      },
+      {
+        "service": "dls",
+        "method": "PUT",
+        "path": "/api/dls/stores/{store_id}/delivery-modes",
+        "operationId": "dls_store_modes_set",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Enable platform/partner/pickup modes as agreed with the partner.",
+        "description": "Enable platform/partner/pickup modes as agreed with the partner.",
+        "canonicalKey": "PUT /api/dls/stores/{store_id}/delivery-modes"
+      },
+      {
+        "service": "dls",
+        "method": "PUT",
+        "path": "/api/dls/stores/{store_id}/zones",
+        "operationId": "dls_store_zones_set",
+        "tags": [
+          "APP-FIELD"
+        ],
+        "surfaceTags": [
+          "APP-FIELD"
+        ],
+        "summary": "Define delivery coverage zones for the store.",
+        "description": "Define delivery coverage zones for the store.",
+        "canonicalKey": "PUT /api/dls/stores/{store_id}/zones"
+      }
+    ],
+    "amn": [
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/quotes",
+        "operationId": "amn_quote_create",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Create price quote and estimated arrival time",
+        "description": "Create a price quote for a trip between pickup and dropoff locations",
+        "canonicalKey": "POST /api/amn/quotes"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/trips",
+        "operationId": "amn_trips_list",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "List passenger trips",
+        "description": "List trips for the authenticated passenger with cursor-based pagination",
+        "canonicalKey": "GET /api/amn/trips"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/trips",
+        "operationId": "amn_trip_create",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Create new trip from accepted quote",
+        "description": "Create a new trip based on an accepted quote",
+        "canonicalKey": "POST /api/amn/trips"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/trips/{trip_id}",
+        "operationId": "amn_trip_get",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Get trip details",
+        "description": "Get current status and details of a specific trip",
+        "canonicalKey": "GET /api/amn/trips/{trip_id}"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/trips/{trip_id}/cancel",
+        "operationId": "amn_trip_cancel",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Cancel trip (passenger)",
+        "description": "Cancel a pending or in-progress trip",
+        "canonicalKey": "POST /api/amn/trips/{trip_id}/cancel"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/trips/{trip_id}/rating",
+        "operationId": "amn_trip_rate",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Rate completed trip",
+        "description": "Submit rating and feedback for a completed trip",
+        "canonicalKey": "POST /api/amn/trips/{trip_id}/rating"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/trips/{trip_id}/sos",
+        "operationId": "amn_trip_sos",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Create SOS event (passenger)",
+        "description": "Trigger an SOS event for an in-progress trip",
+        "canonicalKey": "POST /api/amn/trips/{trip_id}/sos"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/trips/{trip_id}/offers",
+        "operationId": "amn_trip_offer_create",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Create counter offer (passenger)",
+        "description": "Create a counter offer for trip pricing",
+        "canonicalKey": "POST /api/amn/trips/{trip_id}/offers"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+        "operationId": "amn_trip_offer_accept",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Accept captain's offer (passenger)",
+        "description": "Accept a counter offer from captain",
+        "canonicalKey": "POST /api/amn/trips/{trip_id}/offers/{offer_id}/accept"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/places/suggestions",
+        "operationId": "amn_places_autocomplete",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Autocomplete places",
+        "description": "Get place suggestions for pickup/dropoff locations",
+        "canonicalKey": "GET /api/amn/places/suggestions"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/driver/trips/{trip_id}",
+        "operationId": "amn_trip_get_assigned",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Get assigned trip details (captain)",
+        "description": "Get details of assigned trip for captain",
+        "canonicalKey": "GET /api/amn/driver/trips/{trip_id}"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/driver/trips/{trip_id}/accept",
+        "operationId": "amn_trip_accept",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Accept assigned trip (captain)",
+        "description": "Accept an assigned trip",
+        "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/accept"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/driver/trips/{trip_id}/status",
+        "operationId": "amn_trip_update_status",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Update trip status (captain)",
+        "description": "Update trip status (arrived, onboard, in_trip, completed)",
+        "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/status"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+        "operationId": "amn_trip_confirm_payment",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Confirm payment (captain)",
+        "description": "Confirm payment receipt (cash) or verify wallet payment",
+        "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/payment-confirm"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/driver/trips/{trip_id}/sos",
+        "operationId": "amn_trip_sos_driver",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Create SOS event (captain)",
+        "description": "Trigger an SOS event for an in-progress trip (captain)",
+        "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/sos"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+        "operationId": "amn_trip_offer_respond",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Respond to passenger offer (captain)",
+        "description": "Accept, reject, or counter passenger's offer",
+        "canonicalKey": "POST /api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/captain/offers",
+        "operationId": "amn_captain_offers_list",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "List pending offers (captain)",
+        "description": "List pending trip offers for the authenticated captain",
+        "canonicalKey": "GET /api/amn/captain/offers"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/captain/offers/{offer_id}/accept",
+        "operationId": "amn_captain_offer_accept",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Accept offer (captain)",
+        "description": "Accept a trip offer",
+        "canonicalKey": "POST /api/amn/captain/offers/{offer_id}/accept"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/captain/trips",
+        "operationId": "amn_captain_trips_list",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "List captain trips",
+        "description": "List trips for the authenticated captain with cursor-based pagination",
+        "canonicalKey": "GET /api/amn/captain/trips"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/captain/trips/{trip_id}/status",
+        "operationId": "amn_captain_trip_update_status",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Update trip status (captain)",
+        "description": "Update trip status (arrived, onboard, in_trip, completed)",
+        "canonicalKey": "POST /api/amn/captain/trips/{trip_id}/status"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/negotiations",
+        "operationId": "amn_negotiation_start",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Start fare negotiation (passenger)",
+        "description": "Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range",
+        "canonicalKey": "POST /api/amn/negotiations"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/negotiations/{session_id}",
+        "operationId": "amn_negotiation_get",
+        "tags": [
+          "Passenger",
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Get negotiation session",
+        "description": "Get negotiation session details",
+        "canonicalKey": "GET /api/amn/negotiations/{session_id}"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/negotiations/{session_id}/propose",
+        "operationId": "amn_negotiation_propose_next",
+        "tags": [
+          "Passenger"
+        ],
+        "surfaceTags": [],
+        "summary": "Propose next round (passenger)",
+        "description": "Propose a new fare for the next negotiation round",
+        "canonicalKey": "POST /api/amn/negotiations/{session_id}/propose"
+      },
+      {
+        "service": "amn",
+        "method": "POST",
+        "path": "/api/amn/captain/negotiations/{session_id}/respond",
+        "operationId": "amn_captain_negotiation_respond",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "Respond to negotiation (captain)",
+        "description": "Accept or reject a negotiation proposal",
+        "canonicalKey": "POST /api/amn/captain/negotiations/{session_id}/respond"
+      },
+      {
+        "service": "amn",
+        "method": "GET",
+        "path": "/api/amn/captain/negotiations",
+        "operationId": "amn_captain_negotiations_list",
+        "tags": [
+          "Captain"
+        ],
+        "surfaceTags": [],
+        "summary": "List negotiations (captain)",
+        "description": "List negotiation sessions for the authenticated captain",
+        "canonicalKey": "GET /api/amn/captain/negotiations"
+      }
+    ]
+  }
+}

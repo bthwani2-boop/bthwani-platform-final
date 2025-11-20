@@ -2,7 +2,7 @@
 
 **Service Code:** `SRV-ARB-01`  
 **Version:** `2.0.0`  
-**Status:** DRAFT
+**Status:** 🟢 **READY**
 
 ---
 

@@ -1,0 +1,3411 @@
+{
+  "openapi_operations": [
+    {
+      "method": "GET",
+      "path": "/admin/dls/orders",
+      "operationId": "dash_admin_orders_list",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "x_rbac_role": "admin",
+      "x_action_id": "list_orders",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/dls/orders/{order_id}",
+      "operationId": "dash_admin_orders_get",
+      "tags": [
+        "DASH-ADMIN"
+      ],
+      "x_rbac_role": "admin",
+      "x_action_id": "get_order",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/cancel-reasons",
+      "operationId": "dls_cancel_reasons_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_cancel_reasons_list",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/availability",
+      "operationId": "dls_cap_availability_set",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "set_availability",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/captain/earnings",
+      "operationId": "dls_cap_earnings_get",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "load_earnings",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/location",
+      "operationId": "dls_cap_location_update",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "update_location",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/captain/orders",
+      "operationId": "dls_cap_orders_list",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "list_orders",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}",
+      "operationId": "dls_cap_orders_get",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "load_order",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/accept",
+      "operationId": "dls_cap_orders_accept",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "accept_order",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+      "operationId": "dls_cap_orders_arrived_customer",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "arrived_customer",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+      "operationId": "dls_cap_orders_arrived_store",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "arrived_store",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+      "operationId": "dls_cap_chat_list",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "list_messages",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+      "operationId": "dls_cap_chat_send",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "send_message",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+      "operationId": "dls_cap_chat_read_ack",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "ack_read",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/delivered",
+      "operationId": "dls_cap_orders_delivered",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "delivered_pod",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/picked-up",
+      "operationId": "dls_cap_orders_picked_up",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "picked_up",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/reject",
+      "operationId": "dls_cap_orders_reject",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "reject_order",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/timeline",
+      "operationId": "dls_cap_orders_timeline_get",
+      "tags": [
+        "APP-CAPTAIN"
+      ],
+      "x_rbac_role": "captain",
+      "x_action_id": "view_timeline",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/inbound/messages",
+      "operationId": "dls_inbound_messages_webhook",
+      "tags": [
+        "SYSTEM",
+        "APP-USER"
+      ],
+      "x_rbac_role": "system",
+      "x_action_id": "inbound_msg_webhook",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders",
+      "operationId": "dls_orders_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_list",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders",
+      "operationId": "dls_orders_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_create",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}",
+      "operationId": "dls_orders_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_get",
+      "service": "DSH"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dls/orders/{order_id}",
+      "operationId": "dls_orders_update",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_update",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/cancel",
+      "operationId": "dls_orders_cancel",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_cancel",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "operationId": "dls_chat_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_chat_list",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "operationId": "dls_chat_send",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_chat_send",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/read-ack",
+      "operationId": "dls_chat_read_ack",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_chat_read_ack",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/eta",
+      "operationId": "dls_orders_eta_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_eta_get",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/feedback",
+      "operationId": "dls_feedback_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_feedback_create",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "operationId": "dls_order_notes_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_order_notes_list",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "operationId": "dls_order_notes_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_order_notes_create",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/pickup/close",
+      "operationId": "dls_pickup_close",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_pickup_close",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/pod/verify",
+      "operationId": "dls_pod_verify",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_pod_verify",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/receipt",
+      "operationId": "dls_receipt_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_receipt_get",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/reorder",
+      "operationId": "dls_orders_reorder",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_reorder",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/timeline",
+      "operationId": "dls_orders_timeline_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_orders_timeline_get",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/tracking",
+      "operationId": "dls_tracking_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_tracking_get",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/inbound/status",
+      "operationId": "dls_partner_inbound_status_webhook",
+      "tags": [
+        "SYSTEM"
+      ],
+      "x_rbac_role": "system",
+      "x_action_id": "inbound_status_webhook",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partner/orders",
+      "operationId": "dls_partner_orders_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "list_orders",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}",
+      "operationId": "dls_partner_orders_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "load_order",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/accept",
+      "operationId": "dls_partner_orders_accept",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "accept_order",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "operationId": "dls_partner_chat_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "list_messages",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "operationId": "dls_partner_chat_send",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "send_message",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+      "operationId": "dls_partner_chat_read_ack",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "ack_read",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/handoff",
+      "operationId": "dls_partner_orders_handoff",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "handoff_to_captain",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "operationId": "dls_partner_order_notes_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "list_notes",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "operationId": "dls_partner_order_notes_create",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "create_note",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+      "operationId": "dls_partner_pickup_close",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "submit_pickup_code",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/ready",
+      "operationId": "dls_partner_orders_ready",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "mark_ready",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+      "operationId": "dls_partner_receipt_issue",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "issue_receipt",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/reject",
+      "operationId": "dls_partner_orders_reject",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "reject_order",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/timeline",
+      "operationId": "dls_partner_orders_timeline_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "view_timeline",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/intake",
+      "operationId": "dls_partner_intake_start",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "start_intake",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/me/inventory/adjust",
+      "operationId": "dls_partner_inventory_adjust",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "adjust_inventory",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/me/policies",
+      "operationId": "dls_partner_policies_me_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "load_partner_policies",
+      "service": "DSH"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/policies",
+      "operationId": "dls_partner_policies_update",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "update_partner_policies",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/me/slots",
+      "operationId": "dls_partner_slots_list",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "list_slots",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/me/slots",
+      "operationId": "dls_partner_slots_upsert",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "upsert_slot",
+      "service": "DSH"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dls/partners/me/slots/{slot_id}",
+      "operationId": "dls_partner_slots_delete",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "delete_slot",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/me/zones",
+      "operationId": "dls_partner_zones_me_get",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "load_partner_zones",
+      "service": "DSH"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/zones",
+      "operationId": "dls_partner_zones_update",
+      "tags": [
+        "APP-PARTNER"
+      ],
+      "x_rbac_role": "partner",
+      "x_action_id": "update_partner_zones",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/pending",
+      "operationId": "dls_partner_pending_list",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "list_pending",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}",
+      "operationId": "dls_partner_get",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "get_partner",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/approve",
+      "operationId": "dls_partner_approve",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "approve",
+      "service": "DSH"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dls/partners/{partner_id}/bank",
+      "operationId": "dls_partner_bank_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "set_bank",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/documents",
+      "operationId": "dls_partner_doc_upload",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "upload_doc",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/identity",
+      "operationId": "dls_partner_identity_submit",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "submit_identity",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/notifications",
+      "operationId": "dls_partner_notifications_dispatch",
+      "tags": [
+        "SYSTEM",
+        "APP-USER"
+      ],
+      "x_rbac_role": "system",
+      "x_action_id": "dispatch_partner_notify",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}/policies",
+      "operationId": "dls_partner_policies_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_partner_policies_get",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/reject",
+      "operationId": "dls_partner_reject",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "reject",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/stores",
+      "operationId": "dls_store_create",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "create_store",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/submit-review",
+      "operationId": "dls_partner_submit_review",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "submit_for_review",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/users/invite",
+      "operationId": "dls_partner_manager_invite",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "invite_manager",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}/zones",
+      "operationId": "dls_partner_zones_get",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_partner_zones_get",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dls/quotes",
+      "operationId": "dls_quotes_create",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_quotes_create",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/slots",
+      "operationId": "dls_slots_list",
+      "tags": [
+        "APP-USER"
+      ],
+      "x_rbac_role": "user",
+      "x_action_id": "dls_slots_list",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dls/stores/{store_id}",
+      "operationId": "dls_store_get",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "get_store",
+      "service": "DSH"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/dls/stores/{store_id}",
+      "operationId": "dls_store_update",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "update_store",
+      "service": "DSH"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dls/stores/{store_id}/commission",
+      "operationId": "dls_store_commission_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "set_commission",
+      "service": "DSH"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dls/stores/{store_id}/delivery-modes",
+      "operationId": "dls_store_modes_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "set_modes",
+      "service": "DSH"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dls/stores/{store_id}/zones",
+      "operationId": "dls_store_zones_set",
+      "tags": [
+        "APP-FIELD"
+      ],
+      "x_rbac_role": "field_agent",
+      "x_action_id": "set_zones",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ops/dls/audit/logs",
+      "operationId": "ops_dls_audit_logs_list",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_audit",
+      "x_action_id": "list_audit_logs",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ops/dls/disputes",
+      "operationId": "ops_dls_disputes_list",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_support",
+      "x_action_id": "list_disputes",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ops/dls/inbound/messages",
+      "operationId": "ops_dls_inbound_messages_webhook",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "system",
+      "x_action_id": "ingest_inbound",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ops/dls/orders",
+      "operationId": "ops_dls_orders_list",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_dispatch",
+      "x_action_id": "list_live_orders",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ops/dls/orders/{order_id}",
+      "operationId": "ops_dls_orders_get",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_dispatch",
+      "x_action_id": "load_order",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ops/dls/orders/{order_id}/dispatch/assign",
+      "operationId": "ops_dls_dispatch_assign",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_dispatch",
+      "x_action_id": "assign_captain",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ops/dls/partners/onboarding",
+      "operationId": "ops_dls_partners_onboarding_list",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_partner_ops",
+      "x_action_id": "list_partner_onboarding",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ops/dls/partners/{partner_id}/notifications",
+      "operationId": "ops_dls_partner_notifications_dispatch",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_partner_ops",
+      "x_action_id": "dispatch_partner_notify",
+      "service": "DSH"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ops/dls/sla/breaches",
+      "operationId": "ops_dls_sla_breaches_list",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_dispatch",
+      "x_action_id": "list_sla_breaches",
+      "service": "DSH"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/ops/dls/slots/{slot_id}",
+      "operationId": "ops_dls_slots_update",
+      "tags": [
+        "DASH-OPS"
+      ],
+      "x_rbac_role": "ops_darkstore",
+      "x_action_id": "update_slot",
+      "service": "DSH"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/quotes",
+      "operationId": "amn_quote_create",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/trips",
+      "operationId": "amn_trips_list",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/trips",
+      "operationId": "amn_trip_create",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/trips/{trip_id}",
+      "operationId": "amn_trip_get",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/cancel",
+      "operationId": "amn_trip_cancel",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/rating",
+      "operationId": "amn_trip_rate",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/sos",
+      "operationId": "amn_trip_sos",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers",
+      "operationId": "amn_trip_offer_create",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "operationId": "amn_trip_offer_accept",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/places/suggestions",
+      "operationId": "amn_places_autocomplete",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/driver/trips/{trip_id}",
+      "operationId": "amn_trip_get_assigned",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/accept",
+      "operationId": "amn_trip_accept",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/status",
+      "operationId": "amn_trip_update_status",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+      "operationId": "amn_trip_confirm_payment",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/sos",
+      "operationId": "amn_trip_sos_driver",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+      "operationId": "amn_trip_offer_respond",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/captain/offers",
+      "operationId": "amn_captain_offers_list",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/captain/offers/{offer_id}/accept",
+      "operationId": "amn_captain_offer_accept",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/captain/trips",
+      "operationId": "amn_captain_trips_list",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/captain/trips/{trip_id}/status",
+      "operationId": "amn_captain_trip_update_status",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/negotiations",
+      "operationId": "amn_negotiation_start",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/negotiations/{session_id}",
+      "operationId": "amn_negotiation_get",
+      "tags": [
+        "Passenger",
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/negotiations/{session_id}/propose",
+      "operationId": "amn_negotiation_propose_next",
+      "tags": [
+        "Passenger"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/amn/captain/negotiations/{session_id}/respond",
+      "operationId": "amn_captain_negotiation_respond",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/amn/captain/negotiations",
+      "operationId": "amn_captain_negotiations_list",
+      "tags": [
+        "Captain"
+      ],
+      "service": "AMN"
+    }
+  ],
+  "trace_table_rows": [
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_CHAT",
+      "action_id": "send_message",
+      "operation_id": "dls_partner_chat_send",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال واستعراض الرسائل",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_CHAT_HISTORY",
+      "action_id": "list_messages",
+      "operation_id": "dls_partner_chat_list",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "استعراض رسائل الشريك مع العملاء",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_CHAT_READ_ACK",
+      "action_id": "ack_read",
+      "operation_id": "dls_partner_chat_read_ack",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "تأشير الرسائل كمقروءة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_INVENTORY_ADJUST",
+      "action_id": "adjust_inventory",
+      "operation_id": "dls_partner_inventory_adjust",
+      "method": "POST",
+      "path": "/api/dls/partners/me/inventory/adjust",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "ضبط المخزون لعناصر محددة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_NOTIFICATIONS_DISPATCH",
+      "action_id": "dispatch_partner_notify",
+      "operation_id": "dls_partner_notifications_dispatch",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/notifications",
+      "rbac_role": "system",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال تذكيرات أو تنبيهات للشريك",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDERS_LIST",
+      "action_id": "list_orders",
+      "operation_id": "dls_partner_orders_list",
+      "method": "GET",
+      "path": "/api/dls/partner/orders",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة بالطلبات مع cursor/limit",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_ACTIONS",
+      "action_id": "accept_order",
+      "operation_id": "dls_partner_orders_accept",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/accept",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول/رفض/جاهزية/تسليم الطلب",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_DETAILS",
+      "action_id": "load_order",
+      "operation_id": "dls_partner_orders_get",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض تفاصيل الطلب",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_HANDOFF",
+      "action_id": "handoff_to_captain",
+      "operation_id": "dls_partner_orders_handoff",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/handoff",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "تسليم الطلب لكابتن المنصة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_NOTES",
+      "action_id": "list_notes",
+      "operation_id": "dls_partner_order_notes_list",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء واستعراض الملاحظات",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_NOTES_CREATE",
+      "action_id": "create_note",
+      "operation_id": "dls_partner_order_notes_create",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/notes",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إضافة ملاحظة داخل سجل الطلب",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_READY",
+      "action_id": "mark_ready",
+      "operation_id": "dls_partner_orders_ready",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/ready",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إقرار تجهيز الطلب للتسليم",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_REJECT",
+      "action_id": "reject_order",
+      "operation_id": "dls_partner_orders_reject",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/reject",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "رفض الطلب مع توثيق السبب",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ORDER_TIMELINE",
+      "action_id": "view_timeline",
+      "operation_id": "dls_partner_orders_timeline_get",
+      "method": "GET",
+      "path": "/api/dls/partner/orders/{order_id}/timeline",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض الأحداث للتدقيق",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_PICKUP_CLOSE",
+      "action_id": "submit_pickup_code",
+      "operation_id": "dls_partner_pickup_close",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إقفال الطلب باستخدام رمز",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_POLICIES",
+      "action_id": "load_partner_policies",
+      "operation_id": "dls_partner_policies_me_get",
+      "method": "GET",
+      "path": "/api/dls/partners/me/policies",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض/تحديث سياسات التوصيل",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_POLICIES_UPDATE",
+      "action_id": "update_partner_policies",
+      "operation_id": "dls_partner_policies_update",
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/policies",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "تحديث خيارات التوصيل والقنوات",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_PRO_HEATMAP",
+      "action_id": "load_heatmap",
+      "operation_id": "dls_partner_analytics_heatmap",
+      "method": "GET",
+      "path": "/api/dls/partners/me/analytics/heatmap",
+      "rbac_role": "partner",
+      "trace_link_ok": "FALSE",
+      "notes": "ميزة Pro: تحليل مناطق الزبائن والأوقات الذروة - يحتاج قرار منتج للمسار النهائي",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_RECEIPT_ISSUE",
+      "action_id": "issue_receipt",
+      "operation_id": "dls_partner_receipt_issue",
+      "method": "POST",
+      "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إصدار إيصال نهائي",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_SLOTS",
+      "action_id": "list_slots",
+      "operation_id": "dls_partner_slots_list",
+      "method": "GET",
+      "path": "/api/dls/partners/me/slots",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إدارة الفترات",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_SLOTS_DELETE",
+      "action_id": "delete_slot",
+      "operation_id": "dls_partner_slots_delete",
+      "method": "DELETE",
+      "path": "/api/dls/partners/me/slots/{slot_id}",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إزالة فترة غير مرغوبة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_SLOTS_UPSERT",
+      "action_id": "upsert_slot",
+      "operation_id": "dls_partner_slots_upsert",
+      "method": "POST",
+      "path": "/api/dls/partners/me/slots",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "إضافة أو تعديل فترة متاحة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ZONES",
+      "action_id": "load_partner_zones",
+      "operation_id": "dls_partner_zones_me_get",
+      "method": "GET",
+      "path": "/api/dls/partners/me/zones",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض/تحديث مناطق التغطية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "screen_id": "PARTNER_ZONES_UPDATE",
+      "action_id": "update_partner_zones",
+      "operation_id": "dls_partner_zones_update",
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/zones",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "تعديل الحدود الجغرافية للتغطية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_CANCEL_REASONS",
+      "action_id": "dls_cancel_reasons_list",
+      "operation_id": "dls_cancel_reasons_list",
+      "method": "GET",
+      "path": "/api/dls/cancel-reasons",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الأسباب المدعومة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_CHAT_READ_ACK",
+      "action_id": "dls_chat_read_ack",
+      "operation_id": "dls_chat_read_ack",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/read-ack",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تأشير الرسائل كمقروءة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_CHECKOUT",
+      "action_id": "dls_orders_create",
+      "operation_id": "dls_orders_create",
+      "method": "POST",
+      "path": "/api/dls/orders",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "يتطلب توافق مع flow الدفع عبر WLT",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_CHECKOUT_SLOT",
+      "action_id": "dls_orders_get",
+      "operation_id": "dls_orders_get",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تثبيت slot بعد الإنشاء",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDERS",
+      "action_id": "dls_orders_list",
+      "operation_id": "dls_orders_list",
+      "method": "GET",
+      "path": "/api/dls/orders",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض الطلبات مع pagination",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_CANCEL",
+      "action_id": "dls_orders_cancel",
+      "operation_id": "dls_orders_cancel",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/cancel",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "ضمن نافذة الإلغاء",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_CHAT",
+      "action_id": "dls_chat_list",
+      "operation_id": "dls_chat_list",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "دردشة مشفّرة مع أخفاء أرقام",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_CHAT_SEND",
+      "action_id": "dls_chat_send",
+      "operation_id": "dls_chat_send",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/messages",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال رسالة جديدة للطرف الآخر",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_DETAILS",
+      "action_id": "dls_orders_get",
+      "operation_id": "dls_orders_get",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض بيانات الطلب والتتبع",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_ETA",
+      "action_id": "dls_orders_eta_get",
+      "operation_id": "dls_orders_eta_get",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/eta",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قيمة ETA",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_FEEDBACK",
+      "action_id": "dls_feedback_create",
+      "operation_id": "dls_feedback_create",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/feedback",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تقييم المتجر/الكابتن",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_NOTES",
+      "action_id": "dls_order_notes_list",
+      "operation_id": "dls_order_notes_list",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء واستعراض الملاحظات",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_NOTES_CREATE",
+      "action_id": "dls_order_notes_create",
+      "operation_id": "dls_order_notes_create",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/notes",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إضافة ملاحظة جديدة داخل السجل",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_POD",
+      "action_id": "dls_pod_verify",
+      "operation_id": "dls_pod_verify",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/pod/verify",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "PoD لقناة المنصة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_RECEIPT",
+      "action_id": "dls_receipt_get",
+      "operation_id": "dls_receipt_get",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/receipt",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض الفاتورة النهائية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_TIMELINE",
+      "action_id": "dls_orders_timeline_get",
+      "operation_id": "dls_orders_timeline_get",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/timeline",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض الأحداث بالترتيب الزمني",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_TRACKING",
+      "action_id": "dls_tracking_get",
+      "operation_id": "dls_tracking_get",
+      "method": "GET",
+      "path": "/api/dls/orders/{order_id}/tracking",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تتبع الحالة والموقع",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_ORDER_UPDATE",
+      "action_id": "dls_orders_update",
+      "operation_id": "dls_orders_update",
+      "method": "PATCH",
+      "path": "/api/dls/orders/{order_id}",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تعديل الطلب ضمن نافذة التعديل",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_PARTNER_POLICIES",
+      "action_id": "dls_partner_policies_get",
+      "operation_id": "dls_partner_policies_get",
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}/policies",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قنوات التفعيل المتاحة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_PARTNER_ZONES",
+      "action_id": "dls_partner_zones_get",
+      "operation_id": "dls_partner_zones_get",
+      "method": "GET",
+      "path": "/api/dls/partners/{partner_id}/zones",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تغطية المتجر",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_PICKUP_CLOSE",
+      "action_id": "dls_pickup_close",
+      "operation_id": "dls_pickup_close",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/pickup/close",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "رمز 6 أرقام",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_QUOTES",
+      "action_id": "dls_quotes_create",
+      "operation_id": "dls_quotes_create",
+      "method": "POST",
+      "path": "/api/dls/quotes",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "احتساب التكلفة الأولية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_REORDER",
+      "action_id": "dls_orders_reorder",
+      "operation_id": "dls_orders_reorder",
+      "method": "POST",
+      "path": "/api/dls/orders/{order_id}/reorder",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء طلب جديد من سابق",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_DSH_SLOTS",
+      "action_id": "dls_slots_list",
+      "operation_id": "dls_slots_list",
+      "method": "GET",
+      "path": "/api/dls/slots",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الفترات المتاحة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-FLEET",
+      "screen_id": "DASH_FLEET_DSH_DELIVERIES",
+      "action_id": "list_live_orders",
+      "operation_id": "ops_dls_orders_list",
+      "method": "GET",
+      "path": "/api/ops/dls/orders",
+      "rbac_role": "ops_dispatch",
+      "trace_link_ok": "TRUE",
+      "notes": "يعتمد على قراءة قائمة الطلبات للمتابعة اللحظية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_AUDIT_LOGS",
+      "action_id": "list_audit_logs",
+      "operation_id": "ops_dls_audit_logs_list",
+      "method": "GET",
+      "path": "/api/ops/dls/audit/logs",
+      "rbac_role": "ops_audit",
+      "trace_link_ok": "TRUE",
+      "notes": "تحليل السجل مع البحث والفلترة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_DISPATCH_ASSIGN",
+      "action_id": "assign_captain",
+      "operation_id": "ops_dls_dispatch_assign",
+      "method": "POST",
+      "path": "/api/ops/dls/orders/{order_id}/dispatch/assign",
+      "rbac_role": "ops_dispatch",
+      "trace_link_ok": "TRUE",
+      "notes": "تعيين الكابتن أو الفريق المناسب",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_DISPUTES",
+      "action_id": "list_disputes",
+      "operation_id": "ops_dls_disputes_list",
+      "method": "GET",
+      "path": "/api/ops/dls/disputes",
+      "rbac_role": "ops_support",
+      "trace_link_ok": "TRUE",
+      "notes": "متابعة النزاعات المفتوحة وإسنادها",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_INBOUND_PIPELINE",
+      "action_id": "ingest_inbound",
+      "operation_id": "ops_dls_inbound_messages_webhook",
+      "method": "POST",
+      "path": "/api/ops/dls/inbound/messages",
+      "rbac_role": "system",
+      "trace_link_ok": "TRUE",
+      "notes": "تسوية الرسائل من القنوات التشغيلية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_LIVE_ORDERS",
+      "action_id": "dls_orders_list",
+      "operation_id": "dls_orders_list",
+      "method": "GET",
+      "path": "/api/dls/orders",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "مراقبة الطلبات النشطة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_ONBOARDING_QUEUE",
+      "action_id": "list_partner_onboarding",
+      "operation_id": "ops_dls_partners_onboarding_list",
+      "method": "GET",
+      "path": "/api/ops/dls/partners/onboarding",
+      "rbac_role": "ops_partner_ops",
+      "trace_link_ok": "TRUE",
+      "notes": "متابعة حالات التفعيل والتنبيهات",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_ORDER_DETAILS",
+      "action_id": "load_order",
+      "operation_id": "ops_dls_orders_get",
+      "method": "GET",
+      "path": "/api/ops/dls/orders/{order_id}",
+      "rbac_role": "ops_dispatch",
+      "trace_link_ok": "TRUE",
+      "notes": "استعراض حالة الطلب وتاريخ التعيين",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_PARTNER_NOTIF",
+      "action_id": "dispatch_partner_notify",
+      "operation_id": "dls_partner_notifications_dispatch",
+      "method": "POST",
+      "path": "/api/dls/partners/{partner_id}/notifications",
+      "rbac_role": "system",
+      "trace_link_ok": "TRUE",
+      "notes": "إدارة مهام التذكير والتصعيد",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_PARTNER_NOTIF_OPS",
+      "action_id": "dispatch_partner_notify",
+      "operation_id": "ops_dls_partner_notifications_dispatch",
+      "method": "POST",
+      "path": "/api/ops/dls/partners/{partner_id}/notifications",
+      "rbac_role": "ops_partner_ops",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال رسائل تشغيلية فورية",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_SLA_BREACHES",
+      "action_id": "list_sla_breaches",
+      "operation_id": "ops_dls_sla_breaches_list",
+      "method": "GET",
+      "path": "/api/ops/dls/sla/breaches",
+      "rbac_role": "ops_dispatch",
+      "trace_link_ok": "TRUE",
+      "notes": "رصد حالات تجاوز زمن الخدمة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_SLOT_OVERRIDE",
+      "action_id": "update_slot",
+      "operation_id": "ops_dls_slots_update",
+      "method": "PATCH",
+      "path": "/api/ops/dls/slots/{slot_id}",
+      "rbac_role": "ops_darkstore",
+      "trace_link_ok": "TRUE",
+      "notes": "تصحيح الفترات أو إيقافها مؤقتًا",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_WEBHOOK_INBOUND",
+      "action_id": "inbound_msg_webhook",
+      "operation_id": "dls_inbound_messages_webhook",
+      "method": "POST",
+      "path": "/api/dls/inbound/messages",
+      "rbac_role": "system",
+      "trace_link_ok": "TRUE",
+      "notes": "تحقق من صحة التوقيع والحد الزمني ≤300ث",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "screen_id": "DASH_OPS_DSH_WEBHOOK_STATUS",
+      "action_id": "inbound_status_webhook",
+      "operation_id": "dls_partner_inbound_status_webhook",
+      "method": "POST",
+      "path": "/api/dls/partner/inbound/status",
+      "rbac_role": "system",
+      "trace_link_ok": "TRUE",
+      "notes": "مراجعة تحديثات الحالة الواردة بموجب HMAC",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "DASH-PARTNER",
+      "screen_id": "DASH_PARTNER_DSH_ORDERS",
+      "action_id": "list_orders",
+      "operation_id": "dls_partner_orders_list",
+      "method": "GET",
+      "path": "/api/dls/partner/orders",
+      "rbac_role": "partner",
+      "trace_link_ok": "TRUE",
+      "notes": "محاذاة مع تطبيق الشريك",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "marketing",
+      "screen_id": "DASH_MARKETING_DSHPARTNERS",
+      "action_id": "list_pending",
+      "operation_id": "dls_partner_pending_list",
+      "method": "GET",
+      "path": "/api/dls/partners/pending",
+      "rbac_role": "field_agent",
+      "trace_link_ok": "TRUE",
+      "notes": "مراقبة أداء المتاجر النشطة والمنتظرة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_AVAILABILITY",
+      "action_id": "set_availability",
+      "operation_id": "dls_cap_availability_set",
+      "method": "POST",
+      "path": "/api/dls/captain/availability",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تحديد حالة الكابتن (متاح/غير متاح) ومناطق الخدمة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_EARNINGS",
+      "action_id": "load_earnings",
+      "operation_id": "dls_cap_earnings_get",
+      "method": "GET",
+      "path": "/api/dls/captain/earnings",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "ملخص أرباح الكابتن",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_LOCATION",
+      "action_id": "update_location",
+      "operation_id": "dls_cap_location_update",
+      "method": "POST",
+      "path": "/api/dls/captain/location",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تحديث موقع الكابتن بشكل دوري",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDERS_LIST",
+      "action_id": "list_orders",
+      "operation_id": "dls_cap_orders_list",
+      "method": "GET",
+      "path": "/api/dls/captain/orders",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الطلبات المتاحة والمسندة للكابتن",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_ACCEPT",
+      "action_id": "accept_order",
+      "operation_id": "dls_cap_orders_accept",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/accept",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول طلب توصيل متاح",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_REJECT",
+      "action_id": "reject_order",
+      "operation_id": "dls_cap_orders_reject",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/reject",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "رفض طلب توصيل معروض",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_ARRIVED_CUSTOMER",
+      "action_id": "arrived_customer",
+      "operation_id": "dls_cap_orders_arrived_customer",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تأكيد وصول الكابتن لموقع العميل",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_ARRIVED_STORE",
+      "action_id": "arrived_store",
+      "operation_id": "dls_cap_orders_arrived_store",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تأكيد وصول الكابتن للمتجر",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_PICKED_UP",
+      "action_id": "picked_up",
+      "operation_id": "dls_cap_orders_picked_up",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/picked-up",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تأكيد استلام الطلب من المتجر",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_DELIVERED",
+      "action_id": "delivered_pod",
+      "operation_id": "dls_cap_orders_delivered",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/delivered",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تأكيد تسليم الطلب مع إثبات التسليم (PoD)",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_CHAT_LIST",
+      "action_id": "list_messages",
+      "operation_id": "dls_cap_chat_list",
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "استعراض رسائل الدردشة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_CHAT_SEND",
+      "action_id": "send_message",
+      "operation_id": "dls_cap_chat_send",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال رسالة في الدردشة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_CHAT_READ_ACK",
+      "action_id": "ack_read",
+      "operation_id": "dls_cap_chat_read_ack",
+      "method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تأشير الرسائل كمقروءة",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_OFFERS_LIST",
+      "action_id": "list_offers",
+      "operation_id": "amn_captain_offers_list",
+      "method": "GET",
+      "path": "/api/amn/captain/offers",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة عروض الرحلات المتاحة للكابتن",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_OFFER_ACCEPT",
+      "action_id": "accept_offer",
+      "operation_id": "amn_captain_offers_accept",
+      "method": "POST",
+      "path": "/api/amn/captain/offers/{offer_id}/accept",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول عرض رحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIPS_LIST",
+      "action_id": "list_trips",
+      "operation_id": "amn_captain_trips_list",
+      "method": "GET",
+      "path": "/api/amn/captain/trips",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الرحلات المسندة للكابتن",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_GET",
+      "action_id": "get_trip",
+      "operation_id": "amn_captain_trip_get",
+      "method": "GET",
+      "path": "/api/amn/captain/trips/{trip_id}",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تفاصيل رحلة محددة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_UPDATE_STATUS",
+      "action_id": "update_status",
+      "operation_id": "amn_captain_trip_update_status",
+      "method": "POST",
+      "path": "/api/amn/captain/trips/{trip_id}/status",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تحديث حالة الرحلة (في الطريق، وصل، إلخ)",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_ASSIGNED_GET",
+      "action_id": "get_assigned_trip",
+      "operation_id": "amn_trip_get_assigned",
+      "method": "GET",
+      "path": "/api/amn/driver/trips/{trip_id}",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تفاصيل رحلة مسندة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_ACCEPT",
+      "action_id": "accept_trip",
+      "operation_id": "amn_trip_accept",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/accept",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول رحلة مسندة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_STATUS_UPDATE",
+      "action_id": "update_status",
+      "operation_id": "amn_trip_update_status",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/status",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تحديث حالة الرحلة (السائق)",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_PAYMENT_CONFIRM",
+      "action_id": "confirm_payment",
+      "operation_id": "amn_trip_confirm_payment",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "تأكيد طريقة الدفع",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_TRIP_SOS",
+      "action_id": "sos_trip",
+      "operation_id": "amn_trip_sos_driver",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/sos",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال إشارة استغاثة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_AMN_OFFER_RESPOND",
+      "action_id": "respond_offer",
+      "operation_id": "amn_trip_offer_respond",
+      "method": "POST",
+      "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "الرد على عرض رحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_DETAILS",
+      "action_id": "get_order",
+      "operation_id": "dls_cap_orders_get",
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض تفاصيل الطلب للكابتن",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "screen_id": "CAPTAIN_DSH_ORDER_TIMELINE",
+      "action_id": "view_timeline",
+      "operation_id": "dls_cap_orders_timeline_get",
+      "method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/timeline",
+      "rbac_role": "captain",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض الأحداث بالترتيب الزمني للطلب",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-FIELD",
+      "screen_id": "FIELD_PARTNER_INTAKE_START",
+      "action_id": "start_intake",
+      "operation_id": "dls_partner_intake_start",
+      "method": "POST",
+      "path": "/api/dls/partners/intake",
+      "rbac_role": "field_agent",
+      "trace_link_ok": "TRUE",
+      "notes": "بدء عملية إضافة شريك جديد",
+      "service": "DSH"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_QUOTE",
+      "action_id": "create_quote",
+      "operation_id": "amn_quote_create",
+      "method": "POST",
+      "path": "/api/amn/quotes",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء عرض سعر للرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIPS",
+      "action_id": "list_trips",
+      "operation_id": "amn_trips_list",
+      "method": "GET",
+      "path": "/api/amn/trips",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الرحلات للمسافر",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_CREATE",
+      "action_id": "create_trip",
+      "operation_id": "amn_trip_create",
+      "method": "POST",
+      "path": "/api/amn/trips",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء رحلة جديدة من عرض مقبول",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_DETAILS",
+      "action_id": "get_trip",
+      "operation_id": "amn_trip_get",
+      "method": "GET",
+      "path": "/api/amn/trips/{trip_id}",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض تفاصيل الرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_CANCEL",
+      "action_id": "cancel_trip",
+      "operation_id": "amn_trip_cancel",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/cancel",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إلغاء الرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_RATE",
+      "action_id": "rate_trip",
+      "operation_id": "amn_trip_rate",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/rating",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تقييم الرحلة المكتملة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_SOS",
+      "action_id": "trigger_sos",
+      "operation_id": "amn_trip_sos",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/sos",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال إشارة استغاثة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_OFFER_CREATE",
+      "action_id": "create_offer",
+      "operation_id": "amn_trip_offer_create",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء عرض مضاد للأسعار",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_OFFER_ACCEPT",
+      "action_id": "accept_offer",
+      "operation_id": "amn_trip_offer_accept",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول عرض رحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_PLACES",
+      "action_id": "autocomplete_places",
+      "operation_id": "amn_places_autocomplete",
+      "method": "GET",
+      "path": "/api/amn/places/suggestions",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "الاقتراح التلقائي للأماكن",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_NEGOTIATION",
+      "action_id": "start_negotiation",
+      "operation_id": "amn_negotiation_start",
+      "method": "POST",
+      "path": "/api/amn/negotiations",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "بدء عملية التفاوض على الأسعار",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_QUOTE",
+      "action_id": "create_quote",
+      "operation_id": "amn_quote_create",
+      "method": "POST",
+      "path": "/api/amn/quotes",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء عرض سعر للرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIPS",
+      "action_id": "list_trips",
+      "operation_id": "amn_trips_list",
+      "method": "GET",
+      "path": "/api/amn/trips",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الرحلات للمسافر",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_CREATE",
+      "action_id": "create_trip",
+      "operation_id": "amn_trip_create",
+      "method": "POST",
+      "path": "/api/amn/trips",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء رحلة جديدة من عرض مقبول",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_DETAILS",
+      "action_id": "get_trip",
+      "operation_id": "amn_trip_get",
+      "method": "GET",
+      "path": "/api/amn/trips/{trip_id}",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض تفاصيل الرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_CANCEL",
+      "action_id": "cancel_trip",
+      "operation_id": "amn_trip_cancel",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/cancel",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إلغاء الرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_RATE",
+      "action_id": "rate_trip",
+      "operation_id": "amn_trip_rate",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/rating",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تقييم الرحلة المكتملة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_SOS",
+      "action_id": "trigger_sos",
+      "operation_id": "amn_trip_sos",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/sos",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال إشارة استغاثة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_OFFER_CREATE",
+      "action_id": "create_offer",
+      "operation_id": "amn_trip_offer_create",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء عرض مضاد للأسعار",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_OFFER_ACCEPT",
+      "action_id": "accept_offer",
+      "operation_id": "amn_trip_offer_accept",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول عرض رحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_PLACES",
+      "action_id": "autocomplete_places",
+      "operation_id": "amn_places_autocomplete",
+      "method": "GET",
+      "path": "/api/amn/places/suggestions",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "الاقتراح التلقائي للأماكن",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_NEGOTIATION",
+      "action_id": "start_negotiation",
+      "operation_id": "amn_negotiation_start",
+      "method": "POST",
+      "path": "/api/amn/negotiations",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "بدء عملية التفاوض على الأسعار",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_QUOTE",
+      "action_id": "create_quote",
+      "operation_id": "amn_quote_create",
+      "method": "POST",
+      "path": "/api/amn/quotes",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء عرض سعر للرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIPS",
+      "action_id": "list_trips",
+      "operation_id": "amn_trips_list",
+      "method": "GET",
+      "path": "/api/amn/trips",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قائمة الرحلات للمسافر",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_CREATE",
+      "action_id": "create_trip",
+      "operation_id": "amn_trip_create",
+      "method": "POST",
+      "path": "/api/amn/trips",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء رحلة جديدة من عرض مقبول",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_DETAILS",
+      "action_id": "get_trip",
+      "operation_id": "amn_trip_get",
+      "method": "GET",
+      "path": "/api/amn/trips/{trip_id}",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "عرض تفاصيل الرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_CANCEL",
+      "action_id": "cancel_trip",
+      "operation_id": "amn_trip_cancel",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/cancel",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إلغاء الرحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_RATE",
+      "action_id": "rate_trip",
+      "operation_id": "amn_trip_rate",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/rating",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "تقييم الرحلة المكتملة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_SOS",
+      "action_id": "trigger_sos",
+      "operation_id": "amn_trip_sos",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/sos",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إرسال إشارة استغاثة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_OFFER_CREATE",
+      "action_id": "create_offer",
+      "operation_id": "amn_trip_offer_create",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "إنشاء عرض مضاد للأسعار",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_TRIP_OFFER_ACCEPT",
+      "action_id": "accept_offer",
+      "operation_id": "amn_trip_offer_accept",
+      "method": "POST",
+      "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "قبول عرض رحلة",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_PLACES",
+      "action_id": "autocomplete_places",
+      "operation_id": "amn_places_autocomplete",
+      "method": "GET",
+      "path": "/api/amn/places/suggestions",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "الاقتراح التلقائي للأماكن",
+      "service": "AMN"
+    },
+    {
+      "surface_id": "APP-USER",
+      "screen_id": "APP_USER_AMN_NEGOTIATION",
+      "action_id": "start_negotiation",
+      "operation_id": "amn_negotiation_start",
+      "method": "POST",
+      "path": "/api/amn/negotiations",
+      "rbac_role": "user",
+      "trace_link_ok": "TRUE",
+      "notes": "بدء عملية التفاوض على الأسعار",
+      "service": "AMN"
+    }
+  ],
+  "traceability_endpoints": [
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.home_status",
+      "endpoints": [
+        "POST /api/dls/captain/availability",
+        "GET /api/amn/captain/trips"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.jobs_offers_list",
+      "endpoints": [
+        "GET /api/dls/captain/orders",
+        "GET /api/amn/captain/offers"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_offer_dsh",
+      "endpoints": [
+        "GET /api/dls/captain/orders",
+        "POST /api/dls/captain/orders/{order_id}/accept",
+        "POST /api/dls/captain/orders/{order_id}/reject"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_detail_dsh",
+      "endpoints": [
+        "PATCH /api/dls/captain/orders/{order_id}/status",
+        "POST /api/dls/captain/location",
+        "POST /api/dls/captain/orders/{order_id}/arrived-customer",
+        "POST /api/dls/captain/orders/{order_id}/arrived-store",
+        "POST /api/dls/captain/orders/{order_id}/picked-up",
+        "POST /api/dls/captain/orders/{order_id}/delivered"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_offer_amn",
+      "endpoints": [
+        "GET /api/amn/captain/offers",
+        "POST /api/amn/captain/offers/{offer_id}/accept"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_detail_amn",
+      "endpoints": [
+        "POST /api/amn/captain/trips/{trip_id}/status",
+        "POST /api/amn/driver/trips/{trip_id}/status",
+        "POST /api/amn/driver/trips/{trip_id}/payment-confirm",
+        "POST /api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_pod_code",
+      "endpoints": [
+        "POST /api/dls/captain/orders/{order_id}/delivered"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_pod_photo",
+      "endpoints": [
+        "POST /api/dls/captain/orders/{order_id}/delivered"
+      ]
+    },
+    {
+      "entity_code": "APP-CAPTAIN",
+      "screen_id": "screen.job_sos_panel",
+      "endpoints": [
+        "POST /api/amn/driver/trips/{trip_id}/sos"
+      ]
+    }
+  ],
+  "frontend_routes": [
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/quotes",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/tracking",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/timeline",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/eta",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/cancel",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/receipt",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/feedback",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/messages",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/messages",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/read-ack",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/pod/verify",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/pickup/close",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/notes",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/reorder",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/slots",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/cancel-reasons",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/partners/${id}/policies",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/partners/${id}/zones",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/categories",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/categories/${code}",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/partners",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/partners/${id}",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/products",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/products/${id}",
+      "service": "DSH",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/quotes",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/tracking",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/rating",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/sos",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/rides",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/places/suggestions",
+      "service": "AMN",
+      "surface": "APP-USER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/partner",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/accept",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/reject",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/prepare",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/ready",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/dispatch",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/cancel",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/messages",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/messages",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/products/partner",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/products",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/products/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/products/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/categories",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/inventory",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/inventory/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/zones",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/zones/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/policies",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/policies/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/slots",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/slots/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/analytics",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/settlements",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/settlements/${id}",
+      "service": "DSH",
+      "surface": "APP-PARTNER"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/captain",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/accept",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/reject",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/pickup",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/deliver",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/tracking",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/messages",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/chat/messages",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/pod/verify",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${id}/eta",
+      "service": "DSH",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/captain",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/accept",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/reject",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/start",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/complete",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/tracking",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/trips/${id}/sos",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\src\\constants\\api.ts",
+      "method": "UNKNOWN",
+      "path": "/amn/quotes",
+      "service": "AMN",
+      "surface": "APP-CAPTAIN"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders",
+      "service": "DSH",
+      "surface": "WEB-WEBAPP"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders/${orderId}",
+      "service": "DSH",
+      "surface": "WEB-WEBAPP"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/orders",
+      "service": "DSH",
+      "surface": "WEB-WEBAPP"
+    },
+    {
+      "file": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\web\\webapp\\src\\services\\dshService.ts",
+      "method": "UNKNOWN",
+      "path": "/dls/quotes",
+      "service": "DSH",
+      "surface": "WEB-WEBAPP"
+    }
+  ],
+  "summary": {
+    "openapi_count": 116,
+    "trace_table_count": 124,
+    "traceability_count": 22,
+    "frontend_count": 86
+  }
+}

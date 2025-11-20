@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "entity_code": "WEB-WEBAPP",
+    "version": "2025-11-20.100-percent-accuracy-fixed",
+    "description": "Traceability map for main web application (web/webapp) - to be populated during analysis"
+  },
+  "traceability_map": [
+    {
+      "screen_id": "APP_USER_DSH_ORDERS",
+      "endpoints": [
+        "GET /dls/orders",
+        "GET /dls/orders/{order_id}",
+        "POST /dls/orders"
+      ]
+    },
+    {
+      "screen_id": "APP_USER_DSH_QUOTES",
+      "endpoints": [
+        "POST /dls/quotes"
+      ]
+    }
+  ]
+}

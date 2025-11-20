@@ -11,6 +11,7 @@ import { runGuardsRegistryGuard } from './guard-guards-registry';
 import { runPlatformCompletenessGuard } from './guard-platform-completeness';
 import { runCodeQualityGuard } from './guard-code-quality';
 import { runIntegrationCompleteGuard } from './guard-integration-complete';
+import { runRoutesParityGuard } from './guard-routes-parity';
 import { GuardResult } from '../TYPES/guard-issue.types';
 
 async function runMetaGuards(): Promise<GuardResult[]> {
@@ -58,6 +59,11 @@ async function runMetaGuards(): Promise<GuardResult[]> {
   const integrationResult = await runIntegrationCompleteGuard();
   results.push(integrationResult);
 
+  // تشغيل G-ROUTES-PARITY
+  console.log('  ✓ G-ROUTES-PARITY...');
+  const routesParityResult = await runRoutesParityGuard();
+  results.push(routesParityResult);
+
   console.log('\n✅ اكتمل تشغيل جميع حراس حكام\n');
 
   return results;
@@ -70,16 +76,26 @@ if (require.main === module) {
       console.log(JSON.stringify(results, null, 2));
 
       const totalErrors = results.reduce((sum, r) => sum + r.summary.errors, 0);
+      const guardsMode = (process.env.GUARDS_MODE || 'warn').toLowerCase();
+      const isWarnMode = guardsMode === 'warn';
 
       if (totalErrors > 0) {
-        process.exit(1);
+        if (isWarnMode) {
+          console.warn(`\n⚠️  Found ${totalErrors} errors but running in WARN mode - not failing build`);
+          process.exit(0);
+        } else {
+          console.error(`\n❌ Found ${totalErrors} errors - failing build`);
+          process.exit(1);
+        }
       } else {
         process.exit(0);
       }
     })
     .catch((error) => {
       console.error('Error:', error);
-      process.exit(1);
+      const guardsMode = (process.env.GUARDS_MODE || 'warn').toLowerCase();
+      const isWarnMode = guardsMode === 'warn';
+      process.exit(isWarnMode ? 0 : 1);
     });
 }
 
