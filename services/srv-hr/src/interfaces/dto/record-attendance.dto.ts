@@ -7,27 +7,21 @@ export class RecordAttendanceDto {
   @IsString()
   employee_id!: string;
 
-  @ApiProperty({ description: 'Attendance date' })
+  @ApiProperty({ description: 'Attendance date', format: 'date' })
   @IsDateString()
   date!: string;
 
-  @ApiProperty({ description: 'Check-in time (HH:mm)', required: false })
-  @IsOptional()
-  @IsString()
-  check_in?: string;
+  @ApiProperty({ description: 'Check-in time', format: 'date-time', required: true })
+  @IsDateString()
+  check_in!: string;
 
-  @ApiProperty({ description: 'Check-out time (HH:mm)', required: false })
+  @ApiProperty({ description: 'Check-out time', format: 'date-time', required: false })
   @IsOptional()
-  @IsString()
+  @IsDateString()
   check_out?: string;
 
-  @ApiProperty({ description: 'Attendance source', enum: AttendanceSource, required: false })
+  @ApiProperty({ description: 'Attendance source', enum: AttendanceSource, enumName: 'AttendanceSource', required: false })
   @IsOptional()
   @IsEnum(AttendanceSource)
   source?: AttendanceSource;
-
-  @ApiProperty({ description: 'Notes', required: false })
-  @IsOptional()
-  @IsString()
-  notes?: string;
 }

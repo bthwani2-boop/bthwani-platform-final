@@ -104,7 +104,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{trip_id}:
+  /api/amn/trips/{id}:
     get:
       operationId: amn_trip_get
       summary: Get trip details
@@ -114,7 +114,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
       responses:
         '200':
           description: Trip details
@@ -129,7 +135,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{trip_id}/cancel:
+  /api/amn/trips/{id}/cancel:
     post:
       operationId: amn_trip_cancel
       summary: Cancel trip (passenger)
@@ -139,7 +145,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         content:
@@ -168,7 +180,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{trip_id}/rating:
+  /api/amn/trips/{id}/rating:
     post:
       operationId: amn_trip_rate
       summary: Rate completed trip
@@ -178,7 +190,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -204,7 +222,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{trip_id}/sos:
+  /api/amn/trips/{id}/sos:
     post:
       operationId: amn_trip_sos
       summary: Create SOS event (passenger)
@@ -214,7 +232,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -238,7 +262,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{trip_id}/offers:
+  /api/amn/trips/{id}/offers:
     post:
       operationId: amn_trip_offer_create
       summary: Create counter offer (passenger)
@@ -248,7 +272,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -274,7 +304,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{trip_id}/offers/{offer_id}/accept:
+  /api/amn/trips/{id}/offers/{offer_id}/accept:
     post:
       operationId: amn_trip_offer_accept
       summary: Accept captain's offer (passenger)
@@ -284,7 +314,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/OfferId'
         - $ref: '#/components/parameters/Idempotency-Key'
       responses:
@@ -309,7 +345,7 @@ paths:
     get:
       operationId: amn_places_autocomplete
       summary: Autocomplete places
-      description: Get place suggestions for pickup/dropoff locations
+      description: Get place suggestions for pickup/dropoff locations. Currently returns empty results - integration with external maps service (Google Maps, Mapbox, etc.) pending.
       tags:
         - Passenger
       security:
@@ -320,7 +356,8 @@ paths:
           required: true
           schema:
             type: string
-          description: Search query
+            minLength: 1
+          description: Search query (minimum 1 character)
         - name: city_code
           in: query
           schema:
@@ -330,7 +367,7 @@ paths:
         - $ref: '#/components/parameters/Limit'
       responses:
         '200':
-          description: List of place suggestions
+          description: List of place suggestions (currently empty - integration pending)
           content:
             application/json:
               schema:
@@ -342,7 +379,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{trip_id}:
+  /api/amn/driver/trips/{id}:
     get:
       operationId: amn_trip_get_assigned
       summary: Get assigned trip details (captain)
@@ -352,7 +389,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
       responses:
         '200':
           description: Trip details
@@ -367,7 +410,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{trip_id}/accept:
+  /api/amn/driver/trips/{id}/accept:
     post:
       operationId: amn_trip_accept
       summary: Accept assigned trip (captain)
@@ -377,7 +420,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         content:
@@ -405,7 +454,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{trip_id}/status:
+  /api/amn/driver/trips/{id}/status:
     post:
       operationId: amn_trip_update_status
       summary: Update trip status (captain)
@@ -415,7 +464,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -441,7 +496,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{trip_id}/payment-confirm:
+  /api/amn/driver/trips/{id}/payment-confirm:
     post:
       operationId: amn_trip_confirm_payment
       summary: Confirm payment (captain)
@@ -451,7 +506,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -477,7 +538,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{trip_id}/sos:
+  /api/amn/driver/trips/{id}/sos:
     post:
       operationId: amn_trip_sos_driver
       summary: Create SOS event (captain)
@@ -487,7 +548,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -511,17 +578,23 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond:
+  /api/amn/driver/trips/{id}/offers/{offer_id}/respond:
     post:
       operationId: amn_trip_offer_respond
       summary: Respond to passenger offer (captain)
-      description: Accept, reject, or counter passenger's offer
+      description: Accept, reject, or counter passenger's offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/OfferId'
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
@@ -532,11 +605,13 @@ paths:
               $ref: '#/components/schemas/RespondOfferRequest'
       responses:
         '200':
-          description: Offer response processed successfully
+          description: Offer response processed successfully. Returns OfferResponse when action is 'counter', TripResponse when action is 'accept' or 'reject'.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OfferResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/OfferResponse'
+                  - $ref: '#/components/schemas/TripResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -581,7 +656,7 @@ paths:
     post:
       operationId: amn_captain_offer_accept
       summary: Accept offer (captain)
-      description: Accept a trip offer
+      description: Accept, reject, or counter a trip offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
       tags:
         - Captain
       security:
@@ -597,11 +672,13 @@ paths:
               $ref: '#/components/schemas/RespondOfferRequest'
       responses:
         '200':
-          description: Offer accepted successfully
+          description: Offer response processed successfully. Returns OfferResponse when action is 'counter', TripResponse when action is 'accept' or 'reject'.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TripResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/OfferResponse'
+                  - $ref: '#/components/schemas/TripResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -650,7 +727,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/captain/trips/{trip_id}/status:
+  /api/amn/captain/trips/{id}/status:
     post:
       operationId: amn_captain_trip_update_status
       summary: Update trip status (captain)
@@ -660,7 +737,13 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/TripId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -721,7 +804,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/negotiations/{session_id}:
+  /api/amn/negotiations/{id}:
     get:
       operationId: amn_negotiation_get
       summary: Get negotiation session
@@ -732,7 +815,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - name: session_id
+        - name: id
           in: path
           required: true
           schema:
@@ -753,7 +836,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/negotiations/{session_id}/propose:
+  /api/amn/negotiations/{id}/propose:
     post:
       operationId: amn_negotiation_propose_next
       summary: Propose next round (passenger)
@@ -763,7 +846,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - name: session_id
+        - name: id
           in: path
           required: true
           schema:
@@ -792,7 +875,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/captain/negotiations/{session_id}/respond:
+  /api/amn/captain/negotiations/{id}/respond:
     post:
       operationId: amn_captain_negotiation_respond
       summary: Respond to negotiation (captain)
@@ -802,7 +885,7 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - name: session_id
+        - name: id
           in: path
           required: true
           schema:
@@ -926,18 +1009,26 @@ components:
       type: object
       required:
         - lat
-        - lon
+        - lng
       properties:
         lat:
           type: number
           format: double
           minimum: -90
           maximum: 90
-        lon:
+          description: Latitude
+        lng:
           type: number
           format: double
           minimum: -180
           maximum: 180
+          description: Longitude
+        city:
+          type: string
+          description: City code (e.g., SANA)
+        region:
+          type: string
+          description: Region code
 
     MoneyValue:
       type: object
@@ -963,26 +1054,8 @@ components:
         - dropoff_location
       properties:
         pickup_location:
-          type: object
-          required:
-            - city
-            - coordinates
-          properties:
-            city:
-              type: string
-              example: SANA
-            coordinates:
               $ref: '#/components/schemas/AmnGeoPoint'
         dropoff_location:
-          type: object
-          required:
-            - city
-            - coordinates
-          properties:
-            city:
-              type: string
-              example: SANA
-            coordinates:
               $ref: '#/components/schemas/AmnGeoPoint'
         preferences:
           type: object
@@ -1150,22 +1223,43 @@ components:
 
     OfferResponse:
       type: object
+      required:
+        - id
+        - trip_id
+        - offer_type
+        - status
+        - created_at
       properties:
         id:
           type: string
           format: uuid
+          description: Unique offer identifier
         trip_id:
           type: string
           format: uuid
+          description: Associated trip ID
+        captain_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: Captain ID (null for passenger counter offers)
         offer_type:
           type: string
           enum:
             - passenger_counter
             - captain_counter
+          description: Type of offer (passenger or captain counter)
         offered_by:
           type: string
+          description: ID of the user who created this offer
         pricing:
           type: object
+          description: Pricing details with total and base_fare (MoneyValue)
+          properties:
+            total:
+              $ref: '#/components/schemas/MoneyValue'
+            base_fare:
+              $ref: '#/components/schemas/MoneyValue'
         status:
           type: string
           enum:
@@ -1174,14 +1268,20 @@ components:
             - rejected
             - countered
             - expired
+          description: Current offer status. 'countered' indicates a counter offer was created in response.
         notes:
           type: string
+          nullable: true
+          description: Optional notes from the offer creator
         created_at:
           type: string
           format: date-time
+          description: When the offer was created
         expires_at:
           type: string
           format: date-time
+          nullable: true
+          description: When the offer expires (if applicable)
 
     UpdateTripStatusRequest:
       type: object
@@ -1198,8 +1298,16 @@ components:
         location:
           type: object
           properties:
-            coordinates:
-              $ref: '#/components/schemas/AmnGeoPoint'
+            lat:
+              type: number
+              format: double
+              minimum: -90
+              maximum: 90
+            lng:
+              type: number
+              format: double
+              minimum: -180
+              maximum: 180
 
     ConfirmPaymentRequest:
       type: object
@@ -1224,10 +1332,19 @@ components:
         location:
           type: object
           required:
-            - coordinates
+            - lat
+            - lng
           properties:
-            coordinates:
-              $ref: '#/components/schemas/AmnGeoPoint'
+            lat:
+              type: number
+              format: double
+              minimum: -90
+              maximum: 90
+            lng:
+              type: number
+              format: double
+              minimum: -180
+              maximum: 180
             address:
               type: string
         description:
@@ -1291,6 +1408,7 @@ components:
       type: object
       required:
         - action
+      description: Request to respond to an offer. Use 'counter' action to create a counter offer with pricing.
       properties:
         action:
           type: string
@@ -1298,18 +1416,29 @@ components:
             - accept
             - reject
             - counter
+          description: Action to take on the offer. 'counter' requires counter_pricing to be provided.
         counter_pricing:
           type: object
+          required:
+            - total
+            - base_fare
+          description: Counter pricing (required when action is 'counter')
           properties:
             total:
               $ref: '#/components/schemas/MoneyValue'
+              description: Total fare for the counter offer
             base_fare:
               $ref: '#/components/schemas/MoneyValue'
+              description: Base fare for the counter offer
         notes:
           type: string
+          nullable: true
+          description: Optional notes for the response
 
     PlacesAutocompleteResponse:
       type: object
+      required:
+        - suggestions
       properties:
         suggestions:
           type: array
@@ -1326,6 +1455,8 @@ components:
                 type: string
         nextCursor:
           type: string
+          nullable: true
+          description: Pagination cursor for next page. Omitted when there are no more results.
 
     StartNegotiationRequest:
       type: object
@@ -1443,6 +1574,41 @@ components:
           type: string
         traceId:
           type: string
+
+    Problem:
+      type: object
+      description: RFC7807-compliant error envelope with service catalog codes.
+      required:
+        - type
+        - title
+        - status
+        - code
+        - traceId
+      properties:
+        type:
+          type: string
+          format: uri
+          description: Machine-readable problem type URI.
+        title:
+          type: string
+          description: Human-readable summary of the error condition.
+        status:
+          type: integer
+          description: HTTP status code applied to the response.
+        code:
+          type: string
+          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
+          pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
+        detail:
+          type: string
+          description: Additional context; must not contain raw PII.
+        traceId:
+          type: string
+          description: Correlation identifier to link logs and traces.
+        instance:
+          type: string
+          format: uri
+          description: Optional URI reference to a support ticket or incident.
 
   responses:
     BadRequest:

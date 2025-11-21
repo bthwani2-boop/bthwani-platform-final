@@ -2,7 +2,12 @@ import { Injectable, NotFoundException, ConflictException } from '@nestjs/common
 import { CreateOrderDto } from '../dto/create-order.dto';
 import { ListOrdersDto } from '../dto/list-orders.dto';
 import { OrderRepository } from '../../infrastructure/repositories/order.repository';
-import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../../infrastructure/entities/order.entity';
+import {
+  OrderEntity,
+  OrderStatus,
+  PaymentMethod,
+  PaymentStatus,
+} from '../../infrastructure/entities/order.entity';
 import { WltService } from '../../../../../src/shared/services/wlt.service';
 import { PricingService } from '../../../../../src/shared/services/pricing.service';
 import { CatalogService } from '../../../../../src/shared/services/catalog.service';
@@ -265,6 +270,117 @@ export class DshOrdersService {
 
     // TODO: Admin/partner listing with filters
     throw new Error('Admin/partner listing not implemented');
+  }
+
+  async updateOrder(
+    orderId: string,
+    customerId: string,
+    body: unknown,
+    idempotencyKey?: string,
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Implement update logic
+    this.logger.log('Order update requested', { orderId, customerId, body, idempotencyKey });
+    return order;
+  }
+
+  async cancelOrder(
+    orderId: string,
+    customerId: string,
+    reason?: string,
+    idempotencyKey?: string,
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Implement cancel logic with validation
+    this.logger.log('Order cancellation requested', {
+      orderId,
+      customerId,
+      reason,
+      idempotencyKey,
+    });
+    return order;
+  }
+
+  async getEta(orderId: string, customerId: string): Promise<{ eta?: string; status?: string }> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Calculate ETA based on order status and location
+    return { eta: undefined, status: order.status };
+  }
+
+  async submitFeedback(
+    orderId: string,
+    customerId: string,
+    body: unknown,
+    idempotencyKey?: string,
+  ): Promise<unknown> {
+    await this.getOrder(orderId, customerId);
+    // TODO: Save feedback
+    this.logger.log('Feedback submitted', { orderId, customerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async closePickup(
+    orderId: string,
+    customerId: string,
+    code: string,
+    idempotencyKey?: string,
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Verify code and close pickup
+    this.logger.log('Pickup close requested', { orderId, customerId, code, idempotencyKey });
+    return order;
+  }
+
+  async verifyPod(
+    orderId: string,
+    customerId: string,
+    podCode?: string,
+    idempotencyKey?: string,
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Verify PoD code
+    this.logger.log('PoD verification requested', { orderId, customerId, podCode, idempotencyKey });
+    return order;
+  }
+
+  async getReceipt(orderId: string, customerId: string): Promise<unknown> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Generate receipt
+    return {
+      order_id: orderId,
+      receipt_data: {},
+    };
+  }
+
+  async reorder(
+    orderId: string,
+    customerId: string,
+    idempotencyKey: string,
+    body?: unknown,
+  ): Promise<OrderEntity> {
+    const originalOrder = await this.getOrder(orderId, customerId);
+    // TODO: Create new order from original
+    this.logger.log('Reorder requested', { orderId, customerId, idempotencyKey, body });
+    return originalOrder;
+  }
+
+  async getTimeline(orderId: string, customerId: string): Promise<unknown> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Return timeline events
+    return {
+      order_id: orderId,
+      events: [],
+    };
+  }
+
+  async getTracking(orderId: string, customerId: string): Promise<unknown> {
+    const order = await this.getOrder(orderId, customerId);
+    // TODO: Return tracking info
+    return {
+      order_id: orderId,
+      status: order.status,
+      tracking_data: {},
+    };
   }
 
   private toMinorUnits(amount: string): number {

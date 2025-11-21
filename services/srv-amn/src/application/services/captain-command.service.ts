@@ -24,14 +24,17 @@ export class CaptainCommandService {
   async acceptOffer(
     captainId: string,
     offerId: string,
-    respondDto: CaptainRespondOfferDto,
-  ): Promise<TripEntity> {
+    respondDto: CaptainRespondOfferDto & { idempotency_key?: string },
+  ): Promise<TripEntity | AmnOfferEntity> {
     // Check idempotency
-    const existing = await this.offerRepository.findByIdempotencyKey(respondDto.idempotency_key);
+    const idempotencyKey = respondDto.idempotency_key || (respondDto as { idempotency_key?: string }).idempotency_key;
+    if (idempotencyKey) {
+      const existing = await this.offerRepository.findByIdempotencyKey(idempotencyKey);
     if (existing && existing.status === OfferStatus.ACCEPTED) {
       const trip = await this.tripRepository.findOne(existing.trip_id);
       if (trip) {
         return trip;
+        }
       }
     }
 
@@ -47,8 +50,14 @@ export class CaptainCommandService {
       });
     }
 
-    // Verify captain owns the offer and it's pending
-    if (offer.captain_id !== captainId) {
+    // Verify offer ownership based on offer type
+    const offerType = (offer.metadata?.offer_type as string) || 'unknown';
+    const isPassengerOffer = offerType === 'passenger_counter';
+    const isCaptainOffer = offerType === 'captain_counter';
+    
+    // For passenger offers, captain can respond (no ownership check needed)
+    // For captain offers, must verify captain owns the offer
+    if (isCaptainOffer && offer.captain_id !== captainId) {
       throw new BadRequestException({
         type: 'https://errors.bthwani.com/amn/offer_not_owned',
         title: 'Offer Not Owned',
@@ -68,7 +77,10 @@ export class CaptainCommandService {
       });
     }
 
-    if (respondDto.response === 'accept') {
+    // Support both 'action' (new) and 'response' (legacy) fields
+    const action = respondDto.action || (respondDto as { response?: string }).response;
+    
+    if (action === 'accept') {
       // Get trip
       const trip = await this.tripRepository.findOne(offer.trip_id);
       if (!trip) {
@@ -94,7 +106,9 @@ export class CaptainCommandService {
 
       // Update offer
       offer.status = OfferStatus.ACCEPTED;
-      offer.idempotency_key = respondDto.idempotency_key;
+      if (idempotencyKey) {
+        offer.idempotency_key = idempotencyKey;
+      }
       await this.offerRepository.update(offer);
 
       // Update trip (use ACCEPTED instead of ASSIGNED to match unified enum)
@@ -124,10 +138,12 @@ export class CaptainCommandService {
       });
 
       return trip;
-    } else {
+    } else if (action === 'reject') {
       // Reject offer
       offer.status = OfferStatus.REJECTED;
-      offer.idempotency_key = respondDto.idempotency_key;
+      if (idempotencyKey) {
+        offer.idempotency_key = idempotencyKey;
+      }
       await this.offerRepository.update(offer);
 
       this.logger.log('Offer rejected', {
@@ -145,6 +161,83 @@ export class CaptainCommandService {
         });
       }
       return trip;
+    } else if (action === 'counter') {
+      // Validate counter pricing is provided
+      if (!respondDto.counter_pricing) {
+        throw new BadRequestException({
+          type: 'https://errors.bthwani.com/amn/counter_pricing_required',
+          title: 'Counter Pricing Required',
+          status: 400,
+          code: 'AMN-400-COUNTER-PRICING-REQUIRED',
+          detail: 'Counter pricing is required when action is counter',
+        });
+      }
+
+      // Get trip to verify it exists
+      const trip = await this.tripRepository.findOne(offer.trip_id);
+      if (!trip) {
+        throw new NotFoundException({
+          type: 'https://errors.bthwani.com/amn/trip_not_found',
+          title: 'Trip Not Found',
+          status: 404,
+          code: 'AMN-404-TRIP-NOT-FOUND',
+          detail: `Trip ${offer.trip_id} not found`,
+        });
+      }
+
+      // Check idempotency for counter offer
+      const counterIdempotencyKey = idempotencyKey || `counter-${offerId}-${Date.now()}`;
+      if (idempotencyKey) {
+        const existingCounter = await this.offerRepository.findByIdempotencyKey(idempotencyKey);
+        if (existingCounter) {
+          // Return existing counter offer if found
+          return existingCounter;
+        }
+      }
+
+      // Update original offer status to COUNTERED
+      offer.status = OfferStatus.COUNTERED;
+      await this.offerRepository.update(offer);
+
+      // Create new counter offer from captain
+      const counterOffer = new AmnOfferEntity();
+      counterOffer.trip_id = offer.trip_id;
+      counterOffer.captain_id = captainId;
+      counterOffer.idempotency_key = counterIdempotencyKey;
+      counterOffer.status = OfferStatus.PENDING;
+      counterOffer.metadata = {
+        offer_type: 'captain_counter',
+        offered_by: captainId,
+        original_offer_id: offerId,
+        pricing: respondDto.counter_pricing,
+        notes: respondDto.notes,
+      };
+
+      // Extract total fare from counter pricing if needed
+      if (respondDto.counter_pricing.total?.amount) {
+        counterOffer.negotiated_fare_yer = respondDto.counter_pricing.total.amount;
+      }
+
+      const savedCounterOffer = await this.offerRepository.create(counterOffer);
+
+      this.logger.log('Counter offer created', {
+        originalOfferId: offerId,
+        counterOfferId: savedCounterOffer.id,
+        captainId,
+        tripId: trip.id,
+        counterPricing: respondDto.counter_pricing,
+      });
+
+      return savedCounterOffer;
+    } else {
+      // Invalid action
+      throw new BadRequestException({
+        type: 'https://errors.bthwani.com/amn/invalid_action',
+        title: 'Invalid Action',
+        status: 400,
+        code: 'AMN-400-INVALID-ACTION',
+        detail: `Invalid action: ${action}. Allowed actions are: accept, reject, counter`,
+      });
     }
   }
 

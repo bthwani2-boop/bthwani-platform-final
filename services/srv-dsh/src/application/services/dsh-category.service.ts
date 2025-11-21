@@ -1,6 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DshCategoryRepository } from '../../infrastructure/repositories/dsh-category.repository';
-import { DshCategoryEntity, DshCategoryStatus } from '../../infrastructure/entities/dsh-category.entity';
+import {
+  DshCategoryEntity,
+  DshCategoryStatus,
+} from '../../infrastructure/entities/dsh-category.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 export interface CreateDshCategoryDto {

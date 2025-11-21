@@ -475,6 +475,613 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(Idempotency,RBAC,PrivacyExport,Problem)
       x-rbac-role: admin
+  /api/fin/settlements/requests:
+    post:
+      operationId: partner_payout_request
+      summary: Create payout request (dual-sign later)
+      description: Create payout request (dual-sign later)
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutRequest'
+      responses:
+        '200':
+          description: Create payout request (dual-sign later)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayoutTicket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: request_payout
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: partner_finance
+  /api/fin/settlements/{settlement_id}:
+    get:
+      operationId: partner_settlement_get
+      summary: Settlement details
+      description: Settlement details
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: settlement_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Settlement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_settlement
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam,Security)
+      x-rbac-role: partner_finance
+  /api/fin/settlements:
+    get:
+      operationId: partner_settlements_list
+      summary: Settlement batches for store
+      description: Settlement batches for store
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Settlement batches for store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_settlements
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Security)
+      x-rbac-role: partner_finance
+    post:
+      operationId: fin_settlement_create
+      summary: Create settlement batch
+      description: Builds a new settlement batch awaiting finance approval
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_settlement_batch
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/admin/settlements:
+    get:
+      operationId: fin_settlements_list
+      summary: List settlement batches
+      description: Provides paginated settlement batches with filters for finance teams
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_settlements
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: finance
+  /api/fin/cod/controls:
+    patch:
+      operationId: fin_cod_controls_update
+      summary: Update COD settlement controls
+      description: Updates cash-on-delivery risk controls and thresholds managed by finance
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CODControlsUpdate'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CODControls'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_cod_controls
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up)
+      x-rbac-role: finance
+  /api/fin/exports:
+    post:
+      operationId: fin_export_create
+      summary: Create finance export job
+      description: Starts an asynchronous finance export and returns its tracking reference
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_export
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,PrivacyExport)
+      x-rbac-role: finance
+  /api/fin/exports/{id}:
+    get:
+      operationId: fin_export_get
+      summary: Fetch finance export details
+      description: Loads the status and download metadata for a finance export job
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_export
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam)
+      x-rbac-role: finance
+  /api/fin/ledger/entries:
+    get:
+      operationId: fin_ledger_entries_list
+      summary: List general ledger entries
+      description: Provides paginated general ledger entries filtered by cursor parameters
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerEntryList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_ledger
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: finance
+  /api/fin/ledger/journal:
+    post:
+      operationId: fin_journal_post
+      summary: Post manual journal entry
+      description: Records a balanced manual journal entry with audit and step-up controls
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JournalPostRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalPostResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: post_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/payouts:
+    get:
+      operationId: fin_payouts_list
+      summary: List payout runs
+      description: Returns paginated payout batches with optional cursor controls
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayoutList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_payouts
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: finance
+    post:
+      operationId: fin_payout_create
+      summary: Create payout run
+      description: Initiates a new payout batch for suppliers with dual approval controls
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_payout
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,DualSign,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/payouts/{id}:
+    get:
+      operationId: fin_payout_get
+      summary: Fetch payout run details
+      description: Retrieves status, totals, and audit info for a payout batch
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_payout
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam)
+      x-rbac-role: finance
+  /api/fin/reconcile/run:
+    post:
+      operationId: fin_reconcile_run
+      summary: Trigger reconciliation run
+      description: Launches an on-demand reconciliation process across ledgers and payouts
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReconcileRunRequest'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconcileRunResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: run_reconcile
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/reports/kpis:
+    get:
+      operationId: fin_reports_kpis
+      summary: Retrieve finance KPI report
+      description: Returns current finance key performance indicator metrics for dashboards
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KPIs'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_fin_kpis
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: finance
+  /api/fin/settlements/{id}:
+    get:
+      operationId: fin_settlement_get
+      summary: Fetch settlement batch details
+      description: Retrieves totals, approvals, and status for a settlement batch
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_settlement
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam)
+      x-rbac-role: finance
+  /api/fin/settlements/{id}/approve:
+    post:
+      operationId: fin_settlement_approve
+      summary: Approve settlement batch
+      description: Finalizes a settlement batch after dual approval and audit checks
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementApproveRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_settlement
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,DualSign,Audit-Immutable)
+      x-rbac-role: finance
 components:
   schemas:
     CreateLedgerAccountRequest:
@@ -654,6 +1261,197 @@ components:
           type: string
         traceId:
           type: string
+    PayoutRequest:
+      type: object
+      description: Request to create a payout
+    PayoutTicket:
+      type: object
+      description: Payout ticket response
+    CODControls:
+      type: object
+      description: COD settlement controls configuration
+    CODControlsUpdate:
+      type: object
+      description: Update request for COD controls
+    Export:
+      type: object
+      description: Finance export job details
+    ExportCreateRequest:
+      type: object
+      description: Request to create a finance export job
+    LedgerEntryList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+        next_cursor:
+          type: string
+          nullable: true
+        prev_cursor:
+          type: string
+          nullable: true
+    JournalPostRequest:
+      type: object
+      description: Request to post a manual journal entry
+    JournalPostResult:
+      type: object
+      description: Result of posting a journal entry
+    Payout:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [queued, processing, paid, failed]
+        amount:
+          type: object
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+        beneficiary:
+          type: string
+        scheduled_at:
+          type: string
+          format: date-time
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+    PayoutList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payout'
+        next_cursor:
+          type: string
+          nullable: true
+    PayoutCreateRequest:
+      type: object
+      required:
+        - settlement_id
+        - amount
+      properties:
+        settlement_id:
+          type: string
+        amount:
+          type: object
+        beneficiary:
+          type: string
+        notes:
+          type: string
+    ReconcileRunRequest:
+      type: object
+      description: Request to trigger a reconciliation run
+    ReconcileRunResult:
+      type: object
+      description: Result of a reconciliation run
+    KPIs:
+      type: object
+      properties:
+        total_offers:
+          type: integer
+        active_offers:
+          type: integer
+        total_bookings:
+          type: integer
+        pending_bookings:
+          type: integer
+        confirmed_bookings:
+          type: integer
+        completed_bookings:
+          type: integer
+        no_show_bookings:
+          type: integer
+        active_escrow_balance:
+          type: integer
+        escrow_on_hold:
+          type: integer
+        escrow_released:
+          type: integer
+        escrow_refunded:
+          type: integer
+        conversion_rate:
+          type: number
+        no_show_rate:
+          type: number
+        dispute_rate:
+          type: number
+        avg_release_time_days:
+          type: number
+    Settlement:
+      type: object
+      required:
+        - id
+        - status
+        - currency
+        - total_amount
+        - created_at
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [draft, pending_approval, approved, rejected, paid]
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+        total_amount:
+          type: object
+        period_start:
+          type: string
+          format: date-time
+        period_end:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        approved_at:
+          type: string
+          format: date-time
+          nullable: true
+        notes:
+          type: string
+    SettlementList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Settlement'
+        next_cursor:
+          type: string
+          nullable: true
+    SettlementCreateRequest:
+      type: object
+      required:
+        - period_start
+        - period_end
+      properties:
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        description:
+          type: string
+    SettlementApproveRequest:
+      type: object
+      properties:
+        decision_note:
+          type: string
+        second_signer:
+          type: string
+          description: Identifier for dual-sign policy
   securitySchemes:
     bearerAuth:
       type: http

@@ -8,7 +8,7 @@ import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 
-@ApiTags('Wallet Accounts')
+@ApiTags('Accounts')
 @Controller('wallet/accounts')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -16,9 +16,13 @@ export class WltAccountsController {
   constructor(private readonly balanceService: BalanceService) {}
 
   @Get(':account_id/balance')
-  @ApiOperation({ summary: 'Get current balance for a specific wallet account' })
-  @ApiResponse({ status: 200, description: 'Balance retrieved successfully' })
-  @ApiResponse({ status: 404, description: 'Account not found' })
+  @ApiOperation({
+    operationId: 'wlt_accounts_balance',
+    summary: 'استعلام رصيد حساب محفظة محدد.',
+    description: 'Retrieves the current balance for a specific wallet account.',
+  })
+  @ApiResponse({ status: 200, description: 'تم استرجاع الرصيد بنجاح.' })
+  @ApiResponse({ status: 404, description: 'الحساب غير موجود.' })
   async getBalance(
     @Param() params: GetBalanceDto,
     @CurrentUser() user: JwtPayload,
@@ -27,9 +31,13 @@ export class WltAccountsController {
   }
 
   @Get(':account_id/transactions')
-  @ApiOperation({ summary: 'List ledger transactions (cursor pagination)' })
-  @ApiResponse({ status: 200, description: 'Transactions retrieved successfully' })
-  @ApiResponse({ status: 404, description: 'Account not found' })
+  @ApiOperation({
+    operationId: 'wlt_accounts_transactions',
+    summary: 'قائمة المعاملات المالية للحساب.',
+    description: 'Lists ledger transactions for a wallet account with cursor pagination.',
+  })
+  @ApiResponse({ status: 200, description: 'تم استرجاع المعاملات بنجاح.' })
+  @ApiResponse({ status: 404, description: 'الحساب غير موجود.' })
   async listTransactions(
     @Param() params: GetBalanceDto,
     @CurrentUser() user: JwtPayload,

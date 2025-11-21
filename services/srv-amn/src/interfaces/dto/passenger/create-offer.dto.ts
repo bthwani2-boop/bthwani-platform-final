@@ -1,17 +1,31 @@
-import { IsUUID, IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
+import { MoneyValueDto } from '../common/money-value.dto';
+
+export class OfferPricingDto {
+  @ApiProperty({ description: 'Total fare', type: MoneyValueDto })
+  @ValidateNested()
+  @Type(() => MoneyValueDto)
+  @IsNotEmpty()
+  total!: MoneyValueDto;
+
+  @ApiProperty({ description: 'Base fare', type: MoneyValueDto })
+  @ValidateNested()
+  @Type(() => MoneyValueDto)
+  @IsNotEmpty()
+  base_fare!: MoneyValueDto;
+}
 
 export class CreateOfferDto {
-  @ApiProperty({
-    description: 'Trip ID to create offer for',
-    example: '123e4567-e89b-12d3-a456-426614174000',
-  })
-  @IsUUID()
+  @ApiProperty({ description: 'Pricing for the offer', type: OfferPricingDto })
+  @ValidateNested()
+  @Type(() => OfferPricingDto)
   @IsNotEmpty()
-  trip_id!: string;
+  pricing!: OfferPricingDto;
 
-  @ApiProperty({ description: 'Idempotency key for request deduplication', required: true })
+  @ApiProperty({ description: 'Optional notes', required: false })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  idempotency_key!: string;
+  notes?: string;
 }

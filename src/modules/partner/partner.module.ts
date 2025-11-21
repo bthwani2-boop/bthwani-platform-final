@@ -8,6 +8,7 @@ import { ArbModule } from '../arb/arb.module';
 import { WltModule } from '../wlt/wlt.module';
 import { PartnerAuthController } from './controllers/partner-auth.controller';
 import { PartnerPortalController } from './controllers/partner-portal.controller';
+import { PartnerApiController } from './controllers/partner-api.controller';
 import { PartnerAuthService } from './services/partner-auth.service';
 import { PartnerRoleService } from './services/partner-role.service';
 import { PartnerIdentityAdapter } from './adapters/partner-identity.adapter';
@@ -26,7 +27,7 @@ import { PartnerBranchEntity } from './entities/partner-branch.entity';
     WltModule,
     MikroOrmModule.forFeature([PartnerEntity, PartnerBranchEntity]),
   ],
-  controllers: [PartnerAuthController, PartnerPortalController],
+  controllers: [PartnerAuthController, PartnerPortalController, PartnerApiController],
   providers: [
     PartnerAuthService,
     PartnerRoleService,

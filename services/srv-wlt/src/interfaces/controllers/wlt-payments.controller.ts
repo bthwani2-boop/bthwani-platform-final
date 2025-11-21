@@ -21,7 +21,7 @@ import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 
-@ApiTags('Wallet Payments')
+@ApiTags('Transfers', 'Holds', 'Payments')
 @Controller()
 export class WltPaymentsController {
   constructor(
@@ -34,8 +34,12 @@ export class WltPaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Internal transfer between WLT accounts' })
-  @ApiResponse({ status: 201, description: 'Transfer completed successfully' })
+  @ApiOperation({
+    operationId: 'wlt_transfers_create',
+    summary: 'تحويل داخلي بين حسابات المحفظة.',
+    description: 'Executes an internal transfer between two wallet accounts.',
+  })
+  @ApiResponse({ status: 201, description: 'تم التحويل بنجاح.' })
   @HttpCode(HttpStatus.CREATED)
   async internalTransfer(
     @Body() dto: InternalTransferDto,
@@ -76,8 +80,12 @@ export class WltPaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Create hold (escrow) on customer account' })
-  @ApiResponse({ status: 201, description: 'Hold created successfully' })
+  @ApiOperation({
+    operationId: 'wlt_holds_create',
+    summary: 'إنشاء حجز (escrow/hold) على حساب.',
+    description: 'Creates an escrow hold on a customer account for an order/booking/trip.',
+  })
+  @ApiResponse({ status: 201, description: 'تم إنشاء الحجز بنجاح.' })
   @HttpCode(HttpStatus.CREATED)
   async createHold(
     @Body() dto: CreateHoldDto,
@@ -117,8 +125,12 @@ export class WltPaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Release hold to balance or target accounts' })
-  @ApiResponse({ status: 200, description: 'Hold released successfully' })
+  @ApiOperation({
+    operationId: 'wlt_holds_release',
+    summary: 'إطلاق حجز إلى الرصيد أو حساب مستهدف.',
+    description: 'Releases a hold to balance or target accounts.',
+  })
+  @ApiResponse({ status: 200, description: 'تم إطلاق الحجز بنجاح.' })
   async releaseHold(
     @Param('hold_id') holdId: string,
     @Body() dto: ReleaseHoldDto,
@@ -151,8 +163,12 @@ export class WltPaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Charge via external provider and map to wallet' })
-  @ApiResponse({ status: 201, description: 'Charge initiated successfully' })
+  @ApiOperation({
+    operationId: 'wlt_providers_charge',
+    summary: 'شحن عبر مقدم خدمة الدفع الخارجي.',
+    description: 'Charges via external payment provider and maps to wallet.',
+  })
+  @ApiResponse({ status: 201, description: 'تم بدء الشحن بنجاح.' })
   @HttpCode(HttpStatus.CREATED)
   async providerCharge(
     @Param('provider_code') providerCode: string,
@@ -189,8 +205,12 @@ export class WltPaymentsController {
   }
 
   @Post('pay/providers/:provider_code/webhook')
-  @ApiOperation({ summary: 'Webhook for provider notifications' })
-  @ApiResponse({ status: 204, description: 'Webhook processed successfully' })
+  @ApiOperation({
+    operationId: 'wlt_providers_webhook',
+    summary: 'Webhook لإشعارات مقدم الخدمة.',
+    description: 'Webhook endpoint for payment provider notifications with HMAC verification.',
+  })
+  @ApiResponse({ status: 204, description: 'تم معالجة Webhook بنجاح.' })
   @HttpCode(HttpStatus.NO_CONTENT)
   async providerWebhook(
     @Param('provider_code') providerCode: string,

@@ -8,7 +8,9 @@ import {
   Headers,
   HttpCode,
   HttpStatus,
+  NotFoundException,
 } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader, ApiParam } from '@nestjs/swagger';
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfChatMessageRepository } from '../repositories/esf-chat-message.repository';
 import { EsfAuditLogger } from '../services/esf-audit-logger.service';
@@ -21,6 +23,8 @@ import { JwtPayload } from '@core/strategies/jwt.strategy';
 import { Roles } from '@core/guards/rbac.guard';
 import { RequiresStepUp } from '@core/guards/step-up.guard';
 
+@ApiTags('DASH-SUPPORT')
+@ApiBearerAuth()
 @Controller('esf/support')
 @Roles('support_agent')
 export class EsfSupportController {
@@ -31,10 +35,22 @@ export class EsfSupportController {
   ) {}
 
   @Get('requests/:request_id')
+  @ApiOperation({ summary: 'Support view of a request', operationId: 'esf_support_request_detail' })
+  @ApiParam({ name: 'request_id', type: 'string', format: 'uuid' })
+  @ApiResponse({ status: 200, description: 'Request details (masked)' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 404, description: 'Request not found' })
   async getRequest(@Param() params: GetRequestDto): Promise<unknown> {
     const request = await this.requestRepository.findOne(params.request_id);
     if (!request) {
-      return null;
+      throw new NotFoundException({
+        type: 'https://errors.bthwani.com/esf/request_not_found',
+        title: 'Request Not Found',
+        status: 404,
+        code: 'ESF-404-REQUEST-NOT-FOUND',
+        detail: `Request ${params.request_id} not found`,
+      });
     }
 
     return {
@@ -53,6 +69,12 @@ export class EsfSupportController {
   }
 
   @Get('requests/:request_id/messages')
+  @ApiOperation({ summary: 'Support messages (masked)', operationId: 'esf_support_messages_list' })
+  @ApiParam({ name: 'request_id', type: 'string', format: 'uuid' })
+  @ApiResponse({ status: 200, description: 'List of messages (masked)' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 404, description: 'Request not found' })
   async listMessages(
     @Param() params: GetRequestDto,
     @Query() query: ListMessagesDto,
@@ -89,6 +111,14 @@ export class EsfSupportController {
   @Post('actions')
   @HttpCode(HttpStatus.OK)
   @RequiresStepUp()
+  @ApiOperation({ summary: 'Apply moderation action', operationId: 'esf_support_action_apply' })
+  @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key for safely retrying requests.' })
+  @ApiResponse({ status: 200, description: 'Action applied' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Step-Up required' })
+  @ApiResponse({ status: 404, description: 'Entity not found' })
+  @ApiResponse({ status: 409, description: 'Conflict' })
   async applyAction(
     @Body() applyDto: ApplyActionDto,
     @Headers('idempotency-key') idempotencyKey: string,

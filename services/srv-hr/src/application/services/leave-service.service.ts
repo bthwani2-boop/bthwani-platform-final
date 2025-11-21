@@ -110,6 +110,60 @@ export class LeaveService {
   }
 
   /**
+   * List leave requests
+   */
+  async listLeaves(
+    where: Record<string, unknown>,
+    limit: number,
+  ): Promise<{
+    items: LeaveRequestEntity[];
+    nextCursor?: string;
+  }> {
+    const leaves = await this.leaveRepo.find(where, {
+      limit: limit + 1,
+      orderBy: { id: 'ASC' },
+    });
+
+    const hasMore = leaves.length > limit;
+    const items = hasMore ? leaves.slice(0, limit) : leaves;
+    const nextCursor = hasMore ? items[items.length - 1].id : undefined;
+
+    return {
+      items,
+      nextCursor,
+    };
+  }
+
+  /**
+   * Reject leave request
+   */
+  async rejectLeaveRequest(
+    leaveRequestId: string,
+    rejectedBy: string,
+    notes?: string,
+  ): Promise<LeaveRequestEntity> {
+    const leaveRequest = await this.leaveRepo.findOne({ id: leaveRequestId });
+    if (!leaveRequest) {
+      throw new NotFoundException(`Leave request not found: ${leaveRequestId}`);
+    }
+
+    if (leaveRequest.status !== LeaveRequestStatus.PENDING) {
+      throw new BadRequestException(`Leave request is not pending: ${leaveRequest.status}`);
+    }
+
+    leaveRequest.status = LeaveRequestStatus.REJECTED;
+    leaveRequest.approved_by = rejectedBy;
+    leaveRequest.approved_at = new Date();
+    if (notes) {
+      leaveRequest.notes = notes;
+    }
+
+    await this.em.flush();
+
+    return leaveRequest;
+  }
+
+  /**
    * Get used annual leave for an employee
    */
   private async getUsedAnnualLeave(employeeId: string): Promise<number> {

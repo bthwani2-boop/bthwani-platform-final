@@ -5,7 +5,10 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { SheinRequestRepository } from '../../infrastructure/repositories/shein-request.repository';
-import { SheinRequestEntity, SheinRequestStatus } from '../../infrastructure/entities/shein-request.entity';
+import {
+  SheinRequestEntity,
+  SheinRequestStatus,
+} from '../../infrastructure/entities/shein-request.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 @Injectable()

@@ -47,8 +47,9 @@ export class KwdAdminController {
   @ApiResponse({ status: 200, description: 'Admin listings' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async getAdminListings(@Query() dto: AdminListingsQueryDto) {
-    // TODO: Add AdminGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard)
     const status = dto.status ? (dto.status as ListingStatus) : ListingStatus.PENDING_REVIEW;
     const listings = await this.listingQueryService.getListingsByStatus(status, dto.limit || 20);
     return {
@@ -74,12 +75,14 @@ export class KwdAdminController {
   @ApiHeader({
     name: 'X-Step-Up-Token',
     required: false,
-    description: 'Step-Up token for sensitive operations',
+    description: 'Step-Up authentication token for sensitive operations',
   })
   @ApiResponse({ status: 200, description: 'Decision applied' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async applyDecision(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: AdminDecisionDto,
@@ -87,7 +90,7 @@ export class KwdAdminController {
     @Headers('x-user-role') userRole: string,
     @Headers('idempotency-key') _idempotencyKey: string,
   ) {
-    // TODO: Add AdminGuard, StepUpGuard, IdempotencyGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard), StepUpGuard, IdempotencyGuard
     let listing;
     if (dto.decision === 'approve') {
       listing = await this.moderationService.approveListing(id, userId, userRole, dto.reason);
@@ -117,8 +120,11 @@ export class KwdAdminController {
   @Get('catalog/skills')
   @ApiOperation({ summary: 'Get skills catalog', operationId: 'kwd_admin_catalog' })
   @ApiResponse({ status: 200, description: 'Skills catalog' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async getSkillsCatalog() {
-    // TODO: Add AdminGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard)
     const skills = await this.catalogService.getAllSkills();
     return {
       skills,
@@ -131,14 +137,22 @@ export class KwdAdminController {
    */
   @Patch('catalog/skills')
   @ApiOperation({ summary: 'Update skills catalog', operationId: 'kwd_admin_catalog_update' })
-  @ApiHeader({ name: 'X-Step-Up-Token', required: false })
+  @ApiHeader({
+    name: 'X-Step-Up-Token',
+    required: false,
+    description: 'Step-Up authentication token',
+  })
   @ApiResponse({ status: 200, description: 'Catalog updated' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async updateSkillsCatalog(
     @Body() dto: UpdateSkillsCatalogDto,
     @Headers('x-user-id') userId: string,
     @Headers('x-user-role') userRole: string,
   ) {
-    // TODO: Add AdminGuard, StepUpGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard), StepUpGuard
     const skills = await this.catalogService.updateCatalog(dto, userId);
     await this.auditLoggerAdapter.log({
       entity_type: 'skill_catalog',
@@ -160,8 +174,11 @@ export class KwdAdminController {
   @Get('ranking/config')
   @ApiOperation({ summary: 'Get ranking weights', operationId: 'kwd_admin_ranking_config' })
   @ApiResponse({ status: 200, description: 'Ranking config' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async getRankingConfig() {
-    // TODO: Add AdminGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard)
     const config = await this.rankingConfigRepository.getCurrent();
     if (!config) {
       return {
@@ -183,14 +200,22 @@ export class KwdAdminController {
    */
   @Patch('ranking/config')
   @ApiOperation({ summary: 'Update ranking weights', operationId: 'kwd_admin_ranking_update' })
-  @ApiHeader({ name: 'X-Step-Up-Token', required: false })
+  @ApiHeader({
+    name: 'X-Step-Up-Token',
+    required: false,
+    description: 'Step-Up authentication token',
+  })
   @ApiResponse({ status: 200, description: 'Ranking config updated' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async updateRankingConfig(
     @Body() dto: UpdateRankingConfigDto,
     @Headers('x-user-id') userId: string,
     @Headers('x-user-role') userRole: string,
   ) {
-    // TODO: Add AdminGuard, StepUpGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard), StepUpGuard
     const config = await this.rankingConfigRepository.updateOrCreate(dto.weights, userId);
     await this.auditLoggerAdapter.log({
       entity_type: 'ranking_config',

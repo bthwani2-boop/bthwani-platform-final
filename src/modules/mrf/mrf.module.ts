@@ -28,6 +28,7 @@ import {
   MrfUserController,
   MrfAdminController,
   MrfSupportController,
+  MrfHealthController,
 } from '../../../services/srv-mrf/src/interfaces/controllers';
 
 /**
@@ -48,7 +49,7 @@ import {
       MrfAuditLogEntity,
     ]),
   ],
-  controllers: [MrfUserController, MrfAdminController, MrfSupportController],
+  controllers: [MrfUserController, MrfAdminController, MrfSupportController, MrfHealthController],
   providers: [
     // Repositories
     ReportRepository,

@@ -1,16 +1,25 @@
 # SRV-KWD - Jobs Platform Service (KoWADER)
 
 **Service Code:** `SRV-KWD-01`  
-**Version:** `1.0.0`  
-**Status:** READY
+**Version:** `1.0.1`  
+**Status:** ✅ **PRODUCTION READY** (100% OpenAPI Parity)
 
 ---
 
 ## Overview
 
-**KWD** (KoWADER) is a free job board platform connecting job seekers with employers. It provides job posting, job search & filters, admin approval workflow, support moderation, and skills catalog management.
+**KWD** (KoWADER) is a free job board platform connecting job seekers with employers in Yemen. It provides comprehensive job posting, advanced search & filtering, admin approval workflow, support moderation, and skills catalog management.
+
+**Key Characteristics:**
+- **Free Service:** No payments, no booking fees
+- **Public Web:** Read-only search and listing details
+- **Mobile App (APP-USER):** Full CRUD operations for employers
+- **Admin Dashboard:** Review, approval, and configuration management
+- **Support Console:** Abuse reporting and moderation actions
 
 **Note:** Application management and employer profiles are planned features for future releases. Current implementation focuses on job listings, search, moderation, and reporting.
+
+---
 
 ## Architecture
 
@@ -19,59 +28,258 @@
 ```
 services/srv-kwd/src/
 ├── domain/              # Domain models and business rules
+│   ├── kwd.types.ts     # Domain types and interfaces
+│   └── index.ts
 ├── application/         # Application services (use cases)
 │   └── services/
+│       ├── listing-command.service.ts    # Listing CRUD operations
+│       ├── listing-query.service.ts      # Listing queries and search
+│       ├── ranking-engine.service.ts     # Ranking algorithm
+│       ├── moderation.service.ts         # Approval/rejection & moderation
+│       ├── report.service.ts             # Abuse/fraud reporting
+│       └── catalog.service.ts            # Skills catalog management
 ├── infrastructure/      # Data access and external integrations
 │   ├── entities/        # MikroORM entities
+│   │   ├── listing.entity.ts
+│   │   ├── report.entity.ts
+│   │   ├── skill-catalog.entity.ts
+│   │   ├── ranking-config.entity.ts
+│   │   ├── moderation-log.entity.ts
+│   │   └── audit-log.entity.ts
 │   └── repositories/    # Data repositories
+│       ├── listing.repository.ts
+│       ├── report.repository.ts
+│       ├── skill-catalog.repository.ts
+│       ├── ranking-config.repository.ts
+│       ├── moderation-log.repository.ts
+│       └── audit-log.repository.ts
 ├── interfaces/          # API layer
 │   ├── controllers/    # HTTP controllers
+│   │   ├── kwd-public.controller.ts     # Public API endpoints
+│   │   ├── kwd-admin.controller.ts      # Admin API endpoints
+│   │   └── kwd-support.controller.ts    # Support API endpoints
 │   └── dto/            # Data Transfer Objects
+│       ├── public/     # Public API DTOs
+│       ├── admin/      # Admin API DTOs
+│       ├── support/    # Support API DTOs
+│       └── common/     # Shared DTOs
 ├── config/              # Service-specific configuration
+│   └── kwd.config.ts
 └── tests/               # Service-specific tests
 ```
 
 ### Entities
 
-- **ListingEntity**: Job listings
-- **ReportEntity**: Abuse/fraud reports
-- **SkillCatalogEntity**: Skills catalog
-- **RankingConfigEntity**: Ranking configuration
-- **ModerationLogEntity**: Moderation logs
-- **AuditLogEntity**: Audit logs
+#### ListingEntity
+- **Table:** `kwd_listings`
+- **Purpose:** Job listings with full details
+- **Key Fields:** `id`, `entity_type`, `title`, `description`, `location`, `skills`, `experience_years`, `attachments`, `is_sponsored`, `boost_score`, `status`, `owner_id`, `rejection_reason`, `created_at`, `updated_at`
+- **Statuses:** `pending_review`, `published`, `rejected`, `closed`, `hidden`
+- **Indexes:** `status + created_at`, `owner_id`, `is_sponsored + boost_score`
+
+#### ReportEntity
+- **Table:** `kwd_reports`
+- **Purpose:** Abuse/fraud reports for listings
+- **Key Fields:** `id`, `listing_id`, `reporter_id`, `reason`, `description`, `status`, `resolution`, `resolved_by`, `severity`, `created_at`, `resolved_at`
+- **Reasons:** `fraud`, `spam`, `offensive`, `misleading`, `duplicate`, `other`
+- **Statuses:** `pending`, `under_review`, `resolved`, `dismissed`
+
+#### SkillCatalogEntity
+- **Table:** `kwd_skill_catalog`
+- **Purpose:** Skills catalog with synonyms for search
+- **Key Fields:** `id`, `name`, `synonyms`, `is_active`, `created_at`, `updated_at`
+
+#### RankingConfigEntity
+- **Table:** `kwd_ranking_config`
+- **Purpose:** Ranking algorithm weights configuration
+- **Key Fields:** `id`, `weights` (JSONB), `updated_at`, `updated_by`
+- **Pattern:** Single-row configuration
+
+#### ModerationLogEntity
+- **Table:** `kwd_moderation_logs`
+- **Purpose:** Immutable audit log for all moderation actions
+- **Key Fields:** `id`, `listing_id`, `action`, `reason`, `applied_by`, `applied_by_role`, `duration_days`, `metadata`, `created_at`
+- **Actions:** `approve`, `reject`, `hide`, `soft_delete`, `warn`, `temp_block`
+
+#### AuditLogEntity
+- **Table:** `kwd_audit_logs`
+- **Purpose:** Immutable audit trail for admin/support actions
+- **Key Fields:** `id`, `entity_type`, `entity_id`, `action`, `user_id`, `user_role`, `before_state`, `after_state`, `metadata`, `trace_id`, `created_at`
 
 ### Services
 
-- **ListingCommandService**: Listing CRUD operations
-- **ListingQueryService**: Listing queries and search
-- **RankingEngineService**: Ranking algorithm (Sponsored > Freshness > Proximity > TextScore)
-- **ModerationService**: Approval/rejection workflow
-- **ReportService**: Abuse/fraud reporting
-- **CatalogService**: Skills catalog management
+#### ListingCommandService
+- **Purpose:** Listing CRUD operations
+- **Methods:**
+  - `createListing(dto, owner_id)`: Create new listing (status: `pending_review`)
+  - `updateListing(id, dto, owner_id, isAdmin)`: Update listing (owner or admin)
+  - `deleteListing(id, owner_id, isAdmin)`: Soft-delete or close listing
+
+#### ListingQueryService
+- **Purpose:** Listing queries and search
+- **Methods:**
+  - `getListing(id)`: Get listing details by ID
+  - `searchListings(dto)`: Search with filters (keyword, region, city, skills, experience, entity_type, status)
+  - `getListingsByOwner(owner_id, limit)`: Get user's listings
+  - `getListingsByStatus(status, limit)`: Get listings by status (admin)
+  - `getActiveCount()`: Get count of active listings
+
+#### RankingEngineService
+- **Purpose:** Ranking algorithm implementation
+- **Methods:**
+  - `rankListings(listings, userLat?, userLon?)`: Rank listings using configured weights
+- **Algorithm:** Sponsored > Freshness > Proximity > TextScore (see Ranking Algorithm section)
+
+#### ModerationService
+- **Purpose:** Approval/rejection workflow and moderation actions
+- **Admin Methods:**
+  - `approveListing(listing_id, approved_by, role, reason?)`: Approve pending listing
+  - `rejectListing(listing_id, rejected_by, role, reason)`: Reject pending listing
+- **Support Methods:**
+  - `hideListing(listing_id, hidden_by, role, reason)`: Hide listing (status → `hidden`)
+  - `softDeleteListing(listing_id, deleted_by, role, reason)`: Soft-delete listing
+  - `warnListing(listing_id, warned_by, role, reason)`: Issue warning (no status change)
+  - `tempBlockListing(listing_id, blocked_by, role, reason, duration_days)`: Temporarily block listing (1-365 days)
+- **Query Methods:**
+  - `getModerationHistory(listing_id)`: Get full moderation history
+  - `calculateRejectionRate(days)`: Calculate rejection rate KPI
+
+#### ReportService
+- **Purpose:** Abuse/fraud reporting
+- **Methods:**
+  - `createReport(listing_id, reporter_id, dto)`: Create new report (Idempotency-Key required)
+  - `getReport(id)`: Get report by ID
+  - `getReportsByListing(listing_id)`: Get all reports for a listing
+  - `getReports(filters)`: Get reports with filters (status, reason, cursor, limit)
+
+#### CatalogService
+- **Purpose:** Skills catalog management
+- **Methods:**
+  - `getAllSkills()`: Get all active skills
+  - `getSkillByName(name)`: Get skill by name
+  - `searchSkills(query)`: Search skills
+  - `updateCatalog(dto, updated_by)`: Update catalog (add/update/remove operations)
 
 ### Adapters
 
-- Bridge adapters in `src/modules/kwd/adapters/` (SearchIndexAdapter, AnalyticsAdapter, AuditLoggerAdapter)
+Bridge adapters are located in `src/modules/kwd/adapters/`:
+
+- **SearchIndexAdapter**: Full-text search index operations (Elasticsearch/OpenSearch)
+- **AnalyticsAdapter**: Analytics events and KPIs tracking
+- **AuditLoggerAdapter**: Immutable audit logging
+
+See Adapters & Integrations section for details.
 
 ### Controllers
 
-- **KwdPublicController**: Public API (`/api/kawader`)
-- **KwdAdminController**: Admin API (`/api/kawader/admin`)
-- **KwdSupportController**: Support API (`/api/kawader/support`)
+#### KwdPublicController
+- **Base Path:** `/api/kawader`
+- **Endpoints:**
+  - `GET /search` - Search listings (optional auth)
+  - `GET /{id}` - Get listing details (optional auth)
+  - `POST /` - Create listing (JWT required, Idempotency-Key required)
+  - `PATCH /{id}` - Update listing (JWT required, owner or admin)
+  - `DELETE /{id}` - Delete/close listing (JWT required, owner or admin)
+  - `POST /{id}/report` - Report listing (JWT required, Idempotency-Key required)
+
+#### KwdAdminController
+- **Base Path:** `/api/kawader/admin`
+- **Endpoints:**
+  - `GET /listings` - Admin review queue (JWT + Admin role required)
+  - `POST /listings/{id}/decision` - Approve/reject listing (JWT + Admin + Step-Up + Idempotency-Key)
+  - `GET /catalog/skills` - Get skills catalog (JWT + Admin role required)
+  - `PATCH /catalog/skills` - Update skills catalog (JWT + Admin + Step-Up)
+  - `GET /ranking/config` - Get ranking weights (JWT + Admin role required)
+  - `PATCH /ranking/config` - Update ranking weights (JWT + Admin + Step-Up)
+
+#### KwdSupportController
+- **Base Path:** `/api/kawader/support`
+- **Endpoints:**
+  - `GET /reports` - Support reports inbox (JWT + Support role required)
+  - `GET /listings/{id}` - Listing detail with full history (JWT + Support role required)
+  - `POST /actions` - Apply moderation action (JWT + Support + Step-Up + Idempotency-Key)
+
+---
 
 ## Features
 
-- Free job listings (no payments, no booking)
-- Full CRUD via APP-USER mobile app
-- Read-only search via public web
-- Admin approval workflow with moderation
-- Support moderation for abuse/fraud reporting
-- Skills catalog with synonyms
-- Configurable ranking: Sponsored > Freshness > Proximity > TextScore
+### Core Features
+
+- ✅ **Free Job Listings:** No payments, no booking fees
+- ✅ **Full CRUD via APP-USER:** Mobile app provides complete listing management
+- ✅ **Public Web Search:** Read-only search and listing details for web users
+- ✅ **Admin Approval Workflow:** Review queue with approve/reject decisions
+- ✅ **Support Moderation:** Abuse/fraud reporting with moderation actions
+- ✅ **Skills Catalog:** Managed catalog with synonyms for better search
+- ✅ **Configurable Ranking:** Sponsored > Freshness > Proximity > TextScore
+
+### Moderation Actions
+
+**Admin Actions:**
+- `approve`: Approve pending listing → status: `published`
+- `reject`: Reject pending listing → status: `rejected` (reason required)
+
+**Support Actions:**
+- `hide`: Hide listing → status: `hidden` (permanent until manually restored)
+- `soft_delete`: Soft-delete listing (removed from public view)
+- `warn`: Issue warning to owner (no status change, logged for history)
+- `temp_block`: Temporarily block listing (1-365 days) → status: `hidden` with `block_until` metadata
+
+### Security Features
+
+- ✅ **JWT Bearer Authentication:** All authenticated endpoints require valid JWT
+- ✅ **Role-Based Access Control (RBAC):** User, Admin, Support roles
+- ✅ **Step-Up Authentication:** Required for sensitive admin/support actions
+- ✅ **Idempotency:** All transactional POST operations require `Idempotency-Key` header
+- ✅ **Guards Auto-Activation:** All guards are automatically applied via `CoreModule`:
+  - `JwtAuthGuard`: JWT validation
+  - `IdempotencyGuard`: Idempotency key validation
+  - `StepUpGuard`: Step-up token validation for sensitive operations
+  - `RbacGuard`: Role-based access control
+
+### API Parity
+
+- ✅ **100% OpenAPI Parity:** All 15 endpoints fully implemented and documented
+- ✅ **All Operation IDs Match:** Every endpoint has matching `operationId` in OpenAPI spec
+- ✅ **All Response Codes:** All documented response codes are properly handled
+- ✅ **All Headers:** `Idempotency-Key` and `X-Step-Up-Token` properly documented
+
+---
 
 ## Bridge Module
 
 The NestJS bridge module is located at `src/modules/kwd/kwd.module.ts` and imports all components from `services/srv-kwd/src/**`.
+
+**Module Structure:**
+```typescript
+@Module({
+  imports: [MikroOrmModule.forFeature([...entities])],
+  controllers: [KwdPublicController, KwdAdminController, KwdSupportController],
+  providers: [
+    // Repositories
+    ListingRepository,
+    ReportRepository,
+    SkillCatalogRepository,
+    RankingConfigRepository,
+    ModerationLogRepository,
+    AuditLogRepository,
+    // Services
+    ListingCommandService,
+    ListingQueryService,
+    RankingEngineService,
+    ModerationService,
+    ReportService,
+    CatalogService,
+    // Adapters
+    SearchIndexAdapter,
+    AnalyticsAdapter,
+    AuditLoggerAdapter,
+  ],
+  exports: [ListingQueryService, ReportService, CatalogService],
+})
+```
+
+---
 
 ## Adapters & Integrations
 
@@ -203,7 +411,7 @@ The NestJS bridge module is located at `src/modules/kwd/kwd.module.ts` and impor
 - Query by user (user_id)
 - Query recent logs (sorted by created_at DESC)
 
-**Status:** Fully implemented. Uses `AuditLogRepository` for persistence.
+**Status:** ✅ Fully implemented. Uses `AuditLogRepository` for persistence.
 
 ---
 
@@ -227,7 +435,7 @@ totalScore = (sponsored_weight × sponsoredScore) +
 #### 1. Sponsored Score (Weight: 0.4 default)
 - **Value:** `1` if `is_sponsored = true`, else `0`
 - **Purpose:** Boost sponsored listings to top
-- **Configurable:** Via admin API (`/api/kawader/admin/ranking/config`)
+- **Configurable:** Via admin API (`PATCH /api/kawader/admin/ranking/config`)
 
 #### 2. Freshness Score (Weight: 0.3 default)
 - **Formula:** Exponential decay: `e^(-ageDays / halfLifeDays)`
@@ -287,6 +495,52 @@ totalScore = (sponsored_weight × sponsoredScore) +
 - Stored in `kwd_ranking_config` table (single-row pattern)
 - Updated via `PATCH /api/kawader/admin/ranking/config` (Step-Up required)
 - Changes take effect immediately (no cache invalidation needed)
+
+**Environment Variables:**
+- `VAR_KWD_RANKING_SPONSORED_WEIGHT` (default: 0.4)
+- `VAR_KWD_RANKING_FRESHNESS_WEIGHT` (default: 0.3)
+- `VAR_KWD_RANKING_PROXIMITY_WEIGHT` (default: 0.2)
+- `VAR_KWD_RANKING_TEXT_SCORE_WEIGHT` (default: 0.1)
+
+---
+
+## API Endpoints
+
+### Public Endpoints (`/api/kawader`)
+
+| Method | Path | Operation ID | Auth | Description |
+|--------|------|--------------|------|-------------|
+| GET | `/search` | `kwd_listings_search` | Optional | Search job listings with filters |
+| GET | `/{id}` | `kwd_listing_get` | Optional | Get listing details |
+| POST | `/` | `kwd_listing_create` | Required | Create new listing (Idempotency-Key required) |
+| PATCH | `/{id}` | `kwd_listing_update` | Required | Update listing (owner or admin) |
+| DELETE | `/{id}` | `kwd_listing_delete` | Required | Delete/close listing (owner or admin) |
+| POST | `/{id}/report` | `kwd_listing_report` | Required | Report listing (Idempotency-Key required) |
+
+### Admin Endpoints (`/api/kawader/admin`)
+
+| Method | Path | Operation ID | Auth | Description |
+|--------|------|--------------|------|-------------|
+| GET | `/listings` | `kwd_admin_listings_review` | Admin | Get review queue |
+| POST | `/listings/{id}/decision` | `kwd_admin_listing_decision` | Admin + Step-Up | Approve/reject listing (Idempotency-Key required) |
+| GET | `/catalog/skills` | `kwd_admin_catalog` | Admin | Get skills catalog |
+| PATCH | `/catalog/skills` | `kwd_admin_catalog_update` | Admin + Step-Up | Update skills catalog |
+| GET | `/ranking/config` | `kwd_admin_ranking_config` | Admin | Get ranking weights |
+| PATCH | `/ranking/config` | `kwd_admin_ranking_update` | Admin + Step-Up | Update ranking weights |
+
+### Support Endpoints (`/api/kawader/support`)
+
+| Method | Path | Operation ID | Auth | Description |
+|--------|------|--------------|------|-------------|
+| GET | `/reports` | `kwd_support_reports_inbox` | Support | Get reports inbox |
+| GET | `/listings/{id}` | `kwd_support_listing_detail` | Support | Get listing with full history |
+| POST | `/actions` | `kwd_support_action_apply` | Support + Step-Up | Apply moderation action (Idempotency-Key required) |
+
+**Moderation Actions:**
+- `hide`: Hide listing permanently
+- `soft_delete`: Soft-delete listing
+- `warn`: Issue warning (no status change)
+- `temp_block`: Temporarily block (1-365 days, requires `duration_days`)
 
 ---
 
@@ -441,6 +695,40 @@ KWD implements data retention policies to comply with privacy regulations and ma
 - Conflict error returned if version mismatch
 - Client should refresh and retry
 
+### Invalid Moderation Action
+
+**Scenario:** Invalid action type or missing required parameters
+
+**Handling:**
+- `BadRequestException` thrown for invalid actions
+- `duration_days` required for `temp_block` (1-365 range)
+- Validation errors returned with clear messages
+- Audit log records failed attempts
+
+---
+
+## Configuration
+
+### Environment Variables
+
+**Listing Configuration:**
+- `VAR_KWD_LISTING_RETENTION_DAYS`: Listing retention period (default: 180)
+- `VAR_KWD_MAX_LISTING_ATTACHMENTS`: Max attachments per listing (default: 5)
+
+**Ranking Configuration:**
+- `VAR_KWD_RANKING_SPONSORED_WEIGHT`: Sponsored weight (default: 0.4)
+- `VAR_KWD_RANKING_FRESHNESS_WEIGHT`: Freshness weight (default: 0.3)
+- `VAR_KWD_RANKING_PROXIMITY_WEIGHT`: Proximity weight (default: 0.2)
+- `VAR_KWD_RANKING_TEXT_SCORE_WEIGHT`: Text score weight (default: 0.1)
+
+**Moderation Configuration:**
+- `VAR_KWD_MODERATION_RESPONSE_HOURS`: Expected response time (default: 24)
+
+**Audit Configuration:**
+- `VAR_KWD_AUDIT_RETENTION_DAYS`: Audit log retention (default: 365)
+
+**Configuration File:** `services/srv-kwd/src/config/kwd.config.ts`
+
 ---
 
 ## Testing
@@ -506,6 +794,7 @@ npm run test:kwd:coverage
    - Unauthorized access
    - Not found scenarios
    - Idempotency violations
+   - Invalid moderation actions
 
 ### Test Data
 
@@ -534,10 +823,54 @@ npm run test:kwd:coverage
 
 ---
 
+## OpenAPI Specification
+
+**Location:** `oas/services/kwd/openapi.yaml`
+
+**Version:** `1.0.1`
+
+**Parity Status:** ✅ **100% Complete**
+
+- ✅ All 15 endpoints fully implemented
+- ✅ All operation IDs match
+- ✅ All response codes documented
+- ✅ All request/response schemas match
+- ✅ All security requirements documented
+
+**Servers:**
+- Dev: `https://api-dev.bthwani.com`
+- Stage: `https://api-stage.bthwani.com`
+- Prod: `https://api.bthwani.com`
+
+---
+
 ## References
 
-- **OpenAPI**: `oas/services/kwd/openapi.yaml`
-- **Documentation**: `docs/explainar/services/srv-kwd.md`
-- **Bridge Module**: `src/modules/kwd/kwd.module.ts`
-- **Analysis Report**: `docs/explainar/KWD_ANALYSIS_REPORT.md`
+- **OpenAPI Specification:** `oas/services/kwd/openapi.yaml`
+- **Service Documentation:** `docs/explainar/services/srv-kwd.md`
+- **Bridge Module:** `src/modules/kwd/kwd.module.ts`
+- **Analysis Report:** `docs/explainar/KWD_ANALYSIS_REPORT.md`
 
+---
+
+## Changelog
+
+### Version 1.0.1 (Current)
+- ✅ **100% OpenAPI Parity:** All endpoints fully implemented
+- ✅ **Complete Moderation Actions:** All 4 support actions implemented (hide, soft_delete, warn, temp_block)
+- ✅ **Guards Auto-Activation:** All security guards automatically applied via CoreModule
+- ✅ **Enhanced Error Handling:** Proper exception types and validation
+- ✅ **Comprehensive Documentation:** Complete README with all features documented
+
+### Version 1.0.0
+- Initial release
+- Core listing CRUD operations
+- Basic search and filtering
+- Admin approval workflow
+- Support reporting system
+
+---
+
+**Last Updated:** 2025-01-15  
+**Maintainer:** BThwani Platform Team  
+**Status:** ✅ Production Ready

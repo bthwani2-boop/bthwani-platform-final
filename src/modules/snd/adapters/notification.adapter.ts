@@ -50,7 +50,7 @@ export class SndNotificationAdapter {
         {
           request_id: request.id,
           requester_id: request.requester_id,
-          captain_id: request.assigned_captain_id,
+          provider_id: request.assigned_provider_id,
         },
       );
     } catch (error) {
@@ -108,40 +108,6 @@ export class SndNotificationAdapter {
     }
   }
 
-  async notifyCloseCodeGenerated(request: SndRequestEntity): Promise<void> {
-    try {
-      await this.httpClient.post(`${this.notificationsApiUrl}/api/notifications/snd/close/code`, {
-        request_id: request.id,
-        requester_id: request.requester_id,
-        captain_id: request.assigned_captain_id,
-      });
-    } catch (error) {
-      this.logger.error(
-        'Failed to send close code notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId: request.id },
-      );
-    }
-  }
-
-  async notifyRequestClosed(request: SndRequestEntity): Promise<void> {
-    try {
-      await this.httpClient.post(
-        `${this.notificationsApiUrl}/api/notifications/snd/request/closed`,
-        {
-          request_id: request.id,
-          requester_id: request.requester_id,
-          captain_id: request.assigned_captain_id,
-        },
-      );
-    } catch (error) {
-      this.logger.error(
-        'Failed to send request closed notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId: request.id },
-      );
-    }
-  }
 
   async notifyProviderRequestAssigned(
     request: SndRequestEntity,

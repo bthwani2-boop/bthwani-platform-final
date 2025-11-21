@@ -188,14 +188,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Listing'
         '404':
-          description: Listing not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
+  /knz/listings/{listing_id}/favorite:
     post:
       operationId: knz_toggle_favorite
       tags:
@@ -219,9 +216,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/FavoriteToggleResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -254,7 +251,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FavoritesResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -273,12 +270,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateOrderRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '201':
           description: Order created successfully
@@ -287,11 +280,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzOrder'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         '409':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Conflict'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -335,7 +328,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OrdersListResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -363,12 +356,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzOrder'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
+  /knz/orders/{id}/pay:
     post:
       operationId: knz_fund_escrow
       tags:
@@ -384,12 +378,7 @@ paths:
           schema:
             type: string
             format: uuid
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Escrow funded successfully
@@ -398,11 +387,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzOrder'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         '409':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Conflict'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -422,12 +411,7 @@ paths:
           schema:
             type: string
             format: uuid
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Order dispatched successfully
@@ -436,13 +420,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/DispatchDlsResponse'
         '400':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/BadRequest'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         '409':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Conflict'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -470,11 +454,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzOrder'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         '409':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Conflict'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -513,9 +497,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ChatMessagesResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -548,9 +532,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzChatMessage'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -593,7 +577,7 @@ paths:
                   success:
                     type: boolean
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -619,7 +603,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AbuseReport'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -638,12 +622,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateCategoryRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '201':
           description: Category created successfully
@@ -652,11 +632,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Category'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '409':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Conflict'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -703,9 +683,9 @@ paths:
                 items:
                   $ref: '#/components/schemas/Category'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -733,11 +713,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Category'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -756,18 +736,13 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateCategoryRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
       responses:
         '200':
           description: Category updated successfully
@@ -776,11 +751,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Category'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -800,12 +775,7 @@ paths:
           schema:
             type: string
             format: uuid
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Category enabled successfully
@@ -814,11 +784,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Category'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -838,12 +808,7 @@ paths:
           schema:
             type: string
             format: uuid
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '200':
           description: Category disabled successfully
@@ -852,11 +817,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Category'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -875,12 +840,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateFeeProfileRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '201':
           description: Fee profile created successfully
@@ -889,11 +850,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeeProfile'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '409':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Conflict'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -935,9 +896,9 @@ paths:
                 items:
                   $ref: '#/components/schemas/FeeProfile'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -965,11 +926,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeeProfile'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -988,18 +949,13 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateFeeProfileRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
       responses:
         '200':
           description: Fee profile updated successfully
@@ -1008,11 +964,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeeProfile'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1059,9 +1015,9 @@ paths:
                 items:
                   $ref: '#/components/schemas/FeeProfile'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1103,9 +1059,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/AbuseReportsListResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1133,14 +1089,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/AbuseReport'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
+  /knz/admin/abuse/reports/{id}/resolve:
     put:
       operationId: knz_admin_resolve_abuse_report
       tags:
@@ -1156,18 +1113,13 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/ResolveReportRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
       responses:
         '200':
           description: Abuse report resolved successfully
@@ -1176,11 +1128,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/AbuseReport'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1200,18 +1152,13 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/ModerateListingRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
       responses:
         '200':
           description: Listing moderated successfully
@@ -1220,11 +1167,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Listing'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1271,9 +1218,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ListingsListResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1301,11 +1248,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Listing'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1357,9 +1304,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/OrdersListResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1387,11 +1334,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzOrder'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1433,9 +1380,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/AbuseReportsListResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1463,11 +1410,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/AbuseReport'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1499,9 +1446,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/MetricsResponse'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1520,12 +1467,8 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ExportDataRequest'
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
       responses:
         '202':
           description: Export request accepted
@@ -1534,11 +1477,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/KnzExportResponse'
         '400':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/BadRequest'
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1576,9 +1519,9 @@ paths:
                 items:
                   type: object
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1610,9 +1553,9 @@ paths:
               schema:
                 type: object
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1633,9 +1576,9 @@ paths:
               schema:
                 type: object
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         default:
           $ref: '#/components/schemas/Problem'
 
@@ -1655,6 +1598,7 @@ paths:
           schema:
             type: string
             format: uuid
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
@@ -1667,12 +1611,6 @@ paths:
                 reason:
                   type: string
                   maxLength: 500
-      headers:
-        Idempotency-Key:
-          description: Idempotency key for request deduplication
-          required: true
-          schema:
-            type: string
       responses:
         '200':
           description: Decision approved successfully
@@ -1681,15 +1619,119 @@ paths:
               schema:
                 type: object
         '401':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Unauthorized'
         '403':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/Forbidden'
         '404':
-          $ref: '#/components/schemas/Problem'
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/schemas/Problem'
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Idempotency key for safely retrying requests.
+  responses:
+    BadRequest:
+      description: Bad request (400) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            bad_request:
+              summary: Bad request example
+              description: Bad request error response
+              value:
+                type: https://errors.bthwani.com/common/bad_request
+                title: Bad Request
+                status: 400
+                code: KNZ-400-BAD-REQUEST
+                detail: The request is malformed or contains invalid parameters.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    Unauthorized:
+      description: Unauthorized (401) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            unauthorized:
+              summary: Unauthorized example
+              description: Unauthorized error response
+              value:
+                type: https://errors.bthwani.com/common/unauthorized
+                title: Unauthorized
+                status: 401
+                code: KNZ-401-UNAUTHORIZED
+                detail: Authentication required or token is invalid.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    NotFound:
+      description: Not found (404) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            not_found:
+              summary: Not found example
+              description: Not found error response
+              value:
+                type: https://errors.bthwani.com/common/not_found
+                title: Not Found
+                status: 404
+                code: KNZ-404-NOT-FOUND
+                detail: The requested resource was not found.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    Forbidden:
+      description: Forbidden (403) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            forbidden:
+              summary: Forbidden example
+              description: Forbidden error response
+              value:
+                type: https://errors.bthwani.com/common/forbidden
+                title: Forbidden
+                status: 403
+                code: KNZ-403-FORBIDDEN
+                detail: Access denied. Insufficient permissions.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    Conflict:
+      description: Conflict (409) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            conflict:
+              summary: Conflict example
+              description: Conflict error response
+              value:
+                type: https://errors.bthwani.com/common/conflict
+                title: Conflict
+                status: 409
+                code: KNZ-409-CONFLICT
+                detail: The request conflicts with the current state of the resource.
+                traceId: '00000000000000000000000000000000'
+                errors: []
   schemas:
     Problem:
       type: object
@@ -2514,9 +2556,3 @@ components:
         expires_at:
           type: string
           format: date-time
-
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT

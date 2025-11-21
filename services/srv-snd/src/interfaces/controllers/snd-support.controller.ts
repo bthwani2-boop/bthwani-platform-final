@@ -22,7 +22,7 @@ import { RbacGuard } from '../../../core/guards/rbac.guard';
 import { StepUpGuard } from '../../../core/guards/step-up.guard';
 import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
 
-@ApiTags('SND Support')
+@ApiTags('DASH-SUPPORT')
 @Controller('api/snd/support')
 @UseGuards(JwtAuthGuard, RbacGuard)
 export class SndSupportController {
@@ -32,15 +32,24 @@ export class SndSupportController {
   ) {}
 
   @Get('cases')
-  @ApiOperation({ summary: 'List support cases' })
-  @ApiResponse({ status: 200, description: 'Cases listed' })
+  @ApiOperation({ 
+    summary: 'List support cases',
+    operationId: 'snd_support_cases_list',
+    description: 'List SND support cases (support only)'
+  })
+  @ApiResponse({ status: 200, description: 'Support cases list' })
   async listCases(@Query() query: ListSupportCasesDto) {
     return this.requestQueryService.findSupportCases(query);
   }
 
   @Get('cases/:case_id')
-  @ApiOperation({ summary: 'Get case details' })
-  @ApiResponse({ status: 200, description: 'Case details' })
+  @ApiOperation({ 
+    summary: 'Get case details',
+    operationId: 'snd_support_case_detail',
+    description: 'Get support case details with audit messages (support only)'
+  })
+  @ApiResponse({ status: 200, description: 'Case details with chat messages' })
+  @ApiResponse({ status: 404, description: 'Case not found' })
   async getCase(@Param('case_id') caseId: string) {
     const request = await this.requestQueryService.findRequest(caseId, 'system');
     const messages = await this.chatService.getAuditMessages(caseId);
@@ -53,8 +62,13 @@ export class SndSupportController {
   @Post('actions')
   @UseGuards(IdempotencyGuard, StepUpGuard)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Apply support action' })
-  @ApiResponse({ status: 200, description: 'Action applied' })
+  @ApiOperation({ 
+    summary: 'Apply support action',
+    operationId: 'snd_support_action_apply',
+    description: 'Apply support action (discount, cancel, reroute, manual close, escalate). Step-up required for sensitive operations.'
+  })
+  @ApiResponse({ status: 200, description: 'Action applied successfully' })
+  @ApiResponse({ status: 404, description: 'Request not found' })
   async applyAction(
     @Body() actionDto: ApplySupportActionDto,
     @Headers('idempotency-key') idempotencyKey: string,

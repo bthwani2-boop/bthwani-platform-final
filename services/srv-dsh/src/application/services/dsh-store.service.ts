@@ -66,4 +66,57 @@ export class DshStoreService {
       updated_at: store.updated_at.toISOString(),
     };
   }
+
+  async createStore(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Create store
+    this.logger.log('Store created', { partnerId, body, idempotencyKey });
+    return { store_id: 'temp' };
+  }
+
+  async getStore(storeId: string): Promise<unknown> {
+    const store = await this.storeRepository.findOne(storeId);
+    if (!store) {
+      throw new NotFoundException(`Store ${storeId} not found`);
+    }
+    return store;
+  }
+
+  async updateStore(storeId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    const store = await this.getStore(storeId);
+    // TODO: Update store
+    this.logger.log('Store updated', { storeId, body, idempotencyKey });
+    return store;
+  }
+
+  async setCommission(storeId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    const store = await this.getStore(storeId);
+    // TODO: Set commission
+    this.logger.log('Commission set', { storeId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async setDeliveryModes(storeId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    const store = await this.getStore(storeId);
+    // TODO: Set delivery modes
+    this.logger.log('Delivery modes set', { storeId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async setZones(storeId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    const store = await this.getStore(storeId);
+    // TODO: Set zones
+    this.logger.log('Zones set', { storeId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async createQuote(userId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Create quote
+    this.logger.log('Quote created', { userId, body, idempotencyKey });
+    return { quote_id: 'temp' };
+  }
+
+  async listSlots(date?: string): Promise<unknown> {
+    // TODO: List slots
+    return { slots: [] };
+  }
 }

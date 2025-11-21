@@ -19,6 +19,8 @@ import { ClaimStatus } from '../../infrastructure/entities/claim.entity';
 import { ReportStatus } from '../../infrastructure/entities/report.entity';
 import { IdParamDto } from '../dto/common/id-param.dto';
 import { ListReportsDto } from '../dto/reports/list-reports.dto';
+import { UpdateReportStatusDto } from '../dto/reports/update-report-status.dto';
+import { RejectClaimDto } from '../dto/claims/reject-claim.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
@@ -78,7 +80,7 @@ export class MrfAdminController {
   @HttpCode(HttpStatus.OK)
   async updateReportStatus(
     @Param() params: IdParamDto,
-    @Body('status') status: ReportStatus,
+    @Body() updateDto: UpdateReportStatusDto,
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
@@ -86,7 +88,7 @@ export class MrfAdminController {
     return this.reportCommandService.updateReportStatus(
       params.id,
       user.sub,
-      status,
+      updateDto.status,
       idempotencyKey,
     );
   }
@@ -131,10 +133,15 @@ export class MrfAdminController {
   @HttpCode(HttpStatus.OK)
   async rejectClaim(
     @Param() params: IdParamDto,
-    @Body('reason') reason: string,
+    @Body() rejectDto: RejectClaimDto,
     @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.claimService.updateClaimStatus(params.id, ClaimStatus.REJECTED, user.sub, reason);
+    return this.claimService.updateClaimStatus(
+      params.id,
+      ClaimStatus.REJECTED,
+      user.sub,
+      rejectDto.reason,
+    );
   }
 }

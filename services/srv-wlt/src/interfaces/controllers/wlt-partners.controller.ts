@@ -22,7 +22,7 @@ import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
 import { Roles } from '../../../core/guards/rbac.guard';
 import { AccountType } from '../entities/account.entity';
 
-@ApiTags('APP-PARTNER Finance')
+@ApiTags('PartnerFinance')
 @Controller('wallet/partner')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -36,7 +36,11 @@ export class WltPartnersController {
   ) {}
 
   @Get('finance/overview')
-  @ApiOperation({ summary: 'Get partner finance overview' })
+  @ApiOperation({
+    operationId: 'wlt_partner_finance_overview',
+    summary: 'نظرة عامة على الوضع المالي للشريك.',
+    description: 'Gets partner finance overview including total sales, commissions, net payable, and pending balance.',
+  })
   async getFinanceOverview(@CurrentUser() user: JwtPayload): Promise<unknown> {
     // Get partner account
     const account = await this.accountService.getAccountByOwnerAndType(
@@ -110,7 +114,11 @@ export class WltPartnersController {
   }
 
   @Get('ledger')
-  @ApiOperation({ summary: 'Get partner ledger transactions' })
+  @ApiOperation({
+    operationId: 'wlt_partner_ledger',
+    summary: 'دفتر الأستاذ للشريك.',
+    description: 'Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.',
+  })
   async getLedger(
     @CurrentUser() user: JwtPayload,
     @Query('service') service?: string,
@@ -160,7 +168,11 @@ export class WltPartnersController {
   }
 
   @Get('settlements')
-  @ApiOperation({ summary: 'List partner settlements (read-only)' })
+  @ApiOperation({
+    operationId: 'wlt_partner_settlements_list',
+    summary: 'قائمة تسويات الشريك.',
+    description: 'Lists partner settlements. Read-only, masked.',
+  })
   async listSettlements(
     @CurrentUser() user: JwtPayload,
     @Query('status') status?: string,
@@ -208,7 +220,11 @@ export class WltPartnersController {
   }
 
   @Get('settlements/:settlement_id')
-  @ApiOperation({ summary: 'Get settlement details' })
+  @ApiOperation({
+    operationId: 'wlt_partner_settlements_get',
+    summary: 'تفاصيل تسوية شريك محدد.',
+    description: 'Gets settlement details for a partner. Read-only, masked.',
+  })
   async getSettlement(
     @CurrentUser() user: JwtPayload,
     @Param('settlement_id') settlementId: string,
@@ -262,7 +278,11 @@ export class WltPartnersController {
   @Post('exports')
   @UseGuards(IdempotencyGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true })
-  @ApiOperation({ summary: 'Export finance report' })
+  @ApiOperation({
+    operationId: 'wlt_partner_exports',
+    summary: 'تصدير تقرير مالي للشريك.',
+    description: 'Exports finance report for partner. Always masked.',
+  })
   @HttpCode(HttpStatus.ACCEPTED)
   async exportFinanceReport(
     @CurrentUser() user: JwtPayload,

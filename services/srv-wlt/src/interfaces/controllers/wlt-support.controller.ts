@@ -5,7 +5,7 @@ import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 
-@ApiTags('WLT Support')
+@ApiTags('Support')
 @Controller('wallet/support')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -13,9 +13,13 @@ export class WltSupportController {
   constructor(private readonly balanceService: BalanceService) {}
 
   @Get('accounts/:account_id/snapshot')
-  @ApiOperation({ summary: 'Masked snapshot for support diagnostics' })
-  @ApiResponse({ status: 200, description: 'Snapshot retrieved successfully' })
-  @ApiResponse({ status: 404, description: 'Account not found' })
+  @ApiOperation({
+    operationId: 'wlt_support_account_snapshot',
+    summary: 'لقطة محجوبة للحساب للتشخيص.',
+    description: 'Gets masked snapshot for support diagnostics.',
+  })
+  @ApiResponse({ status: 200, description: 'تم استرجاع اللقطة بنجاح.' })
+  @ApiResponse({ status: 404, description: 'الحساب غير موجود.' })
   async getAccountSnapshot(
     @Param('account_id') accountId: string,
     @CurrentUser() user: JwtPayload,

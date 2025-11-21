@@ -12,17 +12,17 @@ import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { JournalEntrySource } from '../../../domain';
 
-export class JournalLineDto {
-  @ApiProperty({ description: 'Ledger account ID' })
+export class JournalLineRequest {
+  @ApiProperty({ description: 'Account ID' })
   @IsString()
-  ledger_account_id!: string;
+  account_id!: string;
 
-  @ApiProperty({ description: 'Debit amount (in YER fils)' })
+  @ApiProperty({ description: 'Debit amount' })
   @IsNumber()
   @Min(0)
   debit!: number;
 
-  @ApiProperty({ description: 'Credit amount (in YER fils)' })
+  @ApiProperty({ description: 'Credit amount' })
   @IsNumber()
   @Min(0)
   credit!: number;
@@ -31,34 +31,25 @@ export class JournalLineDto {
   @IsOptional()
   @IsString()
   description?: string;
-
-  @ApiProperty({ description: 'Dimension tags', required: false })
-  @IsOptional()
-  dimension_tags?: Record<string, string>;
 }
 
 export class CreateJournalEntryDto {
-  @ApiProperty({ description: 'Entry date' })
+  @ApiProperty({ description: 'Entry date', format: 'date' })
   @IsDateString()
-  date!: string;
+  entry_date!: string;
 
-  @ApiProperty({ description: 'Entry source', enum: JournalEntrySource })
-  @IsEnum(JournalEntrySource)
-  source!: JournalEntrySource;
+  @ApiProperty({ description: 'Entry description' })
+  @IsString()
+  description!: string;
 
-  @ApiProperty({ description: 'Source reference', required: false })
+  @ApiProperty({ description: 'Entry source', required: false })
   @IsOptional()
   @IsString()
-  source_ref?: string;
+  source?: string;
 
-  @ApiProperty({ description: 'Entry description', required: false })
-  @IsOptional()
-  @IsString()
-  description?: string;
-
-  @ApiProperty({ description: 'Journal lines', type: [JournalLineDto] })
+  @ApiProperty({ description: 'Journal lines', type: [JournalLineRequest] })
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => JournalLineDto)
-  lines!: JournalLineDto[];
+  @Type(() => JournalLineRequest)
+  lines!: JournalLineRequest[];
 }

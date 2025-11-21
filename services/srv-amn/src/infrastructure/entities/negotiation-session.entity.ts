@@ -26,8 +26,8 @@ export class NegotiationSessionEntity {
   @Property({ type: 'varchar', length: 255 })
   offer_id!: string;
 
-  @Property({ type: 'varchar', length: 255 })
-  captain_id!: string;
+  @Property({ type: 'varchar', length: 255, nullable: true })
+  captain_id?: string; // Nullable for passenger offers that haven't been assigned a captain yet
 
   @Property({ type: 'varchar', length: 255 })
   passenger_id!: string;

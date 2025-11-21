@@ -1,7 +1,7 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
-  title: BThwani — DSH Service API
-  version: '2025-11-13'
+  title: BThwani ? DSH Service API
+  version: '2.2.1'
   description: 'Aggregated OpenAPI specification generated from DSH routes catalog.
 
 
@@ -88,7 +88,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Search audit logs by entity/action/date
-      description: Search audit logs by entity/action/date
       x-action-id: search_audit
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Allowlist,Problem,Pagination,Auth)
@@ -136,7 +135,6 @@ paths:
       tags:
         - admin.decisions
       summary: List governance decisions and statuses.
-      description: List governance decisions and statuses.
       x-action-id: list_decisions
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: admin
@@ -174,7 +172,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: List platform orders with filters
-      description: List platform orders with filters
       x-action-id: list_orders
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Allowlist,Problem,Pagination,Auth)
@@ -213,7 +210,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Get order details with audit trail
-      description: Get order details with audit trail
       x-action-id: get_order
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Allowlist,Problem,PathParam,Auth)
@@ -245,7 +241,6 @@ paths:
       tags:
         - admin.feature_flags
       summary: List feature flags with environment and scope.
-      description: List feature flags with environment and scope.
       x-action-id: list_feature_flags
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: admin
@@ -283,7 +278,6 @@ paths:
       tags:
         - admin.feature_flags
       summary: Toggle a feature flag on/off for a scope.
-      description: Toggle a feature flag on/off for a scope.
       x-action-id: toggle_feature_flag
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
       x-rbac-role: admin
@@ -321,7 +315,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Create vendor settlement batch (dual-sign required)
-      description: Create vendor settlement batch (dual-sign required)
       x-action-id: create_batch
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Idem,Allowlist,Problem,Auth,Step-Up)
@@ -355,7 +348,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Approve settlement batch (dual-sign)
-      description: Approve settlement batch (dual-sign)
       x-action-id: approve_batch
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Idem,Allowlist,Problem,Auth,Step-Up,Audit-Immutable)
@@ -394,7 +386,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Admin overview metrics
-      description: Admin overview metrics
       x-action-id: load_metrics
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Allowlist,Problem,Auth)
@@ -420,7 +411,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: List partners with filters
-      description: List partners with filters
       x-action-id: list_partners
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Allowlist,Problem,Pagination,Auth)
@@ -467,7 +457,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Create partner account
-      description: Create partner account
       x-action-id: create_partner
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Idem,Allowlist,Problem,Auth)
@@ -501,7 +490,6 @@ paths:
       tags:
         - admin.partners
       summary: Load partner details including policies/zones.
-      description: Load partner details including policies/zones.
       x-action-id: load_partner
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: admin
@@ -531,7 +519,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Update partner profile and policies
-      description: Update partner profile and policies
       x-action-id: update_partner
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Idem,Allowlist,Problem,Auth,PathParam)
@@ -570,7 +557,6 @@ paths:
       tags:
         - admin.partners
       summary: Approve partner after KYC review.
-      description: Approve partner after KYC review.
       x-action-id: approve_partner
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
       x-rbac-role: admin
@@ -608,7 +594,6 @@ paths:
       tags:
         - admin.partners
       summary: Reject partner application with reason.
-      description: Reject partner application with reason.
       x-action-id: reject_partner
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
       x-rbac-role: admin
@@ -646,7 +631,6 @@ paths:
       tags:
         - admin.runtime_vars
       summary: List runtime variables with scope precedence.
-      description: List runtime variables with scope precedence.
       x-action-id: list_runtime_vars
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: admin
@@ -683,7 +667,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Update runtime VAR_* with audit and previews
-      description: Update runtime VAR_* with audit and previews
       x-action-id: update_vars
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Idem,Allowlist,Problem,Auth,Audit-Immutable)
@@ -717,7 +700,6 @@ paths:
       tags:
         - admin.runtime_vars
       summary: Create or update a runtime variable.
-      description: Create or update a runtime variable.
       x-action-id: upsert_runtime_var
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
       x-rbac-role: admin
@@ -750,7 +732,6 @@ paths:
       tags:
         - admin.runtime_vars
       summary: Delete a runtime variable.
-      description: Delete a runtime variable.
       x-action-id: delete_runtime_var
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
       x-rbac-role: admin
@@ -782,7 +763,6 @@ paths:
       tags:
         - DASH-ADMIN
       summary: Rotate keys; enforce vault storage; record audit
-      description: Rotate keys; enforce vault storage; record audit
       x-action-id: rotate_keys
       x-entity-code: DASH-ADMIN
       x-guards: PASS(Idem,Allowlist,Problem,Auth,Step-Up,Audit-Immutable)
@@ -816,7 +796,6 @@ paths:
       tags:
         - admin.users
       summary: List users with roles and status.
-      description: List users with roles and status.
       x-action-id: list_users
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: admin
@@ -854,7 +833,6 @@ paths:
       tags:
         - admin.users
       summary: Assign or update user roles with step-up.
-      description: Assign or update user roles with step-up.
       x-action-id: assign_role
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
       x-rbac-role: admin
@@ -1300,7 +1278,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Search customers, masked PII, cursor pagination.
-      description: Search customers, masked PII, cursor pagination.
       x-action-id: search
       x-entity-code: DASH-CRM
       x-guards: PASS(Allowlist,Problem,Pagination,Masking)
@@ -1339,7 +1316,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Customer profile with masking and role-based reveal.
-      description: Customer profile with masking and role-based reveal.
       x-action-id: details
       x-entity-code: DASH-CRM
       x-guards: PASS(Allowlist,Problem,PathParam,Masking)
@@ -1371,7 +1347,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Create controlled unmask request; requires Step-Up and auditing.
-      description: Create controlled unmask request; requires Step-Up and auditing.
       x-action-id: request_unmask
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up,Audit-Immutable)
@@ -1410,7 +1385,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Start masked export; Privacy-Export enforced.
-      description: Start masked export; Privacy-Export enforced.
       x-action-id: export_masked
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export)
@@ -1444,7 +1418,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Dry-run only unmasked export; blocked in Sensitive Mode.
-      description: Dry-run only unmasked export; blocked in Sensitive Mode.
       x-action-id: export_unmasked_dryrun
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,OPA-Guard)
@@ -1473,10 +1446,9 @@ paths:
       tags:
         - DASH-CRM
       summary: Inbound provider messages; signature + anti-replay enforced.
-      description: Inbound provider messages; signature + anti-replay enforced.
       x-action-id: inbound_webhook
       x-entity-code: DASH-CRM
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -1505,7 +1477,6 @@ paths:
       tags:
         - DASH-CRM
       summary: List available CRM reports.
-      description: List available CRM reports.
       x-action-id: list
       x-entity-code: DASH-CRM
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -1543,7 +1514,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Generate a report; background job id returned.
-      description: Generate a report; background job id returned.
       x-action-id: generate
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -1577,7 +1547,6 @@ paths:
       tags:
         - DASH-CRM
       summary: List tickets with cursor pagination; masked PII.
-      description: List tickets with cursor pagination; masked PII.
       x-action-id: load_inbox
       x-entity-code: DASH-CRM
       x-guards: PASS(Allowlist,Problem,Pagination,Masking)
@@ -1616,7 +1585,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Get ticket details and timeline.
-      description: Get ticket details and timeline.
       x-action-id: open_ticket
       x-entity-code: DASH-CRM
       x-guards: PASS(Allowlist,Problem,PathParam,Masking)
@@ -1648,7 +1616,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Assign ticket to agent; step-up may be required.
-      description: Assign ticket to agent; step-up may be required.
       x-action-id: assign_owner
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
@@ -1687,7 +1654,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Post a masked reply; AES-GCM field encryption; audit log.
-      description: Post a masked reply; AES-GCM field encryption; audit log.
       x-action-id: reply
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking,Audit-Immutable)
@@ -1722,7 +1688,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Acknowledge messages as read.
-      description: Acknowledge messages as read.
       x-action-id: ack_read
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -1761,7 +1726,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Update tags.
-      description: Update tags.
       x-action-id: update_tags
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -1800,7 +1764,6 @@ paths:
       tags:
         - DASH-CRM
       summary: Approve unmask after dual control.
-      description: Approve unmask after dual control.
       x-action-id: approve_unmask
       x-entity-code: DASH-CRM
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
@@ -1839,7 +1802,6 @@ paths:
       tags:
         - APP-USER
       summary: List allowed cancel reasons.
-      description: List allowed cancel reasons.
       x-action-id: dls_cancel_reasons_list
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -1865,7 +1827,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Set on-duty/off-duty and service zones.
-      description: Set on-duty/off-duty and service zones.
       x-action-id: set_availability
       x-guards: PASS(Idem,Allowlist,Problem)
       x-rbac-role: captain
@@ -1898,7 +1859,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Captain earnings summary.
-      description: Captain earnings summary.
       x-action-id: load_earnings
       x-guards: PASS(Allowlist,Problem)
       x-rbac-role: captain
@@ -1923,7 +1883,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Periodic captain location heartbeat.
-      description: Periodic captain location heartbeat.
       x-action-id: update_location
       x-guards: PASS(Idem,Allowlist,Problem)
       x-rbac-role: captain
@@ -1956,7 +1915,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: List assigned/available orders for captain (cursor/limit).
-      description: List assigned/available orders for captain (cursor/limit).
       x-action-id: list_orders
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: captain
@@ -1994,7 +1952,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Get order details and current state.
-      description: Get order details and current state.
       x-action-id: load_order
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2025,7 +1982,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Accept an available order.
-      description: Accept an available order.
       x-action-id: accept_order
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2063,7 +2019,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Mark arrived at customer location.
-      description: Mark arrived at customer location.
       x-action-id: arrived_customer
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2101,7 +2056,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Mark arrived at store.
-      description: Mark arrived at store.
       x-action-id: arrived_store
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2139,7 +2093,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Chat history with masking and pagination.
-      description: Chat history with masking and pagination.
       x-action-id: list_messages
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Masking)
       x-rbac-role: captain
@@ -2181,7 +2134,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Send chat message with phone/links masking.
-      description: Send chat message with phone/links masking.
       x-action-id: send_message
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking)
       x-rbac-role: captain
@@ -2215,7 +2167,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Mark chat messages as read.
-      description: Mark chat messages as read.
       x-action-id: ack_read
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking)
       x-rbac-role: captain
@@ -2253,7 +2204,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Close order with PoD code when required.
-      description: Close order with PoD code when required.
       x-action-id: delivered_pod
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2291,7 +2241,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Confirm items picked up.
-      description: Confirm items picked up.
       x-action-id: picked_up
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2329,7 +2278,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: Reject an offered order.
-      description: Reject an offered order.
       x-action-id: reject_order
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2367,7 +2315,6 @@ paths:
       tags:
         - APP-CAPTAIN
       summary: View order event timeline.
-      description: View order event timeline.
       x-action-id: view_timeline
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: captain
@@ -2394,10 +2341,9 @@ paths:
         - SYSTEM
         - APP-USER
       summary: Inbound provider messages webhook.
-      description: Inbound provider messages webhook.
       x-action-id: inbound_msg_webhook
       x-entity-code: SRV-DSH-01
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -2426,7 +2372,6 @@ paths:
       tags:
         - APP-USER
       summary: List user orders with pagination.
-      description: List user orders with pagination.
       x-action-id: dls_orders_list
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2464,7 +2409,6 @@ paths:
       tags:
         - APP-USER
       summary: Create order according to channel and payment.
-      description: Create order according to channel and payment.
       x-action-id: dls_orders_create
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2498,7 +2442,6 @@ paths:
       tags:
         - APP-USER
       summary: Get order details including state history.
-      description: Get order details including state history.
       x-action-id: dls_orders_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2529,7 +2472,6 @@ paths:
       tags:
         - APP-USER
       summary: Confirm Dark-Store slot or update order minor fields.
-      description: Confirm Dark-Store slot or update order minor fields.
       x-action-id: dls_orders_update
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2568,7 +2510,6 @@ paths:
       tags:
         - APP-USER
       summary: Cancel order within free window if allowed.
-      description: Cancel order within free window if allowed.
       x-action-id: dls_orders_cancel
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2589,6 +2530,7 @@ paths:
   /api/dls/orders/{order_id}/chat/messages:
     get:
       operationId: dls_chat_list
+      description: '? PLANNED: Customer-facing chat messages feature scheduled for future implementation.'
       responses:
         '200':
           description: List chat messages with cursor pagination.
@@ -2606,8 +2548,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: List chat messages with cursor pagination.
-      description: List chat messages with cursor pagination.
+      summary: List chat messages with cursor pagination..
       x-action-id: dls_chat_list
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2632,6 +2573,7 @@ paths:
             maximum: 200
     post:
       operationId: dls_chat_send
+      description: '? PLANNED: Customer-facing chat send feature scheduled for future implementation.'
       responses:
         '200':
           description: Send chat message with masking and field encryption.
@@ -2649,8 +2591,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Send chat message with masking and field encryption.
-      description: Send chat message with masking and field encryption.
+      summary: Send chat message with masking and field encryption..
       x-action-id: dls_chat_send
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2671,6 +2612,7 @@ paths:
   /api/dls/orders/{order_id}/chat/read-ack:
     post:
       operationId: dls_chat_read_ack
+      description: '? PLANNED: Customer-facing chat read acknowledgment feature scheduled for future implementation.'
       responses:
         '200':
           description: Acknowledge chat messages as read.
@@ -2684,8 +2626,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Acknowledge chat messages as read.
-      description: Acknowledge chat messages as read.
+      summary: Acknowledge chat messages as read..
       x-action-id: dls_chat_read_ack
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2723,8 +2664,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Get ETA independent of tracking UI.
-      description: Get ETA independent of tracking UI.
+      summary: Get ETA independent of tracking UI..
       x-action-id: dls_orders_eta_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2738,6 +2678,7 @@ paths:
   /api/dls/orders/{order_id}/feedback:
     post:
       operationId: dls_feedback_create
+      description: '? PLANNED: Order feedback feature scheduled for future implementation.'
       responses:
         '201':
           description: Submit feedback for order/store/captain.
@@ -2755,8 +2696,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Submit feedback for order/store/captain.
-      description: Submit feedback for order/store/captain.
+      summary: Submit feedback for order/store/captain..
       x-action-id: dls_feedback_create
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2777,6 +2717,7 @@ paths:
   /api/dls/orders/{order_id}/notes:
     get:
       operationId: dls_order_notes_list
+      description: '? PLANNED: Customer-facing order notes list feature scheduled for future implementation.'
       responses:
         '200':
           description: List order notes with pagination.
@@ -2794,8 +2735,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: List order notes with pagination.
-      description: List order notes with pagination.
+      summary: List order notes with pagination..
       x-action-id: dls_order_notes_list
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2820,6 +2760,7 @@ paths:
             maximum: 200
     post:
       operationId: dls_order_notes_create
+      description: '? PLANNED: Customer-facing order notes create feature scheduled for future implementation.'
       responses:
         '201':
           description: Add short encrypted note to order timeline.
@@ -2837,8 +2778,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Add short encrypted note to order timeline.
-      description: Add short encrypted note to order timeline.
+      summary: Add short encrypted note to order timeline..
       x-action-id: dls_order_notes_create
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2859,6 +2799,7 @@ paths:
   /api/dls/orders/{order_id}/pickup/close:
     post:
       operationId: dls_pickup_close
+      description: '? PLANNED: Pickup close feature scheduled for future implementation.'
       responses:
         '200':
           description: Close pickup using 6-digit code.
@@ -2876,8 +2817,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Close pickup using 6-digit code.
-      description: Close pickup using 6-digit code.
+      summary: Close pickup using 6-digit code..
       x-action-id: dls_pickup_close
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2898,6 +2838,7 @@ paths:
   /api/dls/orders/{order_id}/pod/verify:
     post:
       operationId: dls_pod_verify
+      description: '? PLANNED: Proof of delivery verification feature scheduled for future implementation.'
       responses:
         '200':
           description: Verify proof of delivery for platform channel.
@@ -2915,8 +2856,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Verify proof of delivery for platform channel.
-      description: Verify proof of delivery for platform channel.
+      summary: Verify proof of delivery for platform channel..
       x-action-id: dls_pod_verify
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2937,6 +2877,7 @@ paths:
   /api/dls/orders/{order_id}/receipt:
     get:
       operationId: dls_receipt_get
+      description: '? PLANNED: Order receipt feature scheduled for future implementation.'
       responses:
         '200':
           description: Get final receipt for the order.
@@ -2954,8 +2895,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Get final receipt for the order.
-      description: Get final receipt for the order.
+      summary: Get final receipt for the order..
       x-action-id: dls_receipt_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -2986,8 +2926,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Reorder quickly from a previous order.
-      description: Reorder quickly from a previous order.
+      summary: Reorder quickly from a previous order..
       x-action-id: dls_orders_reorder
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -3025,8 +2964,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Get order timeline with timestamps and notes.
-      description: Get order timeline with timestamps and notes.
+      summary: Get order timeline with timestamps and notes..
       x-action-id: dls_orders_timeline_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -3040,6 +2978,7 @@ paths:
   /api/dls/orders/{order_id}/tracking:
     get:
       operationId: dls_tracking_get
+      description: '? PLANNED: Order tracking feature scheduled for future implementation.'
       responses:
         '200':
           description: Get delivery tracking info.
@@ -3057,8 +2996,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Get delivery tracking info.
-      description: Get delivery tracking info.
+      summary: Get delivery tracking info..
       x-action-id: dls_tracking_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -3084,11 +3022,10 @@ paths:
       security: []
       tags:
         - SYSTEM
-      summary: Inbound status webhook from external partner middleware.
-      description: Inbound status webhook from external partner middleware.
+      summary: Inbound status webhook from external partner middleware..
       x-action-id: inbound_status_webhook
       x-entity-code: SRV-DSH-01
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -3116,8 +3053,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: List partner orders with cursor/limit and filters.
-      description: List partner orders with cursor/limit and filters.
+      summary: List partner orders with cursor/limit and filters..
       x-action-id: list_orders
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -3155,8 +3091,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Get order details including items and timeline pointer.
-      description: Get order details including items and timeline pointer.
+      summary: Get order details including items and timeline pointer..
       x-action-id: load_order
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -3187,8 +3122,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Accept order for fulfillment (partner or pickup modes).
-      description: Accept order for fulfillment (partner or pickup modes).
+      summary: Accept order for fulfillment (partner or pickup modes)..
       x-action-id: accept_order
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3226,8 +3160,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: List chat messages with pagination.
-      description: List chat messages with pagination.
+      summary: List chat messages with pagination..
       x-action-id: list_messages
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Masking)
@@ -3269,8 +3202,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Send chat message with masking and AES-GCM field encryption.
-      description: Send chat message with masking and AES-GCM field encryption.
+      summary: Send chat message with masking and AES-GCM field encryption..
       x-action-id: send_message
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Masking,Allowlist,Problem,PathParam)
@@ -3304,8 +3236,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Acknowledge chat read status.
-      description: Acknowledge chat read status.
+      summary: Acknowledge chat read status..
       x-action-id: ack_read
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Masking,Allowlist,Problem,PathParam)
@@ -3344,8 +3275,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Confirm handoff to platform captain with PoD token scan if applicable.
-      description: Confirm handoff to platform captain with PoD token scan if applicable.
+      summary: Confirm handoff to platform captain with PoD token scan if applicable..
       x-action-id: handoff_to_captain
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3383,8 +3313,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: List order notes with pagination.
-      description: List order notes with pagination.
+      summary: List order notes with pagination..
       x-action-id: list_notes
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination)
@@ -3428,8 +3357,6 @@ paths:
       tags:
         - APP-PARTNER
       summary: Create encrypted short note visible to staff and user as policy allows.
-      description: Create encrypted short note visible to staff and user as policy
-        allows.
       x-action-id: create_note
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Privacy-Export,Allowlist,Problem,PathParam)
@@ -3467,8 +3394,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Close pickup by verifying 6-digit code from customer.
-      description: Close pickup by verifying 6-digit code from customer.
+      summary: Close pickup by verifying 6-digit code from customer..
       x-action-id: submit_pickup_code
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3506,8 +3432,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Mark order as ready for pickup/hand-off.
-      description: Mark order as ready for pickup/hand-off.
+      summary: Mark order as ready for pickup/hand-off..
       x-action-id: mark_ready
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3528,6 +3453,7 @@ paths:
   /api/dls/partner/orders/{order_id}/receipt/issue:
     post:
       operationId: dls_partner_receipt_issue
+      description: '? PLANNED: Feature scheduled for future implementation.'
       responses:
         '201':
           description: Issue final receipt payload after fulfillment review.
@@ -3545,8 +3471,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Issue final receipt payload after fulfillment review.
-      description: Issue final receipt payload after fulfillment review.
+      summary: Issue final receipt payload after fulfillment review..
       x-action-id: issue_receipt
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3584,8 +3509,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Reject order with a standard reason catalog.
-      description: Reject order with a standard reason catalog.
+      summary: Reject order with a standard reason catalog..
       x-action-id: reject_order
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3623,8 +3547,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: View order timeline for auditing.
-      description: View order timeline for auditing.
+      summary: View order timeline for auditing..
       x-action-id: view_timeline
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -3638,6 +3561,7 @@ paths:
   /api/dls/partners/intake:
     post:
       operationId: dls_partner_intake_start
+      description: '? PLANNED: Partner intake feature scheduled for future implementation.'
       responses:
         '201':
           description: Start partner intake case and create a provisional partner
@@ -3656,8 +3580,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Start partner intake case and create a provisional partner record.
-      description: Start partner intake case and create a provisional partner record.
+      summary: Start partner intake case and create a provisional partner record..
       x-action-id: start_intake
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
@@ -3673,6 +3596,8 @@ paths:
   /api/dls/partners/me/inventory/adjust:
     post:
       operationId: dls_partner_inventory_adjust
+      x-status: planned
+      description: '? PLANNED: Partner inventory adjustment feature scheduled for future implementation.'
       responses:
         '200':
           description: Adjust stock/count for specific SKUs (optional profile).
@@ -3690,8 +3615,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Adjust stock/count for specific SKUs (optional profile).
-      description: Adjust stock/count for specific SKUs (optional profile).
+      summary: Adjust stock/count for specific SKUs (optional profile)..
       x-action-id: adjust_inventory
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -3707,6 +3631,8 @@ paths:
   /api/dls/partners/me/policies:
     get:
       operationId: dls_partner_policies_me_get
+      x-status: planned
+      description: '? PLANNED: Partner policies management feature scheduled for future implementation.'
       responses:
         '200':
           description: Get active delivery modes/platform-partner-pickup policy toggles.
@@ -3724,14 +3650,15 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Get active delivery modes/platform-partner-pickup policy toggles.
-      description: Get active delivery modes/platform-partner-pickup policy toggles.
+      summary: Get active delivery modes/platform-partner-pickup policy toggles..
       x-action-id: load_partner_policies
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem)
       x-rbac-role: partner
     patch:
       operationId: dls_partner_policies_update
+      x-status: planned
+      description: '? PLANNED: Partner policies update feature scheduled for future implementation.'
       responses:
         '200':
           description: Update partner policy toggles subject to admin approval gates.
@@ -3749,8 +3676,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Update partner policy toggles subject to admin approval gates.
-      description: Update partner policy toggles subject to admin approval gates.
+      summary: Update partner policy toggles subject to admin approval gates..
       x-action-id: update_partner_policies
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -3766,6 +3692,8 @@ paths:
   /api/dls/partners/me/slots:
     get:
       operationId: dls_partner_slots_list
+      x-status: planned
+      description: '? PLANNED: Partner slots management feature scheduled for future implementation.'
       responses:
         '200':
           description: List partner-defined pickup/delivery time slots for dark-store
@@ -3785,8 +3713,6 @@ paths:
       tags:
         - APP-PARTNER
       summary: List partner-defined pickup/delivery time slots for dark-store mode.
-      description: List partner-defined pickup/delivery time slots for dark-store
-        mode.
       x-action-id: list_slots
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -3806,6 +3732,8 @@ paths:
             maximum: 200
     post:
       operationId: dls_partner_slots_upsert
+      x-status: planned
+      description: '? PLANNED: Partner slots upsert feature scheduled for future implementation.'
       responses:
         '200':
           description: Create or update a time slot definition.
@@ -3823,8 +3751,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Create or update a time slot definition.
-      description: Create or update a time slot definition.
+      summary: Create or update a time slot definition..
       x-action-id: upsert_slot
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -3840,6 +3767,8 @@ paths:
   /api/dls/partners/me/slots/{slot_id}:
     delete:
       operationId: dls_partner_slots_delete
+      x-status: planned
+      description: '? PLANNED: Partner slot deletion feature scheduled for future implementation.'
       responses:
         '204':
           description: Delete an existing time slot definition.
@@ -3853,8 +3782,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Delete an existing time slot definition.
-      description: Delete an existing time slot definition.
+      summary: Delete an existing time slot definition..
       x-action-id: delete_slot
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -3869,6 +3797,8 @@ paths:
   /api/dls/partners/me/zones:
     get:
       operationId: dls_partner_zones_me_get
+      x-status: planned
+      description: '? PLANNED: Partner zones management feature scheduled for future implementation.'
       responses:
         '200':
           description: Get coverage zones of the store.
@@ -3886,14 +3816,15 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Get coverage zones of the store.
-      description: Get coverage zones of the store.
+      summary: Get coverage zones of the store..
       x-action-id: load_partner_zones
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem)
       x-rbac-role: partner
     patch:
       operationId: dls_partner_zones_update
+      x-status: planned
+      description: '? PLANNED: Partner zones update feature scheduled for future implementation.'
       responses:
         '200':
           description: Update coverage zones subject to review/approval if flagged.
@@ -3911,8 +3842,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-PARTNER
-      summary: Update coverage zones subject to review/approval if flagged.
-      description: Update coverage zones subject to review/approval if flagged.
+      summary: Update coverage zones subject to review/approval if flagged..
       x-action-id: update_partner_zones
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -3928,6 +3858,8 @@ paths:
   /api/dls/partners/pending:
     get:
       operationId: dls_partner_pending_list
+      x-status: planned
+      description: '? PLANNED: Pending partners list feature scheduled for future implementation.'
       responses:
         '200':
           description: List pending partner intakes with pagination.
@@ -3945,8 +3877,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: List pending partner intakes with pagination.
-      description: List pending partner intakes with pagination.
+      summary: List pending partner intakes with pagination..
       x-action-id: list_pending
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -3967,6 +3898,8 @@ paths:
   /api/dls/partners/{partner_id}:
     get:
       operationId: dls_partner_get
+      x-status: planned
+      description: '? PLANNED: Partner details feature scheduled for future implementation.'
       responses:
         '200':
           description: Get partner details.
@@ -3984,8 +3917,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Get partner details.
-      description: Get partner details.
+      summary: Get partner details..
       x-action-id: get_partner
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -3999,6 +3931,8 @@ paths:
   /api/dls/partners/{partner_id}/approve:
     post:
       operationId: dls_partner_approve
+      x-status: planned
+      description: '? PLANNED: Partner approval feature scheduled for future implementation.'
       responses:
         '200':
           description: Approve partner; requires step-up; writes immutable audit.
@@ -4016,8 +3950,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Approve partner; requires step-up; writes immutable audit.
-      description: Approve partner; requires step-up; writes immutable audit.
+      summary: Approve partner; requires step-up; writes immutable audit..
       x-action-id: approve
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem,Step-Up,Audit-Immutable)
@@ -4038,6 +3971,8 @@ paths:
   /api/dls/partners/{partner_id}/bank:
     put:
       operationId: dls_partner_bank_set
+      x-status: planned
+      description: '? PLANNED: Partner bank details feature scheduled for future implementation.'
       responses:
         '200':
           description: Set payout bank details with step-up verification.
@@ -4055,8 +3990,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Set payout bank details with step-up verification.
-      description: Set payout bank details with step-up verification.
+      summary: Set payout bank details with step-up verification..
       x-action-id: set_bank
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Privacy-Export,Allowlist,Problem,Step-Up)
@@ -4077,6 +4011,8 @@ paths:
   /api/dls/partners/{partner_id}/documents:
     post:
       operationId: dls_partner_doc_upload
+      x-status: planned
+      description: '? PLANNED: Partner document upload feature scheduled for future implementation.'
       responses:
         '200':
           description: Upload KYC/permit documents with AV scan and immutable audit
@@ -4095,8 +4031,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Upload KYC/permit documents with AV scan and immutable audit trail.
-      description: Upload KYC/permit documents with AV scan and immutable audit trail.
+      summary: Upload KYC/permit documents with AV scan and immutable audit trail..
       x-action-id: upload_doc
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Anti-Virus,Allowlist,Problem,Audit-Immutable)
@@ -4117,6 +4052,8 @@ paths:
   /api/dls/partners/{partner_id}/identity:
     post:
       operationId: dls_partner_identity_submit
+      x-status: planned
+      description: '? PLANNED: Partner identity submission feature scheduled for future implementation.'
       responses:
         '200':
           description: Submit legal name, CRN, tax id, owner info. Sensitive fields
@@ -4135,9 +4072,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Submit legal name, CRN, tax id, owner info. Sensitive fields masked
-      description: Submit legal name, CRN, tax id, owner info. Sensitive fields masked
-        on export.
+      summary: Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.
       x-action-id: submit_identity
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Privacy-Export,Allowlist,Problem)
@@ -4158,6 +4093,9 @@ paths:
   /api/dls/partners/{partner_id}/notifications:
     post:
       operationId: dls_partner_notifications_dispatch
+      x-status: planned
+      x-internal: true
+      description: '? PLANNED: Partner notifications dispatch feature scheduled for future implementation.'
       responses:
         '200':
           description: Dispatch SMS/WhatsApp notification to partner.
@@ -4171,8 +4109,7 @@ paths:
       tags:
         - SYSTEM
         - APP-USER
-      summary: Dispatch SMS/WhatsApp notification to partner.
-      description: Dispatch SMS/WhatsApp notification to partner.
+      summary: Dispatch SMS/WhatsApp notification to partner..
       x-action-id: dispatch_partner_notify
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,RateLimit,Audit-Immutable,Allowlist,Problem,PathParam,Step-Up)
@@ -4193,6 +4130,8 @@ paths:
   /api/dls/partners/{partner_id}/policies:
     get:
       operationId: dls_partner_policies_get
+      x-status: planned
+      description: '? PLANNED: Partner policies retrieval feature scheduled for future implementation.'
       responses:
         '200':
           description: Get partner policies for platform/partner/pickup modes.
@@ -4210,8 +4149,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Get partner policies for platform/partner/pickup modes.
-      description: Get partner policies for platform/partner/pickup modes.
+      summary: Get partner policies for platform/partner/pickup modes..
       x-action-id: dls_partner_policies_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -4225,6 +4163,8 @@ paths:
   /api/dls/partners/{partner_id}/reject:
     post:
       operationId: dls_partner_reject
+      x-status: planned
+      description: '? PLANNED: Partner rejection feature scheduled for future implementation.'
       responses:
         '200':
           description: Reject with reason; ticket remains for follow up.
@@ -4242,8 +4182,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Reject with reason; ticket remains for follow up.
-      description: Reject with reason; ticket remains for follow up.
+      summary: Reject with reason; ticket remains for follow up..
       x-action-id: reject
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem,Audit-Immutable)
@@ -4281,8 +4220,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Create a store under the partner.
-      description: Create a store under the partner.
+      summary: Create a store under the partner..
       x-action-id: create_store
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem)
@@ -4303,6 +4241,8 @@ paths:
   /api/dls/partners/{partner_id}/submit-review:
     post:
       operationId: dls_partner_submit_review
+      x-status: planned
+      description: '? PLANNED: Partner review submission feature scheduled for future implementation.'
       responses:
         '200':
           description: Submit partner onboarding package for Ops review.
@@ -4320,8 +4260,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Submit partner onboarding package for Ops review.
-      description: Submit partner onboarding package for Ops review.
+      summary: Submit partner onboarding package for Ops review..
       x-action-id: submit_for_review
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem,Audit-Immutable)
@@ -4342,6 +4281,8 @@ paths:
   /api/dls/partners/{partner_id}/users/invite:
     post:
       operationId: dls_partner_manager_invite
+      x-status: planned
+      description: '? PLANNED: Partner manager invitation feature scheduled for future implementation.'
       responses:
         '200':
           description: Invite partner manager to Partner App.
@@ -4359,8 +4300,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Invite partner manager to Partner App.
-      description: Invite partner manager to Partner App.
+      summary: Invite partner manager to Partner App..
       x-action-id: invite_manager
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem)
@@ -4381,6 +4321,8 @@ paths:
   /api/dls/partners/{partner_id}/zones:
     get:
       operationId: dls_partner_zones_get
+      x-status: planned
+      description: '? PLANNED: Partner zones retrieval feature scheduled for future implementation.'
       responses:
         '200':
           description: Get partner coverage zones.
@@ -4398,8 +4340,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Get partner coverage zones.
-      description: Get partner coverage zones.
+      summary: Get partner coverage zones..
       x-action-id: dls_partner_zones_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -4430,8 +4371,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Create preliminary quote or slot for Dark-Store.
-      description: Create preliminary quote or slot for Dark-Store.
+      summary: Create preliminary quote or slot for Dark-Store..
       x-action-id: dls_quotes_create
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -4464,8 +4404,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: List general Dark-Store delivery/pickup slots.
-      description: List general Dark-Store delivery/pickup slots.
+      summary: List general Dark-Store delivery/pickup slots..
       x-action-id: dls_slots_list
       x-entity-code: SRV-DSH-01
       x-guards: PASS
@@ -4503,8 +4442,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Get store details.
-      description: Get store details.
+      summary: Get store details..
       x-action-id: get_store
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -4534,8 +4472,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Update store profile, hours, contacts.
-      description: Update store profile, hours, contacts.
+      summary: Update store profile, hours, contacts..
       x-action-id: update_store
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem)
@@ -4573,8 +4510,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Set sales commission policy; write to audit logs.
-      description: Set sales commission policy; write to audit logs.
+      summary: Set sales commission policy; write to audit logs..
       x-action-id: set_commission
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem,Audit-Immutable)
@@ -4612,8 +4548,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Enable platform/partner/pickup modes as agreed with the partner.
-      description: Enable platform/partner/pickup modes as agreed with the partner.
+      summary: Enable platform/partner/pickup modes as agreed with the partner..
       x-action-id: set_modes
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem)
@@ -4651,8 +4586,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-FIELD
-      summary: Define delivery coverage zones for the store.
-      description: Define delivery coverage zones for the store.
+      summary: Define delivery coverage zones for the store..
       x-action-id: set_zones
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,PathParam,Allowlist,Problem)
@@ -4691,7 +4625,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create payout request (dual-sign later)
-      description: Create payout request (dual-sign later)
       x-action-id: request_payout
       x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
       x-rbac-role: partner_finance
@@ -4724,7 +4657,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Settlement details
-      description: Settlement details
       x-action-id: load_settlement
       x-guards: PASS(Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_finance
@@ -4755,7 +4687,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Settlement batches for store
-      description: Settlement batches for store
       x-action-id: list_settlements
       x-guards: PASS(Allowlist,Problem,Pagination,Security)
       x-rbac-role: partner_finance
@@ -4798,7 +4729,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Load captain profile for review
-      description: Load captain profile for review
       x-action-id: review_captain
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: fleet_ops
@@ -4829,7 +4759,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Approve captain after KYC and vehicle check
-      description: Approve captain after KYC and vehicle check
       x-action-id: approve_captain
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
       x-rbac-role: fleet_ops
@@ -4867,7 +4796,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Force captain offline with reason and TTL
-      description: Force captain offline with reason and TTL
       x-action-id: force_offline
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
       x-rbac-role: fleet_ops
@@ -4905,7 +4833,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Reject captain with reason
-      description: Reject captain with reason
       x-action-id: reject_captain
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: fleet_ops
@@ -4943,7 +4870,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Assign order to captain manually
-      description: Assign order to captain manually
       x-action-id: assign_order
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: fleet_ops
@@ -4981,7 +4907,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Reassign order to another captain
-      description: Reassign order to another captain
       x-action-id: reassign_order
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: fleet_ops
@@ -5019,7 +4944,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: List unassigned delivery orders
-      description: List unassigned delivery orders
       x-action-id: list_unassigned
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: fleet_ops
@@ -5052,7 +4976,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Inbound location webhook with HMAC
-      description: Inbound location webhook with HMAC
       x-action-id: inbound_location_webhook
       x-guards: PASS(Webhook-HMAC,Anti-Replay?300s,Allowlist,Problem)
       x-rbac-role: system
@@ -5083,7 +5006,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Log operational or safety incident
-      description: Log operational or safety incident
       x-action-id: create_incident
       x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: fleet_ops
@@ -5115,7 +5037,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: List incidents with filters
-      description: List incidents with filters
       x-action-id: list_incidents
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: fleet_ops
@@ -5158,7 +5079,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Query live captain locations
-      description: Query live captain locations
       x-action-id: list_locations
       x-guards: PASS(Allowlist,Problem)
       x-rbac-role: fleet_ops
@@ -5195,7 +5115,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: Assign captain(s) to shift
-      description: Assign captain(s) to shift
       x-action-id: assign_shift
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
       x-rbac-role: fleet_ops
@@ -5233,7 +5152,6 @@ paths:
       tags:
         - DASH-FLEET
       summary: List active and planned shifts
-      description: List active and planned shifts
       x-action-id: list_shifts
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: fleet_ops
@@ -5270,8 +5188,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Adjust attendance record with audit.
-      description: Adjust attendance record with audit.
+      summary: Adjust attendance record with audit..
       x-action-id: adjust_attendance
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable)
@@ -5309,8 +5226,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Attendance window summary.
-      description: Attendance window summary.
+      summary: Attendance window summary..
       x-action-id: load_attendance
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem)
@@ -5346,8 +5262,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List benefits.
-      description: List benefits.
+      summary: List benefits..
       x-action-id: list_benefits
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -5385,8 +5300,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Update benefit.
-      description: Update benefit.
+      summary: Update benefit..
       x-action-id: update_benefit
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -5424,8 +5338,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List contracts.
-      description: List contracts.
+      summary: List contracts..
       x-action-id: list_contracts
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -5462,8 +5375,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Create new contract.
-      description: Create new contract.
+      summary: Create new contract..
       x-action-id: create_contract
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -5496,8 +5408,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Update contract.
-      description: Update contract.
+      summary: Update contract..
       x-action-id: update_contract
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -5535,8 +5446,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List employees with pagination.
-      description: List employees with pagination.
+      summary: List employees with pagination..
       x-action-id: list_employees
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -5573,8 +5483,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Create employee.
-      description: Create employee.
+      summary: Create employee..
       x-action-id: create_employee
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -5607,8 +5516,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Get employee profile.
-      description: Get employee profile.
+      summary: Get employee profile..
       x-action-id: load_employee
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -5638,8 +5546,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Update employee.
-      description: Update employee.
+      summary: Update employee..
       x-action-id: update_employee
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -5677,8 +5584,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Deactivate employee (requires Step-Up).
-      description: Deactivate employee (requires Step-Up).
+      summary: Deactivate employee (requires Step-Up)..
       x-action-id: deactivate_employee
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
@@ -5716,8 +5622,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List holidays calendar.
-      description: List holidays calendar.
+      summary: List holidays calendar..
       x-action-id: list_holidays
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem)
@@ -5741,8 +5646,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Create holiday.
-      description: Create holiday.
+      summary: Create holiday..
       x-action-id: create_holiday
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -5770,11 +5674,10 @@ paths:
       security: []
       tags:
         - SYSTEM
-      summary: Inbound payroll processing status.
-      description: Inbound payroll processing status.
+      summary: Inbound payroll processing status..
       x-action-id: payroll_status_webhook
       x-entity-code: DASH-HR
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -5802,8 +5705,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Configure incentive pool and rules.
-      description: Configure incentive pool and rules.
+      summary: Configure incentive pool and rules..
       x-action-id: configure_incentives
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -5836,8 +5738,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List leave requests.
-      description: List leave requests.
+      summary: List leave requests..
       x-action-id: list_leaves
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -5875,8 +5776,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Approve leave.
-      description: Approve leave.
+      summary: Approve leave..
       x-action-id: approve_leave
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -5914,8 +5814,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Reject leave.
-      description: Reject leave.
+      summary: Reject leave..
       x-action-id: reject_leave
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -5953,8 +5852,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Load HR KPIs summary.
-      description: Load HR KPIs summary.
+      summary: Load HR KPIs summary..
       x-action-id: load_metrics
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem)
@@ -5979,8 +5877,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Build payroll draft for a period.
-      description: Build payroll draft for a period.
+      summary: Build payroll draft for a period..
       x-action-id: build_payroll
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up)
@@ -6013,8 +5910,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List payroll runs.
-      description: List payroll runs.
+      summary: List payroll runs..
       x-action-id: list_runs
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -6052,8 +5948,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Approve payroll run.
-      description: Approve payroll run.
+      summary: Approve payroll run..
       x-action-id: approve_payroll
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
@@ -6091,8 +5986,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Export masked payroll for bank file.
-      description: Export masked payroll for bank file.
+      summary: Export masked payroll for bank file..
       x-action-id: export_payroll
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Privacy-Export)
@@ -6130,8 +6024,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Lock payroll run (no further edits).
-      description: Lock payroll run (no further edits).
+      summary: Lock payroll run (no further edits)..
       x-action-id: lock_payroll
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
@@ -6169,8 +6062,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Queue bank payouts batch with dual-sign policy.
-      description: Queue bank payouts batch with dual-sign policy.
+      summary: Queue bank payouts batch with dual-sign policy..
       x-action-id: queue_payouts
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -6208,8 +6100,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List shifts.
-      description: List shifts.
+      summary: List shifts..
       x-action-id: list_shifts
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -6247,8 +6138,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Assign shift to employee.
-      description: Assign shift to employee.
+      summary: Assign shift to employee..
       x-action-id: assign_shift
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -6286,8 +6176,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: List timesheets.
-      description: List timesheets.
+      summary: List timesheets..
       x-action-id: list_timesheets
       x-entity-code: DASH-HR
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -6325,8 +6214,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-HR
-      summary: Approve timesheet.
-      description: Approve timesheet.
+      summary: Approve timesheet..
       x-action-id: approve_timesheet
       x-entity-code: DASH-HR
       x-guards: PASS(Idem,Allowlist,Problem,PathParam)
@@ -6741,7 +6629,7 @@ paths:
         - DASH-MKT
       x-action-id: sms_inbound
       x-entity-code: DASH-MKT
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -6767,7 +6655,7 @@ paths:
         - DASH-MKT
       x-action-id: wa_inbound
       x-entity-code: DASH-MKT
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -6866,7 +6754,7 @@ paths:
       tags:
         - DASH-OPS
       x-action-id: ingest_inbound
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -7138,7 +7026,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Inbound channel webhook with HMAC
-      description: Inbound channel webhook with HMAC
       x-action-id: inbound_msg_webhook
       x-guards: PASS(Webhook-HMAC,Anti-Replay?300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
@@ -7169,7 +7056,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create signed URL for media upload
-      description: Create signed URL for media upload
       x-action-id: create_signed_url
       x-guards: PASS(Idem,Allowlist,Problem,Security)
       x-rbac-role: partner_catalog
@@ -7202,7 +7088,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Overview KPIs and alerts
-      description: Overview KPIs and alerts
       x-action-id: load_overview
       x-guards: PASS(Allowlist,Problem,Security)
       x-rbac-role: partner_owner
@@ -7227,7 +7112,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List partner stores with pagination
-      description: List partner stores with pagination
       x-action-id: list_stores
       x-guards: PASS(Allowlist,Problem,Pagination,Security)
       x-rbac-role: partner_owner
@@ -7265,7 +7149,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Get store details
-      description: Get store details
       x-action-id: load_store
       x-guards: PASS(Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_owner
@@ -7295,7 +7178,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Update store profile and settings
-      description: Update store profile and settings
       x-action-id: update_store
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_owner
@@ -7333,7 +7215,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Open/close store
-      description: Open/close store
       x-action-id: toggle_availability
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_owner
@@ -7371,7 +7252,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List chat threads (masked)
-      description: List chat threads (masked)
       x-action-id: list_threads
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Masking,Security)
       x-rbac-role: partner_support
@@ -7414,7 +7294,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Send chat message (masked)
-      description: Send chat message (masked)
       x-action-id: send_message
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking,Security)
       x-rbac-role: partner_support
@@ -7457,7 +7336,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List coupons
-      description: List coupons
       x-action-id: list_coupons
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
       x-rbac-role: partner_marketing
@@ -7499,7 +7377,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create coupon
-      description: Create coupon
       x-action-id: create_coupon
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_marketing
@@ -7537,7 +7414,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Configure platform/partner/pickup modes
-      description: Configure platform/partner/pickup modes
       x-action-id: set_modes
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_owner
@@ -7575,7 +7451,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Set business hours
-      description: Set business hours
       x-action-id: update_hours
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_owner
@@ -7613,7 +7488,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Bulk inventory update
-      description: Bulk inventory update
       x-action-id: bulk_inventory
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_catalog
@@ -7651,7 +7525,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List menus
-      description: List menus
       x-action-id: list_menus
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
       x-rbac-role: partner_catalog
@@ -7693,7 +7566,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create menu
-      description: Create menu
       x-action-id: create_menu
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_catalog
@@ -7731,7 +7603,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List items in menu
-      description: List items in menu
       x-action-id: list_items
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
       x-rbac-role: partner_catalog
@@ -7779,7 +7650,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create or update item
-      description: Create or update item
       x-action-id: upsert_item
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_catalog
@@ -7827,7 +7697,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List orders with filters
-      description: List orders with filters
       x-action-id: list_orders
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
       x-rbac-role: partner_orders
@@ -7870,7 +7739,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Order details
-      description: Order details
       x-action-id: load_order
       x-guards: PASS(Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_orders
@@ -7906,7 +7774,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Accept order
-      description: Accept order
       x-action-id: accept_order
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_orders
@@ -7949,7 +7816,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Mark order as ready for pickup/delivery
-      description: Mark order as ready for pickup/delivery
       x-action-id: mark_ready
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_orders
@@ -7992,7 +7858,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Reject order with reason
-      description: Reject order with reason
       x-action-id: reject_order
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_orders
@@ -8035,7 +7900,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create or update pricing profiles
-      description: Create or update pricing profiles
       x-action-id: upsert_pricing
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_owner
@@ -8073,7 +7937,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: List promotions
-      description: List promotions
       x-action-id: list_promotions
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
       x-rbac-role: partner_marketing
@@ -8115,7 +7978,6 @@ paths:
       tags:
         - DASH-PARTNER
       summary: Create promotion
-      description: Create promotion
       x-action-id: create_promotion
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
       x-rbac-role: partner_marketing
@@ -8152,8 +8014,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: List decisions with pagination and filters.
-      description: List decisions with pagination and filters.
+      summary: List decisions with pagination and filters..
       x-action-id: list_decisions
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -8190,8 +8051,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Create a new decision record, immutable with audit trail.
-      description: Create a new decision record, immutable with audit trail.
+      summary: Create a new decision record, immutable with audit trail..
       x-action-id: create_decision
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
@@ -8224,8 +8084,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Fetch latest guards report and metrics.
-      description: Fetch latest guards report and metrics.
+      summary: Fetch latest guards report and metrics..
       x-action-id: open_report
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Allowlist,Problem)
@@ -8250,8 +8109,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Trigger guards execution with scope selection. Step-Up required.
-      description: Trigger guards execution with scope selection. Step-Up required.
+      summary: Trigger guards execution with scope selection. Step-Up required..
       x-action-id: run_guards
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up)
@@ -8279,11 +8137,10 @@ paths:
       security: []
       tags:
         - DASH-SSOT
-      summary: Inbound provider webhook with HMAC and anti-replay.
-      description: Inbound provider webhook with HMAC and anti-replay.
+      summary: Inbound provider webhook with HMAC and anti-replay..
       x-action-id: inbound_webhook
       x-entity-code: SRV-SSOT-01
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem)
       x-rbac-role: system
       requestBody:
         required: true
@@ -8311,8 +8168,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Fetch global SSOT index summary with locks and guards status.
-      description: Fetch global SSOT index summary with locks and guards status.
+      summary: Fetch global SSOT index summary with locks and guards status..
       x-action-id: load_index
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Allowlist,Problem)
@@ -8336,8 +8192,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Update SSOT index fields (locked services/apps, guards).
-      description: Update SSOT index fields (locked services/apps, guards).
+      summary: Update SSOT index fields (locked services/apps, guards)..
       x-action-id: update_index
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -8370,8 +8225,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: List chat registry entries and link status.
-      description: List chat registry entries and link status.
+      summary: List chat registry entries and link status..
       x-action-id: list_chats
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -8409,8 +8263,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Apply chat registry patch (append-only).
-      description: Apply chat registry patch (append-only).
+      summary: Apply chat registry patch (append-only)..
       x-action-id: apply_patch
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
@@ -8443,8 +8296,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-SSOT
-      summary: Produce a pre/post snapshot with SHA256 of artifacts.
-      description: Produce a pre/post snapshot with SHA256 of artifacts.
+      summary: Produce a pre/post snapshot with SHA256 of artifacts..
       x-action-id: create_snapshot
       x-entity-code: SRV-SSOT-01
       x-guards: PASS(Idem,Allowlist,Problem)
@@ -8478,7 +8330,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Export masked dataset only
-      description: Export masked dataset only
       x-action-id: export_masked
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export,Step-Up)
@@ -8507,10 +8358,9 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Inbound provider webhook events
-      description: Inbound provider webhook events
       x-action-id: inbound_events
       x-entity-code: DASH-SUPPORT
-      x-guards: PASS(Webhook-HMAC,Anti-Replay≤300s,Allowlist,Problem,Audit-Immutable)
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: system
       requestBody:
         required: true
@@ -8539,7 +8389,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: List tickets with filters and pagination
-      description: List tickets with filters and pagination
       x-action-id: search_tickets
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -8578,7 +8427,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Get ticket details and timeline
-      description: Get ticket details and timeline
       x-action-id: load_ticket
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -8610,7 +8458,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Assign or reassign ticket owner
-      description: Assign or reassign ticket owner
       x-action-id: assign_owner
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable)
@@ -8649,7 +8496,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Upload attachment with antivirus scan
-      description: Upload attachment with antivirus scan
       x-action-id: upload_attachment
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Scan-AV)
@@ -8688,7 +8534,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Redact PII from chat transcript
-      description: Redact PII from chat transcript
       x-action-id: redact_chat
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Privacy-Export,Audit-Immutable)
@@ -8727,7 +8572,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: List ticket notes with cursor
-      description: List ticket notes with cursor
       x-action-id: list_notes
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Allowlist,Problem,PathParam,Pagination)
@@ -8770,7 +8614,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Add encrypted internal note
-      description: Add encrypted internal note
       x-action-id: add_note
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Privacy-Export)
@@ -8809,7 +8652,6 @@ paths:
       tags:
         - DASH-SUPPORT
       summary: Update ticket status with Step-Up
-      description: Update ticket status with Step-Up
       x-action-id: update_status
       x-entity-code: DASH-SUPPORT
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up,Audit-Immutable)
@@ -9193,8 +9035,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Update COD settlement controls.
-      description: Updates cash-on-delivery risk controls and thresholds managed by finance.
+      summary: Update COD settlement controls..
       x-action-id: update_cod_controls
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up)
       x-rbac-role: finance
@@ -9226,8 +9067,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Create finance export job.
-      description: Starts an asynchronous finance export and returns its tracking reference.
+      summary: Create finance export job..
       x-action-id: create_export
       x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export)
       x-rbac-role: finance
@@ -9259,8 +9099,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Fetch finance export details.
-      description: Loads the status and download metadata for a finance export job.
+      summary: Fetch finance export details..
       x-action-id: get_export
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: finance
@@ -9290,8 +9129,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: List general ledger entries.
-      description: Provides paginated general ledger entries filtered by cursor parameters.
+      summary: List general ledger entries..
       x-action-id: list_ledger
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: finance
@@ -9328,8 +9166,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Post manual journal entry.
-      description: Records a balanced manual journal entry with audit and step-up controls.
+      summary: Post manual journal entry..
       x-action-id: post_journal_entry
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,Audit-Immutable)
       x-rbac-role: finance
@@ -9361,8 +9198,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: List payout runs.
-      description: Returns paginated payout batches with optional cursor controls.
+      summary: List payout runs..
       x-action-id: list_payouts
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: finance
@@ -9398,8 +9234,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Create payout run.
-      description: Initiates a new payout batch for suppliers with dual approval controls.
+      summary: Create payout run..
       x-action-id: create_payout
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,DualSign,Audit-Immutable)
       x-rbac-role: finance
@@ -9431,8 +9266,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Fetch payout run details.
-      description: Retrieves status, totals, and audit info for a payout batch.
+      summary: Fetch payout run details..
       x-action-id: load_payout
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: finance
@@ -9462,8 +9296,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Trigger reconciliation run.
-      description: Launches an on-demand reconciliation process across ledgers and payouts.
+      summary: Trigger reconciliation run..
       x-action-id: run_reconcile
       x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
       x-rbac-role: finance
@@ -9495,8 +9328,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Retrieve finance KPI report.
-      description: Returns current finance key performance indicator metrics for dashboards.
+      summary: Retrieve finance KPI report..
       x-action-id: load_fin_kpis
       x-guards: PASS(Allowlist,Problem)
       x-rbac-role: finance
@@ -9520,8 +9352,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: List settlement batches.
-      description: Provides paginated settlement batches with filters for finance teams.
+      summary: List settlement batches..
       x-action-id: list_settlements
       x-guards: PASS(Allowlist,Problem,Pagination)
       x-rbac-role: finance
@@ -9557,8 +9388,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Create settlement batch.
-      description: Builds a new settlement batch awaiting finance approval.
+      summary: Create settlement batch..
       x-action-id: create_settlement_batch
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,Audit-Immutable)
       x-rbac-role: finance
@@ -9590,8 +9420,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Fetch settlement batch details.
-      description: Retrieves totals, approvals, and status for a settlement batch.
+      summary: Fetch settlement batch details..
       x-action-id: load_settlement
       x-guards: PASS(Allowlist,Problem,PathParam)
       x-rbac-role: finance
@@ -9621,8 +9450,7 @@ paths:
         - bearerAuth: []
       tags:
         - DASH-FIN
-      summary: Approve settlement batch.
-      description: Finalizes a settlement batch after dual approval and audit checks.
+      summary: Approve settlement batch..
       x-action-id: approve_settlement
       x-guards: PASS(Idem,PathParam,Step-Up,DualSign,Audit-Immutable)
       x-rbac-role: finance
@@ -9659,8 +9487,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Confirm payment after provider callback.
-      description: Confirm payment after provider callback.
+      summary: Confirm payment after provider callback..
       x-action-id: pay_confirm
       x-entity-code: SRV-DSH-01
       x-guards: PASS | PASS(Idem,Security,Allowlist,Problem)
@@ -9693,7 +9520,6 @@ paths:
       tags:
         - SYSTEM
       summary: Adjust capture amount for substitutions/returns (server-side)
-      description: Adjust capture amount for substitutions/returns (server-side)
       x-action-id: dsh_capture_adjust
       x-entity-code: SRV-DSH-01
       x-guards: PASS(Idem,Security,Allowlist,Problem,Audit-Immutable)
@@ -9726,8 +9552,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Create payment intent for goods amount.
-      description: Create payment intent for goods amount.
+      summary: Create payment intent for goods amount..
       x-action-id: wallet_intents_create
       x-entity-code: SRV-DSH-01
       x-guards: PASS | PASS(Idem,Security,Allowlist,Problem)
@@ -9760,8 +9585,7 @@ paths:
         - bearerAuth: []
       tags:
         - APP-USER
-      summary: Poll payment intent status.
-      description: Poll payment intent status.
+      summary: Poll payment intent status..
       x-action-id: wallet_intents_get
       x-entity-code: SRV-DSH-01
       x-guards: PASS | PASS(Allowlist,Problem,PathParam)
@@ -9772,6 +9596,2028 @@ paths:
           required: true
           schema:
             type: string
+
+  # Thwani Instant Help Routes (Priority - Added 2025-11-20)
+  /api/dls/thwani/requests:
+    post:
+      operationId: dsh_thwani_request_create
+      tags:
+        - APP-USER
+      summary: Create Thwani instant help request
+      description: Create a new instant help request (Thwani service)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - task_type
+                - location
+              properties:
+                task_type:
+                  type: string
+                  enum: [delivery, pickup, errand, other]
+                location:
+                  type: object
+                  required:
+                    - lat
+                    - lon
+                  properties:
+                    lat:
+                      type: number
+                      format: double
+                    lon:
+                      type: number
+                      format: double
+                    address:
+                      type: string
+                description:
+                  type: string
+                  maxLength: 1000
+      responses:
+        '201':
+          description: Request created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: dsh_thwani_request_list
+      tags:
+        - APP-USER
+      summary: List user Thwani requests
+      description: List all instant help requests for the current user
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, accepted, in_progress, completed, cancelled]
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Requests listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniRequest'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/dls/thwani/requests/{request_id}:
+    get:
+      operationId: dsh_thwani_request_get
+      tags:
+        - APP-USER
+      summary: Get Thwani request details
+      description: Get details of a specific instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/thwani/requests/{request_id}/close:
+    post:
+      operationId: dsh_thwani_request_close
+      tags:
+        - APP-USER
+      summary: Close request with 6-digit code
+      description: Close an instant help request by verifying the 6-digit close code
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - close_code
+              properties:
+                close_code:
+                  type: string
+                  pattern: '^[0-9]{6}$'
+                  description: 6-digit close code
+      responses:
+        '200':
+          description: Request closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/thwani/requests/{request_id}/messages:
+    get:
+      operationId: dsh_thwani_request_messages_list
+      tags:
+        - APP-USER
+      summary: List chat messages
+      description: List chat messages for an instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Messages listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniMessage'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_thwani_request_message_create
+      tags:
+        - APP-USER
+      summary: Send chat message
+      description: Send a chat message in an instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - body
+              properties:
+                body:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/thwani/captain/requests:
+    get:
+      operationId: dsh_thwani_captain_requests_list
+      tags:
+        - APP-CAPTAIN
+      summary: List instant requests for captain
+      description: List all available instant help requests for the captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, accepted, in_progress, completed, cancelled]
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Requests listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniRequest'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/dls/thwani/captain/requests/{request_id}:
+    get:
+      operationId: dsh_thwani_captain_request_get
+      tags:
+        - APP-CAPTAIN
+      summary: Get request details
+      description: Get details of a specific instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_thwani_captain_request_accept
+      tags:
+        - APP-CAPTAIN
+      summary: Accept instant request
+      description: Accept an instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                estimated_arrival:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/dls/thwani/captain/requests/{request_id}/accept:
+    post:
+      operationId: dsh_thwani_captain_request_accept_path
+      tags:
+        - APP-CAPTAIN
+      summary: Accept instant request (with /accept path)
+      description: Accept an instant help request (alternative path with /accept suffix)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                estimated_arrival:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/dls/thwani/captain/requests/{request_id}/status:
+    post:
+      operationId: dsh_thwani_captain_request_status_update
+      tags:
+        - APP-CAPTAIN
+      summary: Update request status
+      description: Update the status of an instant help request (captain side)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum: [in_progress, completed, cancelled]
+      responses:
+        '200':
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/thwani/captain/requests/{request_id}/close-code:
+    post:
+      operationId: dsh_thwani_captain_request_close_code_generate
+      tags:
+        - APP-CAPTAIN
+      summary: Generate close code
+      description: Generate a 6-digit close code for an instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Close code generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  close_code:
+                    type: string
+                    pattern: '^[0-9]{6}$'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/thwani/captain/requests/{request_id}/messages:
+    get:
+      operationId: dsh_thwani_captain_request_messages_list
+      tags:
+        - APP-CAPTAIN
+      summary: List chat messages
+      description: List chat messages for an instant help request (captain side)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Messages listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniMessage'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_thwani_captain_request_message_create
+      tags:
+        - APP-CAPTAIN
+      summary: Send chat message
+      description: Send a chat message in an instant help request (captain side)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - body
+              properties:
+                body:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # Shein Product Requests Routes (Added 2025-11-20)
+  /api/dls/shein/requests:
+    post:
+      operationId: dsh_shein_request_create
+      tags:
+        - APP-USER
+      summary: Create a new Shein product request
+      description: Creates a request for purchasing a product from Shein. The request will be reviewed by operations team who will contact the customer to confirm details and pricing before purchase.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - sheinProductUrl
+                - requestedQty
+              properties:
+                sheinProductUrl:
+                  type: string
+                  format: uri
+                  maxLength: 2000
+                requestedQty:
+                  type: integer
+                  minimum: 1
+                variantInfo:
+                  type: object
+                  properties:
+                    size:
+                      type: string
+                    color:
+                      type: string
+                    notes:
+                      type: string
+                addressSnapshot:
+                  type: object
+                  properties:
+                    city:
+                      type: string
+                    district:
+                      type: string
+                    street:
+                      type: string
+                    building:
+                      type: string
+                    unit:
+                      type: string
+                    notes:
+                      type: string
+                    location:
+                      type: object
+                      properties:
+                        lat:
+                          type: number
+                          format: double
+                        lon:
+                          type: number
+                          format: double
+                region:
+                  type: string
+                city:
+                  type: string
+                idempotencyKey:
+                  type: string
+      responses:
+        '201':
+          description: Request created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: dsh_shein_request_list
+      tags:
+        - APP-USER
+      summary: List user Shein requests
+      description: List all Shein product requests for the current user
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Requests listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/dls/shein/requests/{request_id}:
+    get:
+      operationId: dsh_shein_request_get
+      tags:
+        - APP-USER
+      summary: Get Shein request details
+      description: Get details of a specific Shein product request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/shein/requests/{request_id}/confirm:
+    patch:
+      operationId: dsh_shein_request_confirm
+      tags:
+        - APP-USER
+      summary: Confirm Shein request after operations team contact
+      description: User confirms the request after operations team has contacted them with pricing and details.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Request confirmed
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/dls/shein/requests/{request_id}/cancel:
+    patch:
+      operationId: dsh_shein_request_cancel
+      tags:
+        - APP-USER
+      summary: Cancel Shein request (before purchase)
+      description: Cancel a Shein product request before purchase
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Request cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # Partner Routes (without /api prefix - Added 2025-11-20)
+  /dls/partner/profile:
+    get:
+      operationId: dsh_partner_profile_get
+      tags:
+        - APP-PARTNER
+      summary: Get current partner profile
+      description: Get the profile of the current partner
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Partner profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /dls/partner/orders:
+    get:
+      operationId: dsh_partner_orders_list
+      tags:
+        - APP-PARTNER
+      summary: List partner orders
+      description: List all orders for the current partner
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Orders listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /dls/partner/orders/{order_id}:
+    get:
+      operationId: dsh_partner_order_get
+      tags:
+        - APP-PARTNER
+      summary: Get order details
+      description: Get details of a specific order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_partner_order_accept
+      tags:
+        - APP-PARTNER
+      summary: Accept order for fulfillment
+      description: Accept an order for fulfillment
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /dls/partner/orders/{order_id}/reject:
+    post:
+      operationId: dsh_partner_order_reject
+      tags:
+        - APP-PARTNER
+      summary: Reject order with reason
+      description: Reject an order with a reason
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Order rejected
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/partner/orders/{order_id}/prepare:
+    post:
+      operationId: dsh_partner_order_prepare
+      tags:
+        - APP-PARTNER
+      summary: Mark order as preparing
+      description: Mark an order as being prepared
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Order marked as preparing
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/partner/orders/{order_id}/ready:
+    post:
+      operationId: dsh_partner_order_ready
+      tags:
+        - APP-PARTNER
+      summary: Mark order as ready for pickup
+      description: Mark an order as ready for pickup
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Order marked as ready
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/partner/orders/{order_id}/handoff:
+    post:
+      operationId: dsh_partner_order_handoff
+      tags:
+        - APP-PARTNER
+      summary: Handoff order to platform captain
+      description: Handoff an order to a platform captain for delivery
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Order handed off
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/partner/orders/{order_id}/notes:
+    get:
+      operationId: dsh_partner_order_notes_list
+      tags:
+        - APP-PARTNER
+      summary: List order notes
+      description: List all notes for an order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Notes listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: string
+                    nullable: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_partner_order_note_create
+      tags:
+        - APP-PARTNER
+      summary: Create order note
+      description: Create a new note for an order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - note
+              properties:
+                note:
+                  type: string
+                  maxLength: 2000
+                note_type:
+                  type: string
+                  enum: [internal, customer, system]
+      responses:
+        '201':
+          description: Note created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/partner/orders/{order_id}/chat/messages:
+    get:
+      operationId: dsh_partner_order_chat_messages_list
+      tags:
+        - APP-PARTNER
+      summary: List chat messages
+      description: List all chat messages for an order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Messages listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: string
+                    nullable: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_partner_order_chat_message_create
+      tags:
+        - APP-PARTNER
+      summary: Send chat message
+      description: Send a chat message in an order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - body
+              properties:
+                body:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/partner/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: dsh_partner_order_chat_read_ack
+      tags:
+        - APP-PARTNER
+      summary: Mark messages as read
+      description: Mark chat messages as read
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Messages marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  acknowledged:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # Categories Routes (Added 2025-11-20)
+  /api/dls/categories:
+    get:
+      operationId: dsh_categories_list
+      tags:
+        - APP-USER
+      summary: List DSH categories
+      description: List all DSH categories (restaurants, supermarkets, fashion, etc.). Includes Thwani (dsh_quick_task) as a category.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: region
+          in: query
+          schema:
+            type: string
+        - name: city
+          in: query
+          schema:
+            type: string
+        - name: tags
+          in: query
+          schema:
+            type: string
+          description: Comma-separated list of tags
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+        - name: include_thwani
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Categories listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/dls/categories/featured:
+    get:
+      operationId: dsh_categories_featured_list
+      tags:
+        - APP-USER
+      summary: List featured DSH categories
+      description: List featured DSH categories
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: region
+          in: query
+          schema:
+            type: string
+        - name: city
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Featured categories listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/dls/categories/{code}:
+    get:
+      operationId: dsh_category_get
+      tags:
+        - APP-USER
+      summary: Get category by code
+      description: Get details of a specific category by code
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Category details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # Customers Routes (without /api prefix - Added 2025-11-20)
+  /dls/customers/me:
+    get:
+      operationId: dsh_customer_profile_get
+      tags:
+        - APP-USER
+      summary: Get current customer profile
+      description: Get the profile of the current customer
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Customer profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      operationId: dsh_customer_profile_update
+      tags:
+        - APP-USER
+      summary: Update customer profile
+      description: Update the profile of the current customer
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                phone:
+                  type: string
+                addresses:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /dls/customers/addresses:
+    get:
+      operationId: dsh_customer_addresses_list
+      tags:
+        - APP-USER
+      summary: List customer addresses
+      description: List all addresses for the current customer
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Addresses listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /dls/customers/preferences:
+    get:
+      operationId: dsh_customer_preferences_get
+      tags:
+        - APP-USER
+      summary: Get customer preferences
+      description: Get preferences for the current customer
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Customer preferences
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # Captains Routes (without /api prefix - Added 2025-11-20)
+  /dls/captains/me:
+    get:
+      operationId: dsh_captain_profile_get
+      tags:
+        - APP-CAPTAIN
+      summary: Get current captain profile
+      description: Get the profile of the current captain
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Captain profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /dls/captains/orders:
+    get:
+      operationId: dsh_captain_orders_list
+      tags:
+        - APP-CAPTAIN
+      summary: List assigned orders
+      description: List all orders assigned to the current captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Orders listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /dls/captains/orders/{order_id}:
+    get:
+      operationId: dsh_captain_order_get
+      tags:
+        - APP-CAPTAIN
+      summary: Get order details
+      description: Get details of a specific order assigned to the captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      operationId: dsh_captain_order_accept
+      tags:
+        - APP-CAPTAIN
+      summary: Accept order assignment
+      description: Accept an order assignment
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /dls/captains/orders/{order_id}/pickup:
+    patch:
+      operationId: dsh_captain_order_pickup
+      tags:
+        - APP-CAPTAIN
+      summary: Mark order as picked up
+      description: Mark an order as picked up from the store
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order marked as picked up
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/captains/orders/{order_id}/deliver:
+    patch:
+      operationId: dsh_captain_order_deliver
+      tags:
+        - APP-CAPTAIN
+      summary: Mark order as delivered
+      description: Mark an order as delivered to the customer
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                signature:
+                  type: string
+                photo:
+                  type: string
+                  format: uri
+      responses:
+        '200':
+          description: Order marked as delivered
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /dls/captains/orders/{order_id}/change-wallet:
+    patch:
+      operationId: dsh_captain_order_change_wallet
+      tags:
+        - APP-CAPTAIN
+      summary: Apply COD change via wallet
+      description: Used when the customer pays more cash than the invoice total and agrees to receive the difference as wallet balance instead of physical change. Only allowed for delivered COD orders.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amountYer
+              properties:
+                amountYer:
+                  type: number
+                  minimum: 0
+                reason:
+                  type: string
+                  maxLength: 500
+                idempotencyKey:
+                  type: string
+      responses:
+        '200':
+          description: Change applied to wallet
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # Orders Routes (without /api prefix - Added 2025-11-20)
+  /dls/orders:
+    post:
+      operationId: dsh_orders_create
+      tags:
+        - APP-USER
+      summary: Create order
+      description: Create a new order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: dsh_orders_list
+      tags:
+        - APP-USER
+      summary: List orders
+      description: List all orders for the current user
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Orders listed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /dls/orders/{order_id}:
+    get:
+      operationId: dsh_order_get
+      tags:
+        - APP-USER
+      summary: Get order details
+      description: Get details of a specific order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # Additional routes without /api prefix (Added 2025-11-20)
+  # These routes exist in code but use different path format
+  /dls/partner/orders/{order_id}/accept:
+    post:
+      operationId: dsh_partner_order_accept_alt
+      tags:
+        - APP-PARTNER
+      summary: Accept order for fulfillment (alternative path)
+      description: Accept an order for fulfillment (alternative path without /api prefix)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /dls/captains/orders/{order_id}/accept:
+    patch:
+      operationId: dsh_captain_order_accept_alt
+      tags:
+        - APP-CAPTAIN
+      summary: Accept order assignment (alternative path)
+      description: Accept an order assignment (alternative path without /api prefix, PATCH method)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/dls/thwani/requests/{request_id}/status:
+    post:
+      operationId: dsh_thwani_request_status_update
+      tags:
+        - APP-USER
+      summary: Update request status
+      description: Update the status of an instant help request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum: [cancelled]
+      responses:
+        '200':
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -9803,6 +11649,60 @@ components:
                 status: 500
                 code: SVR-500-UNEXPECTED
                 detail: An unexpected error occurred. Please retry.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    BadRequest:
+      description: Bad request (400) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            bad_request:
+              summary: Bad request example
+              description: Bad request error response
+              value:
+                type: https://errors.bthwani.com/common/bad_request
+                title: Bad Request
+                status: 400
+                code: DSH-400-BAD-REQUEST
+                detail: The request is malformed or contains invalid parameters.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    Unauthorized:
+      description: Unauthorized (401) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            unauthorized:
+              summary: Unauthorized example
+              description: Unauthorized error response
+              value:
+                type: https://errors.bthwani.com/common/unauthorized
+                title: Unauthorized
+                status: 401
+                code: DSH-401-UNAUTHORIZED
+                detail: Authentication required or token is invalid.
+                traceId: '00000000000000000000000000000000'
+                errors: []
+    NotFound:
+      description: Not found (404) error response.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            not_found:
+              summary: Not found example
+              description: Not found error response
+              value:
+                type: https://errors.bthwani.com/common/not_found
+                title: Not Found
+                status: 404
+                code: DSH-404-NOT-FOUND
+                detail: The requested resource was not found.
                 traceId: '00000000000000000000000000000000'
                 errors: []
   examples:
@@ -9985,27 +11885,6 @@ components:
     CaptainStatus:
       type: object
       description: Placeholder schema for CaptainStatus.
-    CaptureAdjustRequest:
-      type: object
-      additionalProperties: false
-      required:
-        - delta_amount
-        - reason_code
-      properties:
-        delta_amount:
-          type: integer
-          description: الفرق الذي سيتم تطبيقه على الالتقاط (يمكن أن يكون سالبًا).
-        reason_code:
-          type: string
-          enum:
-            - substitution
-            - partial_out_of_stock
-            - customer_return
-            - manual_adjustment
-        notes:
-          type: string
-          maxLength: 256
-          description: تعليق اختياري من النظام المستهلك (مثل DSH).
     ChannelTestResult:
       type: object
       description: Placeholder schema for ChannelTestResult.

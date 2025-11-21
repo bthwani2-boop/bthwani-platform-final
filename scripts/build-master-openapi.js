@@ -16,6 +16,7 @@ const YAML = require('yaml');
 
 const projectRoot = path.resolve(__dirname, '..');
 const masterPath = path.join(projectRoot, 'oas', 'master', 'Master_OpenAPI.yaml');
+const canonicalMasterPath = path.join(projectRoot, 'oas', 'Master_OpenAPI.yaml');
 
 const CHECK_MODE = process.argv.includes('--check');
 
@@ -375,7 +376,10 @@ function main() {
     }
 
     fs.writeFileSync(masterPath, output, 'utf8');
+    // Also write to canonical path for new scripts
+    fs.writeFileSync(canonicalMasterPath, output, 'utf8');
     console.log(`Master OpenAPI document rebuilt at ${masterPath}`);
+    console.log(`Canonical Master OpenAPI document updated at ${canonicalMasterPath}`);
   } catch (error) {
     console.error(error.message);
     process.exit(1);

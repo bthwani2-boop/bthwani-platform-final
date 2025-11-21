@@ -1,5 +1,6 @@
 import { Entity, PrimaryKey, Property, Index, Enum, Unique } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
+import { Exclude } from 'class-transformer';
 import { AssetStatus, AssetCategory } from '../../domain';
 
 @Entity({ tableName: 'assets_assets' })
@@ -31,6 +32,7 @@ export class AssetEntity {
   residual_value: number = 0;
 
   @Enum(() => AssetStatus)
+  @Exclude()
   status: AssetStatus = AssetStatus.ACTIVE;
 
   @Property({ type: 'uuid', nullable: true })
@@ -43,6 +45,7 @@ export class AssetEntity {
   description?: string;
 
   @Property({ type: 'jsonb', nullable: true })
+  @Exclude()
   metadata?: Record<string, unknown>;
 
   @Property({ type: 'timestamp', default: 'now()' })

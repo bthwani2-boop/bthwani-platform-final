@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Param, Query, Body, Headers, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Post, Param, Query, Body, Headers, ParseUUIDPipe, BadRequestException } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { ReportService } from '../services/report.service';
 import { ListingQueryService } from '../services/listing-query.service';
@@ -33,8 +33,9 @@ export class KwdSupportController {
   @ApiResponse({ status: 200, description: 'Reports inbox' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async getReportsInbox(@Query() dto: ReportsInboxQueryDto) {
-    // TODO: Add SupportGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard)
     const filters: {
       status?: ReportStatus;
       reason?: ReportReason;
@@ -71,8 +72,9 @@ export class KwdSupportController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async getListingDetail(@Param('id', ParseUUIDPipe) id: string) {
-    // TODO: Add SupportGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard)
     const listing = await this.listingQueryService.getListing(id);
     const reports = await this.reportService.getReportsByListing(id);
     const actions = await this.moderationService.getModerationHistory(id);
@@ -92,20 +94,21 @@ export class KwdSupportController {
   @ApiHeader({
     name: 'X-Step-Up-Token',
     required: false,
-    description: 'Step-Up token for strong actions',
+    description: 'Step-Up token (required for strong actions)',
   })
   @ApiResponse({ status: 200, description: 'Action applied' })
   @ApiResponse({ status: 400, description: 'Bad request' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async applyAction(
     @Body() dto: SupportActionDto,
     @Headers('x-user-id') userId: string,
     @Headers('x-user-role') userRole: string,
     @Headers('idempotency-key') _idempotencyKey: string,
   ) {
-    // TODO: Add SupportGuard, StepUpGuard (for strong actions), IdempotencyGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, RbacGuard, StepUpGuard, IdempotencyGuard)
     let listing;
     switch (dto.action) {
       case 'hide':
@@ -126,9 +129,25 @@ export class KwdSupportController {
         listing = await this.listingQueryService.getListing(dto.listing_id);
         break;
       case 'warn':
+        listing = await this.moderationService.warnListing(
+          dto.listing_id,
+          userId,
+          userRole,
+          dto.reason,
+        );
+        break;
       case 'temp_block':
-        // TODO: Implement warn/temp_block logic
-        throw new Error('Action not yet implemented');
+        if (!dto.duration_days) {
+          throw new BadRequestException('duration_days is required for temp_block action');
+        }
+        listing = await this.moderationService.tempBlockListing(
+          dto.listing_id,
+          userId,
+          userRole,
+          dto.reason,
+          dto.duration_days,
+        );
+        break;
       default:
         throw new Error(`Unknown action: ${dto.action}`);
     }

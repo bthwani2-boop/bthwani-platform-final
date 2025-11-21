@@ -7,20 +7,20 @@ export class CreateLeaveRequestDto {
   @IsString()
   employee_id!: string;
 
-  @ApiProperty({ description: 'Leave type', enum: LeaveType })
+  @ApiProperty({ description: 'Leave type', enum: LeaveType, enumName: 'LeaveType' })
   @IsEnum(LeaveType)
-  type!: LeaveType;
+  leave_type!: LeaveType;
 
-  @ApiProperty({ description: 'Start date' })
+  @ApiProperty({ description: 'Start date', format: 'date' })
   @IsDateString()
   start_date!: string;
 
-  @ApiProperty({ description: 'End date' })
+  @ApiProperty({ description: 'End date', format: 'date' })
   @IsDateString()
   end_date!: string;
 
-  @ApiProperty({ description: 'Notes', required: false })
+  @ApiProperty({ description: 'Reason', required: false })
   @IsOptional()
   @IsString()
-  notes?: string;
+  reason?: string;
 }

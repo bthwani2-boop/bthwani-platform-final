@@ -8,8 +8,8 @@ export class ListMessagesDto {
 
   @IsInt()
   @Min(1)
-  @Max(200)
+  @Max(100)
   @Type(() => Number)
   @IsOptional()
-  limit?: number = 50;
+  limit?: number = 20;
 }

@@ -18,7 +18,7 @@ import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { StepUpGuard } from '../../../core/guards/step-up.guard';
 
-@ApiTags('WLT Config')
+@ApiTags('Config')
 @Controller('wallet/admin/config')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
@@ -26,8 +26,12 @@ export class WltConfigController {
   constructor(private readonly configService: ConfigService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Get WLT runtime config (scoped VARs)' })
-  @ApiResponse({ status: 200, description: 'Config retrieved successfully' })
+  @ApiOperation({
+    operationId: 'wlt_config_get',
+    summary: 'استرجاع إعدادات WLT.',
+    description: 'Gets WLT runtime config (scoped VARs).',
+  })
+  @ApiResponse({ status: 200, description: 'تم استرجاع الإعدادات بنجاح.' })
   async getConfig(
     @Query('key') key: string,
     @CurrentUser() user: JwtPayload,
@@ -51,8 +55,12 @@ export class WltConfigController {
   @Patch()
   @UseGuards(StepUpGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Update WLT runtime config via preview/publish' })
-  @ApiResponse({ status: 200, description: 'Config updated successfully' })
+  @ApiOperation({
+    operationId: 'wlt_config_update',
+    summary: 'تحديث إعدادات WLT.',
+    description: 'Updates WLT runtime config via preview/publish. Step-Up authentication required.',
+  })
+  @ApiResponse({ status: 200, description: 'تم تحديث الإعدادات بنجاح.' })
   async updateConfig(
     @Body()
     dto: {
@@ -90,8 +98,12 @@ export class WltConfigController {
   @Post('publish')
   @UseGuards(StepUpGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Publish draft config' })
-  @ApiResponse({ status: 200, description: 'Config published successfully' })
+  @ApiOperation({
+    operationId: 'wlt_config_publish',
+    summary: 'نشر إعدادات مسودة.',
+    description: 'Publishes draft config. Step-Up authentication required.',
+  })
+  @ApiResponse({ status: 200, description: 'تم النشر بنجاح.' })
   async publishConfig(
     @Body() dto: { key: string },
     @Headers('idempotency-key') idempotencyKey: string,
@@ -103,8 +115,12 @@ export class WltConfigController {
   @Post('rollback')
   @UseGuards(StepUpGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Rollback published config' })
-  @ApiResponse({ status: 200, description: 'Config rolled back successfully' })
+  @ApiOperation({
+    operationId: 'wlt_config_rollback',
+    summary: 'التراجع عن إعدادات منشورة.',
+    description: 'Rollbacks published config. Step-Up authentication required.',
+  })
+  @ApiResponse({ status: 200, description: 'تم التراجع بنجاح.' })
   async rollbackConfig(
     @Body() dto: { key: string },
     @Headers('idempotency-key') idempotencyKey: string,

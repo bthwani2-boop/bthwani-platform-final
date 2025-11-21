@@ -127,7 +127,9 @@ export class NegotiationService {
     const session = new NegotiationSessionEntity();
     session.trip_id = tripId;
     session.offer_id = offerId;
-    session.captain_id = offer.captain_id;
+    // For passenger offers, captain_id may be null until captain responds
+    // For captain offers, captain_id should be set
+    session.captain_id = offer.captain_id || trip.captain_id || undefined;
     session.passenger_id = trip.passenger_id;
     session.base_fare_yer = baseFare;
     session.current_round = 1;
@@ -185,8 +187,8 @@ export class NegotiationService {
       });
     }
 
-    // Verify captain
-    if (session.captain_id !== captainId) {
+    // Verify captain (if captain_id is set)
+    if (session.captain_id && session.captain_id !== captainId) {
       throw new BadRequestException({
         type: 'https://errors.bthwani.com/amn/unauthorized',
         title: 'Unauthorized',
@@ -347,7 +349,7 @@ export class NegotiationService {
   /**
    * Get negotiation session
    */
-  async getSession(sessionId: string): Promise<NegotiationResponse> {
+  async getSession(sessionId: string, userId?: string): Promise<NegotiationResponse> {
     const session = await this.negotiationRepository.findOne(sessionId);
     if (!session) {
       throw new NotFoundException({
@@ -355,6 +357,18 @@ export class NegotiationService {
         title: 'Negotiation Session Not Found',
         status: 404,
         code: 'AMN-404-NEGOTIATION-NOT-FOUND',
+      });
+    }
+
+    // Verify user has access to this session (if userId provided)
+    // Only passenger or captain associated with this session can access it
+    if (userId && session.passenger_id !== userId && session.captain_id !== userId) {
+      throw new NotFoundException({
+        type: 'https://errors.bthwani.com/amn/negotiation_not_found',
+        title: 'Negotiation Session Not Found',
+        status: 404,
+        code: 'AMN-404-NEGOTIATION-NOT-FOUND',
+        detail: 'Session not found or access denied',
       });
     }
 

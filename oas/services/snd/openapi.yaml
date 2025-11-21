@@ -3,19 +3,19 @@ info:
   title: BThwani — Help (SND) API (سند)
   version: '2025-02-01'
   description: |
-    On-demand help service (SND - سند) for the BThwani platform.
+    Specialized services (SND - سند) for the BThwani platform.
     
-    This service provides instant help requests and specialized services with pricing, routing, chat, and proof-of-close workflows.
+    This service provides specialized service requests with routing, chat, and completion workflows.
     
     Features:
-    - Request creation (instant|specialized)
-    - Pricing engine (instant only, ranges/caps)
-    - Routing engine (captain/specialized/manual)
+    - Request creation (specialized only)
+    - Routing engine (specialized provider/manual queue)
     - Encrypted chat with phone masking
-    - Proof-of-close with 6-digit codes (instant only)
-    - Wallet integration (ledger entries only, no bank payouts)
+    - Provider management and assignment
     - Admin configuration and KPIs
     - Support dispute resolution
+    
+    Note: Instant help requests have been migrated to DSH Thwani submodule.
     
     Service Code: SRV-SND-01
     Namespace: /api/snd/*
@@ -45,7 +45,6 @@ x-host-policy:
 tags:
   - name: APP-USER
     description: User-facing endpoints
-  - name: APP-CAPTAIN
   - name: DASH-ADMIN
     description: Admin dashboard endpoints
   - name: DASH-SUPPORT
@@ -58,10 +57,9 @@ paths:
       operationId: snd_requests_create
       summary: Create SND request
       description: |
-        Create a new SND request (instant or specialized).
+        Create a new specialized service request.
         
-        - **Instant**: Includes pricing calculation, routing, and completion workflow
-        - **Specialized**: Chat-only tracking with external payment processing
+        Specialized requests are chat-only tracking with external payment processing.
         
         Requires Idempotency-Key header.
       tags:
@@ -119,7 +117,7 @@ paths:
     get:
       operationId: snd_request_get_user
       summary: Get request details
-      description: Get SND request details (accessible by requester, captain, or provider)
+      description: Get SND request details (accessible by requester or provider)
       tags:
         - APP-USER
       x-action-id: get_request
@@ -144,10 +142,9 @@ paths:
     post:
       operationId: snd_request_status_update
       summary: Update request status
-      description: Update request status (requester, captain, or provider)
+      description: Update request status (requester or provider)
       tags:
         - APP-USER
-        - APP-CAPTAIN
       x-action-id: update_status
       x-entity-code: SRV-SND-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -174,56 +171,13 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /api/snd/requests/{request_id}/close:
-    post:
-      operationId: snd_request_close_with_code
-      summary: Close request with code
-      description: |
-        Close instant request with 6-digit code and recipient name.
-        Creates ledger entry via WLT adapter.
-        Only for instant requests.
-      tags:
-        - APP-USER
-      x-action-id: close_request
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: customer
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CloseRequest'
-      responses:
-        '200':
-          description: Request closed successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndRequest'
-        '400':
-          description: Invalid close code or request type
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Problem'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
   /api/snd/requests/{request_id}/messages:
     get:
       operationId: snd_messages_list
       summary: List chat messages
-      description: List chat messages for a request (requester, captain, provider, or support)
+      description: List chat messages for a request (requester, provider, or support)
       tags:
         - APP-USER
-        - APP-CAPTAIN
       x-action-id: list_messages
       x-entity-code: SRV-SND-01
       x-guards: PASS(Auth,Problem,Pagination)
@@ -248,231 +202,13 @@ paths:
       summary: Send chat message
       description: |
         Send a chat message (encrypted with AES-256-GCM, phone/link masked).
-        Only for participants (requester, captain, or provider).
+        Only for participants (requester or provider).
       tags:
         - APP-USER
-        - APP-CAPTAIN
       x-action-id: create_message
       x-entity-code: SRV-SND-01
       x-guards: PASS(Idem,Auth,Problem)
       x-rbac-role: customer
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SndCreateChatMessage'
-      responses:
-        '201':
-          description: Message sent successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndChatMessage'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/captain/requests:
-    get:
-      operationId: snd_requests_list_captain
-      summary: List instant requests for captain
-      description: List instant requests available for captain (instant type only)
-      tags:
-        - APP-CAPTAIN
-      x-action-id: list_captain_requests
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Auth,Problem,Pagination)
-      x-rbac-role: captain
-      parameters:
-        - $ref: '#/components/parameters/Status'
-        - $ref: '#/components/parameters/Cursor'
-        - $ref: '#/components/parameters/Limit'
-      responses:
-        '200':
-          description: Requests list
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndRequestList'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/captain/requests/{request_id}:
-    get:
-      operationId: snd_request_get_captain
-      summary: Get request details
-      description: Get instant request details for captain
-      tags:
-        - APP-CAPTAIN
-      x-action-id: get_request
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Auth,Problem,PathParam)
-      x-rbac-role: captain
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-      responses:
-        '200':
-          description: Request details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndRequest'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/captain/requests/{request_id}/accept:
-    post:
-      operationId: snd_request_accept_captain
-      summary: Accept instant request
-      description: Accept an instant request (captain only)
-      tags:
-        - APP-CAPTAIN
-      x-action-id: accept_request
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: captain
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: false
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AcceptRequest'
-      responses:
-        '200':
-          description: Request accepted successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndRequest'
-        '400':
-          description: Invalid request type or status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Problem'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/captain/requests/{request_id}/close-code:
-    post:
-      operationId: snd_request_generate_close_code
-      summary: Generate close code
-      description: Generate 6-digit close code for instant request (captain only)
-      tags:
-        - APP-CAPTAIN
-      x-action-id: generate_close_code
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: captain
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/Idempotency-Key'
-      responses:
-        '200':
-          description: Close code generated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  close_code:
-                    type: string
-                    pattern: '^[0-9]{6}$'
-                    description: 6-digit close code
-                    example: '123456'
-        '400':
-          description: Invalid request type or already closed
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Problem'
-        '404':
-          $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/captain/requests/{request_id}/status:
-    post:
-      operationId: snd_request_status_update_captain
-      summary: Update request status
-      description: Update request status (captain only)
-      tags:
-        - APP-CAPTAIN
-      x-action-id: update_status
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: captain
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdateRequestStatus'
-      responses:
-        '200':
-          description: Status updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndRequest'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/captain/requests/{request_id}/messages:
-    get:
-      operationId: snd_messages_list_captain
-      summary: List chat messages
-      description: List chat messages for a request (captain)
-      tags:
-        - APP-CAPTAIN
-      x-action-id: list_messages
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Auth,Problem,Pagination)
-      x-rbac-role: captain
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/Cursor'
-        - $ref: '#/components/parameters/Limit'
-      responses:
-        '200':
-          description: Chat messages list
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ChatMessageList'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-    post:
-      operationId: snd_message_create_captain
-      summary: Send chat message
-      description: Send a chat message (captain)
-      tags:
-        - APP-CAPTAIN
-      x-action-id: create_message
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: captain
       parameters:
         - $ref: '#/components/parameters/RequestId'
         - $ref: '#/components/parameters/Idempotency-Key'
@@ -542,36 +278,6 @@ paths:
       responses:
         '200':
           description: Configuration updated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/admin/pricing:
-    patch:
-      operationId: snd_admin_pricing_update
-      summary: Update pricing profile
-      description: Update pricing profile for instant requests (admin only, step-up required)
-      tags:
-        - DASH-ADMIN
-      x-action-id: update_pricing
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,StepUp,Problem)
-      x-rbac-role: admin
-      parameters:
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UpdatePricingProfile'
-      responses:
-        '200':
-          description: Pricing profile updated successfully
           content:
             application/json:
               schema:
@@ -734,7 +440,6 @@ components:
         type:
           type: string
           enum:
-            - instant
             - specialized
         category_id:
           type: string
@@ -766,7 +471,6 @@ components:
           type: string
           enum:
             - pending
-            - pricing_review
             - routed
             - accepted
             - in_progress
@@ -774,53 +478,14 @@ components:
             - cancelled
             - escalated
             - disputed
-            - closed
         routing_type:
           type: string
           enum:
-            - captain
             - specialized_provider
             - manual_queue
           nullable: true
-        assigned_captain_id:
-          type: string
-          nullable: true
         assigned_provider_id:
           type: string
-          nullable: true
-        price_min_yer:
-          type: integer
-          description: Minimum price in YER (minor units)
-          nullable: true
-        price_max_yer:
-          type: integer
-          description: Maximum price in YER (minor units)
-          nullable: true
-        price_final_yer:
-          type: integer
-          description: Final price in YER (minor units)
-          nullable: true
-        pricing_requires_review:
-          type: boolean
-          default: false
-        close_code:
-          type: string
-          pattern: '^[0-9]{6}$'
-          nullable: true
-        close_recipient_name:
-          type: string
-          nullable: true
-        closed_at:
-          type: string
-          format: date-time
-          nullable: true
-        ledger_transaction_id:
-          type: string
-          format: uuid
-          nullable: true
-        priced_at:
-          type: string
-          format: date-time
           nullable: true
         routed_at:
           type: string
@@ -864,7 +529,6 @@ components:
         type:
           type: string
           enum:
-            - instant
             - specialized
         category_id:
           type: string
@@ -897,7 +561,6 @@ components:
           type: string
           enum:
             - pending
-            - pricing_review
             - routed
             - accepted
             - in_progress
@@ -905,24 +568,9 @@ components:
             - cancelled
             - escalated
             - disputed
-            - closed
         reason:
           type: string
           maxLength: 500
-    CloseRequest:
-      type: object
-      required:
-        - close_code
-        - recipient_name
-      properties:
-        close_code:
-          type: string
-          pattern: '^[0-9]{6}$'
-          description: 6-digit close code
-          example: '123456'
-        recipient_name:
-          type: string
-          maxLength: 255
     AcceptRequest:
       type: object
       properties:
@@ -963,8 +611,6 @@ components:
         direction:
           type: string
           enum:
-            - requester_to_captain
-            - captain_to_requester
             - requester_to_provider
             - provider_to_requester
         body_encrypted:
@@ -1040,39 +686,6 @@ components:
         is_active:
           type: boolean
           default: true
-    UpdatePricingProfile:
-      type: object
-      required:
-        - scope
-        - min_price_yer
-        - max_price_yer
-      properties:
-        scope:
-          type: string
-          enum:
-            - global
-            - region
-            - category
-            - category_region
-        scope_value:
-          type: string
-        category_id:
-          type: string
-          format: uuid
-        min_price_yer:
-          type: integer
-          minimum: 0
-          description: Minimum price in YER (minor units)
-        max_price_yer:
-          type: integer
-          minimum: 0
-          description: Maximum price in YER (minor units)
-        requires_review:
-          type: boolean
-          default: false
-        is_active:
-          type: boolean
-          default: true
     ApplySupportAction:
       type: object
       required:
@@ -1100,26 +713,14 @@ components:
           description: Discount amount in YER (for discount action)
         new_assigned_id:
           type: string
-          description: New captain/provider ID (for reroute action)
-        close_code:
-          type: string
-          pattern: '^[0-9]{6}$'
-          description: Close code (for manual close)
-        recipient_name:
-          type: string
-          maxLength: 255
-          description: Recipient name (for manual close)
+          description: New provider ID (for reroute action)
     SndKPIs:
       type: object
       properties:
         requests_total:
           type: integer
-        requests_instant_count:
-          type: integer
         requests_specialized_count:
           type: integer
-        requests_instant_vs_specialized_ratio:
-          type: number
         sla_compliance_rate:
           type: number
         cancellation_rate:
@@ -1222,7 +823,6 @@ components:
       schema:
         type: string
         enum:
-          - instant
           - specialized
     CategoryId:
       name: category_id

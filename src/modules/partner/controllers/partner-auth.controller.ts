@@ -30,12 +30,4 @@ export class PartnerAuthController {
     });
   }
 
-  @Get('profile')
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @Roles('partner')
-  @ApiOperation({ summary: 'Get partner profile' })
-  async getProfile(@CurrentUser() user: JwtPayload): Promise<unknown> {
-    return this.authService.getProfile(user.sub);
-  }
 }

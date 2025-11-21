@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
 import { OfferEntity, OfferStatus } from '../entities/offer.entity';
+import { OfferSortOption } from '../../interfaces/dto/offers/search-offers.dto';
 
 @Injectable()
 export class OfferRepository {
@@ -33,6 +34,9 @@ export class OfferRepository {
     region_code?: string;
     status?: OfferStatus;
     q?: string;
+    min_price?: number;
+    max_price?: number;
+    sort?: OfferSortOption;
     cursor?: string;
     limit?: number;
   }): Promise<OfferEntity[]> {
@@ -56,10 +60,66 @@ export class OfferRepository {
       where.created_at = { $lt: new Date(options.cursor) };
     }
 
-    return this.repository.find(where, {
-      orderBy: { created_at: 'DESC' },
-      ...(options?.limit !== undefined && { limit: options.limit }),
+    let orderBy: Record<string, 'ASC' | 'DESC'> = { created_at: 'DESC' };
+    if (options?.sort) {
+      switch (options.sort) {
+        case OfferSortOption.CREATED_DESC:
+          orderBy = { created_at: 'DESC' };
+          break;
+        default:
+          orderBy = { created_at: 'DESC' };
+          break;
+      }
+    }
+
+    const entities = await this.repository.find(where, {
+      orderBy,
+      ...(options?.limit !== undefined && { limit: options.limit * 2 }),
     });
+
+    let filtered = entities;
+
+    if (options?.q) {
+      const queryLower = options.q.toLowerCase();
+      filtered = filtered.filter(
+        (offer) =>
+          offer.title_ar?.toLowerCase().includes(queryLower) ||
+          offer.title_en?.toLowerCase().includes(queryLower) ||
+          offer.description_ar?.toLowerCase().includes(queryLower) ||
+          offer.description_en?.toLowerCase().includes(queryLower),
+      );
+    }
+
+    if (options?.min_price !== undefined || options?.max_price !== undefined) {
+      filtered = filtered.filter((offer) => {
+        const priceAmount = parseInt(offer.price.amount, 10);
+        if (options?.min_price !== undefined && priceAmount < options.min_price) {
+          return false;
+        }
+        if (options?.max_price !== undefined && priceAmount > options.max_price) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    if (options?.sort === OfferSortOption.PRICE_ASC || options?.sort === OfferSortOption.PRICE_DESC) {
+      filtered.sort((a, b) => {
+        const priceA = parseInt(a.price.amount, 10);
+        const priceB = parseInt(b.price.amount, 10);
+        if (options.sort === OfferSortOption.PRICE_ASC) {
+          return priceA - priceB;
+        } else {
+          return priceB - priceA;
+        }
+      });
+    }
+
+    if (options?.limit !== undefined) {
+      return filtered.slice(0, options.limit);
+    }
+
+    return filtered;
   }
 
   async findByPartner(

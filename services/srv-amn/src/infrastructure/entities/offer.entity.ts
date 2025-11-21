@@ -5,6 +5,7 @@ export enum OfferStatus {
   PENDING = 'pending',
   ACCEPTED = 'accepted',
   REJECTED = 'rejected',
+  COUNTERED = 'countered',
 }
 
 /**
@@ -18,8 +19,8 @@ export class AmnOfferEntity {
   @Property({ type: 'varchar', length: 255 })
   trip_id!: string;
 
-  @Property({ type: 'varchar', length: 255 })
-  captain_id!: string;
+  @Property({ type: 'varchar', length: 255, nullable: true })
+  captain_id?: string; // Nullable for passenger counter offers
 
   @Property({ type: 'varchar', length: 50, default: OfferStatus.PENDING })
   status: OfferStatus = OfferStatus.PENDING;

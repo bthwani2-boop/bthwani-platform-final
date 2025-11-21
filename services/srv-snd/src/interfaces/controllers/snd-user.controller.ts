@@ -14,11 +14,9 @@ import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { SndRequestCommandService } from '../services/request-command.service';
 import { SndRequestQueryService } from '../services/request-query.service';
 import { SndChatService } from '../services/chat.service';
-import { SndProofCloseService } from '../services/proof-close.service';
 import { CreateRequestDto } from '../dto/requests/create-request.dto';
 import { ListRequestsDto } from '../dto/requests/list-requests.dto';
 import { UpdateRequestStatusDto } from '../dto/requests/update-request-status.dto';
-import { CloseRequestDto } from '../dto/requests/close-request.dto';
 import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
 import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
@@ -26,7 +24,7 @@ import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
 
-@ApiTags('SND User')
+@ApiTags('APP-USER')
 @Controller('api/snd/requests')
 @UseGuards(JwtAuthGuard)
 export class SndUserController {
@@ -34,14 +32,17 @@ export class SndUserController {
     private readonly requestCommandService: SndRequestCommandService,
     private readonly requestQueryService: SndRequestQueryService,
     private readonly chatService: SndChatService,
-    private readonly proofCloseService: SndProofCloseService,
   ) {}
 
   @Post()
   @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Create SND specialized service request' })
-  @ApiResponse({ status: 201, description: 'Request created' })
+  @ApiOperation({ 
+    summary: 'Create SND request',
+    operationId: 'snd_requests_create',
+    description: 'Create a new specialized service request. Requires Idempotency-Key header.'
+  })
+  @ApiResponse({ status: 201, description: 'Request created successfully' })
   async createRequest(
     @Body() createDto: CreateRequestDto,
     @Headers('idempotency-key') idempotencyKey: string,
@@ -51,49 +52,54 @@ export class SndUserController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'List user SND requests' })
-  @ApiResponse({ status: 200, description: 'Requests listed' })
+  @ApiOperation({ 
+    summary: 'List user requests',
+    operationId: 'snd_requests_list_user',
+    description: 'List SND requests for the authenticated user'
+  })
+  @ApiResponse({ status: 200, description: 'Requests list' })
   async listRequests(@Query() query: ListRequestsDto, @CurrentUser() user: JwtPayload) {
     return this.requestQueryService.findRequestsByRequester(user.sub, query);
   }
 
   @Get(':request_id')
-  @ApiOperation({ summary: 'Get SND request details' })
+  @ApiOperation({ 
+    summary: 'Get request details',
+    operationId: 'snd_request_get_user',
+    description: 'Get SND request details (accessible by requester or provider)'
+  })
   @ApiResponse({ status: 200, description: 'Request details' })
+  @ApiResponse({ status: 404, description: 'Request not found' })
   async getRequest(@Param('request_id') requestId: string, @CurrentUser() user: JwtPayload) {
     return this.requestQueryService.findRequest(requestId, user.sub);
   }
 
-  @Post(':request_id/status')
+  @Post(':request_id')
   @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Update request status' })
-  @ApiResponse({ status: 200, description: 'Status updated' })
+  @ApiOperation({ 
+    summary: 'Update request status',
+    operationId: 'snd_request_status_update'
+  })
+  @ApiResponse({ status: 200, description: 'Status updated successfully' })
+  @ApiResponse({ status: 404, description: 'Request not found' })
   async updateStatus(
     @Param('request_id') requestId: string,
     @Body() updateDto: UpdateRequestStatusDto,
+    @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ) {
     return this.requestCommandService.updateStatus(requestId, user.sub, updateDto);
   }
 
-  @Post(':request_id/close')
-  @UseGuards(IdempotencyGuard)
-  @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Close request with 6-digit code' })
-  @ApiResponse({ status: 200, description: 'Request closed' })
-  async closeRequest(
-    @Param('request_id') requestId: string,
-    @Body() closeDto: CloseRequestDto,
-    @Headers('idempotency-key') idempotencyKey: string,
-    @CurrentUser() user: JwtPayload,
-  ) {
-    return this.proofCloseService.verifyCloseCode(requestId, user.sub, closeDto, idempotencyKey);
-  }
 
   @Get(':request_id/messages')
-  @ApiOperation({ summary: 'List chat messages' })
-  @ApiResponse({ status: 200, description: 'Messages listed' })
+  @ApiOperation({ 
+    summary: 'List chat messages',
+    operationId: 'snd_messages_list',
+    description: 'List chat messages for a request (requester, provider, or support)'
+  })
+  @ApiResponse({ status: 200, description: 'Chat messages list' })
   async listMessages(
     @Param('request_id') requestId: string,
     @Query() query: ListChatMessagesDto,
@@ -105,8 +111,12 @@ export class SndUserController {
   @Post(':request_id/messages')
   @UseGuards(IdempotencyGuard)
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Send chat message' })
-  @ApiResponse({ status: 201, description: 'Message sent' })
+  @ApiOperation({ 
+    summary: 'Send chat message',
+    operationId: 'snd_message_create',
+    description: 'Send a chat message (encrypted with AES-256-GCM, phone/link masked). Only for participants (requester or provider).'
+  })
+  @ApiResponse({ status: 201, description: 'Message sent successfully' })
   async createMessage(
     @Param('request_id') requestId: string,
     @Body() createDto: CreateChatMessageDto,

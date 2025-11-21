@@ -1,4 +1,5 @@
 import { Controller, Get, Patch, Query, Body, Headers, HttpCode, HttpStatus } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfConfigRepository } from '../repositories/esf-config.repository';
 import { EsfMetricsCollector } from '../services/esf-metrics-collector.service';
@@ -10,6 +11,8 @@ import { JwtPayload } from '@core/strategies/jwt.strategy';
 import { Roles } from '@core/guards/rbac.guard';
 import { RequiresStepUp } from '@core/guards/step-up.guard';
 
+@ApiTags('DASH-ADMIN')
+@ApiBearerAuth()
 @Controller('esf/admin')
 @Roles('admin_operator')
 export class EsfAdminController {
@@ -21,6 +24,10 @@ export class EsfAdminController {
 
   @Get('requests')
   @RequiresStepUp()
+  @ApiOperation({ summary: 'Admin search', operationId: 'esf_admin_requests_search' })
+  @ApiResponse({ status: 200, description: 'Search results' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Step-Up required' })
   async searchRequests(@Query() query: AdminSearchRequestsDto): Promise<unknown> {
     const filters: {
       city?: string;
@@ -72,6 +79,10 @@ export class EsfAdminController {
 
   @Get('config')
   @RequiresStepUp()
+  @ApiOperation({ summary: 'Get runtime config', operationId: 'esf_admin_config_get' })
+  @ApiResponse({ status: 200, description: 'Configuration' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Step-Up required' })
   async getConfig(@Query() query: GetConfigDto): Promise<unknown> {
     if (query.scope) {
       return this.configRepository.findByScope(query.scope);
@@ -82,6 +93,13 @@ export class EsfAdminController {
   @Patch('config')
   @HttpCode(HttpStatus.OK)
   @RequiresStepUp()
+  @ApiOperation({ summary: 'Update runtime config', operationId: 'esf_admin_config_update' })
+  @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key for safely retrying requests.' })
+  @ApiResponse({ status: 200, description: 'Configuration updated' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Step-Up required' })
+  @ApiResponse({ status: 409, description: 'Conflict' })
   async updateConfig(
     @Body() updateDto: UpdateConfigDto,
     @Headers('idempotency-key') idempotencyKey: string,
@@ -93,12 +111,20 @@ export class EsfAdminController {
 
   @Get('metrics')
   @RequiresStepUp()
+  @ApiOperation({ summary: 'Get metrics', operationId: 'esf_admin_metrics_get' })
+  @ApiResponse({ status: 200, description: 'Metrics' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Step-Up required' })
   async getMetrics(): Promise<unknown> {
     return this.metricsCollector.getMetrics();
   }
 
   @Get('alerts')
   @RequiresStepUp()
+  @ApiOperation({ summary: 'Get alerts', operationId: 'esf_admin_alerts_get' })
+  @ApiResponse({ status: 200, description: 'Alerts' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Step-Up required' })
   async getAlerts(): Promise<unknown> {
     return this.metricsCollector.checkAlerts();
   }

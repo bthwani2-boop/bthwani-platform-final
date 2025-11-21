@@ -9,7 +9,7 @@ export class ListRequestsDto {
 
   @IsInt()
   @Min(1)
-  @Max(200)
+  @Max(100)
   @Type(() => Number)
   @IsOptional()
   limit?: number = 20;

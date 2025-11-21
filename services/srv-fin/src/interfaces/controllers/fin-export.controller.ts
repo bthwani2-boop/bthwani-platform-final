@@ -3,7 +3,7 @@ import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagg
 import { Response } from 'express';
 import { ExportService } from '../../application/services/export-service.service';
 
-@ApiTags('FIN Export')
+@ApiTags('DASH-FIN')
 @Controller('fin/export')
 @ApiBearerAuth()
 export class FinExportController {
@@ -11,37 +11,43 @@ export class FinExportController {
 
   @Post('payroll')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Export payroll to Excel (CSV format)' })
-  @ApiResponse({ status: 200, description: 'Payroll exported' })
+  @ApiOperation({
+    summary: 'Export payroll data',
+    operationId: 'fin_export_payroll',
+  })
+  @ApiResponse({ status: 200, description: 'Payroll data exported' })
+  @ApiResponse({ status: 400, description: 'Error response', schema: { $ref: '#/components/schemas/Problem' } })
   async exportPayroll(
-    @Body() body: { payroll_run_id: string; privacy_level?: 'masked' | 'full' },
+    @Body() body: { payroll_run_id: string },
     @Res() res: Response,
   ) {
     const result = await this.exportService.exportPayroll({
       payrollRunId: body.payroll_run_id,
-      privacyLevel: body.privacy_level,
+      privacyLevel: 'masked',
     });
 
-    res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="${result.filename}"`);
-    res.send(result.data);
+    res.setHeader('Content-Type', 'application/json');
+    res.json(result);
   }
 
   @Post('settlement')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Export settlement batch to Excel (CSV format)' })
-  @ApiResponse({ status: 200, description: 'Settlement exported' })
+  @ApiOperation({
+    summary: 'Export settlement data',
+    operationId: 'fin_export_settlement',
+  })
+  @ApiResponse({ status: 200, description: 'Settlement data exported' })
+  @ApiResponse({ status: 400, description: 'Error response', schema: { $ref: '#/components/schemas/Problem' } })
   async exportSettlement(
-    @Body() body: { settlement_batch_id: string; party_ids?: string[] },
+    @Body() body: { settlement_batch_id: string },
     @Res() res: Response,
   ) {
     const result = await this.exportService.exportSettlement({
       settlementBatchId: body.settlement_batch_id,
-      partyIds: body.party_ids,
+      partyIds: undefined,
     });
 
-    res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename="${result.filename}"`);
-    res.send(result.data);
+    res.setHeader('Content-Type', 'application/json');
+    res.json(result);
   }
 }

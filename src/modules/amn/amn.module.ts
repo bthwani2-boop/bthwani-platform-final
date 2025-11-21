@@ -37,6 +37,7 @@ import { RegionRestrictionGuard } from '../../../services/srv-amn/src/core/guard
 import {
   AmnPassengerController,
   AmnCaptainController,
+  AmnDriverController,
 } from '../../../services/srv-amn/src/interfaces/controllers';
 import { AmnWalletAdapter } from './adapters/wallet.adapter';
 import { AmnMapsAdapter } from './adapters/maps.adapter';
@@ -64,7 +65,7 @@ import { AmnAuditLoggerAdapter } from './adapters/audit-logger.adapter';
       NegotiationSessionEntity,
     ]),
   ],
-  controllers: [AmnPassengerController, AmnCaptainController],
+  controllers: [AmnPassengerController, AmnCaptainController, AmnDriverController],
   providers: [
     // Repositories
     TripRepository,

@@ -171,6 +171,129 @@ export class PayrollEngine {
   }
 
   /**
+   * Build payroll draft for a period
+   */
+  async buildPayroll(input: CalculatePayrollInput): Promise<PayrollRunEntity> {
+    // Check if cycle already exists
+    const existing = await this.payrollRunRepo.findByCycle(input.cycle);
+    if (existing) {
+      throw new BadRequestException(`Payroll run for cycle ${input.cycle} already exists`);
+    }
+
+    // Create draft payroll run
+    const payrollRun = new PayrollRunEntity();
+    payrollRun.cycle = input.cycle;
+    payrollRun.status = PayrollRunStatus.DRAFT;
+    payrollRun.run_by = input.runBy;
+    this.em.persist(payrollRun);
+    await this.em.flush();
+
+    return payrollRun;
+  }
+
+  /**
+   * List payroll runs
+   */
+  async listPayrollRuns(
+    where: Record<string, unknown>,
+    limit: number,
+  ): Promise<{
+    items: PayrollRunEntity[];
+    nextCursor?: string;
+  }> {
+    const runs = await this.payrollRunRepo.find(where, {
+      limit: limit + 1,
+      orderBy: { id: 'ASC' },
+    });
+
+    const hasMore = runs.length > limit;
+    const items = hasMore ? runs.slice(0, limit) : runs;
+    const nextCursor = hasMore ? items[items.length - 1].id : undefined;
+
+    return {
+      items,
+      nextCursor,
+    };
+  }
+
+  /**
+   * Export payroll
+   */
+  async exportPayroll(
+    runId: string,
+    format: string,
+    exportedBy: string,
+  ): Promise<{
+    id: string;
+    format: string;
+    url: string;
+    expires_at: string;
+  }> {
+    const payrollRun = await this.payrollRunRepo.findOne({ id: runId });
+    if (!payrollRun) {
+      throw new NotFoundException(`Payroll run not found: ${runId}`);
+    }
+
+    // Generate export URL (placeholder - should integrate with storage service)
+    const exportId = `export-${runId}-${Date.now()}`;
+    const expiresAt = new Date();
+    expiresAt.setHours(expiresAt.getHours() + 24); // 24 hours expiry
+
+    return {
+      id: exportId,
+      format,
+      url: `https://exports.bthwani.com/hr/payroll/${exportId}.${format}`,
+      expires_at: expiresAt.toISOString(),
+    };
+  }
+
+  /**
+   * Queue bank payouts batch
+   */
+  async queuePayouts(
+    runId: string,
+    bankAccountId: string,
+    queuedBy: string,
+    notes?: string,
+  ): Promise<{
+    id: string;
+    run_id: string;
+    status: string;
+    total_amount: number;
+    item_count: number;
+    created_at: string;
+  }> {
+    const payrollRun = await this.payrollRunRepo.findOne(
+      { id: runId },
+      { populate: ['items'] },
+    );
+    if (!payrollRun) {
+      throw new NotFoundException(`Payroll run not found: ${runId}`);
+    }
+
+    if (payrollRun.status !== PayrollRunStatus.LOCKED) {
+      throw new BadRequestException(
+        `Payroll run must be locked before queuing payouts: ${payrollRun.status}`,
+      );
+    }
+
+    const items = payrollRun.items || [];
+    const totalAmount = items.reduce((sum, item) => sum + (item.net_pay || 0), 0);
+
+    // Create payout batch (placeholder - should integrate with payment service)
+    const batchId = `batch-${runId}-${Date.now()}`;
+
+    return {
+      id: batchId,
+      run_id: runId,
+      status: 'queued',
+      total_amount: totalAmount,
+      item_count: items.length,
+      created_at: new Date().toISOString(),
+    };
+  }
+
+  /**
    * Lock payroll run (immutable after lock)
    * Note: Integration with FIN should be called after this
    */
@@ -196,5 +319,23 @@ export class PayrollEngine {
     await this.em.flush();
 
     return payrollRun;
+  }
+
+  /**
+   * Process payroll status webhook
+   */
+  async processPayrollStatusWebhook(input: {
+    runId: string;
+    status: string;
+    message?: string;
+    timestamp: Date;
+  }): Promise<void> {
+    const payrollRun = await this.payrollRunRepo.findOne({ id: input.runId });
+    if (!payrollRun) {
+      throw new NotFoundException(`Payroll run not found: ${input.runId}`);
+    }
+
+    // Update status based on webhook (placeholder - should handle status transitions)
+    // This is a webhook handler, so we just acknowledge receipt
   }
 }

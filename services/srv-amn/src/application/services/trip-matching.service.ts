@@ -52,7 +52,9 @@ export class TripMatchingService {
     // Filter out captains who already have pending offers for this trip
     const existingOffers = await this.offerRepository.findByTrip(tripId);
     const captainIdsWithOffers = new Set(
-      existingOffers.filter((o) => o.status === OfferStatus.PENDING).map((o) => o.captain_id),
+      existingOffers
+        .filter((o) => o.status === OfferStatus.PENDING && o.captain_id)
+        .map((o) => o.captain_id!),
     );
 
     // Filter by AMN eligibility and calculate proximity/ETA
