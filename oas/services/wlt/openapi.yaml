@@ -313,6 +313,268 @@ paths:
                 $ref: '#/components/schemas/HoldResponse'
         default:
           $ref: '#/components/responses/StandardError'
+  /subscriptions/status:
+    get:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_status
+      summary: حالة الاشتراك الحالية للشريك
+      description: Gets current subscription status for partner
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.status
+      x-action: get_subscription_status
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: حالة الاشتراك
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plan_code:
+                    type: string
+                  plan_name:
+                    type: string
+                  status:
+                    type: string
+                  start_date:
+                    type: string
+                    format: date
+                  end_date:
+                    type: string
+                    format: date
+                    nullable: true
+                  commission_effect:
+                    type: string
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/plans:
+    get:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_plans
+      summary: قائمة خطط الاشتراك المتاحة
+      description: Gets available subscription plans (Free, Pro, Pro+)
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.plans
+      x-action: list_subscription_plans
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: قائمة الخطط
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plans:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        code:
+                          type: string
+                        name:
+                          type: string
+                        name_ar:
+                          type: string
+                        price:
+                          type: number
+                        billing_cycle:
+                          type: string
+                        benefits:
+                          type: array
+                        commission_discount_pct:
+                          type: number
+                        base_commission_pct:
+                          type: number
+                        default_commission_pct_without_plan:
+                          type: number
+                        listing_rank_boost:
+                          type: number
+                        featured_badge:
+                          type: boolean
+                        access_to_shared_coupons:
+                          type: boolean
+                        access_to_marketing_tools:
+                          type: boolean
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/checkout:
+    post:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_checkout
+      summary: إتمام شراء اشتراك
+      description: Checks out subscription with payment via wallet balance or settlement deduction
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.checkout
+      x-action: checkout_subscription
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - plan_code
+                - billing_cycle
+              properties:
+                plan_code:
+                  type: string
+                billing_cycle:
+                  type: string
+                  enum:
+                    - monthly
+                    - quarterly
+                    - yearly
+                payment_method:
+                  type: string
+                  enum:
+                    - settlement_deduction
+                    - wallet_balance
+      responses:
+        '200':
+          description: تم شراء الاشتراك بنجاح
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plan_code:
+                    type: string
+                  plan_name:
+                    type: string
+                  status:
+                    type: string
+                  start_date:
+                    type: string
+                    format: date
+                  end_date:
+                    type: string
+                    format: date
+                    nullable: true
+                  commission_effect:
+                    type: string
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/invoices:
+    get:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_invoices_list
+      summary: قائمة فواتير الاشتراك
+      description: List partner subscription invoices
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.invoices
+      x-action: list_subscription_invoices
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: قائمة الفواتير
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/invoices/{invoice_id}:
+    get:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_invoice_get
+      summary: تفاصيل فاتورة الاشتراك
+      description: Get subscription invoice details
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.invoice
+      x-action: get_subscription_invoice
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: invoice_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: تفاصيل الفاتورة
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/cancel:
+    post:
+      tags: [Subscriptions]
+      operationId: wlt_subscriptions_cancel
+      summary: إلغاء الاشتراك
+      description: Cancel subscription
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.cancel
+      x-action: cancel_subscription
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                cancel_at_period_end:
+                  type: boolean
+      responses:
+        '200':
+          description: تم إلغاء الاشتراك
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  plan_code:
+                    type: string
+                  plan_name:
+                    type: string
+                  status:
+                    type: string
+                  cancelled_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                  cancellation_reason:
+                    type: string
+                    nullable: true
+                  end_date:
+                    type: string
+                    format: date
+                    nullable: true
+        default:
+          $ref: '#/components/responses/StandardError'
   /wallet/holds/{hold_id}/release:
     post:
       tags: [Holds]
@@ -666,74 +928,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExportResponse'
-        default:
-          $ref: '#/components/responses/StandardError'
-  /subscriptions/status:
-    get:
-      tags: [Subscriptions]
-      operationId: wlt_subscriptions_status
-      summary: حالة الاشتراك الحالية للشريك.
-      description: Gets current subscription status for partner.
-      x-surface: APP-PARTNER
-      x-screen: partner.subscriptions.status
-      x-action: subscription_status
-      security:
-        - bearerAuth: []
-      responses:
-        '200':
-          description: تم استرجاع البيانات بنجاح.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SubscriptionStatus'
-        default:
-          $ref: '#/components/responses/StandardError'
-  /subscriptions/plans:
-    get:
-      tags: [Subscriptions]
-      operationId: wlt_subscriptions_plans
-      summary: قائمة خطط الاشتراك المتاحة.
-      description: Gets available subscription plans (Free, Pro, Pro+).
-      x-surface: APP-PARTNER
-      x-screen: partner.subscriptions.checkout
-      x-action: subscription_plans
-      security:
-        - bearerAuth: []
-      responses:
-        '200':
-          description: تم استرجاع البيانات بنجاح.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SubscriptionPlansResponse'
-        default:
-          $ref: '#/components/responses/StandardError'
-  /subscriptions/checkout:
-    post:
-      tags: [Subscriptions]
-      operationId: wlt_subscriptions_checkout
-      summary: إتمام شراء اشتراك.
-      description: Checks out subscription with payment via wallet balance or settlement deduction.
-      x-surface: APP-PARTNER
-      x-screen: partner.subscriptions.checkout
-      x-action: subscription_checkout
-      security:
-        - bearerAuth: []
-      parameters:
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SubscriptionCheckoutRequest'
-      responses:
-        '200':
-          description: تم شراء الاشتراك بنجاح.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SubscriptionStatus'
         default:
           $ref: '#/components/responses/StandardError'
   /wallet/cod/captains/{captain_id}/limits:
@@ -1171,8 +1365,6 @@ components:
         reconciliation_reference:
           type: string
           description: رقم المرجع للمصالحة المالية إذا توفر.
-  components:
-  schemas:
     CaptureAdjustRequest:
       type: object
       additionalProperties: false

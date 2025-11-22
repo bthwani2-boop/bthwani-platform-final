@@ -1,0 +1,14 @@
+screen_id,component_or_hook,old_http_call,new_client_method,operation_id,status,test_coverage,notes
+APP_USER_DSH_ORDERS,OrdersListScreen,apiClient.get('/dls/orders'),dshClient.dsh_orders_list,dsh_orders_list,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_ORDER_DETAILS,OrderDetailsScreen,apiClient.get('/dls/orders/{id}'),dshClient.dsh_order_get,dsh_order_get,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_CHECKOUT,CheckoutScreen,apiClient.post('/dls/orders'),dshClient.dsh_orders_create,dsh_orders_create,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_ORDER_UPDATE,OrderUpdateScreen,apiClient.patch('/dls/orders/{id}'),dshClient.dsh_orders_update,dsh_orders_update,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_ORDER_CANCEL,OrderCancelScreen,apiClient.post('/dls/orders/{id}/cancel'),dshClient.dsh_orders_cancel,dsh_orders_cancel,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_QUOTES,QuotesScreen,apiClient.post('/dls/quotes'),dshClient.dsh_quotes_create,dsh_quotes_create,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_ORDER_TRACKING,OrderTrackingScreen,apiClient.get('/dls/orders/{id}/tracking'),dshClient.dsh_orders_track,dsh_orders_track,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_ORDER_CHAT,OrderChatScreen,apiClient.get('/dls/orders/{id}/chat/messages'),dshClient.dsh_chat_list,dsh_chat_list,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_CHAT_SEND,OrderChatScreen,apiClient.post('/dls/orders/{id}/chat/messages'),dshClient.dsh_chat_send,dsh_chat_send,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_CHAT_READ_ACK,OrderChatScreen,apiClient.post('/dls/orders/{id}/chat/read-ack'),dshClient.dsh_chat_read_ack,dsh_chat_read_ack,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_ORDER_NOTES,OrderNotesScreen,apiClient.get('/dls/orders/{id}/notes'),dshClient.dsh_notes_list,dsh_notes_list,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+APP_USER_DSH_NOTE_CREATE,OrderNotesScreen,apiClient.post('/dls/orders/{id}/notes'),dshClient.dsh_notes_create,dsh_notes_create,migrated,unit,File: src/services/dsh/dshService.ts - Migrated to SDK
+

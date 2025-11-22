@@ -14,7 +14,6 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
-
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
@@ -27,7 +26,6 @@
     "test:playwright:ui": "playwright test --ui",
     "test:playwright:app-user": "playwright test --project=app-user",
     "test:playwright:app-partner": "playwright test --project=app-partner",
-
     "migration:create": "mikro-orm migration:create",
     "migration:up": "mikro-orm migration:up",
     "migration:down": "mikro-orm migration:down",
@@ -35,29 +33,23 @@
     "migration:fresh": "mikro-orm migration:fresh",
     "orm:migrate:dry": "node scripts/wave/migrations-dry-run.js",
     "seed:dry": "node scripts/wave/seeds-dry-run.js",
-
     "start:ci": "node dist/main",
     "wave:esf:02": "bash scripts/ci/esf-wave-02-master.sh",
     "wave:esf:02:windows": "powershell -ExecutionPolicy Bypass -File scripts/ci/esf-wave-02-windows.ps1",
     "wave:arb:02": "bash scripts/ci/arb-wave-02-master.sh",
     "wave:arb:02:windows": "powershell -ExecutionPolicy Bypass -File scripts/ci/arb-wave-02-windows.ps1",
     "build:esf:artifacts": "node scripts/ci/build_esf_artifacts.js",
-
     "build:openapi": "tsx scripts/build-master-openapi.ts",
     "check:openapi": "tsx scripts/build-master-openapi.ts --check",
-
     "contracts": "npm run build:openapi && spectral lint oas/**/*.yaml",
-
     "oas:lint": "spectral lint ./oas/**/*.yaml",
     "oas:lint:master": "spectral lint oas/Master_OpenAPI.yaml",
     "oas:types": "openapi-typescript ./oas/Master_OpenAPI.yaml --output ./libs/shared/api-types/src/master-openapi.ts",
     "oas:clients": "orval --config ./oas/orval.config.cjs",
     "oas:all": "pnpm oas:types && pnpm oas:clients",
-
     "openapi:types": "openapi-typescript oas/master/Master_OpenAPI.yaml -o libs/shared/api-types/src/master-openapi.ts",
     "openapi:clients": "orval --config oas/orval.config.cjs",
     "openapi:all": "pnpm openapi:types && pnpm openapi:clients",
-
     "guards:run": "tsx scripts/guards/run_all_guards.ts",
     "guards:meta": "tsx guards/META_GUARDS/run_meta_guards.ts",
     "guards:coverage": "tsx guards/META_GUARDS/guard-guards-coverage.ts",
@@ -72,7 +64,6 @@
     "guards:routes-parity": "tsx guards/META_GUARDS/guard-routes-parity.ts",
     "guards:openapi-parity": "tsx scripts/guards/openapi-parity-guard.ts",
     "guards:openapi-parity:check": "tsx scripts/guards/openapi-parity-guard.ts --check",
-
     "validate:pre-deployment": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1",
     "validate:pre-deployment:quick": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --quick",
     "validate:pre-deployment:strict": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --strict"
@@ -137,6 +128,8 @@
     "glob": "^13.0.0",
     "jest": "^29.7.0",
     "nx": "^22.0.4",
+    "openapi-typescript": "^6.7.4",
+    "orval": "^7.16.1",
     "playwright": "^1.40.0",
     "prettier": "^3.1.1",
     "source-map-support": "^0.5.21",
@@ -147,8 +140,6 @@
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.20.6",
     "typescript": "^5.3.3",
-    "yaml": "^2.8.1",
-    "openapi-typescript": "^6.7.4",
-    "orval": "^7.3.4"
+    "yaml": "^2.8.1"
   }
 }

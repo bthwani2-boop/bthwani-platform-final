@@ -3,7 +3,9 @@ import { ConfigModule as NestConfigModule } from '@nestjs/config';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { ConfigService } from './services/config.service';
 import { ConfigRepository } from './repositories/config.repository';
+import { ServiceFlagsService } from './services/service-flags.service';
 import { ConfigController } from './controllers/config.controller';
+import { ServiceFlagsController } from './controllers/service-flags.controller';
 import { ConfigValidationGuard } from './guards/config-validation.guard';
 import { RuntimeConfigEntity } from './entities/runtime-config.entity';
 import { envSchema } from './env.schema';
@@ -26,8 +28,8 @@ import { envSchema } from './env.schema';
     }),
     MikroOrmModule.forFeature([RuntimeConfigEntity]),
   ],
-  controllers: [ConfigController],
-  providers: [ConfigService, ConfigRepository, ConfigValidationGuard],
+  controllers: [ConfigController, ServiceFlagsController],
+  providers: [ConfigService, ConfigRepository, ServiceFlagsService, ConfigValidationGuard],
   exports: [ConfigService, ConfigValidationGuard],
 })
 export class ConfigModule {}

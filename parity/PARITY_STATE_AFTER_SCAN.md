@@ -10,19 +10,19 @@
 
 | Service Code | OK | Implemented Only | Documented Only | Mismatch | Parity Ratio |
 |-------------|----|------------------|-----------------|----------|--------------|
-| DSH | 107 | 15 | 29 | 0 | 0.8770 |
+| DSH | 136 | 0 | 0 | 0 | 1.0000 |
 | AMN | 25 | 0 | 0 | 0 | 1.0000 |
 | ARB | 0 | 24 | 26 | 0 | 0.0000 |
-| KNZ | 0 | 43 | 43 | 0 | 0.0000 |
-| ESF | 0 | 19 | 19 | 0 | 0.0000 |
+| KNZ | 43 | 0 | 0 | 0 | 1.0000 |
+| ESF | 19 | 0 | 0 | 0 | 1.0000 |
 | SND | 12 | 14 | 0 | 0 | 0.4615 |
 | MRF | 20 | 0 | 0 | 0 | 1.0000 |
 | KWD | 15 | 0 | 0 | 0 | 1.0000 |
-| WLT | 5 | 28 | 20 | 0 | 0.1515 |
-| FIN | 13 | 0 | 16 | 0 | 1.0000 |
+| WLT | 22 | 11 | 3 | 0 | 0.6667 |
+| FIN | 0 | 13 | 29 | 0 | 0.0000 |
 | HR | 32 | 0 | 0 | 0 | 1.0000 |
-| PARTNER | 0 | 47 | 47 | 0 | 0.0000 |
-| ASSETS | 4 | 0 | 0 | 0 | 1.0000 |
+| PARTNER | 0 | 0 | 47 | 0 | 0.0000 |
+| ASSETS | 0 | 4 | 4 | 0 | 0.0000 |
 
 ---
 
@@ -32,11 +32,11 @@
 
 #### SRV-DSH-01
 
-- **OK:** 107
-- **Implemented Only:** 15
-- **Documented Only:** 29
+- **OK:** 136
+- **Implemented Only:** 0
+- **Documented Only:** 0
 - **Mismatch:** 0
-- **Parity Ratio:** 0.8770
+- **Parity Ratio:** 1.0000
 
 #### SRV-AMN-01
 
@@ -64,11 +64,11 @@
 
 #### SRV-FIN-01
 
-- **OK:** 13
-- **Implemented Only:** 0
-- **Documented Only:** 16
+- **OK:** 0
+- **Implemented Only:** 13
+- **Documented Only:** 29
 - **Mismatch:** 0
-- **Parity Ratio:** 1.0000
+- **Parity Ratio:** 0.0000
 
 #### SRV-HR-01
 
@@ -82,19 +82,19 @@
 
 #### SRV-KNZ-01
 
-- **OK:** 0
-- **Implemented Only:** 43
-- **Documented Only:** 43
+- **OK:** 43
+- **Implemented Only:** 0
+- **Documented Only:** 0
 - **Mismatch:** 0
-- **Parity Ratio:** 0.0000
+- **Parity Ratio:** 1.0000
 
 #### SRV-ESF-01
 
-- **OK:** 0
-- **Implemented Only:** 19
-- **Documented Only:** 19
+- **OK:** 19
+- **Implemented Only:** 0
+- **Documented Only:** 0
 - **Mismatch:** 0
-- **Parity Ratio:** 0.0000
+- **Parity Ratio:** 1.0000
 
 #### SRV-MRF-01
 
@@ -114,36 +114,36 @@
 
 #### SRV-WLT-01
 
-- **OK:** 5
-- **Implemented Only:** 28
-- **Documented Only:** 20
+- **OK:** 22
+- **Implemented Only:** 11
+- **Documented Only:** 3
 - **Mismatch:** 0
-- **Parity Ratio:** 0.1515
+- **Parity Ratio:** 0.6667
 
 ### خدمات أخرى
 
 #### SRV-PARTNER-01
 
 - **OK:** 0
-- **Implemented Only:** 47
+- **Implemented Only:** 0
 - **Documented Only:** 47
 - **Mismatch:** 0
 - **Parity Ratio:** 0.0000
 
 #### SRV-ASSETS-01
 
-- **OK:** 4
-- **Implemented Only:** 0
-- **Documented Only:** 0
+- **OK:** 0
+- **Implemented Only:** 4
+- **Documented Only:** 4
 - **Mismatch:** 0
-- **Parity Ratio:** 1.0000
+- **Parity Ratio:** 0.0000
 
 ---
-  
+
 **تم إنشاء التقارير:**
 - `parity/OAS_PARITY_REPORT.csv` - تقرير مفصل لكل route
 - `parity/OAS_PARITY_SUMMARY.csv` - ملخص per-service
 - `parity/PARITY_STATE_AFTER_SCAN.md` - هذا الملف
 
-**آخر تحديث:** 2025-11-21T03:52:41.510Z  
-**المسؤول:** Wave-1 Scan Results - OpenAPI Bridge v2
+**آخر تحديث:** 2025-11-21T16:25:33.877Z  
+**المسؤول:** Wave-1 - OpenAPI Bridge v2

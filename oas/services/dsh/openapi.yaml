@@ -1806,6 +1806,48 @@ paths:
       x-entity-code: SRV-DSH-01
       x-guards: PASS
       x-rbac-role: user
+  /api/dls/captain/status:
+    post:
+      operationId: dls_captain_status_toggle
+      responses:
+        '200':
+          description: Toggle captain status (on-duty/off-duty).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  is_on_duty:
+                    type: boolean
+                  status:
+                    type: string
+                    enum: [on_duty, off_duty]
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-CAPTAIN
+      summary: Toggle captain status (on-duty/off-duty).
+      x-action-id: toggle_status
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_on_duty:
+                  type: boolean
   /api/dls/captain/availability:
     post:
       operationId: dls_cap_availability_set
@@ -1860,6 +1902,43 @@ paths:
         - APP-CAPTAIN
       summary: Captain earnings summary.
       x-action-id: load_earnings
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: captain
+  /api/dls/captain/cod-balance:
+    get:
+      operationId: dls_captain_cod_balance
+      responses:
+        '200':
+          description: Get captain COD (Cash on Delivery) balance.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cod_balance:
+                    type: number
+                    format: float
+                    description: Current COD balance
+                  pending_collections:
+                    type: number
+                    format: float
+                    description: Pending collections
+                  currency:
+                    type: string
+                    description: Currency code
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-CAPTAIN
+      summary: Get captain COD (Cash on Delivery) balance.
+      x-action-id: get_cod_balance
+      x-entity-code: SRV-DSH-01
       x-guards: PASS(Allowlist,Problem)
       x-rbac-role: captain
   /api/dls/captain/location:
@@ -2351,6 +2430,651 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/InboundMessageWebhook'
+  /api/dls/home:
+    get:
+      operationId: dsh_home_load
+      tags:
+        - APP-USER
+      summary: Load DSH home feed
+      description: Load DSH home feed (categories + featured stores) for current zone/city
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: zone_id
+          in: query
+          schema:
+            type: string
+        - name: city_code
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Home feed loaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  categories:
+                    type: array
+                    items:
+                      type: object
+                  featured_stores:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/home/banners:
+    get:
+      operationId: dsh_home_banners_list
+      tags:
+        - APP-USER
+      summary: List DSH banners & campaigns
+      description: Fetch marketing banners and campaigns for DSH home by zone
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: zone_id
+          in: query
+          schema:
+            type: string
+        - name: city_code
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Banners listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  banners:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/zone/select:
+    post:
+      operationId: dsh_zone_change
+      tags:
+        - APP-USER
+      summary: Change active DSH zone
+      description: Switch active delivery zone/city and refresh home feed
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - zone_id
+              properties:
+                zone_id:
+                  type: string
+                city_code:
+                  type: string
+      responses:
+        '200':
+          description: Zone changed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/stores:
+    get:
+      operationId: dsh_stores_list
+      tags:
+        - APP-USER
+      summary: List stores by category
+      description: List stores for a given category with filters (rating, ETA, distance)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: categoryId
+          in: query
+          schema:
+            type: string
+        - name: zoneId
+          in: query
+          schema:
+            type: string
+        - name: rating_min
+          in: query
+          schema:
+            type: number
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: Stores listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Store'
+                  pagination:
+                    type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/stores/{store_id}/items:
+    get:
+      operationId: dsh_store_items_list
+      tags:
+        - APP-USER
+      summary: List store items/menu
+      description: List items/menu for a store with variants/options
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: store_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: Store items listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  pagination:
+                    type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/search:
+    get:
+      operationId: dsh_search_items
+      tags:
+        - APP-USER
+      summary: Search items/stores
+      description: Search within DSH (stores/items) using text + filters
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [stores, items, all]
+            default: all
+        - name: zone_id
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stores:
+                    type: array
+                    items:
+                      type: object
+                  items:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/init:
+    post:
+      operationId: dsh_cart_init
+      tags:
+        - APP-USER
+      summary: Init or load cart
+      description: Create or load active cart for user+zone+store(s)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                zone_id:
+                  type: string
+                store_id:
+                  type: string
+      responses:
+        '201':
+          description: Cart initialized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cart_id:
+                    type: string
+                  items:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/items:
+    post:
+      operationId: dsh_cart_item_add
+      tags:
+        - APP-USER
+      summary: Add item to cart
+      description: Add item with options to active cart and recalc line totals
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cart_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - item_id
+                - quantity
+              properties:
+                item_id:
+                  type: string
+                quantity:
+                  type: integer
+                  minimum: 1
+                options:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Item added to cart
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/items/{item_id}:
+    patch:
+      operationId: dsh_cart_item_update
+      tags:
+        - APP-USER
+      summary: Update/remove cart item
+      description: Update quantity/options or remove an item from cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cart_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 0
+                options:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Cart item updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/pricing:
+    get:
+      operationId: dsh_cart_price
+      tags:
+        - APP-USER
+      summary: Price cart snapshot
+      description: Calculate cart totals (subtotal, delivery, fees) with timeout guard
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cart_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Cart pricing calculated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  subtotal:
+                    type: number
+                  delivery_fee:
+                    type: number
+                  total:
+                    type: number
+                  currency:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/coupon/apply:
+    post:
+      operationId: dsh_cart_coupon_apply
+      tags:
+        - APP-USER
+      summary: Apply coupon to cart
+      description: Validate and apply coupon/discount to cart (if enabled)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cart_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - coupon_code
+              properties:
+                coupon_code:
+                  type: string
+      responses:
+        '200':
+          description: Coupon applied
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/checkout/payment-method:
+    post:
+      operationId: dsh_checkout_payment_method_select
+      tags:
+        - APP-USER
+      summary: Select payment method
+      description: Select payment method for DSH order (COD, wallet later)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - payment_method
+              properties:
+                payment_method:
+                  type: string
+                  enum: [cod, wallet, card]
+                cart_id:
+                  type: string
+      responses:
+        '200':
+          description: Payment method selected
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/orders/{order_id}/chat:
+    get:
+      operationId: dsh_order_chat_open
+      tags:
+        - APP-USER
+      summary: Open order chat
+      description: Open user-captain chat room for specific DSH order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chat room opened
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chat_id:
+                    type: string
+                  participants:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/orders/{order_id}/disputes:
+    post:
+      operationId: dsh_order_dispute_open
+      tags:
+        - APP-USER
+      summary: Open dispute/support case
+      description: Open dispute/support ticket for specific DSH order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                description:
+                  type: string
+      responses:
+        '201':
+          description: Dispute opened
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dispute_id:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
   /api/dls/orders:
     get:
       operationId: dls_orders_list
@@ -3007,6 +3731,279 @@ paths:
           required: true
           schema:
             type: string
+  /api/dls/partner/store:
+    get:
+      operationId: dls_partner_store_get
+      responses:
+        '200':
+          description: Get current partner store profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Get current partner store profile.
+      x-action-id: get_store_profile
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: dls_partner_store_update
+      responses:
+        '200':
+          description: Update current partner store profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Update current partner store profile.
+      x-action-id: update_store_profile
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreUpdate'
+  /api/dls/partner/store/toggle-open:
+    post:
+      operationId: dls_partner_store_toggle_open
+      responses:
+        '200':
+          description: Toggle store open/closed status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Toggle store open/closed status.
+      x-action-id: toggle_store_open
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_open:
+                  type: boolean
+  /api/dls/partner/menu/items:
+    get:
+      operationId: dls_partner_menu_items_list
+      responses:
+        '200':
+          description: List menu items for current partner store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: List menu items for current partner store.
+      x-action-id: list_menu_items
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+    post:
+      operationId: dls_partner_menu_items_create
+      responses:
+        '201':
+          description: Create new menu item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Create new menu item.
+      x-action-id: create_menu_item
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemUpsert'
+    patch:
+      operationId: dls_partner_menu_items_update
+      responses:
+        '200':
+          description: Update menu item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Update menu item.
+      x-action-id: update_menu_item
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemUpsert'
+  /api/dls/partner/menu/items/{itemId}/toggle-availability:
+    post:
+      operationId: dls_partner_menu_items_toggle_availability
+      responses:
+        '200':
+          description: Toggle menu item availability.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Toggle menu item availability.
+      x-action-id: toggle_item_availability
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_available:
+                  type: boolean
+  /api/dls/partner/finance/summary:
+    get:
+      operationId: dls_partner_finance_summary
+      responses:
+        '200':
+          description: Get partner finance summary.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_earnings:
+                    type: number
+                    format: float
+                  pending_settlements:
+                    type: number
+                    format: float
+                  completed_settlements:
+                    type: number
+                    format: float
+                  currency:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Get partner finance summary.
+      x-action-id: get_finance_summary
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
   /api/dls/partner/inbound/status:
     post:
       operationId: dls_partner_inbound_status_webhook
@@ -3140,6 +4137,44 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/AcceptOrderRequest'
+  /api/dls/partner/orders/{order_id}/preparing:
+    post:
+      operationId: dls_partner_orders_preparing
+      responses:
+        '200':
+          description: Mark order as preparing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-PARTNER
+      summary: Mark order as preparing.
+      x-action-id: mark_preparing
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/dls/partner/orders/{order_id}/chat/messages:
     get:
       operationId: dls_partner_chat_list
@@ -3558,6 +4593,228 @@ paths:
           required: true
           schema:
             type: string
+  /api/dls/field/stores/prospects:
+    post:
+      operationId: dls_field_store_prospect_create
+      responses:
+        '201':
+          description: Create store prospect for field agent.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [prospect, pending_review, active]
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-FIELD
+      summary: Create store prospect for field agent.
+      x-action-id: create_store_prospect
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - location
+              properties:
+                name:
+                  type: string
+                location:
+                  type: object
+                  properties:
+                    latitude:
+                      type: number
+                      format: float
+                    longitude:
+                      type: number
+                      format: float
+                contact_info:
+                  type: object
+  /api/dls/field/stores/{storeId}/visits:
+    post:
+      operationId: dls_field_store_visit_log
+      responses:
+        '201':
+          description: Log field visit to store.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit_id:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-FIELD
+      summary: Log field visit to store.
+      x-action-id: log_store_visit
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                visit_type:
+                  type: string
+                  enum: [inspection, follow_up, activation]
+                notes:
+                  type: string
+                photos:
+                  type: array
+                  items:
+                    type: string
+  /api/dls/field/stores/{storeId}/geo:
+    post:
+      operationId: dls_field_store_geo_pin
+      responses:
+        '200':
+          description: Pin/update store geo location.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  location:
+                    type: object
+                    properties:
+                      latitude:
+                        type: number
+                        format: float
+                      longitude:
+                        type: number
+                        format: float
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-FIELD
+      summary: Pin/update store geo location.
+      x-action-id: pin_store_geo
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - latitude
+                - longitude
+              properties:
+                latitude:
+                  type: number
+                  format: float
+                longitude:
+                  type: number
+                  format: float
+                accuracy:
+                  type: number
+                  format: float
+  /api/dls/field/stores/{storeId}/activation-request:
+    post:
+      operationId: dls_field_store_activation_request
+      responses:
+        '201':
+          description: Request store activation.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  request_id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [pending, approved, rejected]
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - APP-FIELD
+      summary: Request store activation.
+      x-action-id: request_store_activation
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                supporting_docs:
+                  type: array
+                  items:
+                    type: string
   /api/dls/partners/intake:
     post:
       operationId: dls_partner_intake_start
@@ -3593,6 +4850,410 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PartnerIntakeStart'
+  /api/dls/admin/orders/{orderId}/force-reassign:
+    post:
+      operationId: dls_admin_order_force_reassign
+      responses:
+        '200':
+          description: Force reassign order to different captain.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-ADMIN
+      summary: Force reassign order to different captain.
+      x-action-id: force_reassign_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: admin
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - captain_id
+              properties:
+                captain_id:
+                  type: string
+                reason:
+                  type: string
+  /api/dls/admin/pricing/profiles:
+    get:
+      operationId: dls_admin_pricing_profiles_list
+      responses:
+        '200':
+          description: List pricing profiles.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-ADMIN
+      summary: List pricing profiles.
+      x-action-id: list_pricing_profiles
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: admin
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+  /api/dls/admin/pricing/profiles/{profileId}:
+    patch:
+      operationId: dls_admin_pricing_profiles_update
+      responses:
+        '200':
+          description: Update pricing profile.
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-ADMIN
+      summary: Update pricing profile.
+      x-action-id: update_pricing_profile
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: admin
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dls/fin/settlements/batches:
+    get:
+      operationId: dls_fin_settlements_batches_list
+      responses:
+        '200':
+          description: List settlement batches.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batches:
+                    type: array
+                    items:
+                      type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-FIN
+      summary: List settlement batches.
+      x-action-id: list_settlement_batches
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: fin_admin
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+  /api/dls/fin/settlements/batches/run:
+    post:
+      operationId: dls_fin_settlements_batches_run
+      responses:
+        '201':
+          description: Run settlement batch.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batch_id:
+                    type: string
+                  status:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-FIN
+      summary: Run settlement batch.
+      x-action-id: run_settlement_batch
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: fin_admin
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                partner_ids:
+                  type: array
+                  items:
+                    type: string
+                date_from:
+                  type: string
+                  format: date
+                date_to:
+                  type: string
+                  format: date
+  /api/dls/crm/cases/{caseId}:
+    get:
+      operationId: dls_crm_cases_get
+      responses:
+        '200':
+          description: Get CRM case details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  case_id:
+                    type: string
+                  status:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-CRM
+      summary: Get CRM case details.
+      x-action-id: get_crm_case
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: crm_admin
+      parameters:
+        - name: caseId
+          in: path
+          required: true
+          schema:
+            type: string
+  /api/dls/fin/adjustments:
+    post:
+      operationId: dls_fin_adjustments_create
+      responses:
+        '201':
+          description: Issue financial adjustment.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  adjustment_id:
+                    type: string
+                  status:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-FIN
+      summary: Issue financial adjustment.
+      x-action-id: issue_adjustment
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: fin_admin
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amount
+                - reason
+              properties:
+                amount:
+                  type: number
+                  format: float
+                reason:
+                  type: string
+                partner_id:
+                  type: string
+                order_id:
+                  type: string
+  /api/dls/fleet/captains/map:
+    get:
+      operationId: dls_fleet_captains_map
+      responses:
+        '200':
+          description: Get fleet captains map view.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  captains:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        captain_id:
+                          type: string
+                        location:
+                          type: object
+                          properties:
+                            latitude:
+                              type: number
+                              format: float
+                            longitude:
+                              type: number
+                              format: float
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-FLEET
+      summary: Get fleet captains map view.
+      x-action-id: get_captains_map
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: fleet_admin
+      parameters:
+        - name: zone_id
+          in: query
+          required: false
+          schema:
+            type: string
+  /api/dls/bi/kpis:
+    get:
+      operationId: dls_bi_kpis_get
+      responses:
+        '200':
+          description: Get DSH KPIs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  kpis:
+                    type: object
+                    properties:
+                      total_orders:
+                        type: integer
+                      active_orders:
+                        type: integer
+                      completed_orders:
+                        type: integer
+                      revenue:
+                        type: number
+                        format: float
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+        - bearerAuth: []
+      tags:
+        - DASH-BI
+      summary: Get DSH KPIs.
+      x-action-id: get_dsh_kpis
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: bi_admin
+      parameters:
+        - name: date_from
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: date_to
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
   /api/dls/partners/me/inventory/adjust:
     post:
       operationId: dls_partner_inventory_adjust
@@ -11885,6 +13546,27 @@ components:
     CaptainStatus:
       type: object
       description: Placeholder schema for CaptainStatus.
+    CaptureAdjustRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - delta_amount
+        - reason_code
+      properties:
+        delta_amount:
+          type: integer
+          description: الفرق الذي سيتم تطبيقه على الالتقاط (يمكن أن يكون سالبًا).
+        reason_code:
+          type: string
+          enum:
+            - substitution
+            - partial_out_of_stock
+            - customer_return
+            - manual_adjustment
+        notes:
+          type: string
+          maxLength: 256
+          description: تعليق اختياري من النظام المستهلك (مثل DSH).
     ChannelTestResult:
       type: object
       description: Placeholder schema for ChannelTestResult.

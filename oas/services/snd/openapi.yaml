@@ -229,6 +229,419 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
+  /api/snd/provider/requests:
+    get:
+      operationId: snd_provider_requests_list
+      summary: List available specialized requests for provider
+      description: List pending specialized requests available for provider assignment
+      tags:
+        - APP-PARTNER
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SndRequest'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/provider/requests/{request_id}:
+    get:
+      operationId: snd_provider_request_get
+      summary: Get specialized request details
+      description: Get specialized request details for provider
+      tags:
+        - APP-PARTNER
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/provider/requests/{request_id}/accept:
+    post:
+      operationId: snd_provider_request_accept
+      summary: Accept specialized request
+      description: Accept a specialized request (provider only)
+      tags:
+        - APP-PARTNER
+      x-action-id: accept_request
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Request accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/provider/requests/{request_id}/status:
+    patch:
+      operationId: snd_provider_request_status_update
+      summary: Update request status
+      description: Update request status (provider only)
+      tags:
+        - APP-PARTNER
+      x-action-id: update_request_status
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SndUpdateRequestStatus'
+      responses:
+        '200':
+          description: Status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/provider/requests/{request_id}/messages:
+    get:
+      operationId: snd_provider_messages_list
+      summary: Get chat messages for request
+      description: List chat messages for a request (provider)
+      tags:
+        - APP-PARTNER
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SndChatMessage'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+    post:
+      operationId: snd_provider_message_create
+      summary: Send chat message
+      description: Send a chat message (provider)
+      tags:
+        - APP-PARTNER
+      x-action-id: create_message
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SndCreateChatMessage'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndChatMessage'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/provider/requests/{request_id}/complete:
+    post:
+      operationId: snd_provider_request_complete
+      summary: Complete specialized service request
+      description: Complete a specialized service request (provider only)
+      tags:
+        - APP-PARTNER
+      x-action-id: complete_request
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: provider
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Request completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/captain/requests:
+    get:
+      operationId: snd_captain_requests_list
+      summary: List instant requests for captain
+      description: List instant requests available for captain (instant type only)
+      tags:
+        - APP-CAPTAIN
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Requests list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SndRequest'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/captain/requests/{request_id}:
+    get:
+      operationId: snd_captain_request_get
+      summary: Get request details
+      description: Get instant request details for captain
+      tags:
+        - APP-CAPTAIN
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/captain/requests/{request_id}/accept:
+    post:
+      operationId: snd_captain_request_accept
+      summary: Accept instant request
+      description: Accept an instant request (captain only)
+      tags:
+        - APP-CAPTAIN
+      x-action-id: accept_request
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Request accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/captain/requests/{request_id}/status:
+    post:
+      operationId: snd_captain_request_status_update
+      summary: Update request status
+      description: Update request status (captain only)
+      tags:
+        - APP-CAPTAIN
+      x-action-id: update_request_status
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SndUpdateRequestStatus'
+      responses:
+        '200':
+          description: Status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndRequest'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/captain/requests/{request_id}/close-code:
+    post:
+      operationId: snd_captain_request_generate_close_code
+      summary: Generate close code
+      description: Generate 6-digit close code for instant request (captain only)
+      tags:
+        - APP-CAPTAIN
+      x-action-id: generate_close_code
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Close code generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  close_code:
+                    type: string
+                    pattern: '^[0-9]{6}$'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/snd/captain/requests/{request_id}/messages:
+    get:
+      operationId: snd_captain_messages_list
+      summary: List chat messages
+      description: List chat messages for a request (captain)
+      tags:
+        - APP-CAPTAIN
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Chat messages list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SndChatMessage'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+    post:
+      operationId: snd_captain_message_create
+      summary: Send chat message
+      description: Send a chat message (captain)
+      tags:
+        - APP-CAPTAIN
+      x-action-id: create_message
+      x-entity-code: SRV-SND-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: captain
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SndCreateChatMessage'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SndChatMessage'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
   /api/snd/admin/config:
     get:
       operationId: snd_admin_config_get

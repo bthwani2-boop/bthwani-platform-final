@@ -17,3 +17,17 @@ export {
   type AxiosError,
 } from './httpClient';
 
+export {
+  setServiceFlagsProvider,
+  loadServiceFlags,
+  isServiceEnabled,
+  isEndpointEnabled,
+  updateServiceFlag,
+  getAllServiceFlags,
+  getServiceFlag,
+  resetServiceFlags,
+  type ServiceFlag,
+  type ServiceFlagsConfig,
+  type ServiceFlagsProvider,
+} from './service-flags';
+

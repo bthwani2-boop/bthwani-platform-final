@@ -4,14 +4,14 @@ dsh,ok,GET,/api/dls/shein/requests,/api/dls/shein/requests,ok,operationId: dsh_s
 dsh,ok,GET,/api/dls/shein/requests/:request_id,/api/dls/shein/requests/*,ok,"operationId: dsh_shein_request_get (format: code uses :param, oas uses {param})"
 dsh,ok,PATCH,/api/dls/shein/requests/:request_id/confirm,/api/dls/shein/requests/*/confirm,ok,"operationId: dsh_shein_request_confirm (format: code uses :param, oas uses {param})"
 dsh,ok,PATCH,/api/dls/shein/requests/:request_id/cancel,/api/dls/shein/requests/*/cancel,ok,"operationId: dsh_shein_request_cancel (format: code uses :param, oas uses {param})"
-dsh,code,GET,/api/dls/partner/profile,/api/dls/partner/profile,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-partners, Handler: Get"
-dsh,ok,GET,/api/dls/partner/orders,/api/dls/partner/orders,ok,operationId: dls_partner_orders_list
-dsh,ok,GET,/api/dls/partner/orders/:order_id,/api/dls/partner/orders/*,ok,"operationId: dls_partner_orders_get (format: code uses :param, oas uses {param})"
-dsh,ok,POST,/api/dls/partner/orders/:order_id/accept,/api/dls/partner/orders/*/accept,ok,"operationId: dls_partner_orders_accept (format: code uses :param, oas uses {param})"
-dsh,ok,POST,/api/dls/partner/orders/:order_id/reject,/api/dls/partner/orders/*/reject,ok,"operationId: dls_partner_orders_reject (format: code uses :param, oas uses {param})"
-dsh,code,POST,/api/dls/partner/orders/:order_id/prepare,/api/dls/partner/orders/*/prepare,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-partners, Handler: Post"
-dsh,ok,POST,/api/dls/partner/orders/:order_id/ready,/api/dls/partner/orders/*/ready,ok,"operationId: dls_partner_orders_ready (format: code uses :param, oas uses {param})"
-dsh,ok,POST,/api/dls/partner/orders/:order_id/handoff,/api/dls/partner/orders/*/handoff,ok,"operationId: dls_partner_orders_handoff (format: code uses :param, oas uses {param})"
+dsh,ok,GET,/dls/partner/profile,/dls/partner/profile,ok,operationId: dsh_partner_profile_get
+dsh,ok,GET,/dls/partner/orders,/dls/partner/orders,ok,operationId: dsh_partner_orders_list
+dsh,ok,GET,/dls/partner/orders/:order_id,/dls/partner/orders/*,ok,"operationId: dsh_partner_order_get (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/accept,/dls/partner/orders/*/accept,ok,"operationId: dsh_partner_order_accept_alt (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/reject,/dls/partner/orders/*/reject,ok,"operationId: dsh_partner_order_reject (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/prepare,/dls/partner/orders/*/prepare,ok,"operationId: dsh_partner_order_prepare (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/ready,/dls/partner/orders/*/ready,ok,"operationId: dsh_partner_order_ready (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/handoff,/dls/partner/orders/*/handoff,ok,"operationId: dsh_partner_order_handoff (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partners/intake,/api/dls/partners/intake,ok,operationId: dls_partner_intake_start
 dsh,ok,POST,/api/dls/partners/me/inventory/adjust,/api/dls/partners/me/inventory/adjust,ok,operationId: dls_partner_inventory_adjust
 dsh,ok,GET,/api/dls/partners/me/policies,/api/dls/partners/me/policies,ok,operationId: dls_partner_policies_me_get
@@ -34,18 +34,27 @@ dsh,ok,POST,/api/dls/partners/:partner_id/stores,/api/dls/partners/*/stores,ok,"
 dsh,ok,POST,/api/dls/partners/:partner_id/submit-review,/api/dls/partners/*/submit-review,ok,"operationId: dls_partner_submit_review (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partners/:partner_id/users/invite,/api/dls/partners/*/users/invite,ok,"operationId: dls_partner_manager_invite (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/partners/:partner_id/zones,/api/dls/partners/*/zones,ok,"operationId: dls_partner_zones_get (format: code uses :param, oas uses {param})"
+dsh,ok,GET,/api/dls/partner/orders,/api/dls/partner/orders,ok,operationId: dls_partner_orders_list
+dsh,ok,GET,/api/dls/partner/orders/:order_id,/api/dls/partner/orders/*,ok,"operationId: dls_partner_orders_get (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/api/dls/partner/orders/:order_id/accept,/api/dls/partner/orders/*/accept,ok,"operationId: dls_partner_orders_accept (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/partner/orders/:order_id/chat/messages,/api/dls/partner/orders/*/chat/messages,ok,"operationId: dls_partner_chat_list (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partner/orders/:order_id/chat/messages,/api/dls/partner/orders/*/chat/messages,ok,"operationId: dls_partner_chat_send (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partner/orders/:order_id/chat/read-ack,/api/dls/partner/orders/*/chat/read-ack,ok,"operationId: dls_partner_chat_read_ack (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/api/dls/partner/orders/:order_id/handoff,/api/dls/partner/orders/*/handoff,ok,"operationId: dls_partner_orders_handoff (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/partner/orders/:order_id/notes,/api/dls/partner/orders/*/notes,ok,"operationId: dls_partner_order_notes_list (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partner/orders/:order_id/notes,/api/dls/partner/orders/*/notes,ok,"operationId: dls_partner_order_notes_create (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partner/orders/:order_id/pickup/close,/api/dls/partner/orders/*/pickup/close,ok,"operationId: dls_partner_pickup_close (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/api/dls/partner/orders/:order_id/ready,/api/dls/partner/orders/*/ready,ok,"operationId: dls_partner_orders_ready (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/partner/orders/:order_id/receipt/issue,/api/dls/partner/orders/*/receipt/issue,ok,"operationId: dls_partner_receipt_issue (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/api/dls/partner/orders/:order_id/reject,/api/dls/partner/orders/*/reject,ok,"operationId: dls_partner_orders_reject (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/partner/orders/:order_id/timeline,/api/dls/partner/orders/*/timeline,ok,"operationId: dls_partner_orders_timeline_get (format: code uses :param, oas uses {param})"
-dsh,code,POST,/api/dls/partner/orders/:order_id,/api/dls/partner/orders/*,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-partner-alt, Handler: Post"
+dsh,ok,POST,/dls/partner/orders/:order_id,/dls/partner/orders/*,ok,"operationId: dsh_partner_order_accept (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/orders,/dls/orders,ok,operationId: dsh_orders_create
+dsh,ok,GET,/dls/orders/:order_id,/dls/orders/*,ok,"operationId: dsh_order_get (format: code uses :param, oas uses {param})"
+dsh,ok,GET,/dls/orders,/dls/orders,ok,operationId: dsh_orders_list
+dsh,ok,GET,/api/dls/orders,/api/dls/orders,ok,operationId: dls_orders_list
 dsh,ok,POST,/api/dls/orders,/api/dls/orders,ok,operationId: dls_orders_create
 dsh,ok,GET,/api/dls/orders/:order_id,/api/dls/orders/*,ok,"operationId: dls_orders_get (format: code uses :param, oas uses {param})"
-dsh,ok,GET,/api/dls/orders,/api/dls/orders,ok,operationId: dls_orders_list
 dsh,ok,PATCH,/api/dls/orders/:order_id,/api/dls/orders/*,ok,"operationId: dls_orders_update (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/orders/:order_id/cancel,/api/dls/orders/*/cancel,ok,"operationId: dls_orders_cancel (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/orders/:order_id/chat/messages,/api/dls/orders/*/chat/messages,ok,"operationId: dls_chat_list (format: code uses :param, oas uses {param})"
@@ -61,6 +70,11 @@ dsh,ok,GET,/api/dls/orders/:order_id/receipt,/api/dls/orders/*/receipt,ok,"opera
 dsh,ok,POST,/api/dls/orders/:order_id/reorder,/api/dls/orders/*/reorder,ok,"operationId: dls_orders_reorder (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/orders/:order_id/timeline,/api/dls/orders/*/timeline,ok,"operationId: dls_orders_timeline_get (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/orders/:order_id/tracking,/api/dls/orders/*/tracking,ok,"operationId: dls_tracking_get (format: code uses :param, oas uses {param})"
+dsh,ok,GET,/dls/partner/orders/:order_id/notes,/dls/partner/orders/*/notes,ok,"operationId: dsh_partner_order_notes_list (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/notes,/dls/partner/orders/*/notes,ok,"operationId: dsh_partner_order_note_create (format: code uses :param, oas uses {param})"
+dsh,ok,GET,/dls/partner/orders/:order_id/chat/messages,/dls/partner/orders/*/chat/messages,ok,"operationId: dsh_partner_order_chat_messages_list (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/chat/messages,/dls/partner/orders/*/chat/messages,ok,"operationId: dsh_partner_order_chat_message_create (format: code uses :param, oas uses {param})"
+dsh,ok,POST,/dls/partner/orders/:order_id/chat/read-ack,/dls/partner/orders/*/chat/read-ack,ok,"operationId: dsh_partner_order_chat_read_ack (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/cancel-reasons,/api/dls/cancel-reasons,ok,operationId: dls_cancel_reasons_list
 dsh,ok,POST,/api/dls/quotes,/api/dls/quotes,ok,operationId: dls_quotes_create
 dsh,ok,GET,/api/dls/slots,/api/dls/slots,ok,operationId: dls_slots_list
@@ -77,20 +91,20 @@ dsh,ok,POST,/api/dsh/hr/employees,/api/dsh/hr/employees,ok,operationId: hr_emplo
 dsh,ok,GET,/api/dsh/hr/employees/:employee_id,/api/dsh/hr/employees/*,ok,"operationId: hr_employee_get (format: code uses :param, oas uses {param})"
 dsh,ok,PATCH,/api/dsh/hr/employees/:employee_id,/api/dsh/hr/employees/*,ok,"operationId: hr_employee_update (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dsh/hr/employees/:employee_id/deactivate,/api/dsh/hr/employees/*/deactivate,ok,"operationId: hr_employee_deactivate (format: code uses :param, oas uses {param})"
-dsh,code,GET,/api/dls/customers/me,/api/dls/customers/me,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-customers, Handler: Get"
-dsh,code,PATCH,/api/dls/customers/me,/api/dls/customers/me,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-customers, Handler: Patch"
-dsh,code,GET,/api/dls/customers/addresses,/api/dls/customers/addresses,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-customers, Handler: Get"
-dsh,code,GET,/api/dls/customers/preferences,/api/dls/customers/preferences,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-customers, Handler: Get"
+dsh,ok,GET,/dls/customers/me,/dls/customers/me,ok,operationId: dsh_customer_profile_get
+dsh,ok,PATCH,/dls/customers/me,/dls/customers/me,ok,operationId: dsh_customer_profile_update
+dsh,ok,GET,/dls/customers/addresses,/dls/customers/addresses,ok,operationId: dsh_customer_addresses_list
+dsh,ok,GET,/dls/customers/preferences,/dls/customers/preferences,ok,operationId: dsh_customer_preferences_get
 dsh,ok,GET,/api/dls/categories,/api/dls/categories,ok,operationId: dsh_categories_list
 dsh,ok,GET,/api/dls/categories/featured,/api/dls/categories/featured,ok,operationId: dsh_categories_featured_list
 dsh,ok,GET,/api/dls/categories/:code,/api/dls/categories/*,ok,"operationId: dsh_category_get (format: code uses :param, oas uses {param})"
-dsh,code,GET,/api/dls/captains/me,/api/dls/captains/me,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Get"
-dsh,code,GET,/api/dls/captains/orders,/api/dls/captains/orders,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Get"
-dsh,code,GET,/api/dls/captains/orders/:order_id,/api/dls/captains/orders/*,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Get"
-dsh,code,PATCH,/api/dls/captains/orders/:order_id/accept,/api/dls/captains/orders/*/accept,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Patch"
-dsh,code,PATCH,/api/dls/captains/orders/:order_id/pickup,/api/dls/captains/orders/*/pickup,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Patch"
-dsh,code,PATCH,/api/dls/captains/orders/:order_id/deliver,/api/dls/captains/orders/*/deliver,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Patch"
-dsh,code,PATCH,/api/dls/captains/orders/:order_id/change-wallet,/api/dls/captains/orders/*/change-wallet,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captains, Handler: Patch"
+dsh,ok,GET,/dls/captains/me,/dls/captains/me,ok,operationId: dsh_captain_profile_get
+dsh,ok,GET,/dls/captains/orders,/dls/captains/orders,ok,operationId: dsh_captain_orders_list
+dsh,ok,GET,/dls/captains/orders/:order_id,/dls/captains/orders/*,ok,"operationId: dsh_captain_order_get (format: code uses :param, oas uses {param})"
+dsh,ok,PATCH,/dls/captains/orders/:order_id/accept,/dls/captains/orders/*/accept,ok,"operationId: dsh_captain_order_accept_alt (format: code uses :param, oas uses {param})"
+dsh,ok,PATCH,/dls/captains/orders/:order_id/pickup,/dls/captains/orders/*/pickup,ok,"operationId: dsh_captain_order_pickup (format: code uses :param, oas uses {param})"
+dsh,ok,PATCH,/dls/captains/orders/:order_id/deliver,/dls/captains/orders/*/deliver,ok,"operationId: dsh_captain_order_deliver (format: code uses :param, oas uses {param})"
+dsh,ok,PATCH,/dls/captains/orders/:order_id/change-wallet,/dls/captains/orders/*/change-wallet,ok,"operationId: dsh_captain_order_change_wallet (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/captain/availability,/api/dls/captain/availability,ok,operationId: dls_cap_availability_set
 dsh,ok,GET,/api/dls/captain/earnings,/api/dls/captain/earnings,ok,operationId: dls_cap_earnings_get
 dsh,ok,POST,/api/dls/captain/location,/api/dls/captain/location,ok,operationId: dls_cap_location_update
@@ -106,7 +120,7 @@ dsh,ok,POST,/api/dls/captain/orders/:order_id/delivered,/api/dls/captain/orders/
 dsh,ok,POST,/api/dls/captain/orders/:order_id/picked-up,/api/dls/captain/orders/*/picked-up,ok,"operationId: dls_cap_orders_picked_up (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/captain/orders/:order_id/reject,/api/dls/captain/orders/*/reject,ok,"operationId: dls_cap_orders_reject (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/captain/orders/:order_id/timeline,/api/dls/captain/orders/*/timeline,ok,"operationId: dls_cap_orders_timeline_get (format: code uses :param, oas uses {param})"
-dsh,code,PATCH,/api/dls/captains/orders/:order_id,/api/dls/captains/orders/*,implemented_only,"Controller: services\srv-dsh\src\interfaces\controllers\dsh-captain-alt, Handler: Patch"
+dsh,ok,PATCH,/dls/captains/orders/:order_id,/dls/captains/orders/*,ok,"operationId: dsh_captain_order_accept (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/thwani/requests,/api/dls/thwani/requests,ok,operationId: dsh_thwani_request_create
 dsh,ok,GET,/api/dls/thwani/requests,/api/dls/thwani/requests,ok,operationId: dsh_thwani_request_list
 dsh,ok,GET,/api/dls/thwani/requests/:request_id,/api/dls/thwani/requests/*,ok,"operationId: dsh_thwani_request_get (format: code uses :param, oas uses {param})"
@@ -121,35 +135,6 @@ dsh,ok,POST,/api/dls/thwani/captain/requests/:request_id/status,/api/dls/thwani/
 dsh,ok,POST,/api/dls/thwani/captain/requests/:request_id/close-code,/api/dls/thwani/captain/requests/*/close-code,ok,"operationId: dsh_thwani_captain_request_close_code_generate (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/thwani/captain/requests/:request_id/messages,/api/dls/thwani/captain/requests/*/messages,ok,"operationId: dsh_thwani_captain_request_messages_list (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/thwani/captain/requests/:request_id/messages,/api/dls/thwani/captain/requests/*/messages,ok,"operationId: dsh_thwani_captain_request_message_create (format: code uses :param, oas uses {param})"
-dsh,oas,GET,/dls/partner/profile,/dls/partner/profile,documented_only,operationId: dsh_partner_profile_get
-dsh,oas,GET,/dls/partner/orders,/dls/partner/orders,documented_only,operationId: dsh_partner_orders_list
-dsh,oas,GET,/dls/partner/orders/{order_id},/dls/partner/orders/*,documented_only,operationId: dsh_partner_order_get
-dsh,oas,POST,/dls/partner/orders/{order_id},/dls/partner/orders/*,documented_only,operationId: dsh_partner_order_accept
-dsh,oas,POST,/dls/partner/orders/{order_id}/reject,/dls/partner/orders/*/reject,documented_only,operationId: dsh_partner_order_reject
-dsh,oas,POST,/dls/partner/orders/{order_id}/prepare,/dls/partner/orders/*/prepare,documented_only,operationId: dsh_partner_order_prepare
-dsh,oas,POST,/dls/partner/orders/{order_id}/ready,/dls/partner/orders/*/ready,documented_only,operationId: dsh_partner_order_ready
-dsh,oas,POST,/dls/partner/orders/{order_id}/handoff,/dls/partner/orders/*/handoff,documented_only,operationId: dsh_partner_order_handoff
-dsh,oas,GET,/dls/partner/orders/{order_id}/notes,/dls/partner/orders/*/notes,documented_only,operationId: dsh_partner_order_notes_list
-dsh,oas,POST,/dls/partner/orders/{order_id}/notes,/dls/partner/orders/*/notes,documented_only,operationId: dsh_partner_order_note_create
-dsh,oas,GET,/dls/partner/orders/{order_id}/chat/messages,/dls/partner/orders/*/chat/messages,documented_only,operationId: dsh_partner_order_chat_messages_list
-dsh,oas,POST,/dls/partner/orders/{order_id}/chat/messages,/dls/partner/orders/*/chat/messages,documented_only,operationId: dsh_partner_order_chat_message_create
-dsh,oas,POST,/dls/partner/orders/{order_id}/chat/read-ack,/dls/partner/orders/*/chat/read-ack,documented_only,operationId: dsh_partner_order_chat_read_ack
-dsh,oas,GET,/dls/customers/me,/dls/customers/me,documented_only,operationId: dsh_customer_profile_get
-dsh,oas,PATCH,/dls/customers/me,/dls/customers/me,documented_only,operationId: dsh_customer_profile_update
-dsh,oas,GET,/dls/customers/addresses,/dls/customers/addresses,documented_only,operationId: dsh_customer_addresses_list
-dsh,oas,GET,/dls/customers/preferences,/dls/customers/preferences,documented_only,operationId: dsh_customer_preferences_get
-dsh,oas,GET,/dls/captains/me,/dls/captains/me,documented_only,operationId: dsh_captain_profile_get
-dsh,oas,GET,/dls/captains/orders,/dls/captains/orders,documented_only,operationId: dsh_captain_orders_list
-dsh,oas,GET,/dls/captains/orders/{order_id},/dls/captains/orders/*,documented_only,operationId: dsh_captain_order_get
-dsh,oas,PATCH,/dls/captains/orders/{order_id},/dls/captains/orders/*,documented_only,operationId: dsh_captain_order_accept
-dsh,oas,PATCH,/dls/captains/orders/{order_id}/pickup,/dls/captains/orders/*/pickup,documented_only,operationId: dsh_captain_order_pickup
-dsh,oas,PATCH,/dls/captains/orders/{order_id}/deliver,/dls/captains/orders/*/deliver,documented_only,operationId: dsh_captain_order_deliver
-dsh,oas,PATCH,/dls/captains/orders/{order_id}/change-wallet,/dls/captains/orders/*/change-wallet,documented_only,operationId: dsh_captain_order_change_wallet
-dsh,oas,GET,/dls/orders,/dls/orders,documented_only,operationId: dsh_orders_list
-dsh,oas,POST,/dls/orders,/dls/orders,documented_only,operationId: dsh_orders_create
-dsh,oas,GET,/dls/orders/{order_id},/dls/orders/*,documented_only,operationId: dsh_order_get
-dsh,oas,POST,/dls/partner/orders/{order_id}/accept,/dls/partner/orders/*/accept,documented_only,operationId: dsh_partner_order_accept_alt
-dsh,oas,PATCH,/dls/captains/orders/{order_id}/accept,/dls/captains/orders/*/accept,documented_only,operationId: dsh_captain_order_accept_alt
 amn,ok,POST,/api/amn/quotes,/api/amn/quotes,ok,operationId: amn_quote_create
 amn,ok,POST,/api/amn/trips,/api/amn/trips,ok,operationId: amn_trip_create
 amn,ok,GET,/api/amn/trips/:id,/api/amn/trips/*,ok,"operationId: amn_trip_get (format: code uses :param, oas uses {param})"
@@ -225,130 +210,68 @@ arb,oas,GET,/arb/admin/kpis,/arb/admin/kpis,documented_only,operationId: arb_adm
 arb,oas,GET,/arb/support/disputes,/arb/support/disputes,documented_only,operationId: arb_support_disputes_list
 arb,oas,GET,/arb/support/bookings/{booking_id},/arb/support/bookings/*,documented_only,operationId: arb_support_bookings_get
 arb,oas,POST,/arb/support/resolutions,/arb/support/resolutions,documented_only,operationId: arb_support_resolutions_apply
-knz,code,GET,/api/knz/admin/ssot/decisions,/api/knz/admin/ssot/decisions,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\ssot-bridge, Handler: Get"
-knz,code,GET,/api/knz/admin/ssot/parity/:artifact_type/:artifact_id,/api/knz/admin/ssot/parity/*/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\ssot-bridge, Handler: Get"
-knz,code,GET,/api/knz/admin/ssot/guards,/api/knz/admin/ssot/guards,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\ssot-bridge, Handler: Get"
-knz,code,POST,/api/knz/admin/ssot/decisions/:id/approve,/api/knz/admin/ssot/decisions/*/approve,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\ssot-bridge, Handler: Post"
-knz,code,GET,/api/knz/reporting/listings,/api/knz/reporting/listings,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,GET,/api/knz/reporting/listings/:id,/api/knz/reporting/listings/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,GET,/api/knz/reporting/orders,/api/knz/reporting/orders,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,GET,/api/knz/reporting/orders/:id,/api/knz/reporting/orders/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,GET,/api/knz/reporting/abuse-reports,/api/knz/reporting/abuse-reports,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,GET,/api/knz/reporting/abuse-reports/:id,/api/knz/reporting/abuse-reports/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,GET,/api/knz/reporting/metrics,/api/knz/reporting/metrics,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\reporting-query, Handler: Get"
-knz,code,POST,/api/knz/reports,/api/knz/reports,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-reporting, Handler: Post"
-knz,code,POST,/api/knz/orders,/api/knz/orders,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-order, Handler: Post"
-knz,code,GET,/api/knz/orders/:id,/api/knz/orders/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-order, Handler: Get"
-knz,code,GET,/api/knz/orders,/api/knz/orders,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-order, Handler: Get"
-knz,code,POST,/api/knz/orders/:id/pay,/api/knz/orders/*/pay,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-order, Handler: Post"
-knz,code,POST,/api/knz/orders/:id/dispatch-dls,/api/knz/orders/*/dispatch-dls,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-order, Handler: Post"
-knz,code,POST,/api/knz/orders/:id/cancel,/api/knz/orders/*/cancel,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-order, Handler: Post"
-knz,code,GET,/api/knz/listings/:listing_id,/api/knz/listings/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-listing, Handler: Get"
-knz,code,POST,/api/knz/listings/:listing_id/favorite,/api/knz/listings/*/favorite,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-listing, Handler: Post"
-knz,code,GET,/api/knz/listings/favorites,/api/knz/listings/favorites,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-listing, Handler: Get"
-knz,code,GET,/api/knz/listings/:listing_id/chat/messages,/api/knz/listings/*/chat/messages,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-chat, Handler: Get"
-knz,code,POST,/api/knz/listings/:listing_id/chat/messages,/api/knz/listings/*/chat/messages,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-chat, Handler: Post"
-knz,code,PUT,/api/knz/listings/:listing_id/chat/messages/read,/api/knz/listings/*/chat/messages/read,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-chat, Handler: Put"
-knz,code,GET,/api/knz/home-feed,/api/knz/home-feed,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-browse, Handler: Get"
-knz,code,GET,/api/knz/search,/api/knz/search,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-browse, Handler: Get"
-knz,code,GET,/api/knz/categories,/api/knz/categories,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\public-browse, Handler: Get"
-knz,code,POST,/api/knz/admin/fees,/api/knz/admin/fees,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\fees-admin, Handler: Post"
-knz,code,PUT,/api/knz/admin/fees/:id,/api/knz/admin/fees/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\fees-admin, Handler: Put"
-knz,code,GET,/api/knz/admin/fees/:id,/api/knz/admin/fees/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\fees-admin, Handler: Get"
-knz,code,GET,/api/knz/admin/fees,/api/knz/admin/fees,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\fees-admin, Handler: Get"
-knz,code,GET,/api/knz/admin/fees/scope/:scope,/api/knz/admin/fees/scope/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\fees-admin, Handler: Get"
-knz,code,POST,/api/knz/export,/api/knz/export,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\export, Handler: Post"
-knz,code,POST,/api/knz/admin/categories,/api/knz/admin/categories,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\categories-admin, Handler: Post"
-knz,code,PUT,/api/knz/admin/categories/:category_id,/api/knz/admin/categories/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\categories-admin, Handler: Put"
-knz,code,GET,/api/knz/admin/categories/:category_id,/api/knz/admin/categories/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\categories-admin, Handler: Get"
-knz,code,GET,/api/knz/admin/categories,/api/knz/admin/categories,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\categories-admin, Handler: Get"
-knz,code,POST,/api/knz/admin/categories/:category_id/enable,/api/knz/admin/categories/*/enable,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\categories-admin, Handler: Post"
-knz,code,POST,/api/knz/admin/categories/:category_id/disable,/api/knz/admin/categories/*/disable,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\categories-admin, Handler: Post"
-knz,code,GET,/api/knz/admin/abuse/reports,/api/knz/admin/abuse/reports,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\abuse-moderation, Handler: Get"
-knz,code,GET,/api/knz/admin/abuse/reports/:id,/api/knz/admin/abuse/reports/*,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\abuse-moderation, Handler: Get"
-knz,code,POST,/api/knz/admin/abuse/listings/:id/moderate,/api/knz/admin/abuse/listings/*/moderate,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\abuse-moderation, Handler: Post"
-knz,code,PUT,/api/knz/admin/abuse/reports/:id/resolve,/api/knz/admin/abuse/reports/*/resolve,implemented_only,"Controller: services\srv-knz\src\interfaces\controllers\abuse-moderation, Handler: Put"
-knz,oas,GET,/knz/home-feed,/knz/home-feed,documented_only,operationId: knz_get_home_feed
-knz,oas,GET,/knz/search,/knz/search,documented_only,operationId: knz_search_listings
-knz,oas,GET,/knz/categories,/knz/categories,documented_only,operationId: knz_get_categories
-knz,oas,GET,/knz/listings/{listing_id},/knz/listings/*,documented_only,operationId: knz_get_listing
-knz,oas,POST,/knz/listings/{listing_id}/favorite,/knz/listings/*/favorite,documented_only,operationId: knz_toggle_favorite
-knz,oas,GET,/knz/listings/favorites,/knz/listings/favorites,documented_only,operationId: knz_get_favorites
-knz,oas,GET,/knz/orders,/knz/orders,documented_only,operationId: knz_list_orders
-knz,oas,POST,/knz/orders,/knz/orders,documented_only,operationId: knz_create_order
-knz,oas,GET,/knz/orders/{id},/knz/orders/*,documented_only,operationId: knz_get_order
-knz,oas,POST,/knz/orders/{id}/pay,/knz/orders/*/pay,documented_only,operationId: knz_fund_escrow
-knz,oas,POST,/knz/orders/{id}/dispatch-dls,/knz/orders/*/dispatch-dls,documented_only,operationId: knz_dispatch_dls
-knz,oas,POST,/knz/orders/{id}/cancel,/knz/orders/*/cancel,documented_only,operationId: knz_cancel_order
-knz,oas,GET,/knz/listings/{listing_id}/chat/messages,/knz/listings/*/chat/messages,documented_only,operationId: knz_list_chat_messages
-knz,oas,POST,/knz/listings/{listing_id}/chat/messages,/knz/listings/*/chat/messages,documented_only,operationId: knz_send_chat_message
-knz,oas,PUT,/knz/listings/{listing_id}/chat/messages/read,/knz/listings/*/chat/messages/read,documented_only,operationId: knz_mark_messages_read
-knz,oas,POST,/knz/reports,/knz/reports,documented_only,operationId: knz_create_abuse_report
-knz,oas,GET,/knz/admin/categories,/knz/admin/categories,documented_only,operationId: knz_admin_list_categories
-knz,oas,POST,/knz/admin/categories,/knz/admin/categories,documented_only,operationId: knz_admin_create_category
-knz,oas,GET,/knz/admin/categories/{category_id},/knz/admin/categories/*,documented_only,operationId: knz_admin_get_category
-knz,oas,PUT,/knz/admin/categories/{category_id},/knz/admin/categories/*,documented_only,operationId: knz_admin_update_category
-knz,oas,POST,/knz/admin/categories/{category_id}/enable,/knz/admin/categories/*/enable,documented_only,operationId: knz_admin_enable_category
-knz,oas,POST,/knz/admin/categories/{category_id}/disable,/knz/admin/categories/*/disable,documented_only,operationId: knz_admin_disable_category
-knz,oas,GET,/knz/admin/fees,/knz/admin/fees,documented_only,operationId: knz_admin_list_fee_profiles
-knz,oas,POST,/knz/admin/fees,/knz/admin/fees,documented_only,operationId: knz_admin_create_fee_profile
-knz,oas,GET,/knz/admin/fees/{id},/knz/admin/fees/*,documented_only,operationId: knz_admin_get_fee_profile
-knz,oas,PUT,/knz/admin/fees/{id},/knz/admin/fees/*,documented_only,operationId: knz_admin_update_fee_profile
-knz,oas,GET,/knz/admin/fees/scope/{scope},/knz/admin/fees/scope/*,documented_only,operationId: knz_admin_find_fee_profiles_by_scope
-knz,oas,GET,/knz/admin/abuse/reports,/knz/admin/abuse/reports,documented_only,operationId: knz_admin_list_abuse_reports
-knz,oas,GET,/knz/admin/abuse/reports/{id},/knz/admin/abuse/reports/*,documented_only,operationId: knz_admin_get_abuse_report
-knz,oas,PUT,/knz/admin/abuse/reports/{id}/resolve,/knz/admin/abuse/reports/*/resolve,documented_only,operationId: knz_admin_resolve_abuse_report
-knz,oas,POST,/knz/admin/abuse/listings/{id}/moderate,/knz/admin/abuse/listings/*/moderate,documented_only,operationId: knz_admin_moderate_listing
-knz,oas,GET,/knz/reporting/listings,/knz/reporting/listings,documented_only,operationId: knz_reporting_list_listings
-knz,oas,GET,/knz/reporting/listings/{id},/knz/reporting/listings/*,documented_only,operationId: knz_reporting_get_listing
-knz,oas,GET,/knz/reporting/orders,/knz/reporting/orders,documented_only,operationId: knz_reporting_list_orders
-knz,oas,GET,/knz/reporting/orders/{id},/knz/reporting/orders/*,documented_only,operationId: knz_reporting_get_order
-knz,oas,GET,/knz/reporting/abuse-reports,/knz/reporting/abuse-reports,documented_only,operationId: knz_reporting_list_abuse_reports
-knz,oas,GET,/knz/reporting/abuse-reports/{id},/knz/reporting/abuse-reports/*,documented_only,operationId: knz_reporting_get_abuse_report
-knz,oas,GET,/knz/reporting/metrics,/knz/reporting/metrics,documented_only,operationId: knz_reporting_get_metrics
-knz,oas,POST,/knz/export,/knz/export,documented_only,operationId: knz_export_data
-knz,oas,GET,/knz/admin/ssot/decisions,/knz/admin/ssot/decisions,documented_only,operationId: knz_ssot_get_decisions
-knz,oas,GET,/knz/admin/ssot/parity/{artifact_type}/{artifact_id},/knz/admin/ssot/parity/*/*,documented_only,operationId: knz_ssot_get_parity
-knz,oas,GET,/knz/admin/ssot/guards,/knz/admin/ssot/guards,documented_only,operationId: knz_ssot_get_guard_statuses
-knz,oas,POST,/knz/admin/ssot/decisions/{id}/approve,/knz/admin/ssot/decisions/*/approve,documented_only,operationId: knz_ssot_approve_decision
-esf,code,POST,/api/esf/requests,/api/esf/requests,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Post"
-esf,code,GET,/api/esf/requests/:request_id,/api/esf/requests/*,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Get"
-esf,code,GET,/api/esf/requests,/api/esf/requests,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Get"
-esf,code,GET,/api/esf/matches/inbox,/api/esf/matches/inbox,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Get"
-esf,code,PATCH,/api/esf/me/availability,/api/esf/me/availability,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Patch"
-esf,code,GET,/api/esf/me/profile,/api/esf/me/profile,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Get"
-esf,code,GET,/api/esf/requests/:request_id/messages,/api/esf/requests/*/messages,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Get"
-esf,code,POST,/api/esf/requests/:request_id/messages,/api/esf/requests/*/messages,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Post"
-esf,code,PATCH,/api/esf/matches/:match_id/accept,/api/esf/matches/*/accept,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Patch"
-esf,code,PATCH,/api/esf/matches/:match_id/decline,/api/esf/matches/*/decline,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-user, Handler: Patch"
-esf,code,GET,/api/esf/support/requests/:request_id,/api/esf/support/requests/*,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-support, Handler: Get"
-esf,code,GET,/api/esf/support/requests/:request_id/messages,/api/esf/support/requests/*/messages,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-support, Handler: Get"
-esf,code,POST,/api/esf/support/actions,/api/esf/support/actions,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-support, Handler: Post"
-esf,code,GET,/api/esf/health,/api/esf/health,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-health, Handler: Get"
-esf,code,GET,/api/esf/admin/requests,/api/esf/admin/requests,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-admin, Handler: Get"
-esf,code,GET,/api/esf/admin/config,/api/esf/admin/config,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-admin, Handler: Get"
-esf,code,PATCH,/api/esf/admin/config,/api/esf/admin/config,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-admin, Handler: Patch"
-esf,code,GET,/api/esf/admin/metrics,/api/esf/admin/metrics,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-admin, Handler: Get"
-esf,code,GET,/api/esf/admin/alerts,/api/esf/admin/alerts,implemented_only,"Controller: services\srv-esf\src\interfaces\controllers\esf-admin, Handler: Get"
-esf,oas,GET,/esf/health,/esf/health,documented_only,operationId: esf_health
-esf,oas,GET,/esf/requests,/esf/requests,documented_only,operationId: esf_requests_list
-esf,oas,POST,/esf/requests,/esf/requests,documented_only,operationId: esf_request_create
-esf,oas,GET,/esf/requests/{request_id},/esf/requests/*,documented_only,operationId: esf_request_get
-esf,oas,GET,/esf/matches/inbox,/esf/matches/inbox,documented_only,operationId: esf_donor_matches_inbox
-esf,oas,PATCH,/esf/me/availability,/esf/me/availability,documented_only,operationId: esf_donor_availability_update
-esf,oas,GET,/esf/me/profile,/esf/me/profile,documented_only,operationId: esf_me_profile_get
-esf,oas,GET,/esf/requests/{request_id}/messages,/esf/requests/*/messages,documented_only,operationId: esf_request_messages_list
-esf,oas,POST,/esf/requests/{request_id}/messages,/esf/requests/*/messages,documented_only,operationId: esf_request_message_create
-esf,oas,PATCH,/esf/matches/{match_id}/accept,/esf/matches/*/accept,documented_only,operationId: esf_match_accept
-esf,oas,PATCH,/esf/matches/{match_id}/decline,/esf/matches/*/decline,documented_only,operationId: esf_match_decline
-esf,oas,GET,/esf/admin/requests,/esf/admin/requests,documented_only,operationId: esf_admin_requests_search
-esf,oas,GET,/esf/admin/config,/esf/admin/config,documented_only,operationId: esf_admin_config_get
-esf,oas,PATCH,/esf/admin/config,/esf/admin/config,documented_only,operationId: esf_admin_config_update
-esf,oas,GET,/esf/admin/metrics,/esf/admin/metrics,documented_only,operationId: esf_admin_metrics_get
-esf,oas,GET,/esf/admin/alerts,/esf/admin/alerts,documented_only,operationId: esf_admin_alerts_get
-esf,oas,GET,/esf/support/requests/{request_id},/esf/support/requests/*,documented_only,operationId: esf_support_request_detail
-esf,oas,GET,/esf/support/requests/{request_id}/messages,/esf/support/requests/*/messages,documented_only,operationId: esf_support_messages_list
-esf,oas,POST,/esf/support/actions,/esf/support/actions,documented_only,operationId: esf_support_action_apply
+knz,ok,GET,/knz/admin/ssot/decisions,/knz/admin/ssot/decisions,ok,operationId: knz_ssot_get_decisions
+knz,ok,GET,/knz/admin/ssot/parity/:artifact_type/:artifact_id,/knz/admin/ssot/parity/*/*,ok,"operationId: knz_ssot_get_parity (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/admin/ssot/guards,/knz/admin/ssot/guards,ok,operationId: knz_ssot_get_guard_statuses
+knz,ok,POST,/knz/admin/ssot/decisions/:id/approve,/knz/admin/ssot/decisions/*/approve,ok,"operationId: knz_ssot_approve_decision (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/reporting/listings,/knz/reporting/listings,ok,operationId: knz_reporting_list_listings
+knz,ok,GET,/knz/reporting/listings/:id,/knz/reporting/listings/*,ok,"operationId: knz_reporting_get_listing (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/reporting/orders,/knz/reporting/orders,ok,operationId: knz_reporting_list_orders
+knz,ok,GET,/knz/reporting/orders/:id,/knz/reporting/orders/*,ok,"operationId: knz_reporting_get_order (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/reporting/abuse-reports,/knz/reporting/abuse-reports,ok,operationId: knz_reporting_list_abuse_reports
+knz,ok,GET,/knz/reporting/abuse-reports/:id,/knz/reporting/abuse-reports/*,ok,"operationId: knz_reporting_get_abuse_report (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/reporting/metrics,/knz/reporting/metrics,ok,operationId: knz_reporting_get_metrics
+knz,ok,POST,/knz/reports,/knz/reports,ok,operationId: knz_create_abuse_report
+knz,ok,POST,/knz/orders,/knz/orders,ok,operationId: knz_create_order
+knz,ok,GET,/knz/orders/:id,/knz/orders/*,ok,"operationId: knz_get_order (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/orders,/knz/orders,ok,operationId: knz_list_orders
+knz,ok,POST,/knz/orders/:id/pay,/knz/orders/*/pay,ok,"operationId: knz_fund_escrow (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/orders/:id/dispatch-dls,/knz/orders/*/dispatch-dls,ok,"operationId: knz_dispatch_dls (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/orders/:id/cancel,/knz/orders/*/cancel,ok,"operationId: knz_cancel_order (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/listings/:listing_id,/knz/listings/*,ok,"operationId: knz_get_listing (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/listings/:listing_id/favorite,/knz/listings/*/favorite,ok,"operationId: knz_toggle_favorite (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/listings/favorites,/knz/listings/favorites,ok,operationId: knz_get_favorites
+knz,ok,GET,/knz/listings/:listing_id/chat/messages,/knz/listings/*/chat/messages,ok,"operationId: knz_list_chat_messages (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/listings/:listing_id/chat/messages,/knz/listings/*/chat/messages,ok,"operationId: knz_send_chat_message (format: code uses :param, oas uses {param})"
+knz,ok,PUT,/knz/listings/:listing_id/chat/messages/read,/knz/listings/*/chat/messages/read,ok,"operationId: knz_mark_messages_read (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/home-feed,/knz/home-feed,ok,operationId: knz_get_home_feed
+knz,ok,GET,/knz/search,/knz/search,ok,operationId: knz_search_listings
+knz,ok,GET,/knz/categories,/knz/categories,ok,operationId: knz_get_categories
+knz,ok,POST,/knz/admin/fees,/knz/admin/fees,ok,operationId: knz_admin_create_fee_profile
+knz,ok,PUT,/knz/admin/fees/:id,/knz/admin/fees/*,ok,"operationId: knz_admin_update_fee_profile (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/admin/fees/:id,/knz/admin/fees/*,ok,"operationId: knz_admin_get_fee_profile (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/admin/fees,/knz/admin/fees,ok,operationId: knz_admin_list_fee_profiles
+knz,ok,GET,/knz/admin/fees/scope/:scope,/knz/admin/fees/scope/*,ok,"operationId: knz_admin_find_fee_profiles_by_scope (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/export,/knz/export,ok,operationId: knz_export_data
+knz,ok,POST,/knz/admin/categories,/knz/admin/categories,ok,operationId: knz_admin_create_category
+knz,ok,PUT,/knz/admin/categories/:category_id,/knz/admin/categories/*,ok,"operationId: knz_admin_update_category (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/admin/categories/:category_id,/knz/admin/categories/*,ok,"operationId: knz_admin_get_category (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/admin/categories,/knz/admin/categories,ok,operationId: knz_admin_list_categories
+knz,ok,POST,/knz/admin/categories/:category_id/enable,/knz/admin/categories/*/enable,ok,"operationId: knz_admin_enable_category (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/admin/categories/:category_id/disable,/knz/admin/categories/*/disable,ok,"operationId: knz_admin_disable_category (format: code uses :param, oas uses {param})"
+knz,ok,GET,/knz/admin/abuse/reports,/knz/admin/abuse/reports,ok,operationId: knz_admin_list_abuse_reports
+knz,ok,GET,/knz/admin/abuse/reports/:id,/knz/admin/abuse/reports/*,ok,"operationId: knz_admin_get_abuse_report (format: code uses :param, oas uses {param})"
+knz,ok,POST,/knz/admin/abuse/listings/:id/moderate,/knz/admin/abuse/listings/*/moderate,ok,"operationId: knz_admin_moderate_listing (format: code uses :param, oas uses {param})"
+knz,ok,PUT,/knz/admin/abuse/reports/:id/resolve,/knz/admin/abuse/reports/*/resolve,ok,"operationId: knz_admin_resolve_abuse_report (format: code uses :param, oas uses {param})"
+esf,ok,POST,/esf/requests,/esf/requests,ok,operationId: esf_request_create
+esf,ok,GET,/esf/requests/:request_id,/esf/requests/*,ok,"operationId: esf_request_get (format: code uses :param, oas uses {param})"
+esf,ok,GET,/esf/requests,/esf/requests,ok,operationId: esf_requests_list
+esf,ok,GET,/esf/matches/inbox,/esf/matches/inbox,ok,operationId: esf_donor_matches_inbox
+esf,ok,PATCH,/esf/me/availability,/esf/me/availability,ok,operationId: esf_donor_availability_update
+esf,ok,GET,/esf/me/profile,/esf/me/profile,ok,operationId: esf_me_profile_get
+esf,ok,GET,/esf/requests/:request_id/messages,/esf/requests/*/messages,ok,"operationId: esf_request_messages_list (format: code uses :param, oas uses {param})"
+esf,ok,POST,/esf/requests/:request_id/messages,/esf/requests/*/messages,ok,"operationId: esf_request_message_create (format: code uses :param, oas uses {param})"
+esf,ok,PATCH,/esf/matches/:match_id/accept,/esf/matches/*/accept,ok,"operationId: esf_match_accept (format: code uses :param, oas uses {param})"
+esf,ok,PATCH,/esf/matches/:match_id/decline,/esf/matches/*/decline,ok,"operationId: esf_match_decline (format: code uses :param, oas uses {param})"
+esf,ok,GET,/esf/support/requests/:request_id,/esf/support/requests/*,ok,"operationId: esf_support_request_detail (format: code uses :param, oas uses {param})"
+esf,ok,GET,/esf/support/requests/:request_id/messages,/esf/support/requests/*/messages,ok,"operationId: esf_support_messages_list (format: code uses :param, oas uses {param})"
+esf,ok,POST,/esf/support/actions,/esf/support/actions,ok,operationId: esf_support_action_apply
+esf,ok,GET,/esf/health,/esf/health,ok,operationId: esf_health
+esf,ok,GET,/esf/admin/requests,/esf/admin/requests,ok,operationId: esf_admin_requests_search
+esf,ok,GET,/esf/admin/config,/esf/admin/config,ok,operationId: esf_admin_config_get
+esf,ok,PATCH,/esf/admin/config,/esf/admin/config,ok,operationId: esf_admin_config_update
+esf,ok,GET,/esf/admin/metrics,/esf/admin/metrics,ok,operationId: esf_admin_metrics_get
+esf,ok,GET,/esf/admin/alerts,/esf/admin/alerts,ok,operationId: esf_admin_alerts_get
 snd,ok,POST,/api/snd/requests,/api/snd/requests,ok,operationId: snd_requests_create
 snd,ok,GET,/api/snd/requests,/api/snd/requests,ok,operationId: snd_requests_list_user
 snd,ok,GET,/api/snd/requests/:request_id,/api/snd/requests/*,ok,"operationId: snd_request_get_user (format: code uses :param, oas uses {param})"
@@ -410,72 +333,68 @@ kwd,ok,GET,/api/kawader/admin/catalog/skills,/api/kawader/admin/catalog/skills,o
 kwd,ok,PATCH,/api/kawader/admin/catalog/skills,/api/kawader/admin/catalog/skills,ok,operationId: kwd_admin_catalog_update
 kwd,ok,GET,/api/kawader/admin/ranking/config,/api/kawader/admin/ranking/config,ok,operationId: kwd_admin_ranking_config
 kwd,ok,PATCH,/api/kawader/admin/ranking/config,/api/kawader/admin/ranking/config,ok,operationId: kwd_admin_ranking_update
-wlt,code,GET,/api/wallet/support/accounts/:account_id/snapshot,/api/wallet/support/accounts/*/snapshot,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-support, Handler: Get"
-wlt,code,GET,/api/subscriptions/status,/api/subscriptions/status,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
-wlt,code,GET,/api/subscriptions/plans,/api/subscriptions/plans,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
-wlt,code,POST,/api/subscriptions/checkout,/api/subscriptions/checkout,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Post"
-wlt,code,GET,/api/subscriptions/invoices,/api/subscriptions/invoices,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
-wlt,code,GET,/api/subscriptions/invoices/:invoice_id,/api/subscriptions/invoices/*,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
-wlt,code,POST,/api/subscriptions/cancel,/api/subscriptions/cancel,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Post"
-wlt,code,GET,/api/wallet/settlements,/api/wallet/settlements,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-settlements, Handler: Get"
-wlt,code,POST,/api/wallet/settlements,/api/wallet/settlements,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-settlements, Handler: Post"
-wlt,code,POST,/api/wallet/settlements/:batch_id/approve,/api/wallet/settlements/*/approve,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-settlements, Handler: Post"
-wlt,code,POST,/apiwallet/transfers,/apiwallet/transfers,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
-wlt,code,POST,/apiwallet/holds,/apiwallet/holds,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
-wlt,code,POST,/apiwallet/holds/:hold_id/release,/apiwallet/holds/*/release,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
-wlt,code,POST,/apipay/providers/:provider_code/charge,/apipay/providers/*/charge,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
-wlt,code,POST,/apipay/providers/:provider_code/webhook,/apipay/providers/*/webhook,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
+wlt,ok,GET,/wallet/support/accounts/:account_id/snapshot,/wallet/support/accounts/*/snapshot,ok,"operationId: wlt_support_account_snapshot (format: code uses :param, oas uses {param})"
+wlt,code,GET,/subscriptions/status,/subscriptions/status,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
+wlt,code,GET,/subscriptions/plans,/subscriptions/plans,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
+wlt,code,POST,/subscriptions/checkout,/subscriptions/checkout,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Post"
+wlt,code,GET,/subscriptions/invoices,/subscriptions/invoices,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
+wlt,code,GET,/subscriptions/invoices/:invoice_id,/subscriptions/invoices/*,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Get"
+wlt,code,POST,/subscriptions/cancel,/subscriptions/cancel,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-subscriptions, Handler: Post"
+wlt,ok,GET,/wallet/settlements,/wallet/settlements,ok,operationId: wlt_settlements_list
+wlt,ok,POST,/wallet/settlements,/wallet/settlements,ok,operationId: wlt_settlements_create
+wlt,ok,POST,/wallet/settlements/:batch_id/approve,/wallet/settlements/*/approve,ok,"operationId: wlt_settlements_approve (format: code uses :param, oas uses {param})"
+wlt,code,POST,wallet/transfers,wallet/transfers,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
+wlt,code,POST,wallet/holds,wallet/holds,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
+wlt,code,POST,wallet/holds/:hold_id/release,wallet/holds/*/release,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
+wlt,code,POST,pay/providers/:provider_code/charge,pay/providers/*/charge,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
+wlt,code,POST,pay/providers/:provider_code/webhook,pay/providers/*/webhook,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-payments, Handler: Post"
 wlt,ok,POST,/api/wlt/intents,/api/wlt/intents,ok,operationId: wlt_intents_create
 wlt,ok,GET,/api/wlt/intents/:intent_id,/api/wlt/intents/*,ok,"operationId: wlt_intents_get (format: code uses :param, oas uses {param})"
 wlt,ok,POST,/api/wlt/intents/:intent_id/confirm,/api/wlt/intents/*/confirm,ok,"operationId: wlt_intents_confirm (format: code uses :param, oas uses {param})"
 wlt,ok,POST,/api/wlt/intents/:intent_id/capture-adjust,/api/wlt/intents/*/capture-adjust,ok,"operationId: wlt_capture_adjust (format: code uses :param, oas uses {param})"
 wlt,ok,POST,/api/wlt/inbound/refunds,/api/wlt/inbound/refunds,ok,operationId: wlt_refunds_inbound
-wlt,code,GET,/api/wallet/partner/finance/overview,/api/wallet/partner/finance/overview,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-partners, Handler: Get"
-wlt,code,GET,/api/wallet/partner/ledger,/api/wallet/partner/ledger,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-partners, Handler: Get"
-wlt,code,GET,/api/wallet/partner/settlements,/api/wallet/partner/settlements,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-partners, Handler: Get"
-wlt,code,GET,/api/wallet/partner/settlements/:settlement_id,/api/wallet/partner/settlements/*,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-partners, Handler: Get"
-wlt,code,POST,/api/wallet/partner/exports,/api/wallet/partner/exports,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-partners, Handler: Post"
-wlt,code,POST,/api/wallet/exports/statements,/api/wallet/exports/statements,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-exports, Handler: Post"
-wlt,code,GET,/api/wallet/admin/config,/api/wallet/admin/config,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-config, Handler: Get"
-wlt,code,PATCH,/api/wallet/admin/config,/api/wallet/admin/config,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-config, Handler: Patch"
-wlt,code,POST,/api/wallet/admin/config/publish,/api/wallet/admin/config/publish,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-config, Handler: Post"
-wlt,code,POST,/api/wallet/admin/config/rollback,/api/wallet/admin/config/rollback,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-config, Handler: Post"
-wlt,code,GET,/api/wallet/cod/captains/:captain_id/limits,/api/wallet/cod/captains/*/limits,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-cod, Handler: Get"
-wlt,code,GET,/api/wallet/accounts/:account_id/balance,/api/wallet/accounts/*/balance,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-accounts, Handler: Get"
-wlt,code,GET,/api/wallet/accounts/:account_id/transactions,/api/wallet/accounts/*/transactions,implemented_only,"Controller: services\srv-wlt\src\interfaces\controllers\wlt-accounts, Handler: Get"
-wlt,oas,GET,/wallet/accounts/{account_id}/balance,/wallet/accounts/*/balance,documented_only,operationId: wlt_accounts_balance
-wlt,oas,GET,/wallet/accounts/{account_id}/transactions,/wallet/accounts/*/transactions,documented_only,operationId: wlt_accounts_transactions
+wlt,ok,GET,/wallet/partner/finance/overview,/wallet/partner/finance/overview,ok,operationId: wlt_partner_finance_overview
+wlt,ok,GET,/wallet/partner/ledger,/wallet/partner/ledger,ok,operationId: wlt_partner_ledger
+wlt,ok,GET,/wallet/partner/settlements,/wallet/partner/settlements,ok,operationId: wlt_partner_settlements_list
+wlt,ok,GET,/wallet/partner/settlements/:settlement_id,/wallet/partner/settlements/*,ok,"operationId: wlt_partner_settlements_get (format: code uses :param, oas uses {param})"
+wlt,ok,POST,/wallet/partner/exports,/wallet/partner/exports,ok,operationId: wlt_partner_exports
+wlt,ok,POST,/wallet/exports/statements,/wallet/exports/statements,ok,operationId: wlt_exports_statements
+wlt,ok,GET,/wallet/admin/config,/wallet/admin/config,ok,operationId: wlt_config_get
+wlt,ok,PATCH,/wallet/admin/config,/wallet/admin/config,ok,operationId: wlt_config_update
+wlt,ok,POST,/wallet/admin/config/publish,/wallet/admin/config/publish,ok,operationId: wlt_config_publish
+wlt,ok,POST,/wallet/admin/config/rollback,/wallet/admin/config/rollback,ok,operationId: wlt_config_rollback
+wlt,ok,GET,/wallet/cod/captains/:captain_id/limits,/wallet/cod/captains/*/limits,ok,"operationId: wlt_cod_captains_limits (format: code uses :param, oas uses {param})"
+wlt,ok,GET,/wallet/accounts/:account_id/balance,/wallet/accounts/*/balance,ok,"operationId: wlt_accounts_balance (format: code uses :param, oas uses {param})"
+wlt,ok,GET,/wallet/accounts/:account_id/transactions,/wallet/accounts/*/transactions,ok,"operationId: wlt_accounts_transactions (format: code uses :param, oas uses {param})"
 wlt,oas,POST,/wallet/transfers,/wallet/transfers,documented_only,operationId: wlt_transfers_create
 wlt,oas,POST,/wallet/holds,/wallet/holds,documented_only,operationId: wlt_holds_create
 wlt,oas,POST,/wallet/holds/{hold_id}/release,/wallet/holds/*/release,documented_only,operationId: wlt_holds_release
-wlt,oas,GET,/wallet/settlements,/wallet/settlements,documented_only,operationId: wlt_settlements_list
-wlt,oas,POST,/wallet/settlements,/wallet/settlements,documented_only,operationId: wlt_settlements_create
-wlt,oas,POST,/wallet/settlements/{batch_id}/approve,/wallet/settlements/*/approve,documented_only,operationId: wlt_settlements_approve
-wlt,oas,POST,/wallet/exports/statements,/wallet/exports/statements,documented_only,operationId: wlt_exports_statements
-wlt,oas,GET,/wallet/partner/finance/overview,/wallet/partner/finance/overview,documented_only,operationId: wlt_partner_finance_overview
-wlt,oas,GET,/wallet/partner/ledger,/wallet/partner/ledger,documented_only,operationId: wlt_partner_ledger
-wlt,oas,GET,/wallet/partner/settlements,/wallet/partner/settlements,documented_only,operationId: wlt_partner_settlements_list
-wlt,oas,GET,/wallet/partner/settlements/{settlement_id},/wallet/partner/settlements/*,documented_only,operationId: wlt_partner_settlements_get
-wlt,oas,POST,/wallet/partner/exports,/wallet/partner/exports,documented_only,operationId: wlt_partner_exports
-wlt,oas,GET,/wallet/cod/captains/{captain_id}/limits,/wallet/cod/captains/*/limits,documented_only,operationId: wlt_cod_captains_limits
-wlt,oas,GET,/wallet/admin/config,/wallet/admin/config,documented_only,operationId: wlt_config_get
-wlt,oas,PATCH,/wallet/admin/config,/wallet/admin/config,documented_only,operationId: wlt_config_update
-wlt,oas,POST,/wallet/admin/config/publish,/wallet/admin/config/publish,documented_only,operationId: wlt_config_publish
-wlt,oas,POST,/wallet/admin/config/rollback,/wallet/admin/config/rollback,documented_only,operationId: wlt_config_rollback
-wlt,oas,GET,/wallet/support/accounts/{account_id}/snapshot,/wallet/support/accounts/*/snapshot,documented_only,operationId: wlt_support_account_snapshot
-fin,ok,POST,/api/fin/parties,/api/fin/parties,ok,operationId: fin_create_party
-fin,ok,GET,/api/fin/parties,/api/fin/parties,ok,operationId: fin_list_parties
-fin,ok,GET,/api/fin/parties/:id,/api/fin/parties/*,ok,"operationId: fin_get_party (format: code uses :param, oas uses {param})"
-fin,ok,POST,/api/fin/ledger/accounts,/api/fin/ledger/accounts,ok,operationId: fin_create_ledger_account
-fin,ok,GET,/api/fin/ledger/accounts,/api/fin/ledger/accounts,ok,operationId: fin_list_ledger_accounts
-fin,ok,GET,/api/fin/ledger/accounts/tree,/api/fin/ledger/accounts/tree,ok,operationId: fin_get_chart_of_accounts_tree
-fin,ok,GET,/api/fin/ledger/accounts/:id,/api/fin/ledger/accounts/*,ok,"operationId: fin_get_ledger_account (format: code uses :param, oas uses {param})"
-fin,ok,POST,/api/fin/journal,/api/fin/journal,ok,operationId: fin_create_journal_entry
-fin,ok,GET,/api/fin/journal/:id,/api/fin/journal/*,ok,"operationId: fin_get_journal_entry (format: code uses :param, oas uses {param})"
-fin,ok,POST,/api/fin/journal/:id,/api/fin/journal/*,ok,"operationId: fin_post_journal_entry (format: code uses :param, oas uses {param})"
-fin,ok,POST,/api/fin/journal/:id/reverse,/api/fin/journal/*/reverse,ok,"operationId: fin_reverse_journal_entry (format: code uses :param, oas uses {param})"
-fin,ok,POST,/api/fin/export/payroll,/api/fin/export/payroll,ok,operationId: fin_export_payroll
-fin,ok,POST,/api/fin/export/settlement,/api/fin/export/settlement,ok,operationId: fin_export_settlement
+fin,code,POST,/fin/parties,/fin/parties,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-party, Handler: Post"
+fin,code,GET,/fin/parties,/fin/parties,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-party, Handler: Get"
+fin,code,GET,/fin/parties/:id,/fin/parties/*,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-party, Handler: Get"
+fin,code,POST,/fin/ledger/accounts,/fin/ledger/accounts,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-ledger, Handler: Post"
+fin,code,GET,/fin/ledger/accounts,/fin/ledger/accounts,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-ledger, Handler: Get"
+fin,code,GET,/fin/ledger/accounts/tree,/fin/ledger/accounts/tree,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-ledger, Handler: Get"
+fin,code,GET,/fin/ledger/accounts/:id,/fin/ledger/accounts/*,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-ledger, Handler: Get"
+fin,code,POST,/fin/journal,/fin/journal,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-journal, Handler: Post"
+fin,code,GET,/fin/journal/:id,/fin/journal/*,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-journal, Handler: Get"
+fin,code,POST,/fin/journal/:id,/fin/journal/*,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-journal, Handler: Post"
+fin,code,POST,/fin/journal/:id/reverse,/fin/journal/*/reverse,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-journal, Handler: Post"
+fin,code,POST,/fin/export/payroll,/fin/export/payroll,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-export, Handler: Post"
+fin,code,POST,/fin/export/settlement,/fin/export/settlement,implemented_only,"Controller: services\srv-fin\src\interfaces\controllers\fin-export, Handler: Post"
+fin,oas,GET,/api/fin/ledger/accounts,/api/fin/ledger/accounts,documented_only,operationId: fin_list_ledger_accounts
+fin,oas,POST,/api/fin/ledger/accounts,/api/fin/ledger/accounts,documented_only,operationId: fin_create_ledger_account
+fin,oas,GET,/api/fin/ledger/accounts/tree,/api/fin/ledger/accounts/tree,documented_only,operationId: fin_get_chart_of_accounts_tree
+fin,oas,GET,/api/fin/ledger/accounts/{id},/api/fin/ledger/accounts/*,documented_only,operationId: fin_get_ledger_account
+fin,oas,POST,/api/fin/journal,/api/fin/journal,documented_only,operationId: fin_create_journal_entry
+fin,oas,GET,/api/fin/journal/{id},/api/fin/journal/*,documented_only,operationId: fin_get_journal_entry
+fin,oas,POST,/api/fin/journal/{id},/api/fin/journal/*,documented_only,operationId: fin_post_journal_entry
+fin,oas,POST,/api/fin/journal/{id}/reverse,/api/fin/journal/*/reverse,documented_only,operationId: fin_reverse_journal_entry
+fin,oas,GET,/api/fin/parties,/api/fin/parties,documented_only,operationId: fin_list_parties
+fin,oas,POST,/api/fin/parties,/api/fin/parties,documented_only,operationId: fin_create_party
+fin,oas,GET,/api/fin/parties/{id},/api/fin/parties/*,documented_only,operationId: fin_get_party
+fin,oas,POST,/api/fin/export/payroll,/api/fin/export/payroll,documented_only,operationId: fin_export_payroll
+fin,oas,POST,/api/fin/export/settlement,/api/fin/export/settlement,documented_only,operationId: fin_export_settlement
 fin,oas,POST,/api/fin/settlements/requests,/api/fin/settlements/requests,documented_only,operationId: partner_payout_request
 fin,oas,GET,/api/fin/settlements/{id},/api/fin/settlements/*,documented_only,operationId: fin_settlement_get
 fin,oas,GET,/api/fin/settlements,/api/fin/settlements,documented_only,operationId: partner_settlements_list
@@ -524,53 +443,6 @@ hr,ok,POST,/api/hr/attendance/record,/api/hr/attendance/record,ok,operationId: h
 hr,ok,POST,/api/hr/attendance/:employee_id/adjust,/api/hr/attendance/*/adjust,ok,"operationId: hr_attendance_adjust (format: code uses :param, oas uses {param})"
 hr,ok,GET,/api/hr/attendance,/api/hr/attendance,ok,operationId: hr_attendance_range_get
 hr,ok,GET,/api/hr/attendance/summary/:employeeId,/api/hr/attendance/summary/*,ok,"operationId: hr_get_attendance_summary (format: code uses :param, oas uses {param})"
-partner,code,GET,/api/partner/portal/dashboard,/api/partner/portal/dashboard,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,GET,/api/partner/portal/orders,/api/partner/portal/orders,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,GET,/api/partner/portal/orders/:order_id,/api/partner/portal/orders/*,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,POST,/api/partner/portal/orders/:order_id/accept,/api/partner/portal/orders/*/accept,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,POST,/api/partner/portal/orders/:order_id/reject,/api/partner/portal/orders/*/reject,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,POST,/api/partner/portal/orders/:order_id/ready,/api/partner/portal/orders/*/ready,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,POST,/api/partner/portal/orders/:order_id/handoff,/api/partner/portal/orders/*/handoff,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,GET,/api/partner/portal/bookings,/api/partner/portal/bookings,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,GET,/api/partner/portal/bookings/:booking_id,/api/partner/portal/bookings/*,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,POST,/api/partner/portal/bookings/:booking_id/confirm,/api/partner/portal/bookings/*/confirm,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,POST,/api/partner/portal/bookings/:booking_id/reject,/api/partner/portal/bookings/*/reject,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,GET,/api/partner/portal/finance/overview,/api/partner/portal/finance/overview,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,GET,/api/partner/portal/finance/ledger,/api/partner/portal/finance/ledger,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,GET,/api/partner/portal/finance/settlements,/api/partner/portal/finance/settlements,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,POST,/api/partner/portal/finance/exports,/api/partner/portal/finance/exports,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,GET,/api/partner/portal/subscriptions/status,/api/partner/portal/subscriptions/status,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,GET,/api/partner/portal/subscriptions/plans,/api/partner/portal/subscriptions/plans,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,POST,/api/partner/portal/subscriptions/checkout,/api/partner/portal/subscriptions/checkout,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,POST,/api/partner/portal/store/toggle,/api/partner/portal/store/toggle,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Post"
-partner,code,GET,/api/partner/portal/branches,/api/partner/portal/branches,implemented_only,"Controller: src\modules\partner\controllers\partner-portal, Handler: Get"
-partner,code,POST,/api/partner/auth/login,/api/partner/auth/login,implemented_only,"Controller: src\modules\partner\controllers\partner-auth, Handler: Post"
-partner,code,POST,/api/partner/auth/refresh,/api/partner/auth/refresh,implemented_only,"Controller: src\modules\partner\controllers\partner-auth, Handler: Post"
-partner,code,GET,/api/partner/profile,/api/partner/profile,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/orders,/api/partner/orders,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/orders/:order_id,/api/partner/orders/*,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,POST,/api/partner/orders/:order_id/accept,/api/partner/orders/*/accept,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,POST,/api/partner/orders/:order_id/reject,/api/partner/orders/*/reject,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,POST,/api/partner/orders/:order_id/ready,/api/partner/orders/*/ready,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,POST,/api/partner/orders/:order_id/handoff,/api/partner/orders/*/handoff,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,GET,/api/partner/orders/:order_id/chat/messages,/api/partner/orders/*/chat/messages,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,POST,/api/partner/orders/:order_id/chat/messages,/api/partner/orders/*/chat/messages,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,GET,/api/partner/bookings,/api/partner/bookings,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/bookings/:booking_id,/api/partner/bookings/*,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,POST,/api/partner/bookings/:booking_id/confirm,/api/partner/bookings/*/confirm,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,POST,/api/partner/bookings/:booking_id/reject,/api/partner/bookings/*/reject,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,GET,/api/partner/bookings/:booking_id/chat/messages,/api/partner/bookings/*/chat/messages,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,POST,/api/partner/bookings/:booking_id/chat/messages,/api/partner/bookings/*/chat/messages,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,GET,/api/partner/wallet/ledger,/api/partner/wallet/ledger,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/wallet/settlements,/api/partner/wallet/settlements,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/wallet/settlements/:settlement_id,/api/partner/wallet/settlements/*,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,POST,/api/partner/wallet/exports,/api/partner/wallet/exports,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,GET,/api/partner/wallet/finance/overview,/api/partner/wallet/finance/overview,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/subscriptions/status,/api/partner/subscriptions/status,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,GET,/api/partner/subscriptions/plans,/api/partner/subscriptions/plans,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
-partner,code,POST,/api/partner/subscriptions/checkout,/api/partner/subscriptions/checkout,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,POST,/api/partner/store/toggle,/api/partner/store/toggle,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Post"
-partner,code,GET,/api/partner/branches,/api/partner/branches,implemented_only,"Controller: src\modules\partner\controllers\partner-api, Handler: Get"
 partner,oas,POST,/partner/auth/login,/partner/auth/login,documented_only,operationId: partner_auth_login
 partner,oas,POST,/partner/auth/refresh,/partner/auth/refresh,documented_only,operationId: partner_auth_refresh
 partner,oas,GET,/partner/profile,/partner/profile,documented_only,operationId: partner_profile_get
@@ -618,7 +490,11 @@ partner,oas,GET,/partner/portal/subscriptions/plans,/partner/portal/subscription
 partner,oas,POST,/partner/portal/subscriptions/checkout,/partner/portal/subscriptions/checkout,documented_only,operationId: partner_portal_subscriptions_checkout_post
 partner,oas,POST,/partner/portal/store/toggle,/partner/portal/store/toggle,documented_only,operationId: partner_portal_store_toggle_post
 partner,oas,GET,/partner/portal/branches,/partner/portal/branches,documented_only,operationId: partner_portal_branches_list
-assets,ok,POST,/api/assets/depreciation/calculate,/api/assets/depreciation/calculate,ok,operationId: assets_calculate_depreciation
-assets,ok,POST,/api/assets/assets,/api/assets/assets,ok,operationId: assets_create_asset
-assets,ok,GET,/api/assets/assets,/api/assets/assets,ok,operationId: assets_list_assets
-assets,ok,GET,/api/assets/assets/:id,/api/assets/assets/*,ok,"operationId: assets_get_asset (format: code uses :param, oas uses {param})"
+assets,code,POST,/assets/depreciation/calculate,/assets/depreciation/calculate,implemented_only,"Controller: services\srv-assets\src\interfaces\controllers\assets-depreciation, Handler: Post"
+assets,code,POST,/assets/assets,/assets/assets,implemented_only,"Controller: services\srv-assets\src\interfaces\controllers\assets-asset, Handler: Post"
+assets,code,GET,/assets/assets,/assets/assets,implemented_only,"Controller: services\srv-assets\src\interfaces\controllers\assets-asset, Handler: Get"
+assets,code,GET,/assets/assets/:id,/assets/assets/*,implemented_only,"Controller: services\srv-assets\src\interfaces\controllers\assets-asset, Handler: Get"
+assets,oas,GET,/api/assets/assets,/api/assets/assets,documented_only,operationId: assets_list_assets
+assets,oas,POST,/api/assets/assets,/api/assets/assets,documented_only,operationId: assets_create_asset
+assets,oas,GET,/api/assets/assets/{id},/api/assets/assets/*,documented_only,operationId: assets_get_asset
+assets,oas,POST,/api/assets/depreciation/calculate,/api/assets/depreciation/calculate,documented_only,operationId: assets_calculate_depreciation

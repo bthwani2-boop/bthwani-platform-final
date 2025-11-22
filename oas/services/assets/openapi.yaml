@@ -29,7 +29,7 @@ tags:
   - name: SYSTEM
     description: System endpoints (health)
 paths:
-  /api/assets/assets:
+  /assets/assets:
     post:
       operationId: assets_create_asset
       summary: Create asset
@@ -100,7 +100,7 @@ paths:
       x-entity-code: ASSETS
       x-guards: PASS(RBAC,Problem,Pagination)
       x-rbac-role: admin
-  /api/assets/assets/{id}:
+  /assets/assets/{id}:
     get:
       operationId: assets_get_asset
       summary: Get asset by ID
@@ -138,7 +138,7 @@ paths:
       x-entity-code: ASSETS
       x-guards: PASS(RBAC,Problem)
       x-rbac-role: admin
-  /api/assets/depreciation/calculate:
+  /assets/depreciation/calculate:
     post:
       operationId: assets_calculate_depreciation
       summary: Calculate depreciation

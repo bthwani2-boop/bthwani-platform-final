@@ -38,7 +38,7 @@ function createServiceConfig(serviceCode) {
       httpClient: 'axios',
       override: {
         mutator: {
-          path: '../http-core/src/httpClient.ts',
+          path: '../../libs/shared/http-core/src/httpClient.ts',
           name: 'httpClient',
         },
         operations: {

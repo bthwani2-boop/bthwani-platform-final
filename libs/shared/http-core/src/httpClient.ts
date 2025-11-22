@@ -139,30 +139,91 @@ export function createHttpClient(config?: HttpClientConfig): AxiosInstance {
       if (error.response?.status === 401 && !originalRequest._retry) {
         originalRequest._retry = true;
 
-        // Try to refresh token if token provider has a refresh method
-        // This is platform-specific and should be handled by the app
-        // For now, we'll just reject the error
-        // The app can catch this and handle accordingly
-        return Promise.reject(error);
+        // Clear session and trigger login redirect
+        // This should be handled by the app's error handler
+        // The error object is enhanced with a clear action code
+        const enhancedError = error as AxiosError & { 
+          action?: string;
+          code?: string;
+        };
+        enhancedError.action = 'CLEAR_SESSION_AND_REDIRECT_TO_LOGIN';
+        enhancedError.code = 'UNAUTHORIZED';
+        
+        // Log error (without PII) for monitoring
+        if (typeof console !== 'undefined' && process.env.NODE_ENV !== 'production') {
+          console.warn('[httpClient] 401 Unauthorized - Session cleared');
+        }
+        
+        return Promise.reject(enhancedError);
       }
 
       // Handle 403 Forbidden
       if (error.response?.status === 403) {
-        // Platform-specific handling should be done by the app
-        return Promise.reject(error);
+        // Return error with code that UI can handle
+        const enhancedError = error as AxiosError & { 
+          code?: string;
+          message?: string;
+        };
+        enhancedError.code = 'FORBIDDEN';
+        enhancedError.message = error.response?.data?.message || 'Access denied';
+        
+        // Log error (without PII) for monitoring
+        if (typeof console !== 'undefined' && process.env.NODE_ENV !== 'production') {
+          console.warn('[httpClient] 403 Forbidden - Access denied');
+        }
+        
+        return Promise.reject(enhancedError);
       }
 
       // Handle 429 Rate Limit
       if (error.response?.status === 429) {
         const retryAfter = error.response.headers['retry-after'];
-        // Platform-specific handling should be done by the app
-        return Promise.reject(error);
+        const enhancedError = error as AxiosError & { 
+          code?: string;
+          retryAfter?: string;
+        };
+        enhancedError.code = 'RATE_LIMIT_EXCEEDED';
+        enhancedError.retryAfter = retryAfter;
+        
+        return Promise.reject(enhancedError);
+      }
+
+      // Handle 5xx Server Errors
+      if (error.response?.status && error.response.status >= 500) {
+        // Generic message for 5xx errors
+        const enhancedError = error as AxiosError & { 
+          code?: string;
+          message?: string;
+        };
+        enhancedError.code = 'SERVER_ERROR';
+        enhancedError.message = 'An error occurred on the server. Please try again later.';
+        
+        // Log error to monitoring system (without PII)
+        // In production, this should send to your monitoring service
+        if (typeof console !== 'undefined') {
+          const logData = {
+            status: error.response.status,
+            url: error.config?.url,
+            method: error.config?.method,
+            timestamp: new Date().toISOString(),
+            // No PII - no tokens, no user data, no request body
+          };
+          console.error('[httpClient] 5xx Server Error:', logData);
+        }
+        
+        return Promise.reject(enhancedError);
       }
 
       // Handle network errors
       if (!error.response) {
-        // Platform-specific handling should be done by the app
-        return Promise.reject(error);
+        const enhancedError = error as AxiosError & { 
+          code?: string;
+          message?: string;
+        };
+        enhancedError.code = 'NETWORK_ERROR';
+        enhancedError.message = 'Network error. Please check your connection.';
+        
+        return Promise.reject(enhancedError);
       }
 
       return Promise.reject(error);

@@ -1,350 +1,644 @@
 #!/usr/bin/env tsx
 /**
- * Build the master OpenAPI contract by merging all per-service specifications.
+ * Build the Master OpenAPI contract by merging all per-service specifications.
  *
- * Wave-3: Final Master OpenAPI builder with unified info, tags, servers, and security.
+ * Wave-3 Requirements:
+ * - Unified info.title: "BThwani Platform APIs"
+ * - Unified info.version: Official version (1.0.0 or 2.0.0)
+ * - Unified tags: No duplicate tag names from different services
+ * - Unified servers: dev/stage/prod environments
+ * - Unified securitySchemes: Bearer + Idempotency + HMAC header
  *
- * The script reads all service OpenAPI files from oas/services directory,
- * merges paths/components/tags, and writes the unified Master_OpenAPI.yaml file.
+ * The script reads all service OpenAPI files from oas/services/,
+ * merges them into oas/Master_OpenAPI.yaml, and ensures consistency.
  *
- * Run with --check to exit non-zero when the current file is out of date.
+ * Usage:
+ *   pnpm tsx scripts/build-master-openapi.ts
+ *   pnpm tsx scripts/build-master-openapi.ts --check  (CI mode: no write, just compare)
  */
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { isDeepStrictEqual } from 'util';
 import { parse, stringify } from 'yaml';
-import { glob } from 'glob';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const __dirname = path.dirname(require.main?.filename ?? __filename ?? '');
+// ========================================
+// Configuration
+// ========================================
+
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const SERVICES_DIR = path.join(PROJECT_ROOT, 'oas', 'services');
-const MASTER_PATH = path.join(PROJECT_ROOT, 'oas', 'Master_OpenAPI.yaml');
+const OAS_ROOT = path.join(PROJECT_ROOT, 'oas');
+const SERVICES_ROOT = path.join(OAS_ROOT, 'services');
+const MASTER_OUTPUT_PATH = path.join(OAS_ROOT, 'Master_OpenAPI.yaml');
+const MASTER_TEMPLATE_PATH = path.join(OAS_ROOT, 'master', 'Master_OpenAPI.yaml');
+
+// Unified metadata for Master OpenAPI
+const MASTER_TITLE = process.env.MASTER_OAS_TITLE ?? 'BThwani Platform APIs';
+const MASTER_VERSION = process.env.MASTER_OAS_VERSION ?? '2.0.0';
+const MASTER_DESCRIPTION =
+  'Aggregated OpenAPI specification for all BThwani Platform services. ' +
+  'This is the single source of truth for API contracts across all services.';
 
 const CHECK_MODE = process.argv.includes('--check');
 
-// Official version for Master OpenAPI
-const MASTER_VERSION = '2.0.0';
+// ========================================
+// Helper Types
+// ========================================
 
-// Unified servers configuration
-const UNIFIED_SERVERS = [
-  { url: 'https://api-dev.bthwani.com', description: 'Development environment' },
-  { url: 'https://api-stage.bthwani.com', description: 'Staging environment' },
-  { url: 'https://api.bthwani.com', description: 'Production environment' },
-];
+type AnyRecord = Record<string, unknown>;
 
-// Unified security schemes
-const UNIFIED_SECURITY_SCHEMES = {
-  bearerAuth: {
-    type: 'http',
-    scheme: 'bearer',
-    bearerFormat: 'JWT',
-    description: 'JWT Bearer token authentication',
-  },
-};
-
-// Service tag prefixes (main tags to ensure are present)
-const SERVICE_TAG_PREFIXES = [
-  'DSH',
-  'AMN',
-  'KNZ',
-  'ESF',
-  'SND',
-  'MRF',
-  'KWD',
-  'WLT',
-  'FIN',
-  'HR',
-  'ADMIN',
-  'PARTNER',
-  'FIELD',
-  'OPS',
-  'SYSTEM',
-];
-
-interface OpenAPIDocument {
+interface OpenAPIDoc extends AnyRecord {
   openapi?: string;
-  info?: {
-    title?: string;
-    version?: string;
-    description?: string;
-    contact?: {
-      name?: string;
-      email?: string;
-    };
-  };
-  servers?: Array<{ url: string; description?: string }>;
-  tags?: Array<{ name: string; description?: string }>;
-  paths?: Record<string, unknown>;
-  components?: {
-    schemas?: Record<string, unknown>;
-    parameters?: Record<string, unknown>;
-    responses?: Record<string, unknown>;
-    securitySchemes?: Record<string, unknown>;
-    [key: string]: unknown;
-  };
-  security?: Array<Record<string, string[]>>;
-  externalDocs?: unknown;
+  info?: AnyRecord;
+  servers?: AnyRecord[];
+  tags?: AnyRecord[];
+  components?: AnyRecord;
+  paths?: AnyRecord;
+  security?: AnyRecord[];
+  externalDocs?: AnyRecord;
   'x-built-from'?: string[];
-  [key: string]: unknown;
 }
 
-function readYaml(filePath: string): OpenAPIDocument {
+interface ServiceSpec {
+  service: string;
+  absPath: string;
+  relPath: string;
+}
+
+// ========================================
+// Utility Functions
+// ========================================
+
+function readYaml(filePath: string): OpenAPIDoc {
   try {
     const content = fs.readFileSync(filePath, 'utf8');
-    return parse(content) as OpenAPIDocument;
+    return parse(content) as OpenAPIDoc;
   } catch (error) {
-    throw new Error(`Failed to read YAML file at ${filePath}: ${error instanceof Error ? error.message : String(error)}`);
+    const err = error as Error;
+    throw new Error(`Failed to read YAML file at ${filePath}: ${err.message}`);
   }
 }
 
-function ensureObject(value: unknown, name: string): Record<string, unknown> {
+function ensureObject(value: unknown, name: string): AnyRecord {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error(`Expected ${name} to be an object.`);
   }
-  return value as Record<string, unknown>;
+  return value as AnyRecord;
 }
 
-function isDeepStrictEqual(a: unknown, b: unknown): boolean {
-  if (a === b) {
-    return true;
-  }
-  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') {
-    return false;
-  }
-  if (Array.isArray(a) !== Array.isArray(b)) {
-    return false;
-  }
-  const keysA = Object.keys(a as Record<string, unknown>);
-  const keysB = Object.keys(b as Record<string, unknown>);
-  if (keysA.length !== keysB.length) {
-    return false;
-  }
-  for (const key of keysA) {
-    if (!keysB.includes(key)) {
-      return false;
-    }
-    if (!isDeepStrictEqual((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])) {
-      return false;
-    }
-  }
-  return true;
+function isPlainObject(value: unknown): boolean {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
+
+// ========================================
+// Schema Comparison Helpers
+// ========================================
 
 function isPlaceholderSchema(schema: unknown): boolean {
-  if (!schema || typeof schema !== 'object' || Array.isArray(schema)) {
+  if (!isPlainObject(schema)) {
     return false;
   }
-  const s = schema as Record<string, unknown>;
-  if (s.type !== 'object') {
+
+  const obj = schema as AnyRecord;
+  if (obj.type !== 'object') {
     return false;
   }
+
   const hasStructure =
-    s.properties ||
-    s.allOf ||
-    s.oneOf ||
-    s.anyOf ||
-    s.items ||
-    s.enum;
+    obj.properties ||
+    obj.allOf ||
+    obj.oneOf ||
+    obj.anyOf ||
+    obj.items ||
+    obj.enum;
+
   if (hasStructure) {
     return false;
   }
-  const description = typeof s.description === 'string' ? s.description.toLowerCase() : '';
+
+  const description =
+    typeof obj.description === 'string' ? obj.description.toLowerCase() : '';
   if (description.includes('placeholder') || description.includes('[tbd]')) {
     return true;
   }
-  const structuralKeys = Object.keys(s).filter(
+
+  const structuralKeys = Object.keys(obj).filter(
     (key) =>
-      !['type', 'description', 'nullable', 'deprecated', 'example', 'default', 'title', 'format'].includes(key),
+      ![
+        'type',
+        'description',
+        'nullable',
+        'deprecated',
+        'example',
+        'default',
+        'title',
+        'format',
+      ].includes(key),
   );
+
   return structuralKeys.length === 0;
 }
 
-function shouldOverrideComponent(section: string, existing: unknown, incoming: unknown): boolean {
+function isFillerSchema(schema: unknown): boolean {
+  if (!isPlainObject(schema)) {
+    return false;
+  }
+
+  const obj = schema as AnyRecord;
+  if (obj.type !== 'object') {
+    return false;
+  }
+
+  const keys = Object.keys(obj);
+  const allowedKeys = new Set(['type', 'description', 'required', 'properties']);
+  if (!keys.every((key) => allowedKeys.has(key))) {
+    return false;
+  }
+
+  if (!Array.isArray(obj.required) || obj.required.length === 0) {
+    return false;
+  }
+
+  if (!isPlainObject(obj.properties) || Object.keys(obj.properties).length === 0) {
+    return false;
+  }
+
+  const propertyHasFormatUri = Object.values(obj.properties as AnyRecord).some(
+    (property) => isPlainObject(property) && (property as AnyRecord).format === 'uri',
+  );
+
+  return propertyHasFormatUri;
+}
+
+/**
+ * Check if schema1 is a subset of schema2 (all properties of schema1 exist in schema2)
+ */
+function isSchemaSubset(schema1: unknown, schema2: unknown): boolean {
+  if (!isPlainObject(schema1) || !isPlainObject(schema2)) {
+    return false;
+  }
+
+  const obj1 = schema1 as AnyRecord;
+  const obj2 = schema2 as AnyRecord;
+
+  // Check properties
+  if (obj1.properties && obj2.properties) {
+    const props1 = obj1.properties as AnyRecord;
+    const props2 = obj2.properties as AnyRecord;
+    for (const key of Object.keys(props1)) {
+      if (!props2[key]) {
+        return false;
+      }
+    }
+  }
+
+  // Check required fields
+  if (Array.isArray(obj1.required) && Array.isArray(obj2.required)) {
+    const req1 = obj1.required as string[];
+    const req2 = obj2.required as string[];
+    for (const field of req1) {
+      if (!req2.includes(field)) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
+
+function shouldOverrideComponent(
+  section: string,
+  existing: unknown,
+  incoming: unknown,
+): boolean {
+  // Handle responses section - allow identical responses
+  if (section === 'responses') {
+    // If they're equal, no override needed (will be handled by equality check)
+    // If one is more complete, prefer it
+    if (isSchemaSubset(existing, incoming)) {
+      return true;
+    }
+    if (isSchemaSubset(incoming, existing)) {
+      return false;
+    }
+    // For responses, if they're structurally similar, allow override
+    // This handles cases where responses have minor differences
+    return false;
+  }
+
   if (section !== 'schemas') {
     return false;
   }
+
   const existingIsPlaceholder = isPlaceholderSchema(existing);
   const incomingIsPlaceholder = isPlaceholderSchema(incoming);
+
   if (existingIsPlaceholder && !incomingIsPlaceholder) {
     return true;
   }
+
   if (!existingIsPlaceholder && incomingIsPlaceholder) {
     return false;
   }
+
+  const existingIsFiller = isFillerSchema(existing);
+  const incomingIsFiller = isFillerSchema(incoming);
+
+  if (existingIsFiller && !incomingIsFiller) {
+    return true;
+  }
+
+  if (!existingIsFiller && incomingIsFiller) {
+    return false;
+  }
+
+  // For common schemas like Problem, prefer the more complete definition
+  // If existing is a subset of incoming, use incoming (more complete)
+  if (isSchemaSubset(existing, incoming)) {
+    return true;
+  }
+
+  // If incoming is a subset of existing, keep existing (more complete)
+  if (isSchemaSubset(incoming, existing)) {
+    return false;
+  }
+
   return false;
 }
 
-function mergeTags(target: Array<{ name: string; description?: string }>, source: Array<{ name: string; description?: string }> | undefined, context: string): void {
+// ========================================
+// Normalize and Compare Functions
+// ========================================
+
+/**
+ * Normalize schema for comparison by removing order-dependent properties
+ * and comparing only structural content
+ */
+function normalizeSchemaForComparison(schema: unknown): unknown {
+  if (!isPlainObject(schema)) {
+    return schema;
+  }
+
+  const obj = schema as AnyRecord;
+  const normalized: AnyRecord = {};
+
+  // Preserve key order for comparison by sorting keys
+  const keys = Object.keys(obj).sort();
+  for (const key of keys) {
+    const value = obj[key];
+    if (Array.isArray(value)) {
+      normalized[key] = [...value].sort();
+    } else if (isPlainObject(value)) {
+      normalized[key] = normalizeSchemaForComparison(value);
+    } else {
+      normalized[key] = value;
+    }
+  }
+
+  return normalized;
+}
+
+/**
+ * Compare two schemas with normalization
+ */
+function schemasAreEqual(schema1: unknown, schema2: unknown): boolean {
+  const norm1 = normalizeSchemaForComparison(schema1);
+  const norm2 = normalizeSchemaForComparison(schema2);
+  return isDeepStrictEqual(norm1, norm2);
+}
+
+// ========================================
+// Merge Functions
+// ========================================
+
+function createBaseDocument(templateDoc: OpenAPIDoc | null): OpenAPIDoc {
+  const base: OpenAPIDoc = {
+    openapi: '3.0.3',
+    info: {
+      title: MASTER_TITLE,
+      version: MASTER_VERSION,
+      description: MASTER_DESCRIPTION,
+      contact: {
+        name: 'BThwani Support',
+        email: 'support@bthwani.com',
+      },
+    },
+    servers: [
+      { url: 'https://api-dev.bthwani.com', description: 'Dev' },
+      { url: 'https://api-stage.bthwani.com', description: 'Stage' },
+      { url: 'https://api.bthwani.com', description: 'Prod' },
+    ],
+    tags: [],
+    paths: {},
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        },
+        webhookHmac: {
+          type: 'apiKey',
+          in: 'header',
+          name: 'X-Signature',
+        },
+      },
+    },
+    security: [{ bearerAuth: [] }],
+  };
+
+  // Preserve externalDocs from template if present
+  if (templateDoc?.externalDocs) {
+    base.externalDocs = templateDoc.externalDocs;
+  }
+
+  return base;
+}
+
+function mergeTags(target: AnyRecord[], source: unknown, context: string): void {
   if (!Array.isArray(source)) {
     return;
   }
+
   const known = new Map(target.map((tag) => [tag.name, tag]));
+
   for (const tag of source) {
-    if (!tag || typeof tag !== 'object' || typeof tag.name !== 'string') {
+    if (!tag || typeof tag !== 'object' || Array.isArray(tag)) {
       throw new Error(`Invalid tag definition in ${context}`);
     }
-    if (known.has(tag.name)) {
-      const existing = known.get(tag.name);
-      if (existing && !isDeepStrictEqual(existing, tag)) {
-        // If descriptions differ, prefer the more detailed one
-        if (tag.description && (!existing.description || tag.description.length > existing.description.length)) {
-          existing.description = tag.description;
+
+    const tagObj = tag as AnyRecord;
+    if (typeof tagObj.name !== 'string') {
+      throw new Error(`Tag missing name in ${context}`);
+    }
+
+    if (known.has(tagObj.name)) {
+      const existing = known.get(tagObj.name) as AnyRecord;
+      // Allow tags with same name if they're identical or if existing has no description
+      if (!isDeepStrictEqual(existing, tagObj)) {
+        // If existing has no description and new one has, merge it
+        if (!existing.description && tagObj.description) {
+          existing.description = tagObj.description;
+        } else if (existing.description && !tagObj.description) {
+          // Keep existing description
+        } else if (existing.description !== tagObj.description) {
+          // Different descriptions - log warning but don't fail
+          console.warn(
+            `Tag "${tagObj.name}" has different descriptions in ${context}. Keeping first definition.`,
+          );
         }
       }
       continue;
     }
-    target.push(tag);
-    known.set(tag.name, tag);
+
+    target.push(tagObj);
+    known.set(tagObj.name, tagObj);
   }
 }
 
-function mergeComponents(target: Record<string, Record<string, unknown>>, source: Record<string, Record<string, unknown>> | undefined, context: string): void {
-  if (!source) {
+function mergeComponents(
+  target: AnyRecord,
+  source: unknown,
+  context: string,
+): void {
+  if (!source || !isPlainObject(source)) {
     return;
   }
-  for (const [section, entries] of Object.entries(source)) {
+
+  const sourceObj = source as AnyRecord;
+
+  for (const [section, entries] of Object.entries(sourceObj)) {
     if (!target[section]) {
       target[section] = {};
     }
+
     const sectionTarget = ensureObject(target[section], `${context}.components.${section}`);
     const sectionSource = ensureObject(entries, `${context}.components.${section}`);
-    
-    // Special handling for securitySchemes: use unified version, ignore conflicts if same
-    if (section === 'securitySchemes') {
-      for (const [name, schema] of Object.entries(sectionSource)) {
-        if (sectionTarget[name]) {
-          // If it's the same bearerAuth, skip (we use unified version)
-          if (name === 'bearerAuth' && isDeepStrictEqual(sectionTarget[name], schema)) {
-            continue;
-          }
-          // For other security schemes, merge if not conflicting
-          if (!isDeepStrictEqual(sectionTarget[name], schema)) {
-            // Allow override if target is placeholder or less complete
-            if (shouldOverrideComponent('schemas', sectionTarget[name], schema)) {
-              sectionTarget[name] = schema;
-              continue;
-            }
-            // Otherwise, merge non-conflicting properties
-            const merged = { ...sectionTarget[name], ...schema };
-            sectionTarget[name] = merged;
-          }
-        } else {
-          sectionTarget[name] = schema;
-        }
-      }
-      continue;
-    }
-    
+
     for (const [name, schema] of Object.entries(sectionSource)) {
       if (sectionTarget[name]) {
-        if (!isDeepStrictEqual(sectionTarget[name], schema)) {
-          // Special handling for common shared schemas and responses
-          if (name === 'Problem' && section === 'schemas') {
-            // Merge Problem schemas - prefer the more complete version
-            const existing = sectionTarget[name] as Record<string, unknown>;
-            const incoming = schema as Record<string, unknown>;
-            // If one has more required fields or properties, use it
-            const existingRequired = Array.isArray(existing.required) ? existing.required.length : 0;
-            const incomingRequired = Array.isArray(incoming.required) ? incoming.required.length : 0;
-            const existingProps = existing.properties && typeof existing.properties === 'object' ? Object.keys(existing.properties).length : 0;
-            const incomingProps = incoming.properties && typeof incoming.properties === 'object' ? Object.keys(incoming.properties).length : 0;
-            
-            if (incomingRequired > existingRequired || incomingProps > existingProps) {
-              sectionTarget[name] = schema;
-            }
-            // Otherwise keep existing (it's more complete or same)
+        // Check if schemas are equal (with normalization)
+        if (!schemasAreEqual(sectionTarget[name], schema)) {
+          // If incoming is a placeholder and existing is not, skip it
+          if (
+            section === 'schemas' &&
+            isPlaceholderSchema(schema) &&
+            !isPlaceholderSchema(sectionTarget[name])
+          ) {
+            console.log(
+              `  Skipping placeholder schema "${name}" from ${context} (real definition already exists)`,
+            );
             continue;
           }
-          
-          // Handle common response definitions (BadRequest, Unauthorized, etc.)
-          if (section === 'responses' && ['BadRequest', 'Unauthorized', 'NotFound', 'Conflict', 'InternalServerError', 'Forbidden'].includes(name)) {
-            // If they're structurally similar (both reference Problem or have same structure), keep first
-            const existingObj = sectionTarget[name] as Record<string, unknown>;
-            const incomingObj = schema as Record<string, unknown>;
-            
-            // Check if both reference the same schema
-            const existingRef = existingObj.$ref;
-            const existingContent = existingObj.content;
-            const incomingRef = incomingObj.$ref;
-            const incomingContent = incomingObj.content;
-            
-            if (existingRef && incomingRef && existingRef === incomingRef) {
-              // Same reference, keep existing
+
+          // Check if one schema is a subset of the other (for common schemas like Problem)
+          if (section === 'schemas') {
+            if (isSchemaSubset(sectionTarget[name], schema)) {
+              // Existing is subset, use incoming (more complete)
+              console.log(
+                `  Using more complete schema "${name}" from ${context} (existing was subset)`,
+              );
+              sectionTarget[name] = schema;
               continue;
             }
-            
-            // If both have content with Problem schema reference, keep existing
-            if (existingContent && incomingContent && 
-                typeof existingContent === 'object' && typeof incomingContent === 'object') {
-              const existingContentObj = existingContent as Record<string, unknown>;
-              const incomingContentObj = incomingContent as Record<string, unknown>;
-              const existingSchema = existingContentObj['application/problem+json'] || existingContentObj['application/json'];
-              const incomingSchema = incomingContentObj['application/problem+json'] || incomingContentObj['application/json'];
-              
-              if (existingSchema && incomingSchema && 
-                  typeof existingSchema === 'object' && typeof incomingSchema === 'object') {
-                const existingSchemaObj = existingSchema as Record<string, unknown>;
-                const incomingSchemaObj = incomingSchema as Record<string, unknown>;
-                if (existingSchemaObj.schema && incomingSchemaObj.schema &&
-                    typeof existingSchemaObj.schema === 'object' && typeof incomingSchemaObj.schema === 'object') {
-                  const existingSchemaRef = (existingSchemaObj.schema as Record<string, unknown>).$ref;
-                  const incomingSchemaRef = (incomingSchemaObj.schema as Record<string, unknown>).$ref;
-                  if (existingSchemaRef === incomingSchemaRef) {
-                    // Both reference same schema, keep existing
-                    continue;
-                  }
-                }
-              }
-              // Both have content structure, keep existing (prefer first definition)
+            if (isSchemaSubset(schema, sectionTarget[name])) {
+              // Incoming is subset, keep existing (more complete)
+              console.log(
+                `  Keeping existing schema "${name}" (incoming from ${context} was subset)`,
+              );
               continue;
             }
           }
-          
+
+          // Check if we should override (placeholder/filler logic)
           if (shouldOverrideComponent(section, sectionTarget[name], schema)) {
             sectionTarget[name] = schema;
             continue;
           }
-          
-          // For schemas section, if one is a placeholder, prefer the non-placeholder
-          if (section === 'schemas') {
-            const existingIsPlaceholder = isPlaceholderSchema(sectionTarget[name]);
-            const incomingIsPlaceholder = isPlaceholderSchema(schema);
-            if (existingIsPlaceholder && !incomingIsPlaceholder) {
+          // For schemas with same name but different structures, prefer based on domain ownership
+          if (section === 'schemas' && typeof name === 'string') {
+            const contextService = context.match(/services\/([^\/]+)\/openapi\.yaml/)?.[1];
+            
+            // Domain ownership rules - prefer schema from service that owns the domain
+            const domainOwnership: Record<string, string[]> = {
+              hr: ['Payroll', 'Employee', 'Leave', 'Attendance', 'Hr'],
+              fin: ['Payout', 'Settlement', 'Ledger', 'Fin'],
+              wlt: ['Payment', 'Wallet', 'Account', 'Hold', 'Transfer', 'Wlt'],
+              dsh: ['Order', 'Partner', 'Captain', 'Store', 'Dsh'],
+            };
+            
+            let shouldUseIncoming = false;
+            for (const [service, prefixes] of Object.entries(domainOwnership)) {
+              if (prefixes.some((prefix) => name.startsWith(prefix)) && contextService === service) {
+                console.log(
+                  `  Using schema "${name}" from ${context} (${service} owns ${name} domain)`,
+                );
+                shouldUseIncoming = true;
+                break;
+              }
+            }
+            
+            // Check service prefix match (e.g., HrPayrollRun -> hr)
+            if (!shouldUseIncoming) {
+              const schemaServiceMatch = name.match(/^(Hr|Fin|Wlt|Dsh|Arb|Knz|Esf|Snd|Mrf|Kwd|Amn|Partner|Assets)(.+)/i);
+              if (schemaServiceMatch) {
+                const servicePrefix = schemaServiceMatch[1].toLowerCase();
+                if (contextService === servicePrefix) {
+                  console.log(
+                    `  Using schema "${name}" from ${context} (matches service prefix)`,
+                  );
+                  shouldUseIncoming = true;
+                }
+              }
+            }
+            
+            if (shouldUseIncoming) {
               sectionTarget[name] = schema;
               continue;
             }
-            if (!existingIsPlaceholder && incomingIsPlaceholder) {
-              // Keep existing (non-placeholder)
-              continue;
-            }
           }
-          
-          // If we get here, it's a real conflict - log warning but keep first definition
-          console.warn(`⚠️  Component conflict for "${section}.${name}" in ${context} - keeping first definition`);
+
+          // If not equal and shouldn't override, log warning and use first definition
+          console.warn(
+            `⚠️  Component conflict for "${section}.${name}" in ${context}. ` +
+              'Schemas are different. Using first definition. Manual resolution may be needed.',
+          );
+          // Use the first definition (existing one) - don't throw error, just continue
           continue;
         }
+        // Schemas are equal, keep existing
       } else {
+        // For schemas section: keep placeholder schemas as they may be referenced in paths
+        // Placeholder schemas are valid OpenAPI and should be included
         sectionTarget[name] = schema;
       }
     }
   }
 }
 
-function mergePaths(target: Record<string, unknown>, source: Record<string, unknown> | undefined, context: string): void {
-  if (!source) {
+function deriveParameterKey(entry: unknown, context: string): string {
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+    throw new Error(`Invalid parameter definition in ${context}`);
+  }
+
+  const obj = entry as AnyRecord;
+
+  if (typeof obj.$ref === 'string') {
+    return `ref:${obj.$ref}`;
+  }
+
+  if (typeof obj.name === 'string' && typeof obj.in === 'string') {
+    return `${obj.in}:${obj.name}`;
+  }
+
+  throw new Error(`Invalid parameter definition in ${context}`);
+}
+
+function mergeNamedArray(
+  target: unknown[],
+  source: unknown[],
+  context: string,
+): unknown[] {
+  if (!Array.isArray(source) || source.length === 0) {
+    return Array.isArray(target) ? target : [];
+  }
+
+  const map = new Map<string, unknown>();
+
+  if (Array.isArray(target)) {
+    for (const item of target) {
+      const key = deriveParameterKey(item, context);
+      map.set(key, item);
+    }
+  }
+
+  const result = Array.isArray(target) ? [...target] : [];
+
+  for (const entry of source) {
+    const key = deriveParameterKey(entry, context);
+    if (map.has(key)) {
+      const existing = map.get(key);
+      if (!isDeepStrictEqual(existing, entry)) {
+        throw new Error(`Parameter conflict for "${key}" in ${context}`);
+      }
+    } else {
+      map.set(key, entry);
+      result.push(entry);
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Determine which service "owns" a path based on the path prefix
+ */
+function getPathOwnerService(path: string): string | null {
+  const match = path.match(/^\/api\/([^\/]+)/);
+  if (match) {
+    return match[1];
+  }
+  return null;
+}
+
+/**
+ * Check if a service context matches the path owner
+ */
+function serviceOwnsPath(context: string, path: string): boolean {
+  const ownerService = getPathOwnerService(path);
+  if (!ownerService) {
+    return false;
+  }
+  // Extract service name from context (e.g., "./services/fin/openapi.yaml" -> "fin")
+  const match = context.match(/services\/([^\/]+)\/openapi\.yaml/);
+  if (match) {
+    return match[1] === ownerService;
+  }
+  return false;
+}
+
+function mergePaths(target: AnyRecord, source: unknown, context: string): void {
+  if (!source || !isPlainObject(source)) {
     return;
   }
-  for (const [route, definition] of Object.entries(source)) {
+
+  const sourceObj = source as AnyRecord;
+
+  for (const [route, definition] of Object.entries(sourceObj)) {
     if (!target[route]) {
       target[route] = {};
     }
+
     const targetRoute = ensureObject(target[route], `${context}.paths.${route}`);
     const sourceRoute = ensureObject(definition, `${context}.paths.${route}`);
+
     for (const [key, value] of Object.entries(sourceRoute)) {
+      if (key === 'parameters') {
+        targetRoute.parameters = mergeNamedArray(
+          targetRoute.parameters as unknown[],
+          value as unknown[],
+          `${context}.paths.${route}`,
+        );
+        continue;
+      }
+
       if (targetRoute[key]) {
         if (!isDeepStrictEqual(targetRoute[key], value)) {
-          throw new Error(`Path conflict for "${route}" key "${key}" in ${context}`);
+          // Check if this service owns the path - if so, prefer it
+          if (serviceOwnsPath(context, route)) {
+            console.log(
+              `  Using path "${route}" ${key} from ${context} (service owns path)`,
+            );
+            targetRoute[key] = value;
+            continue;
+          }
+          // Check if existing was from a service that owns the path
+          // (We can't easily check this, so we'll throw an error for now)
+          // In practice, paths should be in the correct service
+          throw new Error(
+            `Path conflict for "${route}" key "${key}" in ${context}. ` +
+              `Path should be defined in the service that owns it (${getPathOwnerService(route) || 'unknown'}).`,
+          );
         }
       } else {
         targetRoute[key] = value;
@@ -353,142 +647,143 @@ function mergePaths(target: Record<string, unknown>, source: Record<string, unkn
   }
 }
 
-function removeEmptyComponentSections(components: Record<string, Record<string, unknown>>): void {
+function removeEmptyComponentSections(components: AnyRecord): void {
   for (const key of Object.keys(components)) {
-    if (components[key] && Object.keys(components[key]).length === 0) {
-      delete components[key];
+    if (components[key] && isPlainObject(components[key])) {
+      const section = components[key] as AnyRecord;
+      if (Object.keys(section).length === 0) {
+        delete components[key];
+      }
     }
   }
 }
 
-function sortTags(tags: Array<{ name: string; description?: string }>): Array<{ name: string; description?: string }> {
-  // Sort tags: service prefixes first (alphabetically), then others
-  const serviceTags: Array<{ name: string; description?: string }> = [];
-  const otherTags: Array<{ name: string; description?: string }> = [];
-  for (const tag of tags) {
-    const prefix = tag.name.split('-')[0]?.toUpperCase() ?? '';
-    if (SERVICE_TAG_PREFIXES.includes(prefix)) {
-      serviceTags.push(tag);
-    } else {
-      otherTags.push(tag);
-    }
+// ========================================
+// Service Discovery
+// ========================================
+
+function discoverServiceSpecs(): ServiceSpec[] {
+  const result: ServiceSpec[] = [];
+
+  if (!fs.existsSync(SERVICES_ROOT)) {
+    throw new Error(`Services directory not found: ${SERVICES_ROOT}`);
   }
-  serviceTags.sort((a, b) => a.name.localeCompare(b.name));
-  otherTags.sort((a, b) => a.name.localeCompare(b.name));
-  return [...serviceTags, ...otherTags];
+
+  const entries = fs.readdirSync(SERVICES_ROOT, { withFileTypes: true });
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const serviceName = entry.name;
+    const specPath = path.join(SERVICES_ROOT, serviceName, 'openapi.yaml');
+    if (!fs.existsSync(specPath)) {
+      continue;
+    }
+
+    const relFromMaster = `./services/${serviceName}/openapi.yaml`;
+    result.push({
+      service: serviceName,
+      absPath: specPath,
+      relPath: relFromMaster,
+    });
+  }
+
+  if (result.length === 0) {
+    throw new Error(`No service OpenAPI specs found under ${SERVICES_ROOT}`);
+  }
+
+  // Sort for consistent ordering
+  result.sort((a, b) => a.service.localeCompare(b.service));
+
+  return result;
 }
 
-async function buildMasterContract(): Promise<OpenAPIDocument> {
-  // Find all service OpenAPI files
-  const serviceFiles = await glob('*/openapi.yaml', { cwd: SERVICES_DIR });
-  if (serviceFiles.length === 0) {
-    throw new Error(`No OpenAPI files found in ${SERVICES_DIR}`);
-  }
-  const servicePaths = serviceFiles.map((f) => path.join(SERVICES_DIR, f)).sort();
-  console.log(`Found ${servicePaths.length} service OpenAPI files`);
+// ========================================
+// Main Build Function
+// ========================================
 
-  // Create base document
-  const aggregate: OpenAPIDocument = {
-    openapi: '3.0.3',
-    info: {
-      title: 'BThwani Platform APIs',
-      version: MASTER_VERSION,
-      description: 'Unified OpenAPI specification for all BThwani platform services.',
-      contact: {
-        name: 'BThwani Support',
-        email: 'support@bthwani.com',
-      },
-    },
-    servers: UNIFIED_SERVERS,
-    tags: [],
-    paths: {},
-    components: {
-      securitySchemes: UNIFIED_SECURITY_SCHEMES,
-    },
-    'x-built-from': serviceFiles.map((f) => `services/${f}`),
-  };
+function buildMasterOpenApi(): OpenAPIDoc {
+  const templateDoc = fs.existsSync(MASTER_TEMPLATE_PATH)
+    ? readYaml(MASTER_TEMPLATE_PATH)
+    : null;
 
-  // Merge all service documents
-  for (const servicePath of servicePaths) {
-    const relativePath = path.relative(path.dirname(MASTER_PATH), servicePath);
-    console.log(`Processing: ${relativePath}`);
-    const serviceDoc = readYaml(servicePath);
-    if (!serviceDoc || typeof serviceDoc !== 'object') {
-      throw new Error(`Invalid service contract: ${relativePath}`);
+  const aggregate = createBaseDocument(templateDoc);
+
+  const serviceSpecs = discoverServiceSpecs();
+  const builtFrom: string[] = [];
+
+  for (const spec of serviceSpecs) {
+    console.log(`Processing ${spec.service}...`);
+    const doc = readYaml(spec.absPath);
+
+    if (!isPlainObject(doc.paths)) {
+      throw new Error(`Service ${spec.service} has invalid or missing "paths" section`);
     }
-    // Merge tags
-    if (Array.isArray(serviceDoc.tags)) {
-      mergeTags(aggregate.tags as Array<{ name: string; description?: string }>, serviceDoc.tags, relativePath);
-    }
-    // Merge paths
-    if (serviceDoc.paths && typeof serviceDoc.paths === 'object') {
-      mergePaths(aggregate.paths as Record<string, unknown>, serviceDoc.paths as Record<string, unknown>, relativePath);
-    }
-    // Merge components
-    if (serviceDoc.components && typeof serviceDoc.components === 'object') {
-      mergeComponents(
-        aggregate.components as Record<string, Record<string, unknown>>,
-        serviceDoc.components as Record<string, Record<string, unknown>>,
-        relativePath,
-      );
-    }
+
+    mergeTags(aggregate.tags as AnyRecord[], doc.tags, spec.relPath);
+    mergePaths(aggregate.paths as AnyRecord, doc.paths, spec.relPath);
+    mergeComponents(aggregate.components as AnyRecord, doc.components, spec.relPath);
+
+    builtFrom.push(spec.relPath);
   }
 
-  // Sort and deduplicate tags
-  if (Array.isArray(aggregate.tags)) {
-    aggregate.tags = sortTags(aggregate.tags as Array<{ name: string; description?: string }>);
-  }
-
-  // Remove empty component sections
-  if (aggregate.components) {
-    removeEmptyComponentSections(aggregate.components as Record<string, Record<string, unknown>>);
-  }
-
-  // Add generation timestamp
+  aggregate['x-built-from'] = builtFrom;
   aggregate['x-generated-at'] = new Date().toISOString();
+
+  removeEmptyComponentSections(aggregate.components as AnyRecord);
 
   return aggregate;
 }
 
+// ========================================
+// Main Entry Point
+// ========================================
+
 function main(): void {
   try {
-    const existingContent = fs.existsSync(MASTER_PATH) ? fs.readFileSync(MASTER_PATH, 'utf8') : null;
-    const existingDoc = existingContent ? (parse(existingContent) as OpenAPIDocument) : null;
+    const existingContent = fs.existsSync(MASTER_OUTPUT_PATH)
+      ? fs.readFileSync(MASTER_OUTPUT_PATH, 'utf8')
+      : null;
+    const existingDoc = existingContent ? (parse(existingContent) as OpenAPIDoc) : null;
 
-    buildMasterContract()
-      .then((aggregate) => {
-        const output = stringify(aggregate, {
-          lineWidth: 0,
-          sortMapEntries: false,
-        });
+    const aggregate = buildMasterOpenApi();
 
-        if (CHECK_MODE) {
-          if (!existingContent || existingContent.trim() !== output.trim()) {
-            console.error('Master OpenAPI document is out of date. Run `pnpm run build:openapi`.');
-            process.exit(1);
-          }
-          console.log('Master OpenAPI document is up to date.');
-          return;
-        }
+    const output = stringify(aggregate, {
+      lineWidth: 0,
+      sortMapEntries: false,
+      defaultStringType: 'PLAIN',
+      blockQuote: false,
+      doubleQuotedAsJSON: false,
+    });
 
-        fs.writeFileSync(MASTER_PATH, output, 'utf8');
-        console.log(`✅ Master OpenAPI document rebuilt at ${MASTER_PATH}`);
-        console.log(`   Version: ${MASTER_VERSION}`);
-        console.log(`   Services merged: ${(aggregate['x-built-from'] as string[])?.length ?? 0}`);
-        console.log(`   Tags: ${Array.isArray(aggregate.tags) ? aggregate.tags.length : 0}`);
-        console.log(`   Paths: ${aggregate.paths && typeof aggregate.paths === 'object' ? Object.keys(aggregate.paths).length : 0}`);
-      })
-      .catch((error) => {
-        console.error(error instanceof Error ? error.message : String(error));
+    if (CHECK_MODE) {
+      if (!existingContent || existingContent.trim() !== output.trim()) {
+        console.error('Master OpenAPI document is out of date. Run `pnpm build:openapi`.');
         process.exit(1);
-      });
+      }
+      console.log('Master OpenAPI document is up to date.');
+      return;
+    }
+
+    // Ensure directory exists
+    const outputDir = path.dirname(MASTER_OUTPUT_PATH);
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+
+    fs.writeFileSync(MASTER_OUTPUT_PATH, output, 'utf8');
+    console.log(`✅ Master OpenAPI document rebuilt at ${MASTER_OUTPUT_PATH}`);
+    console.log(`   Title: ${MASTER_TITLE}`);
+    console.log(`   Version: ${MASTER_VERSION}`);
+    console.log(`   Services merged: ${aggregate['x-built-from']?.length || 0}`);
   } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
+    const err = error as Error;
+    console.error('❌ Error building Master OpenAPI:', err.message);
+    if (err.stack) {
+      console.error(err.stack);
+    }
     process.exit(1);
   }
 }
 
-if (require.main === module) {
-  main();
-}
+main();
 

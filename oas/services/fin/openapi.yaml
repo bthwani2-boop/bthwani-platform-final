@@ -28,7 +28,7 @@ tags:
   - name: SYSTEM
     description: System endpoints (health)
 paths:
-  /api/fin/ledger/accounts:
+  /fin/ledger/accounts:
     post:
       operationId: fin_create_ledger_account
       summary: Create ledger account
@@ -99,7 +99,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(RBAC,Problem,Pagination)
       x-rbac-role: admin
-  /api/fin/ledger/accounts/tree:
+  /fin/ledger/accounts/tree:
     get:
       operationId: fin_get_chart_of_accounts_tree
       summary: Get chart of accounts tree
@@ -125,7 +125,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(RBAC,Problem)
       x-rbac-role: admin
-  /api/fin/ledger/accounts/{id}:
+  /fin/ledger/accounts/{id}:
     get:
       operationId: fin_get_ledger_account
       summary: Get ledger account by ID
@@ -163,7 +163,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(RBAC,Problem)
       x-rbac-role: admin
-  /api/fin/journal:
+  /fin/journal:
     post:
       operationId: fin_create_journal_entry
       summary: Create journal entry
@@ -195,7 +195,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(Idempotency,RBAC,Problem)
       x-rbac-role: admin
-  /api/fin/journal/{id}:
+  /fin/journal/{id}:
     get:
       operationId: fin_get_journal_entry
       summary: Get journal entry by ID
@@ -264,7 +264,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(Idempotency,RBAC,Problem)
       x-rbac-role: admin
-  /api/fin/journal/{id}/reverse:
+  /fin/journal/{id}/reverse:
     post:
       operationId: fin_reverse_journal_entry
       summary: Reverse journal entry
@@ -296,7 +296,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(Idempotency,RBAC,Problem)
       x-rbac-role: admin
-  /api/fin/parties:
+  /fin/parties:
     post:
       operationId: fin_create_party
       summary: Create party
@@ -367,7 +367,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(RBAC,Problem,Pagination)
       x-rbac-role: admin
-  /api/fin/parties/{id}:
+  /fin/parties/{id}:
     get:
       operationId: fin_get_party
       summary: Get party by ID
@@ -405,7 +405,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(RBAC,Problem)
       x-rbac-role: admin
-  /api/fin/export/payroll:
+  /fin/export/payroll:
     post:
       operationId: fin_export_payroll
       summary: Export payroll data
@@ -440,7 +440,7 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(Idempotency,RBAC,PrivacyExport,Problem)
       x-rbac-role: admin
-  /api/fin/export/settlement:
+  /fin/export/settlement:
     post:
       operationId: fin_export_settlement
       summary: Export settlement data
