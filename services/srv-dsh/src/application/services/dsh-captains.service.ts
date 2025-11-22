@@ -5,7 +5,11 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { OrderRepository } from '../../infrastructure/repositories/order.repository';
-import { OrderEntity, OrderStatus, PaymentMethod } from '../../infrastructure/entities/order.entity';
+import {
+  OrderEntity,
+  OrderStatus,
+  PaymentMethod,
+} from '../../infrastructure/entities/order.entity';
 import { LoggerService } from '@core/services/logger.service';
 import { WltService } from '../../../../../src/shared/services/wlt.service';
 import { DSH_CONFIG } from '../../config/dsh.config';
@@ -73,7 +77,12 @@ export class DshCaptainsService {
     return order;
   }
 
-  async acceptOrder(captainId: string, orderId: string): Promise<OrderEntity> {
+  async acceptOrder(
+    captainId: string,
+    orderId: string,
+    idempotencyKey?: string,
+    body?: { estimated_arrival?: string },
+  ): Promise<OrderEntity> {
     const order = await this.orderRepository.findOne(orderId);
     if (!order) {
       throw new NotFoundException(`Order ${orderId} not found`);
@@ -95,11 +104,18 @@ export class DshCaptainsService {
       captainId,
       orderId,
       previousStatus: OrderStatus.ASSIGNED,
+      idempotencyKey,
+      body,
     });
     return order;
   }
 
-  async pickupOrder(captainId: string, orderId: string): Promise<OrderEntity> {
+  async pickupOrder(
+    captainId: string,
+    orderId: string,
+    idempotencyKey?: string,
+    body?: { items_verified?: boolean },
+  ): Promise<OrderEntity> {
     const order = await this.getOrder(captainId, orderId);
 
     if (order.status !== OrderStatus.ASSIGNED && order.status !== OrderStatus.READY) {
@@ -109,14 +125,21 @@ export class DshCaptainsService {
     order.status = OrderStatus.PICKED_UP;
     await this.orderRepository.create(order);
 
-    this.logger.log('Order picked up', { captainId, orderId, previousStatus: order.status });
+    this.logger.log('Order picked up', {
+      captainId,
+      orderId,
+      previousStatus: order.status,
+      idempotencyKey,
+      body,
+    });
     return order;
   }
 
   async deliverOrder(
     captainId: string,
     orderId: string,
-    deliveryProof: { signature?: string; photo?: string },
+    deliveryProof: { signature?: string; photo?: string; pod_code?: string },
+    idempotencyKey?: string,
   ): Promise<OrderEntity> {
     const order = await this.getOrder(captainId, orderId);
 
@@ -128,7 +151,7 @@ export class DshCaptainsService {
     order.delivered_at = new Date();
     await this.orderRepository.create(order);
 
-    this.logger.log('Order delivered', { captainId, orderId, deliveryProof });
+    this.logger.log('Order delivered', { captainId, orderId, deliveryProof, idempotencyKey });
     return order;
   }
 
@@ -196,5 +219,87 @@ export class DshCaptainsService {
     });
 
     return { order, transferId: transfer.transferId };
+  }
+
+  async setAvailability(captainId: string, available: boolean): Promise<{ available: boolean }> {
+    // TODO: Implement captain availability update
+    this.logger.log('Captain availability updated', { captainId, available });
+    return { available };
+  }
+
+  async getEarnings(captainId: string): Promise<{ total?: number; period?: string }> {
+    // TODO: Implement earnings calculation
+    this.logger.log('Captain earnings requested', { captainId });
+    return { total: 0, period: 'monthly' };
+  }
+
+  async updateLocation(
+    captainId: string,
+    lat: number,
+    lng: number,
+    idempotencyKey?: string,
+  ): Promise<{ lat: number; lng: number }> {
+    // TODO: Implement location update
+    this.logger.log('Captain location updated', { captainId, lat, lng, idempotencyKey });
+    return { lat, lng };
+  }
+
+  async arrivedCustomer(
+    captainId: string,
+    orderId: string,
+    idempotencyKey?: string,
+    body?: { lat?: number; lng?: number },
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(captainId, orderId);
+    // TODO: Update order with arrival info
+    this.logger.log('Captain arrived at customer', { captainId, orderId, body, idempotencyKey });
+    return order;
+  }
+
+  async arrivedStore(
+    captainId: string,
+    orderId: string,
+    idempotencyKey?: string,
+    body?: { lat?: number; lng?: number },
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(captainId, orderId);
+    // TODO: Update order with store arrival info
+    this.logger.log('Captain arrived at store', { captainId, orderId, body, idempotencyKey });
+    return order;
+  }
+
+  async rejectOrder(
+    captainId: string,
+    orderId: string,
+    reason: string,
+    idempotencyKey?: string,
+  ): Promise<OrderEntity> {
+    const order = await this.orderRepository.findOne(orderId);
+    if (!order) {
+      throw new NotFoundException(`Order ${orderId} not found`);
+    }
+    // TODO: Implement reject logic
+    this.logger.log('Order rejected by captain', { captainId, orderId, reason, idempotencyKey });
+    return order;
+  }
+
+  async getTimeline(captainId: string, orderId: string): Promise<unknown> {
+    const order = await this.getOrder(captainId, orderId);
+    // TODO: Return timeline events
+    return {
+      order_id: orderId,
+      events: [],
+    };
+  }
+
+  async acceptThwaniRequest(
+    captainId: string,
+    requestId: string,
+    idempotencyKey: string,
+    body?: unknown,
+  ): Promise<unknown> {
+    // TODO: Accept thwani request
+    this.logger.log('Thwani request accepted', { captainId, requestId, idempotencyKey, body });
+    return { acknowledged: true };
   }
 }

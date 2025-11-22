@@ -26,8 +26,12 @@ export class WltSettlementsController {
   constructor(private readonly settlementService: SettlementService) {}
 
   @Get()
-  @ApiOperation({ summary: 'List settlement batches (cursor pagination)' })
-  @ApiResponse({ status: 200, description: 'Batches retrieved successfully' })
+  @ApiOperation({
+    operationId: 'wlt_settlements_list',
+    summary: 'قائمة دفعات التسوية.',
+    description: 'Lists settlement batches with cursor pagination.',
+  })
+  @ApiResponse({ status: 200, description: 'تم استرجاع الدفعات بنجاح.' })
   async listBatches(
     @CurrentUser() user: JwtPayload,
     @Query('status') status?: BatchStatus,
@@ -59,8 +63,12 @@ export class WltSettlementsController {
   @Post()
   @UseGuards(StepUpGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Create settlement batch per criteria' })
-  @ApiResponse({ status: 201, description: 'Batch created successfully' })
+  @ApiOperation({
+    operationId: 'wlt_settlements_create',
+    summary: 'إنشاء دفعة تسوية جديدة.',
+    description: 'Creates a new settlement batch per criteria with Step-Up authentication required.',
+  })
+  @ApiResponse({ status: 201, description: 'تم إنشاء الدفعة بنجاح.' })
   @HttpCode(HttpStatus.CREATED)
   async createBatch(
     @Body()
@@ -109,8 +117,12 @@ export class WltSettlementsController {
   @Post(':batch_id/approve')
   @UseGuards(StepUpGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Approve settlement batch (dual-sign)' })
-  @ApiResponse({ status: 200, description: 'Batch approved successfully' })
+  @ApiOperation({
+    operationId: 'wlt_settlements_approve',
+    summary: 'الموافقة على دفعة تسوية (dual-sign).',
+    description: 'Approves a settlement batch with dual-sign requirement. Step-Up authentication required.',
+  })
+  @ApiResponse({ status: 200, description: 'تمت الموافقة بنجاح.' })
   async approveBatch(
     @Param('batch_id') batchId: string,
     @Body() dto: { is_first_approval: boolean },

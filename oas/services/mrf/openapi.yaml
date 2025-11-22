@@ -34,7 +34,7 @@ tags:
   - name: DASH-SUPPORT
     description: Support console endpoints
 paths:
-  /mrf/health:
+  /api/mrf/health:
     get:
       operationId: mrf_health
       summary: Service health probe
@@ -55,7 +55,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Problem'
       security: []
-  /mrf/reports:
+  /api/mrf/reports:
     post:
       operationId: mrf_report_create
       summary: Create lost/found report
@@ -129,7 +129,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/reports/{id}:
+  /api/mrf/reports/{id}:
     get:
       operationId: mrf_report_get
       summary: Get report details
@@ -164,7 +164,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/reports/{id}/matches:
+  /api/mrf/reports/{id}/matches:
     get:
       operationId: mrf_report_matches_list
       summary: Get matches for report
@@ -197,7 +197,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/matches/{id}/respond:
+  /api/mrf/matches/{id}/respond:
     post:
       operationId: mrf_match_respond
       summary: Respond to match
@@ -237,7 +237,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/matches/{id}/claims:
+  /api/mrf/matches/{id}/claims:
     post:
       operationId: mrf_claim_create
       summary: Create claim
@@ -277,7 +277,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/matches/{id}/messages:
+  /api/mrf/matches/{id}/messages:
     post:
       operationId: mrf_message_create
       summary: Send chat message
@@ -351,7 +351,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/reports:
+  /api/mrf/admin/reports:
     get:
       operationId: mrf_admin_reports_list
       summary: Admin list all reports
@@ -392,7 +392,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/reports/{id}:
+  /api/mrf/admin/reports/{id}:
     get:
       operationId: mrf_admin_report_get
       summary: Admin get report details
@@ -425,7 +425,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/reports/{id}/status:
+  /api/mrf/admin/reports/{id}/status:
     post:
       operationId: mrf_admin_report_status_update
       summary: Update report status
@@ -471,7 +471,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/claims:
+  /api/mrf/admin/claims:
     get:
       operationId: mrf_admin_claims_list
       summary: Admin list all claims
@@ -509,7 +509,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/claims/{id}:
+  /api/mrf/admin/claims/{id}:
     get:
       operationId: mrf_admin_claim_get
       summary: Admin get claim details
@@ -542,7 +542,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/claims/{id}/approve:
+  /api/mrf/admin/claims/{id}/approve:
     post:
       operationId: mrf_admin_claim_approve
       summary: Approve claim
@@ -576,7 +576,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/admin/claims/{id}/reject:
+  /api/mrf/admin/claims/{id}/reject:
     post:
       operationId: mrf_admin_claim_reject
       summary: Reject claim
@@ -622,7 +622,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/support/reports:
+  /api/mrf/support/reports:
     get:
       operationId: mrf_support_reports_list
       summary: Support list reports
@@ -663,7 +663,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/support/reports/{id}:
+  /api/mrf/support/reports/{id}:
     get:
       operationId: mrf_support_report_get
       summary: Support get report details
@@ -696,7 +696,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/support/matches/{id}:
+  /api/mrf/support/matches/{id}:
     get:
       operationId: mrf_support_match_get
       summary: Support get match details
@@ -729,7 +729,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
-  /mrf/support/claims/{id}:
+  /api/mrf/support/claims/{id}:
     get:
       operationId: mrf_support_claim_get
       summary: Support get claim details

@@ -223,4 +223,235 @@ export class DshPartnersService {
     this.logger.log('Order handed off to platform', { partnerId, orderId, idempotencyKey });
     return order;
   }
+
+  async closePickup(
+    partnerId: string,
+    orderId: string,
+    code: string,
+    idempotencyKey?: string,
+  ): Promise<OrderEntity> {
+    const order = await this.getOrder(partnerId, orderId);
+    // TODO: Verify pickup code and close
+    this.logger.log('Pickup close requested', { partnerId, orderId, code, idempotencyKey });
+    return order;
+  }
+
+  async issueReceipt(
+    partnerId: string,
+    orderId: string,
+    idempotencyKey: string,
+    body?: unknown,
+  ): Promise<unknown> {
+    const order = await this.getOrder(partnerId, orderId);
+    // TODO: Generate and issue receipt
+    this.logger.log('Receipt issue requested', { partnerId, orderId, idempotencyKey, body });
+    return {
+      order_id: orderId,
+      receipt_data: {},
+    };
+  }
+
+  async getTimeline(partnerId: string, orderId: string): Promise<unknown> {
+    const order = await this.getOrder(partnerId, orderId);
+    // TODO: Return timeline events
+    return {
+      order_id: orderId,
+      events: [],
+    };
+  }
+
+  async startIntake(userId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Create provisional partner record
+    this.logger.log('Partner intake started', { userId, body, idempotencyKey });
+    return { partner_id: 'temp', status: 'pending' };
+  }
+
+  async adjustInventory(
+    partnerId: string,
+    body: unknown,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Adjust inventory
+    this.logger.log('Inventory adjusted', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async getMyPolicies(partnerId: string): Promise<unknown> {
+    // TODO: Get partner policies
+    return { policies: {} };
+  }
+
+  async updateMyPolicies(
+    partnerId: string,
+    body: unknown,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Update policies
+    this.logger.log('Policies updated', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async listMySlots(partnerId: string): Promise<unknown> {
+    // TODO: List slots
+    return { slots: [] };
+  }
+
+  async upsertSlot(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Upsert slot
+    this.logger.log('Slot upserted', { partnerId, body, idempotencyKey });
+    return { slot_id: 'temp' };
+  }
+
+  async deleteSlot(partnerId: string, slotId: string, idempotencyKey: string): Promise<unknown> {
+    // TODO: Delete slot
+    this.logger.log('Slot deleted', { partnerId, slotId, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async getMyZones(partnerId: string): Promise<unknown> {
+    // TODO: Get zones
+    return { zones: [] };
+  }
+
+  async updateMyZones(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Update zones
+    this.logger.log('Zones updated', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async listPending(filters: { cursor?: string; limit?: number }): Promise<unknown> {
+    // TODO: List pending intakes
+    return { items: [], next_cursor: null };
+  }
+
+  async getPartner(partnerId: string): Promise<unknown> {
+    // TODO: Get partner details
+    return { partner_id: partnerId, status: 'active' };
+  }
+
+  async approvePartner(
+    partnerId: string,
+    idempotencyKey: string,
+    body?: unknown,
+  ): Promise<unknown> {
+    // TODO: Approve partner
+    this.logger.log('Partner approved', { partnerId, idempotencyKey, body });
+    return { acknowledged: true };
+  }
+
+  async setBank(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Set bank details
+    this.logger.log('Bank details set', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async uploadDocument(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Upload document
+    this.logger.log('Document uploaded', { partnerId, body, idempotencyKey });
+    return { document_id: 'temp' };
+  }
+
+  async submitIdentity(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Submit identity
+    this.logger.log('Identity submitted', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async dispatchNotification(
+    partnerId: string,
+    body: unknown,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Dispatch notification
+    this.logger.log('Notification dispatched', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async getPolicies(partnerId: string): Promise<unknown> {
+    // TODO: Get policies
+    return { policies: {} };
+  }
+
+  async rejectPartner(partnerId: string, reason: string, idempotencyKey: string): Promise<unknown> {
+    // TODO: Reject partner
+    this.logger.log('Partner rejected', { partnerId, reason, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async submitForReview(
+    partnerId: string,
+    body: unknown,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Submit for review
+    this.logger.log('Submitted for review', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async inviteManager(partnerId: string, body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Invite manager
+    this.logger.log('Manager invited', { partnerId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async getZones(partnerId: string): Promise<unknown> {
+    // TODO: Get zones
+    return { zones: [] };
+  }
+
+  async handleInboundMessages(
+    body: unknown,
+    idempotencyKey: string,
+    signature?: string,
+  ): Promise<unknown> {
+    // TODO: Handle inbound messages
+    this.logger.log('Inbound messages received', { body, idempotencyKey, signature });
+    return { acknowledged: true };
+  }
+
+  async handleInboundStatus(
+    body: unknown,
+    idempotencyKey: string,
+    signature?: string,
+  ): Promise<unknown> {
+    // TODO: Handle inbound status
+    this.logger.log('Inbound status received', { body, idempotencyKey, signature });
+    return { acknowledged: true };
+  }
+
+  async listEmployees(filters: { cursor?: string; limit?: number }): Promise<unknown> {
+    // TODO: List employees
+    return { items: [], next_cursor: null };
+  }
+
+  async createEmployee(body: unknown, idempotencyKey: string): Promise<unknown> {
+    // TODO: Create employee
+    this.logger.log('Employee created', { body, idempotencyKey });
+    return { employee_id: 'temp' };
+  }
+
+  async getEmployee(employeeId: string): Promise<unknown> {
+    // TODO: Get employee
+    return { employee_id: employeeId, status: 'active' };
+  }
+
+  async updateEmployee(
+    employeeId: string,
+    body: unknown,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Update employee
+    this.logger.log('Employee updated', { employeeId, body, idempotencyKey });
+    return { acknowledged: true };
+  }
+
+  async deactivateEmployee(
+    employeeId: string,
+    reason: string | undefined,
+    idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Deactivate employee
+    this.logger.log('Employee deactivated', { employeeId, reason, idempotencyKey });
+    return { acknowledged: true };
+  }
 }

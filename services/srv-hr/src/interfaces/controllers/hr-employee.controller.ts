@@ -1,14 +1,18 @@
-import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Post, Get, Body, Param, Query, HttpCode, HttpStatus, NotFoundException, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
-import { EmployeeRepository } from '../../infrastructure/repositories/employee.repository';
 import { CreateEmployeeDto } from '../dto/create-employee.dto';
 import { EmployeeEntity } from '../../infrastructure/entities/employee.entity';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
+import { CursorPaginationDto } from '../dto/common/pagination.dto';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { RbacGuard, Roles } from '@core/guards/rbac.guard';
 
-@ApiTags('HR Employee')
-@Controller('hr/employees')
+@ApiTags('DASH-HR')
+@Controller('api/hr/employees')
 @ApiBearerAuth()
+@UseGuards(JwtAuthGuard, RbacGuard)
 export class HrEmployeeController {
   constructor(
     @InjectRepository(EmployeeEntity)
@@ -19,9 +23,12 @@ export class HrEmployeeController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Create employee' })
-  @ApiResponse({ status: 201, description: 'Employee created' })
-  async createEmployee(@Body() dto: CreateEmployeeDto) {
+  @UseGuards(IdempotencyGuard)
+  @Roles('admin')
+  @ApiOperation({ summary: 'Create employee', operationId: 'hr_create_employee' })
+  @ApiResponse({ status: 201, description: 'Employee created successfully', type: EmployeeEntity })
+  @ApiResponse({ status: 400, description: 'Error response' })
+  async createEmployee(@Body() dto: CreateEmployeeDto): Promise<EmployeeEntity> {
     const employee = new EmployeeEntity();
     employee.emp_code = dto.emp_code;
     employee.full_name = dto.full_name;
@@ -39,19 +46,37 @@ export class HrEmployeeController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'List employees' })
-  @ApiResponse({ status: 200, description: 'Employees list' })
-  async listEmployees() {
-    return this.employeeRepo.find({});
+  @Roles('admin')
+  @ApiOperation({ summary: 'List employees', operationId: 'hr_list_employees' })
+  @ApiResponse({ status: 200, description: 'Employees list', type: [EmployeeEntity] })
+  @ApiResponse({ status: 400, description: 'Error response' })
+  async listEmployees(@Query() query: CursorPaginationDto): Promise<EmployeeEntity[]> {
+    const limit = query.limit || 20;
+    const cursor = query.cursor;
+
+    const where: Record<string, unknown> = {};
+    if (cursor) {
+      where.id = { $gt: cursor };
+    }
+
+    const employees = await this.employeeRepo.find(where, {
+      limit,
+      orderBy: { id: 'ASC' },
+    });
+
+    return employees;
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Get employee by ID' })
-  @ApiResponse({ status: 200, description: 'Employee found' })
-  async getEmployee(@Param('id') id: string) {
+  @Roles('admin')
+  @ApiOperation({ summary: 'Get employee by ID', operationId: 'hr_get_employee' })
+  @ApiResponse({ status: 200, description: 'Employee found', type: EmployeeEntity })
+  @ApiResponse({ status: 404, description: 'Employee not found' })
+  @ApiResponse({ status: 400, description: 'Error response' })
+  async getEmployee(@Param('id') id: string): Promise<EmployeeEntity> {
     const employee = await this.employeeRepo.findOne({ id });
     if (!employee) {
-      throw new Error('Employee not found');
+      throw new NotFoundException('Employee not found');
     }
     return employee;
   }

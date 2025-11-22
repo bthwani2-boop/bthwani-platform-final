@@ -33,7 +33,8 @@ services/srv-amn/src/
 
 - **TripEntity**: Trip information
 - **QuoteEntity**: Trip quotes
-- **AmnOfferEntity**: Captain offers
+- **AmnOfferEntity**: Captain and passenger offers (supports counter offers)
+- **NegotiationSessionEntity**: Fare negotiation sessions
 - **CaptainAvailabilityEntity**: Captain availability
 - **PricingProfileEntity**: Pricing profiles
 - **SosEventEntity**: SOS events
@@ -42,11 +43,12 @@ services/srv-amn/src/
 ### Services
 
 - **PassengerCommandService**: Passenger-initiated commands
-- **CaptainCommandService**: Captain-initiated commands
+- **CaptainCommandService**: Captain-initiated commands (accept/reject/counter offers)
 - **PricingEngineService**: Calculate trip pricing (Haversine distance)
 - **TripMatchingService**: Match trips with available captains
 - **TripLifecycleManagerService**: Manage trip lifecycle
 - **SosHandlerService**: Handle SOS events
+- **NegotiationService**: Manage fare negotiations between passengers and captains
 
 ### Adapters
 
@@ -59,14 +61,17 @@ services/srv-amn/src/
 
 - **AmnPassengerController**: Passenger API (`/api/amn`)
 - **AmnCaptainController**: Captain API (`/api/amn/captain`)
+- **AmnDriverController**: Driver API (`/api/amn/driver`)
 
 ## Features
 
 - Trip quotes with pricing
 - Trip creation and matching
-- Captain offer management
+- Captain offer management with counter offers
 - Trip status tracking
 - SOS event handling
+- Fare negotiation (2 rounds max, 90s timeout, 80-120% range)
+- Places autocomplete (integration pending - currently returns empty results)
 - Idempotency on all operations
 
 ## Bridge Module

@@ -7,30 +7,29 @@ export class CreateEmployeeDto {
   @IsString()
   emp_code!: string;
 
-  @ApiProperty({ description: 'Full name' })
+  @ApiProperty({ description: 'Full name (English)' })
   @IsString()
   full_name!: string;
 
-  @ApiProperty({ description: 'Full name in Arabic', required: false })
+  @ApiProperty({ description: 'Full name (Arabic)', required: false })
   @IsOptional()
   @IsString()
   full_name_ar?: string;
 
-  @ApiProperty({ description: 'Role' })
+  @ApiProperty({ description: 'Employee role' })
   @IsString()
   role!: string;
 
-  @ApiProperty({ description: 'Department', required: false })
-  @IsOptional()
+  @ApiProperty({ description: 'Department' })
   @IsString()
-  department?: string;
+  department!: string;
 
-  @ApiProperty({ description: 'Status', enum: EmployeeStatus, required: false, default: 'active' })
+  @ApiProperty({ description: 'Status', enum: EmployeeStatus, enumName: 'EmployeeStatus', required: false, default: 'active' })
   @IsOptional()
   @IsEnum(EmployeeStatus)
   status?: EmployeeStatus;
 
-  @ApiProperty({ description: 'Party ID (for financial integration)', required: false })
+  @ApiProperty({ description: 'Financial party ID', required: false })
   @IsOptional()
   @IsString()
   party_id?: string;

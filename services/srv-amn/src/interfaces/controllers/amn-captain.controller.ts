@@ -59,9 +59,13 @@ export class AmnCaptainController {
   async acceptOffer(
     @Param() params: IdParamDto,
     @Body() respondDto: CaptainRespondOfferDto,
+    @Headers('idempotency-key') idempotencyKey: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<unknown> {
-    return this.captainCommandService.acceptOffer(user.sub, params.id, respondDto);
+    return this.captainCommandService.acceptOffer(user.sub, params.id, {
+      ...respondDto,
+      idempotency_key: idempotencyKey,
+    });
   }
 
   @Get('trips')
@@ -111,13 +115,9 @@ export class AmnCaptainController {
     return this.negotiationService.respondToNegotiation(params.id, user.sub, respondDto.response);
   }
 
-  @Get('negotiations/:id')
-  async getNegotiation(
-    @CurrentUser() user: JwtPayload,
-    @Param() params: IdParamDto,
-  ): Promise<unknown> {
-    return this.negotiationService.getSession(params.id);
-  }
+  // Note: GET /api/amn/negotiations/{id} is a shared endpoint (tags: Passenger, Captain)
+  // It's implemented in AmnPassengerController and can be used by both passenger and captain
+  // No need for a separate captain-specific endpoint here
 
   @Get('negotiations')
   @UseGuards(JwtAuthGuard)

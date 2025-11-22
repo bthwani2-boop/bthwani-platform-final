@@ -31,7 +31,7 @@ function createServiceConfig(serviceCode) {
   const serviceName = serviceCode.toUpperCase();
   
   return {
-    input: './oas/master/Master_OpenAPI.yaml',
+    input: './oas/Master_OpenAPI.yaml',
     output: {
       target: `./libs/shared/api-clients/src/${serviceCode}.client.ts`,
       client: 'axios',

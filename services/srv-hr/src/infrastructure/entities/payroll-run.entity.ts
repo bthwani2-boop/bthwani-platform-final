@@ -1,6 +1,7 @@
-import { Entity, PrimaryKey, Property, Index, Enum } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property, Index, Enum, OneToMany } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 import { PayrollRunStatus } from '../../domain';
+import { PayrollItemEntity } from './payroll-item.entity';
 
 @Entity({ tableName: 'hr_payroll_runs' })
 @Index({ properties: ['cycle'], unique: true })
@@ -35,6 +36,9 @@ export class PayrollRunEntity {
 
   @Property({ type: 'timestamp', nullable: true })
   locked_at?: Date;
+
+  @OneToMany(() => PayrollItemEntity, (item) => item.payroll_run)
+  items = new Array<PayrollItemEntity>();
 
   @Property({ type: 'timestamp', default: 'now()' })
   created_at: Date = new Date();

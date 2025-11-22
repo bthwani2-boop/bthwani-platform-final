@@ -23,6 +23,9 @@ export class OfferService {
       ...(query.region_code !== undefined && { region_code: query.region_code }),
       status: query.status || OfferStatus.ACTIVE,
       ...(query.q !== undefined && { q: query.q }),
+      ...(query.min_price !== undefined && { min_price: query.min_price }),
+      ...(query.max_price !== undefined && { max_price: query.max_price }),
+      ...(query.sort !== undefined && { sort: query.sort }),
       ...(query.cursor !== undefined && { cursor: query.cursor }),
       limit: query.limit ? query.limit + 1 : 21,
     });

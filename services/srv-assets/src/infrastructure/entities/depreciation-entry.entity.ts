@@ -1,5 +1,6 @@
 import { Entity, PrimaryKey, Property, Index, ManyToOne, Unique } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
+import { Exclude } from 'class-transformer';
 import { AssetEntity } from './asset.entity';
 
 @Entity({ tableName: 'assets_depreciation_entries' })
@@ -10,6 +11,7 @@ export class DepreciationEntryEntity {
   id: string = randomUUID();
 
   @ManyToOne(() => AssetEntity)
+  @Exclude()
   asset!: AssetEntity;
 
   @Property({ type: 'uuid' })
@@ -25,5 +27,6 @@ export class DepreciationEntryEntity {
   journal_entry_id?: string;
 
   @Property({ type: 'timestamp', default: 'now()' })
+  @Exclude()
   created_at: Date = new Date();
 }

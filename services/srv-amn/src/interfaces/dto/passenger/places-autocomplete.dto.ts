@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsOptional, IsNumber, Min, Max } from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class PlacesAutocompleteDto {
@@ -7,17 +7,8 @@ export class PlacesAutocompleteDto {
   @IsNotEmpty()
   query!: string;
 
-  @ApiProperty({ description: 'Latitude for location bias', required: false, example: 15.3694 })
+  @ApiProperty({ description: 'City code for filtering', required: false, example: 'SANA' })
   @IsOptional()
-  @IsNumber()
-  @Min(-90)
-  @Max(90)
-  lat?: number;
-
-  @ApiProperty({ description: 'Longitude for location bias', required: false, example: 44.191 })
-  @IsOptional()
-  @IsNumber()
-  @Min(-180)
-  @Max(180)
-  lng?: number;
+  @IsString()
+  city_code?: string;
 }

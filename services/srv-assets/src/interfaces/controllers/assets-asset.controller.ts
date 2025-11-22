@@ -1,14 +1,30 @@
-import { Controller, Post, Get, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Body,
+  Param,
+  Query,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
 import { AssetRepository } from '../../infrastructure/repositories/asset.repository';
 import { CreateAssetDto } from '../dto/create-asset.dto';
 import { AssetEntity } from '../../infrastructure/entities/asset.entity';
 import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
+import { CursorPaginationDto } from '../dto/common/pagination.dto';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { RbacGuard, Roles } from '@core/guards/rbac.guard';
 
-@ApiTags('Assets')
-@Controller('assets')
+@ApiTags('DASH-FIN')
+@Controller('assets/assets')
 @ApiBearerAuth()
+@UseGuards(JwtAuthGuard, RbacGuard)
 export class AssetsAssetController {
   constructor(
     @InjectRepository(AssetEntity)
@@ -19,9 +35,12 @@ export class AssetsAssetController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Create asset' })
-  @ApiResponse({ status: 201, description: 'Asset created' })
-  async createAsset(@Body() dto: CreateAssetDto) {
+  @UseGuards(IdempotencyGuard)
+  @Roles('admin')
+  @ApiOperation({ summary: 'Create asset', operationId: 'assets_create_asset' })
+  @ApiResponse({ status: 201, description: 'Asset created successfully', type: AssetEntity })
+  @ApiResponse({ status: 400, description: 'Error response' })
+  async createAsset(@Body() dto: CreateAssetDto): Promise<AssetEntity> {
     const asset = new AssetEntity();
     asset.asset_code = dto.asset_code;
     asset.name = dto.name;
@@ -47,19 +66,41 @@ export class AssetsAssetController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'List assets' })
-  @ApiResponse({ status: 200, description: 'Assets list' })
-  async listAssets() {
-    return this.assetRepo.find({});
+  @Roles('admin')
+  @ApiOperation({ summary: 'List assets', operationId: 'assets_list_assets' })
+  @ApiResponse({ status: 200, description: 'Assets list', type: [AssetEntity] })
+  @ApiResponse({ status: 400, description: 'Error response' })
+  async listAssets(@Query() query: CursorPaginationDto): Promise<AssetEntity[]> {
+    const limit = query.limit || 20;
+    const cursor = query.cursor;
+
+    const where: Record<string, unknown> = {};
+    if (cursor) {
+      where.id = { $gt: cursor };
+    }
+
+    return this.assetRepo.find(where, {
+      limit,
+      orderBy: { id: 'ASC' },
+    });
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Get asset by ID' })
-  @ApiResponse({ status: 200, description: 'Asset found' })
-  async getAsset(@Param('id') id: string) {
+  @Roles('admin')
+  @ApiOperation({ summary: 'Get asset by ID', operationId: 'assets_get_asset' })
+  @ApiResponse({ status: 200, description: 'Asset found', type: AssetEntity })
+  @ApiResponse({ status: 404, description: 'Asset not found' })
+  @ApiResponse({ status: 400, description: 'Error response' })
+  async getAsset(@Param('id') id: string): Promise<AssetEntity> {
     const asset = await this.assetRepo.findOne({ id });
     if (!asset) {
-      throw new Error('Asset not found');
+      throw new NotFoundException({
+        type: 'https://errors.bthwani.com/assets/asset_not_found',
+        title: 'Asset Not Found',
+        status: 404,
+        code: 'ASSETS-404-ASSET-NOT-FOUND',
+        detail: `Asset with id ${id} not found`,
+      });
     }
     return asset;
   }

@@ -4,9 +4,8 @@
 
 export enum EmployeeStatus {
   ACTIVE = 'active',
-  ON_LEAVE = 'on_leave',
+  INACTIVE = 'inactive',
   TERMINATED = 'terminated',
-  SUSPENDED = 'suspended',
 }
 
 export enum EmploymentType {
@@ -31,8 +30,8 @@ export enum AttendanceSource {
 export enum LeaveType {
   ANNUAL = 'annual',
   SICK = 'sick',
+  PERSONAL = 'personal',
   UNPAID = 'unpaid',
-  EMERGENCY = 'emergency',
 }
 
 export enum LeaveRequestStatus {

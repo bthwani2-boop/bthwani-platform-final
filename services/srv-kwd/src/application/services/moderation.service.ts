@@ -127,6 +127,65 @@ export class ModerationService {
   }
 
   /**
+   * Warn listing owner (support)
+   * Issues a warning without changing listing status
+   */
+  async warnListing(
+    listing_id: string,
+    warned_by: string,
+    role: string,
+    reason: string,
+  ): Promise<ListingEntity> {
+    const listing = await this.listingRepository.findOne(listing_id);
+    if (!listing) {
+      throw new NotFoundException(`Listing ${listing_id} not found`);
+    }
+    const log = new ModerationLogEntity();
+    log.listing_id = listing_id;
+    log.action = ModerationAction.WARN;
+    log.reason = reason;
+    log.applied_by = warned_by;
+    log.applied_by_role = role;
+    await this.moderationLogRepository.create(log);
+    return listing;
+  }
+
+  /**
+   * Temporarily block listing (support)
+   * Hides listing for a specified duration
+   */
+  async tempBlockListing(
+    listing_id: string,
+    blocked_by: string,
+    role: string,
+    reason: string,
+    duration_days: number,
+  ): Promise<ListingEntity> {
+    const listing = await this.listingRepository.findOne(listing_id);
+    if (!listing) {
+      throw new NotFoundException(`Listing ${listing_id} not found`);
+    }
+    if (duration_days < 1 || duration_days > 365) {
+      throw new BadRequestException('Duration must be between 1 and 365 days');
+    }
+    listing.status = ListingStatus.HIDDEN;
+    listing.hidden_at = new Date();
+    await this.listingRepository.update(listing);
+    const log = new ModerationLogEntity();
+    log.listing_id = listing_id;
+    log.action = ModerationAction.TEMP_BLOCK;
+    log.reason = reason;
+    log.applied_by = blocked_by;
+    log.applied_by_role = role;
+    log.duration_days = duration_days;
+    log.metadata = {
+      block_until: new Date(Date.now() + duration_days * 24 * 60 * 60 * 1000).toISOString(),
+    };
+    await this.moderationLogRepository.create(log);
+    return listing;
+  }
+
+  /**
    * Get moderation history for listing
    */
   async getModerationHistory(listing_id: string): Promise<ModerationLogEntity[]> {

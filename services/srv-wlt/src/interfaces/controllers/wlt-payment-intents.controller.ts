@@ -20,7 +20,7 @@ import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
 
-@ApiTags('PaymentIntents', 'WalletWebhooks')
+@ApiTags('PaymentIntents', 'PaymentConfirmations', 'Settlements', 'WalletWebhooks')
 @Controller('api/wlt')
 export class WltPaymentIntentsController {
   constructor(
@@ -32,7 +32,11 @@ export class WltPaymentIntentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.' })
+  @ApiOperation({
+    operationId: 'wlt_intents_create',
+    summary: 'إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.',
+    description: 'Creates a new wallet payment intent for an upstream order while enforcing idempotency.',
+  })
   @ApiResponse({ status: 201, description: 'تم إنشاء نية الدفع.' })
   @HttpCode(HttpStatus.CREATED)
   async createIntent(
@@ -68,9 +72,12 @@ export class WltPaymentIntentsController {
   @Get('intents/:intent_id')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'استعلام حالة نية الدفع الحالية.' })
+  @ApiOperation({
+    operationId: 'wlt_intents_get',
+    summary: 'استعلام حالة نية الدفع الحالية.',
+    description: 'Retrieves the latest state of an existing wallet payment intent.',
+  })
   @ApiResponse({ status: 200, description: 'بيانات نية الدفع الحالية.' })
-  @ApiResponse({ status: 404, description: 'Payment intent not found' })
   async getIntent(@Param('intent_id') intentId: string): Promise<unknown> {
     const intent = await this.paymentIntentService.getIntent(intentId);
 
@@ -92,9 +99,12 @@ export class WltPaymentIntentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'تأكيد نية الدفع بعد رد مزود الدفع.' })
+  @ApiOperation({
+    operationId: 'wlt_intents_confirm',
+    summary: 'تأكيد نية الدفع بعد رد مزود الدفع.',
+    description: 'Confirms a wallet payment intent using the PSP callback payload.',
+  })
   @ApiResponse({ status: 200, description: 'تم تأكيد نية الدفع.' })
-  @ApiResponse({ status: 404, description: 'Payment intent not found' })
   async confirmIntent(
     @Param('intent_id') intentId: string,
     @Body() dto: PaymentIntentConfirmDto,
@@ -131,9 +141,12 @@ export class WltPaymentIntentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).' })
+  @ApiOperation({
+    operationId: 'wlt_capture_adjust',
+    summary: 'تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).',
+    description: 'Applies a capture delta to align wallet settlement amounts with downstream order changes.',
+  })
   @ApiResponse({ status: 200, description: 'تم تعديل قيمة الالتقاط.' })
-  @ApiResponse({ status: 404, description: 'Payment intent not found' })
   async captureAdjust(
     @Param('intent_id') intentId: string,
     @Body() dto: CaptureAdjustDto,
@@ -167,7 +180,11 @@ export class WltPaymentIntentsController {
 
   @Post('inbound/refunds')
   // No JWT auth for webhooks, HMAC verification is handled in ProvidersService
-  @ApiOperation({ summary: 'Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.' })
+  @ApiOperation({
+    operationId: 'wlt_refunds_inbound',
+    summary: 'Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.',
+    description: 'Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.',
+  })
   @ApiResponse({ status: 204, description: 'تم قبول الحدث.' })
   @HttpCode(HttpStatus.NO_CONTENT)
   async handleRefundsWebhook(@Body() dto: ProviderWebhookDto): Promise<void> {

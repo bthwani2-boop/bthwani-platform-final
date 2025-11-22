@@ -1,4 +1,4 @@
-import { IsInt, Min, Max, IsOptional, IsString } from 'class-validator';
+import { IsInt, Min, Max, IsOptional, IsString, IsArray } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class RateTripDto {
@@ -8,8 +8,14 @@ export class RateTripDto {
   @Max(5)
   rating!: number;
 
-  @ApiProperty({ description: 'Optional review comment', required: false })
+  @ApiProperty({ description: 'Optional feedback text', required: false })
   @IsOptional()
   @IsString()
-  comment?: string;
+  feedback?: string;
+
+  @ApiProperty({ description: 'Optional safety flags', required: false, type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  safety_flags?: string[];
 }

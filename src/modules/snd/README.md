@@ -93,7 +93,7 @@ SND (سند) provides specialized services (خدمات متخصصة) with chat-o
 - `POST /` - Create specialized service request
 - `GET /` - List user requests
 - `GET /:request_id` - Get request details
-- `POST /:request_id/status` - Update request status
+- `POST /:request_id` - Update request status
 - `GET /:request_id/messages` - List chat messages
 - `POST /:request_id/messages` - Send chat message
 
@@ -112,12 +112,6 @@ SND (سند) provides specialized services (خدمات متخصصة) with chat-o
 - `GET /config` - Get SND configuration
 - `PATCH /config` - Update configuration (Step-Up required)
 - `GET /kpis` - Get KPIs and metrics
-- `GET /providers` - List all providers
-- `GET /providers/:provider_id` - Get provider details
-- `POST /providers` - Create new provider
-- `PATCH /providers/:provider_id` - Update provider
-- `POST /providers/:provider_id/assign` - Assign provider to request
-- `DELETE /providers/:provider_id` - Delete provider
 
 ### Support Endpoints (`/api/snd/support`)
 

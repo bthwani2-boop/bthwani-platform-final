@@ -103,40 +103,96 @@ export class AttendanceService {
   }
 
   /**
+   * Adjust attendance record with audit trail
+   */
+  async adjustAttendance(input: {
+    employeeId: string;
+    date: Date;
+    checkIn: string;
+    checkOut?: string;
+    reason?: string;
+  }): Promise<AttendanceRecordEntity> {
+    const existing = await this.attendanceRepo.findByEmployeeAndDate(input.employeeId, input.date);
+    
+    if (!existing) {
+      throw new BadRequestException('Attendance record not found');
+    }
+
+    // Update with audit trail
+    existing.check_in = input.checkIn;
+    if (input.checkOut) {
+      existing.check_out = input.checkOut;
+    }
+    if (input.reason) {
+      existing.notes = input.reason;
+    }
+
+    await this.calculateAttendanceMetrics(existing);
+    await this.em.flush();
+
+    return existing;
+  }
+
+  /**
+   * Get attendance range summary
+   */
+  async getAttendanceRange(
+    from: Date,
+    to: Date,
+  ): Promise<{
+    from: string;
+    to: string;
+    total_records: number;
+    total_hours: number;
+    records: AttendanceRecordEntity[];
+  }> {
+    const records = await this.attendanceRepo.findByDateRange(from, to);
+    const totalHours = records.reduce((sum, r) => sum + (r.work_hours || 0), 0);
+
+    return {
+      from: from.toISOString().split('T')[0],
+      to: to.toISOString().split('T')[0],
+      total_records: records.length,
+      total_hours: totalHours,
+      records,
+    };
+  }
+
+  /**
    * Get attendance summary for an employee in a period
    */
   async getAttendanceSummary(
     employeeId: string,
-    startDate: Date,
-    endDate: Date,
+    startDate?: Date,
+    endDate?: Date,
   ): Promise<{
-    totalDays: number;
-    presentDays: number;
-    absentDays: number;
-    lateDays: number;
-    totalWorkHours: number;
-    totalLateMinutes: number;
+    employee_id: string;
+    period_start: string;
+    period_end: string;
+    total_hours: number;
+    total_days: number;
+    records: AttendanceRecordEntity[];
   }> {
+    // Use default period if not provided (current month)
+    const periodStart = startDate || new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    const periodEnd = endDate || new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0);
+
     const records = await this.attendanceRepo.findByEmployeeAndDateRange(
       employeeId,
-      startDate,
-      endDate,
+      periodStart,
+      periodEnd,
     );
 
     const totalDays = records.length;
-    const presentDays = records.filter((r) => r.status === AttendanceStatus.PRESENT).length;
-    const absentDays = records.filter((r) => r.status === AttendanceStatus.ABSENT).length;
-    const lateDays = records.filter((r) => r.status === AttendanceStatus.LATE).length;
-    const totalWorkHours = records.reduce((sum, r) => sum + (r.work_hours || 0), 0);
-    const totalLateMinutes = records.reduce((sum, r) => sum + (r.late_minutes || 0), 0);
+    const totalHours = records.reduce((sum, r) => sum + (r.work_hours || 0), 0);
 
     return {
-      totalDays,
-      presentDays,
-      absentDays,
-      lateDays,
-      totalWorkHours,
-      totalLateMinutes,
+      employee_id: employeeId,
+      period_start: periodStart.toISOString().split('T')[0],
+      period_end: periodEnd.toISOString().split('T')[0],
+      total_hours: totalHours,
+      total_days: totalDays,
+      records,
     };
   }
 }

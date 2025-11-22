@@ -30,12 +30,20 @@ import {
 } from '../../../services/srv-dsh/src/application/services';
 import {
   DshOrdersController,
+  DshOrdersApiController,
   DshCaptainsController,
+  DshCaptainApiController,
+  DshCaptainAltController,
   DshPartnersController,
+  DshPartnerOrdersApiController,
+  DshPartnersApiController,
+  DshPartnerAltController,
   DshCustomersController,
   DshOrderChatController,
   DshOrderNotesController,
   DshCategoriesController,
+  DshMiscApiController,
+  DshHrApiController,
   SheinRequestController,
 } from '../../../services/srv-dsh/src/interfaces/controllers';
 import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/thwani.module';
@@ -54,12 +62,20 @@ import { ThwaniModule } from '../../../services/srv-dsh/src/application/thwani/t
   ],
   controllers: [
     DshOrdersController,
+    DshOrdersApiController,
     DshCaptainsController,
+    DshCaptainApiController,
+    DshCaptainAltController,
     DshPartnersController,
+    DshPartnerOrdersApiController,
+    DshPartnersApiController,
+    DshPartnerAltController,
     DshCustomersController,
     DshOrderChatController,
     DshOrderNotesController,
     DshCategoriesController,
+    DshMiscApiController,
+    DshHrApiController,
     SheinRequestController,
   ],
   providers: [

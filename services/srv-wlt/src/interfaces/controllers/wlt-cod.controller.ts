@@ -13,8 +13,12 @@ export class WltCodController {
   constructor(private readonly codPolicyService: CodPolicyService) {}
 
   @Get('captains/:captain_id/limits')
-  @ApiOperation({ summary: 'Get COD float/exposure limits for a captain' })
-  @ApiResponse({ status: 200, description: 'Limits retrieved successfully' })
+  @ApiOperation({
+    operationId: 'wlt_cod_captains_limits',
+    summary: 'حدود COD للكابتن.',
+    description: 'Gets COD float/exposure limits for a captain.',
+  })
+  @ApiResponse({ status: 200, description: 'تم استرجاع البيانات بنجاح.' })
   async getCodLimits(
     @Param('captain_id') captainId: string,
     @CurrentUser() user: JwtPayload,

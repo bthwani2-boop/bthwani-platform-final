@@ -44,6 +44,9 @@ export class KwdPublicController {
   @Get('search')
   @ApiOperation({ summary: 'Search KoWADER job listings', operationId: 'kwd_listings_search' })
   @ApiResponse({ status: 200, description: 'Search results' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 429, description: 'Too Many Requests' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async searchListings(@Query() dto: SearchListingsDto) {
     const { data, has_next } = await this.listingQueryService.searchListings(dto);
     const rankedListings = await this.rankingEngineService.rankListings(data, dto.lat, dto.lon);
@@ -71,6 +74,7 @@ export class KwdPublicController {
   @ApiOperation({ summary: 'Get listing details', operationId: 'kwd_listing_get' })
   @ApiResponse({ status: 200, description: 'Listing details' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async getListing(@Param('id', ParseUUIDPipe) id: string) {
     const listing = await this.listingQueryService.getListing(id);
     await this.analyticsAdapter.trackListingView(id);
@@ -84,16 +88,19 @@ export class KwdPublicController {
   @HttpCode(HttpStatus.CREATED)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create listing', operationId: 'kwd_listing_create' })
-  @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
+  @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key for safe retries' })
   @ApiResponse({ status: 201, description: 'Listing created' })
   @ApiResponse({ status: 400, description: 'Bad request' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 409, description: 'Conflict' })
+  @ApiResponse({ status: 429, description: 'Too Many Requests' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async createListing(
     @Body() dto: CreateListingDto,
     @Headers('x-user-id') userId: string,
     @Headers('idempotency-key') _idempotencyKey: string,
   ) {
-    // TODO: Add JwtAuthGuard, IdempotencyGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, IdempotencyGuard)
     const listing = await this.listingCommandService.createListing(dto, userId);
     await this.analyticsAdapter.trackListingCreated(listing.id, userId, {
       entity_type: dto.entity_type,
@@ -108,16 +115,18 @@ export class KwdPublicController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update listing', operationId: 'kwd_listing_update' })
   @ApiResponse({ status: 200, description: 'Listing updated' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async updateListing(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateListingDto,
     @Headers('x-user-id') userId: string,
     @Headers('x-user-role') userRole?: string,
   ) {
-    // TODO: Add JwtAuthGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard)
     const isAdmin = userRole === 'admin';
     return this.listingCommandService.updateListing(id, dto, userId, isAdmin);
   }
@@ -133,12 +142,13 @@ export class KwdPublicController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 403, description: 'Forbidden' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async deleteListing(
     @Param('id', ParseUUIDPipe) id: string,
     @Headers('x-user-id') userId: string,
     @Headers('x-user-role') userRole?: string,
   ) {
-    // TODO: Add JwtAuthGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard)
     const isAdmin = userRole === 'admin';
     await this.listingCommandService.deleteListing(id, userId, isAdmin);
   }
@@ -155,14 +165,15 @@ export class KwdPublicController {
   @ApiResponse({ status: 400, description: 'Bad request' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'Listing not found' })
-  @ApiResponse({ status: 409, description: 'Already reported' })
+  @ApiResponse({ status: 409, description: 'Conflict' })
+  @ApiResponse({ status: 500, description: 'Internal server error' })
   async reportListing(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: ReportListingDto,
     @Headers('x-user-id') userId: string,
     @Headers('idempotency-key') _idempotencyKey: string,
   ) {
-    // TODO: Add JwtAuthGuard, IdempotencyGuard
+    // Guards are automatically applied via CoreModule (JwtAuthGuard, IdempotencyGuard)
     const report = await this.reportService.createReport(id, userId, dto);
     await this.analyticsAdapter.trackListingReported(id, userId, dto.reason);
     return report;

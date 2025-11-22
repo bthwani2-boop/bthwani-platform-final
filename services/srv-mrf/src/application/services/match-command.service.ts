@@ -4,7 +4,7 @@ import { ReportRepository } from '../../infrastructure/repositories/report.repos
 import { MatchRepository } from '../../infrastructure/repositories/match.repository';
 import { MatchEntity, MatchStatus } from '../../infrastructure/entities/match.entity';
 import { ReportStatus } from '../../infrastructure/entities/report.entity';
-import { RespondMatchDto } from '../../interfaces/dto/matches/respond-match.dto';
+import { RespondMatchDto, MatchResponse } from '../../interfaces/dto/matches/respond-match.dto';
 import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
 import {
@@ -70,8 +70,12 @@ export class MatchCommandService {
 
     // Update match status
     const oldStatus = match.status;
-    match.status = respondDto.response;
-    if (respondDto.response === MatchStatus.ACCEPTED) {
+    const matchStatus =
+      respondDto.response === MatchResponse.ACCEPTED
+        ? MatchStatus.ACCEPTED
+        : MatchStatus.DECLINED;
+    match.status = matchStatus;
+    if (respondDto.response === MatchResponse.ACCEPTED) {
       match.accepted_at = new Date();
       // Update report statuses
       lostReport.status = ReportStatus.MATCHED;
@@ -105,7 +109,7 @@ export class MatchCommandService {
             matchId,
           });
         });
-    } else if (respondDto.response === MatchStatus.DECLINED) {
+    } else if (respondDto.response === MatchResponse.DECLINED) {
       match.declined_at = new Date();
 
       // Audit log

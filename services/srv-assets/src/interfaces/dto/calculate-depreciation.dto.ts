@@ -1,14 +1,12 @@
-import { IsString, IsArray, IsOptional } from 'class-validator';
+import { IsString, IsDateString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CalculateDepreciationDto {
-  @ApiProperty({ description: 'Period (YYYY-MM format)' })
+  @ApiProperty({ description: 'Asset ID' })
   @IsString()
-  period!: string;
+  asset_id!: string;
 
-  @ApiProperty({ description: 'Asset IDs (optional, all active if not provided)', required: false })
-  @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  asset_ids?: string[];
+  @ApiProperty({ description: 'Period (YYYY-MM-DD format)', format: 'date' })
+  @IsDateString()
+  period!: string;
 }

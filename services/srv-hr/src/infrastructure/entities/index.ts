@@ -5,3 +5,8 @@ export * from './leave-request.entity';
 export * from './performance-review.entity';
 export * from './payroll-run.entity';
 export * from './payroll-item.entity';
+export * from './benefit.entity';
+export * from './holiday.entity';
+export * from './shift.entity';
+export * from './shift-assignment.entity';
+export * from './timesheet.entity';

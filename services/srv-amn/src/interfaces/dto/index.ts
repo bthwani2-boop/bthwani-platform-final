@@ -10,8 +10,10 @@ export * from './passenger/create-offer.dto';
 export * from './passenger/list-trips.dto';
 export * from './passenger/respond-offer.dto';
 export * from './passenger/rate-trip.dto';
+export * from './passenger/cancel-trip.dto';
 export * from './passenger/places-autocomplete.dto';
 export * from './passenger/sos.dto';
+export * from './passenger/negotiation.dto';
 
 // Captain DTOs
 export * from './captain/accept-trip.dto';

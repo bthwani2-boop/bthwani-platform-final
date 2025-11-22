@@ -3,7 +3,12 @@ import { DshCaptainsService } from './dsh-captains.service';
 import { OrderRepository } from '../../infrastructure/repositories/order.repository';
 import { LoggerService } from '@core/services/logger.service';
 import { WltService } from '../../../../../src/shared/services/wlt.service';
-import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../../infrastructure/entities/order.entity';
+import {
+  OrderEntity,
+  OrderStatus,
+  PaymentMethod,
+  PaymentStatus,
+} from '../../infrastructure/entities/order.entity';
 import { NotFoundException, ForbiddenException } from '@nestjs/common';
 
 describe('DshCaptainsService', () => {

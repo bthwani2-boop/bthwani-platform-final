@@ -62,10 +62,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/Query'
         - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/SubcategoryId'
         - $ref: '#/components/parameters/RegionCode'
         - $ref: '#/components/parameters/MinPrice'
         - $ref: '#/components/parameters/MaxPrice'
         - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/OfferStatus'
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
       responses:
@@ -344,6 +346,183 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
+  /arb/bookings/{booking_id}/chat/escalate:
+    post:
+      operationId: arb_chat_escalate
+      summary: Escalate chat to support
+      description: Escalate a booking chat to support (customer or partner)
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: escalate_chat
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Chat escalated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  booking_id:
+                    type: string
+                    format: uuid
+                  escalated:
+                    type: boolean
+                  escalated_by:
+                    type: string
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/bookings/{booking_id}/chat/audit:
+    get:
+      operationId: arb_chat_audit_get
+      summary: Get audit chat messages
+      description: Get unencrypted chat messages for compliance (support/admin only, step-up required)
+      tags:
+        - DASH-SUPPORT
+        - DASH-ADMIN
+      x-rbac-role: support,admin
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Audit chat messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArbChatMessage'
+        '403':
+          $ref: '#/components/responses/Problem'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/bookings/{booking_id}/amendments:
+    get:
+      operationId: arb_amendments_list
+      summary: List booking amendments
+      description: List amendments for a booking (customer or partner)
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Status'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Amendments list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BookingAmendment'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+    post:
+      operationId: arb_amendments_create
+      summary: Create booking amendment
+      description: Create a booking amendment (price change or schedule change)
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: create_amendment
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAmendment'
+      responses:
+        '201':
+          description: Amendment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingAmendment'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/bookings/{booking_id}/amendments/{amendment_id}/accept:
+    post:
+      operationId: arb_amendments_accept
+      summary: Accept amendment
+      description: Accept a booking amendment (counterparty only)
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: accept_amendment
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/AmendmentId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Amendment accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingAmendment'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/bookings/{booking_id}/amendments/{amendment_id}/reject:
+    post:
+      operationId: arb_amendments_reject
+      summary: Reject amendment
+      description: Reject a booking amendment (counterparty only)
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: reject_amendment
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/AmendmentId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Amendment rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingAmendment'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
   /arb/partner/bookings:
     get:
       operationId: arb_partner_bookings_list
@@ -371,6 +550,109 @@ paths:
                   next_cursor:
                     type: string
                     nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/partner/bookings/{booking_id}:
+    get:
+      operationId: arb_partner_bookings_get
+      summary: Get partner booking details
+      description: Get booking details by ID (partner only)
+      tags:
+        - APP-PARTNER
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/partner/bookings/{booking_id}/confirm:
+    post:
+      operationId: arb_partner_bookings_confirm
+      summary: Confirm booking
+      description: Confirm a booking (partner only)
+      tags:
+        - APP-PARTNER
+      x-action-id: confirm_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: Booking confirmed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /arb/partner/bookings/{booking_id}/reject:
+    post:
+      operationId: arb_partner_bookings_reject
+      summary: Reject booking
+      description: Reject a booking (partner only)
+      tags:
+        - APP-PARTNER
+      x-action-id: reject_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: partner
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                  description: Reason for rejection (required)
+                notes:
+                  type: string
+                  description: Additional notes
+      responses:
+        '200':
+          description: Booking rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -657,6 +939,18 @@ components:
           type: string
         location:
           type: object
+          properties:
+            city:
+              type: string
+            district:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                lon:
+                  type: number
         deposit_policy:
           type: string
           enum:
@@ -665,6 +959,48 @@ components:
             - no_refund
         release_days:
           type: integer
+        slots:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - start_time
+              - end_time
+              - date
+              - available
+            properties:
+              id:
+                type: string
+              start_time:
+                type: string
+                example: '09:00'
+              end_time:
+                type: string
+                example: '10:00'
+              date:
+                type: string
+                example: '2025-12-01'
+              available:
+                type: boolean
+        calendar_config:
+          type: object
+          properties:
+            timezone:
+              type: string
+            working_hours:
+              type: object
+              additionalProperties:
+                type: object
+                properties:
+                  start:
+                    type: string
+                  end:
+                    type: string
+            blocked_dates:
+              type: array
+              items:
+                type: string
         status:
           type: string
           enum:
@@ -700,6 +1036,18 @@ components:
           type: string
         location:
           type: object
+          properties:
+            city:
+              type: string
+            district:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                lon:
+                  type: number
         deposit_policy:
           type: string
           enum:
@@ -708,6 +1056,48 @@ components:
             - no_refund
         release_days:
           type: integer
+        slots:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - start_time
+              - end_time
+              - date
+              - available
+            properties:
+              id:
+                type: string
+              start_time:
+                type: string
+                example: '09:00'
+              end_time:
+                type: string
+                example: '10:00'
+              date:
+                type: string
+                example: '2025-12-01'
+              available:
+                type: boolean
+        calendar_config:
+          type: object
+          properties:
+            timezone:
+              type: string
+            working_hours:
+              type: object
+              additionalProperties:
+                type: object
+                properties:
+                  start:
+                    type: string
+                  end:
+                    type: string
+            blocked_dates:
+              type: array
+              items:
+                type: string
         status:
           type: string
           enum:
@@ -845,6 +1235,10 @@ components:
       properties:
         body:
           type: string
+        is_urgent:
+          type: boolean
+          default: false
+          description: Is urgent message
     Config:
       type: object
       properties:
@@ -955,6 +1349,143 @@ components:
             - resolved
         reason:
           type: string
+    BookingAmendment:
+      type: object
+      required:
+        - id
+        - booking_id
+        - initiator_id
+        - type
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        booking_id:
+          type: string
+          format: uuid
+        initiator_id:
+          type: string
+        type:
+          type: string
+          enum:
+            - price_quote
+            - schedule_change
+        status:
+          type: string
+          enum:
+            - pending
+            - accepted
+            - rejected
+            - expired
+        price_change:
+          type: object
+          nullable: true
+          properties:
+            old_amount:
+              $ref: '#/components/schemas/MoneyValue'
+            new_amount:
+              $ref: '#/components/schemas/MoneyValue'
+            reason:
+              type: string
+              nullable: true
+        schedule_change:
+          type: object
+          nullable: true
+          properties:
+            old_slot:
+              type: object
+              nullable: true
+              properties:
+                id:
+                  type: string
+                start_time:
+                  type: string
+                end_time:
+                  type: string
+                date:
+                  type: string
+            new_slot:
+              type: object
+              properties:
+                id:
+                  type: string
+                start_time:
+                  type: string
+                end_time:
+                  type: string
+                date:
+                  type: string
+            reason:
+              type: string
+              nullable: true
+        notes:
+          type: string
+          nullable: true
+        accepted_by:
+          type: string
+          nullable: true
+        rejected_by:
+          type: string
+          nullable: true
+        accepted_at:
+          type: string
+          format: date-time
+          nullable: true
+        rejected_at:
+          type: string
+          format: date-time
+          nullable: true
+        expired_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CreateAmendment:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - price_quote
+            - schedule_change
+        price_change:
+          type: object
+          properties:
+            new_amount:
+              $ref: '#/components/schemas/MoneyValue'
+            reason:
+              type: string
+        schedule_change:
+          type: object
+          properties:
+            new_slot:
+              type: object
+              required:
+                - id
+                - start_time
+                - end_time
+                - date
+              properties:
+                id:
+                  type: string
+                start_time:
+                  type: string
+                end_time:
+                  type: string
+                date:
+                  type: string
+            reason:
+              type: string
+        notes:
+          type: string
     Problem:
       type: object
       description: RFC7807-compliant error envelope with service catalog codes.
@@ -1032,6 +1563,13 @@ components:
       schema:
         type: string
         format: uuid
+    AmendmentId:
+      name: amendment_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     Query:
       name: q
       in: query
@@ -1046,6 +1584,14 @@ components:
       schema:
         type: string
         format: uuid
+    SubcategoryId:
+      name: subcategory_id
+      in: query
+      required: false
+      description: Filter by subcategory ID
+      schema:
+        type: string
+        format: uuid
     RegionCode:
       name: region_code
       in: query
@@ -1056,24 +1602,43 @@ components:
       name: min_price
       in: query
       required: false
+      description: Minimum price in minor units (e.g. fils)
       schema:
         type: integer
+        minimum: 0
     MaxPrice:
       name: max_price
       in: query
       required: false
+      description: Maximum price in minor units (e.g. fils)
       schema:
         type: integer
+        minimum: 0
     Sort:
       name: sort
       in: query
       required: false
+      description: Sort order
       schema:
         type: string
         enum:
           - price_asc
           - price_desc
           - created_desc
+        default: created_desc
+    OfferStatus:
+      name: status
+      in: query
+      required: false
+      description: Filter by offer status
+      schema:
+        type: string
+        enum:
+          - draft
+          - active
+          - paused
+          - expired
+          - deleted
     Status:
       name: status
       in: query

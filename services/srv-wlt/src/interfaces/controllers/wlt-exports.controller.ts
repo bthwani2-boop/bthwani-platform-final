@@ -17,8 +17,12 @@ export class WltExportsController {
   @Post('statements')
   @UseGuards(StepUpGuard)
   @ApiHeader({ name: 'Idempotency-Key', required: true, description: 'Idempotency key' })
-  @ApiOperation({ summary: 'Generate finance/HR statement export' })
-  @ApiResponse({ status: 201, description: 'Export generated successfully' })
+  @ApiOperation({
+    operationId: 'wlt_exports_statements',
+    summary: 'تصدير بيانات مالية.',
+    description: 'Generates finance/HR statement export with privacy levels. Step-Up authentication required.',
+  })
+  @ApiResponse({ status: 201, description: 'تم إنشاء التصدير بنجاح.' })
   @HttpCode(HttpStatus.CREATED)
   async exportStatement(
     @Body()

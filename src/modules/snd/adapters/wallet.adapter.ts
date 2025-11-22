@@ -61,11 +61,11 @@ export class SndWalletAdapter {
         requester_id: request.requester_id,
         amount_yer: amountYer,
         currency: 'YER',
-        entry_type: 'snd_instant_completion',
+        entry_type: 'snd_specialized_completion',
       };
 
-      if (request.assigned_captain_id) {
-        payload.assigned_id = request.assigned_captain_id;
+      if (request.assigned_provider_id) {
+        payload.assigned_id = request.assigned_provider_id;
       }
 
       const response = await this.httpClient.post<LedgerEntryResponse>(
