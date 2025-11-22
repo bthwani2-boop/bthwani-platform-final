@@ -135,6 +135,44 @@ dsh,ok,POST,/api/dls/thwani/captain/requests/:request_id/status,/api/dls/thwani/
 dsh,ok,POST,/api/dls/thwani/captain/requests/:request_id/close-code,/api/dls/thwani/captain/requests/*/close-code,ok,"operationId: dsh_thwani_captain_request_close_code_generate (format: code uses :param, oas uses {param})"
 dsh,ok,GET,/api/dls/thwani/captain/requests/:request_id/messages,/api/dls/thwani/captain/requests/*/messages,ok,"operationId: dsh_thwani_captain_request_messages_list (format: code uses :param, oas uses {param})"
 dsh,ok,POST,/api/dls/thwani/captain/requests/:request_id/messages,/api/dls/thwani/captain/requests/*/messages,ok,"operationId: dsh_thwani_captain_request_message_create (format: code uses :param, oas uses {param})"
+dsh,oas,POST,/api/dls/captain/status,/api/dls/captain/status,documented_only,operationId: dls_captain_status_toggle
+dsh,oas,GET,/api/dls/captain/cod-balance,/api/dls/captain/cod-balance,documented_only,operationId: dls_captain_cod_balance
+dsh,oas,GET,/api/dls/home,/api/dls/home,documented_only,operationId: dsh_home_load
+dsh,oas,GET,/api/dls/home/banners,/api/dls/home/banners,documented_only,operationId: dsh_home_banners_list
+dsh,oas,POST,/api/dls/zone/select,/api/dls/zone/select,documented_only,operationId: dsh_zone_change
+dsh,oas,GET,/api/dls/stores,/api/dls/stores,documented_only,operationId: dsh_stores_list
+dsh,oas,GET,/api/dls/stores/{store_id}/items,/api/dls/stores/*/items,documented_only,operationId: dsh_store_items_list
+dsh,oas,GET,/api/dls/search,/api/dls/search,documented_only,operationId: dsh_search_items
+dsh,oas,POST,/api/dls/cart/init,/api/dls/cart/init,documented_only,operationId: dsh_cart_init
+dsh,oas,POST,/api/dls/cart/{cart_id}/items,/api/dls/cart/*/items,documented_only,operationId: dsh_cart_item_add
+dsh,oas,PATCH,/api/dls/cart/{cart_id}/items/{item_id},/api/dls/cart/*/items/*,documented_only,operationId: dsh_cart_item_update
+dsh,oas,GET,/api/dls/cart/{cart_id}/pricing,/api/dls/cart/*/pricing,documented_only,operationId: dsh_cart_price
+dsh,oas,POST,/api/dls/cart/{cart_id}/coupon/apply,/api/dls/cart/*/coupon/apply,documented_only,operationId: dsh_cart_coupon_apply
+dsh,oas,POST,/api/dls/checkout/payment-method,/api/dls/checkout/payment-method,documented_only,operationId: dsh_checkout_payment_method_select
+dsh,oas,GET,/api/dls/orders/{order_id}/chat,/api/dls/orders/*/chat,documented_only,operationId: dsh_order_chat_open
+dsh,oas,POST,/api/dls/orders/{order_id}/disputes,/api/dls/orders/*/disputes,documented_only,operationId: dsh_order_dispute_open
+dsh,oas,GET,/api/dls/partner/store,/api/dls/partner/store,documented_only,operationId: dls_partner_store_get
+dsh,oas,PATCH,/api/dls/partner/store,/api/dls/partner/store,documented_only,operationId: dls_partner_store_update
+dsh,oas,POST,/api/dls/partner/store/toggle-open,/api/dls/partner/store/toggle-open,documented_only,operationId: dls_partner_store_toggle_open
+dsh,oas,GET,/api/dls/partner/menu/items,/api/dls/partner/menu/items,documented_only,operationId: dls_partner_menu_items_list
+dsh,oas,POST,/api/dls/partner/menu/items,/api/dls/partner/menu/items,documented_only,operationId: dls_partner_menu_items_create
+dsh,oas,PATCH,/api/dls/partner/menu/items,/api/dls/partner/menu/items,documented_only,operationId: dls_partner_menu_items_update
+dsh,oas,POST,/api/dls/partner/menu/items/{itemId}/toggle-availability,/api/dls/partner/menu/items/*/toggle-availability,documented_only,operationId: dls_partner_menu_items_toggle_availability
+dsh,oas,GET,/api/dls/partner/finance/summary,/api/dls/partner/finance/summary,documented_only,operationId: dls_partner_finance_summary
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/preparing,/api/dls/partner/orders/*/preparing,documented_only,operationId: dls_partner_orders_preparing
+dsh,oas,POST,/api/dls/field/stores/prospects,/api/dls/field/stores/prospects,documented_only,operationId: dls_field_store_prospect_create
+dsh,oas,POST,/api/dls/field/stores/{storeId}/visits,/api/dls/field/stores/*/visits,documented_only,operationId: dls_field_store_visit_log
+dsh,oas,POST,/api/dls/field/stores/{storeId}/geo,/api/dls/field/stores/*/geo,documented_only,operationId: dls_field_store_geo_pin
+dsh,oas,POST,/api/dls/field/stores/{storeId}/activation-request,/api/dls/field/stores/*/activation-request,documented_only,operationId: dls_field_store_activation_request
+dsh,oas,POST,/api/dls/admin/orders/{orderId}/force-reassign,/api/dls/admin/orders/*/force-reassign,documented_only,operationId: dls_admin_order_force_reassign
+dsh,oas,GET,/api/dls/admin/pricing/profiles,/api/dls/admin/pricing/profiles,documented_only,operationId: dls_admin_pricing_profiles_list
+dsh,oas,PATCH,/api/dls/admin/pricing/profiles/{profileId},/api/dls/admin/pricing/profiles/*,documented_only,operationId: dls_admin_pricing_profiles_update
+dsh,oas,GET,/api/dls/fin/settlements/batches,/api/dls/fin/settlements/batches,documented_only,operationId: dls_fin_settlements_batches_list
+dsh,oas,POST,/api/dls/fin/settlements/batches/run,/api/dls/fin/settlements/batches/run,documented_only,operationId: dls_fin_settlements_batches_run
+dsh,oas,GET,/api/dls/crm/cases/{caseId},/api/dls/crm/cases/*,documented_only,operationId: dls_crm_cases_get
+dsh,oas,POST,/api/dls/fin/adjustments,/api/dls/fin/adjustments,documented_only,operationId: dls_fin_adjustments_create
+dsh,oas,GET,/api/dls/fleet/captains/map,/api/dls/fleet/captains/map,documented_only,operationId: dls_fleet_captains_map
+dsh,oas,GET,/api/dls/bi/kpis,/api/dls/bi/kpis,documented_only,operationId: dls_bi_kpis_get
 amn,ok,POST,/api/amn/quotes,/api/amn/quotes,ok,operationId: amn_quote_create
 amn,ok,POST,/api/amn/trips,/api/amn/trips,ok,operationId: amn_trip_create
 amn,ok,GET,/api/amn/trips/:id,/api/amn/trips/*,ok,"operationId: amn_trip_get (format: code uses :param, oas uses {param})"

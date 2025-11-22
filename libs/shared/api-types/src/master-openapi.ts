@@ -579,6 +579,10 @@ export interface paths {
     /** List allowed cancel reasons. */
     get: operations["dls_cancel_reasons_list"];
   };
+  "/api/dls/captain/status": {
+    /** Toggle captain status (on-duty/off-duty). */
+    post: operations["dls_captain_status_toggle"];
+  };
   "/api/dls/captain/availability": {
     /** Set on-duty/off-duty and service zones. */
     post: operations["dls_cap_availability_set"];
@@ -586,6 +590,10 @@ export interface paths {
   "/api/dls/captain/earnings": {
     /** Captain earnings summary. */
     get: operations["dls_cap_earnings_get"];
+  };
+  "/api/dls/captain/cod-balance": {
+    /** Get captain COD (Cash on Delivery) balance. */
+    get: operations["dls_captain_cod_balance"];
   };
   "/api/dls/captain/location": {
     /** Periodic captain location heartbeat. */
@@ -640,6 +648,104 @@ export interface paths {
   "/api/dls/inbound/messages": {
     /** Inbound provider messages webhook. */
     post: operations["dls_inbound_messages_webhook"];
+  };
+  "/api/dls/home": {
+    /**
+     * Load DSH home feed
+     * @description Load DSH home feed (categories + featured stores) for current zone/city
+     */
+    get: operations["dsh_home_load"];
+  };
+  "/api/dls/home/banners": {
+    /**
+     * List DSH banners & campaigns
+     * @description Fetch marketing banners and campaigns for DSH home by zone
+     */
+    get: operations["dsh_home_banners_list"];
+  };
+  "/api/dls/zone/select": {
+    /**
+     * Change active DSH zone
+     * @description Switch active delivery zone/city and refresh home feed
+     */
+    post: operations["dsh_zone_change"];
+  };
+  "/api/dls/stores": {
+    /**
+     * List stores by category
+     * @description List stores for a given category with filters (rating, ETA, distance)
+     */
+    get: operations["dsh_stores_list"];
+  };
+  "/api/dls/stores/{store_id}/items": {
+    /**
+     * List store items/menu
+     * @description List items/menu for a store with variants/options
+     */
+    get: operations["dsh_store_items_list"];
+  };
+  "/api/dls/search": {
+    /**
+     * Search items/stores
+     * @description Search within DSH (stores/items) using text + filters
+     */
+    get: operations["dsh_search_items"];
+  };
+  "/api/dls/cart/init": {
+    /**
+     * Init or load cart
+     * @description Create or load active cart for user+zone+store(s)
+     */
+    post: operations["dsh_cart_init"];
+  };
+  "/api/dls/cart/{cart_id}/items": {
+    /**
+     * Add item to cart
+     * @description Add item with options to active cart and recalc line totals
+     */
+    post: operations["dsh_cart_item_add"];
+  };
+  "/api/dls/cart/{cart_id}/items/{item_id}": {
+    /**
+     * Update/remove cart item
+     * @description Update quantity/options or remove an item from cart
+     */
+    patch: operations["dsh_cart_item_update"];
+  };
+  "/api/dls/cart/{cart_id}/pricing": {
+    /**
+     * Price cart snapshot
+     * @description Calculate cart totals (subtotal, delivery, fees) with timeout guard
+     */
+    get: operations["dsh_cart_price"];
+  };
+  "/api/dls/cart/{cart_id}/coupon/apply": {
+    /**
+     * Apply coupon to cart
+     * @description Validate and apply coupon/discount to cart (if enabled)
+     */
+    post: operations["dsh_cart_coupon_apply"];
+  };
+  "/api/dls/checkout/payment-method": {
+    /**
+     * Select payment method
+     * @description Select payment method for DSH order (COD, wallet later)
+     */
+    post: operations["dsh_checkout_payment_method_select"];
+  };
+  "/api/dls/orders/{order_id}/chat": {
+    /**
+     * Open order chat
+     * @description Open user-captain chat room for specific DSH order
+     */
+    get: operations["dsh_order_chat_open"];
+  };
+  "/api/dls/orders/{order_id}/disputes": {
+    /**
+     * Open dispute/support case
+     * @description Open dispute/support ticket for specific DSH order
+     */
+    post: operations["dsh_order_dispute_open"];
   };
   "/api/dls/orders": {
     /** List user orders with pagination. */
@@ -735,6 +841,32 @@ export interface paths {
      */
     get: operations["dls_tracking_get"];
   };
+  "/api/dls/partner/store": {
+    /** Get current partner store profile. */
+    get: operations["dls_partner_store_get"];
+    /** Update current partner store profile. */
+    patch: operations["dls_partner_store_update"];
+  };
+  "/api/dls/partner/store/toggle-open": {
+    /** Toggle store open/closed status. */
+    post: operations["dls_partner_store_toggle_open"];
+  };
+  "/api/dls/partner/menu/items": {
+    /** List menu items for current partner store. */
+    get: operations["dls_partner_menu_items_list"];
+    /** Create new menu item. */
+    post: operations["dls_partner_menu_items_create"];
+    /** Update menu item. */
+    patch: operations["dls_partner_menu_items_update"];
+  };
+  "/api/dls/partner/menu/items/{itemId}/toggle-availability": {
+    /** Toggle menu item availability. */
+    post: operations["dls_partner_menu_items_toggle_availability"];
+  };
+  "/api/dls/partner/finance/summary": {
+    /** Get partner finance summary. */
+    get: operations["dls_partner_finance_summary"];
+  };
   "/api/dls/partner/inbound/status": {
     /** Inbound status webhook from external partner middleware.. */
     post: operations["dls_partner_inbound_status_webhook"];
@@ -750,6 +882,10 @@ export interface paths {
   "/api/dls/partner/orders/{order_id}/accept": {
     /** Accept order for fulfillment (partner or pickup modes).. */
     post: operations["dls_partner_orders_accept"];
+  };
+  "/api/dls/partner/orders/{order_id}/preparing": {
+    /** Mark order as preparing. */
+    post: operations["dls_partner_orders_preparing"];
   };
   "/api/dls/partner/orders/{order_id}/chat/messages": {
     /** List chat messages with pagination.. */
@@ -794,12 +930,64 @@ export interface paths {
     /** View order timeline for auditing.. */
     get: operations["dls_partner_orders_timeline_get"];
   };
+  "/api/dls/field/stores/prospects": {
+    /** Create store prospect for field agent. */
+    post: operations["dls_field_store_prospect_create"];
+  };
+  "/api/dls/field/stores/{storeId}/visits": {
+    /** Log field visit to store. */
+    post: operations["dls_field_store_visit_log"];
+  };
+  "/api/dls/field/stores/{storeId}/geo": {
+    /** Pin/update store geo location. */
+    post: operations["dls_field_store_geo_pin"];
+  };
+  "/api/dls/field/stores/{storeId}/activation-request": {
+    /** Request store activation. */
+    post: operations["dls_field_store_activation_request"];
+  };
   "/api/dls/partners/intake": {
     /**
      * Start partner intake case and create a provisional partner record..
      * @description ? PLANNED: Partner intake feature scheduled for future implementation.
      */
     post: operations["dls_partner_intake_start"];
+  };
+  "/api/dls/admin/orders/{orderId}/force-reassign": {
+    /** Force reassign order to different captain. */
+    post: operations["dls_admin_order_force_reassign"];
+  };
+  "/api/dls/admin/pricing/profiles": {
+    /** List pricing profiles. */
+    get: operations["dls_admin_pricing_profiles_list"];
+  };
+  "/api/dls/admin/pricing/profiles/{profileId}": {
+    /** Update pricing profile. */
+    patch: operations["dls_admin_pricing_profiles_update"];
+  };
+  "/api/dls/fin/settlements/batches": {
+    /** List settlement batches. */
+    get: operations["dls_fin_settlements_batches_list"];
+  };
+  "/api/dls/fin/settlements/batches/run": {
+    /** Run settlement batch. */
+    post: operations["dls_fin_settlements_batches_run"];
+  };
+  "/api/dls/crm/cases/{caseId}": {
+    /** Get CRM case details. */
+    get: operations["dls_crm_cases_get"];
+  };
+  "/api/dls/fin/adjustments": {
+    /** Issue financial adjustment. */
+    post: operations["dls_fin_adjustments_create"];
+  };
+  "/api/dls/fleet/captains/map": {
+    /** Get fleet captains map view. */
+    get: operations["dls_fleet_captains_map"];
+  };
+  "/api/dls/bi/kpis": {
+    /** Get DSH KPIs. */
+    get: operations["dls_bi_kpis_get"];
   };
   "/api/dls/partners/me/inventory/adjust": {
     /**
@@ -10633,6 +10821,39 @@ export interface operations {
       };
     };
   };
+  /** Toggle captain status (on-duty/off-duty). */
+  dls_captain_status_toggle: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          is_on_duty?: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Toggle captain status (on-duty/off-duty). */
+      200: {
+        content: {
+          "application/json": {
+            is_on_duty?: boolean;
+            /** @enum {string} */
+            status?: "on_duty" | "off_duty";
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
   /** Set on-duty/off-duty and service zones. */
   dls_cap_availability_set: {
     parameters: {
@@ -10667,6 +10888,36 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["CaptainEarnings"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get captain COD (Cash on Delivery) balance. */
+  dls_captain_cod_balance: {
+    responses: {
+      /** @description Get captain COD (Cash on Delivery) balance. */
+      200: {
+        content: {
+          "application/json": {
+            /**
+             * Format: float
+             * @description Current COD balance
+             */
+            cod_balance?: number;
+            /**
+             * Format: float
+             * @description Pending collections
+             */
+            pending_collections?: number;
+            /** @description Currency code */
+            currency?: string;
+          };
         };
       };
       /** @description Error response */
@@ -11047,6 +11298,483 @@ export interface operations {
       200: {
         content: never;
       };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Load DSH home feed
+   * @description Load DSH home feed (categories + featured stores) for current zone/city
+   */
+  dsh_home_load: {
+    parameters: {
+      query?: {
+        zone_id?: string;
+        city_code?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Home feed loaded */
+      200: {
+        content: {
+          "application/json": {
+            categories?: Record<string, never>[];
+            featured_stores?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List DSH banners & campaigns
+   * @description Fetch marketing banners and campaigns for DSH home by zone
+   */
+  dsh_home_banners_list: {
+    parameters: {
+      query?: {
+        zone_id?: string;
+        city_code?: string;
+      };
+    };
+    responses: {
+      /** @description Banners listed */
+      200: {
+        content: {
+          "application/json": {
+            banners?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Change active DSH zone
+   * @description Switch active delivery zone/city and refresh home feed
+   */
+  dsh_zone_change: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          zone_id: string;
+          city_code?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Zone changed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List stores by category
+   * @description List stores for a given category with filters (rating, ETA, distance)
+   */
+  dsh_stores_list: {
+    parameters: {
+      query?: {
+        categoryId?: string;
+        zoneId?: string;
+        rating_min?: number;
+        limit?: number;
+        offset?: number;
+      };
+    };
+    responses: {
+      /** @description Stores listed */
+      200: {
+        content: {
+          "application/json": {
+            data?: components["schemas"]["Store"][];
+            pagination?: Record<string, never>;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List store items/menu
+   * @description List items/menu for a store with variants/options
+   */
+  dsh_store_items_list: {
+    parameters: {
+      query?: {
+        category?: string;
+        limit?: number;
+        offset?: number;
+      };
+      path: {
+        store_id: string;
+      };
+    };
+    responses: {
+      /** @description Store items listed */
+      200: {
+        content: {
+          "application/json": {
+            data?: Record<string, never>[];
+            pagination?: Record<string, never>;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Search items/stores
+   * @description Search within DSH (stores/items) using text + filters
+   */
+  dsh_search_items: {
+    parameters: {
+      query: {
+        q: string;
+        scope?: "stores" | "items" | "all";
+        zone_id?: string;
+        limit?: number;
+        offset?: number;
+      };
+    };
+    responses: {
+      /** @description Search results */
+      200: {
+        content: {
+          "application/json": {
+            stores?: Record<string, never>[];
+            items?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Init or load cart
+   * @description Create or load active cart for user+zone+store(s)
+   */
+  dsh_cart_init: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          zone_id?: string;
+          store_id?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Cart initialized */
+      201: {
+        content: {
+          "application/json": {
+            cart_id?: string;
+            items?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Add item to cart
+   * @description Add item with options to active cart and recalc line totals
+   */
+  dsh_cart_item_add: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        cart_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          item_id: string;
+          quantity: number;
+          options?: Record<string, never>[];
+        };
+      };
+    };
+    responses: {
+      /** @description Item added to cart */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Update/remove cart item
+   * @description Update quantity/options or remove an item from cart
+   */
+  dsh_cart_item_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        cart_id: string;
+        item_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          quantity?: number;
+          options?: Record<string, never>[];
+        };
+      };
+    };
+    responses: {
+      /** @description Cart item updated */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Price cart snapshot
+   * @description Calculate cart totals (subtotal, delivery, fees) with timeout guard
+   */
+  dsh_cart_price: {
+    parameters: {
+      path: {
+        cart_id: string;
+      };
+    };
+    responses: {
+      /** @description Cart pricing calculated */
+      200: {
+        content: {
+          "application/json": {
+            subtotal?: number;
+            delivery_fee?: number;
+            total?: number;
+            currency?: string;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Apply coupon to cart
+   * @description Validate and apply coupon/discount to cart (if enabled)
+   */
+  dsh_cart_coupon_apply: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        cart_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          coupon_code: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Coupon applied */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Select payment method
+   * @description Select payment method for DSH order (COD, wallet later)
+   */
+  dsh_checkout_payment_method_select: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          payment_method: "cod" | "wallet" | "card";
+          cart_id?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Payment method selected */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Open order chat
+   * @description Open user-captain chat room for specific DSH order
+   */
+  dsh_order_chat_open: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Chat room opened */
+      200: {
+        content: {
+          "application/json": {
+            chat_id?: string;
+            participants?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Open dispute/support case
+   * @description Open dispute/support ticket for specific DSH order
+   */
+  dsh_order_dispute_open: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          reason: string;
+          description?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Dispute opened */
+      201: {
+        content: {
+          "application/json": {
+            dispute_id?: string;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
       /** @description Error response */
       default: {
         content: {
@@ -11565,6 +12293,213 @@ export interface operations {
       };
     };
   };
+  /** Get current partner store profile. */
+  dls_partner_store_get: {
+    responses: {
+      /** @description Get current partner store profile. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Store"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Update current partner store profile. */
+  dls_partner_store_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StoreUpdate"];
+      };
+    };
+    responses: {
+      /** @description Update current partner store profile. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Store"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Toggle store open/closed status. */
+  dls_partner_store_toggle_open: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          is_open?: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Toggle store open/closed status. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Store"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List menu items for current partner store. */
+  dls_partner_menu_items_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description List menu items for current partner store. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ItemList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Create new menu item. */
+  dls_partner_menu_items_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ItemUpsert"];
+      };
+    };
+    responses: {
+      /** @description Create new menu item. */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Item"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Update menu item. */
+  dls_partner_menu_items_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ItemUpsert"];
+      };
+    };
+    responses: {
+      /** @description Update menu item. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Item"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Toggle menu item availability. */
+  dls_partner_menu_items_toggle_availability: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        itemId: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          is_available?: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Toggle menu item availability. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Item"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get partner finance summary. */
+  dls_partner_finance_summary: {
+    responses: {
+      /** @description Get partner finance summary. */
+      200: {
+        content: {
+          "application/json": {
+            /** Format: float */
+            total_earnings?: number;
+            /** Format: float */
+            pending_settlements?: number;
+            /** Format: float */
+            completed_settlements?: number;
+            currency?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
   /** Inbound status webhook from external partner middleware.. */
   dls_partner_inbound_status_webhook: {
     requestBody: {
@@ -11647,6 +12582,36 @@ export interface operations {
     };
     responses: {
       /** @description Accept order for fulfillment (partner or pickup modes). */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Order"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Mark order as preparing. */
+  dls_partner_orders_preparing: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Mark order as preparing. */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -11975,6 +12940,166 @@ export interface operations {
       };
     };
   };
+  /** Create store prospect for field agent. */
+  dls_field_store_prospect_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          name: string;
+          location: {
+            /** Format: float */
+            latitude?: number;
+            /** Format: float */
+            longitude?: number;
+          };
+          contact_info?: Record<string, never>;
+        };
+      };
+    };
+    responses: {
+      /** @description Create store prospect for field agent. */
+      201: {
+        content: {
+          "application/json": {
+            id?: string;
+            /** @enum {string} */
+            status?: "prospect" | "pending_review" | "active";
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Log field visit to store. */
+  dls_field_store_visit_log: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        storeId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          visit_type?: "inspection" | "follow_up" | "activation";
+          notes?: string;
+          photos?: string[];
+        };
+      };
+    };
+    responses: {
+      /** @description Log field visit to store. */
+      201: {
+        content: {
+          "application/json": {
+            visit_id?: string;
+            /** Format: date-time */
+            timestamp?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Pin/update store geo location. */
+  dls_field_store_geo_pin: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        storeId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: float */
+          latitude: number;
+          /** Format: float */
+          longitude: number;
+          /** Format: float */
+          accuracy?: number;
+        };
+      };
+    };
+    responses: {
+      /** @description Pin/update store geo location. */
+      200: {
+        content: {
+          "application/json": {
+            location?: {
+              /** Format: float */
+              latitude?: number;
+              /** Format: float */
+              longitude?: number;
+            };
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Request store activation. */
+  dls_field_store_activation_request: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        storeId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          reason?: string;
+          supporting_docs?: string[];
+        };
+      };
+    };
+    responses: {
+      /** @description Request store activation. */
+      201: {
+        content: {
+          "application/json": {
+            request_id?: string;
+            /** @enum {string} */
+            status?: "pending" | "approved" | "rejected";
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
   /**
    * Start partner intake case and create a provisional partner record..
    * @description ? PLANNED: Partner intake feature scheduled for future implementation.
@@ -11995,6 +13120,279 @@ export interface operations {
       201: {
         content: {
           "application/json": components["schemas"]["PartnerIntake"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Force reassign order to different captain. */
+  dls_admin_order_force_reassign: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        orderId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          captain_id: string;
+          reason?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Force reassign order to different captain. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Order"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List pricing profiles. */
+  dls_admin_pricing_profiles_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description List pricing profiles. */
+      200: {
+        content: {
+          "application/json": {
+            profiles?: Record<string, never>[];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Update pricing profile. */
+  dls_admin_pricing_profiles_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        profileId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Update pricing profile. */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List settlement batches. */
+  dls_fin_settlements_batches_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description List settlement batches. */
+      200: {
+        content: {
+          "application/json": {
+            batches?: Record<string, never>[];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Run settlement batch. */
+  dls_fin_settlements_batches_run: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          partner_ids?: string[];
+          /** Format: date */
+          date_from?: string;
+          /** Format: date */
+          date_to?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Run settlement batch. */
+      201: {
+        content: {
+          "application/json": {
+            batch_id?: string;
+            status?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get CRM case details. */
+  dls_crm_cases_get: {
+    parameters: {
+      path: {
+        caseId: string;
+      };
+    };
+    responses: {
+      /** @description Get CRM case details. */
+      200: {
+        content: {
+          "application/json": {
+            case_id?: string;
+            status?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Issue financial adjustment. */
+  dls_fin_adjustments_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: float */
+          amount: number;
+          reason: string;
+          partner_id?: string;
+          order_id?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Issue financial adjustment. */
+      201: {
+        content: {
+          "application/json": {
+            adjustment_id?: string;
+            status?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get fleet captains map view. */
+  dls_fleet_captains_map: {
+    parameters: {
+      query?: {
+        zone_id?: string;
+      };
+    };
+    responses: {
+      /** @description Get fleet captains map view. */
+      200: {
+        content: {
+          "application/json": {
+            captains?: {
+                captain_id?: string;
+                location?: {
+                  /** Format: float */
+                  latitude?: number;
+                  /** Format: float */
+                  longitude?: number;
+                };
+              }[];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get DSH KPIs. */
+  dls_bi_kpis_get: {
+    parameters: {
+      query?: {
+        date_from?: string;
+        date_to?: string;
+      };
+    };
+    responses: {
+      /** @description Get DSH KPIs. */
+      200: {
+        content: {
+          "application/json": {
+            kpis?: {
+              total_orders?: number;
+              active_orders?: number;
+              completed_orders?: number;
+              /** Format: float */
+              revenue?: number;
+            };
+          };
         };
       };
       /** @description Error response */

@@ -10,7 +10,7 @@
 
 | Service Code | OK | Implemented Only | Documented Only | Mismatch | Parity Ratio |
 |-------------|----|------------------|-----------------|----------|--------------|
-| DSH | 136 | 0 | 0 | 0 | 1.0000 |
+| DSH | 136 | 0 | 38 | 0 | 1.0000 |
 | AMN | 25 | 0 | 0 | 0 | 1.0000 |
 | ARB | 24 | 0 | 5 | 0 | 1.0000 |
 | KNZ | 43 | 0 | 0 | 0 | 1.0000 |
@@ -34,7 +34,7 @@
 
 - **OK:** 136
 - **Implemented Only:** 0
-- **Documented Only:** 0
+- **Documented Only:** 38
 - **Mismatch:** 0
 - **Parity Ratio:** 1.0000
 
@@ -145,5 +145,5 @@
 - `parity/OAS_PARITY_SUMMARY_MASTER.csv` - ملخص per-service
 - `parity/PARITY_STATE_MASTER.md` - هذا الملف
 
-**آخر تحديث:** 2025-11-22T11:27:14.595Z  
+**آخر تحديث:** 2025-11-22T18:09:17.061Z  
 **المسؤول:** Wave-3 Master OpenAPI - OpenAPI Bridge v2
