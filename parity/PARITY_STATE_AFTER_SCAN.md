@@ -145,5 +145,5 @@
 - `parity/OAS_PARITY_SUMMARY.csv` - ملخص per-service
 - `parity/PARITY_STATE_AFTER_SCAN.md` - هذا الملف
 
-**آخر تحديث:** 2025-11-23T02:58:52.692Z  
+**آخر تحديث:** 2025-11-23T14:03:25.475Z  
 **المسؤول:** Wave-1 Scan Results - OpenAPI Bridge v2
