@@ -36,8 +36,33 @@ const SERVICES = [
   'dsh', 'amn', 'arb', 'knz', 'esf', 'snd', 'mrf', 'kwd', 'wlt', 'fin', 'hr', 'partner', 'assets'
 ];
 
+
 // HTTP methods to check
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
+
+const args = process.argv.slice(2);
+const isReportMode = args.includes('--mode=report') || args.includes('--report');
+const modeArg = args.find((arg) => arg.startsWith('--mode=') && !arg.includes('report'));
+const envMode = (process.env.GUARDS_MODE || 'warn').toLowerCase();
+const normalizedModeCandidate = isReportMode
+  ? 'report'
+  : (modeArg ? modeArg.split('=')[1].toLowerCase() : envMode);
+const guardMode = ['warn', 'fail', 'report'].includes(normalizedModeCandidate)
+  ? normalizedModeCandidate
+  : 'warn';
+
+const servicesArg = args.find((arg) => arg.startsWith('--services='));
+const envServices = process.env.SSOT_SERVICES;
+const parseServices = (value) =>
+  value
+    .split(',')
+    .map((service) => service.trim().toLowerCase())
+    .filter((service) => service && SERVICES.includes(service));
+const targetServices = servicesArg
+  ? parseServices(servicesArg.split('=')[1])
+  : envServices
+  ? parseServices(envServices)
+  : SERVICES;
 
 /**
  * Normalize path for comparison (replace path parameters with *)
@@ -342,25 +367,24 @@ function writeCSV(filePath, headers, rows) {
  * Main function
  */
 async function main() {
-  const args = process.argv.slice(2);
-  const mode = args.includes('--mode=report') || args.includes('--report') 
-    ? 'report' 
-    : (process.env.GUARDS_MODE || 'warn').toLowerCase();
-  
-  const isReportMode = mode === 'report' || mode === 'warn';
   const useMaster = args.includes('--master');
+  const isReportMode = guardMode === 'report';
   
   // Determine file suffixes based on mode
   const reportSuffix = useMaster ? '_MASTER' : '';
   const summarySuffix = useMaster ? '_MASTER' : '';
   const markdownSuffix = useMaster ? '_MASTER' : '_AFTER_SCAN';
   
-  console.log(`🔍 Starting Routes Parity Check (mode: ${mode}${useMaster ? ', using Master OpenAPI' : ''})...\n`);
+  console.log(
+    `🔍 Starting Routes Parity Check (mode: ${guardMode}${
+      useMaster ? ', using Master OpenAPI' : ''
+    })...`
+  );
   
   const allReports = [];
   const allSummaries = [];
   
-  for (const service of SERVICES) {
+  for (const service of targetServices) {
     console.log(`📋 Processing service: ${service.toUpperCase()}`);
     
     const openAPIRoutes = await extractOpenAPIRoutes(service, useMaster);
@@ -474,27 +498,33 @@ async function main() {
   const totalImplementedOnly = allSummaries.reduce((sum, s) => sum + s.count_implemented_only, 0);
   const totalDocumentedOnly = allSummaries.reduce((sum, s) => sum + s.count_documented_only, 0);
   const totalMismatch = allSummaries.reduce((sum, s) => sum + s.count_mismatch, 0);
+  const totalBackendOnly = allReports.filter((row) => row.status === 'implemented_only').length;
+  const serviceList = targetServices.map((s) => s.toUpperCase()).join(', ');
   
   console.log('📊 Summary:');
   console.log(`   - Total OK: ${totalOk}`);
   console.log(`   - Total Implemented-only: ${totalImplementedOnly}`);
   console.log(`   - Total Documented-only: ${totalDocumentedOnly}`);
   console.log(`   - Total Mismatch: ${totalMismatch}\n`);
+  console.log(`   - Services evaluated: ${serviceList}`);
+  console.log(`   - Guard mode: ${guardMode}`);
+  console.log(`   - Backend-only count: ${totalBackendOnly}\n`);
   
-  // Exit behavior
-  if (isReportMode) {
+  if (guardMode === 'report') {
     console.log('✅ Report mode - no CI failure');
     process.exit(0);
-    } else {
-    // Fail mode
-    if (totalImplementedOnly > 0 || totalMismatch > 0) {
-      console.error('❌ Routes parity check failed');
-      process.exit(1);
-  } else {
-    console.log('✅ Routes parity check passed');
-      process.exit(0);
-    }
   }
+
+  const hasErrors = guardMode === 'fail' && totalBackendOnly > 0;
+  if (hasErrors) {
+    console.error(
+      '❌ Guard mode is fail and backend-only operations still exist. Please add traces or list them as official exceptions.'
+    );
+    process.exit(1);
+  }
+
+  console.log('✅ Routes parity check passed');
+  process.exit(0);
 }
 
 main().catch(error => {

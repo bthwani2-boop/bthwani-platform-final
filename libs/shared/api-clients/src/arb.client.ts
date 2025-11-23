@@ -7,6 +7,11 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: ARB (Escrow/Booking)
+ * Finance Impact: medium (bookings, escrow holds, refunds)
+ * Privacy Impact: medium (secure posts, masked PII)
+ * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-PRIVACY-EXPORT
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';

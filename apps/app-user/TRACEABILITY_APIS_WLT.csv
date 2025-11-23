@@ -1,0 +1,7 @@
+screen_id,component_or_hook,old_http_call,new_client_method,operation_id,status,test_coverage,notes,Service Scope,Finance Impact,Privacy Impact,Surface,Guard Tags
+APP_USER_WLT_PAYMENT_INTENT,WltPaymentScreen,POST /api/wlt/intents,wltClient.wlt_intents_create,wlt_intents_create,planned,unit,Create payment intent before checkout,WLT,high,medium,app-user:checkout.payment,"G-LEDGER-INVARIANTS|G-IDEMPOTENCY|G-TRACE=1.0|G-NO-SECRETS"
+APP_USER_WLT_PAYMENT_INTENT_STATUS,WltPaymentScreen,GET /api/wlt/intents/{intent_id},wltClient.wlt_intents_get,wlt_intents_get,planned,unit,Poll payment intent status,WLT,medium,medium,app-user:checkout.payment,"G-TRACE=1.0|G-PRIVACY-EXPORT"
+APP_USER_WLT_PAYMENT_CONFIRM,WltPaymentScreen,POST /api/wlt/intents/{intent_id}/confirm,wltClient.wlt_intents_confirm,wlt_intents_confirm,planned,unit,Confirm PSP callback for intent,WLT,high,medium,app-user:checkout.payment,"G-LEDGER-INVARIANTS|G-IDEMPOTENCY|G-TRACE=1.0|G-NO-SECRETS"
+APP_USER_WLT_CAPTURE_ADJUST,FinanceWebhookHandler,POST /api/wlt/intents/{intent_id}/capture-adjust,wltClient.wlt_capture_adjust,wlt_capture_adjust,planned,unit,Apply capture delta for adjustments,WLT,high,medium,system:settlements.capture,"G-LEDGER-INVARIANTS|G-IDEMPOTENCY|G-TRACE=1.0"
+APP_USER_WLT_SETTLEMENTS,DashFinSettlements,GET /wallet/settlements,wltClient.wlt_settlements_list,wlt_settlements_list,planned,none,List settlement batches,dash-fin:settlements,WLT,high,medium,"G-TRACE=1.0|G-PAGINATION|G-PRIVACY-EXPORT"
+

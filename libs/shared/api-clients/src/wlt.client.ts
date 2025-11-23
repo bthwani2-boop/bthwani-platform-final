@@ -7,6 +7,11 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: WLT (Wallet)
+ * Finance Impact: high (payment intents, settlements, transfers)
+ * Privacy Impact: medium
+ * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-PRIVACY-EXPORT
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';

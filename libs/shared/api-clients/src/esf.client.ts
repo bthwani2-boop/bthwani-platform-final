@@ -7,6 +7,11 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: ESF (Emergency Blood Donations)
+ * Finance Impact: none (matching/notifications only)
+ * Privacy Impact: high (PII + medical data in requests & chat)
+ * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0, G-IDEMPOTENCY
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';

@@ -19,29 +19,9 @@ module.exports = {
     '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-explicit-any': 'error',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-    // Prevent direct HTTP imports in apps and dashboards
-    'no-restricted-imports': [
-      'error',
-      {
-        patterns: [
-          {
-            group: ['axios', '*/axios'],
-            message:
-              'Direct axios import is not allowed in apps/* or dashboards/*. Use @bthwani/api-clients instead.',
-          },
-        ],
-        paths: [
-          {
-            name: 'axios',
-            message:
-              'Direct axios import is not allowed in apps/* or dashboards/*. Use @bthwani/api-clients instead.',
-          },
-        ],
-      },
-    ],
   },
   overrides: [
-    // Apply stricter rules for apps and dashboards
+    // Apply strict HTTP guard to apps, dashboards, and public web bundles
     {
       files: ['apps/**/*.{ts,tsx}', 'dashboards/**/*.{ts,tsx}', 'web/**/*.{ts,tsx}'],
       rules: {
@@ -52,14 +32,14 @@ module.exports = {
               {
                 group: ['axios', '*/axios'],
                 message:
-                  'Direct axios import is not allowed. Use @bthwani/api-clients for API calls.',
+                  'Direct axios import is not allowed. Use @bthwani/api-clients or approved HTTP wrappers instead.',
               },
             ],
             paths: [
               {
                 name: 'axios',
                 message:
-                  'Direct axios import is not allowed. Use @bthwani/api-clients for API calls.',
+                  'Direct axios import is not allowed. Use @bthwani/api-clients or approved HTTP wrappers instead.',
               },
             ],
           },
@@ -70,10 +50,22 @@ module.exports = {
             selector:
               "CallExpression[callee.name='fetch'][arguments.length>=1]",
             message:
-              'Direct fetch() calls are not allowed. Use @bthwani/api-clients for API calls.',
+              'Direct fetch() calls are not allowed in apps/dashboards/web bundles; use shared HTTP wrappers instead.',
           },
         ],
       },
     },
+    // Allow HTTP helpers in shared libs
+    {
+      files: [
+        'libs/shared/http-core/**/*.{ts,tsx}',
+        'libs/shared/api-clients/**/*.{ts,tsx}',
+      ],
+      rules: {
+        'no-restricted-imports': 'off',
+        'no-restricted-syntax': 'off',
+      },
+    },
   ],
 };
+

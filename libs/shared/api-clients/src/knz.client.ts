@@ -7,6 +7,11 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: KNZ (Marketplace)
+ * Finance Impact: medium (listings/orders connect to fees and escrow)
+ * Privacy Impact: high (user profiles, chat, disputes)
+ * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS, G-LEDGER-INVARIANTS
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';

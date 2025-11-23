@@ -8,362 +8,686 @@ export interface paths {
   "/api/amn/quotes": {
     /**
      * Create price quote and estimated arrival time
-     * @description Create a price quote for a trip between pickup and dropoff locations
+     * @description Create a price quote for a trip between pickup and dropoff locations.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:amn/quote, web-app:amn/quote
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["amn_quote_create"];
   };
   "/api/amn/trips": {
     /**
      * List passenger trips
-     * @description List trips for the authenticated passenger with cursor-based pagination
+     * @description List trips for the authenticated passenger with cursor-based pagination.
+     *
+     * Service Scope: AMN
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trips, web-app:amn/trips
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_trips_list"];
     /**
      * Create new trip from accepted quote
-     * @description Create a new trip based on an accepted quote
+     * @description Create a new trip based on an accepted quote.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-create, web-app:amn/trip-create
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_create"];
   };
   "/api/amn/trips/{id}": {
     /**
      * Get trip details
-     * @description Get current status and details of a specific trip
+     * @description Get current status and details of a specific trip.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_trip_get"];
   };
   "/api/amn/trips/{id}/cancel": {
     /**
      * Cancel trip (passenger)
-     * @description Cancel a pending or in-progress trip
+     * @description Cancel a pending or in-progress trip.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_cancel"];
   };
   "/api/amn/trips/{id}/rating": {
     /**
      * Rate completed trip
-     * @description Submit rating and feedback for a completed trip
+     * @description Submit rating and feedback for a completed trip.
+     *
+     * Service Scope: AMN
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-rating, web-app:amn/trip-rating
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["amn_trip_rate"];
   };
   "/api/amn/trips/{id}/sos": {
     /**
      * Create SOS event (passenger)
-     * @description Trigger an SOS event for an in-progress trip
+     * @description Trigger an SOS event for an in-progress trip.
+     *
+     * Service Scope: AMN+SND
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:amn/trip-sos, web-app:amn/trip-sos
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["amn_trip_sos"];
   };
   "/api/amn/trips/{id}/offers": {
     /**
      * Create counter offer (passenger)
-     * @description Create a counter offer for trip pricing
+     * @description Create a counter offer for trip pricing.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_offer_create"];
   };
   "/api/amn/trips/{id}/offers/{offer_id}/accept": {
     /**
      * Accept captain's offer (passenger)
-     * @description Accept a counter offer from captain
+     * @description Accept a counter offer from captain.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_offer_accept"];
   };
   "/api/amn/places/suggestions": {
     /**
      * Autocomplete places
-     * @description Get place suggestions for pickup/dropoff locations. Currently returns empty results - integration with external maps service (Google Maps, Mapbox, etc.) pending.
+     * @description Get place suggestions for pickup/dropoff locations.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:amn/places, web-app:amn/places
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["amn_places_autocomplete"];
   };
   "/api/amn/driver/trips/{id}": {
     /**
      * Get assigned trip details (captain)
-     * @description Get details of assigned trip for captain
+     * @description Get details of assigned trip for captain.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_trip_get_assigned"];
   };
   "/api/amn/driver/trips/{id}/accept": {
     /**
      * Accept assigned trip (captain)
-     * @description Accept an assigned trip
+     * @description Accept an assigned trip.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-accept
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_accept"];
   };
   "/api/amn/driver/trips/{id}/status": {
     /**
      * Update trip status (captain)
-     * @description Update trip status (arrived, onboard, in_trip, completed)
+     * @description Update trip status (arrived, onboard, in_trip, completed).
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-status
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_update_status"];
   };
   "/api/amn/driver/trips/{id}/payment-confirm": {
     /**
      * Confirm payment (captain)
-     * @description Confirm payment receipt (cash) or verify wallet payment
+     * @description Confirm payment receipt (cash) or verify wallet payment.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/payment-confirm
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_confirm_payment"];
   };
   "/api/amn/driver/trips/{id}/sos": {
     /**
      * Create SOS event (captain)
-     * @description Trigger an SOS event for an in-progress trip (captain)
+     * @description Trigger an SOS event for an in-progress trip (captain).
+     *
+     * Service Scope: AMN+SND
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-captain:amn/trip-sos
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["amn_trip_sos_driver"];
   };
   "/api/amn/driver/trips/{id}/offers/{offer_id}/respond": {
     /**
      * Respond to passenger offer (captain)
-     * @description Accept, reject, or counter passenger's offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
+     * @description Accept, reject, or counter passenger's offer.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-offers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_trip_offer_respond"];
   };
   "/api/amn/captain/offers": {
     /**
      * List pending offers (captain)
-     * @description List pending trip offers for the authenticated captain
+     * @description List pending trip offers for the authenticated captain.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/offers
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_captain_offers_list"];
   };
   "/api/amn/captain/offers/{offer_id}/accept": {
     /**
      * Accept offer (captain)
-     * @description Accept, reject, or counter a trip offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
+     * @description Accept, reject, or counter a trip offer.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/offers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_captain_offer_accept"];
   };
   "/api/amn/captain/trips": {
     /**
      * List captain trips
-     * @description List trips for the authenticated captain with cursor-based pagination
+     * @description List trips for the authenticated captain with cursor-based pagination.
+     *
+     * Service Scope: AMN
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trips
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_captain_trips_list"];
   };
   "/api/amn/captain/trips/{id}/status": {
     /**
      * Update trip status (captain)
-     * @description Update trip status (arrived, onboard, in_trip, completed)
+     * @description Update trip status (arrived, onboard, in_trip, completed).
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-status
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_captain_trip_update_status"];
   };
   "/api/amn/negotiations": {
     /**
      * Start fare negotiation (passenger)
-     * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range
+     * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_negotiation_start"];
   };
   "/api/amn/negotiations/{id}": {
     /**
      * Get negotiation session
-     * @description Get negotiation session details
+     * @description Get negotiation session details.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:amn/negotiation, app-captain:amn/negotiation
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_negotiation_get"];
   };
   "/api/amn/negotiations/{id}/propose": {
     /**
      * Propose next round (passenger)
-     * @description Propose a new fare for the next negotiation round
+     * @description Propose a new fare for the next negotiation round.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_negotiation_propose_next"];
   };
   "/api/amn/captain/negotiations/{id}/respond": {
     /**
      * Respond to negotiation (captain)
-     * @description Accept or reject a negotiation proposal
+     * @description Accept or reject a negotiation proposal.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/negotiation
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["amn_captain_negotiation_respond"];
   };
   "/api/amn/captain/negotiations": {
     /**
      * List negotiations (captain)
-     * @description List negotiation sessions for the authenticated captain
+     * @description List negotiation sessions for the authenticated captain.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/negotiations
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["amn_captain_negotiations_list"];
   };
   "/api/arb/offers": {
     /**
      * Search offers
-     * @description Search and filter service offers
+     * @description Search and filter service offers.
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:arb/offers, web-app:arb/offers
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["arb_offers_search"];
     /**
      * Create offer
-     * @description Create a new service offer with deposit rules
+     * @description Create a new service offer with deposit rules.
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/offer-create, web-partner:arb/offer-create
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_offers_create"];
   };
   "/api/arb/offers/{offer_id}": {
     /**
      * Get offer details
-     * @description Get offer details by ID
+     * @description Get offer details by ID.
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:arb/offer-details, web-app:arb/offer-details
+     * Guard Tags: G-TRACE=1.0
      */
     get: operations["arb_offers_get"];
     /**
      * Update offer
-     * @description Update offer details (partner only)
+     * @description Update offer details (partner only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/offer-edit, web-partner:arb/offer-edit
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     patch: operations["arb_offers_update"];
   };
   "/api/arb/bookings": {
     /**
      * List customer bookings
-     * @description List bookings for authenticated customer
+     * @description List bookings for authenticated customer.
+     *
+     * Service Scope: ARB
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:arb/bookings, web-app:arb/bookings
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["arb_bookings_list"];
     /**
      * Create booking
-     * @description Create a new booking with escrow hold
+     * @description Create a new booking with escrow hold.
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-create, web-app:arb/booking-create
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_bookings_create"];
   };
   "/api/arb/bookings/{booking_id}": {
     /**
      * Get booking details
-     * @description Get booking details by ID (customer or partner)
+     * @description Get booking details by ID (customer or partner).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["arb_bookings_get"];
     /**
      * Update booking status
-     * @description Update booking status (customer or partner)
+     * @description Update booking status (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_bookings_update_status"];
   };
   "/api/arb/bookings/{booking_id}/status": {
     /**
      * Update booking status via status endpoint
-     * @description Update booking status using the status endpoint (customer or partner)
+     * @description Update booking status using the status endpoint (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_bookings_update_status_via_path"];
   };
   "/api/arb/bookings/{booking_id}/confirm": {
     /**
      * Confirm booking
-     * @description Confirm a booking (customer or partner)
+     * @description Confirm a booking (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_bookings_confirm"];
   };
   "/api/arb/bookings/{booking_id}/reject": {
     /**
      * Reject booking
-     * @description Reject a booking (customer or partner)
+     * @description Reject a booking (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_bookings_reject"];
   };
   "/api/arb/bookings/{booking_id}/chat/messages": {
     /**
      * List chat messages
-     * @description List chat messages for a booking (customer or partner)
+     * @description List chat messages for a booking (customer or partner).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["arb_chat_messages_list"];
     /**
      * Send chat message
-     * @description Send a chat message (encrypted, phone/link masked)
+     * @description Send a chat message (encrypted, phone/link masked).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["arb_chat_messages_create"];
   };
   "/api/arb/bookings/{booking_id}/chat/escalate": {
     /**
      * Escalate chat to support
-     * @description Escalate a booking chat to support (customer or partner)
+     * @description Escalate a booking chat to support (customer or partner).
+     *
+     * Service Scope: ARB+SND
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["arb_chat_escalate"];
   };
   "/api/arb/bookings/{booking_id}/chat/audit": {
     /**
      * Get audit chat messages
-     * @description Get unencrypted chat messages for compliance (support/admin only, step-up required)
+     * @description Get unencrypted chat messages for compliance (support/admin only, step-up required).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["arb_chat_audit_get"];
   };
   "/api/arb/bookings/{booking_id}/amendments": {
     /**
      * List booking amendments
-     * @description List amendments for a booking (customer or partner)
+     * @description List amendments for a booking (customer or partner).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["arb_amendments_list"];
     /**
      * Create booking amendment
-     * @description Create a booking amendment (price change or schedule change)
+     * @description Create a booking amendment (price change or schedule change).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_amendments_create"];
   };
   "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept": {
     /**
      * Accept amendment
-     * @description Accept a booking amendment (counterparty only)
+     * @description Accept a booking amendment (counterparty only).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_amendments_accept"];
   };
   "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject": {
     /**
      * Reject amendment
-     * @description Reject a booking amendment (counterparty only)
+     * @description Reject a booking amendment (counterparty only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_amendments_reject"];
   };
   "/api/arb/partner/bookings": {
     /**
      * List partner bookings
-     * @description List bookings for authenticated partner
+     * @description List bookings for authenticated partner.
+     *
+     * Service Scope: ARB
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/bookings, web-partner:arb/bookings
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["arb_partner_bookings_list"];
   };
   "/api/arb/partner/bookings/{booking_id}": {
     /**
      * Get partner booking details
-     * @description Get booking details by ID (partner only)
+     * @description Get booking details by ID (partner only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["arb_partner_bookings_get"];
   };
   "/api/arb/partner/bookings/{booking_id}/confirm": {
     /**
      * Confirm booking
-     * @description Confirm a booking (partner only)
+     * @description Confirm a booking (partner only).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_partner_bookings_confirm"];
   };
   "/api/arb/partner/bookings/{booking_id}/reject": {
     /**
      * Reject booking
-     * @description Reject a booking (partner only)
+     * @description Reject a booking (partner only).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["arb_partner_bookings_reject"];
   };
   "/api/arb/admin/config": {
     /**
      * Get configuration
-     * @description Get ARB service configuration (admin only)
+     * @description Get ARB service configuration (admin only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:arb/config
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["arb_admin_config_get"];
     /**
      * Update configuration
-     * @description Update ARB service configuration (admin only, step-up required)
+     * @description Update ARB service configuration (admin only, step-up required).
+     *
+     * Service Scope: ARB
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-admin:arb/config
+     * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     patch: operations["arb_admin_config_update"];
   };
   "/api/arb/admin/kpis": {
     /**
      * Get KPIs
-     * @description Get ARB service KPIs (admin only)
+     * @description Get ARB service KPIs (admin only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:arb/kpis
+     * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
      */
     get: operations["arb_admin_kpis_get"];
   };
   "/api/arb/support/disputes": {
     /**
      * List disputes
-     * @description List booking disputes (support only)
+     * @description List booking disputes (support only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:arb/disputes
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["arb_support_disputes_list"];
   };
   "/api/arb/support/bookings/{booking_id}": {
     /**
      * Get support booking
-     * @description Get booking details with audit messages (support only)
+     * @description Get booking details with audit messages (support only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:arb/booking-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["arb_support_bookings_get"];
   };
   "/api/arb/support/resolutions": {
     /**
      * Apply dispute resolution
-     * @description Apply dispute resolution (support only, step-up required)
+     * @description Apply dispute resolution (support only, step-up required).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: dash-support:arb/resolutions
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
      */
     post: operations["arb_support_resolutions_apply"];
   };
@@ -652,98 +976,182 @@ export interface paths {
   "/api/dls/home": {
     /**
      * Load DSH home feed
-     * @description Load DSH home feed (categories + featured stores) for current zone/city
+     * @description Load DSH home feed (categories + featured stores) for current zone/city.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/home, web-app:dls/home
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["dsh_home_load"];
   };
   "/api/dls/home/banners": {
     /**
      * List DSH banners & campaigns
-     * @description Fetch marketing banners and campaigns for DSH home by zone
+     * @description Fetch marketing banners and campaigns for DSH home by zone.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/home, web-app:dls/home
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["dsh_home_banners_list"];
   };
   "/api/dls/zone/select": {
     /**
      * Change active DSH zone
-     * @description Switch active delivery zone/city and refresh home feed
+     * @description Switch active delivery zone/city and refresh home feed.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/zone-picker, web-app:header/zone-picker
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     post: operations["dsh_zone_change"];
   };
   "/api/dls/stores": {
     /**
      * List stores by category
-     * @description List stores for a given category with filters (rating, ETA, distance)
+     * @description List stores for a given category with filters (rating, ETA, distance).
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/stores-list, web-app:dls/stores-list
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["dsh_stores_list"];
   };
   "/api/dls/stores/{store_id}/items": {
     /**
      * List store items/menu
-     * @description List items/menu for a store with variants/options
+     * @description List items/menu for a store with variants/options.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+     * Guard Tags: G-TRACE=1.0
      */
     get: operations["dsh_store_items_list"];
   };
   "/api/dls/search": {
     /**
      * Search items/stores
-     * @description Search within DSH (stores/items) using text + filters
+     * @description Search within DSH (stores/items) using text and filters.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/search, web-app:dls/search
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["dsh_search_items"];
   };
   "/api/dls/cart/init": {
     /**
      * Init or load cart
-     * @description Create or load active cart for user+zone+store(s)
+     * @description Create or load active cart for user, zone and store(s).
+     *
+     * Service Scope: DSH
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["dsh_cart_init"];
   };
   "/api/dls/cart/{cart_id}/items": {
     /**
      * Add item to cart
-     * @description Add item with options to active cart and recalc line totals
+     * @description Add item with options to active cart and recalc line totals.
+     *
+     * Service Scope: DSH
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["dsh_cart_item_add"];
   };
   "/api/dls/cart/{cart_id}/items/{item_id}": {
     /**
      * Update/remove cart item
-     * @description Update quantity/options or remove an item from cart
+     * @description Update quantity/options or remove an item from cart.
+     *
+     * Service Scope: DSH
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     patch: operations["dsh_cart_item_update"];
   };
   "/api/dls/cart/{cart_id}/pricing": {
     /**
      * Price cart snapshot
-     * @description Calculate cart totals (subtotal, delivery, fees) with timeout guard
+     * @description Calculate cart totals (subtotal, delivery fees) with timeout guard.
+     *
+     * Service Scope: DSH
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
      */
     get: operations["dsh_cart_price"];
   };
   "/api/dls/cart/{cart_id}/coupon/apply": {
     /**
      * Apply coupon to cart
-     * @description Validate and apply coupon/discount to cart (if enabled)
+     * @description Validate and apply coupon/discount to cart if enabled.
+     *
+     * Service Scope: DSH+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["dsh_cart_coupon_apply"];
   };
   "/api/dls/checkout/payment-method": {
     /**
      * Select payment method
-     * @description Select payment method for DSH order (COD, wallet later)
+     * @description Select payment method for DSH order (COD, wallet, later).
+     *
+     * Service Scope: DSH+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:dls/checkout, web-app:dls/checkout
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["dsh_checkout_payment_method_select"];
   };
   "/api/dls/orders/{order_id}/chat": {
     /**
      * Open order chat
-     * @description Open user-captain chat room for specific DSH order
+     * @description Open user-captain chat room for specific DSH order.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:dls/order-chat, app-captain:dls/order-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["dsh_order_chat_open"];
   };
   "/api/dls/orders/{order_id}/disputes": {
     /**
      * Open dispute/support case
-     * @description Open dispute/support ticket for specific DSH order
+     * @description Open dispute or support ticket for specific DSH order.
+     *
+     * Service Scope: DSH+ARB+MRF
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-user:dls/order-details, dash-crm:dls/case-create
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["dsh_order_dispute_open"];
   };
@@ -2123,12 +2531,24 @@ export interface paths {
   "/esf/requests": {
     /**
      * List my requests
-     * @description List all requests created by the authenticated user
+     * @description List all requests created by the authenticated user.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:esf/requests
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["esf_requests_list"];
     /**
      * Create ESF request
      * @description Create a new blood donation request. Triggers matching engine and notifications.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/request-create
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS
      */
     post: operations["esf_request_create"];
   };
@@ -2136,27 +2556,51 @@ export interface paths {
     /**
      * Get request details
      * @description Get details of a specific request. Accessible by requester or matched donor.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:esf/request-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["esf_request_get"];
   };
   "/esf/matches/inbox": {
     /**
      * Donor matches inbox
-     * @description List all matches for the authenticated donor
+     * @description List all matches for the authenticated donor.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/matches
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["esf_donor_matches_inbox"];
   };
   "/esf/me/availability": {
     /**
      * Update donor availability
-     * @description Update donor availability status and profile information
+     * @description Update donor availability status and profile information.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/me/availability
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
      */
     patch: operations["esf_donor_availability_update"];
   };
   "/esf/me/profile": {
     /**
      * Get ESF donor profile
-     * @description Get the authenticated user's ESF donor profile
+     * @description Get the authenticated user's ESF donor profile.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/me/profile
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["esf_me_profile_get"];
   };
@@ -2164,11 +2608,23 @@ export interface paths {
     /**
      * List chat messages
      * @description List chat messages for a request. Messages are decrypted automatically.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:esf/requests/{request_id}/messages
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["esf_request_messages_list"];
     /**
      * Send chat message
      * @description Send an encrypted chat message. Phone numbers and payment content are filtered.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:esf/requests/{request_id}/messages
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
      */
     post: operations["esf_request_message_create"];
   };
@@ -2176,6 +2632,12 @@ export interface paths {
     /**
      * Accept match
      * @description Accept a blood donation match. Updates request status to confirmed and notifies requester.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/matches/{match_id}/accept
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     patch: operations["esf_match_accept"];
   };
@@ -2183,6 +2645,12 @@ export interface paths {
     /**
      * Decline match
      * @description Decline a blood donation match. Does not affect request status.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/matches/{match_id}/decline
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     patch: operations["esf_match_decline"];
   };
@@ -2190,6 +2658,12 @@ export interface paths {
     /**
      * Admin search
      * @description Search requests with filters. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: high
+     * Surface: dash-admin:esf/requests
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
      */
     get: operations["esf_admin_requests_search"];
   };
@@ -2197,11 +2671,23 @@ export interface paths {
     /**
      * Get runtime config
      * @description Get runtime configuration. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
      */
     get: operations["esf_admin_config_get"];
     /**
      * Update runtime config
      * @description Update runtime configuration. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY
      */
     patch: operations["esf_admin_config_update"];
   };
@@ -2209,6 +2695,12 @@ export interface paths {
     /**
      * Get metrics
      * @description Get service metrics and KPIs. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/metrics
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
      */
     get: operations["esf_admin_metrics_get"];
   };
@@ -2216,6 +2708,12 @@ export interface paths {
     /**
      * Get alerts
      * @description Get yellow/red alerts. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/alerts
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
      */
     get: operations["esf_admin_alerts_get"];
   };
@@ -2223,6 +2721,12 @@ export interface paths {
     /**
      * Support view of a request
      * @description Get request details with masking. RBAC/ABAC enforced.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:esf/requests/{request_id}
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["esf_support_request_detail"];
   };
@@ -2230,6 +2734,12 @@ export interface paths {
     /**
      * Support messages (masked)
      * @description Get chat messages with masking. Strict RBAC/ABAC enforced.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:esf/requests/{request_id}/messages
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
      */
     get: operations["esf_support_messages_list"];
   };
@@ -2237,6 +2747,12 @@ export interface paths {
     /**
      * Apply moderation action
      * @description Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:esf/actions
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY
      */
     post: operations["esf_support_action_apply"];
   };
@@ -2485,61 +3001,115 @@ export interface paths {
   "/knz/home-feed": {
     /**
      * Get home feed (categories and featured listings)
-     * @description Returns categories and featured/recent listings for marketplace home page
+     * @description Returns categories and featured/recent listings for marketplace home page.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/home, web-app:knz/home
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["knz_get_home_feed"];
   };
   "/knz/search": {
     /**
      * Search listings
-     * @description Search and filter marketplace listings
+     * @description Search and filter marketplace listings.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/search, web-app:knz/search
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["knz_search_listings"];
   };
   "/knz/categories": {
     /**
      * List categories
-     * @description Get list of active categories
+     * @description Get list of active categories.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/categories, web-app:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["knz_get_categories"];
   };
   "/knz/listings/{listing_id}": {
     /**
      * Get listing by ID
-     * @description Retrieve a single listing by ID
+     * @description Retrieve a single listing by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-TRACE=1.0
      */
     get: operations["knz_get_listing"];
   };
   "/knz/listings/{listing_id}/favorite": {
     /**
      * Toggle favorite for a listing
-     * @description Add or remove a listing from user favorites
+     * @description Add or remove a listing from user favorites.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["knz_toggle_favorite"];
   };
   "/knz/listings/favorites": {
     /**
      * List user favorites
-     * @description Get list of user's favorite listings
+     * @description Get list of user's favorite listings.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:knz/favorites, web-app:knz/favorites
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["knz_get_favorites"];
   };
   "/knz/orders": {
     /**
      * List orders
-     * @description Get list of user orders (as buyer or seller)
+     * @description Get list of user orders (as buyer or seller).
+     *
+     * Service Scope: KNZ
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:knz/orders, web-app:knz/orders
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["knz_list_orders"];
     /**
      * Create a new KNZ order
      * @description Create a new order for a marketplace listing. Requires Idempotency-Key header.
+     *
+     * Service Scope: KNZ+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_create_order"];
   };
   "/knz/orders/{id}": {
     /**
      * Get order by ID
-     * @description Retrieve a single order by ID
+     * @description Retrieve a single order by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["knz_get_order"];
   };
@@ -2547,6 +3117,12 @@ export interface paths {
     /**
      * Fund escrow for an order
      * @description Create escrow hold for order payment. Requires Idempotency-Key header.
+     *
+     * Service Scope: KNZ+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_fund_escrow"];
   };
@@ -2554,63 +3130,123 @@ export interface paths {
     /**
      * Dispatch order to DLS for delivery
      * @description Create DLS delivery job for order. Requires Idempotency-Key header.
+     *
+     * Service Scope: KNZ+DSH
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_dispatch_dls"];
   };
   "/knz/orders/{id}/cancel": {
     /**
      * Cancel an order
-     * @description Cancel an order (buyer only)
+     * @description Cancel an order (buyer only).
+     *
+     * Service Scope: KNZ+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_cancel_order"];
   };
   "/knz/listings/{listing_id}/chat/messages": {
     /**
      * List chat messages for a listing
-     * @description Get chat messages between buyer and seller for a listing
+     * @description Get chat messages between buyer and seller for a listing.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["knz_list_chat_messages"];
     /**
      * Send a chat message
-     * @description Send a message in listing chat thread
+     * @description Send a message in listing chat thread.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["knz_send_chat_message"];
   };
   "/knz/listings/{listing_id}/chat/messages/read": {
     /**
      * Mark messages as read
-     * @description Mark chat messages as read
+     * @description Mark chat messages as read.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     put: operations["knz_mark_messages_read"];
   };
   "/knz/reports": {
     /**
      * Report abuse for a listing
-     * @description Create an abuse report for a listing
+     * @description Create an abuse report for a listing.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["knz_create_abuse_report"];
   };
   "/knz/admin/categories": {
     /**
      * List categories
-     * @description Get list of categories with filtering
+     * @description Get list of categories with filtering.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_list_categories"];
     /**
      * Create a new category
      * @description Create a new marketplace category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_create_category"];
   };
   "/knz/admin/categories/{category_id}": {
     /**
      * Get category by ID
-     * @description Retrieve a single category by ID
+     * @description Retrieve a single category by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_get_category"];
     /**
      * Update a category
      * @description Update an existing category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     put: operations["knz_admin_update_category"];
   };
@@ -2618,6 +3254,12 @@ export interface paths {
     /**
      * Enable a category
      * @description Enable a category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_enable_category"];
   };
@@ -2625,114 +3267,216 @@ export interface paths {
     /**
      * Disable a category
      * @description Disable a category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_disable_category"];
   };
   "/knz/admin/fees": {
     /**
      * List fee profiles
-     * @description Get list of fee profiles with filtering
+     * @description Get list of fee profiles with filtering.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_list_fee_profiles"];
     /**
      * Create a new fee profile
      * @description Create a new fee profile. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_create_fee_profile"];
   };
   "/knz/admin/fees/{id}": {
     /**
      * Get fee profile by ID
-     * @description Retrieve a single fee profile by ID
+     * @description Retrieve a single fee profile by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_get_fee_profile"];
     /**
      * Update a fee profile
      * @description Update an existing fee profile. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     put: operations["knz_admin_update_fee_profile"];
   };
   "/knz/admin/fees/scope/{scope}": {
     /**
      * Find fee profiles by scope
-     * @description Find fee profiles matching a specific scope
+     * @description Find fee profiles matching a specific scope.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_find_fee_profiles_by_scope"];
   };
   "/knz/admin/abuse/reports": {
     /**
      * List abuse reports
-     * @description Get list of abuse reports with filtering
+     * @description Get list of abuse reports with filtering.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_admin_list_abuse_reports"];
   };
   "/knz/admin/abuse/reports/{id}": {
     /**
      * Get abuse report by ID
-     * @description Retrieve a single abuse report by ID
+     * @description Retrieve a single abuse report by ID.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_admin_get_abuse_report"];
   };
   "/knz/admin/abuse/reports/{id}/resolve": {
     /**
      * Resolve an abuse report
-     * @description Resolve an abuse report with action (dismiss, resolve, escalate)
+     * @description Resolve an abuse report with action (dismiss, resolve, escalate).
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     put: operations["knz_admin_resolve_abuse_report"];
   };
   "/knz/admin/abuse/listings/{id}/moderate": {
     /**
      * Moderate a listing
-     * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate)
+     * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/listings
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["knz_admin_moderate_listing"];
   };
   "/knz/reporting/listings": {
     /**
      * List listings with filtering
-     * @description Get list of listings for reporting/analytics
+     * @description Get list of listings for reporting/analytics.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/listings
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_list_listings"];
   };
   "/knz/reporting/listings/{id}": {
     /**
      * Get listing by ID
-     * @description Retrieve a single listing by ID for reporting
+     * @description Retrieve a single listing by ID for reporting.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/listings
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_get_listing"];
   };
   "/knz/reporting/orders": {
     /**
      * List orders with filtering
-     * @description Get list of orders for reporting/analytics
+     * @description Get list of orders for reporting/analytics.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/orders
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_list_orders"];
   };
   "/knz/reporting/orders/{id}": {
     /**
      * Get order by ID
-     * @description Retrieve a single order by ID for reporting
+     * @description Retrieve a single order by ID for reporting.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/orders
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_get_order"];
   };
   "/knz/reporting/abuse-reports": {
     /**
      * List abuse reports with filtering
-     * @description Get list of abuse reports for reporting/analytics
+     * @description Get list of abuse reports for reporting/analytics.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-bi:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_list_abuse_reports"];
   };
   "/knz/reporting/abuse-reports/{id}": {
     /**
      * Get abuse report by ID
-     * @description Retrieve a single abuse report by ID for reporting
+     * @description Retrieve a single abuse report by ID for reporting.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-bi:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_get_abuse_report"];
   };
   "/knz/reporting/metrics": {
     /**
      * Get KNZ metrics and KPIs
-     * @description Get marketplace metrics and KPIs
+     * @description Get marketplace metrics and KPIs.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/metrics
+     * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
      */
     get: operations["knz_reporting_get_metrics"];
   };
@@ -2740,27 +3484,51 @@ export interface paths {
     /**
      * Export KNZ data (masked)
      * @description Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:knz/export
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["knz_export_data"];
   };
   "/knz/admin/ssot/decisions": {
     /**
      * Get KNZ-related SSOT decisions
-     * @description Get SSOT decisions related to KNZ service
+     * @description Get SSOT decisions related to KNZ service.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/decisions
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_ssot_get_decisions"];
   };
   "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}": {
     /**
      * Get parity/trace/gaps for KNZ artifacts
-     * @description Get parity, traceability, and gap information for KNZ artifacts
+     * @description Get parity, traceability, and gap information for KNZ artifacts.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/parity
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_ssot_get_parity"];
   };
   "/knz/admin/ssot/guards": {
     /**
      * Get guard statuses for KNZ
-     * @description Get status of all guards for KNZ service
+     * @description Get status of all guards for KNZ service.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/guards
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_ssot_get_guard_statuses"];
   };
@@ -2768,6 +3536,12 @@ export interface paths {
     /**
      * Approve an SSOT decision
      * @description Approve an SSOT decision. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/decisions
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_ssot_approve_decision"];
   };
@@ -2781,6 +3555,12 @@ export interface paths {
      * **Auth:** Optional. Anonymous for web; JWT for personalized results in app.
      *
      * **Filters:** keyword, region, city, skills, experience_years, entity_type, status.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: web:kwd/search, app-user:kwd/search
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["kwd_listings_search"];
   };
@@ -2790,6 +3570,12 @@ export interface paths {
      * @description Get full details of a job listing.
      *
      * **Auth:** Optional. Published listings are publicly readable.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: web:kwd/listing, app-user:kwd/listing
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["kwd_listing_get"];
     /**
@@ -2799,6 +3585,12 @@ export interface paths {
      * **Auth:** User JWT (owner) or Admin JWT.
      *
      * **Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-delete
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     delete: operations["kwd_listing_delete"];
     /**
@@ -2808,6 +3600,12 @@ export interface paths {
      * **Auth:** User JWT (owner) or Admin JWT.
      *
      * **Note:** Some fields may be locked after approval per policy.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-update
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     patch: operations["kwd_listing_update"];
   };
@@ -2821,6 +3619,12 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Initial Status:** Typically pending_review (subject to moderation workflow).
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-create
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     post: operations["kwd_listing_create"];
   };
@@ -2834,6 +3638,12 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Severity:** Aggregated across multiple reports.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-report
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     post: operations["kwd_listing_report"];
   };
@@ -2845,6 +3655,12 @@ export interface paths {
      * **Auth:** Admin JWT.
      *
      * **Pagination:** Cursor-based.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:kwd/review-queue
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT
      */
     get: operations["kwd_admin_listings_review"];
   };
@@ -2858,6 +3674,12 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/decision
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     post: operations["kwd_admin_listing_decision"];
   };
@@ -2867,6 +3689,12 @@ export interface paths {
      * @description Get skills catalog with synonyms for autocomplete and filters.
      *
      * **Auth:** Admin JWT.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/catalog/skills
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["kwd_admin_catalog"];
     /**
@@ -2876,6 +3704,12 @@ export interface paths {
      * **Auth:** Admin JWT + Step-Up.
      *
      * **Audit:** Immutable audit log; may trigger search index rebuild.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/catalog/skills
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     patch: operations["kwd_admin_catalog_update"];
   };
@@ -2885,6 +3719,12 @@ export interface paths {
      * @description Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).
      *
      * **Auth:** Admin JWT.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/ranking
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["kwd_admin_ranking_config"];
     /**
@@ -2894,6 +3734,12 @@ export interface paths {
      * **Auth:** Admin JWT + Step-Up.
      *
      * **Audit:** Immutable audit log.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/ranking
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     patch: operations["kwd_admin_ranking_update"];
   };
@@ -2905,6 +3751,12 @@ export interface paths {
      * **Auth:** Support JWT.
      *
      * **Pagination:** Cursor-based.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:kwd/reports
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
      */
     get: operations["kwd_support_reports_inbox"];
   };
@@ -2914,6 +3766,12 @@ export interface paths {
      * @description Get full listing details including all reports and prior actions.
      *
      * **Auth:** Support JWT.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:kwd/listing-detail
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["kwd_support_listing_detail"];
   };
@@ -2927,39 +3785,75 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Audit:** Immutable audit log; reason required.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:kwd/actions
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     post: operations["kwd_support_action_apply"];
   };
   "/api/mrf/health": {
     /**
      * Service health probe
-     * @description Liveness/readiness probe for infrastructure monitoring
+     * @description Liveness/readiness probe for infrastructure monitoring.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: none
+     * Surface: system:health
+     * Guard Tags: G-TRACE=1.0
      */
     get: operations["mrf_health"];
   };
   "/api/mrf/reports": {
     /**
      * List reports
-     * @description List user's lost/found reports with optional filters
+     * @description List user's lost/found reports with optional filters.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/reports, web-app:mrf/reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["mrf_reports_list"];
     /**
      * Create lost/found report
      * @description Create a new lost or found item report. Triggers matching engine and notifications.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/report-create, web-app:mrf/report-create
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["mrf_report_create"];
   };
   "/api/mrf/reports/{id}": {
     /**
      * Get report details
-     * @description Get detailed information about a specific report
+     * @description Get detailed information about a specific report.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/report-details, web-app:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["mrf_report_get"];
   };
   "/api/mrf/reports/{id}/matches": {
     /**
      * Get matches for report
-     * @description List all matches found for a specific report
+     * @description List all matches found for a specific report.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/report-matches, web-app:mrf/report-matches
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["mrf_report_matches_list"];
   };
@@ -2967,6 +3861,12 @@ export interface paths {
     /**
      * Respond to match
      * @description Accept or decline a match. Triggers notifications.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/match-respond, web-app:mrf/match-respond
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["mrf_match_respond"];
   };
@@ -2974,6 +3874,12 @@ export interface paths {
     /**
      * Create claim
      * @description Create a claim for item recovery. Requires match to be accepted.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/claim-create, web-app:mrf/claim-create
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["mrf_claim_create"];
   };
@@ -2981,11 +3887,23 @@ export interface paths {
     /**
      * List chat messages
      * @description List chat messages for a match. Messages are decrypted automatically.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/chat, web-app:mrf/chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["mrf_messages_list"];
     /**
      * Send chat message
      * @description Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/chat, web-app:mrf/chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["mrf_message_create"];
   };
@@ -2993,6 +3911,12 @@ export interface paths {
     /**
      * Admin list all reports
      * @description List all reports with filters. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_admin_reports_list"];
   };
@@ -3000,6 +3924,12 @@ export interface paths {
     /**
      * Admin get report details
      * @description Get detailed information about a specific report. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_admin_report_get"];
   };
@@ -3007,6 +3937,12 @@ export interface paths {
     /**
      * Update report status
      * @description Update report status. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["mrf_admin_report_status_update"];
   };
@@ -3014,6 +3950,12 @@ export interface paths {
     /**
      * Admin list all claims
      * @description List all claims with optional status filter. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claims
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_admin_claims_list"];
   };
@@ -3021,6 +3963,12 @@ export interface paths {
     /**
      * Admin get claim details
      * @description Get detailed information about a specific claim. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_admin_claim_get"];
   };
@@ -3028,6 +3976,12 @@ export interface paths {
     /**
      * Approve claim
      * @description Approve a claim. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["mrf_admin_claim_approve"];
   };
@@ -3035,34 +3989,64 @@ export interface paths {
     /**
      * Reject claim
      * @description Reject a claim with reason. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["mrf_admin_claim_reject"];
   };
   "/api/mrf/support/reports": {
     /**
      * Support list reports
-     * @description List reports for support operations
+     * @description List reports for support operations.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_support_reports_list"];
   };
   "/api/mrf/support/reports/{id}": {
     /**
      * Support get report details
-     * @description Get detailed information about a specific report for support
+     * @description Get detailed information about a specific report for support.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_support_report_get"];
   };
   "/api/mrf/support/matches/{id}": {
     /**
      * Support get match details
-     * @description Get detailed information about a specific match for support
+     * @description Get detailed information about a specific match for support.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/match-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_support_match_get"];
   };
   "/api/mrf/support/claims/{id}": {
     /**
      * Support get claim details
-     * @description Get detailed information about a specific claim for support
+     * @description Get detailed information about a specific claim for support.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["mrf_support_claim_get"];
   };
@@ -3614,6 +4598,12 @@ export interface paths {
     /**
      * إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
      * @description Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:checkout.payment
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["wlt_intents_create"];
   };
@@ -3621,6 +4611,12 @@ export interface paths {
     /**
      * استعلام حالة نية الدفع الحالية.
      * @description Retrieves the latest state of an existing wallet payment intent.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:checkout.payment
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_intents_get"];
   };
@@ -3628,6 +4624,12 @@ export interface paths {
     /**
      * تأكيد نية الدفع بعد رد مزود الدفع.
      * @description Confirms a wallet payment intent using the PSP callback payload.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:checkout.payment
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
      */
     post: operations["wlt_intents_confirm"];
   };
@@ -3635,6 +4637,12 @@ export interface paths {
     /**
      * تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
      * @description Applies a capture delta to align wallet settlement amounts with downstream order changes.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:settlements.capture
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
      */
     post: operations["wlt_capture_adjust"];
   };
@@ -3642,6 +4650,12 @@ export interface paths {
     /**
      * Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
      * @description Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: system:webhooks.refunds
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
      */
     post: operations["wlt_refunds_inbound"];
   };
@@ -3649,6 +4663,12 @@ export interface paths {
     /**
      * استعلام رصيد حساب محفظة محدد.
      * @description Retrieves the current balance for a specific wallet account.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:wlt.wallet
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_accounts_balance"];
   };
@@ -3656,6 +4676,12 @@ export interface paths {
     /**
      * قائمة المعاملات المالية للحساب.
      * @description Lists ledger transactions for a wallet account with cursor pagination.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-user:wlt.wallet
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["wlt_accounts_transactions"];
   };
@@ -3663,6 +4689,12 @@ export interface paths {
     /**
      * تحويل داخلي بين حسابات المحفظة.
      * @description Executes an internal transfer between two wallet accounts.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: system:transfers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["wlt_transfers_create"];
   };
@@ -3670,48 +4702,90 @@ export interface paths {
     /**
      * إنشاء حجز (escrow/hold) على حساب.
      * @description Creates an escrow hold on a customer account for an order/booking/trip.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:holds
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
      */
     post: operations["wlt_holds_create"];
   };
   "/subscriptions/status": {
     /**
      * حالة الاشتراك الحالية للشريك
-     * @description Gets current subscription status for partner
+     * @description Gets current subscription status for partner.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.status
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_subscriptions_status"];
   };
   "/subscriptions/plans": {
     /**
      * قائمة خطط الاشتراك المتاحة
-     * @description Gets available subscription plans (Free, Pro, Pro+)
+     * @description Gets available subscription plans (Free, Pro, Pro+).
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.plans
+     * Guard Tags: G-TRACE=1.0
      */
     get: operations["wlt_subscriptions_plans"];
   };
   "/subscriptions/checkout": {
     /**
      * إتمام شراء اشتراك
-     * @description Checks out subscription with payment via wallet balance or settlement deduction
+     * @description Checks out subscription with payment via wallet balance or settlement deduction.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-partner:subscriptions.checkout
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
      */
     post: operations["wlt_subscriptions_checkout"];
   };
   "/subscriptions/invoices": {
     /**
      * قائمة فواتير الاشتراك
-     * @description List partner subscription invoices
+     * @description List partner subscription invoices.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.invoices
+     * Guard Tags: G-TRACE=1.0, G-PAGINATION
      */
     get: operations["wlt_subscriptions_invoices_list"];
   };
   "/subscriptions/invoices/{invoice_id}": {
     /**
      * تفاصيل فاتورة الاشتراك
-     * @description Get subscription invoice details
+     * @description Get subscription invoice details.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.invoice
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_subscriptions_invoice_get"];
   };
   "/subscriptions/cancel": {
     /**
      * إلغاء الاشتراك
-     * @description Cancel subscription
+     * @description Cancel subscription.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:subscriptions.cancel
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
      */
     post: operations["wlt_subscriptions_cancel"];
   };
@@ -3719,6 +4793,12 @@ export interface paths {
     /**
      * إطلاق حجز إلى الرصيد أو حساب مستهدف.
      * @description Releases a hold to balance or target accounts.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:holds
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
      */
     post: operations["wlt_holds_release"];
   };
@@ -3726,6 +4806,12 @@ export interface paths {
     /**
      * شحن عبر مقدم خدمة الدفع الخارجي.
      * @description Charges via external payment provider and maps to wallet.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:payments.charge
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
      */
     post: operations["wlt_providers_charge"];
   };
@@ -3733,6 +4819,12 @@ export interface paths {
     /**
      * Webhook لإشعارات مقدم الخدمة.
      * @description Webhook endpoint for payment provider notifications with HMAC verification.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: system:webhooks.provider
+     * Guard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
      */
     post: operations["wlt_providers_webhook"];
   };
@@ -3740,11 +4832,23 @@ export interface paths {
     /**
      * قائمة دفعات التسوية.
      * @description Lists settlement batches with cursor pagination.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-finance:settlements
+     * Guard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT
      */
     get: operations["wlt_settlements_list"];
     /**
      * إنشاء دفعة تسوية جديدة.
      * @description Creates a new settlement batch per criteria with Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: dash-finance:settlements
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
      */
     post: operations["wlt_settlements_create"];
   };
@@ -3752,6 +4856,12 @@ export interface paths {
     /**
      * الموافقة على دفعة تسوية (dual-sign).
      * @description Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: dash-finance:settlements
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC
      */
     post: operations["wlt_settlements_approve"];
   };
@@ -3759,6 +4869,12 @@ export interface paths {
     /**
      * تصدير بيانات مالية.
      * @description Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: high
+     * Surface: dash-finance:exports
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
      */
     post: operations["wlt_exports_statements"];
   };
@@ -3766,6 +4882,12 @@ export interface paths {
     /**
      * نظرة عامة على الوضع المالي للشريك.
      * @description Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-partner:partner.finance.overview
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_partner_finance_overview"];
   };
@@ -3773,6 +4895,12 @@ export interface paths {
     /**
      * دفتر الأستاذ للشريك.
      * @description Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-partner:partner.ledger
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["wlt_partner_ledger"];
   };
@@ -3780,6 +4908,12 @@ export interface paths {
     /**
      * قائمة تسويات الشريك.
      * @description Lists partner settlements. Read-only, masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-partner:partner.settlements
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["wlt_partner_settlements_list"];
   };
@@ -3787,6 +4921,12 @@ export interface paths {
     /**
      * تفاصيل تسوية شريك محدد.
      * @description Gets settlement details for a partner. Read-only, masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-partner:partner.settlements
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_partner_settlements_get"];
   };
@@ -3794,6 +4934,12 @@ export interface paths {
     /**
      * تصدير تقرير مالي للشريك.
      * @description Exports finance report for partner. Always masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: high
+     * Surface: app-partner:partner.finance.overview
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     post: operations["wlt_partner_exports"];
   };
@@ -3801,6 +4947,12 @@ export interface paths {
     /**
      * حدود COD للكابتن.
      * @description Gets COD float/exposure limits for a captain.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:captain.cod.limits
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["wlt_cod_captains_limits"];
   };
@@ -3808,11 +4960,23 @@ export interface paths {
     /**
      * استرجاع إعدادات WLT.
      * @description Gets WLT runtime config (scoped VARs).
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["wlt_config_get"];
     /**
      * تحديث إعدادات WLT.
      * @description Updates WLT runtime config via preview/publish. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     patch: operations["wlt_config_update"];
   };
@@ -3820,6 +4984,12 @@ export interface paths {
     /**
      * نشر إعدادات مسودة.
      * @description Publishes draft config. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     post: operations["wlt_config_publish"];
   };
@@ -3827,6 +4997,12 @@ export interface paths {
     /**
      * التراجع عن إعدادات منشورة.
      * @description Rollbacks published config. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     post: operations["wlt_config_rollback"];
   };
@@ -3834,6 +5010,12 @@ export interface paths {
     /**
      * لقطة محجوبة للحساب للتشخيص.
      * @description Gets masked snapshot for support diagnostics.
+     *
+     * Service Scope: WLT
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:support.wallet.snapshot
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["wlt_support_account_snapshot"];
   };
@@ -4309,7 +5491,10 @@ export interface components {
       notes?: string;
     };
     ArbChatMessage: {
-      /** Format: uuid */
+      /**
+       * Format: uuid
+       * @description Message ID
+       */
       id: string;
       /** Format: uuid */
       booking_id: string;
@@ -5270,6 +6455,7 @@ export interface components {
       created_at?: string;
     };
     PayoutsQueueRequest: {
+      bank_account_id: string;
       run_id?: string;
       notes?: string;
     };
@@ -5390,6 +6576,69 @@ export interface components {
     };
     /** @description Placeholder schema for ReassignOrderRequest. */
     ReassignOrderRequest: Record<string, never>;
+    /** @description Thwani instant help request model */
+    ThwaniRequest: {
+      /**
+       * Format: uuid
+       * @description Unique identifier for the request
+       */
+      request_id: string;
+      /**
+       * @description Type of task requested
+       * @enum {string}
+       */
+      task_type: "delivery" | "pickup" | "errand" | "other";
+      /**
+       * @description Current status of the request
+       * @enum {string}
+       */
+      status: "pending" | "accepted" | "in_progress" | "completed" | "cancelled";
+      location?: {
+        /** Format: double */
+        lat?: number;
+        /** Format: double */
+        lon?: number;
+        address?: string;
+      };
+      description?: string;
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      updated_at?: string;
+      /** Format: uuid */
+      captain_id?: string | null;
+      /** @description 6-digit code for closing the request */
+      close_code?: string | null;
+    };
+    /** @description Thwani chat message model */
+    ThwaniMessage: {
+      /**
+       * Format: uuid
+       * @description Unique identifier for the message
+       */
+      message_id: string;
+      /**
+       * Format: uuid
+       * @description Thwani request this message belongs to
+       */
+      request_id: string;
+      /**
+       * Format: uuid
+       * @description ID of the message sender (user or captain)
+       */
+      sender_id: string;
+      /**
+       * @description Type of sender
+       * @enum {string}
+       */
+      sender_type?: "user" | "captain";
+      /** @description Message content */
+      content: string;
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      read_at?: string | null;
+    };
     /** @description Final receipt presented after fulfillment. */
     Receipt: {
       order_id?: string;
@@ -7945,7 +9194,13 @@ export interface operations {
 
   /**
    * Create price quote and estimated arrival time
-   * @description Create a price quote for a trip between pickup and dropoff locations
+   * @description Create a price quote for a trip between pickup and dropoff locations.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:amn/quote, web-app:amn/quote
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_quote_create: {
     parameters: {
@@ -7973,7 +9228,13 @@ export interface operations {
   };
   /**
    * List passenger trips
-   * @description List trips for the authenticated passenger with cursor-based pagination
+   * @description List trips for the authenticated passenger with cursor-based pagination.
+   *
+   * Service Scope: AMN
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trips, web-app:amn/trips
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_trips_list: {
     parameters: {
@@ -7995,7 +9256,13 @@ export interface operations {
   };
   /**
    * Create new trip from accepted quote
-   * @description Create a new trip based on an accepted quote
+   * @description Create a new trip based on an accepted quote.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-create, web-app:amn/trip-create
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_create: {
     parameters: {
@@ -8024,7 +9291,13 @@ export interface operations {
   };
   /**
    * Get trip details
-   * @description Get current status and details of a specific trip
+   * @description Get current status and details of a specific trip.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_trip_get: {
     parameters: {
@@ -8047,7 +9320,13 @@ export interface operations {
   };
   /**
    * Cancel trip (passenger)
-   * @description Cancel a pending or in-progress trip
+   * @description Cancel a pending or in-progress trip.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_cancel: {
     parameters: {
@@ -8083,7 +9362,13 @@ export interface operations {
   };
   /**
    * Rate completed trip
-   * @description Submit rating and feedback for a completed trip
+   * @description Submit rating and feedback for a completed trip.
+   *
+   * Service Scope: AMN
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-rating, web-app:amn/trip-rating
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_trip_rate: {
     parameters: {
@@ -8116,7 +9401,13 @@ export interface operations {
   };
   /**
    * Create SOS event (passenger)
-   * @description Trigger an SOS event for an in-progress trip
+   * @description Trigger an SOS event for an in-progress trip.
+   *
+   * Service Scope: AMN+SND
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:amn/trip-sos, web-app:amn/trip-sos
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   amn_trip_sos: {
     parameters: {
@@ -8148,7 +9439,13 @@ export interface operations {
   };
   /**
    * Create counter offer (passenger)
-   * @description Create a counter offer for trip pricing
+   * @description Create a counter offer for trip pricing.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_offer_create: {
     parameters: {
@@ -8181,7 +9478,13 @@ export interface operations {
   };
   /**
    * Accept captain's offer (passenger)
-   * @description Accept a counter offer from captain
+   * @description Accept a counter offer from captain.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_offer_accept: {
     parameters: {
@@ -8210,7 +9513,13 @@ export interface operations {
   };
   /**
    * Autocomplete places
-   * @description Get place suggestions for pickup/dropoff locations. Currently returns empty results - integration with external maps service (Google Maps, Mapbox, etc.) pending.
+   * @description Get place suggestions for pickup/dropoff locations.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:amn/places, web-app:amn/places
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   amn_places_autocomplete: {
     parameters: {
@@ -8237,7 +9546,13 @@ export interface operations {
   };
   /**
    * Get assigned trip details (captain)
-   * @description Get details of assigned trip for captain
+   * @description Get details of assigned trip for captain.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_trip_get_assigned: {
     parameters: {
@@ -8260,7 +9575,13 @@ export interface operations {
   };
   /**
    * Accept assigned trip (captain)
-   * @description Accept an assigned trip
+   * @description Accept an assigned trip.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-accept
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_accept: {
     parameters: {
@@ -8295,7 +9616,13 @@ export interface operations {
   };
   /**
    * Update trip status (captain)
-   * @description Update trip status (arrived, onboard, in_trip, completed)
+   * @description Update trip status (arrived, onboard, in_trip, completed).
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-status
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_update_status: {
     parameters: {
@@ -8328,7 +9655,13 @@ export interface operations {
   };
   /**
    * Confirm payment (captain)
-   * @description Confirm payment receipt (cash) or verify wallet payment
+   * @description Confirm payment receipt (cash) or verify wallet payment.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/payment-confirm
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_confirm_payment: {
     parameters: {
@@ -8361,7 +9694,13 @@ export interface operations {
   };
   /**
    * Create SOS event (captain)
-   * @description Trigger an SOS event for an in-progress trip (captain)
+   * @description Trigger an SOS event for an in-progress trip (captain).
+   *
+   * Service Scope: AMN+SND
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-captain:amn/trip-sos
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   amn_trip_sos_driver: {
     parameters: {
@@ -8393,7 +9732,13 @@ export interface operations {
   };
   /**
    * Respond to passenger offer (captain)
-   * @description Accept, reject, or counter passenger's offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
+   * @description Accept, reject, or counter passenger's offer.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-offers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_trip_offer_respond: {
     parameters: {
@@ -8427,7 +9772,13 @@ export interface operations {
   };
   /**
    * List pending offers (captain)
-   * @description List pending trip offers for the authenticated captain
+   * @description List pending trip offers for the authenticated captain.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/offers
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_captain_offers_list: {
     parameters: {
@@ -8451,7 +9802,13 @@ export interface operations {
   };
   /**
    * Accept offer (captain)
-   * @description Accept, reject, or counter a trip offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
+   * @description Accept, reject, or counter a trip offer.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/offers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_captain_offer_accept: {
     parameters: {
@@ -8483,7 +9840,13 @@ export interface operations {
   };
   /**
    * List captain trips
-   * @description List trips for the authenticated captain with cursor-based pagination
+   * @description List trips for the authenticated captain with cursor-based pagination.
+   *
+   * Service Scope: AMN
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trips
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_captain_trips_list: {
     parameters: {
@@ -8510,7 +9873,13 @@ export interface operations {
   };
   /**
    * Update trip status (captain)
-   * @description Update trip status (arrived, onboard, in_trip, completed)
+   * @description Update trip status (arrived, onboard, in_trip, completed).
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-status
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   amn_captain_trip_update_status: {
     parameters: {
@@ -8543,7 +9912,13 @@ export interface operations {
   };
   /**
    * Start fare negotiation (passenger)
-   * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range
+   * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   amn_negotiation_start: {
     parameters: {
@@ -8572,7 +9947,13 @@ export interface operations {
   };
   /**
    * Get negotiation session
-   * @description Get negotiation session details
+   * @description Get negotiation session details.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:amn/negotiation, app-captain:amn/negotiation
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_negotiation_get: {
     parameters: {
@@ -8595,7 +9976,13 @@ export interface operations {
   };
   /**
    * Propose next round (passenger)
-   * @description Propose a new fare for the next negotiation round
+   * @description Propose a new fare for the next negotiation round.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   amn_negotiation_propose_next: {
     parameters: {
@@ -8624,7 +10011,13 @@ export interface operations {
   };
   /**
    * Respond to negotiation (captain)
-   * @description Accept or reject a negotiation proposal
+   * @description Accept or reject a negotiation proposal.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/negotiation
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   amn_captain_negotiation_respond: {
     parameters: {
@@ -8657,7 +10050,13 @@ export interface operations {
   };
   /**
    * List negotiations (captain)
-   * @description List negotiation sessions for the authenticated captain
+   * @description List negotiation sessions for the authenticated captain.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/negotiations
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   amn_captain_negotiations_list: {
     parameters: {
@@ -8683,7 +10082,13 @@ export interface operations {
   };
   /**
    * Search offers
-   * @description Search and filter service offers
+   * @description Search and filter service offers.
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:arb/offers, web-app:arb/offers
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   arb_offers_search: {
     parameters: {
@@ -8715,7 +10120,13 @@ export interface operations {
   };
   /**
    * Create offer
-   * @description Create a new service offer with deposit rules
+   * @description Create a new service offer with deposit rules.
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/offer-create, web-partner:arb/offer-create
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   arb_offers_create: {
     parameters: {
@@ -8740,7 +10151,13 @@ export interface operations {
   };
   /**
    * Get offer details
-   * @description Get offer details by ID
+   * @description Get offer details by ID.
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:arb/offer-details, web-app:arb/offer-details
+   * Guard Tags: G-TRACE=1.0
    */
   arb_offers_get: {
     parameters: {
@@ -8761,7 +10178,13 @@ export interface operations {
   };
   /**
    * Update offer
-   * @description Update offer details (partner only)
+   * @description Update offer details (partner only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/offer-edit, web-partner:arb/offer-edit
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   arb_offers_update: {
     parameters: {
@@ -8790,7 +10213,13 @@ export interface operations {
   };
   /**
    * List customer bookings
-   * @description List bookings for authenticated customer
+   * @description List bookings for authenticated customer.
+   *
+   * Service Scope: ARB
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:arb/bookings, web-app:arb/bookings
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   arb_bookings_list: {
     parameters: {
@@ -8815,7 +10244,13 @@ export interface operations {
   };
   /**
    * Create booking
-   * @description Create a new booking with escrow hold
+   * @description Create a new booking with escrow hold.
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-create, web-app:arb/booking-create
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_bookings_create: {
     parameters: {
@@ -8840,7 +10275,13 @@ export interface operations {
   };
   /**
    * Get booking details
-   * @description Get booking details by ID (customer or partner)
+   * @description Get booking details by ID (customer or partner).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   arb_bookings_get: {
     parameters: {
@@ -8861,7 +10302,13 @@ export interface operations {
   };
   /**
    * Update booking status
-   * @description Update booking status (customer or partner)
+   * @description Update booking status (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_bookings_update_status: {
     parameters: {
@@ -8890,7 +10337,13 @@ export interface operations {
   };
   /**
    * Update booking status via status endpoint
-   * @description Update booking status using the status endpoint (customer or partner)
+   * @description Update booking status using the status endpoint (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_bookings_update_status_via_path: {
     parameters: {
@@ -8919,7 +10372,13 @@ export interface operations {
   };
   /**
    * Confirm booking
-   * @description Confirm a booking (customer or partner)
+   * @description Confirm a booking (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_bookings_confirm: {
     parameters: {
@@ -8950,7 +10409,13 @@ export interface operations {
   };
   /**
    * Reject booking
-   * @description Reject a booking (customer or partner)
+   * @description Reject a booking (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_bookings_reject: {
     parameters: {
@@ -8985,7 +10450,13 @@ export interface operations {
   };
   /**
    * List chat messages
-   * @description List chat messages for a booking (customer or partner)
+   * @description List chat messages for a booking (customer or partner).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   arb_chat_messages_list: {
     parameters: {
@@ -9012,7 +10483,13 @@ export interface operations {
   };
   /**
    * Send chat message
-   * @description Send a chat message (encrypted, phone/link masked)
+   * @description Send a chat message (encrypted, phone/link masked).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   arb_chat_messages_create: {
     parameters: {
@@ -9040,7 +10517,13 @@ export interface operations {
   };
   /**
    * Escalate chat to support
-   * @description Escalate a booking chat to support (customer or partner)
+   * @description Escalate a booking chat to support (customer or partner).
+   *
+   * Service Scope: ARB+SND
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   arb_chat_escalate: {
     parameters: {
@@ -9068,7 +10551,13 @@ export interface operations {
   };
   /**
    * Get audit chat messages
-   * @description Get unencrypted chat messages for compliance (support/admin only, step-up required)
+   * @description Get unencrypted chat messages for compliance (support/admin only, step-up required).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   arb_chat_audit_get: {
     parameters: {
@@ -9089,7 +10578,13 @@ export interface operations {
   };
   /**
    * List booking amendments
-   * @description List amendments for a booking (customer or partner)
+   * @description List amendments for a booking (customer or partner).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   arb_amendments_list: {
     parameters: {
@@ -9117,7 +10612,13 @@ export interface operations {
   };
   /**
    * Create booking amendment
-   * @description Create a booking amendment (price change or schedule change)
+   * @description Create a booking amendment (price change or schedule change).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_amendments_create: {
     parameters: {
@@ -9145,7 +10646,13 @@ export interface operations {
   };
   /**
    * Accept amendment
-   * @description Accept a booking amendment (counterparty only)
+   * @description Accept a booking amendment (counterparty only).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_amendments_accept: {
     parameters: {
@@ -9170,7 +10677,13 @@ export interface operations {
   };
   /**
    * Reject amendment
-   * @description Reject a booking amendment (counterparty only)
+   * @description Reject a booking amendment (counterparty only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
    */
   arb_amendments_reject: {
     parameters: {
@@ -9195,7 +10708,13 @@ export interface operations {
   };
   /**
    * List partner bookings
-   * @description List bookings for authenticated partner
+   * @description List bookings for authenticated partner.
+   *
+   * Service Scope: ARB
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/bookings, web-partner:arb/bookings
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   arb_partner_bookings_list: {
     parameters: {
@@ -9220,7 +10739,13 @@ export interface operations {
   };
   /**
    * Get partner booking details
-   * @description Get booking details by ID (partner only)
+   * @description Get booking details by ID (partner only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   arb_partner_bookings_get: {
     parameters: {
@@ -9241,7 +10766,13 @@ export interface operations {
   };
   /**
    * Confirm booking
-   * @description Confirm a booking (partner only)
+   * @description Confirm a booking (partner only).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_partner_bookings_confirm: {
     parameters: {
@@ -9272,7 +10803,13 @@ export interface operations {
   };
   /**
    * Reject booking
-   * @description Reject a booking (partner only)
+   * @description Reject a booking (partner only).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   arb_partner_bookings_reject: {
     parameters: {
@@ -9307,7 +10844,13 @@ export interface operations {
   };
   /**
    * Get configuration
-   * @description Get ARB service configuration (admin only)
+   * @description Get ARB service configuration (admin only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:arb/config
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   arb_admin_config_get: {
     parameters: {
@@ -9328,7 +10871,13 @@ export interface operations {
   };
   /**
    * Update configuration
-   * @description Update ARB service configuration (admin only, step-up required)
+   * @description Update ARB service configuration (admin only, step-up required).
+   *
+   * Service Scope: ARB
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-admin:arb/config
+   * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   arb_admin_config_update: {
     parameters: {
@@ -9353,7 +10902,13 @@ export interface operations {
   };
   /**
    * Get KPIs
-   * @description Get ARB service KPIs (admin only)
+   * @description Get ARB service KPIs (admin only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:arb/kpis
+   * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
    */
   arb_admin_kpis_get: {
     responses: {
@@ -9368,7 +10923,13 @@ export interface operations {
   };
   /**
    * List disputes
-   * @description List booking disputes (support only)
+   * @description List booking disputes (support only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:arb/disputes
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   arb_support_disputes_list: {
     parameters: {
@@ -9392,7 +10953,13 @@ export interface operations {
   };
   /**
    * Get support booking
-   * @description Get booking details with audit messages (support only)
+   * @description Get booking details with audit messages (support only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:arb/booking-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   arb_support_bookings_get: {
     parameters: {
@@ -9406,8 +10973,7 @@ export interface operations {
         content: {
           "application/json": {
             booking?: components["schemas"]["Booking"];
-            chat_messages?: unknown[];
-            items?: components["schemas"]["ArbChatMessage"];
+            chat_messages?: components["schemas"]["ArbChatMessage"][];
           };
         };
       };
@@ -9417,7 +10983,13 @@ export interface operations {
   };
   /**
    * Apply dispute resolution
-   * @description Apply dispute resolution (support only, step-up required)
+   * @description Apply dispute resolution (support only, step-up required).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: dash-support:arb/resolutions
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
    */
   arb_support_resolutions_apply: {
     parameters: {
@@ -11308,7 +12880,13 @@ export interface operations {
   };
   /**
    * Load DSH home feed
-   * @description Load DSH home feed (categories + featured stores) for current zone/city
+   * @description Load DSH home feed (categories + featured stores) for current zone/city.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/home, web-app:dls/home
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   dsh_home_load: {
     parameters: {
@@ -11339,7 +12917,13 @@ export interface operations {
   };
   /**
    * List DSH banners & campaigns
-   * @description Fetch marketing banners and campaigns for DSH home by zone
+   * @description Fetch marketing banners and campaigns for DSH home by zone.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/home, web-app:dls/home
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   dsh_home_banners_list: {
     parameters: {
@@ -11368,7 +12952,13 @@ export interface operations {
   };
   /**
    * Change active DSH zone
-   * @description Switch active delivery zone/city and refresh home feed
+   * @description Switch active delivery zone/city and refresh home feed.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/zone-picker, web-app:header/zone-picker
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   dsh_zone_change: {
     parameters: {
@@ -11402,7 +12992,13 @@ export interface operations {
   };
   /**
    * List stores by category
-   * @description List stores for a given category with filters (rating, ETA, distance)
+   * @description List stores for a given category with filters (rating, ETA, distance).
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/stores-list, web-app:dls/stores-list
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   dsh_stores_list: {
     parameters: {
@@ -11435,7 +13031,13 @@ export interface operations {
   };
   /**
    * List store items/menu
-   * @description List items/menu for a store with variants/options
+   * @description List items/menu for a store with variants/options.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+   * Guard Tags: G-TRACE=1.0
    */
   dsh_store_items_list: {
     parameters: {
@@ -11469,7 +13071,13 @@ export interface operations {
   };
   /**
    * Search items/stores
-   * @description Search within DSH (stores/items) using text + filters
+   * @description Search within DSH (stores/items) using text and filters.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/search, web-app:dls/search
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   dsh_search_items: {
     parameters: {
@@ -11502,7 +13110,13 @@ export interface operations {
   };
   /**
    * Init or load cart
-   * @description Create or load active cart for user+zone+store(s)
+   * @description Create or load active cart for user, zone and store(s).
+   *
+   * Service Scope: DSH
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   dsh_cart_init: {
     parameters: {
@@ -11539,7 +13153,13 @@ export interface operations {
   };
   /**
    * Add item to cart
-   * @description Add item with options to active cart and recalc line totals
+   * @description Add item with options to active cart and recalc line totals.
+   *
+   * Service Scope: DSH
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   dsh_cart_item_add: {
     parameters: {
@@ -11577,7 +13197,13 @@ export interface operations {
   };
   /**
    * Update/remove cart item
-   * @description Update quantity/options or remove an item from cart
+   * @description Update quantity/options or remove an item from cart.
+   *
+   * Service Scope: DSH
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   dsh_cart_item_update: {
     parameters: {
@@ -11615,7 +13241,13 @@ export interface operations {
   };
   /**
    * Price cart snapshot
-   * @description Calculate cart totals (subtotal, delivery, fees) with timeout guard
+   * @description Calculate cart totals (subtotal, delivery fees) with timeout guard.
+   *
+   * Service Scope: DSH
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
    */
   dsh_cart_price: {
     parameters: {
@@ -11646,7 +13278,13 @@ export interface operations {
   };
   /**
    * Apply coupon to cart
-   * @description Validate and apply coupon/discount to cart (if enabled)
+   * @description Validate and apply coupon/discount to cart if enabled.
+   *
+   * Service Scope: DSH+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   dsh_cart_coupon_apply: {
     parameters: {
@@ -11682,7 +13320,13 @@ export interface operations {
   };
   /**
    * Select payment method
-   * @description Select payment method for DSH order (COD, wallet later)
+   * @description Select payment method for DSH order (COD, wallet, later).
+   *
+   * Service Scope: DSH+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:dls/checkout, web-app:dls/checkout
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
    */
   dsh_checkout_payment_method_select: {
     parameters: {
@@ -11717,7 +13361,13 @@ export interface operations {
   };
   /**
    * Open order chat
-   * @description Open user-captain chat room for specific DSH order
+   * @description Open user-captain chat room for specific DSH order.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:dls/order-chat, app-captain:dls/order-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   dsh_order_chat_open: {
     parameters: {
@@ -11746,7 +13396,13 @@ export interface operations {
   };
   /**
    * Open dispute/support case
-   * @description Open dispute/support ticket for specific DSH order
+   * @description Open dispute or support ticket for specific DSH order.
+   *
+   * Service Scope: DSH+ARB+MRF
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-user:dls/order-details, dash-crm:dls/case-create
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   dsh_order_dispute_open: {
     parameters: {
@@ -11792,7 +13448,16 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List user orders with pagination. */
+      /**
+       * @description List user active DSH orders (pending, accepted, ontheway).
+       * Use status=active for active orders, status=history for completed/cancelled.
+       *
+       * Service Scope: DSH
+       * Finance Impact: low
+       * Privacy Impact: medium
+       * Surface: app-user:dls/orders-active, web-app:dls/orders-active
+       * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["OrderList"];
@@ -11819,7 +13484,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Create order according to channel and payment. */
+      /**
+       * @description Create DSH order from cart with Idempotency-Key and reserve amount or COD exposure.
+       *
+       * Service Scope: DSH+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: app-user:dls/checkout, web-app:dls/checkout
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+       */
       201: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -11841,7 +13514,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get order details including state history. */
+      /**
+       * @description Get full details for a single DSH order (items, store, captain, status).
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-user:dls/order-details, web-app:dls/order-details
+       * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -12232,7 +13913,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Reorder quickly from a previous order. */
+      /**
+       * @description Create new cart from previous order lines with new pricing check.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-user:dls/orders-history, web-app:dls/orders-history
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -12296,7 +13985,15 @@ export interface operations {
   /** Get current partner store profile. */
   dls_partner_store_get: {
     responses: {
-      /** @description Get current partner store profile. */
+      /**
+       * @description Load DSH store profile for current partner account.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/store-profile, web-partner:dls/store-profile
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Store"];
@@ -12323,7 +14020,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Update current partner store profile. */
+      /**
+       * @description Update contact info, hours, delivery options and status.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-partner:dls/store-profile-edit, web-partner:dls/store-profile-edit
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Store"];
@@ -12352,7 +14057,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Toggle store open/closed status. */
+      /**
+       * @description Switch DSH store availability for receiving orders.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: low
+       * Surface: app-partner:dls/store-dashboard, web-partner:dls/store-dashboard
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Store"];
@@ -12375,7 +14088,22 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List menu items for current partner store. */
+      /**
+       * @description List all menu items for partner DSH store.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: low
+       * Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       * List all menu items for partner DSH store.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: low
+       * Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       */
       200: {
         content: {
           "application/json": components["schemas"]["ItemList"];
@@ -12402,7 +14130,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Create new menu item. */
+      /**
+       * @description Create or update item name, price, availability and options.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
       201: {
         content: {
           "application/json": components["schemas"]["Item"];
@@ -12429,7 +14165,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Update menu item. */
+      /**
+       * @description Create or update item name, price, availability and options.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Item"];
@@ -12461,7 +14205,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Toggle menu item availability. */
+      /**
+       * @description Quick toggle availability for specific item.
+       *
+       * Service Scope: DSH
+       * Finance Impact: low
+       * Privacy Impact: low
+       * Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Item"];
@@ -12478,7 +14230,15 @@ export interface operations {
   /** Get partner finance summary. */
   dls_partner_finance_summary: {
     responses: {
-      /** @description Get partner finance summary. */
+      /**
+       * @description View store earnings, settlements and COD exposure for DSH.
+       *
+       * Service Scope: DSH+FIN+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/finance-summary, web-partner:dls/finance-summary
+       * Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": {
@@ -12611,7 +14371,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Mark order as preparing. */
+      /**
+       * @description Mark order as preparing or being packed.
+       *
+       * Service Scope: DSH
+       * Finance Impact: low
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/order-details, web-partner:dls/order-details
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -12962,7 +14730,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Create store prospect for field agent. */
+      /**
+       * @description Create new potential DSH store with basic info and geo.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-field:dls/store-prospect-form
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
       201: {
         content: {
           "application/json": {
@@ -13001,7 +14777,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Log field visit to store. */
+      /**
+       * @description Log a visit to prospect or active store with notes and photos.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-field:dls/store-visit
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
       201: {
         content: {
           "application/json": {
@@ -13042,7 +14826,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Pin/update store geo location. */
+      /**
+       * @description Pin or adjust store geo-location for delivery accuracy.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-field:dls/store-geo
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": {
@@ -13082,7 +14874,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Request store activation. */
+      /**
+       * @description Submit store for activation in DSH after verification.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: app-field:dls/store-activation
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
       201: {
         content: {
           "application/json": {
@@ -13149,7 +14949,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Force reassign order to different captain. */
+      /**
+       * @description Force reassign DSH order to different captain (manual intervention).
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: dash-ops:dls/order-details
+       * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -13172,7 +14980,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List pricing profiles. */
+      /**
+       * @description View DSH pricing profiles by zone and category.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: dash-admin:dls/pricing-profiles
+       * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+       */
       200: {
         content: {
           "application/json": {
@@ -13204,7 +15020,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Update pricing profile. */
+      /**
+       * @description Update base and zone pricing parameters for DSH subject to guards.
+       *
+       * Service Scope: DSH
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: dash-admin:dls/pricing-profiles-edit
+       * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+       */
       200: {
         content: {
           "application/json": Record<string, never>;
@@ -13227,7 +15051,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List settlement batches. */
+      /**
+       * @description View vendor and captain settlement batches generated from DSH ledger.
+       *
+       * Service Scope: DSH+FIN+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: dash-fin:dls/settlements
+       * Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": {
@@ -13262,7 +15094,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Run settlement batch. */
+      /**
+       * @description Trigger settlement batch run for DSH vendors or captains above thresholds.
+       *
+       * Service Scope: DSH+FIN+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: dash-fin:dls/settlements
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-TRACE=1.0
+       */
       201: {
         content: {
           "application/json": {
@@ -13287,7 +15127,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get CRM case details. */
+      /**
+       * @description CRM agent views support case linked to DSH order.
+       *
+       * Service Scope: DSH+SND+ARB
+       * Finance Impact: medium
+       * Privacy Impact: high
+       * Surface: dash-crm:dls/case-details
+       * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": {
@@ -13323,7 +15171,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Issue financial adjustment. */
+      /**
+       * @description CRM or Fin issues financial adjustment or refund for DSH order via WLT or ARB.
+       *
+       * Service Scope: DSH+FIN+WLT+ARB
+       * Finance Impact: high
+       * Privacy Impact: high
+       * Surface: dash-fin:dls/adjustments
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
+       */
       201: {
         content: {
           "application/json": {
@@ -13348,7 +15204,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get fleet captains map view. */
+      /**
+       * @description View live captains locations and order heatmap per zone for DSH.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: dash-fleet:dls/map
+       * Guard Tags: G-PRIVACY-EXPORT, G-BAR-A11Y, G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": {
@@ -13381,7 +15245,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get DSH KPIs. */
+      /**
+       * @description BI dashboard KPIs: orders per day, cancellation rate, average ETA, and so on.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: dash-bi:dls/kpis
+       * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
+       */
       200: {
         content: {
           "application/json": {
@@ -14066,7 +15938,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get store details. */
+      /**
+       * @description Load full store profile (name, hours, fees, rating, tags).
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: low
+       * Surface: app-user:dls/store-details, web-app:dls/store-details
+       * Guard Tags: G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Store"];
@@ -19357,7 +21237,13 @@ export interface operations {
   };
   /**
    * List my requests
-   * @description List all requests created by the authenticated user
+   * @description List all requests created by the authenticated user.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:esf/requests
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   esf_requests_list: {
     parameters: {
@@ -19385,6 +21271,12 @@ export interface operations {
   /**
    * Create ESF request
    * @description Create a new blood donation request. Triggers matching engine and notifications.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/request-create
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS
    */
   esf_request_create: {
     parameters: {
@@ -19415,6 +21307,12 @@ export interface operations {
   /**
    * Get request details
    * @description Get details of a specific request. Accessible by requester or matched donor.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:esf/request-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_request_get: {
     parameters: {
@@ -19445,7 +21343,13 @@ export interface operations {
   };
   /**
    * Donor matches inbox
-   * @description List all matches for the authenticated donor
+   * @description List all matches for the authenticated donor.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/matches
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_donor_matches_inbox: {
     parameters: {
@@ -19471,7 +21375,13 @@ export interface operations {
   };
   /**
    * Update donor availability
-   * @description Update donor availability status and profile information
+   * @description Update donor availability status and profile information.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/me/availability
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
    */
   esf_donor_availability_update: {
     parameters: {
@@ -19501,7 +21411,13 @@ export interface operations {
   };
   /**
    * Get ESF donor profile
-   * @description Get the authenticated user's ESF donor profile
+   * @description Get the authenticated user's ESF donor profile.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/me/profile
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_me_profile_get: {
     responses: {
@@ -19522,6 +21438,12 @@ export interface operations {
   /**
    * List chat messages
    * @description List chat messages for a request. Messages are decrypted automatically.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:esf/requests/{request_id}/messages
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   esf_request_messages_list: {
     parameters: {
@@ -19551,6 +21473,12 @@ export interface operations {
   /**
    * Send chat message
    * @description Send an encrypted chat message. Phone numbers and payment content are filtered.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:esf/requests/{request_id}/messages
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
    */
   esf_request_message_create: {
     parameters: {
@@ -19584,6 +21512,12 @@ export interface operations {
   /**
    * Accept match
    * @description Accept a blood donation match. Updates request status to confirmed and notifies requester.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/matches/{match_id}/accept
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_match_accept: {
     parameters: {
@@ -19609,6 +21543,12 @@ export interface operations {
   /**
    * Decline match
    * @description Decline a blood donation match. Does not affect request status.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/matches/{match_id}/decline
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_match_decline: {
     parameters: {
@@ -19634,6 +21574,12 @@ export interface operations {
   /**
    * Admin search
    * @description Search requests with filters. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: high
+   * Surface: dash-admin:esf/requests
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
    */
   esf_admin_requests_search: {
     parameters: {
@@ -19667,6 +21613,12 @@ export interface operations {
   /**
    * Get runtime config
    * @description Get runtime configuration. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
    */
   esf_admin_config_get: {
     parameters: {
@@ -19692,6 +21644,12 @@ export interface operations {
   /**
    * Update runtime config
    * @description Update runtime configuration. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY
    */
   esf_admin_config_update: {
     parameters: {
@@ -19722,6 +21680,12 @@ export interface operations {
   /**
    * Get metrics
    * @description Get service metrics and KPIs. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/metrics
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
    */
   esf_admin_metrics_get: {
     responses: {
@@ -19742,6 +21706,12 @@ export interface operations {
   /**
    * Get alerts
    * @description Get yellow/red alerts. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/alerts
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
    */
   esf_admin_alerts_get: {
     responses: {
@@ -19762,6 +21732,12 @@ export interface operations {
   /**
    * Support view of a request
    * @description Get request details with masking. RBAC/ABAC enforced.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:esf/requests/{request_id}
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   esf_support_request_detail: {
     parameters: {
@@ -19787,6 +21763,12 @@ export interface operations {
   /**
    * Support messages (masked)
    * @description Get chat messages with masking. Strict RBAC/ABAC enforced.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:esf/requests/{request_id}/messages
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
    */
   esf_support_messages_list: {
     parameters: {
@@ -19816,6 +21798,12 @@ export interface operations {
   /**
    * Apply moderation action
    * @description Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:esf/actions
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY
    */
   esf_support_action_apply: {
     parameters: {
@@ -20454,7 +22442,13 @@ export interface operations {
   };
   /**
    * Get home feed (categories and featured listings)
-   * @description Returns categories and featured/recent listings for marketplace home page
+   * @description Returns categories and featured/recent listings for marketplace home page.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/home, web-app:knz/home
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   knz_get_home_feed: {
     parameters: {
@@ -20476,7 +22470,13 @@ export interface operations {
   };
   /**
    * Search listings
-   * @description Search and filter marketplace listings
+   * @description Search and filter marketplace listings.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/search, web-app:knz/search
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   knz_search_listings: {
     parameters: {
@@ -20503,7 +22503,13 @@ export interface operations {
   };
   /**
    * List categories
-   * @description Get list of active categories
+   * @description Get list of active categories.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/categories, web-app:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   knz_get_categories: {
     parameters: {
@@ -20523,7 +22529,13 @@ export interface operations {
   };
   /**
    * Get listing by ID
-   * @description Retrieve a single listing by ID
+   * @description Retrieve a single listing by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-TRACE=1.0
    */
   knz_get_listing: {
     parameters: {
@@ -20544,7 +22556,13 @@ export interface operations {
   };
   /**
    * Toggle favorite for a listing
-   * @description Add or remove a listing from user favorites
+   * @description Add or remove a listing from user favorites.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_toggle_favorite: {
     parameters: {
@@ -20566,7 +22584,13 @@ export interface operations {
   };
   /**
    * List user favorites
-   * @description Get list of user's favorite listings
+   * @description Get list of user's favorite listings.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:knz/favorites, web-app:knz/favorites
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_get_favorites: {
     parameters: {
@@ -20588,7 +22612,13 @@ export interface operations {
   };
   /**
    * List orders
-   * @description Get list of user orders (as buyer or seller)
+   * @description Get list of user orders (as buyer or seller).
+   *
+   * Service Scope: KNZ
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:knz/orders, web-app:knz/orders
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_list_orders: {
     parameters: {
@@ -20614,6 +22644,12 @@ export interface operations {
   /**
    * Create a new KNZ order
    * @description Create a new order for a marketplace listing. Requires Idempotency-Key header.
+   *
+   * Service Scope: KNZ+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_create_order: {
     parameters: {
@@ -20641,7 +22677,13 @@ export interface operations {
   };
   /**
    * Get order by ID
-   * @description Retrieve a single order by ID
+   * @description Retrieve a single order by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_get_order: {
     parameters: {
@@ -20664,6 +22706,12 @@ export interface operations {
   /**
    * Fund escrow for an order
    * @description Create escrow hold for order payment. Requires Idempotency-Key header.
+   *
+   * Service Scope: KNZ+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_fund_escrow: {
     parameters: {
@@ -20690,6 +22738,12 @@ export interface operations {
   /**
    * Dispatch order to DLS for delivery
    * @description Create DLS delivery job for order. Requires Idempotency-Key header.
+   *
+   * Service Scope: KNZ+DSH
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_dispatch_dls: {
     parameters: {
@@ -20716,7 +22770,13 @@ export interface operations {
   };
   /**
    * Cancel an order
-   * @description Cancel an order (buyer only)
+   * @description Cancel an order (buyer only).
+   *
+   * Service Scope: KNZ+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_cancel_order: {
     parameters: {
@@ -20739,7 +22799,13 @@ export interface operations {
   };
   /**
    * List chat messages for a listing
-   * @description Get chat messages between buyer and seller for a listing
+   * @description Get chat messages between buyer and seller for a listing.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   knz_list_chat_messages: {
     parameters: {
@@ -20765,7 +22831,13 @@ export interface operations {
   };
   /**
    * Send a chat message
-   * @description Send a message in listing chat thread
+   * @description Send a message in listing chat thread.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   knz_send_chat_message: {
     parameters: {
@@ -20792,7 +22864,13 @@ export interface operations {
   };
   /**
    * Mark messages as read
-   * @description Mark chat messages as read
+   * @description Mark chat messages as read.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_mark_messages_read: {
     parameters: {
@@ -20822,7 +22900,13 @@ export interface operations {
   };
   /**
    * Report abuse for a listing
-   * @description Create an abuse report for a listing
+   * @description Create an abuse report for a listing.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   knz_create_abuse_report: {
     requestBody: {
@@ -20843,7 +22927,13 @@ export interface operations {
   };
   /**
    * List categories
-   * @description Get list of categories with filtering
+   * @description Get list of categories with filtering.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_list_categories: {
     parameters: {
@@ -20870,6 +22960,12 @@ export interface operations {
   /**
    * Create a new category
    * @description Create a new marketplace category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_create_category: {
     parameters: {
@@ -20897,7 +22993,13 @@ export interface operations {
   };
   /**
    * Get category by ID
-   * @description Retrieve a single category by ID
+   * @description Retrieve a single category by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_get_category: {
     parameters: {
@@ -20921,6 +23023,12 @@ export interface operations {
   /**
    * Update a category
    * @description Update an existing category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_update_category: {
     parameters: {
@@ -20952,6 +23060,12 @@ export interface operations {
   /**
    * Enable a category
    * @description Enable a category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_enable_category: {
     parameters: {
@@ -20978,6 +23092,12 @@ export interface operations {
   /**
    * Disable a category
    * @description Disable a category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_disable_category: {
     parameters: {
@@ -21003,7 +23123,13 @@ export interface operations {
   };
   /**
    * List fee profiles
-   * @description Get list of fee profiles with filtering
+   * @description Get list of fee profiles with filtering.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_list_fee_profiles: {
     parameters: {
@@ -21029,6 +23155,12 @@ export interface operations {
   /**
    * Create a new fee profile
    * @description Create a new fee profile. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_create_fee_profile: {
     parameters: {
@@ -21056,7 +23188,13 @@ export interface operations {
   };
   /**
    * Get fee profile by ID
-   * @description Retrieve a single fee profile by ID
+   * @description Retrieve a single fee profile by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_get_fee_profile: {
     parameters: {
@@ -21080,6 +23218,12 @@ export interface operations {
   /**
    * Update a fee profile
    * @description Update an existing fee profile. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_update_fee_profile: {
     parameters: {
@@ -21110,7 +23254,13 @@ export interface operations {
   };
   /**
    * Find fee profiles by scope
-   * @description Find fee profiles matching a specific scope
+   * @description Find fee profiles matching a specific scope.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_find_fee_profiles_by_scope: {
     parameters: {
@@ -21138,7 +23288,13 @@ export interface operations {
   };
   /**
    * List abuse reports
-   * @description Get list of abuse reports with filtering
+   * @description Get list of abuse reports with filtering.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_list_abuse_reports: {
     parameters: {
@@ -21163,7 +23319,13 @@ export interface operations {
   };
   /**
    * Get abuse report by ID
-   * @description Retrieve a single abuse report by ID
+   * @description Retrieve a single abuse report by ID.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_get_abuse_report: {
     parameters: {
@@ -21186,7 +23348,13 @@ export interface operations {
   };
   /**
    * Resolve an abuse report
-   * @description Resolve an abuse report with action (dismiss, resolve, escalate)
+   * @description Resolve an abuse report with action (dismiss, resolve, escalate).
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_resolve_abuse_report: {
     parameters: {
@@ -21217,7 +23385,13 @@ export interface operations {
   };
   /**
    * Moderate a listing
-   * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate)
+   * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/listings
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_moderate_listing: {
     parameters: {
@@ -21248,7 +23422,13 @@ export interface operations {
   };
   /**
    * List listings with filtering
-   * @description Get list of listings for reporting/analytics
+   * @description Get list of listings for reporting/analytics.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/listings
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_list_listings: {
     parameters: {
@@ -21274,7 +23454,13 @@ export interface operations {
   };
   /**
    * Get listing by ID
-   * @description Retrieve a single listing by ID for reporting
+   * @description Retrieve a single listing by ID for reporting.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/listings
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_get_listing: {
     parameters: {
@@ -21297,7 +23483,13 @@ export interface operations {
   };
   /**
    * List orders with filtering
-   * @description Get list of orders for reporting/analytics
+   * @description Get list of orders for reporting/analytics.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/orders
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_list_orders: {
     parameters: {
@@ -21324,7 +23516,13 @@ export interface operations {
   };
   /**
    * Get order by ID
-   * @description Retrieve a single order by ID for reporting
+   * @description Retrieve a single order by ID for reporting.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/orders
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_get_order: {
     parameters: {
@@ -21347,7 +23545,13 @@ export interface operations {
   };
   /**
    * List abuse reports with filtering
-   * @description Get list of abuse reports for reporting/analytics
+   * @description Get list of abuse reports for reporting/analytics.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-bi:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_list_abuse_reports: {
     parameters: {
@@ -21372,7 +23576,13 @@ export interface operations {
   };
   /**
    * Get abuse report by ID
-   * @description Retrieve a single abuse report by ID for reporting
+   * @description Retrieve a single abuse report by ID for reporting.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-bi:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_get_abuse_report: {
     parameters: {
@@ -21395,7 +23605,13 @@ export interface operations {
   };
   /**
    * Get KNZ metrics and KPIs
-   * @description Get marketplace metrics and KPIs
+   * @description Get marketplace metrics and KPIs.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/metrics
+   * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
    */
   knz_reporting_get_metrics: {
     parameters: {
@@ -21419,6 +23635,12 @@ export interface operations {
   /**
    * Export KNZ data (masked)
    * @description Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:knz/export
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_export_data: {
     parameters: {
@@ -21446,7 +23668,13 @@ export interface operations {
   };
   /**
    * Get KNZ-related SSOT decisions
-   * @description Get SSOT decisions related to KNZ service
+   * @description Get SSOT decisions related to KNZ service.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/decisions
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_ssot_get_decisions: {
     parameters: {
@@ -21470,7 +23698,13 @@ export interface operations {
   };
   /**
    * Get parity/trace/gaps for KNZ artifacts
-   * @description Get parity, traceability, and gap information for KNZ artifacts
+   * @description Get parity, traceability, and gap information for KNZ artifacts.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/parity
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_ssot_get_parity: {
     parameters: {
@@ -21493,7 +23727,13 @@ export interface operations {
   };
   /**
    * Get guard statuses for KNZ
-   * @description Get status of all guards for KNZ service
+   * @description Get status of all guards for KNZ service.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/guards
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_ssot_get_guard_statuses: {
     responses: {
@@ -21511,6 +23751,12 @@ export interface operations {
   /**
    * Approve an SSOT decision
    * @description Approve an SSOT decision. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/decisions
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_ssot_approve_decision: {
     parameters: {
@@ -21550,6 +23796,12 @@ export interface operations {
    * **Auth:** Optional. Anonymous for web; JWT for personalized results in app.
    *
    * **Filters:** keyword, region, city, skills, experience_years, entity_type, status.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: web:kwd/search, app-user:kwd/search
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   kwd_listings_search: {
     parameters: {
@@ -21597,6 +23849,12 @@ export interface operations {
    * @description Get full details of a job listing.
    *
    * **Auth:** Optional. Published listings are publicly readable.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: web:kwd/listing, app-user:kwd/listing
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   kwd_listing_get: {
     parameters: {
@@ -21623,6 +23881,12 @@ export interface operations {
    * **Auth:** User JWT (owner) or Admin JWT.
    *
    * **Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-delete
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_delete: {
     parameters: {
@@ -21649,6 +23913,12 @@ export interface operations {
    * **Auth:** User JWT (owner) or Admin JWT.
    *
    * **Note:** Some fields may be locked after approval per policy.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-update
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_update: {
     parameters: {
@@ -21685,6 +23955,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Initial Status:** Typically pending_review (subject to moderation workflow).
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-create
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_create: {
     parameters: {
@@ -21721,6 +23997,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Severity:** Aggregated across multiple reports.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-report
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_report: {
     parameters: {
@@ -21759,6 +24041,12 @@ export interface operations {
    * **Auth:** Admin JWT.
    *
    * **Pagination:** Cursor-based.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:kwd/review-queue
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT
    */
   kwd_admin_listings_review: {
     parameters: {
@@ -21795,6 +24083,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/decision
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   kwd_admin_listing_decision: {
     parameters: {
@@ -21832,6 +24126,12 @@ export interface operations {
    * @description Get skills catalog with synonyms for autocomplete and filters.
    *
    * **Auth:** Admin JWT.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/catalog/skills
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   kwd_admin_catalog: {
     responses: {
@@ -21853,6 +24153,12 @@ export interface operations {
    * **Auth:** Admin JWT + Step-Up.
    *
    * **Audit:** Immutable audit log; may trigger search index rebuild.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/catalog/skills
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   kwd_admin_catalog_update: {
     parameters: {
@@ -21884,6 +24190,12 @@ export interface operations {
    * @description Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).
    *
    * **Auth:** Admin JWT.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/ranking
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   kwd_admin_ranking_config: {
     responses: {
@@ -21905,6 +24217,12 @@ export interface operations {
    * **Auth:** Admin JWT + Step-Up.
    *
    * **Audit:** Immutable audit log.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/ranking
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   kwd_admin_ranking_update: {
     parameters: {
@@ -21938,6 +24256,12 @@ export interface operations {
    * **Auth:** Support JWT.
    *
    * **Pagination:** Cursor-based.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:kwd/reports
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
    */
   kwd_support_reports_inbox: {
     parameters: {
@@ -21970,6 +24294,12 @@ export interface operations {
    * @description Get full listing details including all reports and prior actions.
    *
    * **Auth:** Support JWT.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:kwd/listing-detail
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   kwd_support_listing_detail: {
     parameters: {
@@ -22000,6 +24330,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Audit:** Immutable audit log; reason required.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:kwd/actions
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   kwd_support_action_apply: {
     parameters: {
@@ -22030,7 +24366,13 @@ export interface operations {
   };
   /**
    * Service health probe
-   * @description Liveness/readiness probe for infrastructure monitoring
+   * @description Liveness/readiness probe for infrastructure monitoring.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: none
+   * Surface: system:health
+   * Guard Tags: G-TRACE=1.0
    */
   mrf_health: {
     responses: {
@@ -22050,7 +24392,13 @@ export interface operations {
   };
   /**
    * List reports
-   * @description List user's lost/found reports with optional filters
+   * @description List user's lost/found reports with optional filters.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/reports, web-app:mrf/reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_reports_list: {
     parameters: {
@@ -22079,6 +24427,12 @@ export interface operations {
   /**
    * Create lost/found report
    * @description Create a new lost or found item report. Triggers matching engine and notifications.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/report-create, web-app:mrf/report-create
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_report_create: {
     parameters: {
@@ -22108,7 +24462,13 @@ export interface operations {
   };
   /**
    * Get report details
-   * @description Get detailed information about a specific report
+   * @description Get detailed information about a specific report.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/report-details, web-app:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_report_get: {
     parameters: {
@@ -22134,7 +24494,13 @@ export interface operations {
   };
   /**
    * Get matches for report
-   * @description List all matches found for a specific report
+   * @description List all matches found for a specific report.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/report-matches, web-app:mrf/report-matches
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_report_matches_list: {
     parameters: {
@@ -22160,6 +24526,12 @@ export interface operations {
   /**
    * Respond to match
    * @description Accept or decline a match. Triggers notifications.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/match-respond, web-app:mrf/match-respond
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_match_respond: {
     parameters: {
@@ -22193,6 +24565,12 @@ export interface operations {
   /**
    * Create claim
    * @description Create a claim for item recovery. Requires match to be accepted.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/claim-create, web-app:mrf/claim-create
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_claim_create: {
     parameters: {
@@ -22226,6 +24604,12 @@ export interface operations {
   /**
    * List chat messages
    * @description List chat messages for a match. Messages are decrypted automatically.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/chat, web-app:mrf/chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_messages_list: {
     parameters: {
@@ -22255,6 +24639,12 @@ export interface operations {
   /**
    * Send chat message
    * @description Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/chat, web-app:mrf/chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   mrf_message_create: {
     parameters: {
@@ -22288,6 +24678,12 @@ export interface operations {
   /**
    * Admin list all reports
    * @description List all reports with filters. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_reports_list: {
     parameters: {
@@ -22316,6 +24712,12 @@ export interface operations {
   /**
    * Admin get report details
    * @description Get detailed information about a specific report. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_report_get: {
     parameters: {
@@ -22341,6 +24743,12 @@ export interface operations {
   /**
    * Update report status
    * @description Update report status. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_report_status_update: {
     parameters: {
@@ -22377,6 +24785,12 @@ export interface operations {
   /**
    * Admin list all claims
    * @description List all claims with optional status filter. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claims
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_claims_list: {
     parameters: {
@@ -22404,6 +24818,12 @@ export interface operations {
   /**
    * Admin get claim details
    * @description Get detailed information about a specific claim. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_claim_get: {
     parameters: {
@@ -22429,6 +24849,12 @@ export interface operations {
   /**
    * Approve claim
    * @description Approve a claim. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_claim_approve: {
     parameters: {
@@ -22457,6 +24883,12 @@ export interface operations {
   /**
    * Reject claim
    * @description Reject a claim with reason. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_admin_claim_reject: {
     parameters: {
@@ -22491,7 +24923,13 @@ export interface operations {
   };
   /**
    * Support list reports
-   * @description List reports for support operations
+   * @description List reports for support operations.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_support_reports_list: {
     parameters: {
@@ -22519,7 +24957,13 @@ export interface operations {
   };
   /**
    * Support get report details
-   * @description Get detailed information about a specific report for support
+   * @description Get detailed information about a specific report for support.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_support_report_get: {
     parameters: {
@@ -22544,7 +24988,13 @@ export interface operations {
   };
   /**
    * Support get match details
-   * @description Get detailed information about a specific match for support
+   * @description Get detailed information about a specific match for support.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/match-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_support_match_get: {
     parameters: {
@@ -22569,7 +25019,13 @@ export interface operations {
   };
   /**
    * Support get claim details
-   * @description Get detailed information about a specific claim for support
+   * @description Get detailed information about a specific claim for support.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   mrf_support_claim_get: {
     parameters: {
@@ -24360,6 +26816,12 @@ export interface operations {
   /**
    * إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
    * @description Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:checkout.payment
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   wlt_intents_create: {
     parameters: {
@@ -24385,6 +26847,12 @@ export interface operations {
   /**
    * استعلام حالة نية الدفع الحالية.
    * @description Retrieves the latest state of an existing wallet payment intent.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:checkout.payment
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_intents_get: {
     parameters: {
@@ -24405,6 +26873,12 @@ export interface operations {
   /**
    * تأكيد نية الدفع بعد رد مزود الدفع.
    * @description Confirms a wallet payment intent using the PSP callback payload.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:checkout.payment
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
    */
   wlt_intents_confirm: {
     parameters: {
@@ -24433,6 +26907,12 @@ export interface operations {
   /**
    * تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
    * @description Applies a capture delta to align wallet settlement amounts with downstream order changes.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:settlements.capture
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
    */
   wlt_capture_adjust: {
     parameters: {
@@ -24461,6 +26941,12 @@ export interface operations {
   /**
    * Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
    * @description Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: system:webhooks.refunds
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
    */
   wlt_refunds_inbound: {
     requestBody: {
@@ -24479,6 +26965,12 @@ export interface operations {
   /**
    * استعلام رصيد حساب محفظة محدد.
    * @description Retrieves the current balance for a specific wallet account.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:wlt.wallet
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_accounts_balance: {
     parameters: {
@@ -24501,6 +26993,12 @@ export interface operations {
   /**
    * قائمة المعاملات المالية للحساب.
    * @description Lists ledger transactions for a wallet account with cursor pagination.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-user:wlt.wallet
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   wlt_accounts_transactions: {
     parameters: {
@@ -24535,6 +27033,12 @@ export interface operations {
   /**
    * تحويل داخلي بين حسابات المحفظة.
    * @description Executes an internal transfer between two wallet accounts.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: system:transfers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   wlt_transfers_create: {
     parameters: {
@@ -24560,6 +27064,12 @@ export interface operations {
   /**
    * إنشاء حجز (escrow/hold) على حساب.
    * @description Creates an escrow hold on a customer account for an order/booking/trip.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:holds
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
    */
   wlt_holds_create: {
     parameters: {
@@ -24584,7 +27094,13 @@ export interface operations {
   };
   /**
    * حالة الاشتراك الحالية للشريك
-   * @description Gets current subscription status for partner
+   * @description Gets current subscription status for partner.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.status
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_subscriptions_status: {
     responses: {
@@ -24608,7 +27124,13 @@ export interface operations {
   };
   /**
    * قائمة خطط الاشتراك المتاحة
-   * @description Gets available subscription plans (Free, Pro, Pro+)
+   * @description Gets available subscription plans (Free, Pro, Pro+).
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.plans
+   * Guard Tags: G-TRACE=1.0
    */
   wlt_subscriptions_plans: {
     responses: {
@@ -24639,7 +27161,13 @@ export interface operations {
   };
   /**
    * إتمام شراء اشتراك
-   * @description Checks out subscription with payment via wallet balance or settlement deduction
+   * @description Checks out subscription with payment via wallet balance or settlement deduction.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-partner:subscriptions.checkout
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
    */
   wlt_subscriptions_checkout: {
     parameters: {
@@ -24679,7 +27207,13 @@ export interface operations {
   };
   /**
    * قائمة فواتير الاشتراك
-   * @description List partner subscription invoices
+   * @description List partner subscription invoices.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.invoices
+   * Guard Tags: G-TRACE=1.0, G-PAGINATION
    */
   wlt_subscriptions_invoices_list: {
     parameters: {
@@ -24703,7 +27237,13 @@ export interface operations {
   };
   /**
    * تفاصيل فاتورة الاشتراك
-   * @description Get subscription invoice details
+   * @description Get subscription invoice details.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.invoice
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_subscriptions_invoice_get: {
     parameters: {
@@ -24724,7 +27264,13 @@ export interface operations {
   };
   /**
    * إلغاء الاشتراك
-   * @description Cancel subscription
+   * @description Cancel subscription.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:subscriptions.cancel
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
    */
   wlt_subscriptions_cancel: {
     parameters: {
@@ -24763,6 +27309,12 @@ export interface operations {
   /**
    * إطلاق حجز إلى الرصيد أو حساب مستهدف.
    * @description Releases a hold to balance or target accounts.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:holds
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
    */
   wlt_holds_release: {
     parameters: {
@@ -24791,6 +27343,12 @@ export interface operations {
   /**
    * شحن عبر مقدم خدمة الدفع الخارجي.
    * @description Charges via external payment provider and maps to wallet.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:payments.charge
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
    */
   wlt_providers_charge: {
     parameters: {
@@ -24819,6 +27377,12 @@ export interface operations {
   /**
    * Webhook لإشعارات مقدم الخدمة.
    * @description Webhook endpoint for payment provider notifications with HMAC verification.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: system:webhooks.provider
+   * Guard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
    */
   wlt_providers_webhook: {
     parameters: {
@@ -24842,6 +27406,12 @@ export interface operations {
   /**
    * قائمة دفعات التسوية.
    * @description Lists settlement batches with cursor pagination.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-finance:settlements
+   * Guard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT
    */
   wlt_settlements_list: {
     parameters: {
@@ -24867,6 +27437,12 @@ export interface operations {
   /**
    * إنشاء دفعة تسوية جديدة.
    * @description Creates a new settlement batch per criteria with Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: dash-finance:settlements
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
    */
   wlt_settlements_create: {
     parameters: {
@@ -24892,6 +27468,12 @@ export interface operations {
   /**
    * الموافقة على دفعة تسوية (dual-sign).
    * @description Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: dash-finance:settlements
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC
    */
   wlt_settlements_approve: {
     parameters: {
@@ -24920,6 +27502,12 @@ export interface operations {
   /**
    * تصدير بيانات مالية.
    * @description Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: high
+   * Surface: dash-finance:exports
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
    */
   wlt_exports_statements: {
     parameters: {
@@ -24945,6 +27533,12 @@ export interface operations {
   /**
    * نظرة عامة على الوضع المالي للشريك.
    * @description Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-partner:partner.finance.overview
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_partner_finance_overview: {
     responses: {
@@ -24960,6 +27554,12 @@ export interface operations {
   /**
    * دفتر الأستاذ للشريك.
    * @description Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-partner:partner.ledger
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   wlt_partner_ledger: {
     parameters: {
@@ -24989,6 +27589,12 @@ export interface operations {
   /**
    * قائمة تسويات الشريك.
    * @description Lists partner settlements. Read-only, masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-partner:partner.settlements
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   wlt_partner_settlements_list: {
     parameters: {
@@ -25012,6 +27618,12 @@ export interface operations {
   /**
    * تفاصيل تسوية شريك محدد.
    * @description Gets settlement details for a partner. Read-only, masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-partner:partner.settlements
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_partner_settlements_get: {
     parameters: {
@@ -25033,6 +27645,12 @@ export interface operations {
   /**
    * تصدير تقرير مالي للشريك.
    * @description Exports finance report for partner. Always masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: high
+   * Surface: app-partner:partner.finance.overview
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_partner_exports: {
     parameters: {
@@ -25058,6 +27676,12 @@ export interface operations {
   /**
    * حدود COD للكابتن.
    * @description Gets COD float/exposure limits for a captain.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:captain.cod.limits
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   wlt_cod_captains_limits: {
     parameters: {
@@ -25084,6 +27708,12 @@ export interface operations {
   /**
    * استرجاع إعدادات WLT.
    * @description Gets WLT runtime config (scoped VARs).
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   wlt_config_get: {
     parameters: {
@@ -25109,6 +27739,12 @@ export interface operations {
   /**
    * تحديث إعدادات WLT.
    * @description Updates WLT runtime config via preview/publish. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   wlt_config_update: {
     parameters: {
@@ -25134,6 +27770,12 @@ export interface operations {
   /**
    * نشر إعدادات مسودة.
    * @description Publishes draft config. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   wlt_config_publish: {
     parameters: {
@@ -25159,6 +27801,12 @@ export interface operations {
   /**
    * التراجع عن إعدادات منشورة.
    * @description Rollbacks published config. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   wlt_config_rollback: {
     parameters: {
@@ -25184,6 +27832,12 @@ export interface operations {
   /**
    * لقطة محجوبة للحساب للتشخيص.
    * @description Gets masked snapshot for support diagnostics.
+   *
+   * Service Scope: WLT
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:support.wallet.snapshot
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   wlt_support_account_snapshot: {
     parameters: {

@@ -7,11 +7,17 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: DSH (Delivery Service Hub)
+ * Finance Impact: HIGH (all operations involve order/payment handling)
+ * Privacy Impact: HIGH (PII: customer addresses, location tracking)
+ * Key Guards: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-PRIVACY-EXPORT
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';
 
 // DSH Service Operations (extracted from Master_OpenAPI.yaml)
+// See: oas/services/dsh/openapi.yaml for detailed operation descriptions
 const DSH_OPERATIONS = [
   'dsh_captain_order_accept',
   'dsh_captain_order_accept_alt',

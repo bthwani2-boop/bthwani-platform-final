@@ -47,6 +47,89 @@ APP-USER,APP_USER_DSH_PICKUP_CLOSE,dls_pickup_close,dls_pickup_close,POST,/api/d
 APP-USER,APP_USER_DSH_QUOTES,dls_quotes_create,dls_quotes_create,POST,/api/dls/quotes,user,TRUE,احتساب التكلفة الأولية
 APP-USER,APP_USER_DSH_REORDER,dls_orders_reorder,dls_orders_reorder,POST,/api/dls/orders/{order_id}/reorder,user,TRUE,إنشاء طلب جديد من سابق
 APP-USER,APP_USER_DSH_SLOTS,dls_slots_list,dls_slots_list,GET,/api/dls/slots,user,TRUE,قائمة الفترات المتاحة
+APP-USER,APP_USER_DSH_HOME,dsh_home_load,dsh_home_load,GET,/api/dls/home,user,TRUE,تحميل الشاشة الرئيسية للمستخدم
+APP-USER,APP_USER_DSH_HOME,dsh_home_banners_list,dsh_home_banners_list,GET,/api/dls/home/banners,user,TRUE,الحصول على البنرات المعروضة في الصفحة الرئيسية
+APP-USER,APP_USER_DSH_HOME,dsh_zone_change,dsh_zone_change,POST,/api/dls/zone/select,user,TRUE,تغيير المنطقة الحالية للمستخدم
+APP-USER,APP_USER_DSH_HOME,dsh_stores_list,dsh_stores_list,GET,/api/dls/stores,user,TRUE,استعراض المتاجر المتاحة
+APP-USER,APP_USER_DSH_HOME,dsh_store_items_list,dsh_store_items_list,GET,/api/dls/stores/{store_id}/items,user,TRUE,استعراض عناصر المتجر المحدد
+APP-USER,APP_USER_DSH_CART,dsh_cart_init,dsh_cart_init,POST,/api/dls/cart/init,user,TRUE,إنشاء سلة جديدة وربطها بالمستخدم
+APP-USER,APP_USER_DSH_CART,dsh_cart_item_add,dsh_cart_item_add,POST,/api/dls/cart/{cart_id}/items,user,TRUE,إضافة عنصر للسلة الجارية
+APP-USER,APP_USER_DSH_CART,dsh_cart_item_update,dsh_cart_item_update,PATCH,/api/dls/cart/{cart_id}/items/{item_id},user,TRUE,تحديث الكميّة داخل السلة
+APP-USER,APP_USER_DSH_CART,dsh_cart_price,dsh_cart_price,GET,/api/dls/cart/{cart_id}/pricing,user,TRUE,حساب الأسعار والرسوم في السلة
+APP-USER,APP_USER_DSH_CART,dsh_cart_coupon_apply,dsh_cart_coupon_apply,POST,/api/dls/cart/{cart_id}/coupon/apply,user,TRUE,تطبيق قسيمة خصم على السلة
+APP-USER,APP_USER_DSH_CHECKOUT,dsh_checkout_payment_method_select,dsh_checkout_payment_method_select,POST,/api/dls/checkout/payment-method,user,TRUE,اختيار طريقة الدفع قبل إنهاء الطلب
+APP-USER,APP_USER_DSH_ORDERS,dsh_order_chat_open,dsh_order_chat_open,GET,/api/dls/orders/{order_id}/chat,user,TRUE,فتح دردشة الطلب لعرض الرسائل
+APP-USER,APP_USER_DSH_ORDERS,dsh_order_dispute_open,dsh_order_dispute_open,POST,/api/dls/orders/{order_id}/disputes,user,TRUE,رفع شكوى/مشكلة على الطلب
+APP-PARTNER,APP_PARTNER_DSH_STORE,dls_partner_store_get,dls_partner_store_get,GET,/api/dls/partner/store,partner,TRUE,تحميل بيانات المتجر الخاص بالشريك
+APP-PARTNER,APP_PARTNER_DSH_STORE,dls_partner_store_update,dls_partner_store_update,PATCH,/api/dls/partner/store,partner,TRUE,تحديث بيانات المتجر وإعداداته
+APP-PARTNER,APP_PARTNER_DSH_STORE,dls_partner_store_toggle_open,dls_partner_store_toggle_open,POST,/api/dls/partner/store/toggle-open,partner,TRUE,تحويل المتجر إلى وضع التشغيل/الإغلاق
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_list,dls_partner_menu_items_list,GET,/api/dls/partner/menu/items,partner,TRUE,استعراض عناصر القائمة
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_create,dls_partner_menu_items_create,POST,/api/dls/partner/menu/items,partner,TRUE,إضافة عنصر جديد إلى القائمة
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_update,dls_partner_menu_items_update,PATCH,/api/dls/partner/menu/items,partner,TRUE,تعديل بيانات عنصر القائمة
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_toggle_availability,dls_partner_menu_items_toggle_availability,POST,/api/dls/partner/menu/items/{itemId}/toggle-availability,partner,TRUE,تفعيل/إيقاف عنصر القائمة
+APP-PARTNER,APP_PARTNER_DSH_FINANCE,dls_partner_finance_summary,dls_partner_finance_summary,GET,/api/dls/partner/finance/summary,partner,TRUE,عرض ملخص الحسابات المالية
+APP-PARTNER,APP_PARTNER_DSH_ORDERS_PREPARE,dls_partner_orders_preparing,dls_partner_orders_preparing,POST,/api/dls/partner/orders/{order_id}/preparing,partner,TRUE,وضع الطلب في حالة التحضير
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_prospect_create,dls_field_store_prospect_create,POST,/api/dls/field/stores/prospects,field,TRUE,إضافة محل مرشح للتفعيل
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_visit_log,dls_field_store_visit_log,POST,/api/dls/field/stores/{storeId}/visits,field,TRUE,تسجيل زيارة الميدان للمتجر
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_geo_pin,dls_field_store_geo_pin,POST,/api/dls/field/stores/{storeId}/geo,field,TRUE,تحديد الموقع الجغرافي للمتجر
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_activation_request,dls_field_store_activation_request,POST,/api/dls/field/stores/{storeId}/activation-request,field,TRUE,طلب تفعيل المتجر بعد الزيارة
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_list,dsh_thwani_request_list,GET,/api/dls/thwani/requests,user,TRUE,جلب طلبات ثواني الخاصة بالمستخدم
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_create,dsh_thwani_request_create,POST,/api/dls/thwani/requests,user,TRUE,إنشاء طلب ثواني جديد
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_get,dsh_thwani_request_get,GET,/api/dls/thwani/requests/{request_id},user,TRUE,عرض تفاصيل طلب ثواني
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_close,dsh_thwani_request_close,POST,/api/dls/thwani/requests/{request_id}/close,user,TRUE,إغلاق الطلب مع تحديث الحالة
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_messages_list,dsh_thwani_request_messages_list,GET,/api/dls/thwani/requests/{request_id}/messages,user,TRUE,قراءة رسائل طلب ثواني
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_message_create,dsh_thwani_request_message_create,POST,/api/dls/thwani/requests/{request_id}/messages,user,TRUE,إرسال رسالة داخل طلب ثواني
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_requests_list,dsh_thwani_captain_requests_list,GET,/api/dls/thwani/captain/requests,captain,TRUE,عرض طلبات الكابتن لثواني
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_get,dsh_thwani_captain_request_get,GET,/api/dls/thwani/captain/requests/{request_id},captain,TRUE,تفاصيل طلب الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_accept,dsh_thwani_captain_request_accept,POST,/api/dls/thwani/captain/requests/{request_id},captain,TRUE,القبول اليدوي لطلب الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_accept_path,dsh_thwani_captain_request_accept_path,POST,/api/dls/thwani/captain/requests/{request_id}/accept,captain,TRUE,قبول الطلب عبر المسار البديل
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_status_update,dsh_thwani_captain_request_status_update,POST,/api/dls/thwani/captain/requests/{request_id}/status,captain,TRUE,تحديث حالة طلب الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_close_code_generate,dsh_thwani_captain_request_close_code_generate,POST,/api/dls/thwani/captain/requests/{request_id}/close-code,captain,TRUE,توليد رمز إقفال للطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_messages_list,dsh_thwani_captain_request_messages_list,GET,/api/dls/thwani/captain/requests/{request_id}/messages,captain,TRUE,دردشة الطلب للكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_message_create,dsh_thwani_captain_request_message_create,POST,/api/dls/thwani/captain/requests/{request_id}/messages,captain,TRUE,إرسال رسالة من الكابتن
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_list,dsh_shein_request_list,GET,/api/dls/shein/requests,user,TRUE,قائمة طلبات الشحن الخاصّة بالمستخدم
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_create,dsh_shein_request_create,POST,/api/dls/shein/requests,user,TRUE,إطلاق طلب شحن جديد
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_get,dsh_shein_request_get,GET,/api/dls/shein/requests/{request_id},user,TRUE,تفاصيل طلب الشحن
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_confirm,dsh_shein_request_confirm,PATCH,/api/dls/shein/requests/{request_id}/confirm,user,TRUE,تأكيد الطلب بعد مراجعة الشروط 
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_cancel,dsh_shein_request_cancel,PATCH,/api/dls/shein/requests/{request_id}/cancel,user,TRUE,إلغاء طلب الشحن
+APP-PARTNER,APP_PARTNER_DSH_PROFILE,dsh_partner_profile_get,dsh_partner_profile_get,GET,/dls/partner/profile,partner,TRUE,عرض بيانات الشريك الشخصية
+APP-PARTNER,APP_PARTNER_DSH_ORDERS,dsh_partner_order_accept,dsh_partner_order_accept,POST,/dls/partner/orders/{order_id},partner,TRUE,قبول الطلب من قبل الشريك
+APP-PARTNER,APP_PARTNER_DSH_ORDERS,dsh_partner_order_prepare,dsh_partner_order_prepare,POST,/dls/partner/orders/{order_id}/prepare,partner,TRUE,وضع الطلب في التحضير
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_categories_featured_list,dsh_categories_featured_list,GET,/api/dls/categories/featured,user,TRUE,عرض الفئات المميزة في المتاجر 
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_profile_get,dsh_customer_profile_get,GET,/dls/customers/me,user,TRUE,تحميل بيانات ملف المستخدم
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_profile_update,dsh_customer_profile_update,PATCH,/dls/customers/me,user,TRUE,تحديث بيانات المستخدم (الاسم/الهاتف)
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_addresses_list,dsh_customer_addresses_list,GET,/dls/customers/addresses,user,TRUE,قائمة العناوين المحفوظة
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_preferences_get,dsh_customer_preferences_get,GET,/dls/customers/preferences,user,TRUE,إعدادات التفضيلات الخاصة بالمستخدم
+APP-CAPTAIN,APP_CAPTAIN_DSH_PROFILE,dsh_captain_profile_get,dsh_captain_profile_get,GET,/dls/captains/me,captain,TRUE,عرض ملف الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDERS,dsh_captain_orders_list,dsh_captain_orders_list,GET,/dls/captains/orders,captain,TRUE,قائمة طلبات الكابتن النشطة
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_get,dsh_captain_order_get,GET,/dls/captains/orders/{order_id},captain,TRUE,تفاصيل الطلب للكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_accept,dsh_captain_order_accept,PATCH,/dls/captains/orders/{order_id},captain,TRUE,الرد على الطلب (قبول/رفض)
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_pickup,dsh_captain_order_pickup,PATCH,/dls/captains/orders/{order_id}/pickup,captain,TRUE,الإشارة إلى التقاط الطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_deliver,dsh_captain_order_deliver,PATCH,/dls/captains/orders/{order_id}/deliver,captain,TRUE,الإقرار بتسليم الطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_change_wallet,dsh_captain_order_change_wallet,PATCH,/dls/captains/orders/{order_id}/change-wallet,captain,TRUE,تغيير المحفظة المستخدمة للطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_accept_alt,dsh_captain_order_accept_alt,PATCH,/dls/captains/orders/{order_id}/accept,captain,TRUE,قبول الطلب عبر مسار بديل
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_status_update,dsh_thwani_request_status_update,POST,/api/dls/thwani/requests/{request_id}/status,user,TRUE,تحديث الحالة بعد التغيير
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_requests_list,snd_provider_requests_list,GET,/api/snd/provider/requests,partner,TRUE,قائمة الطلبات للمزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_get,snd_provider_request_get,GET,/api/snd/provider/requests/{request_id},partner,TRUE,تفاصيل طلب المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_accept,snd_provider_request_accept,POST,/api/snd/provider/requests/{request_id}/accept,partner,TRUE,قبول الطلب من المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_status_update,snd_provider_request_status_update,PATCH,/api/snd/provider/requests/{request_id}/status,partner,TRUE,تحديث الحالة للمزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_messages_list,snd_provider_messages_list,GET,/api/snd/provider/requests/{request_id}/messages,partner,TRUE,دردشة طلب المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_message_create,snd_provider_message_create,POST,/api/snd/provider/requests/{request_id}/messages,partner,TRUE,إرسال رسالة من المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_complete,snd_provider_request_complete,POST,/api/snd/provider/requests/{request_id}/complete,partner,TRUE,إغلاق الطلب بعد التنفيذ
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_update_status_via_path,arb_bookings_update_status_via_path,POST,/api/arb/bookings/{booking_id}/status,user,TRUE,تحديث حالة الحجز عبر المسار القديم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_confirm,arb_bookings_confirm,POST,/api/arb/bookings/{booking_id}/confirm,user,TRUE,تأكيد الحجز من المستخدم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_reject,arb_bookings_reject,POST,/api/arb/bookings/{booking_id}/reject,user,TRUE,رفض الحجز مع سبب
+APP-USER,APP_USER_ARB_CHAT,arb_chat_escalate,arb_chat_escalate,POST,/api/arb/bookings/{booking_id}/chat/escalate,user,TRUE,تصعيد المحادثة للدعم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_list,arb_amendments_list,GET,/api/arb/bookings/{booking_id}/amendments,user,TRUE,قائمة الطلبات المعدلة للزبون
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_create,arb_amendments_create,POST,/api/arb/bookings/{booking_id}/amendments,user,TRUE,طلب تعديل جديد
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_accept,arb_amendments_accept,POST,/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept,user,TRUE,قبول التعديل من المستخدم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_reject,arb_amendments_reject,POST,/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject,user,TRUE,رفض التعديل مع سبب
+APP-PARTNER,APP_PARTNER_ARB_BOOKINGS,arb_partner_bookings_get,arb_partner_bookings_get,GET,/api/arb/partner/bookings/{booking_id},partner,TRUE,عرض تفاصيل الحجز للشريك
+APP-PARTNER,APP_PARTNER_ARB_BOOKINGS,arb_partner_bookings_confirm,arb_partner_bookings_confirm,POST,/api/arb/partner/bookings/{booking_id}/confirm,partner,TRUE,تأكيد حجز الشريك
+APP-PARTNER,APP_PARTNER_ARB_BOOKINGS,arb_partner_bookings_reject,arb_partner_bookings_reject,POST,/api/arb/partner/bookings/{booking_id}/reject,partner,TRUE,رفض حجز الشريك مع سبب
+APP-CAPTAIN,APP_CAPTAIN_DLS_STATUS,dls_captain_status_toggle,dls_captain_status_toggle,POST,/api/dls/captain/status,captain,TRUE,تغيير الحالة الفعالة للكابتن
+APP-CAPTAIN,APP_CAPTAIN_DLS_FC,dls_captain_cod_balance,dls_captain_cod_balance,GET,/api/dls/captain/cod-balance,captain,TRUE,عرض رصيد مبلغ الدفع مقابل الاستلام
+APP-USER,APP_USER_DSH_SEARCH,dsh_search_items,dsh_search_items,GET,/api/dls/search,user,TRUE,البحث عن منتجات المتاجر المتاحة
 DASH-FLEET,DASH_FLEET_DSH_DELIVERIES,list_live_orders,ops_dls_orders_list,GET,/api/ops/dls/orders,ops_dispatch,TRUE,يعتمد على قراءة قائمة الطلبات للمتابعة اللحظية
 DASH-OPS,DASH_OPS_DSH_AUDIT_LOGS,list_audit_logs,ops_dls_audit_logs_list,GET,/api/ops/dls/audit/logs,ops_audit,TRUE,تحليل السجل مع البحث والفلترة
 DASH-OPS,DASH_OPS_DSH_DISPATCH_ASSIGN,assign_captain,ops_dls_dispatch_assign,POST,/api/ops/dls/orders/{order_id}/dispatch/assign,ops_dispatch,TRUE,تعيين الكابتن أو الفريق المناسب

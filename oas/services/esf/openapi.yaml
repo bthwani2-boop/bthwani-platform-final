@@ -69,7 +69,14 @@ paths:
     post:
       operationId: esf_request_create
       summary: Create ESF request
-      description: Create a new blood donation request. Triggers matching engine and notifications.
+      description: |
+        Create a new blood donation request. Triggers matching engine and notifications.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:esf/request-create
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS
       tags:
         - APP-USER
       x-action-id: create_request
@@ -102,7 +109,14 @@ paths:
     get:
       operationId: esf_requests_list
       summary: List my requests
-      description: List all requests created by the authenticated user
+      description: |
+        List all requests created by the authenticated user.
+        
+        Service Scope: ESF
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:esf/requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
       tags:
         - APP-USER
       x-action-id: list_requests
@@ -137,7 +151,14 @@ paths:
     get:
       operationId: esf_request_get
       summary: Get request details
-      description: Get details of a specific request. Accessible by requester or matched donor.
+      description: |
+        Get details of a specific request. Accessible by requester or matched donor.
+        
+        Service Scope: ESF
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:esf/request-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       tags:
         - APP-USER
       x-action-id: get_request
@@ -176,7 +197,14 @@ paths:
     get:
       operationId: esf_donor_matches_inbox
       summary: Donor matches inbox
-      description: List all matches for the authenticated donor
+      description: |
+        List all matches for the authenticated donor.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:esf/matches
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       tags:
         - APP-USER
       x-action-id: list_matches
@@ -205,7 +233,14 @@ paths:
     patch:
       operationId: esf_donor_availability_update
       summary: Update donor availability
-      description: Update donor availability status and profile information
+      description: |
+        Update donor availability status and profile information.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:esf/me/availability
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
       tags:
         - APP-USER
       x-action-id: update_availability
@@ -239,7 +274,14 @@ paths:
     get:
       operationId: esf_me_profile_get
       summary: Get ESF donor profile
-      description: Get the authenticated user's ESF donor profile
+      description: |
+        Get the authenticated user's ESF donor profile.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:esf/me/profile
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       tags:
         - APP-USER
       x-action-id: get_profile
@@ -265,7 +307,14 @@ paths:
     get:
       operationId: esf_request_messages_list
       summary: List chat messages
-      description: List chat messages for a request. Messages are decrypted automatically.
+      description: |
+        List chat messages for a request. Messages are decrypted automatically.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:esf/requests/{request_id}/messages
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
       tags:
         - APP-USER
       x-action-id: list_messages
@@ -299,7 +348,14 @@ paths:
     post:
       operationId: esf_request_message_create
       summary: Send chat message
-      description: Send an encrypted chat message. Phone numbers and payment content are filtered.
+      description: |
+        Send an encrypted chat message. Phone numbers and payment content are filtered.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:esf/requests/{request_id}/messages
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
       tags:
         - APP-USER
       x-action-id: create_message
@@ -339,7 +395,14 @@ paths:
     patch:
       operationId: esf_match_accept
       summary: Accept match
-      description: Accept a blood donation match. Updates request status to confirmed and notifies requester.
+      description: |
+        Accept a blood donation match. Updates request status to confirmed and notifies requester.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:esf/matches/{match_id}/accept
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       tags:
         - APP-USER
       x-action-id: accept_match
@@ -372,7 +435,14 @@ paths:
     patch:
       operationId: esf_match_decline
       summary: Decline match
-      description: Decline a blood donation match. Does not affect request status.
+      description: |
+        Decline a blood donation match. Does not affect request status.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:esf/matches/{match_id}/decline
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       tags:
         - APP-USER
       x-action-id: decline_match
@@ -405,7 +475,14 @@ paths:
     get:
       operationId: esf_admin_requests_search
       summary: Admin search
-      description: Search requests with filters. Step-Up authentication required.
+      description: |
+        Search requests with filters. Step-Up authentication required.
+        
+        Service Scope: ESF
+        Finance Impact: low
+        Privacy Impact: high
+        Surface: dash-admin:esf/requests
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
       tags:
         - DASH-ADMIN
       x-action-id: search_requests
@@ -474,7 +551,14 @@ paths:
     get:
       operationId: esf_admin_config_get
       summary: Get runtime config
-      description: Get runtime configuration. Step-Up authentication required.
+      description: |
+        Get runtime configuration. Step-Up authentication required.
+        
+        Service Scope: ESF
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: dash-admin:esf/config
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
       tags:
         - DASH-ADMIN
       x-action-id: get_config
@@ -507,7 +591,14 @@ paths:
     patch:
       operationId: esf_admin_config_update
       summary: Update runtime config
-      description: Update runtime configuration. Step-Up authentication required.
+      description: |
+        Update runtime configuration. Step-Up authentication required.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:esf/config
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY
       tags:
         - DASH-ADMIN
       x-action-id: update_config
@@ -541,7 +632,14 @@ paths:
     get:
       operationId: esf_admin_metrics_get
       summary: Get metrics
-      description: Get service metrics and KPIs. Step-Up authentication required.
+      description: |
+        Get service metrics and KPIs. Step-Up authentication required.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:esf/metrics
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
       tags:
         - DASH-ADMIN
       x-action-id: get_metrics
@@ -567,7 +665,14 @@ paths:
     get:
       operationId: esf_admin_alerts_get
       summary: Get alerts
-      description: Get yellow/red alerts. Step-Up authentication required.
+      description: |
+        Get yellow/red alerts. Step-Up authentication required.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:esf/alerts
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
       tags:
         - DASH-ADMIN
       x-action-id: get_alerts
@@ -593,7 +698,14 @@ paths:
     get:
       operationId: esf_support_request_detail
       summary: Support view of a request
-      description: Get request details with masking. RBAC/ABAC enforced.
+      description: |
+        Get request details with masking. RBAC/ABAC enforced.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:esf/requests/{request_id}
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
       tags:
         - DASH-SUPPORT
       x-action-id: get_request_support
@@ -626,7 +738,14 @@ paths:
     get:
       operationId: esf_support_messages_list
       summary: Support messages (masked)
-      description: Get chat messages with masking. Strict RBAC/ABAC enforced.
+      description: |
+        Get chat messages with masking. Strict RBAC/ABAC enforced.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:esf/requests/{request_id}/messages
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
       tags:
         - DASH-SUPPORT
       x-action-id: list_messages_support
@@ -661,7 +780,14 @@ paths:
     post:
       operationId: esf_support_action_apply
       summary: Apply moderation action
-      description: Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.
+      description: |
+        Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.
+        
+        Service Scope: ESF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:esf/actions
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY
       tags:
         - DASH-SUPPORT
       x-action-id: apply_action

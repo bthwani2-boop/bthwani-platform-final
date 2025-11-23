@@ -1,6 +1,6 @@
 # Parity State After Scan - OpenAPI Bridge v2
 
-**تاريخ المسح:** 2025-11-21  
+**تاريخ المسح:** 2025-11-23  
 **النسخة:** Wave-1 Scan Results  
 **الحالة:** نتائج المسح الأولي
 
@@ -10,19 +10,19 @@
 
 | Service Code | OK | Implemented Only | Documented Only | Mismatch | Parity Ratio |
 |-------------|----|------------------|-----------------|----------|--------------|
-| DSH | 136 | 0 | 0 | 0 | 1.0000 |
+| DSH | 136 | 0 | 38 | 0 | 1.0000 |
 | AMN | 25 | 0 | 0 | 0 | 1.0000 |
-| ARB | 0 | 24 | 26 | 0 | 0.0000 |
+| ARB | 24 | 0 | 5 | 0 | 1.0000 |
 | KNZ | 43 | 0 | 0 | 0 | 1.0000 |
 | ESF | 19 | 0 | 0 | 0 | 1.0000 |
-| SND | 12 | 14 | 0 | 0 | 0.4615 |
+| SND | 26 | 0 | 0 | 0 | 1.0000 |
 | MRF | 20 | 0 | 0 | 0 | 1.0000 |
 | KWD | 15 | 0 | 0 | 0 | 1.0000 |
-| WLT | 22 | 11 | 3 | 0 | 0.6667 |
-| FIN | 0 | 13 | 29 | 0 | 0.0000 |
+| WLT | 33 | 0 | 0 | 0 | 1.0000 |
+| FIN | 13 | 0 | 16 | 0 | 1.0000 |
 | HR | 32 | 0 | 0 | 0 | 1.0000 |
 | PARTNER | 0 | 0 | 47 | 0 | 0.0000 |
-| ASSETS | 0 | 4 | 4 | 0 | 0.0000 |
+| ASSETS | 4 | 0 | 0 | 0 | 1.0000 |
 
 ---
 
@@ -34,7 +34,7 @@
 
 - **OK:** 136
 - **Implemented Only:** 0
-- **Documented Only:** 0
+- **Documented Only:** 38
 - **Mismatch:** 0
 - **Parity Ratio:** 1.0000
 
@@ -48,27 +48,27 @@
 
 #### SRV-ARB-01
 
-- **OK:** 0
-- **Implemented Only:** 24
-- **Documented Only:** 26
+- **OK:** 24
+- **Implemented Only:** 0
+- **Documented Only:** 5
 - **Mismatch:** 0
-- **Parity Ratio:** 0.0000
+- **Parity Ratio:** 1.0000
 
 #### SRV-SND-01
 
-- **OK:** 12
-- **Implemented Only:** 14
+- **OK:** 26
+- **Implemented Only:** 0
 - **Documented Only:** 0
 - **Mismatch:** 0
-- **Parity Ratio:** 0.4615
+- **Parity Ratio:** 1.0000
 
 #### SRV-FIN-01
 
-- **OK:** 0
-- **Implemented Only:** 13
-- **Documented Only:** 29
+- **OK:** 13
+- **Implemented Only:** 0
+- **Documented Only:** 16
 - **Mismatch:** 0
-- **Parity Ratio:** 0.0000
+- **Parity Ratio:** 1.0000
 
 #### SRV-HR-01
 
@@ -114,11 +114,11 @@
 
 #### SRV-WLT-01
 
-- **OK:** 22
-- **Implemented Only:** 11
-- **Documented Only:** 3
+- **OK:** 33
+- **Implemented Only:** 0
+- **Documented Only:** 0
 - **Mismatch:** 0
-- **Parity Ratio:** 0.6667
+- **Parity Ratio:** 1.0000
 
 ### خدمات أخرى
 
@@ -132,11 +132,11 @@
 
 #### SRV-ASSETS-01
 
-- **OK:** 0
-- **Implemented Only:** 4
-- **Documented Only:** 4
+- **OK:** 4
+- **Implemented Only:** 0
+- **Documented Only:** 0
 - **Mismatch:** 0
-- **Parity Ratio:** 0.0000
+- **Parity Ratio:** 1.0000
 
 ---
 
@@ -145,5 +145,5 @@
 - `parity/OAS_PARITY_SUMMARY.csv` - ملخص per-service
 - `parity/PARITY_STATE_AFTER_SCAN.md` - هذا الملف
 
-**آخر تحديث:** 2025-11-21T16:25:33.877Z  
-**المسؤول:** Wave-1 - OpenAPI Bridge v2
+**آخر تحديث:** 2025-11-23T02:58:52.692Z  
+**المسؤول:** Wave-1 Scan Results - OpenAPI Bridge v2

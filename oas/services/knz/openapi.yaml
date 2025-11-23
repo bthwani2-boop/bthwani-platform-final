@@ -53,7 +53,14 @@ paths:
       tags:
         - KNZ Public Browse
       summary: Get home feed (categories and featured listings)
-      description: Returns categories and featured/recent listings for marketplace home page
+      description: |
+        Returns categories and featured/recent listings for marketplace home page.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:knz/home, web-app:knz/home
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security: []
       parameters:
         - name: city_code
@@ -87,7 +94,14 @@ paths:
       tags:
         - KNZ Public Browse
       summary: Search listings
-      description: Search and filter marketplace listings
+      description: |
+        Search and filter marketplace listings.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:knz/search, web-app:knz/search
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security: []
       parameters:
         - name: q
@@ -145,7 +159,14 @@ paths:
       tags:
         - KNZ Public Browse
       summary: List categories
-      description: Get list of active categories
+      description: |
+        Get list of active categories.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:knz/categories, web-app:knz/categories
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security: []
       parameters:
         - name: parent_id
@@ -171,7 +192,14 @@ paths:
       tags:
         - KNZ Public Listings
       summary: Get listing by ID
-      description: Retrieve a single listing by ID
+      description: |
+        Retrieve a single listing by ID.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+        Guard Tags: G-TRACE=1.0
       security: []
       parameters:
         - name: listing_id
@@ -198,7 +226,14 @@ paths:
       tags:
         - KNZ Public Listings
       summary: Toggle favorite for a listing
-      description: Add or remove a listing from user favorites
+      description: |
+        Add or remove a listing from user favorites.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -228,7 +263,14 @@ paths:
       tags:
         - KNZ Public Listings
       summary: List user favorites
-      description: Get list of user's favorite listings
+      description: |
+        Get list of user's favorite listings.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:knz/favorites, web-app:knz/favorites
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -261,7 +303,14 @@ paths:
       tags:
         - KNZ Public Orders
       summary: Create a new KNZ order
-      description: Create a new order for a marketplace listing. Requires Idempotency-Key header.
+      description: |
+        Create a new order for a marketplace listing. Requires Idempotency-Key header.
+        
+        Service Scope: KNZ+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       security:
         - bearerAuth: []
       requestBody:
@@ -293,7 +342,14 @@ paths:
       tags:
         - KNZ Public Orders
       summary: List orders
-      description: Get list of user orders (as buyer or seller)
+      description: |
+        Get list of user orders (as buyer or seller).
+        
+        Service Scope: KNZ
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:knz/orders, web-app:knz/orders
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -338,7 +394,14 @@ paths:
       tags:
         - KNZ Public Orders
       summary: Get order by ID
-      description: Retrieve a single order by ID
+      description: |
+        Retrieve a single order by ID.
+        
+        Service Scope: KNZ
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -368,7 +431,14 @@ paths:
       tags:
         - KNZ Public Orders
       summary: Fund escrow for an order
-      description: Create escrow hold for order payment. Requires Idempotency-Key header.
+      description: |
+        Create escrow hold for order payment. Requires Idempotency-Key header.
+        
+        Service Scope: KNZ+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -401,7 +471,14 @@ paths:
       tags:
         - KNZ Public Orders
       summary: Dispatch order to DLS for delivery
-      description: Create DLS delivery job for order. Requires Idempotency-Key header.
+      description: |
+        Create DLS delivery job for order. Requires Idempotency-Key header.
+        
+        Service Scope: KNZ+DSH
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -436,7 +513,14 @@ paths:
       tags:
         - KNZ Public Orders
       summary: Cancel an order
-      description: Cancel an order (buyer only)
+      description: |
+        Cancel an order (buyer only).
+        
+        Service Scope: KNZ+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -468,7 +552,14 @@ paths:
       tags:
         - KNZ Public Chat
       summary: List chat messages for a listing
-      description: Get chat messages between buyer and seller for a listing
+      description: |
+        Get chat messages between buyer and seller for a listing.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -508,7 +599,14 @@ paths:
       tags:
         - KNZ Public Chat
       summary: Send a chat message
-      description: Send a message in listing chat thread
+      description: |
+        Send a message in listing chat thread.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -544,7 +642,14 @@ paths:
       tags:
         - KNZ Public Chat
       summary: Mark messages as read
-      description: Mark chat messages as read
+      description: |
+        Mark chat messages as read.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -587,7 +692,14 @@ paths:
       tags:
         - KNZ Public Reporting
       summary: Report abuse for a listing
-      description: Create an abuse report for a listing
+      description: |
+        Create an abuse report for a listing.
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       security: []
       requestBody:
         required: true
@@ -613,7 +725,14 @@ paths:
       tags:
         - KNZ Categories Admin
       summary: Create a new category
-      description: Create a new marketplace category. Requires Step-Up authentication.
+      description: |
+        Create a new marketplace category. Requires Step-Up authentication.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:knz/categories
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       requestBody:
@@ -645,7 +764,14 @@ paths:
       tags:
         - KNZ Categories Admin
       summary: List categories
-      description: Get list of categories with filtering
+      description: |
+        Get list of categories with filtering.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:knz/categories
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -695,7 +821,14 @@ paths:
       tags:
         - KNZ Categories Admin
       summary: Get category by ID
-      description: Retrieve a single category by ID
+      description: |
+        Retrieve a single category by ID.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:knz/categories
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -726,7 +859,14 @@ paths:
       tags:
         - KNZ Categories Admin
       summary: Update a category
-      description: Update an existing category. Requires Step-Up authentication.
+      description: |
+        Update an existing category. Requires Step-Up authentication.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:knz/categories
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -765,7 +905,14 @@ paths:
       tags:
         - KNZ Categories Admin
       summary: Enable a category
-      description: Enable a category. Requires Step-Up authentication.
+      description: |
+        Enable a category. Requires Step-Up authentication.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:knz/categories
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -798,7 +945,14 @@ paths:
       tags:
         - KNZ Categories Admin
       summary: Disable a category
-      description: Disable a category. Requires Step-Up authentication.
+      description: |
+        Disable a category. Requires Step-Up authentication.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:knz/categories
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -831,7 +985,14 @@ paths:
       tags:
         - KNZ Fees Admin
       summary: Create a new fee profile
-      description: Create a new fee profile. Requires Step-Up authentication.
+      description: |
+        Create a new fee profile. Requires Step-Up authentication.
+        
+        Service Scope: KNZ
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: dash-admin:knz/fees
+        Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       requestBody:
@@ -863,7 +1024,14 @@ paths:
       tags:
         - KNZ Fees Admin
       summary: List fee profiles
-      description: Get list of fee profiles with filtering
+      description: |
+        Get list of fee profiles with filtering.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:knz/fees
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -908,7 +1076,14 @@ paths:
       tags:
         - KNZ Fees Admin
       summary: Get fee profile by ID
-      description: Retrieve a single fee profile by ID
+      description: |
+        Retrieve a single fee profile by ID.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:knz/fees
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -939,7 +1114,14 @@ paths:
       tags:
         - KNZ Fees Admin
       summary: Update a fee profile
-      description: Update an existing fee profile. Requires Step-Up authentication.
+      description: |
+        Update an existing fee profile. Requires Step-Up authentication.
+        
+        Service Scope: KNZ
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: dash-admin:knz/fees
+        Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -978,7 +1160,14 @@ paths:
       tags:
         - KNZ Fees Admin
       summary: Find fee profiles by scope
-      description: Find fee profiles matching a specific scope
+      description: |
+        Find fee profiles matching a specific scope.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:knz/fees
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -1027,7 +1216,14 @@ paths:
       tags:
         - KNZ Abuse Moderation
       summary: List abuse reports
-      description: Get list of abuse reports with filtering
+      description: |
+        Get list of abuse reports with filtering.
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-ops:knz/abuse-reports
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1071,7 +1267,14 @@ paths:
       tags:
         - KNZ Abuse Moderation
       summary: Get abuse report by ID
-      description: Retrieve a single abuse report by ID
+      description: |
+        Retrieve a single abuse report by ID.
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-ops:knz/abuse-reports
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1103,7 +1306,14 @@ paths:
       tags:
         - KNZ Abuse Moderation
       summary: Resolve an abuse report
-      description: Resolve an abuse report with action (dismiss, resolve, escalate)
+      description: |
+        Resolve an abuse report with action (dismiss, resolve, escalate).
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-ops:knz/abuse-reports
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1142,7 +1352,14 @@ paths:
       tags:
         - KNZ Abuse Moderation
       summary: Moderate a listing
-      description: Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate)
+      description: |
+        Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: dash-ops:knz/listings
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1181,7 +1398,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: List listings with filtering
-      description: Get list of listings for reporting/analytics
+      description: |
+        Get list of listings for reporting/analytics.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-bi:knz/listings
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1230,7 +1454,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: Get listing by ID
-      description: Retrieve a single listing by ID for reporting
+      description: |
+        Retrieve a single listing by ID for reporting.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-bi:knz/listings
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1262,7 +1493,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: List orders with filtering
-      description: Get list of orders for reporting/analytics
+      description: |
+        Get list of orders for reporting/analytics.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-bi:knz/orders
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1316,7 +1554,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: Get order by ID
-      description: Retrieve a single order by ID for reporting
+      description: |
+        Retrieve a single order by ID for reporting.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-bi:knz/orders
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1348,7 +1593,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: List abuse reports with filtering
-      description: Get list of abuse reports for reporting/analytics
+      description: |
+        Get list of abuse reports for reporting/analytics.
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-bi:knz/abuse-reports
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1392,7 +1644,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: Get abuse report by ID
-      description: Retrieve a single abuse report by ID for reporting
+      description: |
+        Retrieve a single abuse report by ID for reporting.
+        
+        Service Scope: KNZ+MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-bi:knz/abuse-reports
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -1424,7 +1683,14 @@ paths:
       tags:
         - KNZ Reporting
       summary: Get KNZ metrics and KPIs
-      description: Get marketplace metrics and KPIs
+      description: |
+        Get marketplace metrics and KPIs.
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-bi:knz/metrics
+        Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
       security:
         - bearerAuth: []
       parameters:
@@ -1458,7 +1724,14 @@ paths:
       tags:
         - KNZ Export
       summary: Export KNZ data (masked)
-      description: Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+      description: |
+        Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+        
+        Service Scope: KNZ
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:knz/export
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       security:
         - bearerAuth: []
       requestBody:
@@ -1491,7 +1764,14 @@ paths:
       tags:
         - KNZ SSOT Bridge
       summary: Get KNZ-related SSOT decisions
-      description: Get SSOT decisions related to KNZ service
+      description: |
+        Get SSOT decisions related to KNZ service.
+        
+        Service Scope: KNZ+SSOT
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-ssot:knz/decisions
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -1531,7 +1811,14 @@ paths:
       tags:
         - KNZ SSOT Bridge
       summary: Get parity/trace/gaps for KNZ artifacts
-      description: Get parity, traceability, and gap information for KNZ artifacts
+      description: |
+        Get parity, traceability, and gap information for KNZ artifacts.
+        
+        Service Scope: KNZ+SSOT
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-ssot:knz/parity
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -1565,7 +1852,14 @@ paths:
       tags:
         - KNZ SSOT Bridge
       summary: Get guard statuses for KNZ
-      description: Get status of all guards for KNZ service
+      description: |
+        Get status of all guards for KNZ service.
+        
+        Service Scope: KNZ+SSOT
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-ssot:knz/guards
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       responses:
@@ -1588,7 +1882,14 @@ paths:
       tags:
         - KNZ SSOT Bridge
       summary: Approve an SSOT decision
-      description: Approve an SSOT decision. Requires Step-Up authentication.
+      description: |
+        Approve an SSOT decision. Requires Step-Up authentication.
+        
+        Service Scope: KNZ+SSOT
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-ssot:knz/decisions
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:

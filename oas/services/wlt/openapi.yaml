@@ -52,7 +52,14 @@ paths:
       tags: [PaymentIntents]
       operationId: wlt_intents_create
       summary: إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
-      description: Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+      description: |
+        Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:checkout.payment
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       x-surface: APP-USER
       x-screen: app_user.checkout.payment
       x-action: create_payment_intent
@@ -80,7 +87,14 @@ paths:
       tags: [PaymentIntents]
       operationId: wlt_intents_get
       summary: استعلام حالة نية الدفع الحالية.
-      description: Retrieves the latest state of an existing wallet payment intent.
+      description: |
+        Retrieves the latest state of an existing wallet payment intent.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:checkout.payment
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-USER
       x-screen: app_user.checkout.payment
       x-action: poll_payment_intent
@@ -102,7 +116,14 @@ paths:
       tags: [PaymentConfirmations]
       operationId: wlt_intents_confirm
       summary: تأكيد نية الدفع بعد رد مزود الدفع.
-      description: Confirms a wallet payment intent using the PSP callback payload.
+      description: |
+        Confirms a wallet payment intent using the PSP callback payload.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:checkout.payment
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
       x-surface: APP-USER
       x-screen: app_user.checkout.payment
       x-action: confirm_payment
@@ -131,7 +152,14 @@ paths:
       tags: [Settlements]
       operationId: wlt_capture_adjust
       summary: تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
-      description: Applies a capture delta to align wallet settlement amounts with downstream order changes.
+      description: |
+        Applies a capture delta to align wallet settlement amounts with downstream order changes.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: system:settlements.capture
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
       x-surface: SYSTEM
       x-screen: system.settlements.capture
       x-action: dsh_capture_adjust
@@ -160,7 +188,14 @@ paths:
       tags: [WalletWebhooks]
       operationId: wlt_refunds_inbound
       summary: Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
-      description: Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
+      description: |
+        Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: system:webhooks.refunds
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
       x-surface: SYSTEM
       x-screen: system.webhooks.refunds
       x-action: wlt_refund_webhook
@@ -182,7 +217,14 @@ paths:
       tags: [Accounts]
       operationId: wlt_accounts_balance
       summary: استعلام رصيد حساب محفظة محدد.
-      description: Retrieves the current balance for a specific wallet account.
+      description: |
+        Retrieves the current balance for a specific wallet account.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:wlt.wallet
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-USER
       x-screen: app_user.wlt.wallet
       x-action: get_account_balance
@@ -207,7 +249,14 @@ paths:
       tags: [Accounts]
       operationId: wlt_accounts_transactions
       summary: قائمة المعاملات المالية للحساب.
-      description: Lists ledger transactions for a wallet account with cursor pagination.
+      description: |
+        Lists ledger transactions for a wallet account with cursor pagination.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: app-user:wlt.wallet
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
       x-surface: APP-USER
       x-screen: app_user.wlt.wallet
       x-action: list_account_transactions
@@ -262,7 +311,14 @@ paths:
       tags: [Transfers]
       operationId: wlt_transfers_create
       summary: تحويل داخلي بين حسابات المحفظة.
-      description: Executes an internal transfer between two wallet accounts.
+      description: |
+        Executes an internal transfer between two wallet accounts.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: high
+        Surface: system:transfers
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       x-surface: SYSTEM
       x-screen: system.transfers
       x-action: internal_transfer
@@ -290,7 +346,14 @@ paths:
       tags: [Holds]
       operationId: wlt_holds_create
       summary: إنشاء حجز (escrow/hold) على حساب.
-      description: Creates an escrow hold on a customer account for an order/booking/trip.
+      description: |
+        Creates an escrow hold on a customer account for an order/booking/trip.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: system:holds
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
       x-surface: SYSTEM
       x-screen: system.holds
       x-action: create_hold
@@ -318,7 +381,14 @@ paths:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_status
       summary: حالة الاشتراك الحالية للشريك
-      description: Gets current subscription status for partner
+      description: |
+        Gets current subscription status for partner.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-partner:subscriptions.status
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-PARTNER
       x-screen: partner.subscriptions.status
       x-action: get_subscription_status
@@ -354,7 +424,14 @@ paths:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_plans
       summary: قائمة خطط الاشتراك المتاحة
-      description: Gets available subscription plans (Free, Pro, Pro+)
+      description: |
+        Gets available subscription plans (Free, Pro, Pro+).
+
+        Service Scope: WLT
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-partner:subscriptions.plans
+        Guard Tags: G-TRACE=1.0
       x-surface: APP-PARTNER
       x-screen: partner.subscriptions.plans
       x-action: list_subscription_plans
@@ -406,7 +483,14 @@ paths:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_checkout
       summary: إتمام شراء اشتراك
-      description: Checks out subscription with payment via wallet balance or settlement deduction
+      description: |
+        Checks out subscription with payment via wallet balance or settlement deduction.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-partner:subscriptions.checkout
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
       x-surface: APP-PARTNER
       x-screen: partner.subscriptions.checkout
       x-action: checkout_subscription
@@ -467,7 +551,14 @@ paths:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_invoices_list
       summary: قائمة فواتير الاشتراك
-      description: List partner subscription invoices
+      description: |
+        List partner subscription invoices.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-partner:subscriptions.invoices
+        Guard Tags: G-TRACE=1.0, G-PAGINATION
       x-surface: APP-PARTNER
       x-screen: partner.subscriptions.invoices
       x-action: list_subscription_invoices
@@ -498,7 +589,14 @@ paths:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_invoice_get
       summary: تفاصيل فاتورة الاشتراك
-      description: Get subscription invoice details
+      description: |
+        Get subscription invoice details.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-partner:subscriptions.invoice
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-PARTNER
       x-screen: partner.subscriptions.invoice
       x-action: get_subscription_invoice
@@ -527,7 +625,14 @@ paths:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_cancel
       summary: إلغاء الاشتراك
-      description: Cancel subscription
+      description: |
+        Cancel subscription.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-partner:subscriptions.cancel
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
       x-surface: APP-PARTNER
       x-screen: partner.subscriptions.cancel
       x-action: cancel_subscription
@@ -580,7 +685,14 @@ paths:
       tags: [Holds]
       operationId: wlt_holds_release
       summary: إطلاق حجز إلى الرصيد أو حساب مستهدف.
-      description: Releases a hold to balance or target accounts.
+      description: |
+        Releases a hold to balance or target accounts.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: system:holds
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
       x-surface: SYSTEM
       x-screen: system.holds
       x-action: release_hold
@@ -609,7 +721,14 @@ paths:
       tags: [Payments]
       operationId: wlt_providers_charge
       summary: شحن عبر مقدم خدمة الدفع الخارجي.
-      description: Charges via external payment provider and maps to wallet.
+      description: |
+        Charges via external payment provider and maps to wallet.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: system:payments.charge
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
       x-surface: SYSTEM
       x-screen: system.payments.charge
       x-action: provider_charge
@@ -638,7 +757,14 @@ paths:
       tags: [Payments]
       operationId: wlt_providers_webhook
       summary: Webhook لإشعارات مقدم الخدمة.
-      description: Webhook endpoint for payment provider notifications with HMAC verification.
+      description: |
+        Webhook endpoint for payment provider notifications with HMAC verification.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: system:webhooks.provider
+        Guard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
       x-surface: SYSTEM
       x-screen: system.webhooks.provider
       x-action: provider_webhook
@@ -662,7 +788,14 @@ paths:
       tags: [Settlements]
       operationId: wlt_settlements_list
       summary: قائمة دفعات التسوية.
-      description: Lists settlement batches with cursor pagination.
+      description: |
+        Lists settlement batches with cursor pagination.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: dash-finance:settlements
+        Guard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT
       x-surface: DASH-FINANCE
       x-screen: finance.settlements
       x-action: list_settlements
@@ -697,7 +830,14 @@ paths:
       tags: [Settlements]
       operationId: wlt_settlements_create
       summary: إنشاء دفعة تسوية جديدة.
-      description: Creates a new settlement batch per criteria with Step-Up authentication required.
+      description: |
+        Creates a new settlement batch per criteria with Step-Up authentication required.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: high
+        Surface: dash-finance:settlements
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
       x-surface: DASH-FINANCE
       x-screen: finance.settlements
       x-action: create_settlement
@@ -725,7 +865,14 @@ paths:
       tags: [Settlements]
       operationId: wlt_settlements_approve
       summary: الموافقة على دفعة تسوية (dual-sign).
-      description: Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+      description: |
+        Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: high
+        Surface: dash-finance:settlements
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC
       x-surface: DASH-FINANCE
       x-screen: finance.settlements
       x-action: approve_settlement
@@ -754,7 +901,14 @@ paths:
       tags: [Exports]
       operationId: wlt_exports_statements
       summary: تصدير بيانات مالية.
-      description: Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+      description: |
+        Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+
+        Service Scope: WLT
+        Finance Impact: low
+        Privacy Impact: high
+        Surface: dash-finance:exports
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
       x-surface: DASH-FINANCE
       x-screen: finance.exports
       x-action: export_statements
@@ -782,7 +936,14 @@ paths:
       tags: [PartnerFinance]
       operationId: wlt_partner_finance_overview
       summary: نظرة عامة على الوضع المالي للشريك.
-      description: Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+      description: |
+        Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+
+        Service Scope: WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-partner:partner.finance.overview
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-PARTNER
       x-screen: partner.finance.overview
       x-action: partner_finance_overview
@@ -802,7 +963,14 @@ paths:
       tags: [PartnerFinance]
       operationId: wlt_partner_ledger
       summary: دفتر الأستاذ للشريك.
-      description: Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+      description: |
+        Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: app-partner:partner.ledger
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
       x-surface: APP-PARTNER
       x-screen: partner.ledger
       x-action: partner_ledger
@@ -851,7 +1019,14 @@ paths:
       tags: [PartnerFinance]
       operationId: wlt_partner_settlements_list
       summary: قائمة تسويات الشريك.
-      description: Lists partner settlements. Read-only, masked.
+      description: |
+        Lists partner settlements. Read-only, masked.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: app-partner:partner.settlements
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
       x-surface: APP-PARTNER
       x-screen: partner.settlements
       x-action: partner_settlements_list
@@ -880,7 +1055,14 @@ paths:
       tags: [PartnerFinance]
       operationId: wlt_partner_settlements_get
       summary: تفاصيل تسوية شريك محدد.
-      description: Gets settlement details for a partner. Read-only, masked.
+      description: |
+        Gets settlement details for a partner. Read-only, masked.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: app-partner:partner.settlements
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-PARTNER
       x-screen: partner.settlements
       x-action: partner_settlement_details
@@ -907,7 +1089,14 @@ paths:
       tags: [PartnerFinance]
       operationId: wlt_partner_exports
       summary: تصدير تقرير مالي للشريك.
-      description: Exports finance report for partner. Always masked.
+      description: |
+        Exports finance report for partner. Always masked.
+
+        Service Scope: WLT
+        Finance Impact: low
+        Privacy Impact: high
+        Surface: app-partner:partner.finance.overview
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-PARTNER
       x-screen: partner.finance.overview
       x-action: partner_export
@@ -935,7 +1124,14 @@ paths:
       tags: [COD]
       operationId: wlt_cod_captains_limits
       summary: حدود COD للكابتن.
-      description: Gets COD float/exposure limits for a captain.
+      description: |
+        Gets COD float/exposure limits for a captain.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:captain.cod.limits
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       x-surface: APP-CAPTAIN
       x-screen: captain.cod.limits
       x-action: cod_limits
@@ -969,7 +1165,14 @@ paths:
       tags: [Config]
       operationId: wlt_config_get
       summary: استرجاع إعدادات WLT.
-      description: Gets WLT runtime config (scoped VARs).
+      description: |
+        Gets WLT runtime config (scoped VARs).
+
+        Service Scope: WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: dash-admin:admin.wallet.config
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       x-surface: DASH-ADMIN
       x-screen: admin.wallet.config
       x-action: get_config
@@ -1008,7 +1211,14 @@ paths:
       tags: [Config]
       operationId: wlt_config_update
       summary: تحديث إعدادات WLT.
-      description: Updates WLT runtime config via preview/publish. Step-Up authentication required.
+      description: |
+        Updates WLT runtime config via preview/publish. Step-Up authentication required.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: dash-admin:admin.wallet.config
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
       x-surface: DASH-ADMIN
       x-screen: admin.wallet.config
       x-action: update_config
@@ -1036,7 +1246,14 @@ paths:
       tags: [Config]
       operationId: wlt_config_publish
       summary: نشر إعدادات مسودة.
-      description: Publishes draft config. Step-Up authentication required.
+      description: |
+        Publishes draft config. Step-Up authentication required.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: dash-admin:admin.wallet.config
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
       x-surface: DASH-ADMIN
       x-screen: admin.wallet.config
       x-action: publish_config
@@ -1064,7 +1281,14 @@ paths:
       tags: [Config]
       operationId: wlt_config_rollback
       summary: التراجع عن إعدادات منشورة.
-      description: Rollbacks published config. Step-Up authentication required.
+      description: |
+        Rollbacks published config. Step-Up authentication required.
+
+        Service Scope: WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: dash-admin:admin.wallet.config
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
       x-surface: DASH-ADMIN
       x-screen: admin.wallet.config
       x-action: rollback_config
@@ -1092,7 +1316,14 @@ paths:
       tags: [Support]
       operationId: wlt_support_account_snapshot
       summary: لقطة محجوبة للحساب للتشخيص.
-      description: Gets masked snapshot for support diagnostics.
+      description: |
+        Gets masked snapshot for support diagnostics.
+
+        Service Scope: WLT
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:support.wallet.snapshot
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
       x-surface: DASH-SUPPORT
       x-screen: support.wallet.snapshot
       x-action: account_snapshot

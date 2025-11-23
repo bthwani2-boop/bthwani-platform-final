@@ -1,0 +1,8 @@
+screen_id,component_or_hook,old_http_call,new_client_method,operation_id,status,test_coverage,notes,Service Scope,Finance Impact,Privacy Impact,Surface,Guard Tags
+APP_USER_KWD_SEARCH,KnzSearchScreen,GET /api/kawader/search,kwdClient.kwd_listings_search,kwd_listings_search,planned,unit,Search job listings with filters,KWD,none,low,"app-user:kwd/search|web-app:kwd/search","G-TRACE=1.0|G-PRIVACY-EXPORT"
+APP_USER_KWD_LISTING_DETAILS,KnzListingDetailsScreen,GET /api/kawader/{id},kwdClient.kwd_listing_get,kwd_listing_get,planned,unit,View job listing detail page,KWD,none,low,"app-user:kwd/listing|web-app:kwd/listing","G-TRACE=1.0|G-PRIVACY-EXPORT"
+APP_USER_KWD_LISTING_CREATE,KnzListingEditor,POST /api/kawader,kwdClient.kwd_listing_create,kwd_listing_create,planned,unit,Create job listing,KWD,none,medium,"app-user:kwd/listing-create","G-TRACE=1.0|G-PRIVACY-EXPORT|G-NO-SECRETS"
+APP_USER_KWD_LISTING_UPDATE,KnzListingEditor,PATCH /api/kawader/{id},kwdClient.kwd_listing_update,kwd_listing_update,planned,unit,Update published job listing,KWD,none,medium,"app-user:kwd/listing-edit","G-TRACE=1.0|G-PRIVACY-EXPORT|G-NO-SECRETS"
+APP_USER_KWD_LISTING_DELETE,KnzListingsList,DELETE /api/kawader/{id},kwdClient.kwd_listing_delete,kwd_listing_delete,planned,unit,Delete listing (soft) by owner,KWD,none,medium,"app-user:kwd/listings","G-TRACE=1.0|G-PRIVACY-EXPORT"
+APP_USER_KWD_REPORT_LISTING,KnzReportScreen,POST /api/kawader/{id}/report,kwdClient.kwd_listing_report,kwd_listing_report,planned,unit,Report abusive listing,KWD,none,high,"app-user:kwd/listing|app-user:kwd/report","G-TRACE=1.0|G-PRIVACY-EXPORT|G-NO-SECRETS"
+

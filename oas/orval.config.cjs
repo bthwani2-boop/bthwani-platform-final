@@ -1,12 +1,21 @@
 /**
  * Orval Configuration for API Clients Generation
- * 
+ *
  * This configuration generates TypeScript API clients from Master_OpenAPI.yaml
  * for all services in the BThwani Platform.
- * 
+ *
  * Each service gets its own client file that uses the unified httpClient
  * from @bthwani/http-core.
  */
+
+const path = require('path');
+
+// this config file lives in /oas
+// Master spec lives in the same folder: /oas/Master_OpenAPI.yaml
+const MASTER_SPEC = path.join(__dirname, 'Master_OpenAPI.yaml');
+
+// project root is one level up from /oas
+const ROOT_DIR = path.join(__dirname, '..');
 
 const services = [
   'dsh',
@@ -28,37 +37,49 @@ const services = [
  * Generate orval config for a service
  */
 function createServiceConfig(serviceCode) {
-  const serviceName = serviceCode.toUpperCase();
-  
   return {
-    input: './oas/Master_OpenAPI.yaml',
+    // full path to Master_OpenAPI.yaml
+    input: MASTER_SPEC,
+
     output: {
-      target: `./libs/shared/api-clients/src/${serviceCode}.client.ts`,
+      // ../libs/shared/api-clients/src/<service>.client.ts (from /oas)
+      target: path.join(
+        ROOT_DIR,
+        'libs',
+        'shared',
+        'api-clients',
+        'src',
+        `${serviceCode}.client.ts`,
+      ),
       client: 'axios',
       httpClient: 'axios',
       override: {
         mutator: {
-          path: '../../libs/shared/http-core/src/httpClient.ts',
-          name: 'httpClient',
+          // ../libs/shared/http-core/src/httpClient.ts (from /oas)
+          path: path.join(
+            ROOT_DIR,
+            'libs',
+            'shared',
+            'http-core',
+            'src',
+            'httpClient.ts',
+          ),
+          name: 'httpClientMutator',
         },
         operations: {
-          // Filter operations by service tag/prefix
-          // orval will generate only operations that match the service prefix
+          // Filter operations by service prefix in operationId: dsh_*, wlt_*, ...
           [`${serviceCode}_*`]: {
-            // Custom operation configuration if needed
+            // Custom per-operation config can go here if needed
           },
         },
-        // Use service-specific naming
         query: {
           useQuery: true,
           useInfinite: false,
           useInfiniteQueryParam: 'cursor',
         },
       },
-      // Generate types inline
+      // split by tags, but we rely mainly on operationId prefix
       mode: 'tags-split',
-      // Filter by tags - this is important to separate services
-      // We'll use operationId prefix matching instead
     },
   };
 }
@@ -71,4 +92,3 @@ services.forEach((serviceCode) => {
 });
 
 module.exports = config;
-

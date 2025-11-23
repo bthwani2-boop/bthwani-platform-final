@@ -7,6 +7,11 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: MRF (Lost & Found)
+ * Finance Impact: none (community matching)
+ * Privacy Impact: high (PII in posts/chats)
+ * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';

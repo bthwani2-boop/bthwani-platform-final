@@ -2706,7 +2706,14 @@ paths:
       tags:
         - APP-USER
       summary: Search items/stores
-      description: Search within DSH (stores/items) using text + filters
+      description: |
+        Search within DSH (stores/items) using text and filters.
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:dls/search, web-app:dls/search
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security:
         - bearerAuth: []
       parameters:
@@ -2767,7 +2774,14 @@ paths:
       tags:
         - APP-USER
       summary: Init or load cart
-      description: Create or load active cart for user+zone+store(s)
+      description: |
+        Create or load active cart for user, zone and store(s).
+        
+        Service Scope: DSH
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:dls/cart, web-app:dls/cart
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -2811,7 +2825,14 @@ paths:
       tags:
         - APP-USER
       summary: Add item to cart
-      description: Add item with options to active cart and recalc line totals
+      description: |
+        Add item with options to active cart and recalc line totals.
+        
+        Service Scope: DSH
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:dls/store-menu, web-app:dls/store-menu
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -2861,7 +2882,14 @@ paths:
       tags:
         - APP-USER
       summary: Update/remove cart item
-      description: Update quantity/options or remove an item from cart
+      description: |
+        Update quantity/options or remove an item from cart.
+        
+        Service Scope: DSH
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:dls/cart, web-app:dls/cart
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -2911,7 +2939,14 @@ paths:
       tags:
         - APP-USER
       summary: Price cart snapshot
-      description: Calculate cart totals (subtotal, delivery, fees) with timeout guard
+      description: |
+        Calculate cart totals (subtotal, delivery fees) with timeout guard.
+        
+        Service Scope: DSH
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:dls/cart, web-app:dls/cart
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -2950,7 +2985,14 @@ paths:
       tags:
         - APP-USER
       summary: Apply coupon to cart
-      description: Validate and apply coupon/discount to cart (if enabled)
+      description: |
+        Validate and apply coupon/discount to cart if enabled.
+        
+        Service Scope: DSH+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:dls/cart, web-app:dls/cart
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -2992,7 +3034,14 @@ paths:
       tags:
         - APP-USER
       summary: Select payment method
-      description: Select payment method for DSH order (COD, wallet later)
+      description: |
+        Select payment method for DSH order (COD, wallet, later).
+        
+        Service Scope: DSH+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:dls/checkout, web-app:dls/checkout
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
       security:
         - bearerAuth: []
       parameters:
@@ -3032,7 +3081,14 @@ paths:
       tags:
         - APP-USER
       summary: Open order chat
-      description: Open user-captain chat room for specific DSH order
+      description: |
+        Open user-captain chat room for specific DSH order.
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:dls/order-chat, app-captain:dls/order-chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -3069,7 +3125,14 @@ paths:
       tags:
         - APP-USER
       summary: Open dispute/support case
-      description: Open dispute/support ticket for specific DSH order
+      description: |
+        Open dispute or support ticket for specific DSH order.
+        
+        Service Scope: DSH+ARB+MRF
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: app-user:dls/order-details, dash-crm:dls/case-create
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -3115,7 +3178,15 @@ paths:
       operationId: dls_orders_list
       responses:
         '200':
-          description: List user orders with pagination.
+          description: |
+            List user active DSH orders (pending, accepted, ontheway).
+            Use status=active for active orders, status=history for completed/cancelled.
+            
+            Service Scope: DSH
+            Finance Impact: low
+            Privacy Impact: medium
+            Surface: app-user:dls/orders-active, web-app:dls/orders-active
+            Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -3152,7 +3223,14 @@ paths:
       operationId: dls_orders_create
       responses:
         '201':
-          description: Create order according to channel and payment.
+          description: |
+            Create DSH order from cart with Idempotency-Key and reserve amount or COD exposure.
+            
+            Service Scope: DSH+WLT
+            Finance Impact: high
+            Privacy Impact: medium
+            Surface: app-user:dls/checkout, web-app:dls/checkout
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -3185,7 +3263,14 @@ paths:
       operationId: dls_orders_get
       responses:
         '200':
-          description: Get order details including state history.
+          description: |
+            Get full details for a single DSH order (items, store, captain, status).
+            
+            Service Scope: DSH
+            Finance Impact: medium
+            Privacy Impact: medium
+            Surface: app-user:dls/order-details, web-app:dls/order-details
+            Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -3670,7 +3755,14 @@ paths:
       operationId: dls_orders_reorder
       responses:
         '200':
-          description: Reorder quickly from a previous order.
+          description: |
+            Create new cart from previous order lines with new pricing check.
+            
+            Service Scope: DSH
+            Finance Impact: medium
+            Privacy Impact: medium
+            Surface: app-user:dls/orders-history, web-app:dls/orders-history
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -3771,7 +3863,14 @@ paths:
       operationId: dls_partner_store_get
       responses:
         '200':
-          description: Get current partner store profile.
+          description: |
+            Load DSH store profile for current partner account.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: medium
+            Surface: app-partner:dls/store-profile, web-partner:dls/store-profile
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -3795,7 +3894,14 @@ paths:
       operationId: dls_partner_store_update
       responses:
         '200':
-          description: Update current partner store profile.
+          description: |
+            Update contact info, hours, delivery options and status.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: high
+            Surface: app-partner:dls/store-profile-edit, web-partner:dls/store-profile-edit
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -3828,7 +3934,14 @@ paths:
       operationId: dls_partner_store_toggle_open
       responses:
         '200':
-          description: Toggle store open/closed status.
+          description: |
+            Switch DSH store availability for receiving orders.
+            
+            Service Scope: DSH
+            Finance Impact: medium
+            Privacy Impact: low
+            Surface: app-partner:dls/store-dashboard, web-partner:dls/store-dashboard
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
           content:
             application/json:
               schema:
@@ -3864,7 +3977,21 @@ paths:
       operationId: dls_partner_menu_items_list
       responses:
         '200':
-          description: List menu items for current partner store.
+          description: |
+            List all menu items for partner DSH store.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: low
+            Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+            List all menu items for partner DSH store.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: low
+            Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
           content:
             application/json:
               schema:
@@ -3901,7 +4028,14 @@ paths:
       operationId: dls_partner_menu_items_create
       responses:
         '201':
-          description: Create new menu item.
+          description: |
+            Create or update item name, price, availability and options.
+            
+            Service Scope: DSH
+            Finance Impact: medium
+            Privacy Impact: medium
+            Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -3933,7 +4067,14 @@ paths:
       operationId: dls_partner_menu_items_update
       responses:
         '200':
-          description: Update menu item.
+          description: |
+            Create or update item name, price, availability and options.
+            
+            Service Scope: DSH
+            Finance Impact: medium
+            Privacy Impact: medium
+            Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -3966,7 +4107,14 @@ paths:
       operationId: dls_partner_menu_items_toggle_availability
       responses:
         '200':
-          description: Toggle menu item availability.
+          description: |
+            Quick toggle availability for specific item.
+            
+            Service Scope: DSH
+            Finance Impact: low
+            Privacy Impact: low
+            Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
           content:
             application/json:
               schema:
@@ -4007,7 +4155,14 @@ paths:
       operationId: dls_partner_finance_summary
       responses:
         '200':
-          description: Get partner finance summary.
+          description: |
+            View store earnings, settlements and COD exposure for DSH.
+            
+            Service Scope: DSH+FIN+WLT
+            Finance Impact: high
+            Privacy Impact: medium
+            Surface: app-partner:dls/finance-summary, web-partner:dls/finance-summary
+            Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -4177,7 +4332,14 @@ paths:
       operationId: dls_partner_orders_preparing
       responses:
         '200':
-          description: Mark order as preparing.
+          description: |
+            Mark order as preparing or being packed.
+            
+            Service Scope: DSH
+            Finance Impact: low
+            Privacy Impact: medium
+            Surface: app-partner:dls/order-details, web-partner:dls/order-details
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -4633,7 +4795,14 @@ paths:
       operationId: dls_field_store_prospect_create
       responses:
         '201':
-          description: Create store prospect for field agent.
+          description: |
+            Create new potential DSH store with basic info and geo.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: high
+            Surface: app-field:dls/store-prospect-form
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -4689,7 +4858,14 @@ paths:
       operationId: dls_field_store_visit_log
       responses:
         '201':
-          description: Log field visit to store.
+          description: |
+            Log a visit to prospect or active store with notes and photos.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: high
+            Surface: app-field:dls/store-visit
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -4743,7 +4919,14 @@ paths:
       operationId: dls_field_store_geo_pin
       responses:
         '200':
-          description: Pin/update store geo location.
+          description: |
+            Pin or adjust store geo-location for delivery accuracy.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: high
+            Surface: app-field:dls/store-geo
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -4804,7 +4987,14 @@ paths:
       operationId: dls_field_store_activation_request
       responses:
         '201':
-          description: Request store activation.
+          description: |
+            Submit store for activation in DSH after verification.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: medium
+            Surface: app-field:dls/store-activation
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
           content:
             application/json:
               schema:
@@ -4890,7 +5080,14 @@ paths:
       operationId: dls_admin_order_force_reassign
       responses:
         '200':
-          description: Force reassign order to different captain.
+          description: |
+            Force reassign DSH order to different captain (manual intervention).
+            
+            Service Scope: DSH
+            Finance Impact: medium
+            Privacy Impact: medium
+            Surface: dash-ops:dls/order-details
+            Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
           content:
             application/json:
               schema:
@@ -4935,7 +5132,14 @@ paths:
       operationId: dls_admin_pricing_profiles_list
       responses:
         '200':
-          description: List pricing profiles.
+          description: |
+            View DSH pricing profiles by zone and category.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: medium
+            Surface: dash-admin:dls/pricing-profiles
+            Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
           content:
             application/json:
               schema:
@@ -4978,7 +5182,14 @@ paths:
       operationId: dls_admin_pricing_profiles_update
       responses:
         '200':
-          description: Update pricing profile.
+          description: |
+            Update base and zone pricing parameters for DSH subject to guards.
+            
+            Service Scope: DSH
+            Finance Impact: high
+            Privacy Impact: medium
+            Surface: dash-admin:dls/pricing-profiles-edit
+            Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
           content:
             application/json:
               schema:
@@ -5016,7 +5227,14 @@ paths:
       operationId: dls_fin_settlements_batches_list
       responses:
         '200':
-          description: List settlement batches.
+          description: |
+            View vendor and captain settlement batches generated from DSH ledger.
+            
+            Service Scope: DSH+FIN+WLT
+            Finance Impact: high
+            Privacy Impact: medium
+            Surface: dash-fin:dls/settlements
+            Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -5059,7 +5277,14 @@ paths:
       operationId: dls_fin_settlements_batches_run
       responses:
         '201':
-          description: Run settlement batch.
+          description: |
+            Trigger settlement batch run for DSH vendors or captains above thresholds.
+            
+            Service Scope: DSH+FIN+WLT
+            Finance Impact: high
+            Privacy Impact: medium
+            Surface: dash-fin:dls/settlements
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -5108,7 +5333,14 @@ paths:
       operationId: dls_crm_cases_get
       responses:
         '200':
-          description: Get CRM case details.
+          description: |
+            CRM agent views support case linked to DSH order.
+            
+            Service Scope: DSH+SND+ARB
+            Finance Impact: medium
+            Privacy Impact: high
+            Surface: dash-crm:dls/case-details
+            Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -5144,7 +5376,14 @@ paths:
       operationId: dls_fin_adjustments_create
       responses:
         '201':
-          description: Issue financial adjustment.
+          description: |
+            CRM or Fin issues financial adjustment or refund for DSH order via WLT or ARB.
+            
+            Service Scope: DSH+FIN+WLT+ARB
+            Finance Impact: high
+            Privacy Impact: high
+            Surface: dash-fin:dls/adjustments
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -5195,7 +5434,14 @@ paths:
       operationId: dls_fleet_captains_map
       responses:
         '200':
-          description: Get fleet captains map view.
+          description: |
+            View live captains locations and order heatmap per zone for DSH.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: medium
+            Surface: dash-fleet:dls/map
+            Guard Tags: G-PRIVACY-EXPORT, G-BAR-A11Y, G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -5243,7 +5489,14 @@ paths:
       operationId: dls_bi_kpis_get
       responses:
         '200':
-          description: Get DSH KPIs.
+          description: |
+            BI dashboard KPIs: orders per day, cancellation rate, average ETA, and so on.
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: medium
+            Surface: dash-bi:dls/kpis
+            Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
           content:
             application/json:
               schema:
@@ -6123,7 +6376,14 @@ paths:
       operationId: dls_store_get
       responses:
         '200':
-          description: Get store details.
+          description: |
+            Load full store profile (name, hours, fees, rating, tags).
+            
+            Service Scope: DSH
+            Finance Impact: none
+            Privacy Impact: low
+            Surface: app-user:dls/store-details, web-app:dls/store-details
+            Guard Tags: G-TRACE=1.0
           content:
             application/json:
               schema:
@@ -14484,7 +14744,11 @@ components:
       description: Placeholder schema for PayoutsBatch.
     PayoutsQueueRequest:
       type: object
+      required:
+        - bank_account_id
       properties:
+        bank_account_id:
+          type: string
         run_id:
           type: string
         notes:

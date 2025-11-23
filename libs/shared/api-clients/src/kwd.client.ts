@@ -7,6 +7,11 @@
  * DO NOT EDIT MANUALLY - will be replaced by orval generation.
  * 
  * Run `pnpm oas:all` to regenerate with real implementation.
+ * 
+ * Service: KWD (Job Board)
+ * Finance Impact: none (no payments, only listings)
+ * Privacy Impact: medium (profiles, chat, reports)
+ * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS, G-BAR-PERF<=150ms
  */
 
 import { createPlaceholderClient, ServiceDisabledError, EndpointDisabledError } from './placeholder-client';
