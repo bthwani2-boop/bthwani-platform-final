@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   messageTime: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
@@ -192,6 +192,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   title: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 8,
@@ -118,6 +118,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
 
 
 

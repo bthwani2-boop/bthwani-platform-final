@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   messageTime: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     marginTop: 4,
   },
   messageTimeMe: {
@@ -231,6 +231,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

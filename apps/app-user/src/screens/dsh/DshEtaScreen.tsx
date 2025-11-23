@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   infoText: {
-    fontSize: 13,
+    ...typography.textVariants.bodySm,
     color: colors.neutral.text,
     marginBottom: 8,
     textAlign: 'right',
@@ -275,6 +275,10 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
 });
+
+
+
+
 
 
 

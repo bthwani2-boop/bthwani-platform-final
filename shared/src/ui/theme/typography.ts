@@ -33,9 +33,56 @@ export const fontWeights = tokens.typography.fontWeights;
 // Line heights (multipliers)
 export const lineHeights = tokens.typography.lineHeights;
 
-// Typography scale - predefined text styles
+// Typography scale - predefined text styles (DSYS compliant)
 export const textVariants = {
-  // Display styles (large headings)
+  // Display styles (large headings - wallets, balances, main screens)
+  displayLg: {
+    fontFamily: fontFamilies.arabic.join(', '),
+    fontSize: 32,
+    fontWeight: fontWeights.bold,
+    lineHeight: 38,
+  } as TextStyle,
+
+  // Headline styles (main headings - screen titles, section headers)
+  headingLg: {
+    fontFamily: fontFamilies.arabic.join(', '),
+    fontSize: 28,
+    fontWeight: fontWeights.bold,
+    lineHeight: 34,
+  } as TextStyle,
+
+  // Body styles (main content)
+  bodyMd: {
+    fontFamily: fontFamilies.arabic.join(', '),
+    fontSize: fontSizes.base,
+    fontWeight: fontWeights.normal,
+    lineHeight: fontSizes.base * lineHeights.normal,
+  } as TextStyle,
+
+  bodySm: {
+    fontFamily: fontFamilies.arabic.join(', '),
+    fontSize: 13,
+    fontWeight: fontWeights.normal,
+    lineHeight: 18,
+  } as TextStyle,
+
+  // Caption styles (small text, metadata)
+  captionXs: {
+    fontFamily: fontFamilies.arabic.join(', '),
+    fontSize: 11,
+    fontWeight: fontWeights.normal,
+    lineHeight: 14,
+  } as TextStyle,
+
+  // Micro text (timestamps, badges, chat bubbles)
+  micro: {
+    fontFamily: fontFamilies.arabic.join(', '),
+    fontSize: 10,
+    fontWeight: fontWeights.normal,
+    lineHeight: 12,
+  } as TextStyle,
+
+  // Legacy variants (for compatibility)
   display1: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes['5xl'],
@@ -50,7 +97,6 @@ export const textVariants = {
     lineHeight: fontSizes['4xl'] * lineHeights.normal,
   } as TextStyle,
 
-  // Headline styles (main headings)
   headline1: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes['3xl'],
@@ -72,7 +118,6 @@ export const textVariants = {
     lineHeight: fontSizes.xl * lineHeights.normal,
   } as TextStyle,
 
-  // Title styles (section headings)
   title1: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes.lg,
@@ -87,7 +132,6 @@ export const textVariants = {
     lineHeight: fontSizes.base * lineHeights.normal,
   } as TextStyle,
 
-  // Body styles (main content)
   body1: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes.base,
@@ -102,7 +146,6 @@ export const textVariants = {
     lineHeight: fontSizes.sm * lineHeights.normal,
   } as TextStyle,
 
-  // Label styles (buttons, form labels, captions)
   label1: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes.sm,
@@ -117,7 +160,6 @@ export const textVariants = {
     lineHeight: fontSizes.xs * lineHeights.tight,
   } as TextStyle,
 
-  // Caption styles (small text, metadata)
   caption: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes.xs,
@@ -125,7 +167,6 @@ export const textVariants = {
     lineHeight: fontSizes.xs * lineHeights.tight,
   } as TextStyle,
 
-  // Button styles
   button: {
     fontFamily: fontFamilies.arabic.join(', '),
     fontSize: fontSizes.sm,

@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     marginLeft: 16,
   },
   logoText: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#fff',
   },
@@ -389,6 +389,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

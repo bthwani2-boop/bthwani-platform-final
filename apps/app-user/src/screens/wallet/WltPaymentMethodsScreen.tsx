@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   methodIcon: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     marginLeft: 12,
   },
   methodDetails: {
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   methodBrand: {
-    fontSize: 11,
+    ...typography.textVariants.captionXs,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
@@ -220,6 +220,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

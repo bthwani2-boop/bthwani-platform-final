@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.successSurface,
   },
   defaultBadgeText: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     color: colors.semantic.success,
     fontWeight: '600',
   },
@@ -222,6 +222,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

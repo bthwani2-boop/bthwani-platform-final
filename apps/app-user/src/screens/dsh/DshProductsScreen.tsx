@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     color: colors.primary.main,
   },
   stockText: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     color: colors.neutral.textSubtle,
   },
   addButton: {
@@ -289,6 +289,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary.surface,
   },
   notificationIcon: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     marginLeft: 12,
   },
   notificationInfo: {
@@ -179,6 +179,10 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 });
+
+
+
+
 
 
 

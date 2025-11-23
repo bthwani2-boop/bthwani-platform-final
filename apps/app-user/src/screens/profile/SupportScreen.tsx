@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.neutral.background,
   },
   contactIcon: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     marginLeft: 12,
   },
   contactInfo: {
@@ -152,6 +152,10 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
 });
+
+
+
+
 
 
 

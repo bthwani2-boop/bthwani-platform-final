@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   title: {
-    fontSize: 28,
+    ...typography.textVariants.headingLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 8,
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     borderColor: colors.semantic.success,
     borderRadius: 12,
     padding: 20,
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     backgroundColor: '#fff',
     letterSpacing: 12,
@@ -199,13 +199,17 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   infoText: {
-    fontSize: 13,
+    ...typography.textVariants.bodySm,
     color: colors.neutral.text,
     marginBottom: 8,
     textAlign: 'right',
     lineHeight: 20,
   },
 });
+
+
+
+
 
 
 

@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   starText: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
   },
   input: {
     borderWidth: 1,
@@ -169,6 +169,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

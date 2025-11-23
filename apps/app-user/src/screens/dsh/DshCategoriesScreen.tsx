@@ -280,11 +280,15 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   featuredText: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     fontWeight: '600',
     color: '#000',
   },
 });
+
+
+
+
 
 
 

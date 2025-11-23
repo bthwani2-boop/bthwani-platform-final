@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.successSurface,
   },
   statusText: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
@@ -192,11 +192,15 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   reportDate: {
-    fontSize: 11,
+    ...typography.textVariants.captionXs,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
 });
+
+
+
+
 
 
 

@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statValue: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
@@ -162,6 +162,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
 
 
 

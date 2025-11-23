@@ -203,11 +203,15 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   statusText: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     color: colors.primary.main,
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   balanceAmount: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#fff',
     textAlign: 'right',
@@ -245,6 +245,10 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
+
+
+
+
 
 
 

@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   star: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
   },
   ratingText: {
     fontSize: 14,
@@ -239,6 +239,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
 
 
 

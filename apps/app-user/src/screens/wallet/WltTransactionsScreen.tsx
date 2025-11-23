@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   transactionReference: {
-    fontSize: 11,
+    ...typography.textVariants.captionXs,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     fontWeight: '600',
     color: colors.neutral.textSubtle,
   },
@@ -216,6 +216,10 @@ const styles = StyleSheet.create({
     color: colors.semantic.error,
   },
 });
+
+
+
+
 
 
 
