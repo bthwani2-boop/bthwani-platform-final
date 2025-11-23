@@ -1,0 +1,27 @@
+{
+  "name": "@bthwani/srv-mrf",
+  "version": "2.0.0",
+  "description": "BThwani MRF Service - Lost & Found Service (معروف)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "private": true,
+  "scripts": {
+    "lint": "eslint \"src/**/*.ts\" --fix",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:cov": "jest --coverage",
+    "build": "tsc --build"
+  },
+  "keywords": [
+    "bthwani",
+    "mrf",
+    "maaruf",
+    "lost-found",
+    "recovery",
+    "items",
+    "nestjs",
+    "typescript"
+  ],
+  "author": "BThwani Platform Team",
+  "license": "ISC"
+}
