@@ -71,7 +71,7 @@ export const AmnTripRateScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="اكتب تعليقك..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={comment}
           onChangeText={setComment}
           multiline
@@ -169,6 +169,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

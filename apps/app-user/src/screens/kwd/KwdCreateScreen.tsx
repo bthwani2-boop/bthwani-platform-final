@@ -69,7 +69,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان الوظيفة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -79,7 +79,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف الوظيفة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -94,7 +94,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -113,7 +113,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -132,7 +132,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={
             formData.salary?.min && formData.salary.min > 0
               ? formData.salary.min.toString()
@@ -157,7 +157,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={
             formData.salary?.max && formData.salary.max > 0
               ? formData.salary.max.toString()
@@ -255,6 +255,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

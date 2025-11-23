@@ -75,7 +75,7 @@ export const DshPickupCloseScreen: React.FC = () => {
           <TextInput
             style={styles.codeInput}
             placeholder="000000"
-            placeholderTextColor=colors.neutral.muted
+            placeholderTextColor={colors.neutral.muted}
             value={code}
             onChangeText={setCode}
             keyboardType="number-pad"
@@ -206,6 +206,8 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
 
 
 

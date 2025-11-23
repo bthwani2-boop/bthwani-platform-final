@@ -77,7 +77,7 @@ export const AmnQuoteScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل نقطة الانطلاق"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={pickupQuery}
           onChangeText={setPickupQuery}
           textAlign="right"
@@ -87,7 +87,7 @@ export const AmnQuoteScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل نقطة الوصول"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={dropoffQuery}
           onChangeText={setDropoffQuery}
           textAlign="right"
@@ -212,6 +212,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

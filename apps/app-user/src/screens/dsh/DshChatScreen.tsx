@@ -99,7 +99,7 @@ export const DshChatScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="اكتب رسالة..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={message}
           onChangeText={setMessage}
           multiline
@@ -192,6 +192,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

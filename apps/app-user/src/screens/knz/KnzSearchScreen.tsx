@@ -83,7 +83,7 @@ export const KnzSearchScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث في السوق..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={searchQuery}
           onChangeText={setSearchQuery}
           onSubmitEditing={handleSearch}
@@ -214,6 +214,8 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
+
+
 
 
 

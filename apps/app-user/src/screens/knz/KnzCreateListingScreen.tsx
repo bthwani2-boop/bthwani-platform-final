@@ -80,7 +80,7 @@ export const KnzCreateListingScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان القائمة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -90,7 +90,7 @@ export const KnzCreateListingScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف القائمة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -105,7 +105,7 @@ export const KnzCreateListingScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0.00"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.price > 0 ? formData.price.toString() : ''}
           onChangeText={text => {
             const price = parseFloat(text) || 0;
@@ -300,6 +300,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

@@ -129,7 +129,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="العنوان"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={shippingAddress}
           onChangeText={setShippingAddress}
           textAlign="right"
@@ -137,7 +137,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={shippingCity}
           onChangeText={setShippingCity}
           textAlign="right"
@@ -145,7 +145,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="رقم الهاتف"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={phoneNumber}
           onChangeText={setPhoneNumber}
           keyboardType="phone-pad"
@@ -308,6 +308,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

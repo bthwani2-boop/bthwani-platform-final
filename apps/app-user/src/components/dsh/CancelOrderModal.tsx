@@ -103,7 +103,7 @@ export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
               <TextInput
                 style={styles.noteInput}
                 placeholder="اكتب ملاحظتك..."
-                placeholderTextColor=colors.neutral.muted
+                placeholderTextColor={colors.neutral.muted}
                 value={note}
                 onChangeText={setNote}
                 multiline
@@ -248,6 +248,8 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 });
+
+
 
 
 

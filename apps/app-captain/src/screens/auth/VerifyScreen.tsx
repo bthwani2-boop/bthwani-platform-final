@@ -57,7 +57,7 @@ export const VerifyScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder={t('auth.verificationCode')}
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={code}
           onChangeText={setCode}
           keyboardType="number-pad"
@@ -129,6 +129,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
 
 
 

@@ -97,7 +97,7 @@ export const DshNotesScreen: React.FC = () => {
             <TextInput
               style={styles.noteInput}
               placeholder="اكتب ملاحظتك هنا..."
-              placeholderTextColor=colors.neutral.muted
+              placeholderTextColor={colors.neutral.muted}
               value={noteText}
               onChangeText={setNoteText}
               multiline
@@ -239,6 +239,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

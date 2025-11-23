@@ -161,7 +161,7 @@ export const DshProductsScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث عن منتج..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={searchQuery}
           onChangeText={setSearchQuery}
           textAlign="right"
@@ -289,6 +289,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

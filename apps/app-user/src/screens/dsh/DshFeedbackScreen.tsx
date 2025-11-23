@@ -118,7 +118,7 @@ export const DshFeedbackScreen: React.FC = () => {
           <TextInput
             style={styles.commentInput}
             placeholder="اكتب تعليقك هنا..."
-            placeholderTextColor=colors.neutral.muted
+            placeholderTextColor={colors.neutral.muted}
             value={comment}
             onChangeText={setComment}
             multiline
@@ -239,6 +239,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

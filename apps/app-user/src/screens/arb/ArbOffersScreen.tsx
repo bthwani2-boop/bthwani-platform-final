@@ -76,7 +76,7 @@ export const ArbOffersScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث في العروض..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={searchQuery}
           onChangeText={setSearchQuery}
           onSubmitEditing={handleSearch}
@@ -167,6 +167,8 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
 });
+
+
 
 
 

@@ -101,7 +101,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان البلاغ"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -111,7 +111,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف البلاغ"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -126,7 +126,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -145,7 +145,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -263,6 +263,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

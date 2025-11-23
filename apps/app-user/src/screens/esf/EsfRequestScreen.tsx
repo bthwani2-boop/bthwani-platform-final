@@ -88,7 +88,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="1"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={
             formData.quantity && formData.quantity > 0
               ? formData.quantity.toString()
@@ -134,7 +134,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -153,7 +153,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -172,7 +172,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أضف ملاحظات..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.notesAr || ''}
           onChangeText={text => setFormData({ ...formData, notesAr: text })}
           multiline
@@ -313,6 +313,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

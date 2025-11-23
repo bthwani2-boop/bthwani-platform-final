@@ -1,7 +1,5 @@
 import React from 'react';
 import {
-import { colors } from '../../../lib/tokens';
-
   View,
   Text,
   ScrollView,
@@ -9,6 +7,8 @@ import { colors } from '../../../lib/tokens';
   StyleSheet,
   Linking,
 } from 'react-native';
+import { colors } from '../../../lib/tokens';
+import { typography } from '../../../lib/tokens';
 
 export const SupportScreen: React.FC = () => {
   const handleContact = (method: string, value: string) => {
@@ -152,6 +152,8 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
 });
+
+
 
 
 

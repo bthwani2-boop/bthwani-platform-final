@@ -107,7 +107,7 @@ export const SndRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان الطلب"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -117,7 +117,7 @@ export const SndRequestScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف الطلب"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -132,7 +132,7 @@ export const SndRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان الموقع"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location.addressAr}
           onChangeText={text =>
             setFormData({
@@ -151,7 +151,7 @@ export const SndRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location.city}
           onChangeText={text =>
             setFormData({
@@ -169,7 +169,7 @@ export const SndRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location.region}
           onChangeText={text =>
             setFormData({
@@ -286,6 +286,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

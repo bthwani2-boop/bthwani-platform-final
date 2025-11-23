@@ -47,7 +47,7 @@ export const LoginScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder={t('auth.phoneNumber')}
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={phoneNumber}
           onChangeText={setPhoneNumber}
           keyboardType="phone-pad"
@@ -118,6 +118,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
 
 
 

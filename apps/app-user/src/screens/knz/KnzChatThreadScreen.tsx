@@ -137,7 +137,7 @@ export const KnzChatThreadScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="اكتب رسالة..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={messageText}
           onChangeText={setMessageText}
           multiline
@@ -242,6 +242,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
 
 
 

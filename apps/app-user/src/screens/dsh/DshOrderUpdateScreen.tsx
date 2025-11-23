@@ -180,7 +180,7 @@ export const DshOrderUpdateScreen: React.FC = () => {
         <TextInput
           style={styles.notesInput}
           placeholder="أضف ملاحظات للطلب..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={notes}
           onChangeText={setNotes}
           multiline
@@ -324,6 +324,8 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
 
 
 

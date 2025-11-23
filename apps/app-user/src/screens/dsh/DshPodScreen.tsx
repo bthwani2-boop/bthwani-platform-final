@@ -75,7 +75,7 @@ export const DshPodScreen: React.FC = () => {
           <TextInput
             style={styles.codeInput}
             placeholder="أدخل الرمز"
-            placeholderTextColor=colors.neutral.muted
+            placeholderTextColor={colors.neutral.muted}
             value={code}
             onChangeText={setCode}
             keyboardType="number-pad"
@@ -202,6 +202,8 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
 
 
 

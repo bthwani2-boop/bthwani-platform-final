@@ -24,6 +24,15 @@ module.exports = {
   rules: {
     // نطفئ الاندماج مع Prettier بالكامل
     'prettier/prettier': 'off',
+    // قواعد عامة على مستوى المشروع كله
+    '@typescript-eslint/no-explicit-any': 'warn',
+    '@typescript-eslint/no-unused-vars': [
+      'warn',
+      {
+        varsIgnorePattern: '^_',
+        argsIgnorePattern: '^_',
+      },
+    ],
   },
   overrides: [
     // metro.config.js files - allow require()
@@ -53,6 +62,36 @@ module.exports = {
       rules: {
         '@typescript-eslint/no-explicit-any': 'off',
         '@typescript-eslint/no-unused-vars': 'off',
+      },
+    },
+    // إطفاء no-restricted-imports عن axios مؤقتًا في client للطرفين
+    {
+      files: [
+        'apps/app-user/src/services/api/client.ts',
+        'apps/app-partner/src/services/api/client.ts',
+      ],
+      rules: {
+        'no-restricted-imports': 'off',
+      },
+    },
+    // تعريف jest حتى لا يظهر no-undef في jest.setup.js
+    {
+      files: ['apps/app-user/jest.setup.js'],
+      env: {
+        jest: true,
+      },
+      globals: {
+        jest: 'readonly',
+      },
+      rules: {
+        'no-undef': 'off',
+      },
+    },
+    // no-useless-escape في all-exceptions.filter.ts → تحذير فقط
+    {
+      files: ['src/core/filters/all-exceptions.filter.ts'],
+      rules: {
+        'no-useless-escape': 'warn',
       },
     },
     // Apply strict HTTP guard to apps, dashboards, and public web bundles
@@ -98,6 +137,16 @@ module.exports = {
       rules: {
         'no-restricted-imports': 'off',
         'no-restricted-syntax': 'off',
+      },
+    },
+    // السماح مؤقتًا باستخدام axios داخل ملفات الـ client فقط
+    {
+      files: [
+        'apps/app-user/src/services/api/client.ts',
+        'libs/shared/api-clients/src/placeholder-client.ts',
+      ],
+      rules: {
+        'no-restricted-imports': 'off',
       },
     },
   ],
