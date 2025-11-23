@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BThwani DSYS - Visual Regression Tests</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              main: '#0066CC',
+              soft: '#E8F0F8',
+              strong: '#0052A3',
+              'onPrimary': '#FFFFFF',
+            },
+            secondary: {
+              main: '#FF6B35',
+              soft: '#FFE8E0',
+              strong: '#E55A2B',
+              'onSecondary': '#FFFFFF',
+            },
+            accent: {
+              main: '#FF500D',
+              soft: '#FFE8E0',
+              strong: '#E0450B',
+              'onAccent': '#FFFFFF',
+            },
+            neutral: {
+              50: '#F9FAFB',
+              100: '#F3F4F6',
+              200: '#E5E7EB',
+              300: '#D1D5DB',
+              400: '#9CA3AF',
+              500: '#6B7280',
+              600: '#4B5563',
+              700: '#374151',
+              800: '#1F2937',
+              900: '#111827',
+            },
+            semantic: {
+              success: '#10B981',
+              warning: '#F59E0B',
+              error: '#EF4444',
+              info: '#3B82F6',
+            },
+            background: {
+              primary: '#FFFFFF',
+              secondary: '#F9FAFB',
+            },
+            text: {
+              primary: '#111827',
+              secondary: '#6B7280',
+              muted: '#9CA3AF',
+            },
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'Segoe UI', 'sans-serif'],
+            english: ['Inter', 'Segoe UI', 'sans-serif'],
+          },
+          spacing: {
+            1: '4px',
+            2: '8px',
+            3: '12px',
+            4: '16px',
+            5: '20px',
+            6: '24px',
+            8: '32px',
+            10: '40px',
+            12: '48px',
+            16: '64px',
+            20: '80px',
+            24: '96px',
+          },
+          borderRadius: {
+            sm: '2px',
+            base: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            '2xl': '16px',
+            full: '9999px',
+          },
+          boxShadow: {
+            sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+            base: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+            md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Segoe UI', sans-serif;
+      background-color: #F9FAFB;
+      padding: 24px;
+    }
+
+    .component-section {
+      margin-bottom: 48px;
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+      margin: 0;
+    }
+
+    .close-button {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #6B7280;
+      padding: 4px;
+    }
+
+    .close-button:hover {
+      color: #374151;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #0066CC;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    }
+
+    .form-error {
+      font-size: 14px;
+      color: #EF4444;
+      margin-top: 4px;
+    }
+
+    .form-helper {
+      font-size: 14px;
+      color: #6B7280;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="max-w-7xl mx-auto">
+    <h1 class="text-3xl font-bold text-text-primary mb-8">BThwani DSYS - Visual Regression Tests</h1>
+
+    <!-- Buttons Section -->
+    <div class="component-section">
+      <h2 class="text-2xl font-semibold text-text-primary mb-4">Buttons</h2>
+      <div class="component-grid" data-testid="buttons-container">
+        <button class="bg-primary-main text-primary-onPrimary px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all" data-testid="button-primary">
+          Primary Button
+        </button>
+
+        <button class="bg-secondary-main text-secondary-onSecondary px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all" data-testid="button-secondary">
+          Secondary Button
+        </button>
+
+        <button class="border-2 border-primary-main text-primary-main px-6 py-3 rounded-xl font-semibold hover:bg-primary-main hover:text-primary-onPrimary transition-all" data-testid="button-outline">
+          Outline Button
+        </button>
+
+        <button class="text-text-secondary px-6 py-3 rounded-xl font-semibold hover:bg-neutral-100 transition-all" data-testid="button-ghost">
+          Ghost Button
+        </button>
+
+        <button class="bg-semantic-error text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all" data-testid="button-danger">
+          Danger Button
+        </button>
+
+        <button class="bg-primary-main text-primary-onPrimary px-6 py-3 rounded-xl font-semibold opacity-50 cursor-not-allowed" disabled data-testid="button-disabled">
+          Disabled Button
+        </button>
+
+        <button class="bg-primary-main text-primary-onPrimary px-6 py-3 rounded-xl font-semibold shadow-md flex items-center gap-2" data-testid="button-loading">
+          <span class="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-onPrimary"></span>
+          Loading...
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="component-section">
+      <h2 class="text-2xl font-semibold text-text-primary mb-4">Cards</h2>
+      <div class="component-grid" data-testid="cards-container">
+        <div class="bg-background-primary border border-neutral-200 rounded-xl p-6 shadow-sm" data-testid="card-default">
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Default Card</h3>
+          <p class="text-text-secondary">This is a default card with subtle shadow and clean styling.</p>
+        </div>
+
+        <div class="bg-background-primary border border-neutral-200 rounded-xl p-6 shadow-lg" data-testid="card-elevated">
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Elevated Card</h3>
+          <p class="text-text-secondary">This card has a more prominent shadow.</p>
+        </div>
+
+        <div class="bg-background-primary border-2 border-neutral-300 rounded-xl p-6" data-testid="card-outlined">
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Outlined Card</h3>
+          <p class="text-text-secondary">This card has a border instead of shadow.</p>
+        </div>
+
+        <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-6" data-testid="card-filled">
+          <h3 class="text-lg font-semibold text-text-primary mb-2">Filled Card</h3>
+          <p class="text-text-secondary">This card has a subtle background color.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inputs Section -->
+    <div class="component-section">
+      <h2 class="text-2xl font-semibold text-text-primary mb-4">Inputs</h2>
+      <div class="component-grid" data-testid="inputs-container">
+        <div class="form-group">
+          <label class="form-label">Default Input</label>
+          <input type="text" placeholder="Enter text..." class="form-input" data-testid="input-default" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Input with Helper Text</label>
+          <input type="email" placeholder="Enter email..." class="form-input" data-testid="input-helper" />
+          <p class="form-helper">We'll never share your email with anyone.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Input with Error</label>
+          <input type="password" placeholder="Enter password..." class="form-input border-semantic-error" data-testid="input-error" />
+          <p class="form-error">Password must be at least 8 characters.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Trigger Buttons -->
+    <div class="component-section">
+      <h2 class="text-2xl font-semibold text-text-primary mb-4">Modals</h2>
+      <div class="button-group">
+        <button class="bg-primary-main text-primary-onPrimary px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all" data-testid="open-modal-button" onclick="openModal()">
+          Open Modal
+        </button>
+        <button class="bg-secondary-main text-secondary-onSecondary px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all" data-testid="open-modal-footer-button" onclick="openModalWithFooter()">
+          Open Modal with Footer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content" data-testid="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Modal Title</h2>
+        <button class="close-button" onclick="closeModal()">×</button>
+      </div>
+      <div>
+        <p class="text-text-secondary mb-4">
+          This is the content of the modal. You can put any content here including forms, images, or other components.
+        </p>
+        <p class="text-text-secondary">
+          The modal will close when you click the close button or press Escape.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal with Footer -->
+  <div class="modal-overlay" id="modal-footer-overlay">
+    <div class="modal-content" data-testid="modal-footer">
+      <div class="modal-header">
+        <h2 class="modal-title">Modal with Footer</h2>
+        <button class="close-button" onclick="closeModalWithFooter()">×</button>
+      </div>
+      <div>
+        <p class="text-text-secondary mb-6">
+          This modal includes a footer with action buttons.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" placeholder="Enter your name..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" placeholder="Enter your email..." class="form-input" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 pt-6 border-t border-neutral-200">
+        <button class="text-text-secondary px-6 py-3 rounded-xl font-semibold hover:bg-neutral-100 transition-all" onclick="closeModalWithFooter()">
+          Cancel
+        </button>
+        <button class="bg-primary-main text-primary-onPrimary px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('modal-overlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('active');
+    }
+
+    function openModalWithFooter() {
+      document.getElementById('modal-footer-overlay').classList.add('active');
+    }
+
+    function closeModalWithFooter() {
+      document.getElementById('modal-footer-overlay').classList.remove('active');
+    }
+
+    // Close modals when clicking outside
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    document.getElementById('modal-footer-overlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModalWithFooter();
+      }
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeModalWithFooter();
+      }
+    });
+  </script>
+</body>
+</html>

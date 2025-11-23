@@ -26,6 +26,16 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
       testDir: './test/playwright/app-partner',
     },
+    {
+      name: 'visual-regression',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:3001',
+        screenshot: 'on',
+      },
+      testDir: './test/playwright/shared',
+      testMatch: 'visual-regression.spec.ts',
+    },
   ],
   webServer: [
     {
@@ -33,6 +43,12 @@ export default defineConfig({
       url: 'http://localhost:3000',
       reuseExistingServer: !process.env.CI,
       timeout: 120000,
+    },
+    {
+      command: 'npx http-server test/visual-regression -p 3001 --cors',
+      url: 'http://localhost:3001',
+      reuseExistingServer: !process.env.CI,
+      timeout: 30000,
     },
   ],
 });

@@ -16,6 +16,7 @@ import { MrfNavigator } from './MrfNavigator';
 import { EsfNavigator } from './EsfNavigator';
 import { SndNavigator } from './SndNavigator';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { tokens } from '../../lib/tokens';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -29,7 +30,7 @@ export const RootNavigator: React.FC = () => {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color={tokens.colors.primary.main} />
       </View>
     );
   }
