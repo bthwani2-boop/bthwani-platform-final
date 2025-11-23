@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const NotificationDetailsScreen: React.FC = () => {
   const route = useRoute();
@@ -65,7 +67,7 @@ export const NotificationDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -81,12 +83,12 @@ const styles = StyleSheet.create({
   },
   time: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   message: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 24,
     textAlign: 'right',
   },
@@ -95,7 +97,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   actionButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -106,3 +108,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import { tokens } from '../../lib/tokens';
 import { Button } from './Button';
+import { colors } from '../../../lib/tokens';
+
 
 export interface ModalProps {
   visible: boolean;
@@ -197,3 +199,10 @@ const styles = StyleSheet.create({
     borderTopColor: tokens.colors.neutral[200],
   },
 });
+
+
+
+
+
+
+

@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useAmnStore } from '../../store/amnStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const AmnTripDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -185,7 +187,7 @@ export const AmnTripDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -201,7 +203,7 @@ const styles = StyleSheet.create({
   },
   tripNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   locationRow: {
@@ -210,7 +212,7 @@ const styles = StyleSheet.create({
   },
   locationLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginLeft: 8,
   },
   locationValue: {
@@ -229,7 +231,7 @@ const styles = StyleSheet.create({
   },
   captainRating: {
     fontSize: 14,
-    color: '#FFA500',
+    color: colors.semantic.warning,
     fontWeight: '600',
     textAlign: 'right',
   },
@@ -240,7 +242,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -260,16 +262,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   trackButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   sosButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
   },
   cancelButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
   },
   rateButton: {
-    backgroundColor: '#FFA500',
+    backgroundColor: colors.semantic.warning,
   },
   buttonText: {
     color: '#fff',
@@ -277,3 +279,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

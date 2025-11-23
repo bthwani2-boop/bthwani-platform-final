@@ -4,6 +4,8 @@ import { BookingsStackParamList } from '../types';
 import { BookingsListScreen } from '../screens/bookings/BookingsListScreen';
 import { BookingDetailsScreen } from '../screens/bookings/BookingDetailsScreen';
 import { BookingChatScreen } from '../screens/bookings/BookingChatScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<BookingsStackParamList>();
 
@@ -33,3 +35,10 @@ export const BookingsNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

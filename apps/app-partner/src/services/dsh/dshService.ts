@@ -13,6 +13,8 @@ import {
   ChatMessage,
 } from '../../types/dsh';
 import { PaginatedResponse } from '../../types';
+import { colors } from '../../../lib/tokens';
+
 
 class DshService {
   // Orders

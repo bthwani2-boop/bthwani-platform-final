@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../store/authStore';
+import { colors } from '../../../lib/tokens';
+
 
 export const ProfileScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -39,7 +41,7 @@ export const ProfileScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     padding: 16,
   },
   title: {
@@ -61,7 +63,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   logoutButton: {
-    backgroundColor: '#dc3545',
+    backgroundColor: colors.semantic.error,
     padding: 16,
     borderRadius: 8,
     marginTop: 24,
@@ -73,3 +75,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
+
+
+

@@ -13,6 +13,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useKnzStore } from '../../store/knzStore';
 import { CreateListingRequest } from '../../types/knz';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const KnzCreateListingScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -78,7 +80,7 @@ export const KnzCreateListingScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان القائمة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -88,7 +90,7 @@ export const KnzCreateListingScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف القائمة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -103,7 +105,7 @@ export const KnzCreateListingScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0.00"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.price > 0 ? formData.price.toString() : ''}
           onChangeText={text => {
             const price = parseFloat(text) || 0;
@@ -115,7 +117,7 @@ export const KnzCreateListingScreen: React.FC = () => {
 
         <Text style={styles.label}>الفئة *</Text>
         {categoriesLoading ? (
-          <ActivityIndicator size="small" color="#0066CC" />
+          <ActivityIndicator size="small" color=colors.primary.main />
         ) : (
           <View style={styles.categoriesList}>
             {categories.map(category => (
@@ -192,7 +194,7 @@ export const KnzCreateListingScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -216,11 +218,11 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   textArea: {
@@ -238,19 +240,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    borderColor: colors.neutral.border,
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   categoryChipSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   categoryChipText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   categoryChipTextSelected: {
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   conditionButtons: {
@@ -263,20 +265,20 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    borderColor: colors.neutral.border,
+    backgroundColor: colors.neutral.backgroundAlt,
     alignItems: 'center',
   },
   conditionButtonSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   conditionButtonText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   conditionButtonTextSelected: {
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   actions: {
@@ -284,7 +286,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -298,3 +300,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

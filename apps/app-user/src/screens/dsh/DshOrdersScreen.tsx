@@ -15,6 +15,8 @@ import { DshOrder } from '../../types/dsh';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 type NavigationProp = NativeStackNavigationProp<DshStackParamList, 'DshOrders'>;
 
@@ -59,17 +61,17 @@ export const DshOrdersScreen: React.FC = () => {
 
   const getStatusColor = (status: string): string => {
     const colorMap: Record<string, string> = {
-      pending: '#FFA500',
-      confirmed: '#0066CC',
-      preparing: '#0066CC',
-      ready: '#0066CC',
-      in_transit: '#0066CC',
-      delivered: '#00AA00',
-      completed: '#00AA00',
-      cancelled: '#FF4444',
-      rejected: '#FF4444',
+      pending: colors.semantic.warning,
+      confirmed: colors.primary.main,
+      preparing: colors.primary.main,
+      ready: colors.primary.main,
+      in_transit: colors.primary.main,
+      delivered: colors.semantic.success,
+      completed: colors.semantic.success,
+      cancelled: colors.semantic.error,
+      rejected: colors.semantic.error,
     };
-    return colorMap[status] || '#666';
+    return colorMap[status] || colors.neutral.textSubtle;
   };
 
   const renderOrderItem = ({ item }: { item: DshOrder }) => (
@@ -139,7 +141,7 @@ export const DshOrdersScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -181,7 +183,7 @@ const styles = StyleSheet.create({
   },
   partnerName: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 12,
     textAlign: 'right',
   },
@@ -193,16 +195,23 @@ const styles = StyleSheet.create({
   },
   itemCount: {
     fontSize: 14,
-    color: '#999',
+    color: colors.neutral.muted,
   },
   totalPrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   orderDate: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
 });
+
+
+
+
+
+
+

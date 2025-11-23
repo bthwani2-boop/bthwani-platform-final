@@ -14,6 +14,8 @@ import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { CancelOrderModal } from '../../components/dsh/CancelOrderModal';
+import { colors } from '../../../lib/tokens';
+
 
 type NavigationProp = NativeStackNavigationProp<
   DshStackParamList,
@@ -258,7 +260,7 @@ export const DshOrderDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -279,7 +281,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -294,7 +296,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   itemInfo: {
     flex: 1,
@@ -307,13 +309,13 @@ const styles = StyleSheet.create({
   },
   itemQuantity: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   itemPrice: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   summaryRow: {
     flexDirection: 'row',
@@ -322,7 +324,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -334,7 +336,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.neutral.surface,
   },
   totalLabel: {
     fontSize: 16,
@@ -344,7 +346,7 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   actions: {
     padding: 16,
@@ -356,7 +358,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
   },
   cancelButtonText: {
     color: '#fff',
@@ -364,7 +366,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   trackButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   trackButtonText: {
     color: '#fff',
@@ -372,7 +374,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   chatButton: {
-    backgroundColor: '#00AA00',
+    backgroundColor: colors.semantic.success,
   },
   chatButtonText: {
     color: '#fff',
@@ -380,7 +382,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   etaButton: {
-    backgroundColor: '#FFA500',
+    backgroundColor: colors.semantic.warning,
   },
   etaButtonText: {
     color: '#fff',
@@ -388,7 +390,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   updateButton: {
-    backgroundColor: '#9C27B0',
+    backgroundColor: colors.accent.purple,
   },
   updateButtonText: {
     color: '#fff',
@@ -396,9 +398,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   secondaryButton: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
   },
   secondaryButtonText: {
     color: '#000',
@@ -406,3 +408,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

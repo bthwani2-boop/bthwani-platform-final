@@ -3,6 +3,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NotificationsStackParamList } from '../types';
 import { NotificationsScreen } from '../screens/notifications/NotificationsScreen';
 import { NotificationDetailsScreen } from '../screens/notifications/NotificationDetailsScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<NotificationsStackParamList>();
 
@@ -27,3 +29,10 @@ export const NotificationsNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

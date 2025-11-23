@@ -14,6 +14,8 @@ import { useArbStore } from '../../store/arbStore';
 import { ArbMessage } from '../../types/arb';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const ArbChatScreen: React.FC = () => {
   const route = useRoute();
@@ -125,7 +127,7 @@ export const ArbChatScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="اكتب رسالة..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={messageText}
           onChangeText={setMessageText}
           multiline
@@ -149,7 +151,7 @@ export const ArbChatScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   messagesList: {
     padding: 16,
@@ -169,7 +171,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   messageBubbleMe: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     borderBottomRightRadius: 4,
   },
   messageBubbleOther: {
@@ -187,27 +189,27 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   messageTime: {
-    fontSize: 10,
+    ...typography.textVariants.micro,
     marginTop: 4,
   },
   messageTimeMe: {
     color: 'rgba(255, 255, 255, 0.7)',
   },
   messageTimeOther: {
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   inputContainer: {
     flexDirection: 'row',
     backgroundColor: '#fff',
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.neutral.surface,
     gap: 12,
   },
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 8,
@@ -215,7 +217,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   sendButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     paddingHorizontal: 20,
     paddingVertical: 8,
     borderRadius: 20,
@@ -230,3 +232,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

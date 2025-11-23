@@ -3,6 +3,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { DashboardStackParamList } from '../types';
 import { DashboardScreen } from '../screens/dashboard/DashboardScreen';
 import { StatsScreen } from '../screens/dashboard/StatsScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<DashboardStackParamList>();
 
@@ -23,3 +25,10 @@ export const DashboardNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

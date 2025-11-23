@@ -11,6 +11,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshCheckoutScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -113,7 +115,7 @@ export const DshCheckoutScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -134,7 +136,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -146,7 +148,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.neutral.surface,
   },
   totalLabel: {
     fontSize: 16,
@@ -156,26 +158,26 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   deliveryTime: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginTop: 12,
     textAlign: 'right',
   },
   noQuoteText: {
     fontSize: 14,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'center',
     padding: 16,
   },
   paymentMethod: {
     padding: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
   },
   paymentMethodText: {
     fontSize: 16,
@@ -186,7 +188,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   checkoutButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -200,3 +202,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

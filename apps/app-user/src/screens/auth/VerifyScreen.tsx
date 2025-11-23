@@ -11,6 +11,8 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../store/authStore';
+import { colors } from '../../../lib/tokens';
+
 
 export const VerifyScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -45,7 +47,7 @@ export const VerifyScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder={t('auth.verificationCode')}
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={code}
           onChangeText={setCode}
           keyboardType="number-pad"
@@ -83,7 +85,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   title: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 8,
@@ -91,22 +93,22 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 32,
     textAlign: 'right',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 24,
     marginBottom: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     letterSpacing: 8,
   },
   button: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -124,7 +126,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   resendText: {
-    color: '#0066CC',
+    color: colors.primary.main,
     fontSize: 14,
   },
 });
+
+
+
+
+
+
+

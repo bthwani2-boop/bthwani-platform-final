@@ -4,6 +4,8 @@ import { KwdStackParamList } from '../types';
 import { KwdSearchScreen } from '../screens/kwd/KwdSearchScreen';
 import { KwdDetailsScreen } from '../screens/kwd/KwdDetailsScreen';
 import { KwdCreateScreen } from '../screens/kwd/KwdCreateScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<KwdStackParamList>();
 
@@ -33,3 +35,10 @@ export const KwdNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

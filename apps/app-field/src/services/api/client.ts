@@ -1,6 +1,8 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
 import { API_BASE_URL } from '../../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { colors } from '../../../lib/tokens';
+
 
 const TOKEN_KEY = '@bthwani:auth_token';
 

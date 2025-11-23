@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { colors } from '../../../lib/tokens';
+
 
 export const OnboardingScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -34,7 +36,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   title: {
-    fontSize: 28,
+    ...typography.textVariants.headingLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 16,
@@ -42,12 +44,12 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
     marginBottom: 48,
   },
   button: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     paddingHorizontal: 48,
     paddingVertical: 16,
     borderRadius: 8,
@@ -58,3 +60,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
+
+
+

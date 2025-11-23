@@ -10,6 +10,8 @@ import { InventoryScreen } from '../screens/store/InventoryScreen';
 import { ZonesScreen } from '../screens/store/ZonesScreen';
 import { PoliciesScreen } from '../screens/store/PoliciesScreen';
 import { SlotsScreen } from '../screens/store/SlotsScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<StoreStackParamList>();
 
@@ -45,3 +47,10 @@ export const StoreNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

@@ -1,3 +1,5 @@
+import { colors } from '../../../lib/tokens';
+
 /**
  * Partner Onboarding Types for Field Agent
  */

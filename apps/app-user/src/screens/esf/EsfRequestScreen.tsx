@@ -12,6 +12,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { useEsfStore } from '../../store/esfStore';
 import { CreateRequestRequest } from '../../types/esf';
+import { colors } from '../../../lib/tokens';
+
 
 export const EsfRequestScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -86,7 +88,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="1"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={
             formData.quantity && formData.quantity > 0
               ? formData.quantity.toString()
@@ -132,7 +134,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -151,7 +153,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -170,7 +172,7 @@ export const EsfRequestScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أضف ملاحظات..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.notesAr || ''}
           onChangeText={text => setFormData({ ...formData, notesAr: text })}
           multiline
@@ -202,7 +204,7 @@ export const EsfRequestScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -235,29 +237,29 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    borderColor: colors.neutral.border,
+    backgroundColor: colors.neutral.backgroundAlt,
     alignItems: 'center',
   },
   bloodTypeButtonSelected: {
-    borderColor: '#ff4444',
-    backgroundColor: '#FFEBEE',
+    borderColor: colors.semantic.error,
+    backgroundColor: colors.semantic.errorSurface,
   },
   bloodTypeText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
   bloodTypeTextSelected: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   textArea: {
@@ -276,20 +278,20 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    borderColor: colors.neutral.border,
+    backgroundColor: colors.neutral.backgroundAlt,
     alignItems: 'center',
   },
   urgencyButtonSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   urgencyButtonText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   urgencyButtonTextSelected: {
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   actions: {
@@ -297,7 +299,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -311,3 +313,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

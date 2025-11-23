@@ -12,6 +12,8 @@ import { useAmnStore } from '../../store/amnStore';
 import { AmnRide } from '../../types/amn';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const AmnRidesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -86,7 +88,7 @@ export const AmnRidesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -107,7 +109,7 @@ const styles = StyleSheet.create({
   },
   rideNumber: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
@@ -126,11 +128,18 @@ const styles = StyleSheet.create({
   ridePrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   rideRating: {
     fontSize: 14,
-    color: '#FFA500',
+    color: colors.semantic.warning,
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

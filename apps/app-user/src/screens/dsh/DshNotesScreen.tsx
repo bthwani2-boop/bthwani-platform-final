@@ -14,6 +14,8 @@ import { useDshStore } from '../../store/dshStore';
 import { DshOrderNote } from '../../types/dsh';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshNotesScreen: React.FC = () => {
   const route = useRoute();
@@ -95,7 +97,7 @@ export const DshNotesScreen: React.FC = () => {
             <TextInput
               style={styles.noteInput}
               placeholder="اكتب ملاحظتك هنا..."
-              placeholderTextColor="#999"
+              placeholderTextColor=colors.neutral.muted
               value={noteText}
               onChangeText={setNoteText}
               multiline
@@ -128,7 +130,7 @@ export const DshNotesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -156,7 +158,7 @@ const styles = StyleSheet.create({
   },
   noteDate: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   fab: {
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -201,7 +203,7 @@ const styles = StyleSheet.create({
   },
   noteInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 14,
@@ -221,15 +223,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelButton: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   cancelButtonText: {
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontSize: 16,
     fontWeight: '600',
   },
   saveButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   saveButtonText: {
     color: '#fff',
@@ -237,3 +239,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

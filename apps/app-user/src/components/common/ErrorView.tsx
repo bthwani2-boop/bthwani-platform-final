@@ -3,6 +3,8 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../../lib/tokens';
 import { Button } from '../ui/Button';
+import { colors } from '../../../lib/tokens';
+
 
 interface ErrorViewProps {
   message: string;
@@ -45,3 +47,10 @@ const styles = StyleSheet.create({
     marginTop: tokens.spacing[4],
   },
 });
+
+
+
+
+
+
+

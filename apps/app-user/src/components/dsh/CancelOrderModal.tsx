@@ -10,6 +10,8 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { DshCancelReason } from '../../types/dsh';
+import { colors } from '../../../lib/tokens';
+
 
 interface CancelOrderModalProps {
   visible: boolean;
@@ -73,7 +75,7 @@ export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
 
           {loading && (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="small" color="#0066CC" />
+              <ActivityIndicator size="small" color=colors.primary.main />
             </View>
           )}
 
@@ -101,7 +103,7 @@ export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
               <TextInput
                 style={styles.noteInput}
                 placeholder="اكتب ملاحظتك..."
-                placeholderTextColor="#999"
+                placeholderTextColor=colors.neutral.muted
                 value={note}
                 onChangeText={setNote}
                 multiline
@@ -168,7 +170,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 16,
     textAlign: 'right',
   },
@@ -184,13 +186,13 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   reasonCardSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   reasonText: {
     fontSize: 14,
@@ -209,7 +211,7 @@ const styles = StyleSheet.create({
   },
   noteInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
@@ -227,15 +229,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelButton: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   cancelButtonText: {
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontSize: 16,
     fontWeight: '600',
   },
   confirmButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
   },
   confirmButtonText: {
     color: '#fff',
@@ -246,3 +248,10 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 });
+
+
+
+
+
+
+

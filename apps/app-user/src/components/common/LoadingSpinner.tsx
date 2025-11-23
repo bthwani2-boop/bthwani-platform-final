@@ -2,6 +2,8 @@ import React from 'react';
 import { View, ActivityIndicator, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../../lib/tokens';
+import { colors } from '../../../lib/tokens';
+
 
 interface LoadingSpinnerProps {
   message?: string;
@@ -37,3 +39,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+
+
+
+
+
+

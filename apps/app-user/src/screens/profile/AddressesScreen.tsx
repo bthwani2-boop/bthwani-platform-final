@@ -11,6 +11,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 interface Address {
   id: string;
@@ -133,7 +135,7 @@ export const AddressesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -168,22 +170,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   defaultBadgeText: {
-    fontSize: 10,
-    color: '#00AA00',
+    ...typography.textVariants.micro,
+    color: colors.semantic.success,
     fontWeight: '600',
   },
   addressText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   addressLocation: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   addressActions: {
@@ -194,21 +196,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   actionButtonText: {
     fontSize: 12,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   deleteButton: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   deleteButtonText: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   addButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     margin: 16,
     padding: 16,
     borderRadius: 8,
@@ -220,3 +222,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

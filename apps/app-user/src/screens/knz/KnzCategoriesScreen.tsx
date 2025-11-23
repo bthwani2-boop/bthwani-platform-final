@@ -15,6 +15,8 @@ import { KnzCategory } from '../../types/knz';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -94,7 +96,7 @@ export const KnzCategoriesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -116,7 +118,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -125,7 +127,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -144,7 +146,14 @@ const styles = StyleSheet.create({
   },
   categoryDescription: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+
+
+
+
+

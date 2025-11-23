@@ -12,6 +12,8 @@ import { useMrfStore } from '../../store/mrfStore';
 import { MrfMatch } from '../../types/mrf';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const MrfMatchesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -87,7 +89,7 @@ export const MrfMatchesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -115,14 +117,21 @@ const styles = StyleSheet.create({
   },
   matchType: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   confidenceText: {
     fontSize: 12,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
     textAlign: 'right',
   },
 });
+
+
+
+
+
+
+

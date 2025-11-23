@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
+import { colors } from '../../../lib/tokens';
+
 
 export const SettingsScreen: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -43,7 +45,7 @@ export const SettingsScreen: React.FC = () => {
           <Switch
             value={notificationsEnabled}
             onValueChange={setNotificationsEnabled}
-            trackColor={{ false: '#ddd', true: '#0066CC' }}
+            trackColor={{ false: colors.neutral.border, true: colors.primary.main }}
           />
         </View>
 
@@ -52,7 +54,7 @@ export const SettingsScreen: React.FC = () => {
           <Switch
             value={locationEnabled}
             onValueChange={setLocationEnabled}
-            trackColor={{ false: '#ddd', true: '#0066CC' }}
+            trackColor={{ false: colors.neutral.border, true: colors.primary.main }}
           />
         </View>
       </View>
@@ -107,19 +109,19 @@ export const SettingsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
     marginTop: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#eee',
+    borderColor: colors.neutral.surface,
   },
   sectionTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#666',
+    color: colors.neutral.textSubtle,
     padding: 16,
     paddingBottom: 8,
     textAlign: 'right',
@@ -130,7 +132,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   settingLabel: {
     fontSize: 16,
@@ -144,10 +146,17 @@ const styles = StyleSheet.create({
   },
   settingValueText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   settingArrow: {
     fontSize: 24,
-    color: '#999',
+    color: colors.neutral.muted,
   },
 });
+
+
+
+
+
+
+

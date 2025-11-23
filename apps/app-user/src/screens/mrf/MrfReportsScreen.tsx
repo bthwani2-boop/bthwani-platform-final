@@ -13,6 +13,8 @@ import { MrfReport } from '../../types/mrf';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const MrfReportsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -119,7 +121,7 @@ export const MrfReportsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -147,34 +149,34 @@ const styles = StyleSheet.create({
   reportType: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#0066CC',
+    color: colors.primary.main,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
   },
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   statusBadgeMatched: {
-    backgroundColor: '#FFF3CD',
+    backgroundColor: colors.semantic.warningSurface,
   },
   statusBadgeClaimed: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   statusText: {
-    fontSize: 10,
-    color: '#666',
+    ...typography.textVariants.micro,
+    color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
   statusTextMatched: {
-    color: '#FFA500',
+    color: colors.semantic.warning,
   },
   statusTextClaimed: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   reportTitle: {
     fontSize: 16,
@@ -185,13 +187,20 @@ const styles = StyleSheet.create({
   },
   reportLocation: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   reportDate: {
-    fontSize: 11,
-    color: '#999',
+    ...typography.textVariants.captionXs,
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
 });
+
+
+
+
+
+
+

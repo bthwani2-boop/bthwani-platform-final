@@ -6,6 +6,8 @@ import { ArbBookingsScreen } from '../screens/arb/ArbBookingsScreen';
 import { ArbBookingDetailsScreen } from '../screens/arb/ArbBookingDetailsScreen';
 import { ArbChatScreen } from '../screens/arb/ArbChatScreen';
 import { ArbEscrowStatusScreen } from '../screens/arb/ArbEscrowStatusScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<ArbStackParamList>();
 
@@ -45,3 +47,10 @@ export const ArbNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

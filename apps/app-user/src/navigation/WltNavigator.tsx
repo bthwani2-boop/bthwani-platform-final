@@ -5,6 +5,8 @@ import { WalletScreen } from '../screens/wallet/WalletScreen';
 import { WltTransactionsScreen } from '../screens/wallet/WltTransactionsScreen';
 import { WltPaymentMethodsScreen } from '../screens/wallet/WltPaymentMethodsScreen';
 import { WltPaymentIntentScreen } from '../screens/wallet/WltPaymentIntentScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<WltStackParamList>();
 
@@ -39,3 +41,10 @@ export const WltNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

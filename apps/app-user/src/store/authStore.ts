@@ -3,6 +3,8 @@ import { User, LoginRequest, VerifyRequest, AuthResponse } from '../types';
 import { apiClient } from '../services/api/client';
 import { API_ENDPOINTS } from '../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { colors } from '../../../lib/tokens';
+
 
 interface AuthState {
   user: User | null;

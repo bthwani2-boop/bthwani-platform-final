@@ -12,6 +12,8 @@ import { useTranslation } from 'react-i18next';
 import { useWltStore } from '../../store/wltStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const WalletScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -124,13 +126,13 @@ export const WalletScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   scrollView: {
     flex: 1,
   },
   balanceCard: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 24,
     margin: 16,
     borderRadius: 12,
@@ -143,7 +145,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   balanceAmount: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#fff',
     textAlign: 'right',
@@ -164,7 +166,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 14,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'center',
   },
   quickActions: {
@@ -188,7 +190,7 @@ const styles = StyleSheet.create({
   actionButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -198,7 +200,7 @@ const styles = StyleSheet.create({
   },
   seeAllText: {
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   transactionItem: {
     flexDirection: 'row',
@@ -221,7 +223,7 @@ const styles = StyleSheet.create({
   },
   transactionDate: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   transactionAmount: {
@@ -230,10 +232,10 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   transactionAmountCredit: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   transactionAmountDebit: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   availableBalance: {
     fontSize: 12,
@@ -243,3 +245,10 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
+
+
+
+
+
+
+

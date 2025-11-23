@@ -21,6 +21,8 @@ import { DshPartnerDetailsScreen } from '../screens/dsh/DshPartnerDetailsScreen'
 import { DshCartScreen } from '../screens/dsh/DshCartScreen';
 import { DshPaymentScreen } from '../screens/dsh/DshPaymentScreen';
 import { DshEtaScreen } from '../screens/dsh/DshEtaScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<DshStackParamList>();
 
@@ -140,3 +142,10 @@ export const DshNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

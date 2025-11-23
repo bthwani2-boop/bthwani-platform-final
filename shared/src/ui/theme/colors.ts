@@ -29,6 +29,8 @@ export const accent = {
   soft: tokens.colors.accent.soft,
   strong: tokens.colors.accent.strong,
   onAccent: tokens.colors.accent.onAccent,
+  purple: '#9C27B0', // بنفسجي قوي
+  gold: '#FFD700', // ذهبي للتمييز
 };
 
 // Neutral colors (الرماديات)
@@ -49,15 +51,16 @@ export const neutral = {
   backgroundAlt: tokens.colors.neutral['50'], // #f9f9f9
   surface: tokens.colors.neutral['200'], // #f0f0f0
   border: tokens.colors.neutral['300'], // #ddd
-  muted: tokens.colors.neutral['400'], // #999
+  muted: tokens.colors.neutral['400'], // #999999
   textSubtle: tokens.colors.neutral['600'], // #666
+  text: tokens.colors.neutral['700'], // #333
 };
 
 // Semantic colors (حالات النظام)
 export const semantic = {
   success: tokens.colors.semantic.success,
-  warning: tokens.colors.semantic.warning,
-  error: tokens.colors.semantic.error,
+  warning: '#856404', // نص تحذير
+  error: '#FF4444', // لون خطأ
   info: tokens.colors.semantic.info,
 
   // Surface variants

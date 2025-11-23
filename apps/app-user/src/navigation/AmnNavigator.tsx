@@ -7,6 +7,8 @@ import { AmnTripDetailsScreen } from '../screens/amn/AmnTripDetailsScreen';
 import { AmnTripTrackingScreen } from '../screens/amn/AmnTripTrackingScreen';
 import { AmnTripRateScreen } from '../screens/amn/AmnTripRateScreen';
 import { AmnRidesScreen } from '../screens/amn/AmnRidesScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<AmnStackParamList>();
 
@@ -51,3 +53,10 @@ export const AmnNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

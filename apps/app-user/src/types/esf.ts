@@ -1,3 +1,5 @@
+import { colors } from '../../../lib/tokens';
+
 /**
  * ESF (Blood Donation) Types
  */

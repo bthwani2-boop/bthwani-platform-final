@@ -11,6 +11,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../store/appStore';
 import { Service, ServiceCode } from '../../types';
+import { colors } from '../../../lib/tokens';
+
 
 export const HomeScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -112,7 +114,7 @@ export const HomeScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   scrollView: {
     flex: 1,
@@ -121,7 +123,7 @@ const styles = StyleSheet.create({
     padding: 24,
     backgroundColor: '#fff',
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.neutral.surface,
   },
   welcomeText: {
     fontSize: 24,
@@ -132,7 +134,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   section: {
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     marginBottom: 8,
   },
   serviceName: {
@@ -177,7 +179,14 @@ const styles = StyleSheet.create({
   },
   serviceCode: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+
+
+
+
+

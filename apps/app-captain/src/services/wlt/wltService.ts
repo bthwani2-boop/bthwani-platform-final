@@ -2,6 +2,8 @@ import { apiClient } from '../api/client';
 import { API_ENDPOINTS } from '../../constants/api';
 import { Wallet, Transaction, Settlement, Earnings } from '../../types/wlt';
 import { PaginatedResponse } from '../../types';
+import { colors } from '../../../lib/tokens';
+
 
 class WltService {
   // Wallet

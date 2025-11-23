@@ -12,6 +12,8 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshFeedbackScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -116,7 +118,7 @@ export const DshFeedbackScreen: React.FC = () => {
           <TextInput
             style={styles.commentInput}
             placeholder="اكتب تعليقك هنا..."
-            placeholderTextColor="#999"
+            placeholderTextColor=colors.neutral.muted
             value={comment}
             onChangeText={setComment}
             multiline
@@ -149,7 +151,7 @@ export const DshFeedbackScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
   },
   orderNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 24,
     textAlign: 'right',
   },
@@ -190,11 +192,11 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   star: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
   },
   ratingText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   commentSection: {
@@ -209,7 +211,7 @@ const styles = StyleSheet.create({
   },
   commentInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 14,
@@ -219,11 +221,11 @@ const styles = StyleSheet.create({
   },
   charCount: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -237,3 +239,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

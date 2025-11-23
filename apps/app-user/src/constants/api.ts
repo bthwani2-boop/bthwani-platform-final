@@ -12,6 +12,8 @@
  */
 
 import { Platform } from 'react-native';
+import { colors } from '../../../lib/tokens';
+
 
 const getDevApiUrl = (): string => {
   // Priority 1: Environment variable (most flexible)

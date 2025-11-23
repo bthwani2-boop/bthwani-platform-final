@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { partnerService } from '../../services/partner/partnerService';
 import { Partner } from '../../types/partner';
+import { colors } from '../../../lib/tokens';
+
 
 export const PartnerDetailsScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -38,7 +40,7 @@ export const PartnerDetailsScreen: React.FC = () => {
   if (loading || !partner) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -89,7 +91,7 @@ export const PartnerDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   loadingContainer: {
     flex: 1,
@@ -104,7 +106,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   value: {
@@ -117,7 +119,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   actionButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -128,3 +130,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
+
+
+

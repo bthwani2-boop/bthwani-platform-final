@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useKwdStore } from '../../store/kwdStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const KwdDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -137,7 +139,7 @@ export const KwdDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -153,7 +155,7 @@ const styles = StyleSheet.create({
   },
   jobEmployer: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   sectionTitle: {
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 22,
     textAlign: 'right',
   },
@@ -177,19 +179,19 @@ const styles = StyleSheet.create({
   salaryText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'right',
   },
   requirementText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
     lineHeight: 20,
   },
   benefitText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
     lineHeight: 20,
@@ -206,10 +208,17 @@ const styles = StyleSheet.create({
   reportButton: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#ff4444',
+    borderColor: colors.semantic.error,
   },
   reportButtonText: {
-    color: '#ff4444',
+    color: colors.semantic.error,
     fontSize: 14,
   },
 });
+
+
+
+
+
+
+

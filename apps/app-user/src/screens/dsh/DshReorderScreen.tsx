@@ -12,6 +12,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshReorderScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -164,7 +166,7 @@ export const DshReorderScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -180,7 +182,7 @@ const styles = StyleSheet.create({
   },
   orderNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   itemRow: {
@@ -189,7 +191,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   itemInfo: {
     flex: 1,
@@ -202,7 +204,7 @@ const styles = StyleSheet.create({
   },
   itemQuantity: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   itemTotal: {
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -229,7 +231,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 2,
-    borderTopColor: '#0066CC',
+    borderTopColor: colors.primary.main,
   },
   totalLabel: {
     fontSize: 18,
@@ -239,10 +241,10 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   infoSection: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     padding: 16,
     margin: 16,
     borderRadius: 8,
@@ -250,13 +252,13 @@ const styles = StyleSheet.create({
   infoTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 8,
     textAlign: 'right',
   },
   infoText: {
-    fontSize: 13,
-    color: '#333',
+    ...typography.textVariants.bodySm,
+    color: colors.neutral.text,
     lineHeight: 20,
     textAlign: 'right',
   },
@@ -265,7 +267,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   reorderButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -279,3 +281,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

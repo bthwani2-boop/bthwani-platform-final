@@ -3,6 +3,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../types';
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { VerifyScreen } from '../screens/auth/VerifyScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
@@ -18,3 +20,10 @@ export const AuthNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

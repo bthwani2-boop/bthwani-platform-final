@@ -7,6 +7,8 @@ import { WltNavigator } from './WltNavigator';
 import { ProfileNavigator } from './ProfileNavigator';
 import { NotificationsNavigator } from './NotificationsNavigator';
 import { useTranslation } from 'react-i18next';
+import { colors } from '../../../lib/tokens';
+
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -17,8 +19,8 @@ export const MainNavigator: React.FC = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#0066CC',
-        tabBarInactiveTintColor: '#999999',
+        tabBarActiveTintColor: colors.primary.main,
+        tabBarInactiveTintColor: colors.neutral.muted,
       }}>
       <Tab.Screen
         name="Home"
@@ -65,3 +67,10 @@ export const MainNavigator: React.FC = () => {
     </Tab.Navigator>
   );
 };
+
+
+
+
+
+
+

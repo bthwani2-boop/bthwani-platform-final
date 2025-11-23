@@ -8,6 +8,8 @@ import {
   SendMessageRequest,
 } from '../types/esf';
 import { esfService } from '../services/esf/esfService';
+import { colors } from '../../../lib/tokens';
+
 
 interface EsfState {
   // Requests

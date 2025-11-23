@@ -15,6 +15,8 @@ import { useKnzStore } from '../../store/knzStore';
 import { KnzListing } from '../../types/knz';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 type NavigationProp = NativeStackNavigationProp<KnzStackParamList, 'KnzSearch'>;
 
@@ -81,7 +83,7 @@ export const KnzSearchScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث في السوق..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={searchQuery}
           onChangeText={setSearchQuery}
           onSubmitEditing={handleSearch}
@@ -125,28 +127,28 @@ export const KnzSearchScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   searchSection: {
     flexDirection: 'row',
     backgroundColor: '#fff',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.neutral.surface,
     gap: 12,
   },
   searchInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   searchButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 8,
@@ -175,18 +177,18 @@ const styles = StyleSheet.create({
   listingImage: {
     width: '100%',
     height: 150,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   listingImagePlaceholder: {
     width: '100%',
     height: 150,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     justifyContent: 'center',
     alignItems: 'center',
   },
   listingImageText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   listingInfo: {
     padding: 12,
@@ -202,13 +204,20 @@ const styles = StyleSheet.create({
   listingPrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 4,
     textAlign: 'right',
   },
   listingLocation: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
 });
+
+
+
+
+
+
+

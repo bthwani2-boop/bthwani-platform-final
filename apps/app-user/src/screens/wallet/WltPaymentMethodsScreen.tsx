@@ -12,6 +12,8 @@ import { useWltStore } from '../../store/wltStore';
 import { PaymentMethod } from '../../types/wlt';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const WltPaymentMethodsScreen: React.FC = () => {
   const {
@@ -137,7 +139,7 @@ export const WltPaymentMethodsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -162,7 +164,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   methodIcon: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     marginLeft: 12,
   },
   methodDetails: {
@@ -177,12 +179,12 @@ const styles = StyleSheet.create({
   },
   methodLast4: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   methodBrand: {
-    fontSize: 11,
-    color: '#999',
+    ...typography.textVariants.captionXs,
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   methodActions: {
@@ -193,28 +195,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   actionButtonText: {
     fontSize: 12,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   removeButton: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   removeButtonText: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   defaultBadge: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   defaultBadgeText: {
     fontSize: 12,
-    color: '#00AA00',
+    color: colors.semantic.success,
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

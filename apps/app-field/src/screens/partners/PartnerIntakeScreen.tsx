@@ -13,6 +13,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { partnerService } from '../../services/partner/partnerService';
 import { PartnerIntakeRequest } from '../../types/partner';
+import { colors } from '../../../lib/tokens';
+
 
 export const PartnerIntakeScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -95,12 +97,12 @@ export const PartnerIntakeScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     padding: 16,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 16,
@@ -108,7 +110,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   button: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -123,3 +125,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
+
+
+

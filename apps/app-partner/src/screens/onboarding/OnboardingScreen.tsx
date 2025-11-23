@@ -4,6 +4,8 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { tokens } from '../../lib/tokens';
 import { Button } from '../../components/ui/Button';
+import { colors } from '../../../lib/tokens';
+
 
 export const OnboardingScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -58,3 +60,10 @@ const styles = StyleSheet.create({
     minWidth: tokens.spacing[24],
   },
 });
+
+
+
+
+
+
+

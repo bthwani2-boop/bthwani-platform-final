@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { KwdJob, CreateJobRequest, ReportAbuseRequest } from '../types/kwd';
 import { kwdService } from '../services/kwd/kwdService';
+import { colors } from '../../../lib/tokens';
+
 
 interface KwdState {
   // Jobs

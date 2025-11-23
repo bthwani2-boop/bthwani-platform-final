@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useArbStore } from '../../store/arbStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const ArbBookingDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -150,7 +152,7 @@ export const ArbBookingDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -166,7 +168,7 @@ const styles = StyleSheet.create({
   },
   bookingNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   offerTitle: {
@@ -178,7 +180,7 @@ const styles = StyleSheet.create({
   },
   providerName: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoRow: {
@@ -188,7 +190,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -208,13 +210,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   chatButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   escrowButton: {
-    backgroundColor: '#9C27B0',
+    backgroundColor: colors.accent.purple,
   },
   cancelButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
   },
   buttonText: {
     color: '#fff',
@@ -222,3 +224,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

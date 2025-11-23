@@ -8,6 +8,8 @@ import {
   EscrowStatus,
 } from '../types/arb';
 import { arbService } from '../services/arb/arbService';
+import { colors } from '../../../lib/tokens';
+
 
 interface ArbState {
   // Offers

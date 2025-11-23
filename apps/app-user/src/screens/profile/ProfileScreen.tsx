@@ -9,6 +9,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { useAuthStore } from '../../store/authStore';
+import { colors } from '../../../lib/tokens';
+
 
 export const ProfileScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -62,7 +64,7 @@ export const ProfileScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   scrollView: {
     flex: 1,
@@ -72,13 +74,13 @@ const styles = StyleSheet.create({
     padding: 24,
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.neutral.surface,
   },
   avatar: {
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     marginBottom: 16,
   },
   userName: {
@@ -89,14 +91,14 @@ const styles = StyleSheet.create({
   },
   userPhone: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   menuSection: {
     backgroundColor: '#fff',
     marginTop: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#eee',
+    borderColor: colors.neutral.surface,
   },
   menuItem: {
     flexDirection: 'row',
@@ -104,7 +106,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   menuText: {
     fontSize: 16,
@@ -112,12 +114,12 @@ const styles = StyleSheet.create({
   },
   menuArrow: {
     fontSize: 24,
-    color: '#999',
+    color: colors.neutral.muted,
   },
   logoutButton: {
     margin: 16,
     padding: 16,
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -127,3 +129,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

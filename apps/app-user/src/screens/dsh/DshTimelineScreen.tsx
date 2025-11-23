@@ -13,6 +13,8 @@ import { DshTimelineEvent } from '../../types/dsh';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshTimelineScreen: React.FC = () => {
   const route = useRoute();
@@ -47,13 +49,13 @@ export const DshTimelineScreen: React.FC = () => {
 
   const getEventColor = (type: string): string => {
     const colors: Record<string, string> = {
-      status_change: '#0066CC',
-      note: '#FFA500',
-      chat: '#00AA00',
-      payment: '#9C27B0',
-      location_update: '#FF4444',
+      status_change: colors.primary.main,
+      note: colors.semantic.warning,
+      chat: colors.semantic.success,
+      payment: colors.accent.purple,
+      location_update: colors.semantic.error,
     };
-    return colors[type] || '#666';
+    return colors[type] || colors.neutral.textSubtle;
   };
 
   const renderTimelineItem = ({
@@ -123,7 +125,7 @@ export const DshTimelineScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   timelineContainer: {
     padding: 16,
@@ -140,7 +142,7 @@ const styles = StyleSheet.create({
   timelineLineVertical: {
     width: 2,
     flex: 1,
-    backgroundColor: '#ddd',
+    backgroundColor: colors.neutral.border,
     marginBottom: 8,
   },
   timelineDot: {
@@ -183,26 +185,33 @@ const styles = StyleSheet.create({
   },
   eventActor: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   eventTime: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
     marginBottom: 8,
   },
   statusBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
   },
   statusText: {
-    fontSize: 10,
-    color: '#0066CC',
+    ...typography.textVariants.micro,
+    color: colors.primary.main,
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

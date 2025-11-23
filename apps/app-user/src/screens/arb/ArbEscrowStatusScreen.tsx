@@ -10,6 +10,8 @@ import { useRoute } from '@react-navigation/native';
 import { useArbStore } from '../../store/arbStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const ArbEscrowStatusScreen: React.FC = () => {
   const route = useRoute();
@@ -67,13 +69,13 @@ export const ArbEscrowStatusScreen: React.FC = () => {
   const getStatusColor = (status: string): string => {
     switch (status) {
       case 'held':
-        return '#FFA500';
+        return colors.semantic.warning;
       case 'released':
-        return '#00AA00';
+        return colors.semantic.success;
       case 'refunded':
-        return '#ff4444';
+        return colors.semantic.error;
       default:
-        return '#666';
+        return colors.neutral.textSubtle;
     }
   };
 
@@ -138,7 +140,7 @@ export const ArbEscrowStatusScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -157,7 +159,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 2,
     alignItems: 'center',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   statusText: {
     fontSize: 20,
@@ -170,7 +172,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -180,7 +182,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   infoSection: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     padding: 16,
     margin: 16,
     borderRadius: 8,
@@ -188,15 +190,22 @@ const styles = StyleSheet.create({
   infoTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 12,
     textAlign: 'right',
   },
   infoText: {
-    fontSize: 13,
-    color: '#333',
+    ...typography.textVariants.bodySm,
+    color: colors.neutral.text,
     marginBottom: 8,
     textAlign: 'right',
     lineHeight: 20,
   },
 });
+
+
+
+
+
+
+

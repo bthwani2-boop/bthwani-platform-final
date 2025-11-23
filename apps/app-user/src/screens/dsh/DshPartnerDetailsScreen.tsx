@@ -11,6 +11,8 @@ import {
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export interface DshPartner {
   id: string;
@@ -246,17 +248,17 @@ export const DshPartnerDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   coverImage: {
     width: '100%',
     height: 200,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   coverImagePlaceholder: {
     width: '100%',
     height: 200,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
   },
   content: {
     padding: 16,
@@ -276,13 +278,13 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 16,
   },
   logoText: {
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#fff',
   },
@@ -303,12 +305,12 @@ const styles = StyleSheet.create({
   },
   rating: {
     fontSize: 14,
-    color: '#FFA500',
+    color: colors.semantic.warning,
     fontWeight: '600',
   },
   reviewCount: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   section: {
     backgroundColor: '#fff',
@@ -325,7 +327,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 20,
     textAlign: 'right',
   },
@@ -336,7 +338,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -351,7 +353,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'right',
   },
   zoneRow: {
@@ -359,7 +361,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   zoneName: {
     fontSize: 14,
@@ -368,7 +370,7 @@ const styles = StyleSheet.create({
   },
   zoneFee: {
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   actions: {
@@ -376,7 +378,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   primaryButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -387,3 +389,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

@@ -11,6 +11,8 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshPickupCloseScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -73,7 +75,7 @@ export const DshPickupCloseScreen: React.FC = () => {
           <TextInput
             style={styles.codeInput}
             placeholder="000000"
-            placeholderTextColor="#999"
+            placeholderTextColor=colors.neutral.muted
             value={code}
             onChangeText={setCode}
             keyboardType="number-pad"
@@ -120,7 +122,7 @@ export const DshPickupCloseScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   content: {
     flex: 1,
@@ -131,7 +133,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   title: {
-    fontSize: 28,
+    ...typography.textVariants.headingLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 8,
@@ -139,7 +141,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
     lineHeight: 24,
   },
@@ -155,10 +157,10 @@ const styles = StyleSheet.create({
   },
   codeInput: {
     borderWidth: 2,
-    borderColor: '#00AA00',
+    borderColor: colors.semantic.success,
     borderRadius: 12,
     padding: 20,
-    fontSize: 32,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     backgroundColor: '#fff',
     letterSpacing: 12,
@@ -166,11 +168,11 @@ const styles = StyleSheet.create({
   },
   hint: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'center',
   },
   closeButton: {
-    backgroundColor: '#00AA00',
+    backgroundColor: colors.semantic.success,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -185,22 +187,29 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   infoSection: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
     padding: 16,
     borderRadius: 8,
   },
   infoTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#00AA00',
+    color: colors.semantic.success,
     marginBottom: 12,
     textAlign: 'right',
   },
   infoText: {
-    fontSize: 13,
-    color: '#333',
+    ...typography.textVariants.bodySm,
+    color: colors.neutral.text,
     marginBottom: 8,
     textAlign: 'right',
     lineHeight: 20,
   },
 });
+
+
+
+
+
+
+

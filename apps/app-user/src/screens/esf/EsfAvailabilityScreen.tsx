@@ -11,6 +11,8 @@ import {
 import { useEsfStore } from '../../store/esfStore';
 import { UpdateAvailabilityRequest } from '../../types/esf';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const EsfAvailabilityScreen: React.FC = () => {
   const {
@@ -130,7 +132,7 @@ export const EsfAvailabilityScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -146,7 +148,7 @@ const styles = StyleSheet.create({
   },
   sectionDescription: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   label: {
@@ -163,20 +165,20 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    borderColor: colors.neutral.border,
+    backgroundColor: colors.neutral.backgroundAlt,
     alignItems: 'center',
   },
   statusButtonSelected: {
-    borderColor: '#ff4444',
-    backgroundColor: '#FFEBEE',
+    borderColor: colors.semantic.error,
+    backgroundColor: colors.semantic.errorSurface,
   },
   statusButtonText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   statusButtonTextSelected: {
-    color: '#ff4444',
+    color: colors.semantic.error,
     fontWeight: '600',
   },
   actions: {
@@ -184,7 +186,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#ff4444',
+    backgroundColor: colors.semantic.error,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -198,3 +200,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

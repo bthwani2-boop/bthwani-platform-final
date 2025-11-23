@@ -6,6 +6,8 @@ import { PartnersNavigator } from './PartnersNavigator';
 import { TasksNavigator } from './TasksNavigator';
 import { ProfileNavigator } from './ProfileNavigator';
 import { useTranslation } from 'react-i18next';
+import { colors } from '../../../lib/tokens';
+
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -16,8 +18,8 @@ export const MainNavigator: React.FC = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#0066CC',
-        tabBarInactiveTintColor: '#999999',
+        tabBarActiveTintColor: colors.primary.main,
+        tabBarInactiveTintColor: colors.neutral.muted,
       }}
     >
       <Tab.Screen
@@ -55,3 +57,10 @@ export const MainNavigator: React.FC = () => {
     </Tab.Navigator>
   );
 };
+
+
+
+
+
+
+

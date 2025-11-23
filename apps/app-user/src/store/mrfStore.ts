@@ -9,6 +9,8 @@ import {
   SendMessageRequest,
 } from '../types/mrf';
 import { mrfService } from '../services/mrf/mrfService';
+import { colors } from '../../../lib/tokens';
+
 
 interface MrfState {
   // Reports

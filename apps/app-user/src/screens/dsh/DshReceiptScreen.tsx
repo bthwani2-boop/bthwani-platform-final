@@ -12,6 +12,8 @@ import { useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshReceiptScreen: React.FC = () => {
   const route = useRoute();
@@ -181,7 +183,7 @@ export const DshReceiptScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   receipt: {
     backgroundColor: '#fff',
@@ -199,7 +201,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     paddingBottom: 16,
     borderBottomWidth: 2,
-    borderBottomColor: '#0066CC',
+    borderBottomColor: colors.primary.main,
   },
   receiptTitle: {
     fontSize: 24,
@@ -209,7 +211,7 @@ const styles = StyleSheet.create({
   },
   receiptNumber: {
     fontSize: 18,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   section: {
     marginBottom: 24,
@@ -228,7 +230,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -248,7 +250,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   itemInfo: {
     flex: 1,
@@ -261,7 +263,7 @@ const styles = StyleSheet.create({
   },
   itemQuantity: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   itemTotal: {
@@ -276,7 +278,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -288,7 +290,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 2,
-    borderTopColor: '#0066CC',
+    borderTopColor: colors.primary.main,
   },
   totalLabel: {
     fontSize: 18,
@@ -298,7 +300,7 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   addressText: {
     fontSize: 14,
@@ -308,7 +310,7 @@ const styles = StyleSheet.create({
   },
   cityText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   footer: {
@@ -316,11 +318,11 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.neutral.surface,
   },
   footerText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontStyle: 'italic',
   },
   actions: {
@@ -328,7 +330,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   shareButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -339,3 +341,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+

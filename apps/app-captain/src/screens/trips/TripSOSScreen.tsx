@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { amnService } from '../../services/amn/amnService';
+import { colors } from '../../../lib/tokens';
+
 
 export const TripSOSScreen: React.FC = () => {
   const route = useRoute<{ params: { tripId: string } }>();
@@ -38,7 +40,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   sosButton: {
-    backgroundColor: '#dc3545',
+    backgroundColor: colors.semantic.error,
     padding: 24,
     borderRadius: 8,
     alignItems: 'center',
@@ -49,3 +51,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+
+
+
+
+

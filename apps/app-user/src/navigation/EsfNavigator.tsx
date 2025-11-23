@@ -5,6 +5,8 @@ import { EsfRequestScreen } from '../screens/esf/EsfRequestScreen';
 import { EsfMatchesScreen } from '../screens/esf/EsfMatchesScreen';
 import { EsfChatScreen } from '../screens/esf/EsfChatScreen';
 import { EsfAvailabilityScreen } from '../screens/esf/EsfAvailabilityScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<EsfStackParamList>();
 
@@ -39,3 +41,10 @@ export const EsfNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+
+
+
+
+

@@ -12,6 +12,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export interface CartItem {
   id: string;
@@ -192,7 +194,7 @@ export const DshCartScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   scrollView: {
     flex: 1,
@@ -221,14 +223,14 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 8,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 12,
   },
   itemImageText: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   itemInfo: {
     flex: 1,
@@ -242,13 +244,13 @@ const styles = StyleSheet.create({
   },
   partnerName: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 8,
     textAlign: 'right',
   },
   itemPrice: {
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
     marginBottom: 8,
     textAlign: 'right',
@@ -262,7 +264,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -285,7 +287,7 @@ const styles = StyleSheet.create({
   },
   removeButtonText: {
     fontSize: 12,
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   itemTotal: {
     justifyContent: 'center',
@@ -300,7 +302,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.neutral.surface,
   },
   summaryRow: {
     flexDirection: 'row',
@@ -309,7 +311,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -321,7 +323,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 2,
-    borderTopColor: '#0066CC',
+    borderTopColor: colors.primary.main,
   },
   totalLabel: {
     fontSize: 18,
@@ -331,10 +333,10 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   checkoutButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -349,7 +351,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   browseButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     margin: 16,
     borderRadius: 8,
@@ -361,3 +363,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+
+
+
+
