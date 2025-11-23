@@ -1082,6 +1082,1028 @@ paths:
       x-entity-code: FIN
       x-guards: PASS(Idempotency,RBAC,Problem,DualSign,Audit-Immutable)
       x-rbac-role: finance
+
+  /api/finance/reports:
+    get:
+      operationId: fin_reports_list
+      summary: List user reports
+      description: |
+        List financial reports available to the authenticated user.
+
+        Service Scope: FIN
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-reports
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [transaction, settlement, payout, refund]
+          description: Filter by report type
+        - name: from_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Start date (inclusive)
+        - name: to_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: End date (inclusive)
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinancialReport'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_report_create
+      summary: Generate financial report
+      description: |
+        Generate a new financial report for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:finance-reports
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        '201':
+          description: Report generation initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/reports/{report_id}:
+    get:
+      operationId: fin_report_status
+      summary: Get report status
+      description: |
+        Get the status and details of a specific financial report.
+
+        Service Scope: FIN
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:finance-reports
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: report_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Report ID
+      responses:
+        '200':
+          description: Report details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/settlements/requests:
+    get:
+      operationId: fin_settlement_requests
+      summary: List settlement requests
+      description: |
+        List settlement requests available to the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:finance-settlements
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, rejected, processing, completed]
+          description: Filter by settlement status
+      responses:
+        '200':
+          description: List of settlement requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SettlementRequest'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/settlements/{settlement_id}/accept:
+    post:
+      operationId: fin_settlement_accept
+      summary: Accept settlement
+      description: |
+        Accept a settlement request.
+
+        Service Scope: FIN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:finance-settlements
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: settlement_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Settlement ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptSettlementRequest'
+      responses:
+        '200':
+          description: Settlement accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/settlements/{settlement_id}/cancel:
+    post:
+      operationId: fin_settlement_cancel
+      summary: Cancel settlement
+      description: |
+        Cancel a pending settlement request.
+
+        Service Scope: FIN+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:finance-settlements
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: settlement_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Settlement ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelSettlementRequest'
+      responses:
+        '200':
+          description: Settlement cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/budgets/user:
+    get:
+      operationId: fin_budget_monitor
+      summary: Get user budget
+      description: |
+        Get current budget status and spending for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-budget
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Budget information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBudget'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: fin_budget_update
+      summary: Update user budget
+      description: |
+        Update budget settings for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:finance-budget
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: Budget updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBudget'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/payments:
+    get:
+      operationId: fin_payments_list
+      summary: List user payments
+      description: |
+        List payment transactions for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-payments
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed, cancelled]
+          description: Filter by payment status
+        - name: from_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Start date (inclusive)
+        - name: to_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: End date (inclusive)
+      responses:
+        '200':
+          description: List of payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payment'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_payment_request
+      summary: Request payment
+      description: |
+        Request a new payment transaction.
+
+        Service Scope: FIN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:finance-payments
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Payment request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/payments/{payment_id}:
+    get:
+      operationId: fin_payment_get
+      summary: Get payment details
+      description: |
+        Get detailed information about a specific payment.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-payments
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: payment_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Payment ID
+      responses:
+        '200':
+          description: Payment details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/payments/{payment_id}/cancel:
+    post:
+      operationId: fin_payment_cancel
+      summary: Cancel payment
+      description: |
+        Cancel a pending payment request.
+
+        Service Scope: FIN+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:finance-payments
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: payment_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Payment ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelPaymentRequest'
+      responses:
+        '200':
+          description: Payment cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/refunds:
+    get:
+      operationId: fin_refund_list
+      summary: List user refunds
+      description: |
+        List refund requests for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-refunds
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, processing, completed, rejected]
+          description: Filter by refund status
+      responses:
+        '200':
+          description: List of refunds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Refund'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_refund_request
+      summary: Request refund
+      description: |
+        Request a refund for a completed transaction.
+
+        Service Scope: FIN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:finance-refunds
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRefundRequest'
+      responses:
+        '201':
+          description: Refund request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/refunds/{refund_id}:
+    get:
+      operationId: fin_refund_detail
+      summary: Get refund details
+      description: |
+        Get detailed information about a specific refund.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-refunds
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: refund_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Refund ID
+      responses:
+        '200':
+          description: Refund details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/refunds/{refund_id}/cod:
+    post:
+      operationId: fin_refund_cod
+      summary: Process COD refund
+      description: |
+        Process cash on delivery refund.
+
+        Service Scope: FIN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:finance-refunds
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: refund_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Refund ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessCODRefundRequest'
+      responses:
+        '200':
+          description: COD refund processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/statements:
+    get:
+      operationId: fin_statements_list
+      summary: List user statements
+      description: |
+        List financial statements available to the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-statements
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [monthly, quarterly, yearly]
+          description: Statement period
+        - name: year
+          in: query
+          schema:
+            type: integer
+          description: Year for statements
+      responses:
+        '200':
+          description: List of statements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinancialStatement'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/statements/{statement_id}:
+    get:
+      operationId: fin_statement_detail
+      summary: Get statement details
+      description: |
+        Get detailed financial statement.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-statements
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: statement_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Statement ID
+      responses:
+        '200':
+          description: Statement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialStatement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/payment-methods:
+    get:
+      operationId: fin_payment_methods_list
+      summary: List payment methods
+      description: |
+        List available payment methods for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-payment-methods
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: active_only
+          in: query
+          schema:
+            type: boolean
+            default: true
+          description: Filter only active payment methods
+      responses:
+        '200':
+          description: List of payment methods
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PaymentMethod'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_payment_method_add
+      summary: Add payment method
+      description: |
+        Add a new payment method for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: medium
+        Privacy Impact: high
+        Surface: app-user:finance-payment-methods
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddPaymentMethodRequest'
+      responses:
+        '201':
+          description: Payment method added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethod'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/subscriptions/{subscription_id}:
+    get:
+      operationId: fin_subscription_status
+      summary: Get subscription status
+      description: |
+        Get status of a specific subscription.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-subscriptions
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: subscription_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Subscription ID
+      responses:
+        '200':
+          description: Subscription status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/payouts:
+    get:
+      operationId: fin_payouts_list
+      summary: List user payouts
+      description: |
+        List payout transactions for the authenticated user.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-payouts
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed, cancelled]
+          description: Filter by payout status
+        - name: from_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Start date (inclusive)
+        - name: to_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: End date (inclusive)
+      responses:
+        '200':
+          description: List of payouts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payout'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_payout_create
+      summary: Request payout
+      description: |
+        Request a new payout transaction.
+
+        Service Scope: FIN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:finance-payouts
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePayoutRequest'
+      responses:
+        '201':
+          description: Payout request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/finance/payouts/{payout_id}:
+    get:
+      operationId: fin_payout_status
+      summary: Get payout status
+      description: |
+        Get status and details of a specific payout.
+
+        Service Scope: FIN+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:finance-payouts
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: payout_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Payout ID
+      responses:
+        '200':
+          description: Payout details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   schemas:
     CreateLedgerAccountRequest:

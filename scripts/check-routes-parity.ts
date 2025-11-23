@@ -83,7 +83,7 @@ interface Exceptions {
 // ========================================
 
 const PATHS = {
-  OPENAPI_MASTER: 'oas/master/Master_OpenAPI.yaml',
+  OPENAPI_MASTER: 'oas/Master_OpenAPI.yaml',
   TRACE_TABLE: 'traces/TRACE_TABLE.csv',
   TRACE_EXCEPTIONS: 'traces/TRACE_EXCEPTIONS.yaml',
   TRACEABILITY_PATTERN: '**/TRACEABILITY.json',
