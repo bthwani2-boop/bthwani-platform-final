@@ -2436,7 +2436,14 @@ paths:
       tags:
         - APP-USER
       summary: Load DSH home feed
-      description: Load DSH home feed (categories + featured stores) for current zone/city
+      description: |
+        Load DSH home feed (categories + featured stores) for current zone/city.
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:dls/home, web-app:dls/home
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security:
         - bearerAuth: []
       parameters:
@@ -2485,7 +2492,14 @@ paths:
       tags:
         - APP-USER
       summary: List DSH banners & campaigns
-      description: Fetch marketing banners and campaigns for DSH home by zone
+      description: |
+        Fetch marketing banners and campaigns for DSH home by zone.
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:dls/home, web-app:dls/home
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security:
         - bearerAuth: []
       parameters:
@@ -2523,7 +2537,14 @@ paths:
       tags:
         - APP-USER
       summary: Change active DSH zone
-      description: Switch active delivery zone/city and refresh home feed
+      description: |
+        Switch active delivery zone/city and refresh home feed.
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:dls/zone-picker, web-app:header/zone-picker
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security:
         - bearerAuth: []
       parameters:
@@ -2562,7 +2583,14 @@ paths:
       tags:
         - APP-USER
       summary: List stores by category
-      description: List stores for a given category with filters (rating, ETA, distance)
+      description: |
+        List stores for a given category with filters (rating, ETA, distance).
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:dls/stores-list, web-app:dls/stores-list
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       security:
         - bearerAuth: []
       parameters:
@@ -2618,7 +2646,14 @@ paths:
       tags:
         - APP-USER
       summary: List store items/menu
-      description: List items/menu for a store with variants/options
+      description: |
+        List items/menu for a store with variants/options.
+        
+        Service Scope: DSH
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:dls/store-menu, web-app:dls/store-menu
+        Guard Tags: G-TRACE=1.0
       security:
         - bearerAuth: []
       parameters:
@@ -14762,6 +14797,93 @@ components:
     ReassignOrderRequest:
       type: object
       description: Placeholder schema for ReassignOrderRequest.
+    ThwaniRequest:
+      type: object
+      description: Thwani instant help request model
+      required:
+        - request_id
+        - task_type
+        - status
+        - created_at
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Unique identifier for the request
+        task_type:
+          type: string
+          enum: [delivery, pickup, errand, other]
+          description: Type of task requested
+        status:
+          type: string
+          enum: [pending, accepted, in_progress, completed, cancelled]
+          description: Current status of the request
+        location:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+            lon:
+              type: number
+              format: double
+            address:
+              type: string
+        description:
+          type: string
+          maxLength: 1000
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        captain_id:
+          type: string
+          format: uuid
+          nullable: true
+        close_code:
+          type: string
+          pattern: '^[0-9]{6}$'
+          description: 6-digit code for closing the request
+          nullable: true
+    ThwaniMessage:
+      type: object
+      description: Thwani chat message model
+      required:
+        - message_id
+        - request_id
+        - sender_id
+        - content
+        - created_at
+      properties:
+        message_id:
+          type: string
+          format: uuid
+          description: Unique identifier for the message
+        request_id:
+          type: string
+          format: uuid
+          description: Thwani request this message belongs to
+        sender_id:
+          type: string
+          format: uuid
+          description: ID of the message sender (user or captain)
+        sender_type:
+          type: string
+          enum: [user, captain]
+          description: Type of sender
+        content:
+          type: string
+          maxLength: 2000
+          description: Message content
+        created_at:
+          type: string
+          format: date-time
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
     Receipt:
       type: object
       description: Final receipt presented after fulfillment.
