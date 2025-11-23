@@ -13,6 +13,7 @@ import { AmnTrip } from '../../types/amn';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
 
 export const AmnTripsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -114,13 +115,13 @@ export const AmnTripsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
   },
   tripCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.background.primary,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -135,14 +136,14 @@ const styles = StyleSheet.create({
   },
   tripNumber: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   tripLocation: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#000',
+    color: colors.text.primary,
     marginBottom: 8,
     textAlign: 'right',
   },
@@ -154,29 +155,29 @@ const styles = StyleSheet.create({
   tripPrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   statusBadgeCompleted: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   statusBadgeCancelled: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
   statusTextCompleted: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   statusTextCancelled: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
 });
