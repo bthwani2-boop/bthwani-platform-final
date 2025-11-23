@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { tokens } from '../../lib/tokens';
+import { colors } from '../../../lib/tokens';
+
 
 interface EmptyStateProps {
   title: string;
@@ -45,3 +47,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+
+

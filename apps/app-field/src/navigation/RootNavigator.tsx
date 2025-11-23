@@ -9,6 +9,8 @@ import { MainNavigator } from './MainNavigator';
 import { PartnerNavigator } from './PartnerNavigator';
 import { ProfileNavigator } from './ProfileNavigator';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -22,7 +24,7 @@ export const RootNavigator: React.FC = () => {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -52,3 +54,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
 });
+
+
+

@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useMrfStore } from '../../store/mrfStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const MrfMatchDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -100,7 +102,7 @@ export const MrfMatchDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -117,7 +119,7 @@ const styles = StyleSheet.create({
   confidenceText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'right',
   },
   matchTitle: {
@@ -129,14 +131,14 @@ const styles = StyleSheet.create({
   },
   matchDescription: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 22,
     marginBottom: 8,
     textAlign: 'right',
   },
   matchLocation: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   actions: {
@@ -150,10 +152,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   claimButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   chatButton: {
-    backgroundColor: '#00AA00',
+    backgroundColor: colors.semantic.success,
   },
   buttonText: {
     color: '#fff',
@@ -161,3 +163,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

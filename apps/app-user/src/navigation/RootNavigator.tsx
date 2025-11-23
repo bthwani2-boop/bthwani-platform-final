@@ -17,6 +17,8 @@ import { EsfNavigator } from './EsfNavigator';
 import { SndNavigator } from './SndNavigator';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { tokens } from '../../lib/tokens';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -68,3 +70,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
 });
+
+
+

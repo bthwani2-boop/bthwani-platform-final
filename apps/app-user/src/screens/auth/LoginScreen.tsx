@@ -13,6 +13,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { AuthStackParamList } from '../../types';
 import { useAuthStore } from '../../store/authStore';
+import { colors } from '../../../lib/tokens';
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
 
@@ -53,7 +54,7 @@ export const LoginScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder={t('auth.phoneNumber')}
-          placeholderTextColor="#999"
+          placeholderTextColor={colors.neutral.muted}
           value={phoneNumber}
           onChangeText={setPhoneNumber}
           keyboardType="phone-pad"
@@ -66,7 +67,7 @@ export const LoginScreen: React.FC = () => {
           onPress={handleLogin}
           disabled={isLoading}>
           {isLoading ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={colors.primary.onPrimary} />
           ) : (
             <Text style={styles.buttonText}>{t('auth.sendCode')}</Text>
           )}
@@ -86,7 +87,7 @@ export const LoginScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.background.primary,
   },
   content: {
     flex: 1,
@@ -96,28 +97,28 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#000',
+    color: colors.text.primary,
     marginBottom: 8,
     textAlign: 'right',
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 32,
     textAlign: 'right',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 16,
     marginBottom: 16,
     textAlign: 'right',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   button: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -126,20 +127,23 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   buttonText: {
-    color: '#fff',
+    color: colors.primary.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   quickLoginButton: {
-    backgroundColor: '#28a745',
+    backgroundColor: colors.semantic.success,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 12,
   },
   quickLoginText: {
-    color: '#fff',
+    color: colors.background.primary,
     fontSize: 14,
     fontWeight: '600',
   },
 });
+
+
+

@@ -14,6 +14,8 @@ import { ArbOffer } from '../../types/arb';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const ArbOffersScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -74,7 +76,7 @@ export const ArbOffersScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث في العروض..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={searchQuery}
           onChangeText={setSearchQuery}
           onSubmitEditing={handleSearch}
@@ -103,21 +105,21 @@ export const ArbOffersScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   searchSection: {
     backgroundColor: '#fff',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.neutral.surface,
   },
   searchInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   listContainer: {
@@ -146,7 +148,7 @@ const styles = StyleSheet.create({
   },
   offerProvider: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 8,
     textAlign: 'right',
   },
@@ -158,10 +160,13 @@ const styles = StyleSheet.create({
   offerPrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   offerDeposit: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
 });
+
+
+

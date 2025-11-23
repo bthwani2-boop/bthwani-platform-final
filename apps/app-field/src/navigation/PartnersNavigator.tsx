@@ -8,6 +8,8 @@ import { PartnerKYCScreen } from '../screens/partners/PartnerKYCScreen';
 import { PartnerDocumentsScreen } from '../screens/partners/PartnerDocumentsScreen';
 import { PartnerStoreScreen } from '../screens/partners/PartnerStoreScreen';
 import { PartnerApproveScreen } from '../screens/partners/PartnerApproveScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<PartnersStackParamList>();
 
@@ -57,3 +59,6 @@ export const PartnersNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

@@ -6,6 +6,8 @@ import { WalletScreen } from '../screens/earnings/WalletScreen';
 import { TransactionsScreen } from '../screens/earnings/TransactionsScreen';
 import { SettlementsScreen } from '../screens/earnings/SettlementsScreen';
 import { SettlementDetailsScreen } from '../screens/earnings/SettlementDetailsScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<EarningsStackParamList>();
 
@@ -41,3 +43,6 @@ export const EarningsNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

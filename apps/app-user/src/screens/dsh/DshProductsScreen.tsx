@@ -13,6 +13,8 @@ import { useRoute, useNavigation } from '@react-navigation/native';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export interface DshProduct {
   id: string;
@@ -159,7 +161,7 @@ export const DshProductsScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث عن منتج..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={searchQuery}
           onChangeText={setSearchQuery}
           textAlign="right"
@@ -193,21 +195,21 @@ export const DshProductsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   searchSection: {
     backgroundColor: '#fff',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.neutral.surface,
   },
   searchInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   listContainer: {
     padding: 8,
@@ -227,18 +229,18 @@ const styles = StyleSheet.create({
   productImage: {
     width: '100%',
     height: 150,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   productImagePlaceholder: {
     width: '100%',
     height: 150,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     justifyContent: 'center',
     alignItems: 'center',
   },
   productImageText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   productInfo: {
     padding: 12,
@@ -252,7 +254,7 @@ const styles = StyleSheet.create({
   },
   partnerName: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 8,
     textAlign: 'right',
   },
@@ -265,20 +267,20 @@ const styles = StyleSheet.create({
   productPrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   stockText: {
     fontSize: 10,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   addButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 8,
     borderRadius: 6,
     alignItems: 'center',
   },
   addButtonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: colors.neutral.border,
     opacity: 0.6,
   },
   addButtonText: {
@@ -287,3 +289,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

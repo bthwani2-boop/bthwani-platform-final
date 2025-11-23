@@ -12,6 +12,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { useMrfStore } from '../../store/mrfStore';
 import { CreateReportRequest, ReportType } from '../../types/mrf';
+import { colors } from '../../../lib/tokens';
+
 
 export const MrfCreateReportScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -99,7 +101,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان البلاغ"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -109,7 +111,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف البلاغ"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -124,7 +126,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -143,7 +145,7 @@ export const MrfCreateReportScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -181,7 +183,7 @@ export const MrfCreateReportScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -213,29 +215,29 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#f9f9f9',
+    borderColor: colors.neutral.border,
+    backgroundColor: colors.neutral.backgroundAlt,
     alignItems: 'center',
   },
   typeButtonSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   typeButtonText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   typeButtonTextSelected: {
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   textArea: {
@@ -247,7 +249,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -261,3 +263,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

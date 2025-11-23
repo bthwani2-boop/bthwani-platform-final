@@ -3,6 +3,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { TasksStackParamList } from '../types';
 import { TasksListScreen } from '../screens/tasks/TasksListScreen';
 import { TaskDetailsScreen } from '../screens/tasks/TaskDetailsScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<TasksStackParamList>();
 
@@ -23,3 +25,6 @@ export const TasksNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

@@ -10,6 +10,8 @@ import { useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshEtaScreen: React.FC = () => {
   const route = useRoute();
@@ -111,7 +113,7 @@ export const DshEtaScreen: React.FC = () => {
 
       {loading && !eta && (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#0066CC" />
+          <ActivityIndicator size="large" color=colors.primary.main />
           <Text style={styles.loadingText}>جاري حساب الوقت المتوقع...</Text>
         </View>
       )}
@@ -162,7 +164,7 @@ export const DshEtaScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -178,7 +180,7 @@ const styles = StyleSheet.create({
   },
   orderNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   loadingContainer: {
@@ -188,14 +190,14 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 16,
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
   etaSection: {
     padding: 16,
   },
   etaCard: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 32,
     borderRadius: 16,
     alignItems: 'center',
@@ -224,26 +226,26 @@ const styles = StyleSheet.create({
     opacity: 0.9,
   },
   infoSection: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     padding: 16,
     borderRadius: 8,
   },
   infoTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 12,
     textAlign: 'right',
   },
   infoText: {
     fontSize: 13,
-    color: '#333',
+    color: colors.neutral.text,
     marginBottom: 8,
     textAlign: 'right',
     lineHeight: 20,
   },
   trackingSection: {
-    backgroundColor: '#FFF3CD',
+    backgroundColor: colors.semantic.warningSurface,
     padding: 16,
     margin: 16,
     borderRadius: 8,
@@ -252,11 +254,11 @@ const styles = StyleSheet.create({
   trackingText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#856404',
+    color: colors.semantic.warning,
     textAlign: 'center',
   },
   deliveredSection: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
     padding: 24,
     margin: 16,
     borderRadius: 8,
@@ -265,11 +267,14 @@ const styles = StyleSheet.create({
   deliveredText: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#00AA00',
+    color: colors.semantic.success,
     marginBottom: 8,
   },
   deliveredTime: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
 });
+
+
+

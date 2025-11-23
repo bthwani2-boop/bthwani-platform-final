@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useAuthStore } from '../../store/authStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { colors } from '../../../lib/tokens';
+
 
 export const SplashScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -40,7 +42,7 @@ export const SplashScreen: React.FC = () => {
     <View style={styles.container}>
       <Text style={styles.logo}>BThwani</Text>
       <Text style={styles.tagline}>تطبيق الكابتن</Text>
-      <ActivityIndicator size="large" color="#0066CC" style={styles.loader} />
+      <ActivityIndicator size="large" color=colors.primary.main style={styles.loader} />
     </View>
   );
 };
@@ -48,7 +50,7 @@ export const SplashScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -68,3 +70,6 @@ const styles = StyleSheet.create({
     marginTop: 32,
   },
 });
+
+
+

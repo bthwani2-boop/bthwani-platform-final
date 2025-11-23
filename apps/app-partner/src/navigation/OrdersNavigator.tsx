@@ -5,6 +5,8 @@ import { OrdersListScreen } from '../screens/orders/OrdersListScreen';
 import { OrderDetailsScreen } from '../screens/orders/OrderDetailsScreen';
 import { OrderChatScreen } from '../screens/orders/OrderChatScreen';
 import { OrderNotesScreen } from '../screens/orders/OrderNotesScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<OrdersStackParamList>();
 
@@ -35,3 +37,6 @@ export const OrdersNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

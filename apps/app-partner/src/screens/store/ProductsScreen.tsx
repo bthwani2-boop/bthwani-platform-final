@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { colors } from '../../../lib/tokens';
+
 
 export const ProductsScreen: React.FC = () => {
   return (
@@ -20,3 +22,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+

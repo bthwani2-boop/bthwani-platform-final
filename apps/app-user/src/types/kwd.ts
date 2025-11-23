@@ -1,3 +1,5 @@
+import { colors } from '../../../lib/tokens';
+
 /**
  * KWD (Jobs Platform) Types
  */

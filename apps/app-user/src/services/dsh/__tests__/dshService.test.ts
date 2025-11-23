@@ -6,6 +6,8 @@
 
 import { dshService } from '../dshService';
 import { dshClient, ServiceDisabledError, EndpointDisabledError } from '@bthwani/api-clients';
+import { colors } from '../../../lib/tokens';
+
 
 // Mock the SDK client
 jest.mock('@bthwani/api-clients', () => ({

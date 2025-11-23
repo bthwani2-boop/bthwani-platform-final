@@ -4,6 +4,8 @@ import { ProfileStackParamList } from '../types';
 import { ProfileScreen } from '../screens/profile/ProfileScreen';
 import { SettingsScreen } from '../screens/profile/SettingsScreen';
 import { NotificationsScreen } from '../screens/profile/NotificationsScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 
@@ -25,3 +27,6 @@ export const ProfileNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

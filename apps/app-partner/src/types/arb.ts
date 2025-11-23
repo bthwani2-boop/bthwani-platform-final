@@ -1,3 +1,5 @@
+import { colors } from '../../../lib/tokens';
+
 /**
  * ARB (Escrow & Bookings) Types for Partner
  */

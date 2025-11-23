@@ -16,6 +16,8 @@ import { KnzChatThreadScreen } from '../screens/knz/KnzChatThreadScreen';
 import { KnzFavoritesScreen } from '../screens/knz/KnzFavoritesScreen';
 import { KnzMyListingsScreen } from '../screens/knz/KnzMyListingsScreen';
 import { KnzSellerPerformanceScreen } from '../screens/knz/KnzSellerPerformanceScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<KnzStackParamList>();
 
@@ -105,3 +107,6 @@ export const KnzNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

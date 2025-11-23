@@ -8,6 +8,8 @@ import {
   ChatMessage,
 } from '../../types/arb';
 import { PaginatedResponse } from '../../types';
+import { colors } from '../../../lib/tokens';
+
 
 class ArbService {
   // Bookings

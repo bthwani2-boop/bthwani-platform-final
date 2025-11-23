@@ -14,6 +14,8 @@ import { useKnzStore } from '../../store/knzStore';
 import { CreateOrderRequest } from '../../types/knz';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const KnzCreateOrderScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -127,7 +129,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="العنوان"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={shippingAddress}
           onChangeText={setShippingAddress}
           textAlign="right"
@@ -135,7 +137,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={shippingCity}
           onChangeText={setShippingCity}
           textAlign="right"
@@ -143,7 +145,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="رقم الهاتف"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={phoneNumber}
           onChangeText={setPhoneNumber}
           keyboardType="phone-pad"
@@ -193,7 +195,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
   listingPrice: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'right',
   },
   quantityControls: {
@@ -230,7 +232,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -248,11 +250,11 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     marginBottom: 12,
     textAlign: 'right',
   },
@@ -263,7 +265,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -275,7 +277,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 2,
-    borderTopColor: '#0066CC',
+    borderTopColor: colors.primary.main,
   },
   totalLabel: {
     fontSize: 18,
@@ -285,14 +287,14 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   actions: {
     padding: 16,
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -306,3 +308,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

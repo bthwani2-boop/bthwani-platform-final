@@ -4,6 +4,8 @@ import { initReactI18next } from 'react-i18next';
 // Import translations
 import ar from '../locales/ar.json';
 import en from '../locales/en.json';
+import { colors } from '../../../lib/tokens';
+
 
 i18n.use(initReactI18next).init({
   compatibilityJSON: 'v3',

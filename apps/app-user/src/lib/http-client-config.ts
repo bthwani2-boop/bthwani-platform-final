@@ -8,6 +8,8 @@
 import { createHttpClient, setTokenProvider, type TokenProvider } from '@bthwani/http-core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
+import { colors } from '../../../lib/tokens';
+
 
 const TOKEN_KEY = '@bthwani:auth_token';
 

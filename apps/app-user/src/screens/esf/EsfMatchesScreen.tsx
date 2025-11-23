@@ -12,6 +12,8 @@ import { useEsfStore } from '../../store/esfStore';
 import { EsfMatch } from '../../types/esf';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const EsfMatchesScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -113,7 +115,7 @@ export const EsfMatchesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -148,12 +150,12 @@ const styles = StyleSheet.create({
   bloodType: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#ff4444',
+    color: colors.semantic.error,
     marginLeft: 12,
   },
   matchLocation: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 8,
     textAlign: 'right',
   },
@@ -166,28 +168,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   availabilityBadgeAvailable: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   availabilityBadgeUnavailable: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   availabilityText: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
   availabilityTextAvailable: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   availabilityTextUnavailable: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   ratingText: {
     fontSize: 14,
-    color: '#FFA500',
+    color: colors.semantic.warning,
     fontWeight: '600',
   },
 });
+
+
+

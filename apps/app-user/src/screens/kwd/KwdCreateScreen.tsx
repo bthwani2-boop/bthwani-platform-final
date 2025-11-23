@@ -12,6 +12,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { useKwdStore } from '../../store/kwdStore';
 import { CreateJobRequest } from '../../types/kwd';
+import { colors } from '../../../lib/tokens';
+
 
 export const KwdCreateScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -67,7 +69,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان الوظيفة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -77,7 +79,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف الوظيفة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -92,7 +94,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -111,7 +113,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -130,7 +132,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={
             formData.salary?.min && formData.salary.min > 0
               ? formData.salary.min.toString()
@@ -155,7 +157,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={
             formData.salary?.max && formData.salary.max > 0
               ? formData.salary.max.toString()
@@ -199,7 +201,7 @@ export const KwdCreateScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -223,11 +225,11 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   textArea: {
@@ -239,7 +241,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -253,3 +255,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

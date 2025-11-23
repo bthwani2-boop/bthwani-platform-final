@@ -11,6 +11,8 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { partnerService } from '../../services/partner/partnerService';
+import { colors } from '../../../lib/tokens';
+
 
 export const PartnerApproveScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -88,12 +90,12 @@ export const PartnerApproveScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     padding: 16,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 16,
@@ -102,14 +104,14 @@ const styles = StyleSheet.create({
     minHeight: 100,
   },
   approveButton: {
-    backgroundColor: '#28a745',
+    backgroundColor: colors.semantic.success,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
     marginBottom: 8,
   },
   rejectButton: {
-    backgroundColor: '#dc3545',
+    backgroundColor: colors.semantic.error,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -123,3 +125,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+

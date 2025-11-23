@@ -70,7 +70,10 @@
     "guards:openapi-parity": "tsx scripts/guards/openapi-parity-guard.ts",
     "guards:openapi-parity:check": "tsx scripts/guards/openapi-parity-guard.ts --check",
     "guards:ui-tokens": "tsx scripts/guard-ui-tokens.ts",
+    "guards:typography-tokens": "tsx scripts/guard-typography-tokens.ts",
     "generate:tailwind": "tsx scripts/generate-tailwind-config.ts",
+    "migrate:colors": "tsx scripts/migrate-colors.ts",
+    "migrate:colors-ps": "powershell -ExecutionPolicy Bypass scripts/replace-hardcoded-colors.ps1",
     "validate:pre-deployment": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1",
     "validate:pre-deployment:quick": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --quick",
     "validate:pre-deployment:strict": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --strict"

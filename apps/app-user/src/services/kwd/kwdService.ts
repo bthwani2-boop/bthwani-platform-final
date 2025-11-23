@@ -1,6 +1,8 @@
 import { apiClient } from '../api/client';
 import { API_ENDPOINTS } from '../../constants/api';
 import { KwdJob, CreateJobRequest, ReportAbuseRequest } from '../../types/kwd';
+import { colors } from '../../../lib/tokens';
+
 
 class KwdService {
   async searchJobs(

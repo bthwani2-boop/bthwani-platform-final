@@ -5,6 +5,8 @@ import { TripsListScreen } from '../screens/trips/TripsListScreen';
 import { TripDetailsScreen } from '../screens/trips/TripDetailsScreen';
 import { TripTrackingScreen } from '../screens/trips/TripTrackingScreen';
 import { TripSOSScreen } from '../screens/trips/TripSOSScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<TripsStackParamList>();
 
@@ -31,3 +33,6 @@ export const TripsNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

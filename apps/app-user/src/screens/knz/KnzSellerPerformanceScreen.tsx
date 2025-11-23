@@ -9,6 +9,8 @@ import {
 import { useKnzStore } from '../../store/knzStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const KnzSellerPerformanceScreen: React.FC = () => {
   const { getSellerPerformance } = useKnzStore();
@@ -97,7 +99,7 @@ export const KnzSellerPerformanceScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     padding: 16,
@@ -120,12 +122,15 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   statValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
 });
+
+
+

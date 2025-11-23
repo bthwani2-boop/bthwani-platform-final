@@ -5,6 +5,8 @@ import { WalletTransaction } from '../../types/wlt';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const WltTransactionsScreen: React.FC = () => {
   const {
@@ -130,7 +132,7 @@ export const WltTransactionsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -160,13 +162,13 @@ const styles = StyleSheet.create({
   },
   transactionDate: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   transactionReference: {
     fontSize: 11,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   transactionAmountContainer: {
@@ -179,38 +181,41 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   transactionAmountCredit: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   transactionAmountDebit: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   statusBadgeCompleted: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   statusBadgePending: {
-    backgroundColor: '#FFF3CD',
+    backgroundColor: colors.semantic.warningSurface,
   },
   statusBadgeFailed: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   statusTextCompleted: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   statusTextPending: {
-    color: '#FFA500',
+    color: colors.semantic.warning,
   },
   statusTextFailed: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
 });
+
+
+

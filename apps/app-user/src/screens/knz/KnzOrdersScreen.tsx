@@ -14,6 +14,8 @@ import { KnzOrder } from '../../types/knz';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const KnzOrdersScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -130,7 +132,7 @@ export const KnzOrdersScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -157,14 +159,14 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 8,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 12,
   },
   orderImageText: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   orderInfo: {
     flex: 1,
@@ -178,7 +180,7 @@ const styles = StyleSheet.create({
   },
   orderNumber: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 8,
     textAlign: 'right',
   },
@@ -190,29 +192,32 @@ const styles = StyleSheet.create({
   orderPrice: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   statusBadgeSuccess: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   statusBadgeError: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
   statusTextSuccess: {
-    color: '#00AA00',
+    color: colors.semantic.success,
   },
   statusTextError: {
-    color: '#ff4444',
+    color: colors.semantic.error,
   },
 });
+
+
+

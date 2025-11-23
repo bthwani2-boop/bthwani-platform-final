@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { colors } from '../../../lib/tokens';
+
 
 export const StoreHomeScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -31,7 +33,7 @@ export const StoreHomeScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     padding: 16,
   },
   menuItem: {
@@ -45,3 +47,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+

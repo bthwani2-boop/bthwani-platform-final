@@ -13,6 +13,8 @@ import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export interface DshCategory {
   id: string;
@@ -205,7 +207,7 @@ export const DshCategoriesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -246,7 +248,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 12,
@@ -268,11 +270,11 @@ const styles = StyleSheet.create({
   },
   categoryDescription: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   featuredBadge: {
-    backgroundColor: '#FFD700',
+    backgroundColor: colors.accent.gold,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
@@ -283,3 +285,6 @@ const styles = StyleSheet.create({
     color: '#000',
   },
 });
+
+
+

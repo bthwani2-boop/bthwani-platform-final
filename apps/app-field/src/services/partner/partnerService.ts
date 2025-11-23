@@ -10,6 +10,8 @@ import {
   Store,
 } from '../../types/partner';
 import { PaginatedResponse } from '../../types';
+import { colors } from '../../../lib/tokens';
+
 
 class PartnerService {
   // Partners

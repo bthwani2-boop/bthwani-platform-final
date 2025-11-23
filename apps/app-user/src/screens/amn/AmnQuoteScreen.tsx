@@ -13,6 +13,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useAmnStore } from '../../store/amnStore';
 import { CreateQuoteRequest } from '../../types/amn';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const AmnQuoteScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -75,7 +77,7 @@ export const AmnQuoteScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل نقطة الانطلاق"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={pickupQuery}
           onChangeText={setPickupQuery}
           textAlign="right"
@@ -85,7 +87,7 @@ export const AmnQuoteScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل نقطة الوصول"
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={dropoffQuery}
           onChangeText={setDropoffQuery}
           textAlign="right"
@@ -129,7 +131,7 @@ export const AmnQuoteScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -153,15 +155,15 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   quoteSection: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     padding: 16,
     margin: 16,
     borderRadius: 12,
@@ -169,26 +171,26 @@ const styles = StyleSheet.create({
   quoteTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 8,
     textAlign: 'right',
   },
   quotePrice: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 8,
     textAlign: 'right',
   },
   quoteDistance: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   quoteDuration: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   actions: {
@@ -196,7 +198,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -210,3 +212,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

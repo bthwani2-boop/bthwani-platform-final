@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { amnService } from '../../services/amn/amnService';
 import { Trip } from '../../types/amn';
+import { colors } from '../../../lib/tokens';
+
 
 export const TripDetailsScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -47,7 +49,7 @@ export const TripDetailsScreen: React.FC = () => {
   if (loading || !trip) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -84,7 +86,7 @@ export const TripDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   loadingContainer: {
     flex: 1,
@@ -99,7 +101,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   value: {
@@ -114,14 +116,14 @@ const styles = StyleSheet.create({
   },
   acceptButton: {
     flex: 1,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
   },
   sosButton: {
     flex: 1,
-    backgroundColor: '#dc3545',
+    backgroundColor: colors.semantic.error,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -132,3 +134,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+

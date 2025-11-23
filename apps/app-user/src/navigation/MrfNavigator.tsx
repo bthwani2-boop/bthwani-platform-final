@@ -7,6 +7,8 @@ import { MrfMatchesScreen } from '../screens/mrf/MrfMatchesScreen';
 import { MrfMatchDetailsScreen } from '../screens/mrf/MrfMatchDetailsScreen';
 import { MrfChatScreen } from '../screens/mrf/MrfChatScreen';
 import { MrfCreateReportScreen } from '../screens/mrf/MrfCreateReportScreen';
+import { colors } from '../../../lib/tokens';
+
 
 const Stack = createNativeStackNavigator<MrfStackParamList>();
 
@@ -51,3 +53,6 @@ export const MrfNavigator: React.FC = () => {
     </Stack.Navigator>
   );
 };
+
+
+

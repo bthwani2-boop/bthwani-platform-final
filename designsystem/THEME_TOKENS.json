@@ -5,12 +5,28 @@
     "primary": {
       "DEFAULT": "#0066CC",
       "dark": "#0052A3",
-      "light": "#3385D6"
+      "light": "#3385D6",
+      "main": "#0066CC",
+      "soft": "#E6F2FF",
+      "strong": "#0052A3",
+      "onPrimary": "#FFFFFF"
     },
     "secondary": {
       "DEFAULT": "#FF6B35",
       "dark": "#E55A2B",
-      "light": "#FF8C5A"
+      "light": "#FF8C5A",
+      "main": "#FF6B35",
+      "soft": "#FFE4D6",
+      "strong": "#E55A2B",
+      "onSecondary": "#FFFFFF"
+    },
+    "accent": {
+      "main": "#FFD700",
+      "soft": "#FFF3CD",
+      "strong": "#B8860B",
+      "onAccent": "#000000",
+      "gold": "#FFD700",
+      "purple": "#9C27B0"
     },
     "neutral": {
       "50": "#F9FAFB",
@@ -31,13 +47,17 @@
       "info": "#3B82F6"
     },
     "background": {
-      "primary": "#FFFFFF",
-      "secondary": "#F9FAFB",
+      "primary": "#F9FAFB",
+      "secondary": "#FFFFFF",
+      "body": "#F9FAFB",
+      "surface": "#FFFFFF",
+      "muted": "#F3F4F6",
       "tertiary": "#F3F4F6"
     },
     "text": {
       "primary": "#111827",
       "secondary": "#6B7280",
+      "muted": "#9CA3AF",
       "tertiary": "#9CA3AF",
       "inverse": "#FFFFFF"
     }
@@ -119,6 +139,11 @@
     "modal": 1050,
     "popover": 1060,
     "tooltip": 1070
+  },
+  "transitions": {
+    "fast": "150ms ease-in-out",
+    "normal": "200ms ease-in-out",
+    "slow": "300ms ease-in-out"
   },
   "animation": {
     "durations": {

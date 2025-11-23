@@ -9,6 +9,8 @@ import {
   TextStyle,
 } from 'react-native';
 import { tokens } from '../../lib/tokens';
+import { colors } from '../../../lib/tokens';
+
 
 export interface InputProps extends TextInputProps {
   label?: string;
@@ -138,3 +140,6 @@ const styles = StyleSheet.create({
     fontFamily: tokens.typography.fontFamilies.arabic[0],
   },
 });
+
+
+

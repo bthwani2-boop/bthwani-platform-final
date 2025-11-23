@@ -13,6 +13,8 @@ import { KwdJob } from '../../types/kwd';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 export const KwdSearchScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -67,7 +69,7 @@ export const KwdSearchScreen: React.FC = () => {
         <TextInput
           style={styles.searchInput}
           placeholder="ابحث عن وظيفة..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={searchQuery}
           onChangeText={setSearchQuery}
           onSubmitEditing={handleSearch}
@@ -115,28 +117,28 @@ export const KwdSearchScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   searchSection: {
     flexDirection: 'row',
     backgroundColor: '#fff',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.neutral.surface,
     gap: 12,
   },
   searchInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   searchButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 8,
@@ -173,20 +175,23 @@ const styles = StyleSheet.create({
   },
   jobEmployer: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   jobLocation: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     marginBottom: 4,
     textAlign: 'right',
   },
   jobSalary: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'right',
   },
 });
+
+
+

@@ -11,6 +11,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useMrfStore } from '../../store/mrfStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const MrfReportDetailsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -106,7 +108,7 @@ export const MrfReportDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -119,11 +121,11 @@ const styles = StyleSheet.create({
   typeBadge: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#0066CC',
+    color: colors.primary.main,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     alignSelf: 'flex-start',
     marginBottom: 8,
   },
@@ -143,7 +145,7 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 8,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   sectionTitle: {
     fontSize: 16,
@@ -154,7 +156,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 22,
     textAlign: 'right',
   },
@@ -173,7 +175,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   matchesButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   buttonText: {
     color: '#fff',
@@ -181,3 +183,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

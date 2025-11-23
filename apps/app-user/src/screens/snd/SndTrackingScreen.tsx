@@ -12,6 +12,8 @@ import { useRoute, useNavigation } from '@react-navigation/native';
 import { useSndStore } from '../../store/sndStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const SndTrackingScreen: React.FC = () => {
   const route = useRoute();
@@ -90,7 +92,7 @@ export const SndTrackingScreen: React.FC = () => {
 
       <View style={styles.section}>
         <View style={styles.statusCard}>
-          <ActivityIndicator size="large" color="#0066CC" />
+          <ActivityIndicator size="large" color=colors.primary.main />
           <Text style={styles.statusText}>
             {getStatusText(selectedRequest.status)}
           </Text>
@@ -129,7 +131,7 @@ export const SndTrackingScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -145,26 +147,26 @@ const styles = StyleSheet.create({
   },
   requestNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   statusCard: {
     padding: 32,
     borderRadius: 12,
     alignItems: 'center',
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
   },
   statusText: {
     marginTop: 16,
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'center',
   },
   etaText: {
     marginTop: 8,
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
   requestTitle: {
@@ -176,7 +178,7 @@ const styles = StyleSheet.create({
   },
   requestDescription: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 22,
     marginBottom: 8,
     textAlign: 'right',
@@ -193,3 +195,6 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
+
+
+

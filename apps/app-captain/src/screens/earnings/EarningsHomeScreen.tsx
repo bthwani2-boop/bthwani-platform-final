@@ -3,6 +3,8 @@ import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-nat
 import { useTranslation } from 'react-i18next';
 import { wltService } from '../../services/wlt/wltService';
 import { Earnings } from '../../types/wlt';
+import { colors } from '../../../lib/tokens';
+
 
 export const EarningsHomeScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -28,7 +30,7 @@ export const EarningsHomeScreen: React.FC = () => {
   if (loading || !earnings) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -69,7 +71,7 @@ export const EarningsHomeScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   loadingContainer: {
     flex: 1,
@@ -84,12 +86,15 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 8,
   },
   amount: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
 });
+
+
+

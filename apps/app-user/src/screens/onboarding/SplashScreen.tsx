@@ -4,6 +4,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useAuthStore } from '../../store/authStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { tokens } from '../../lib/tokens';
+import { colors } from '../../../lib/tokens';
+
 
 export const SplashScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -75,3 +77,6 @@ const styles = StyleSheet.create({
     marginTop: tokens.spacing[8],
   },
 });
+
+
+

@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { useAmnStore } from '../../store/amnStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const AmnTripTrackingScreen: React.FC = () => {
   const route = useRoute();
@@ -24,7 +26,7 @@ export const AmnTripTrackingScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.trackingCard}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
         <Text style={styles.trackingText}>جاري تتبع الرحلة...</Text>
         {trackingInfo.estimatedArrival && (
           <Text style={styles.etaText}>
@@ -40,7 +42,7 @@ export const AmnTripTrackingScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -65,7 +67,10 @@ const styles = StyleSheet.create({
   etaText: {
     marginTop: 8,
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+

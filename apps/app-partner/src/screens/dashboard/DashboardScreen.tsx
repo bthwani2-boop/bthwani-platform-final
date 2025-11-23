@@ -13,6 +13,8 @@ import { wltService } from '../../services/wlt/wltService';
 import { dshService } from '../../services/dsh/dshService';
 import { FinanceOverview } from '../../types/wlt';
 import { Order } from '../../types/dsh';
+import { colors } from '../../../lib/tokens';
+
 
 export const DashboardScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -44,7 +46,7 @@ export const DashboardScreen: React.FC = () => {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -99,7 +101,7 @@ export const DashboardScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   loadingContainer: {
     flex: 1,
@@ -127,11 +129,11 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   statLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginTop: 4,
   },
   financeCard: {
@@ -139,7 +141,7 @@ const styles = StyleSheet.create({
   },
   financeLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginTop: 8,
   },
   financeValue: {
@@ -148,7 +150,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   actionButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     marginTop: 8,
@@ -160,3 +162,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+
+

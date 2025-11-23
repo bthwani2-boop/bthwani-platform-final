@@ -12,6 +12,8 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useAmnStore } from '../../store/amnStore';
 import { RateTripRequest } from '../../types/amn';
+import { colors } from '../../../lib/tokens';
+
 
 export const AmnTripRateScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -69,7 +71,7 @@ export const AmnTripRateScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="اكتب تعليقك..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={comment}
           onChangeText={setComment}
           multiline
@@ -101,7 +103,7 @@ export const AmnTripRateScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -137,11 +139,11 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   textArea: {
@@ -153,7 +155,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   submitButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -167,3 +169,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

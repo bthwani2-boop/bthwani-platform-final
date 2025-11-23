@@ -10,6 +10,8 @@ import { useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshTrackingScreen: React.FC = () => {
   const route = useRoute();
@@ -113,7 +115,7 @@ export const DshTrackingScreen: React.FC = () => {
 
       {trackingLoading && (
         <View style={styles.loadingIndicator}>
-          <ActivityIndicator size="small" color="#0066CC" />
+          <ActivityIndicator size="small" color=colors.primary.main />
           <Text style={styles.loadingText}>جاري التحديث...</Text>
         </View>
       )}
@@ -124,7 +126,7 @@ export const DshTrackingScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -139,7 +141,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   statusCard: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -156,7 +158,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -173,13 +175,13 @@ const styles = StyleSheet.create({
   },
   coordinatesText: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
     fontFamily: 'monospace',
   },
   etaText: {
     fontSize: 16,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
     textAlign: 'right',
   },
@@ -192,6 +194,9 @@ const styles = StyleSheet.create({
   loadingText: {
     marginLeft: 8,
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
 });
+
+
+

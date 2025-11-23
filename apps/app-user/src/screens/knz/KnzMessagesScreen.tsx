@@ -16,6 +16,8 @@ import { KnzMessageThread } from '../../types/knz';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -140,7 +142,7 @@ export const KnzMessagesScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -167,7 +169,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 12,
@@ -195,25 +197,25 @@ const styles = StyleSheet.create({
   },
   threadTime: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginLeft: 8,
   },
   threadListing: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   threadLastMessage: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   unreadBadge: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
@@ -224,3 +226,6 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
 });
+
+
+

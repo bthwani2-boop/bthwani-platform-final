@@ -12,6 +12,8 @@ import { useRoute, useNavigation } from '@react-navigation/native';
 import { useWltStore } from '../../store/wltStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const WltPaymentIntentScreen: React.FC = () => {
   const route = useRoute();
@@ -209,7 +211,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
 
       {selectedPaymentIntent.status === 'processing' && (
         <View style={styles.processingSection}>
-          <ActivityIndicator size="large" color="#0066CC" />
+          <ActivityIndicator size="large" color=colors.primary.main />
           <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
@@ -220,7 +222,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -237,14 +239,14 @@ const styles = StyleSheet.create({
   statusCard: {
     padding: 16,
     borderRadius: 8,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
     alignItems: 'center',
   },
   statusCardSuccess: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
   },
   statusCardError: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
     fontSize: 18,
@@ -258,7 +260,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -269,12 +271,12 @@ const styles = StyleSheet.create({
   },
   actionText: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 16,
     textAlign: 'right',
   },
   actionButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -289,7 +291,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   confirmButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -309,7 +311,10 @@ const styles = StyleSheet.create({
   processingText: {
     marginTop: 16,
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+

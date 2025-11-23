@@ -15,6 +15,8 @@ import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { CreateQuoteRequest } from '../../types/dsh';
 import { DshStackParamList } from '../../types';
+import { colors } from '../../../lib/tokens';
+
 
 type DshQuoteScreenProps = NativeStackScreenProps<
   DshStackParamList,
@@ -98,7 +100,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
         {slotsLoading && (
           <ActivityIndicator
             size="small"
-            color="#0066CC"
+            color=colors.primary.main
             style={styles.loader}
           />
         )}
@@ -194,7 +196,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
                 onPress={handleRequestQuote}
                 disabled={quoteLoading}>
                 {quoteLoading ? (
-                  <ActivityIndicator color="#0066CC" />
+                  <ActivityIndicator color=colors.primary.main />
                 ) : (
                   <Text style={[styles.buttonText, styles.refreshButtonText]}>
                     تحديث التسعير
@@ -217,7 +219,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -252,13 +254,13 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   slotCardSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   slotCardDisabled: {
     opacity: 0.5,
@@ -275,18 +277,18 @@ const styles = StyleSheet.create({
   },
   slotCapacity: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   slotUnavailable: {
     fontSize: 12,
-    color: '#ff4444',
+    color: colors.semantic.error,
     fontWeight: '600',
   },
   quoteSection: {
     marginBottom: 24,
     padding: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
     borderRadius: 8,
   },
   quoteRow: {
@@ -296,7 +298,7 @@ const styles = StyleSheet.create({
   },
   quoteLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   quoteValue: {
@@ -309,7 +311,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#ddd',
+    borderTopColor: colors.neutral.border,
   },
   totalLabel: {
     fontSize: 18,
@@ -319,7 +321,7 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   deliveryInfo: {
     flexDirection: 'row',
@@ -327,20 +329,20 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#ddd',
+    borderTopColor: colors.neutral.border,
   },
   deliveryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
   deliveryValue: {
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
     fontWeight: '600',
   },
   expiresText: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     marginTop: 8,
     textAlign: 'right',
   },
@@ -353,15 +355,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   quoteButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   refreshButton: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#0066CC',
+    borderColor: colors.primary.main,
   },
   checkoutButton: {
-    backgroundColor: '#00AA00',
+    backgroundColor: colors.semantic.success,
   },
   buttonText: {
     color: '#fff',
@@ -369,6 +371,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   refreshButtonText: {
-    color: '#0066CC',
+    color: colors.primary.main,
   },
 });
+
+
+

@@ -11,6 +11,8 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshPodScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -73,7 +75,7 @@ export const DshPodScreen: React.FC = () => {
           <TextInput
             style={styles.codeInput}
             placeholder="أدخل الرمز"
-            placeholderTextColor="#999"
+            placeholderTextColor=colors.neutral.muted
             value={code}
             onChangeText={setCode}
             keyboardType="number-pad"
@@ -116,7 +118,7 @@ export const DshPodScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   content: {
     flex: 1,
@@ -135,7 +137,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
     lineHeight: 24,
   },
@@ -151,7 +153,7 @@ const styles = StyleSheet.create({
   },
   codeInput: {
     borderWidth: 2,
-    borderColor: '#0066CC',
+    borderColor: colors.primary.main,
     borderRadius: 12,
     padding: 20,
     fontSize: 32,
@@ -162,11 +164,11 @@ const styles = StyleSheet.create({
   },
   hint: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'center',
   },
   verifyButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -181,22 +183,25 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   infoSection: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     padding: 16,
     borderRadius: 8,
   },
   infoTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     marginBottom: 12,
     textAlign: 'right',
   },
   infoText: {
     fontSize: 13,
-    color: '#333',
+    color: colors.neutral.text,
     marginBottom: 8,
     textAlign: 'right',
     lineHeight: 20,
   },
 });
+
+
+

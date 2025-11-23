@@ -15,6 +15,8 @@ import { KnzStackParamList } from '../../types';
 import { useKnzStore } from '../../store/knzStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 type NavigationProp = NativeStackNavigationProp<
   KnzStackParamList,
@@ -236,7 +238,7 @@ export const KnzListingDetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   imagesSection: {
     position: 'relative',
@@ -244,7 +246,7 @@ const styles = StyleSheet.create({
   mainImage: {
     width: '100%',
     height: 300,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colors.neutral.surface,
   },
   imageIndicator: {
     position: 'absolute',
@@ -282,7 +284,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'right',
   },
   favoriteButton: {
@@ -306,7 +308,7 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     lineHeight: 22,
     textAlign: 'right',
   },
@@ -317,7 +319,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
@@ -339,7 +341,7 @@ const styles = StyleSheet.create({
   },
   sellerRating: {
     fontSize: 14,
-    color: '#FFA500',
+    color: colors.semantic.warning,
     fontWeight: '600',
   },
   actions: {
@@ -353,7 +355,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   primaryButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
   },
   primaryButtonText: {
     color: '#fff',
@@ -361,9 +363,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   secondaryButton: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
   },
   secondaryButtonText: {
     color: '#000',
@@ -373,10 +375,13 @@ const styles = StyleSheet.create({
   reportButton: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#ff4444',
+    borderColor: colors.semantic.error,
   },
   reportButtonText: {
-    color: '#ff4444',
+    color: colors.semantic.error,
     fontSize: 14,
   },
 });
+
+
+

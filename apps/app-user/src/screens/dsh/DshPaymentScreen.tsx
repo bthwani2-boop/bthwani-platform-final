@@ -12,6 +12,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshPaymentScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -125,7 +127,7 @@ export const DshPaymentScreen: React.FC = () => {
             <Text style={styles.paymentMethodName}>المحفظة</Text>
             <Text style={styles.paymentMethodDesc}>الدفع من رصيد المحفظة</Text>
           </View>
-          {processing && <ActivityIndicator size="small" color="#0066CC" />}
+          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -142,7 +144,7 @@ export const DshPaymentScreen: React.FC = () => {
               الدفع نقداً عند استلام الطلب
             </Text>
           </View>
-          {processing && <ActivityIndicator size="small" color="#0066CC" />}
+          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -159,13 +161,13 @@ export const DshPaymentScreen: React.FC = () => {
               الدفع بالبطاقة الائتمانية
             </Text>
           </View>
-          {processing && <ActivityIndicator size="small" color="#0066CC" />}
+          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
         </TouchableOpacity>
       </View>
 
       {paymentStatus === 'processing' && (
         <View style={styles.processingSection}>
-          <ActivityIndicator size="large" color="#0066CC" />
+          <ActivityIndicator size="large" color=colors.primary.main />
           <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
@@ -191,7 +193,7 @@ export const DshPaymentScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -212,7 +214,7 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
@@ -228,13 +230,13 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   paymentMethodSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   paymentMethodInfo: {
     flex: 1,
@@ -248,11 +250,11 @@ const styles = StyleSheet.create({
   },
   paymentMethodDesc: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   processingSection: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
     padding: 24,
     alignItems: 'center',
     margin: 16,
@@ -261,11 +263,11 @@ const styles = StyleSheet.create({
   processingText: {
     marginTop: 12,
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
     textAlign: 'center',
   },
   successSection: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: colors.semantic.successSurface,
     padding: 24,
     alignItems: 'center',
     margin: 16,
@@ -274,11 +276,11 @@ const styles = StyleSheet.create({
   successText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#00AA00',
+    color: colors.semantic.success,
     textAlign: 'center',
   },
   errorSection: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: colors.semantic.errorSurface,
     padding: 24,
     alignItems: 'center',
     margin: 16,
@@ -287,14 +289,17 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#ff4444',
+    color: colors.semantic.error,
     marginBottom: 8,
     textAlign: 'center',
   },
   errorSubtext: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
     lineHeight: 20,
   },
 });
+
+
+

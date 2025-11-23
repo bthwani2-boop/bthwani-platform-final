@@ -10,6 +10,8 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { EmptyState } from '../../components/common/EmptyState';
+import { colors } from '../../../lib/tokens';
+
 
 interface Notification {
   id: string;
@@ -123,7 +125,7 @@ export const NotificationsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   listContainer: {
     padding: 16,
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   notificationCardUnread: {
-    backgroundColor: '#E6F2FF',
+    backgroundColor: colors.primary.surface,
   },
   notificationIcon: {
     fontSize: 32,
@@ -159,21 +161,24 @@ const styles = StyleSheet.create({
   },
   notificationMessage: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   notificationTime: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   unreadDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     alignSelf: 'flex-start',
     marginTop: 8,
   },
 });
+
+
+

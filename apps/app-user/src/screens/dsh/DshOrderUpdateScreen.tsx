@@ -14,6 +14,8 @@ import { useDshStore } from '../../store/dshStore';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ErrorView } from '../../components/common/ErrorView';
 import { UpdateOrderRequest } from '../../types/dsh';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshOrderUpdateScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -141,7 +143,7 @@ export const DshOrderUpdateScreen: React.FC = () => {
           {slotsLoading && (
             <ActivityIndicator
               size="small"
-              color="#0066CC"
+              color=colors.primary.main
               style={styles.loader}
             />
           )}
@@ -178,7 +180,7 @@ export const DshOrderUpdateScreen: React.FC = () => {
         <TextInput
           style={styles.notesInput}
           placeholder="أضف ملاحظات للطلب..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={notes}
           onChangeText={setNotes}
           multiline
@@ -209,7 +211,7 @@ export const DshOrderUpdateScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
@@ -225,7 +227,7 @@ const styles = StyleSheet.create({
   },
   orderNumber: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   loader: {
@@ -238,13 +240,13 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: colors.neutral.backgroundAlt,
   },
   slotCardSelected: {
-    borderColor: '#0066CC',
-    backgroundColor: '#E6F2FF',
+    borderColor: colors.primary.main,
+    backgroundColor: colors.primary.surface,
   },
   slotCardDisabled: {
     opacity: 0.5,
@@ -261,17 +263,17 @@ const styles = StyleSheet.create({
   },
   slotCapacity: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   slotUnavailable: {
     fontSize: 12,
-    color: '#ff4444',
+    color: colors.semantic.error,
     fontWeight: '600',
   },
   notesInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 8,
     padding: 16,
     fontSize: 14,
@@ -281,7 +283,7 @@ const styles = StyleSheet.create({
   },
   charCount: {
     fontSize: 12,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   actions: {
@@ -289,7 +291,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   updateButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
@@ -311,14 +313,17 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#ff4444',
+    color: colors.semantic.error,
     marginBottom: 8,
     textAlign: 'center',
   },
   errorSubtext: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     textAlign: 'center',
     lineHeight: 20,
   },
 });
+
+
+

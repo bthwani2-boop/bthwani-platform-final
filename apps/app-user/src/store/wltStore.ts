@@ -9,6 +9,8 @@ import {
   ConfirmPaymentIntentRequest,
 } from '../types/wlt';
 import { wltService } from '../services/wlt/wltService';
+import { colors } from '../../../lib/tokens';
+
 
 interface WltState {
   // Wallet

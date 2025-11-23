@@ -11,6 +11,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { partnerService } from '../../services/partner/partnerService';
 import { Partner } from '../../types/partner';
+import { colors } from '../../../lib/tokens';
+
 
 export const PartnersListScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -48,7 +50,7 @@ export const PartnersListScreen: React.FC = () => {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -75,7 +77,7 @@ export const PartnersListScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   loadingContainer: {
     flex: 1,
@@ -83,7 +85,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   addButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     padding: 16,
     margin: 16,
     borderRadius: 8,
@@ -100,7 +102,7 @@ const styles = StyleSheet.create({
     margin: 8,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
   },
   partnerName: {
     fontSize: 18,
@@ -109,11 +111,14 @@ const styles = StyleSheet.create({
   },
   partnerStatus: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   partnerPhone: {
     fontSize: 14,
-    color: '#999',
+    color: colors.neutral.muted,
   },
 });
+
+
+

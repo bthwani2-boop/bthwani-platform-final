@@ -11,6 +11,8 @@ import { useRoute } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { partnerService } from '../../services/partner/partnerService';
 import { Document } from '../../types/partner';
+import { colors } from '../../../lib/tokens';
+
 
 export const PartnerDocumentsScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -45,7 +47,7 @@ export const PartnerDocumentsScreen: React.FC = () => {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0066CC" />
+        <ActivityIndicator size="large" color=colors.primary.main />
       </View>
     );
   }
@@ -69,7 +71,7 @@ export const PartnerDocumentsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   loadingContainer: {
     flex: 1,
@@ -82,7 +84,7 @@ const styles = StyleSheet.create({
     margin: 8,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
   },
   documentName: {
     fontSize: 18,
@@ -91,12 +93,12 @@ const styles = StyleSheet.create({
   },
   documentType: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   documentStatus: {
     fontSize: 14,
-    color: '#0066CC',
+    color: colors.primary.main,
   },
   emptyContainer: {
     flex: 1,
@@ -106,6 +108,9 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: '#666',
+    color: colors.neutral.textSubtle,
   },
 });
+
+
+

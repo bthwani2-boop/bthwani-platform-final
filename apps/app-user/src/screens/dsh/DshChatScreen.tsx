@@ -14,6 +14,8 @@ import { useDshStore } from '../../store/dshStore';
 import { DshChatMessage } from '../../types/dsh';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { useAuthStore } from '../../store/authStore';
+import { colors } from '../../../lib/tokens';
+
 
 export const DshChatScreen: React.FC = () => {
   const route = useRoute();
@@ -97,7 +99,7 @@ export const DshChatScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="اكتب رسالة..."
-          placeholderTextColor="#999"
+          placeholderTextColor=colors.neutral.muted
           value={message}
           onChangeText={setMessage}
           multiline
@@ -120,7 +122,7 @@ export const DshChatScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   messagesList: {
     padding: 16,
@@ -132,7 +134,7 @@ const styles = StyleSheet.create({
     maxWidth: '80%',
   },
   userMessage: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     alignSelf: 'flex-end',
   },
   otherMessage: {
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
   },
   senderName: {
     fontSize: 12,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     fontWeight: '600',
   },
@@ -153,7 +155,7 @@ const styles = StyleSheet.create({
   },
   messageTime: {
     fontSize: 10,
-    color: '#999',
+    color: colors.neutral.muted,
     textAlign: 'right',
   },
   inputContainer: {
@@ -161,13 +163,13 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: '#fff',
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.neutral.surface,
     alignItems: 'flex-end',
   },
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.neutral.border,
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 10,
@@ -176,7 +178,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   sendButton: {
-    backgroundColor: '#0066CC',
+    backgroundColor: colors.primary.main,
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 20,
@@ -190,3 +192,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+

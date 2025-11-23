@@ -1,5 +1,7 @@
 import React from 'react';
 import {
+import { colors } from '../../../lib/tokens';
+
   View,
   Text,
   ScrollView,
@@ -83,14 +85,14 @@ export const SupportScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: colors.neutral.background,
   },
   section: {
     backgroundColor: '#fff',
     marginTop: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#eee',
+    borderColor: colors.neutral.surface,
   },
   sectionTitle: {
     fontSize: 18,
@@ -105,7 +107,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   contactIcon: {
     fontSize: 32,
@@ -116,7 +118,7 @@ const styles = StyleSheet.create({
   },
   contactLabel: {
     fontSize: 14,
-    color: '#666',
+    color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
@@ -128,7 +130,7 @@ const styles = StyleSheet.create({
   },
   contactArrow: {
     fontSize: 24,
-    color: '#999',
+    color: colors.neutral.muted,
   },
   faqItem: {
     flexDirection: 'row',
@@ -136,7 +138,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f5f5f5',
+    borderBottomColor: colors.neutral.background,
   },
   faqQuestion: {
     fontSize: 16,
@@ -146,7 +148,10 @@ const styles = StyleSheet.create({
   },
   faqArrow: {
     fontSize: 24,
-    color: '#999',
+    color: colors.neutral.muted,
     marginLeft: 12,
   },
 });
+
+
+

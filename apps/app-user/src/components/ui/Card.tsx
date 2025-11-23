@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, StyleSheet, ViewStyle, Pressable } from 'react-native';
 import { tokens } from '../../lib/tokens';
+import { colors } from '../../../lib/tokens';
+
 
 export interface CardProps {
   children: React.ReactNode;
@@ -96,3 +98,6 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 });
+
+
+

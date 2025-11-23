@@ -1,3 +1,5 @@
+import { colors } from '../../../lib/tokens';
+
 /**
  * WLT (Wallet & Ledger) Types for Partner
  */

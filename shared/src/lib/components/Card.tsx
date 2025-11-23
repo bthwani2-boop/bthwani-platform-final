@@ -1,47 +1,71 @@
 import React from 'react';
-import { clsx } from 'clsx';
+import { View, TouchableOpacity, ViewStyle } from 'react-native';
+import { colors, designSpacing as spacing } from '../../ui/theme';
 
 export interface CardProps {
   children: React.ReactNode;
   variant?: 'default' | 'elevated' | 'outlined' | 'filled';
   padding?: 'sm' | 'md' | 'lg';
-  className?: string;
-  onClick?: () => void;
+  style?: ViewStyle;
+  onPress?: () => void;
 }
 
 export const Card: React.FC<CardProps> = ({
   children,
   variant = 'default',
   padding = 'md',
-  className,
-  onClick,
+  style,
+  onPress,
 }) => {
-  const baseStyles = clsx(
-    'bg-background-primary border border-neutral-200 rounded-xl',
-    'transition-all duration-300'
-  );
-
-  const variants = {
-    default: 'shadow-sm hover:shadow-md',
-    elevated: 'shadow-lg hover:shadow-xl',
-    outlined: 'border-2 border-neutral-300 bg-transparent',
-    filled: 'bg-neutral-50 border-neutral-200',
+  const baseStyle: ViewStyle = {
+    backgroundColor: colors.background.primary,
+    borderColor: colors.neutral.border,
+    borderWidth: 1,
+    borderRadius: spacing.borderRadius.xl,
   };
 
-  const paddings = {
-    sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
+  const variantStyles: Record<string, ViewStyle> = {
+    default: {
+      ...spacing.shadows.sm,
+    },
+    elevated: {
+      ...spacing.shadows.lg,
+    },
+    outlined: {
+      borderWidth: 2,
+      borderColor: colors.neutral.border,
+      backgroundColor: 'transparent',
+    },
+    filled: {
+      backgroundColor: colors.neutral.surface,
+      borderColor: colors.neutral.border,
+    },
   };
 
-  const clickableStyles = onClick ? 'cursor-pointer hover:-translate-y-1' : '';
+  const paddingStyles: Record<string, ViewStyle> = {
+    sm: { padding: spacing.layoutSpacing.cardPadding },
+    md: { padding: spacing.layoutSpacing.cardPaddingLarge },
+    lg: { padding: spacing.spacing[8] },
+  };
+
+  const cardStyle: ViewStyle = {
+    ...baseStyle,
+    ...variantStyles[variant],
+    ...paddingStyles[padding],
+    ...style,
+  };
+
+  if (onPress) {
+    return (
+      <TouchableOpacity style={cardStyle} onPress={onPress} activeOpacity={0.8}>
+        {children}
+      </TouchableOpacity>
+    );
+  }
 
   return (
-    <div
-      className={clsx(baseStyles, variants[variant], paddings[padding], clickableStyles, className)}
-      onClick={onClick}
-    >
+    <View style={cardStyle}>
       {children}
-    </div>
+    </View>
   );
 };
