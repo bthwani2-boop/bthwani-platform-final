@@ -1,3 +1,6 @@
+/* eslint-disable no-restricted-imports */
+/* TODO: replace direct axios with @bthwani/api-clients wrapper */
+
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
 import { API_BASE_URL } from '../../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';

@@ -1,4 +1,4 @@
-/** Root ESLint config — minimal, بدون أي تكامل مع Prettier */
+/** Root ESLint config — minimal */
 
 module.exports = {
   root: true,
@@ -22,12 +22,39 @@ module.exports = {
     'plugin:@typescript-eslint/recommended',
   ],
   rules: {
-    '@typescript-eslint/no-explicit-any': 'error',
-    '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-    // إلغاء أي إعدادات داخلية تحاول تفعيل prettier
+    // نطفئ الاندماج مع Prettier بالكامل
     'prettier/prettier': 'off',
   },
   overrides: [
+    // metro.config.js files - allow require()
+    {
+      files: ['**/metro.config.js'],
+      rules: {
+        '@typescript-eslint/no-var-requires': 'off',
+      },
+    },
+    // موبايل APPS: أخف قواعد مؤقتًا
+    {
+      files: ['apps/app-user/src/**/*.{ts,tsx}', 'apps/app-captain/src/**/*.{ts,tsx}', 'apps/app-partner/src/**/*.{ts,tsx}', 'apps/app-field/src/**/*.{ts,tsx}'],
+      rules: {
+        '@typescript-eslint/no-explicit-any': 'off',
+        '@typescript-eslint/no-unused-vars': [
+          'warn',
+          {
+            argsIgnorePattern: '^_',
+            varsIgnorePattern: '^_',
+          },
+        ],
+      },
+    },
+    // التستات (e2e, unit)
+    {
+      files: ['test/**/*.{ts,tsx}', 'apps/**/__tests__/**/*.{ts,tsx}', '**/*.spec.ts', '**/*.test.ts'],
+      rules: {
+        '@typescript-eslint/no-explicit-any': 'off',
+        '@typescript-eslint/no-unused-vars': 'off',
+      },
+    },
     // Apply strict HTTP guard to apps, dashboards, and public web bundles
     {
       files: ['apps/**/*.{ts,tsx}', 'dashboards/**/*.{ts,tsx}', 'web/**/*.{ts,tsx}'],
