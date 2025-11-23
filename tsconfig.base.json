@@ -1,0 +1,29 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "sourceMap": true,
+    "declaration": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "target": "ES2021",
+    "module": "commonjs",
+    "skipLibCheck": true,
+    "baseUrl": "./",
+    "paths": {
+      "@core/*": ["src/core/*"],
+      "@shared/*": ["src/shared/*"],
+      "@modules/*": ["src/modules/*"],
+      "@services/*": ["services/*"],
+      "@bthwani/api-types": ["libs/shared/api-types/src/index.ts"],
+      "@bthwani/api-types/*": ["libs/shared/api-types/src/*"],
+      "@bthwani/api-clients": ["libs/shared/api-clients/src/index.ts"],
+      "@bthwani/api-clients/*": ["libs/shared/api-clients/src/*"],
+      "@bthwani/http-core": ["libs/shared/http-core/src/index.ts"],
+      "@bthwani/http-core/*": ["libs/shared/http-core/src/*"],
+      "pnpm add -D @nx/react/shared/ui": ["libs/shared/ui/src"],
+      "pnpm add -D @nx/react/shared/ui/*": ["libs/shared/ui/src/*"],
+      "@bthwani/ui": ["shared/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

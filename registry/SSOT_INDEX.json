@@ -1,7 +1,33 @@
 ﻿{
-    "version":  "0.0.4-final",
-    "updated_at":  "2025-11-19T02:00:36.674Z",
+    "version":  "0.0.5-final",
+    "updated_at":  "2025-11-20T05:00:00.000Z",
     "services":  [
+                     {
+                         "code":  "MASTER-OAS",
+                         "name":  "Master OpenAPI Bridge",
+                         "status":  "ACTIVE",
+                         "owner":  "Platform Governance",
+                         "notes":  [
+                                       "Single source of truth for every HTTP contract."
+                                   ],
+                         "artifacts":  {
+                                           "openapi":  "oas/Master_OpenAPI.yaml",
+                                           "decision":  "decisions/DEC-OAS-BRIDGE-2025-11-20.md"
+                                       },
+                         "primary_services": [
+                                           "DSH",
+                                           "AMN",
+                                           "KNZ",
+                                           "ESF",
+                                           "SND",
+                                           "MRF",
+                                           "KWD",
+                                           "WLT",
+                                           "FIN",
+                                           "HR",
+                                           "ARB"
+                                       ]
+                     },
                      {
                          "code":  "DSH",
                          "name":  "Delivery \u0026 Shopping",
@@ -154,7 +180,7 @@
                                        }
                      },
                      {
-                         "code":  "KWD",
+                                            "code":  "KWD",
                          "name":  "Jobs Platform",
                          "status":  "READY",
                          "owner":  "Platform Guild",
@@ -324,6 +350,11 @@
                    ],
     "version_matrix":  {
                            "services":  [
+                                            {
+                                                "code":  "MASTER-OAS",
+                                                "version":  "2.0.0",
+                                                "state":  "ACTIVE"
+                                            },
                                             {
                                                 "code":  "DSH",
                                                 "version":  "2.2",

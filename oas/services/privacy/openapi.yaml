@@ -1,0 +1,423 @@
+openapi: 3.0.3
+info:
+  title: BThwani — Privacy API
+  description: Privacy and data protection management API
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+  version: '1.0.0'
+servers:
+  - url: https://api-dev.bthwani.com
+    description: Dev
+  - url: https://api-stage.bthwani.com
+    description: Stage
+  - url: https://api.bthwani.com
+    description: Prod
+tags:
+  - name: APP-USER
+    description: User privacy endpoints
+paths:
+  /api/privacy/consent:
+    get:
+      operationId: privacy_consent_get
+      summary: Get privacy consent status
+      description: |
+        Get user's privacy consent and data processing preferences.
+
+        Service Scope: PRIVACY
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:privacy-consent
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Privacy consent status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivacyConsent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: privacy_consent_update
+      summary: Update privacy consent
+      description: |
+        Update user's privacy consent and data processing preferences.
+
+        Service Scope: PRIVACY
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:privacy-consent
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePrivacyConsentRequest'
+      responses:
+        '200':
+          description: Consent updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivacyConsent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/privacy/sessions:
+    get:
+      operationId: privacy_sessions_list
+      summary: List active sessions
+      description: |
+        List all active user sessions across devices.
+
+        Service Scope: PRIVACY
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:privacy-sessions
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of active sessions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserSession'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/privacy/sessions/{session_id}/revoke:
+    post:
+      operationId: privacy_session_revoke
+      summary: Revoke session
+      description: |
+        Revoke a specific user session.
+
+        Service Scope: PRIVACY
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:privacy-sessions
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Session ID to revoke
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Session revoked successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Session revoked successfully"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/privacy/settings:
+    get:
+      operationId: privacy_get
+      summary: Get privacy settings
+      description: |
+        Get user's privacy and data protection settings.
+
+        Service Scope: PRIVACY
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:privacy-settings
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Privacy settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivacySettings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: privacy_update
+      summary: Update privacy settings
+      description: |
+        Update user's privacy and data protection settings.
+
+        Service Scope: PRIVACY
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:privacy-settings
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePrivacySettingsRequest'
+      responses:
+        '200':
+          description: Settings updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivacySettings'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    PrivacyConsent:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        data_processing_consent:
+          type: boolean
+          default: false
+        marketing_consent:
+          type: boolean
+          default: false
+        third_party_sharing:
+          type: boolean
+          default: false
+        data_retention_consent:
+          type: boolean
+          default: true
+        consent_version:
+          type: string
+          example: "1.0"
+        consented_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    UpdatePrivacyConsentRequest:
+      type: object
+      properties:
+        data_processing_consent:
+          type: boolean
+        marketing_consent:
+          type: boolean
+        third_party_sharing:
+          type: boolean
+        data_retention_consent:
+          type: boolean
+
+    UserSession:
+      type: object
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        device_info:
+          type: object
+          properties:
+            user_agent:
+              type: string
+            ip_address:
+              type: string
+            device_type:
+              type: string
+              enum: ["mobile", "desktop", "tablet"]
+            browser:
+              type: string
+        location:
+          type: object
+          properties:
+            country:
+              type: string
+            city:
+              type: string
+        created_at:
+          type: string
+          format: date-time
+        last_activity:
+          type: string
+          format: date-time
+        is_current_session:
+          type: boolean
+
+    PrivacySettings:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        data_export_enabled:
+          type: boolean
+          default: true
+        account_deletion_requested:
+          type: boolean
+          default: false
+        data_minimization_enabled:
+          type: boolean
+          default: true
+        tracking_disabled:
+          type: boolean
+          default: false
+        data_retention_period_days:
+          type: integer
+          minimum: 30
+          maximum: 2555
+          default: 2555
+        updated_at:
+          type: string
+          format: date-time
+
+    UpdatePrivacySettingsRequest:
+      type: object
+      properties:
+        data_export_enabled:
+          type: boolean
+        data_minimization_enabled:
+          type: boolean
+        tracking_disabled:
+          type: boolean
+        data_retention_period_days:
+          type: integer
+          minimum: 30
+          maximum: 2555
+
+  responses:
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+      description: Unique key to prevent duplicate requests
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+      description: Pagination cursor
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 20
+        minimum: 1
+        maximum: 200
+      description: Number of items per page
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

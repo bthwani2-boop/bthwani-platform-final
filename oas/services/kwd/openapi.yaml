@@ -67,6 +67,12 @@ paths:
         **Auth:** Optional. Anonymous for web; JWT for personalized results in app.
         
         **Filters:** keyword, region, city, skills, experience_years, entity_type, status.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: web:kwd/search, app-user:kwd/search
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       security:
         - {}
         - bearerAuth: []
@@ -180,6 +186,12 @@ paths:
         Get full details of a job listing.
         
         **Auth:** Optional. Published listings are publicly readable.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: web:kwd/listing, app-user:kwd/listing
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
       security:
         - {}
         - bearerAuth: []
@@ -214,6 +226,12 @@ paths:
         **Auth:** User JWT (owner) or Admin JWT.
         
         **Note:** Some fields may be locked after approval per policy.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:kwd/listing-update
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
       security:
         - bearerAuth: []
       parameters:
@@ -259,6 +277,12 @@ paths:
         **Auth:** User JWT (owner) or Admin JWT.
         
         **Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:kwd/listing-delete
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
       security:
         - bearerAuth: []
       parameters:
@@ -295,6 +319,12 @@ paths:
         **Idempotency:** Idempotency-Key header required.
         
         **Initial Status:** Typically pending_review (subject to moderation workflow).
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:kwd/listing-create
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
       security:
         - bearerAuth: []
       parameters:
@@ -343,6 +373,12 @@ paths:
         **Idempotency:** Idempotency-Key header required.
         
         **Severity:** Aggregated across multiple reports.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:kwd/listing-report
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
       security:
         - bearerAuth: []
       parameters:
@@ -396,6 +432,12 @@ paths:
         **Auth:** Admin JWT.
         
         **Pagination:** Cursor-based.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:kwd/review-queue
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT
       security:
         - bearerAuth: []
       parameters:
@@ -458,6 +500,12 @@ paths:
         **Idempotency:** Idempotency-Key header required.
         
         **Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:kwd/decision
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -513,6 +561,12 @@ paths:
         Get skills catalog with synonyms for autocomplete and filters.
         
         **Auth:** Admin JWT.
+
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:kwd/catalog/skills
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       responses:
@@ -540,6 +594,12 @@ paths:
         **Auth:** Admin JWT + Step-Up.
         
         **Audit:** Immutable audit log; may trigger search index rebuild.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:kwd/catalog/skills
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -580,6 +640,12 @@ paths:
         Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).
         
         **Auth:** Admin JWT.
+
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:kwd/ranking
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       responses:
@@ -607,6 +673,12 @@ paths:
         **Auth:** Admin JWT + Step-Up.
         
         **Audit:** Immutable audit log.
+
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: dash-admin:kwd/ranking
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -649,6 +721,12 @@ paths:
         **Auth:** Support JWT.
         
         **Pagination:** Cursor-based.
+
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:kwd/reports
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
       security:
         - bearerAuth: []
       parameters:
@@ -707,6 +785,12 @@ paths:
         Get full listing details including all reports and prior actions.
         
         **Auth:** Support JWT.
+
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:kwd/listing-detail
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -747,6 +831,12 @@ paths:
         **Idempotency:** Idempotency-Key header required.
         
         **Audit:** Immutable audit log; reason required.
+        
+        Service Scope: KWD
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:kwd/actions
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
       security:
         - bearerAuth: []
       parameters:
@@ -780,6 +870,223 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/kawader/applications:
+    get:
+      operationId: kwd_application_list
+      summary: List job applications
+      description: |
+        List job applications for the authenticated user.
+
+        Service Scope: KWD
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:kwd/applications-list
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, under_review, accepted, rejected]
+          description: Filter by application status
+      responses:
+        '200':
+          description: List of job applications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/JobApplication'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: kwd_application_create
+      summary: Create job application
+      description: |
+        Create a new job application.
+
+        Service Scope: KWD
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:kwd/create-application
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJobApplicationRequest'
+      responses:
+        '201':
+          description: Job application created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/kawader/applications/{application_id}:
+    get:
+      operationId: kwd_application_status
+      summary: Get job application status
+      description: |
+        Get detailed status of a job application.
+
+        Service Scope: KWD
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:kwd/application-status
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: application_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Application ID
+      responses:
+        '200':
+          description: Job application details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/kawader/favorites:
+    get:
+      operationId: kwd_favorites_list
+      summary: List favorite jobs
+      description: |
+        List user's favorite jobs.
+
+        Service Scope: KWD
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:kwd/favorites-list
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of favorite jobs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/JobPosting'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/kawader/{id}/favorite:
+    post:
+      operationId: kwd_favorite_toggle
+      summary: Toggle job favorite
+      description: |
+        Add or remove a job from favorites.
+
+        Service Scope: KWD
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-user:kwd/toggle-favorite
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Job ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                favorite:
+                  type: boolean
+                  description: Whether to add (true) or remove (false) from favorites
+              required:
+                - favorite
+      responses:
+        '200':
+          description: Favorite status updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id:
+                    type: string
+                    format: uuid
+                  is_favorite:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':

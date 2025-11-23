@@ -1,6 +1,8 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { tokens } from '../../lib/tokens';
+import { Button } from '../ui/Button';
 
 interface ErrorViewProps {
   message: string;
@@ -14,9 +16,13 @@ export const ErrorView: React.FC<ErrorViewProps> = ({ message, onRetry }) => {
     <View style={styles.container}>
       <Text style={styles.errorText}>{message || t('common.error')}</Text>
       {onRetry && (
-        <TouchableOpacity style={styles.retryButton} onPress={onRetry}>
-          <Text style={styles.retryText}>{t('common.retry')}</Text>
-        </TouchableOpacity>
+        <Button
+          variant="primary"
+          onPress={onRetry}
+          style={styles.retryButton}
+        >
+          {t('common.retry')}
+        </Button>
       )}
     </View>
   );
@@ -27,23 +33,15 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    padding: tokens.spacing[6],
   },
   errorText: {
-    fontSize: 16,
-    color: '#ff4444',
-    marginBottom: 16,
+    fontSize: tokens.typography.fontSizes.base,
+    color: tokens.colors.semantic.error,
+    marginBottom: tokens.spacing[4],
     textAlign: 'center',
   },
   retryButton: {
-    backgroundColor: '#0066CC',
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 8,
-  },
-  retryText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+    marginTop: tokens.spacing[4],
   },
 });

@@ -1,6 +1,14 @@
 {
   "extends": "@tsconfig/react-native/tsconfig.json",
   "compilerOptions": {
+    "paths": {
+      "@bthwani/api-clients": ["../../libs/shared/api-clients/src/index.ts"],
+      "@bthwani/api-clients/*": ["../../libs/shared/api-clients/src/*"],
+      "@bthwani/http-core": ["../../libs/shared/http-core/src/index.ts"],
+      "@bthwani/http-core/*": ["../../libs/shared/http-core/src/*"],
+      "@bthwani/api-types": ["../../libs/shared/api-types/src/index.ts"],
+      "@bthwani/api-types/*": ["../../libs/shared/api-types/src/*"]
+    },
     "target": "ES2020",
     "module": "commonjs",
     "lib": ["ES2020"],

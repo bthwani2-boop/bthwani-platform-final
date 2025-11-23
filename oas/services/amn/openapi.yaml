@@ -18,7 +18,14 @@ paths:
     post:
       operationId: amn_quote_create
       summary: Create price quote and estimated arrival time
-      description: Create a price quote for a trip between pickup and dropoff locations
+      description: |
+        Create a price quote for a trip between pickup and dropoff locations.
+        
+        Service Scope: AMN
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:amn/quote, web-app:amn/quote
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Passenger
       security:
@@ -51,7 +58,14 @@ paths:
     post:
       operationId: amn_trip_create
       summary: Create new trip from accepted quote
-      description: Create a new trip based on an accepted quote
+      description: |
+        Create a new trip based on an accepted quote.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:amn/trip-create, web-app:amn/trip-create
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Passenger
       security:
@@ -84,7 +98,14 @@ paths:
     get:
       operationId: amn_trips_list
       summary: List passenger trips
-      description: List trips for the authenticated passenger with cursor-based pagination
+      description: |
+        List trips for the authenticated passenger with cursor-based pagination.
+        
+        Service Scope: AMN
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:amn/trips, web-app:amn/trips
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Passenger
       security:
@@ -104,17 +125,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{id}:
+  /api/amn/trips/{trip_id}:
     get:
       operationId: amn_trip_get
       summary: Get trip details
-      description: Get current status and details of a specific trip
+      description: |
+        Get current status and details of a specific trip.
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:amn/trip-details, web-app:amn/trip-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Passenger
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -135,17 +163,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{id}/cancel:
+  /api/amn/trips/{trip_id}/cancel:
     post:
       operationId: amn_trip_cancel
       summary: Cancel trip (passenger)
-      description: Cancel a pending or in-progress trip
+      description: |
+        Cancel a pending or in-progress trip.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:amn/trip-details, web-app:amn/trip-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Passenger
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -180,17 +215,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{id}/rating:
+  /api/amn/trips/{trip_id}/rating:
     post:
       operationId: amn_trip_rate
       summary: Rate completed trip
-      description: Submit rating and feedback for a completed trip
+      description: |
+        Submit rating and feedback for a completed trip.
+        
+        Service Scope: AMN
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:amn/trip-rating, web-app:amn/trip-rating
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Passenger
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -222,17 +264,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{id}/sos:
+  /api/amn/trips/{trip_id}/sos:
     post:
       operationId: amn_trip_sos
       summary: Create SOS event (passenger)
-      description: Trigger an SOS event for an in-progress trip
+      description: |
+        Trigger an SOS event for an in-progress trip.
+        
+        Service Scope: AMN+SND
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:amn/trip-sos, web-app:amn/trip-sos
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - Passenger
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -262,17 +311,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{id}/offers:
+  /api/amn/trips/{trip_id}/offers:
     post:
       operationId: amn_trip_offer_create
       summary: Create counter offer (passenger)
-      description: Create a counter offer for trip pricing
+      description: |
+        Create a counter offer for trip pricing.
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Passenger
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -304,17 +360,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/trips/{id}/offers/{offer_id}/accept:
+  /api/amn/trips/{trip_id}/offers/{offer_id}/accept:
     post:
       operationId: amn_trip_offer_accept
       summary: Accept captain's offer (passenger)
-      description: Accept a counter offer from captain
+      description: |
+        Accept a counter offer from captain.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Passenger
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -345,7 +408,14 @@ paths:
     get:
       operationId: amn_places_autocomplete
       summary: Autocomplete places
-      description: Get place suggestions for pickup/dropoff locations. Currently returns empty results - integration with external maps service (Google Maps, Mapbox, etc.) pending.
+      description: |
+        Get place suggestions for pickup/dropoff locations.
+        
+        Service Scope: AMN
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:amn/places, web-app:amn/places
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       tags:
         - Passenger
       security:
@@ -379,17 +449,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{id}:
+  /api/amn/driver/trips/{trip_id}:
     get:
       operationId: amn_trip_get_assigned
       summary: Get assigned trip details (captain)
-      description: Get details of assigned trip for captain
+      description: |
+        Get details of assigned trip for captain.
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -410,17 +487,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{id}/accept:
+  /api/amn/driver/trips/{trip_id}/accept:
     post:
       operationId: amn_trip_accept
       summary: Accept assigned trip (captain)
-      description: Accept an assigned trip
+      description: |
+        Accept an assigned trip.
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-accept
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -454,17 +538,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{id}/status:
+  /api/amn/driver/trips/{trip_id}/status:
     post:
       operationId: amn_trip_update_status
       summary: Update trip status (captain)
-      description: Update trip status (arrived, onboard, in_trip, completed)
+      description: |
+        Update trip status (arrived, onboard, in_trip, completed).
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-status
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -496,17 +587,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{id}/payment-confirm:
+  /api/amn/driver/trips/{trip_id}/payment-confirm:
     post:
       operationId: amn_trip_confirm_payment
       summary: Confirm payment (captain)
-      description: Confirm payment receipt (cash) or verify wallet payment
+      description: |
+        Confirm payment receipt (cash) or verify wallet payment.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-captain:amn/payment-confirm
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -538,17 +636,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{id}/sos:
+  /api/amn/driver/trips/{trip_id}/sos:
     post:
       operationId: amn_trip_sos_driver
       summary: Create SOS event (captain)
-      description: Trigger an SOS event for an in-progress trip (captain)
+      description: |
+        Trigger an SOS event for an in-progress trip (captain).
+        
+        Service Scope: AMN+SND
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-captain:amn/trip-sos
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -578,17 +683,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/driver/trips/{id}/offers/{offer_id}/respond:
+  /api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond:
     post:
       operationId: amn_trip_offer_respond
       summary: Respond to passenger offer (captain)
-      description: Accept, reject, or counter passenger's offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
+      description: |
+        Accept, reject, or counter passenger's offer.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-offers
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -627,7 +739,14 @@ paths:
     get:
       operationId: amn_captain_offers_list
       summary: List pending offers (captain)
-      description: List pending trip offers for the authenticated captain
+      description: |
+        List pending trip offers for the authenticated captain.
+        
+        Service Scope: AMN
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-captain:amn/offers
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Captain
       security:
@@ -656,7 +775,14 @@ paths:
     post:
       operationId: amn_captain_offer_accept
       summary: Accept offer (captain)
-      description: Accept, reject, or counter a trip offer. When action is 'counter', a new counter offer is created and the original offer status is set to 'countered'. Returns the new counter offer (OfferResponse) or updated trip (TripResponse) depending on the action.
+      description: |
+        Accept, reject, or counter a trip offer.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-captain:amn/offers
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
@@ -694,7 +820,14 @@ paths:
     get:
       operationId: amn_captain_trips_list
       summary: List captain trips
-      description: List trips for the authenticated captain with cursor-based pagination
+      description: |
+        List trips for the authenticated captain with cursor-based pagination.
+        
+        Service Scope: AMN
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-captain:amn/trips
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Captain
       security:
@@ -727,17 +860,24 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  /api/amn/captain/trips/{id}/status:
+  /api/amn/captain/trips/{trip_id}/status:
     post:
       operationId: amn_captain_trip_update_status
       summary: Update trip status (captain)
-      description: Update trip status (arrived, onboard, in_trip, completed)
+      description: |
+        Update trip status (arrived, onboard, in_trip, completed).
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-status
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
         - bearerAuth: []
       parameters:
-        - name: id
+        - name: trip_id
           in: path
           required: true
           schema:
@@ -769,11 +909,257 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+  /api/amn/captain/trips/{trip_id}:
+    get:
+      operationId: amn_captain_trip_get
+      summary: Get trip details (captain)
+      description: |
+        Get current status and details of a specific trip for captain.
+
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trip_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
+      responses:
+        '200':
+          description: Trip details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/trips/{trip_id}/accept:
+    post:
+      operationId: amn_trip_accept
+      summary: Accept assigned trip (captain)
+      description: |
+        Accept an assigned trip.
+
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-accept
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trip_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TripAcceptRequest'
+      responses:
+        '200':
+          description: Trip accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/trips/{trip_id}/payment-confirm:
+    post:
+      operationId: amn_trip_confirm_payment
+      summary: Confirm payment (captain)
+      description: |
+        Confirm payment receipt (cash) or verify wallet payment.
+
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-captain:amn/payment-confirm
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trip_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentConfirmRequest'
+      responses:
+        '200':
+          description: Payment confirmed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/trips/{trip_id}/sos:
+    post:
+      operationId: amn_trip_sos_driver
+      summary: Create SOS event (captain)
+      description: |
+        Trigger an SOS event for an in-progress trip (captain).
+
+        Service Scope: AMN+SND
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-captain:amn/trip-sos
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trip_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SOSRequest'
+      responses:
+        '201':
+          description: SOS event created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SOSEvent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond:
+    post:
+      operationId: amn_trip_offer_respond
+      summary: Respond to passenger offer (captain)
+      description: |
+        Accept, reject, or counter passenger's offer.
+
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-captain:amn/trip-offers
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - Captain
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: trip_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Trip ID
+        - name: offer_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Offer ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferResponseRequest'
+      responses:
+        '200':
+          description: Offer response recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
   /api/amn/negotiations:
     post:
       operationId: amn_negotiation_start
       summary: Start fare negotiation (passenger)
-      description: "Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range"
+      description: |
+        Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:amn/negotiation, web-app:amn/negotiation
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Passenger
       security:
@@ -808,7 +1194,14 @@ paths:
     get:
       operationId: amn_negotiation_get
       summary: Get negotiation session
-      description: Get negotiation session details
+      description: |
+        Get negotiation session details.
+        
+        Service Scope: AMN
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:amn/negotiation, app-captain:amn/negotiation
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Passenger
         - Captain
@@ -840,7 +1233,14 @@ paths:
     post:
       operationId: amn_negotiation_propose_next
       summary: Propose next round (passenger)
-      description: Propose a new fare for the next negotiation round
+      description: |
+        Propose a new fare for the next negotiation round.
+        
+        Service Scope: AMN
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:amn/negotiation, web-app:amn/negotiation
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Passenger
       security:
@@ -879,7 +1279,14 @@ paths:
     post:
       operationId: amn_captain_negotiation_respond
       summary: Respond to negotiation (captain)
-      description: Accept or reject a negotiation proposal
+      description: |
+        Accept or reject a negotiation proposal.
+        
+        Service Scope: AMN+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-captain:amn/negotiation
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - Captain
       security:
@@ -921,7 +1328,14 @@ paths:
     get:
       operationId: amn_captain_negotiations_list
       summary: List negotiations (captain)
-      description: List negotiation sessions for the authenticated captain
+      description: |
+        List negotiation sessions for the authenticated captain.
+        
+        Service Scope: AMN
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-captain:amn/negotiations
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - Captain
       security:

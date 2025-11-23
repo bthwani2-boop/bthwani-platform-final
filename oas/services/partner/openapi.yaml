@@ -1442,6 +1442,353 @@ paths:
                       $ref: '#/components/schemas/Branch'
         default:
           $ref: '#/components/responses/Problem'
+
+  /api/partner/kyc/user:
+    get:
+      operationId: partner_kyc_status
+      summary: Get KYC status
+      description: |
+        Get Know Your Customer verification status for partner.
+
+        Service Scope: PARTNER
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-partner:kyc-status
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Authentication
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: KYC status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KYCStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: partner_kyc_update
+      summary: Update KYC information
+      description: |
+        Update Know Your Customer information.
+
+        Service Scope: PARTNER
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-partner:kyc-update
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Authentication
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateKYCRequest'
+      responses:
+        '200':
+          description: KYC updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KYCStatus'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/partner/drivers:
+    get:
+      operationId: partner_drivers_list
+      summary: List partner drivers
+      description: |
+        List all drivers associated with the partner.
+
+        Service Scope: PARTNER
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:drivers-list
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Store
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive, suspended]
+          description: Filter by driver status
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of drivers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Driver'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/partner/finance/balance:
+    get:
+      operationId: partner_finance_balance
+      summary: Get partner balance
+      description: |
+        Get current financial balance for the partner.
+
+        Service Scope: PARTNER
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:finance-balance
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Finance
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Partner balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBalance'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/partner/finance/reports:
+    get:
+      operationId: partner_finance_reports
+      summary: Get finance reports
+      description: |
+        Get financial reports for the partner.
+
+        Service Scope: PARTNER
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:finance-reports
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Finance
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [daily, weekly, monthly, yearly]
+            default: monthly
+          description: Report period
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [revenue, expenses, profit, settlements]
+            default: revenue
+          description: Report type
+      responses:
+        '200':
+          description: Finance reports
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reports:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinanceReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/partner/finance/payments:
+    post:
+      operationId: partner_finance_payment
+      summary: Process partner payment
+      description: |
+        Process a payment for the partner.
+
+        Service Scope: PARTNER
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-partner:finance-payment
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Finance
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessPaymentRequest'
+      responses:
+        '201':
+          description: Payment processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/partner/operations/alerts:
+    get:
+      operationId: partner_ops_alerts
+      summary: Get operations alerts
+      description: |
+        Get operational alerts for the partner.
+
+        Service Scope: PARTNER
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:ops-alerts
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Store
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, acknowledged, resolved]
+            default: active
+          description: Filter by alert status
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Operations alerts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OperationsAlert'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: partner_ops_create_alert
+      summary: Create operations alert
+      description: |
+        Create a new operational alert.
+
+        Service Scope: PARTNER
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:ops-create-alert
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Store
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAlertRequest'
+      responses:
+        '201':
+          description: Alert created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationsAlert'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/partner/operations/alerts/{alert_id}/ack:
+    post:
+      operationId: partner_ops_acknowledge
+      summary: Acknowledge alert
+      description: |
+        Acknowledge an operational alert.
+
+        Service Scope: PARTNER
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:ops-acknowledge
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - Store
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: alert_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Alert ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Alert acknowledged successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationsAlert'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   securitySchemes:
     bearerAuth:

@@ -1,4 +1,4 @@
-surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
+﻿surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
 APP-PARTNER,PARTNER_CHAT,send_message,dls_partner_chat_send,POST,/api/dls/partner/orders/{order_id}/chat/messages,partner,TRUE,إرسال واستعراض الرسائل
 APP-PARTNER,PARTNER_CHAT_HISTORY,list_messages,dls_partner_chat_list,GET,/api/dls/partner/orders/{order_id}/chat/messages,partner,TRUE,استعراض رسائل الشريك مع العملاء
 APP-PARTNER,PARTNER_CHAT_READ_ACK,ack_read,dls_partner_chat_read_ack,POST,/api/dls/partner/orders/{order_id}/chat/read-ack,partner,TRUE,تأشير الرسائل كمقروءة
@@ -47,6 +47,117 @@ APP-USER,APP_USER_DSH_PICKUP_CLOSE,dls_pickup_close,dls_pickup_close,POST,/api/d
 APP-USER,APP_USER_DSH_QUOTES,dls_quotes_create,dls_quotes_create,POST,/api/dls/quotes,user,TRUE,احتساب التكلفة الأولية
 APP-USER,APP_USER_DSH_REORDER,dls_orders_reorder,dls_orders_reorder,POST,/api/dls/orders/{order_id}/reorder,user,TRUE,إنشاء طلب جديد من سابق
 APP-USER,APP_USER_DSH_SLOTS,dls_slots_list,dls_slots_list,GET,/api/dls/slots,user,TRUE,قائمة الفترات المتاحة
+APP-USER,APP_USER_DSH_HOME,dsh_home_load,dsh_home_load,GET,/api/dls/home,user,TRUE,تحميل الشاشة الرئيسية للمستخدم
+APP-USER,APP_USER_DSH_HOME,dsh_home_banners_list,dsh_home_banners_list,GET,/api/dls/home/banners,user,TRUE,الحصول على البنرات المعروضة في الصفحة الرئيسية
+APP-USER,APP_USER_DSH_HOME,dsh_zone_change,dsh_zone_change,POST,/api/dls/zone/select,user,TRUE,تغيير المنطقة الحالية للمستخدم
+APP-USER,APP_USER_DSH_HOME,dsh_stores_list,dsh_stores_list,GET,/api/dls/stores,user,TRUE,استعراض المتاجر المتاحة
+APP-USER,APP_USER_DSH_HOME,dsh_store_items_list,dsh_store_items_list,GET,/api/dls/stores/{store_id}/items,user,TRUE,استعراض عناصر المتجر المحدد
+APP-USER,APP_USER_DSH_CART,dsh_cart_init,dsh_cart_init,POST,/api/dls/cart/init,user,TRUE,إنشاء سلة جديدة وربطها بالمستخدم
+APP-USER,APP_USER_DSH_CART,dsh_cart_item_add,dsh_cart_item_add,POST,/api/dls/cart/{cart_id}/items,user,TRUE,إضافة عنصر للسلة الجارية
+APP-USER,APP_USER_DSH_CART,dsh_cart_item_update,dsh_cart_item_update,PATCH,/api/dls/cart/{cart_id}/items/{item_id},user,TRUE,تحديث الكميّة داخل السلة
+APP-USER,APP_USER_DSH_CART,dsh_cart_price,dsh_cart_price,GET,/api/dls/cart/{cart_id}/pricing,user,TRUE,حساب الأسعار والرسوم في السلة
+APP-USER,APP_USER_DSH_CART,dsh_cart_coupon_apply,dsh_cart_coupon_apply,POST,/api/dls/cart/{cart_id}/coupon/apply,user,TRUE,تطبيق قسيمة خصم على السلة
+APP-USER,APP_USER_DSH_CHECKOUT,dsh_checkout_payment_method_select,dsh_checkout_payment_method_select,POST,/api/dls/checkout/payment-method,user,TRUE,اختيار طريقة الدفع قبل إنهاء الطلب
+APP-USER,APP_USER_DSH_ORDERS,dsh_order_chat_open,dsh_order_chat_open,GET,/api/dls/orders/{order_id}/chat,user,TRUE,فتح دردشة الطلب لعرض الرسائل
+APP-USER,APP_USER_DSH_ORDERS,dsh_order_dispute_open,dsh_order_dispute_open,POST,/api/dls/orders/{order_id}/disputes,user,TRUE,رفع شكوى/مشكلة على الطلب
+APP-PARTNER,APP_PARTNER_DSH_STORE,dls_partner_store_get,dls_partner_store_get,GET,/api/dls/partner/store,partner,TRUE,تحميل بيانات المتجر الخاص بالشريك
+APP-PARTNER,APP_PARTNER_DSH_STORE,dls_partner_store_update,dls_partner_store_update,PATCH,/api/dls/partner/store,partner,TRUE,تحديث بيانات المتجر وإعداداته
+APP-PARTNER,APP_PARTNER_DSH_STORE,dls_partner_store_toggle_open,dls_partner_store_toggle_open,POST,/api/dls/partner/store/toggle-open,partner,TRUE,تحويل المتجر إلى وضع التشغيل/الإغلاق
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_list,dls_partner_menu_items_list,GET,/api/dls/partner/menu/items,partner,TRUE,استعراض عناصر القائمة
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_create,dls_partner_menu_items_create,POST,/api/dls/partner/menu/items,partner,TRUE,إضافة عنصر جديد إلى القائمة
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_update,dls_partner_menu_items_update,PATCH,/api/dls/partner/menu/items,partner,TRUE,تعديل بيانات عنصر القائمة
+APP-PARTNER,APP_PARTNER_DSH_MENU,dls_partner_menu_items_toggle_availability,dls_partner_menu_items_toggle_availability,POST,/api/dls/partner/menu/items/{itemId}/toggle-availability,partner,TRUE,تفعيل/إيقاف عنصر القائمة
+APP-PARTNER,APP_PARTNER_DSH_FINANCE,dls_partner_finance_summary,dls_partner_finance_summary,GET,/api/dls/partner/finance/summary,partner,TRUE,عرض ملخص الحسابات المالية
+APP-PARTNER,APP_PARTNER_DSH_ORDERS_PREPARE,dls_partner_orders_preparing,dls_partner_orders_preparing,POST,/api/dls/partner/orders/{order_id}/preparing,partner,TRUE,وضع الطلب في حالة التحضير
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_prospect_create,dls_field_store_prospect_create,POST,/api/dls/field/stores/prospects,field,TRUE,إضافة محل مرشح للتفعيل
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_visit_log,dls_field_store_visit_log,POST,/api/dls/field/stores/{storeId}/visits,field,TRUE,تسجيل زيارة الميدان للمتجر
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_geo_pin,dls_field_store_geo_pin,POST,/api/dls/field/stores/{storeId}/geo,field,TRUE,تحديد الموقع الجغرافي للمتجر
+APP-FIELD,APP_FIELD_DSH_STORE_PROSPECT,dls_field_store_activation_request,dls_field_store_activation_request,POST,/api/dls/field/stores/{storeId}/activation-request,field,TRUE,طلب تفعيل المتجر بعد الزيارة
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_list,dsh_thwani_request_list,GET,/api/dls/thwani/requests,user,TRUE,جلب طلبات ثواني الخاصة بالمستخدم
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_create,dsh_thwani_request_create,POST,/api/dls/thwani/requests,user,TRUE,إنشاء طلب ثواني جديد
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_get,dsh_thwani_request_get,GET,/api/dls/thwani/requests/{request_id},user,TRUE,عرض تفاصيل طلب ثواني
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_close,dsh_thwani_request_close,POST,/api/dls/thwani/requests/{request_id}/close,user,TRUE,إغلاق الطلب مع تحديث الحالة
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_messages_list,dsh_thwani_request_messages_list,GET,/api/dls/thwani/requests/{request_id}/messages,user,TRUE,قراءة رسائل طلب ثواني
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_message_create,dsh_thwani_request_message_create,POST,/api/dls/thwani/requests/{request_id}/messages,user,TRUE,إرسال رسالة داخل طلب ثواني
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_requests_list,dsh_thwani_captain_requests_list,GET,/api/dls/thwani/captain/requests,captain,TRUE,عرض طلبات الكابتن لثواني
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_get,dsh_thwani_captain_request_get,GET,/api/dls/thwani/captain/requests/{request_id},captain,TRUE,تفاصيل طلب الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_accept,dsh_thwani_captain_request_accept,POST,/api/dls/thwani/captain/requests/{request_id},captain,TRUE,القبول اليدوي لطلب الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_accept_path,dsh_thwani_captain_request_accept_path,POST,/api/dls/thwani/captain/requests/{request_id}/accept,captain,TRUE,قبول الطلب عبر المسار البديل
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_status_update,dsh_thwani_captain_request_status_update,POST,/api/dls/thwani/captain/requests/{request_id}/status,captain,TRUE,تحديث حالة طلب الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_close_code_generate,dsh_thwani_captain_request_close_code_generate,POST,/api/dls/thwani/captain/requests/{request_id}/close-code,captain,TRUE,توليد رمز إقفال للطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_messages_list,dsh_thwani_captain_request_messages_list,GET,/api/dls/thwani/captain/requests/{request_id}/messages,captain,TRUE,دردشة الطلب للكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_THWANI,dsh_thwani_captain_request_message_create,dsh_thwani_captain_request_message_create,POST,/api/dls/thwani/captain/requests/{request_id}/messages,captain,TRUE,إرسال رسالة من الكابتن
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_list,dsh_shein_request_list,GET,/api/dls/shein/requests,user,TRUE,قائمة طلبات الشحن الخاصّة بالمستخدم
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_create,dsh_shein_request_create,POST,/api/dls/shein/requests,user,TRUE,إطلاق طلب شحن جديد
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_get,dsh_shein_request_get,GET,/api/dls/shein/requests/{request_id},user,TRUE,تفاصيل طلب الشحن
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_confirm,dsh_shein_request_confirm,PATCH,/api/dls/shein/requests/{request_id}/confirm,user,TRUE,تأكيد الطلب بعد مراجعة الشروط 
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_cancel,dsh_shein_request_cancel,PATCH,/api/dls/shein/requests/{request_id}/cancel,user,TRUE,إلغاء طلب الشحن
+APP-PARTNER,APP_PARTNER_DSH_PROFILE,dsh_partner_profile_get,dsh_partner_profile_get,GET,/dls/partner/profile,partner,TRUE,عرض بيانات الشريك الشخصية
+APP-PARTNER,APP_PARTNER_DSH_ORDERS,dsh_partner_order_accept,dsh_partner_order_accept,POST,/dls/partner/orders/{order_id},partner,TRUE,قبول الطلب من قبل الشريك
+APP-PARTNER,APP_PARTNER_DSH_ORDERS,dsh_partner_order_prepare,dsh_partner_order_prepare,POST,/dls/partner/orders/{order_id}/prepare,partner,TRUE,وضع الطلب في التحضير
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_categories_featured_list,dsh_categories_featured_list,GET,/api/dls/categories/featured,user,TRUE,عرض الفئات المميزة في المتاجر 
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_profile_get,dsh_customer_profile_get,GET,/dls/customers/me,user,TRUE,تحميل بيانات ملف المستخدم
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_profile_update,dsh_customer_profile_update,PATCH,/dls/customers/me,user,TRUE,تحديث بيانات المستخدم (الاسم/الهاتف)
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_addresses_list,dsh_customer_addresses_list,GET,/dls/customers/addresses,user,TRUE,قائمة العناوين المحفوظة
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_preferences_get,dsh_customer_preferences_get,GET,/dls/customers/preferences,user,TRUE,إعدادات التفضيلات الخاصة بالمستخدم
+APP-CAPTAIN,APP_CAPTAIN_DSH_PROFILE,dsh_captain_profile_get,dsh_captain_profile_get,GET,/dls/captains/me,captain,TRUE,عرض ملف الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDERS,dsh_captain_orders_list,dsh_captain_orders_list,GET,/dls/captains/orders,captain,TRUE,قائمة طلبات الكابتن النشطة
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_get,dsh_captain_order_get,GET,/dls/captains/orders/{order_id},captain,TRUE,تفاصيل الطلب للكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_accept,dsh_captain_order_accept,PATCH,/dls/captains/orders/{order_id},captain,TRUE,الرد على الطلب (قبول/رفض)
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_pickup,dsh_captain_order_pickup,PATCH,/dls/captains/orders/{order_id}/pickup,captain,TRUE,الإشارة إلى التقاط الطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_deliver,dsh_captain_order_deliver,PATCH,/dls/captains/orders/{order_id}/deliver,captain,TRUE,الإقرار بتسليم الطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_change_wallet,dsh_captain_order_change_wallet,PATCH,/dls/captains/orders/{order_id}/change-wallet,captain,TRUE,تغيير المحفظة المستخدمة للطلب
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_accept_alt,dsh_captain_order_accept_alt,PATCH,/dls/captains/orders/{order_id}/accept,captain,TRUE,قبول الطلب عبر مسار بديل
+APP-USER,APP_USER_DSH_THWANI,dsh_thwani_request_status_update,dsh_thwani_request_status_update,POST,/api/dls/thwani/requests/{request_id}/status,user,TRUE,تحديث الحالة بعد التغيير
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_requests_list,snd_provider_requests_list,GET,/api/snd/provider/requests,partner,TRUE,قائمة الطلبات للمزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_get,snd_provider_request_get,GET,/api/snd/provider/requests/{request_id},partner,TRUE,تفاصيل طلب المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_accept,snd_provider_request_accept,POST,/api/snd/provider/requests/{request_id}/accept,partner,TRUE,قبول الطلب من المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_status_update,snd_provider_request_status_update,PATCH,/api/snd/provider/requests/{request_id}/status,partner,TRUE,تحديث الحالة للمزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_messages_list,snd_provider_messages_list,GET,/api/snd/provider/requests/{request_id}/messages,partner,TRUE,دردشة طلب المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_message_create,snd_provider_message_create,POST,/api/snd/provider/requests/{request_id}/messages,partner,TRUE,إرسال رسالة من المزود
+APP-PARTNER,APP_PARTNER_SND_PROVIDER,snd_provider_request_complete,snd_provider_request_complete,POST,/api/snd/provider/requests/{request_id}/complete,partner,TRUE,إغلاق الطلب بعد التنفيذ
+APP-DASHBI,DASH_BI_ALERTS,bi_alerts_list,bi_alerts_list,GET,/api/bi/alerts,dash-bi,TRUE,لوحة BI: قائمة التنبيهات
+APP-DASHBI,DASH_BI_ALERTS,bi_alerts_create,bi_alerts_create,POST,/api/bi/alerts,dash-bi,TRUE,لوحة BI: إنشاء تنبيه
+APP-DASHBI,DASH_BI_ALERTS,bi_alerts_update,bi_alerts_update,PATCH,/api/bi/alerts/{id},dash-bi,TRUE,لوحة BI: تحديث تنبيه
+APP-DASHBI,DASH_BI_DASHBOARD,bi_dashboards_list,bi_dashboards_list,GET,/api/bi/dashboards,dash-bi,TRUE,لوحة BI: قائمة لوحات التحكم
+APP-DASHBI,DASH_BI_DASHBOARD,bi_dashboards_get,bi_dashboards_get,GET,/api/bi/dashboards/{id},dash-bi,TRUE,لوحة BI: تفاصيل لوحة
+APP-DASHBI,DASH_BI_EXPORTS,bi_exports_create,bi_exports_create,POST,/api/bi/exports,dash-bi,TRUE,لوحة BI: طلب تصدير
+APP-DASHBI,DASH_BI_EXPORTS,bi_exports_get,bi_exports_get,GET,/api/bi/exports/{job_id},dash-bi,TRUE,لوحة BI: حالة التصدير
+APP-DASHBI,DASH_BI_QUERIES,bi_queries_list,bi_queries_list,GET,/api/bi/queries,dash-bi,TRUE,لوحة BI: قائمة الاستعلامات
+APP-DASHBI,DASH_BI_QUERIES,bi_query_run,bi_query_run,POST,/api/bi/queries/run,dash-bi,TRUE,لوحة BI: تشغيل استعلام
+APP-DASHBI,DASH_BI_REPORTS,bi_reports_list,bi_reports_list,GET,/api/bi/reports,dash-bi,TRUE,لوحة BI: قائمة التقارير
+APP-DASHBI,DASH_BI_REPORTS,bi_reports_create,bi_reports_create,POST,/api/bi/reports,dash-bi,TRUE,لوحة BI: إنشاء تقرير
+APP-DASHCRM,DASH_CRM_CUSTOMERS,crm_customers_search,crm_customers_search,GET,/api/crm/customers,dash-crm,TRUE,لوحة CRM: بحث العملاء
+APP-DASHCRM,DASH_CRM_CUSTOMERS,crm_customer_get,crm_customer_get,GET,/api/crm/customers/{customer_id},dash-crm,TRUE,لوحة CRM: تفاصيل العميل
+APP-DASHCRM,DASH_CRM_CUSTOMERS,crm_customer_unmask_request,crm_customer_unmask_request,POST,/api/crm/customers/{customer_id}/unmask-request,dash-crm,TRUE,لوحة CRM: الطلب على فك التشفير
+APP-DASHCRM,DASH_CRM_EXPORTS,crm_export_masked,crm_export_masked,POST,/api/crm/exports/masked,dash-crm,TRUE,لوحة CRM: تصدير البيانات
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_confirm,dsh_shein_request_confirm,PATCH,/api/dls/shein/requests/{request_id}/confirm,user,TRUE,تأكيد طلب شحن Shein
+APP-USER,APP_USER_DSH_SHEIN,dsh_shein_request_cancel,dsh_shein_request_cancel,PATCH,/api/dls/shein/requests/{request_id}/cancel,user,TRUE,إلغاء طلب Shein
+APP-PARTNER,APP_PARTNER_DSH_PROFILE,dsh_partner_profile_get,dsh_partner_profile_get,GET,/dls/partner/profile,partner,TRUE,عرض ملف الشريك
+APP-PARTNER,APP_PARTNER_DSH_ORDERS,dsh_partner_order_accept,dsh_partner_order_accept,POST,/dls/partner/orders/{order_id},partner,TRUE,قبول طلب الشريك
+APP-PARTNER,APP_PARTNER_DSH_ORDERS,dsh_partner_order_prepare,dsh_partner_order_prepare,POST,/dls/partner/orders/{order_id}/prepare,partner,TRUE,تحضير الطلب
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_categories_featured_list,dsh_categories_featured_list,GET,/api/dls/categories/featured,user,TRUE,فئات عرض خاصة
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_profile_get,dsh_customer_profile_get,GET,/dls/customers/me,user,TRUE,تحميل بياناتي
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_profile_update,dsh_customer_profile_update,PATCH,/dls/customers/me,user,TRUE,تحديث الملف
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_addresses_list,dsh_customer_addresses_list,GET,/dls/customers/addresses,user,TRUE,قائمة العناوين
+APP-USER,APP_USER_DSH_CUSTOMER,dsh_customer_preferences_get,dsh_customer_preferences_get,GET,/dls/customers/preferences,user,TRUE,تفضيلات المستخدم
+APP-CAPTAIN,APP_CAPTAIN_DSH_PROFILE,dsh_captain_profile_get,dsh_captain_profile_get,GET,/dls/captains/me,captain,TRUE,ملف الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDERS,dsh_captain_orders_list,dsh_captain_orders_list,GET,/dls/captains/orders,captain,TRUE,طلبات الكابتن
+APP-CAPTAIN,APP_CAPTAIN_DSH_ORDER,dsh_captain_order_get,dsh_captain_order_get,GET,/dls/captains/orders/{order_id},captain,TRUE,تفاصيل الطلب
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_update_status_via_path,arb_bookings_update_status_via_path,POST,/api/arb/bookings/{booking_id}/status,user,TRUE,تحديث حالة الحجز عبر المسار القديم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_confirm,arb_bookings_confirm,POST,/api/arb/bookings/{booking_id}/confirm,user,TRUE,تأكيد الحجز من المستخدم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_reject,arb_bookings_reject,POST,/api/arb/bookings/{booking_id}/reject,user,TRUE,رفض الحجز مع سبب
+APP-USER,APP_USER_ARB_CHAT,arb_chat_escalate,arb_chat_escalate,POST,/api/arb/bookings/{booking_id}/chat/escalate,user,TRUE,تصعيد المحادثة للدعم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_list,arb_amendments_list,GET,/api/arb/bookings/{booking_id}/amendments,user,TRUE,قائمة الطلبات المعدلة للزبون
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_create,arb_amendments_create,POST,/api/arb/bookings/{booking_id}/amendments,user,TRUE,طلب تعديل جديد
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_accept,arb_amendments_accept,POST,/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept,user,TRUE,قبول التعديل من المستخدم
+APP-USER,APP_USER_ARB_BOOKINGS,arb_amendments_reject,arb_amendments_reject,POST,/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject,user,TRUE,رفض التعديل مع سبب
+APP-PARTNER,APP_PARTNER_ARB_BOOKINGS,arb_partner_bookings_get,arb_partner_bookings_get,GET,/api/arb/partner/bookings/{booking_id},partner,TRUE,عرض تفاصيل الحجز للشريك
+APP-PARTNER,APP_PARTNER_ARB_BOOKINGS,arb_partner_bookings_confirm,arb_partner_bookings_confirm,POST,/api/arb/partner/bookings/{booking_id}/confirm,partner,TRUE,تأكيد حجز الشريك
+APP-PARTNER,APP_PARTNER_ARB_BOOKINGS,arb_partner_bookings_reject,arb_partner_bookings_reject,POST,/api/arb/partner/bookings/{booking_id}/reject,partner,TRUE,رفض حجز الشريك مع سبب
+APP-CAPTAIN,APP_CAPTAIN_DLS_STATUS,dls_captain_status_toggle,dls_captain_status_toggle,POST,/api/dls/captain/status,captain,TRUE,تغيير الحالة الفعالة للكابتن
+APP-CAPTAIN,APP_CAPTAIN_DLS_FC,dls_captain_cod_balance,dls_captain_cod_balance,GET,/api/dls/captain/cod-balance,captain,TRUE,عرض رصيد مبلغ الدفع مقابل الاستلام
+APP-USER,APP_USER_DSH_SEARCH,dsh_search_items,dsh_search_items,GET,/api/dls/search,user,TRUE,البحث عن منتجات المتاجر المتاحة
 DASH-FLEET,DASH_FLEET_DSH_DELIVERIES,list_live_orders,ops_dls_orders_list,GET,/api/ops/dls/orders,ops_dispatch,TRUE,يعتمد على قراءة قائمة الطلبات للمتابعة اللحظية
 DASH-OPS,DASH_OPS_DSH_AUDIT_LOGS,list_audit_logs,ops_dls_audit_logs_list,GET,/api/ops/dls/audit/logs,ops_audit,TRUE,تحليل السجل مع البحث والفلترة
 DASH-OPS,DASH_OPS_DSH_DISPATCH_ASSIGN,assign_captain,ops_dls_dispatch_assign,POST,/api/ops/dls/orders/{order_id}/dispatch/assign,ops_dispatch,TRUE,تعيين الكابتن أو الفريق المناسب
@@ -144,7 +255,6 @@ APP-CAPTAIN,CAPTAIN_SND_REQUEST_CLOSE_CODE,generate_close_code,snd_request_gener
 APP-CAPTAIN,CAPTAIN_SND_REQUEST_STATUS_UPDATE_CAPTAIN,update_status,snd_request_status_update_captain,POST,/api/snd/captain/requests/{request_id}/status,captain,TRUE,تحديث حالة طلب الخدمة للكابتن
 APP-CAPTAIN,CAPTAIN_SND_CHAT_LIST,list_messages,snd_messages_list_captain,GET,/api/snd/captain/requests/{request_id}/messages,captain,TRUE,استعراض رسائل الدردشة للكابتن
 APP-CAPTAIN,CAPTAIN_SND_CHAT_SEND_CAPTAIN,send_message,snd_message_create_captain,POST,/api/snd/captain/requests/{request_id}/messages,captain,TRUE,إرسال رسالة في الدردشة للكابتن
-
 APP-USER,APP_USER_AMN_QUOTE,create_quote,amn_quote_create,POST,/api/amn/quotes,user,TRUE,إنشاء عرض سعر للرحلة
 APP-USER,APP_USER_AMN_TRIPS,list_trips,amn_trips_list,GET,/api/amn/trips,user,TRUE,قائمة الرحلات للمسافر
 APP-USER,APP_USER_AMN_TRIP_CREATE,create_trip,amn_trip_create,POST,/api/amn/trips,user,TRUE,إنشاء رحلة جديدة من عرض مقبول
@@ -183,85 +293,6 @@ APP-PARTNER,PARTNER_SUBSCRIPTIONS_PLANS,list_plans,partner_subscriptions_plans,G
 APP-PARTNER,PARTNER_SUBSCRIPTIONS_CHECKOUT,checkout,partner_subscriptions_checkout,POST,/partner/subscriptions/checkout,partner,TRUE,الدفع للاشتراك
 APP-PARTNER,PARTNER_STORE_TOGGLE,toggle_store,partner_store_toggle,POST,/partner/store/toggle,partner,TRUE,تفعيل/تعطيل المتجر
 APP-PARTNER,PARTNER_BRANCHES,list_branches,partner_branches_list,GET,/partner/branches,partner,TRUE,قائمة الفروع
-
-APP-USER,APP_USER_AMN_QUOTE,create_quote,amn_quote_create,POST,/api/amn/quotes,user,TRUE,إنشاء عرض سعر للرحلة
-APP-USER,APP_USER_AMN_TRIPS,list_trips,amn_trips_list,GET,/api/amn/trips,user,TRUE,قائمة الرحلات للمسافر
-APP-USER,APP_USER_AMN_TRIP_CREATE,create_trip,amn_trip_create,POST,/api/amn/trips,user,TRUE,إنشاء رحلة جديدة من عرض مقبول
-APP-USER,APP_USER_AMN_TRIP_DETAILS,get_trip,amn_trip_get,GET,/api/amn/trips/{trip_id},user,TRUE,عرض تفاصيل الرحلة
-APP-USER,APP_USER_AMN_TRIP_CANCEL,cancel_trip,amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,user,TRUE,إلغاء الرحلة
-APP-USER,APP_USER_AMN_TRIP_RATE,rate_trip,amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,user,TRUE,تقييم الرحلة المكتملة
-APP-USER,APP_USER_AMN_SOS,trigger_sos,amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,user,TRUE,إرسال إشارة استغاثة
-APP-USER,APP_USER_AMN_TRIP_OFFER_CREATE,create_offer,amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,user,TRUE,إنشاء عرض مضاد للأسعار
-APP-USER,APP_USER_AMN_TRIP_OFFER_ACCEPT,accept_offer,amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,user,TRUE,قبول عرض رحلة
-APP-USER,APP_USER_AMN_PLACES,autocomplete_places,amn_places_autocomplete,GET,/api/amn/places/suggestions,user,TRUE,الاقتراح التلقائي للأماكن
-APP-USER,APP_USER_AMN_NEGOTIATION,start_negotiation,amn_negotiation_start,POST,/api/amn/negotiations,user,TRUE,بدء عملية التفاوض على الأسعار
-APP-PARTNER,PARTNER_AUTH_LOGIN,login,partner_auth_login,POST,/partner/auth/login,partner,TRUE,تسجيل دخول الشريك
-APP-PARTNER,PARTNER_AUTH_REFRESH,refresh_token,partner_auth_refresh,POST,/partner/auth/refresh,partner,TRUE,تحديث رمز الدخول
-APP-PARTNER,PARTNER_PROFILE,get_profile,partner_profile_get,GET,/partner/profile,partner,TRUE,عرض ملف الشريك
-APP-PARTNER,PARTNER_ORDERS_LIST,list_orders,partner_orders_list,GET,/partner/orders,partner,TRUE,قائمة الطلبات للشريك
-APP-PARTNER,PARTNER_ORDER_DETAILS,get_order,partner_orders_get,GET,/partner/orders/{order_id},partner,TRUE,عرض تفاصيل الطلب للشريك
-APP-PARTNER,PARTNER_ORDER_ACCEPT,accept_order,partner_orders_accept,POST,/partner/orders/{order_id}/accept,partner,TRUE,قبول طلب
-APP-PARTNER,PARTNER_ORDER_REJECT,reject_order,partner_orders_reject,POST,/partner/orders/{order_id}/reject,partner,TRUE,رفض طلب
-APP-PARTNER,PARTNER_ORDER_READY,mark_ready,partner_orders_ready,POST,/partner/orders/{order_id}/ready,partner,TRUE,تحديد الطلب كجاهز
-APP-PARTNER,PARTNER_ORDER_HANDOFF,handoff_order,partner_orders_handoff,POST,/partner/orders/{order_id}/handoff,partner,TRUE,تسليم الطلب
-APP-PARTNER,PARTNER_CHAT_MESSAGES,list_messages,partner_chat_messages_list,GET,/partner/orders/{order_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة
-APP-PARTNER,PARTNER_CHAT_SEND,send_message,partner_chat_messages_create,POST,/partner/orders/{order_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة
-APP-PARTNER,PARTNER_ARB_BOOKINGS,list_bookings,partner_bookings_list,GET,/partner/bookings,partner,TRUE,قائمة الحجوزات للشريك
-APP-PARTNER,PARTNER_ARB_BOOKING_DETAILS,get_booking,partner_bookings_get,GET,/partner/bookings/{booking_id},partner,TRUE,عرض تفاصيل الحجز للشريك
-APP-PARTNER,PARTNER_ARB_BOOKING_CONFIRM,confirm_booking,partner_bookings_confirm,POST,/partner/bookings/{booking_id}/confirm,partner,TRUE,تأكيد الحجز
-APP-PARTNER,PARTNER_ARB_BOOKING_REJECT,reject_booking,partner_bookings_reject,POST,/partner/bookings/{booking_id}/reject,partner,TRUE,رفض الحجز
-APP-PARTNER,PARTNER_ARB_CHAT_MESSAGES,list_messages,partner_booking_chat_messages_list,GET,/partner/bookings/{booking_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة للحجز
-APP-PARTNER,PARTNER_ARB_CHAT_SEND,send_message,partner_booking_chat_messages_create,POST,/partner/bookings/{booking_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة للحجز
-APP-PARTNER,PARTNER_WALLET_LEDGER,get_ledger,partner_wallet_ledger,GET,/partner/wallet/ledger,partner,TRUE,عرض سجل المحفظة
-APP-PARTNER,PARTNER_WALLET_SETTLEMENTS,list_settlements,partner_wallet_settlements,GET,/partner/wallet/settlements,partner,TRUE,قائمة التسويات
-APP-PARTNER,PARTNER_WALLET_SETTLEMENT_DETAILS,get_settlement,partner_wallet_settlement_get,GET,/partner/wallet/settlements/{settlement_id},partner,TRUE,عرض تفاصيل التسوية
-APP-PARTNER,PARTNER_WALLET_EXPORTS,export_data,partner_wallet_exports,POST,/partner/wallet/exports,partner,TRUE,تصدير بيانات المحفظة
-APP-PARTNER,PARTNER_WALLET_FINANCE_OVERVIEW,get_overview,partner_wallet_finance_overview,GET,/partner/wallet/finance/overview,partner,TRUE,نظرة عامة على المالية
-APP-PARTNER,PARTNER_SUBSCRIPTIONS_STATUS,get_status,partner_subscriptions_status,GET,/partner/subscriptions/status,partner,TRUE,حالة الاشتراكات
-APP-PARTNER,PARTNER_SUBSCRIPTIONS_PLANS,list_plans,partner_subscriptions_plans,GET,/partner/subscriptions/plans,partner,TRUE,قائمة خطط الاشتراك
-APP-PARTNER,PARTNER_SUBSCRIPTIONS_CHECKOUT,checkout,partner_subscriptions_checkout,POST,/partner/subscriptions/checkout,partner,TRUE,الدفع للاشتراك
-APP-PARTNER,PARTNER_STORE_TOGGLE,toggle_store,partner_store_toggle,POST,/partner/store/toggle,partner,TRUE,تفعيل/تعطيل المتجر
-APP-PARTNER,PARTNER_BRANCHES,list_branches,partner_branches_list,GET,/partner/branches,partner,TRUE,قائمة الفروع
-
-APP-USER,APP_USER_AMN_QUOTE,create_quote,amn_quote_create,POST,/api/amn/quotes,user,TRUE,إنشاء عرض سعر للرحلة
-APP-USER,APP_USER_AMN_TRIPS,list_trips,amn_trips_list,GET,/api/amn/trips,user,TRUE,قائمة الرحلات للمسافر
-APP-USER,APP_USER_AMN_TRIP_CREATE,create_trip,amn_trip_create,POST,/api/amn/trips,user,TRUE,إنشاء رحلة جديدة من عرض مقبول
-APP-USER,APP_USER_AMN_TRIP_DETAILS,get_trip,amn_trip_get,GET,/api/amn/trips/{trip_id},user,TRUE,عرض تفاصيل الرحلة
-APP-USER,APP_USER_AMN_TRIP_CANCEL,cancel_trip,amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,user,TRUE,إلغاء الرحلة
-APP-USER,APP_USER_AMN_TRIP_RATE,rate_trip,amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,user,TRUE,تقييم الرحلة المكتملة
-APP-USER,APP_USER_AMN_SOS,trigger_sos,amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,user,TRUE,إرسال إشارة استغاثة
-APP-USER,APP_USER_AMN_TRIP_OFFER_CREATE,create_offer,amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,user,TRUE,إنشاء عرض مضاد للأسعار
-APP-USER,APP_USER_AMN_TRIP_OFFER_ACCEPT,accept_offer,amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,user,TRUE,قبول عرض رحلة
-APP-USER,APP_USER_AMN_PLACES,autocomplete_places,amn_places_autocomplete,GET,/api/amn/places/suggestions,user,TRUE,الاقتراح التلقائي للأماكن
-APP-USER,APP_USER_AMN_NEGOTIATION,start_negotiation,amn_negotiation_start,POST,/api/amn/negotiations,user,TRUE,بدء عملية التفاوض على الأسعار
-APP-PARTNER,PARTNER_AUTH_LOGIN,login,partner_auth_login,POST,/partner/auth/login,partner,TRUE,تسجيل دخول الشريك
-APP-PARTNER,PARTNER_AUTH_REFRESH,refresh_token,partner_auth_refresh,POST,/partner/auth/refresh,partner,TRUE,تحديث رمز الدخول
-APP-PARTNER,PARTNER_PROFILE,get_profile,partner_profile_get,GET,/partner/profile,partner,TRUE,عرض ملف الشريك
-APP-PARTNER,PARTNER_ORDERS_LIST,list_orders,partner_orders_list,GET,/partner/orders,partner,TRUE,قائمة الطلبات للشريك
-APP-PARTNER,PARTNER_ORDER_DETAILS,get_order,partner_orders_get,GET,/partner/orders/{order_id},partner,TRUE,عرض تفاصيل الطلب للشريك
-APP-PARTNER,PARTNER_ORDER_ACCEPT,accept_order,partner_orders_accept,POST,/partner/orders/{order_id}/accept,partner,TRUE,قبول طلب
-APP-PARTNER,PARTNER_ORDER_REJECT,reject_order,partner_orders_reject,POST,/partner/orders/{order_id}/reject,partner,TRUE,رفض طلب
-APP-PARTNER,PARTNER_ORDER_READY,mark_ready,partner_orders_ready,POST,/partner/orders/{order_id}/ready,partner,TRUE,تحديد الطلب كجاهز
-APP-PARTNER,PARTNER_ORDER_HANDOFF,handoff_order,partner_orders_handoff,POST,/partner/orders/{order_id}/handoff,partner,TRUE,تسليم الطلب
-APP-PARTNER,PARTNER_CHAT_MESSAGES,list_messages,partner_chat_messages_list,GET,/partner/orders/{order_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة
-APP-PARTNER,PARTNER_CHAT_SEND,send_message,partner_chat_messages_create,POST,/partner/orders/{order_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة
-APP-PARTNER,PARTNER_ARB_BOOKINGS,list_bookings,partner_bookings_list,GET,/partner/bookings,partner,TRUE,قائمة الحجوزات للشريك
-APP-PARTNER,PARTNER_ARB_BOOKING_DETAILS,get_booking,partner_bookings_get,GET,/partner/bookings/{booking_id},partner,TRUE,عرض تفاصيل الحجز للشريك
-APP-PARTNER,PARTNER_ARB_BOOKING_CONFIRM,confirm_booking,partner_bookings_confirm,POST,/partner/bookings/{booking_id}/confirm,partner,TRUE,تأكيد الحجز
-APP-PARTNER,PARTNER_ARB_BOOKING_REJECT,reject_booking,partner_bookings_reject,POST,/partner/bookings/{booking_id}/reject,partner,TRUE,رفض الحجز
-APP-PARTNER,PARTNER_ARB_CHAT_MESSAGES,list_messages,partner_booking_chat_messages_list,GET,/partner/bookings/{booking_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة للحجز
-APP-PARTNER,PARTNER_ARB_CHAT_SEND,send_message,partner_booking_chat_messages_create,POST,/partner/bookings/{booking_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة للحجز
-APP-PARTNER,PARTNER_WALLET_LEDGER,get_ledger,partner_wallet_ledger,GET,/partner/wallet/ledger,partner,TRUE,عرض سجل المحفظة
-APP-PARTNER,PARTNER_WALLET_SETTLEMENTS,list_settlements,partner_wallet_settlements,GET,/partner/wallet/settlements,partner,TRUE,قائمة التسويات
-APP-PARTNER,PARTNER_WALLET_SETTLEMENT_DETAILS,get_settlement,partner_wallet_settlement_get,GET,/partner/wallet/settlements/{settlement_id},partner,TRUE,عرض تفاصيل التسوية
-APP-PARTNER,PARTNER_WALLET_EXPORTS,export_data,partner_wallet_exports,POST,/partner/wallet/exports,partner,TRUE,تصدير بيانات المحفظة
-APP-PARTNER,PARTNER_WALLET_FINANCE_OVERVIEW,get_overview,partner_wallet_finance_overview,GET,/partner/wallet/finance/overview,partner,TRUE,نظرة عامة على المالية
-APP-PARTNER,PARTNER_SUBSCRIPTIONS_STATUS,get_status,partner_subscriptions_status,GET,/partner/subscriptions/status,partner,TRUE,حالة الاشتراكات
-APP-PARTNER,PARTNER_SUBSCRIPTIONS_PLANS,list_plans,partner_subscriptions_plans,GET,/partner/subscriptions/plans,partner,TRUE,قائمة خطط الاشتراك
-APP-PARTNER,PARTNER_SUBSCRIPTIONS_CHECKOUT,checkout,partner_subscriptions_checkout,POST,/partner/subscriptions/checkout,partner,TRUE,الدفع للاشتراك
-APP-PARTNER,PARTNER_STORE_TOGGLE,toggle_store,partner_store_toggle,POST,/partner/store/toggle,partner,TRUE,تفعيل/تعطيل المتجر
-APP-PARTNER,PARTNER_BRANCHES,list_branches,partner_branches_list,GET,/partner/branches,partner,TRUE,قائمة الفروع
-
 APP-USER,APP_USER_KNZ_HOME,get_home_feed,knz_get_home_feed,GET,/knz/home-feed,user,TRUE,الصفحة الرئيسية للسوق
 APP-USER,APP_USER_KNZ_SEARCH,search_listings,knz_search_listings,GET,/knz/search,user,TRUE,البحث في القوائم
 APP-USER,APP_USER_KNZ_CATEGORIES,get_categories,knz_get_categories,GET,/knz/categories,user,TRUE,قائمة الفئات
@@ -284,27 +315,125 @@ APP-USER,APP_USER_KWD_CREATE,create_listing,kwd_listing_create,POST,/api/kawader
 APP-USER,APP_USER_KWD_EDIT,update_listing,kwd_listing_update,PATCH,/api/kawader/{id},user,TRUE,تحديث إعلان وظيفة
 APP-USER,APP_USER_KWD_DELETE,delete_listing,kwd_listing_delete,DELETE,/api/kawader/{id},user,TRUE,حذف إعلان وظيفة
 APP-USER,APP_USER_KWD_REPORT,report_listing,kwd_listing_report,POST,/api/kawader/{id}/report,user,TRUE,الإبلاغ عن إعلان وظيفة
-
-APP-USER,APP_USER_KNZ_HOME,get_home_feed,knz_get_home_feed,GET,/knz/home-feed,user,TRUE,الصفحة الرئيسية للسوق
-APP-USER,APP_USER_KNZ_SEARCH,search_listings,knz_search_listings,GET,/knz/search,user,TRUE,البحث في القوائم
-APP-USER,APP_USER_KNZ_CATEGORIES,get_categories,knz_get_categories,GET,/knz/categories,user,TRUE,قائمة الفئات
-APP-USER,APP_USER_KNZ_LISTING_DETAILS,get_listing,knz_get_listing,GET,/knz/listings/{listing_id},user,TRUE,تفاصيل القائمة
-APP-USER,APP_USER_KNZ_FAVORITES,toggle_favorite,knz_toggle_favorite,POST,/knz/listings/{listing_id},user,TRUE,إضافة/إزالة من المفضلة
-APP-USER,APP_USER_KNZ_FAVORITES,get_favorites,knz_get_favorites,GET,/knz/listings/favorites,user,TRUE,قائمة المفضلة
-APP-USER,APP_USER_KNZ_ORDERS,list_orders,knz_list_orders,GET,/knz/orders,user,TRUE,قائمة الطلبات
-APP-USER,APP_USER_KNZ_CREATE_ORDER,create_order,knz_create_order,POST,/knz/orders,user,TRUE,إنشاء طلب جديد
-APP-USER,APP_USER_KNZ_ORDER_DETAILS,get_order,knz_get_order,GET,/knz/orders/{id},user,TRUE,تفاصيل الطلب
-APP-USER,APP_USER_KNZ_ORDER_FUND,fund_escrow,knz_fund_escrow,POST,/knz/orders/{id},user,TRUE,تمويل العربون
-APP-USER,APP_USER_KNZ_ORDER_DISPATCH,dispatch_dls,knz_dispatch_dls,POST,/knz/orders/{id}/dispatch-dls,user,TRUE,إرسال الطلب للتوصيل
-APP-USER,APP_USER_KNZ_ORDER_CANCEL,cancel_order,knz_cancel_order,POST,/knz/orders/{id}/cancel,user,TRUE,إلغاء الطلب
-APP-USER,APP_USER_KNZ_CHAT_THREAD,list_messages,knz_list_chat_messages,GET,/knz/listings/{listing_id}/chat/messages,user,TRUE,استعراض رسائل الدردشة
-APP-USER,APP_USER_KNZ_CHAT_THREAD,send_message,knz_send_chat_message,POST,/knz/listings/{listing_id}/chat/messages,user,TRUE,إرسال رسالة في الدردشة
-APP-USER,APP_USER_KNZ_CHAT_THREAD,mark_read,knz_mark_messages_read,PUT,/knz/listings/{listing_id}/chat/messages/read,user,TRUE,تأشير الرسائل كمقروءة
-APP-USER,APP_USER_KNZ_REPORT_ABUSE,create_report,knz_create_abuse_report,POST,/knz/reports,user,TRUE,الإبلاغ عن إساءة استخدام
-APP-USER,APP_USER_KWD_SEARCH,search_listings,kwd_listings_search,GET,/api/kawader/search,user,TRUE,البحث في الوظائف
-APP-USER,APP_USER_KWD_DETAILS,get_listing,kwd_listing_get,GET,/api/kawader/{id},user,TRUE,تفاصيل الوظيفة
-APP-USER,APP_USER_KWD_CREATE,create_listing,kwd_listing_create,POST,/api/kawader,user,TRUE,إنشاء إعلان وظيفة
-APP-USER,APP_USER_KWD_EDIT,update_listing,kwd_listing_update,PATCH,/api/kawader/{id},user,TRUE,تحديث إعلان وظيفة
-APP-USER,APP_USER_KWD_DELETE,delete_listing,kwd_listing_delete,DELETE,/api/kawader/{id},user,TRUE,حذف إعلان وظيفة
-APP-USER,APP_USER_KWD_REPORT,report_listing,kwd_listing_report,POST,/api/kawader/{id}/report,user,TRUE,الإبلاغ عن إعلان وظيفة
-
+APP-USER,APP_USER_WLT_TRANSACTIONS,wlt_transactions_list,wlt_transactions_list,GET,/api/wlt/accounts/{account_id}/transactions,user,TRUE,عرض معاملات المحفظة
+APP-USER,APP_USER_WLT_TRANSFER_FEES,wlt_transfer_fee,wlt_transfer_fee,GET,/api/wlt/transfers/fees,user,TRUE,عرض رسوم التحويل
+APP-USER,APP_USER_WLT_SHORTCUTS,wlt_shortcuts,wlt_shortcuts,GET,/api/wlt/shortcuts,user,TRUE,إدارة اختصارات المحفظة
+APP-USER,APP_USER_FIN_REPORTS,fin_reports_list,fin_reports_list,GET,/api/finance/reports,user,TRUE,عرض تقارير مالية
+APP-USER,APP_USER_FIN_REPORT_CREATE,fin_report_create,fin_report_create,POST,/api/finance/reports,user,TRUE,إنشاء تقرير مالي
+APP-USER,APP_USER_FIN_REPORT_STATUS,fin_report_status,fin_report_status,GET,/api/finance/reports/{report_id},user,TRUE,متابعة حالة التقرير
+APP-USER,APP_USER_FIN_SETTLEMENTS,fin_settlement_requests,fin_settlement_requests,GET,/api/finance/settlements/requests,user,TRUE,قائمة طلبات التسوية
+APP-USER,APP_USER_FIN_SETTLEMENT_ACCEPT,fin_settlement_accept,fin_settlement_accept,POST,/api/finance/settlements/{settlement_id}/accept,user,TRUE,قبول التسوية
+APP-USER,APP_USER_FIN_SETTLEMENT_CANCEL,fin_settlement_cancel,fin_settlement_cancel,POST,/api/finance/settlements/{settlement_id}/cancel,user,TRUE,إلغاء التسوية
+APP-USER,APP_USER_HR_LEAVE_REQUESTS,hr_leave_requests,hr_leave_requests,GET,/api/hr/leaves/requests,user,TRUE,قائمة طلبات الإجازة
+APP-USER,APP_USER_HR_LEAVE_CREATE,hr_leave_create,hr_leave_create,POST,/api/hr/leaves/requests,user,TRUE,طلب إجازة جديدة
+APP-USER,APP_USER_HR_LEAVE_STATUS,hr_leave_status,hr_leave_status,GET,/api/hr/leaves/requests/{request_id},user,TRUE,متابعة حالة الإجازة
+APP-USER,APP_USER_HR_ATTENDANCE,hr_attendance_get,hr_attendance_get,GET,/api/hr/attendance/{employee_id},user,TRUE,مراجعة سجل الحضور
+APP-USER,APP_USER_HR_PAYROLL_RUNS,hr_payroll_runs,hr_payroll_runs,GET,/api/hr/payroll/runs,user,TRUE,عرض دورات الرواتب
+APP-USER,APP_USER_HR_PAYROLL_EXPORT,hr_payroll_export,hr_payroll_export,POST,/api/hr/payroll/runs/{run_id}/export,user,TRUE,تصدير كشف الراتب
+APP-USER,APP_USER_HR_SHIFTS,hr_shifts_list,hr_shifts_list,GET,/api/hr/shifts,user,TRUE,قائمة الورديات
+APP-USER,APP_USER_HR_SHIFT_ASSIGN,hr_shift_assign,hr_shift_assign,POST,/api/hr/shifts/{shift_id}/assign,user,TRUE,تعيين وردية
+APP-USER,APP_USER_FIN_BUDGETS,fin_budget_monitor,fin_budget_monitor,GET,/api/finance/budgets/user,user,TRUE,مراقبة الحد المالي
+APP-USER,APP_USER_FIN_BUDGET_UPDATE,fin_budget_update,fin_budget_update,PATCH,/api/finance/budgets/user,user,TRUE,تحديث الحد المالي
+APP-USER,APP_USER_SUPPORT_FAQ,support_faq_list,support_faq_list,GET,/api/support/faqs,user,TRUE,الوصول إلى الأسئلة الشائعة
+APP-USER,APP_USER_SUPPORT_CHAT,support_chat_init,support_chat_init,POST,/api/support/chats,user,TRUE,بدء محادثة مع الدعم
+APP-USER,APP_USER_SUPPORT_CHAT_MESSAGES,support_chat_messages,support_chat_messages,GET,/api/support/chats/{chat_id}/messages,user,TRUE,قراءة رسائل الدعم
+APP-USER,APP_USER_SUPPORT_CHAT_REPLY,support_chat_reply,support_chat_reply,POST,/api/support/chats/{chat_id}/messages,user,TRUE,إرسال رسالة في دردشة الدعم
+APP-USER,APP_USER_NOTIF_PREFERENCES,notif_preferences_get,notif_preferences_get,GET,/api/notif/preference,user,TRUE,قراءة إعدادات التنبيهات
+APP-USER,APP_USER_NOTIF_PREFERENCES_UPDATE,notif_preferences_update,notif_preferences_update,PATCH,/api/notif/preference,user,TRUE,تحديث التنبيهات
+APP-USER,APP_USER_PRIVACY_CONSENT,privacy_consent_get,privacy_consent_get,GET,/api/privacy/consent,user,TRUE,عرض موافقات الخصوصية
+APP-USER,APP_USER_PRIVACY_CONSENT_UPDATE,privacy_consent_update,privacy_consent_update,PATCH,/api/privacy/consent,user,TRUE,تحديث الموافقة
+APP-PARTNER,APP_PARTNER_KYC,partner_kyc_status,partner_kyc_status,GET,/api/partner/kyc/user,partner,TRUE,حالة التحقق
+APP-PARTNER,APP_PARTNER_KYC_UPDATE,partner_kyc_update,partner_kyc_update,POST,/api/partner/kyc/user,partner,TRUE,تحديث التحقق
+APP-PARTNER,APP_PARTNER_DRIVERS,partner_drivers_list,partner_drivers_list,GET,/api/partner/drivers,partner,TRUE,قائمة السائقين
+APP-USER,APP_USER_WLT_ACCOUNTS,wlt_balance_get,wlt_balance_get,GET,/api/wlt/accounts/{account_id}/balance,user,TRUE,التحقق من رصيد المحفظة
+APP-USER,APP_USER_WLT_ACCOUNTS,wlt_account_statements,wlt_account_statements,GET,/api/wlt/accounts/{account_id}/statements,user,TRUE,استعراض بيانات السجل المالي
+APP-USER,APP_USER_WLT_ACCOUNTS,wlt_account_limits,wlt_account_limits,GET,/api/wlt/accounts/{account_id}/limits,user,TRUE,مراجعة حدود السحب اليومية
+APP-USER,APP_USER_WLT_ACCOUNTS,wlt_account_status,wlt_account_status,GET,/api/wlt/accounts/{account_id}/status,user,TRUE,التحقق من حالة المحفظة
+APP-USER,APP_USER_FIN_PAYMENTS,fin_payments_list,fin_payments_list,GET,/api/finance/payments,user,TRUE,سجل المدفوعات
+APP-USER,APP_USER_FIN_PAYMENTS,fin_payment_get,fin_payment_get,GET,/api/finance/payments/{payment_id},user,TRUE,تفاصيل عملية الدفع
+APP-USER,APP_USER_FIN_PAYMENTS,fin_payment_request,fin_payment_request,POST,/api/finance/payments,user,TRUE,طلب إرسال دفعة
+APP-USER,APP_USER_FIN_PAYMENTS,fin_payment_cancel,fin_payment_cancel,POST,/api/finance/payments/{payment_id}/cancel,user,TRUE,إلغاء الدفع
+APP-USER,APP_USER_FIN_REFUNDS,fin_refund_list,fin_refund_list,GET,/api/finance/refunds,user,TRUE,قائمة عمليات الاسترجاع
+APP-USER,APP_USER_FIN_REFUNDS,fin_refund_detail,fin_refund_detail,GET,/api/finance/refunds/{refund_id},user,TRUE,متابعة حالة الاسترجاع
+APP-USER,APP_USER_FIN_REFUNDS,fin_refund_request,fin_refund_request,POST,/api/finance/refunds,user,TRUE,طلب استرجاع مبلغ
+APP-USER,APP_USER_FIN_REFUNDS,fin_refund_cod,fin_refund_cod,POST,/api/finance/refunds/{refund_id}/cod,user,TRUE,طلب استرجاع COD
+APP-USER,APP_USER_HR_PERFORMANCE,hr_performance_summary,hr_performance_summary,GET,/api/hr/performance/user,user,TRUE,ملخص الأداء
+APP-USER,APP_USER_HR_PERFORMANCE,hr_performance_goals,hr_performance_goals,GET,/api/hr/performance/goals,user,TRUE,عرض أهداف الأداء
+APP-USER,APP_USER_HR_PERFORMANCE,hr_performance_feedback,hr_performance_feedback,POST,/api/hr/performance/feedback,user,TRUE,إرسال ملاحظات تقييم
+APP-USER,APP_USER_HR_HEALTH,hr_health_check,hr_health_check,GET,/api/hr/health/user,user,TRUE,استعراض الفحوص الطبية
+APP-USER,APP_USER_HR_HEALTH,hr_health_update,hr_health_update,POST,/api/hr/health/user,user,TRUE,تحديث بيانات الفحص
+APP-USER,APP_USER_SND_MANAGEMENT,snd_provider_dashboard,snd_provider_dashboard,GET,/api/snd/provider/dashboard,user,TRUE,عرض مؤشرات أداء مقدّم الخدمة
+APP-USER,APP_USER_SND_MANAGEMENT,snd_provider_earnings,snd_provider_earnings,GET,/api/snd/provider/earnings,user,TRUE,ملخص الأرباح
+APP-USER,APP_USER_SND_MANAGEMENT,snd_provider_payout_request,snd_provider_payout_request,POST,/api/snd/provider/payouts,user,TRUE,طلب صرف رصيد
+APP-USER,APP_USER_SUPPORT_CALLS,support_call_list,support_call_list,GET,/api/support/calls,user,TRUE,مراجعة مكالمات الدعم
+APP-USER,APP_USER_SUPPORT_CALLS,support_call_detail,support_call_detail,GET,/api/support/calls/{call_id},user,TRUE,تفاصيل مكالمة الدعم
+APP-USER,APP_USER_PRIVACY_SESSIONS,privacy_sessions_list,privacy_sessions_list,GET,/api/privacy/sessions,user,TRUE,مراجعة الجلسات النشطة
+APP-USER,APP_USER_PRIVACY_SESSIONS,privacy_session_revoke,privacy_session_revoke,POST,/api/privacy/sessions/{session_id}/revoke,user,TRUE,إلغاء الجلسة
+APP-PARTNER,APP_PARTNER_FINANCE_OVERVIEW,partner_finance_balance,partner_finance_balance,GET,/api/partner/finance/balance,partner,TRUE,رصيد الشريك
+APP-PARTNER,APP_PARTNER_FINANCE_OVERVIEW,partner_finance_reports,partner_finance_reports,GET,/api/partner/finance/reports,partner,TRUE,تقارير مالية الشريك
+APP-PARTNER,APP_PARTNER_FINANCE_OVERVIEW,partner_finance_payment,partner_finance_payment,POST,/api/partner/finance/payments,partner,TRUE,إطلاق دفعة للمورد
+APP-PARTNER,APP_PARTNER_OPERATIONS,partner_ops_alerts,partner_ops_alerts,GET,/api/partner/operations/alerts,partner,TRUE,تنبيهات تشغيلية
+APP-PARTNER,APP_PARTNER_OPERATIONS,partner_ops_create_alert,partner_ops_create_alert,POST,/api/partner/operations/alerts,partner,TRUE,إنشاء تنبيه تشغيلي
+APP-PARTNER,APP_PARTNER_OPERATIONS,partner_ops_acknowledge,partner_ops_acknowledge,POST,/api/partner/operations/alerts/{alert_id}/ack,partner,TRUE,تأكيد استلام التنبيه
+APP-USER,APP_USER_WLT_TRANSFERS,wlt_transfer_create,wlt_transfer_create,POST,/api/wlt/transfers,user,TRUE,إنشاء تحويل
+APP-USER,APP_USER_WLT_TRANSFERS,wlt_transfer_status,wlt_transfer_status,GET,/api/wlt/transfers/{transfer_id},user,TRUE,متابعة التحويل
+APP-USER,APP_USER_WLT_KYC,wlt_kyc_status,wlt_kyc_status,GET,/api/wlt/kyc,user,TRUE,حالة التحقق
+APP-USER,APP_USER_WLT_VOUCHERS,wlt_vouchers_list,wlt_vouchers_list,GET,/api/wlt/vouchers,user,TRUE,قائمة القسائم
+APP-USER,APP_USER_WLT_VOUCHERS,wlt_voucher_claim,wlt_voucher_claim,POST,/api/wlt/vouchers/{voucher_id}/claim,user,TRUE,استرداد القسيمة
+APP-USER,APP_USER_FIN_STATEMENTS,fin_statements_list,fin_statements_list,GET,/api/finance/statements,user,TRUE,كشف حساب مالي
+APP-USER,APP_USER_FIN_STATEMENTS,fin_statement_detail,fin_statement_detail,GET,/api/finance/statements/{statement_id},user,TRUE,عرض بيان مالي
+APP-USER,APP_USER_FIN_METHODS,fin_payment_methods_list,fin_payment_methods_list,GET,/api/finance/payment-methods,user,TRUE,طرق الدفع
+APP-USER,APP_USER_FIN_METHODS,fin_payment_method_add,fin_payment_method_add,POST,/api/finance/payment-methods,user,TRUE,إضافة وسيلة دفع
+APP-USER,APP_USER_FIN_SUBSCRIPTIONS,fin_subscription_status,fin_subscription_status,GET,/api/finance/subscriptions/{subscription_id},user,TRUE,حالة الاشتراك
+APP-USER,APP_USER_HR_JOBS,hr_jobs_list,hr_jobs_list,GET,/api/hr/jobs,user,TRUE,قائمة فرص العمل
+APP-USER,APP_USER_HR_JOBS,hr_job_apply,hr_job_apply,POST,/api/hr/jobs/{job_id}/apply,user,TRUE,تقديم طلب على وظيفة
+APP-USER,APP_USER_HR_APPLICATIONS,hr_application_status,hr_application_status,GET,/api/hr/applications/{application_id},user,TRUE,متابعة حالة الطلب
+APP-USER,APP_USER_HR_PAYROLL,hr_payroll_slips,hr_payroll_slips,GET,/api/hr/payroll/slips,user,TRUE,عرض كشف الراتب
+APP-USER,APP_USER_SND_REQUESTS,snd_requests_list,snd_requests_list,GET,/api/snd/requests,user,TRUE,معاملات طلبات الخدمات
+APP-USER,APP_USER_SND_REQUESTS,snd_request_assign,snd_request_assign,POST,/api/snd/requests/{request_id}/assign,user,TRUE,تعيين مقدم خدمة
+APP-USER,APP_USER_SND_REQUESTS,snd_request_complete,snd_request_complete,POST,/api/snd/requests/{request_id}/complete,user,TRUE,تأكيد الإنجاز
+APP-USER,APP_USER_SND_REQUESTS,snd_request_cancel,snd_request_cancel,POST,/api/snd/requests/{request_id}/cancel,user,TRUE,إلغاء الطلب
+APP-USER,APP_USER_ARB_DISPUTES,arb_dispute_messages_list,arb_dispute_messages_list,GET,/api/arb/disputes/{dispute_id}/messages,user,TRUE,رسائل النزاع
+APP-USER,APP_USER_ARB_DISPUTES,arb_dispute_message_send,arb_dispute_message_send,POST,/api/arb/disputes/{dispute_id}/messages,user,TRUE,إرسال رسالة في النزاع
+APP-USER,APP_USER_ARB_DISPUTES,arb_dispute_escalate,arb_dispute_escalate,POST,/api/arb/disputes/{dispute_id}/escalate,user,TRUE,تصعيد النزاع
+APP-USER,APP_USER_ARB_VOUCHERS,arb_vouchers_list,arb_vouchers_list,GET,/api/arb/vouchers,user,TRUE,إحصاء القسائم
+APP-DASHBI,DASH_BI_WIDGETS,bi_widget_chart,bi_widget_chart,GET,/api/bi/widgets/{widget_id}/chart,dash-bi,TRUE,رسم بياني مخصص بلوحة المعلومات
+APP-USER,APP_USER_NOTIF_SETTINGS,notif_setting_get,notif_setting_get,GET,/api/notif/settings,user,TRUE,إعداد التنبيهات
+APP-USER,APP_USER_NOTIF_SETTINGS,notif_setting_update,notif_setting_update,PATCH,/api/notif/settings,user,TRUE,تعديل إعداد التنبيهات
+APP-USER,APP_USER_PRIVACY_SETTINGS,privacy_get,privacy_get,GET,/api/privacy/settings,user,TRUE,إعدادات الخصوصية
+APP-USER,APP_USER_PRIVACY_SETTINGS,privacy_update,privacy_update,PATCH,/api/privacy/settings,user,TRUE,تعديل إعدادات الخصوصية
+APP-USER,APP_USER_SUPPORT_TICKETS,support_ticket_open,support_ticket_open,POST,/api/support/tickets,user,TRUE,فتح تذكرة دعم
+APP-USER,APP_USER_SUPPORT_TICKETS,support_ticket_status,support_ticket_status,GET,/api/support/tickets/{ticket_id},user,TRUE,حالة تذكرة الدعم
+APP-USER,APP_USER_ARB_PERSONAL_OFFERS,arb_personal_offers_list,arb_personal_offers_list,GET,/api/arb/personal/offers,user,TRUE,قائمة عروض الخدمات الشخصية للمستخدم
+APP-USER,APP_USER_ARB_PERSONAL_OFFERS,arb_personal_offer_update,arb_personal_offer_update,PATCH,/api/arb/personal/offers/{offer_id},user,TRUE,تحديث عرض خدمة شخصية
+APP-PARTNER,APP_PARTNER_ARB_PERSONAL_OFFERS,arb_partner_personal_offers_list,arb_partner_personal_offers_list,GET,/api/arb/partner/personal/offers,partner,TRUE,قائمة عروض الخدمات الشخصية للشريك
+APP-PARTNER,APP_PARTNER_ARB_FINANCE,arb_partner_finance_overview,arb_partner_finance_overview,GET,/api/arb/partner/finance/overview,partner,TRUE,نظرة عامة على المالية للشريك
+APP-PARTNER,APP_PARTNER_ARB_FINANCE,arb_partner_finance_ledger,arb_partner_finance_ledger,GET,/api/arb/partner/finance/ledger,partner,TRUE,سجل المعاملات المالية للشريك
+APP-PARTNER,APP_PARTNER_ARB_CHAT,arb_partner_chat_messages_list,arb_partner_chat_messages_list,GET,/api/arb/partner/bookings/{booking_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة للشريك
+APP-PARTNER,APP_PARTNER_ARB_CHAT,arb_partner_chat_messages_create,arb_partner_chat_messages_create,POST,/api/arb/partner/bookings/{booking_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة للشريك
+APP-USER,APP_USER_KNZ_LISTING_CREATE,knz_listing_create,knz_listing_create,POST,/knz/listings,user,TRUE,إنشاء قائمة جديدة في السوق
+APP-USER,APP_USER_KNZ_LISTING_UPDATE,knz_listing_update,knz_listing_update,PATCH,/knz/listings/{listing_id},user,TRUE,تحديث قائمة موجودة
+APP-USER,APP_USER_KNZ_LISTING_DELETE,knz_listing_delete,knz_listing_delete,DELETE,/knz/listings/{listing_id},user,TRUE,حذف قائمة من السوق
+APP-USER,APP_USER_KNZ_ORDER_PAYMENT,knz_order_payment_status,knz_order_payment_status,GET,/knz/orders/{id}/payment,user,TRUE,حالة الدفع للطلب
+APP-USER,APP_USER_KNZ_ORDER_RECEIPT,knz_order_receipt_get,knz_order_receipt_get,GET,/knz/orders/{id}/receipt,user,TRUE,عرض إيصال الطلب
+APP-USER,APP_USER_KNZ_REVIEWS,knz_listing_reviews_list,knz_listing_reviews_list,GET,/knz/listings/{listing_id}/reviews,user,TRUE,قائمة التقييمات للقائمة
+APP-USER,APP_USER_KNZ_REVIEWS,knz_listing_review_create,knz_listing_review_create,POST,/knz/listings/{listing_id}/reviews,user,TRUE,إضافة تقييم جديد للقائمة
+APP-USER,APP_USER_KWD_APPLICATIONS,kwd_application_list,kwd_application_list,GET,/api/kawader/applications,user,TRUE,قائمة طلبات التقديم على الوظائف
+APP-USER,APP_USER_KWD_APPLICATIONS,kwd_application_create,kwd_application_create,POST,/api/kawader/applications,user,TRUE,تقديم طلب على وظيفة
+APP-USER,APP_USER_KWD_APPLICATIONS,kwd_application_status,kwd_application_status,GET,/api/kawader/applications/{application_id},user,TRUE,متابعة حالة طلب التقديم
+APP-USER,APP_USER_KWD_FAVORITES,kwd_favorites_list,kwd_favorites_list,GET,/api/kawader/favorites,user,TRUE,قائمة الوظائف المفضلة
+APP-USER,APP_USER_KWD_FAVORITES,kwd_favorite_toggle,kwd_favorite_toggle,POST,/api/kawader/{id}/favorite,user,TRUE,إضافة/إزالة وظيفة من المفضلة
+APP-USER,APP_USER_WLT_TRANSACTIONS,wlt_transactions_list,wlt_transactions_list,GET,/api/wlt/transactions,user,TRUE,قائمة المعاملات المالية
+APP-USER,APP_USER_WLT_TRANSACTIONS,wlt_transaction_detail,wlt_transaction_detail,GET,/api/wlt/transactions/{transaction_id},user,TRUE,تفاصيل معاملة مالية
+APP-USER,APP_USER_WLT_ACCOUNTS_LIST,wlt_accounts_list,wlt_accounts_list,GET,/api/wlt/accounts,user,TRUE,قائمة حسابات المحفظة
+APP-USER,APP_USER_WLT_ACCOUNTS_CREATE,wlt_account_create,wlt_account_create,POST,/api/wlt/accounts,user,TRUE,إنشاء حساب محفظة جديد
+APP-USER,APP_USER_FIN_PAYOUTS,fin_payouts_list,fin_payouts_list,GET,/api/finance/payouts,user,TRUE,قائمة عمليات السحب
+APP-USER,APP_USER_FIN_PAYOUTS,fin_payout_create,fin_payout_create,POST,/api/finance/payouts,user,TRUE,طلب سحب أموال
+APP-USER,APP_USER_FIN_PAYOUTS,fin_payout_status,fin_payout_status,GET,/api/finance/payouts/{payout_id},user,TRUE,متابعة حالة السحب
+APP-USER,APP_USER_HR_LEAVES,hr_leaves_list,hr_leaves_list,GET,/api/hr/leaves,user,TRUE,قائمة طلبات الإجازات
+APP-USER,APP_USER_HR_LEAVES,hr_leave_create,hr_leave_create,POST,/api/hr/leaves,user,TRUE,طلب إجازة جديدة
+APP-USER,APP_USER_HR_LEAVES,hr_leave_cancel,hr_leave_cancel,POST,/api/hr/leaves/{leave_id}/cancel,user,TRUE,إلغاء طلب إجازة
+APP-USER,APP_USER_HR_ATTENDANCE,hr_attendance_list,hr_attendance_list,GET,/api/hr/attendance,user,TRUE,سجل الحضور والانصراف
+APP-USER,APP_USER_HR_ATTENDANCE,hr_attendance_checkin,hr_attendance_checkin,POST,/api/hr/attendance/checkin,user,TRUE,تسجيل الحضور
+APP-USER,APP_USER_HR_ATTENDANCE,hr_attendance_checkout,hr_attendance_checkout,POST,/api/hr/attendance/checkout,user,TRUE,تسجيل الانصراف
+APP-USER,APP_USER_HR_LEAVES,hr_leave_create,hr_leave_create,POST,/api/hr/leaves/submit,user,TRUE,إنشاء طلب إجازة

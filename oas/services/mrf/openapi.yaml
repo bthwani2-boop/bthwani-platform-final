@@ -38,7 +38,14 @@ paths:
     get:
       operationId: mrf_health
       summary: Service health probe
-      description: Liveness/readiness probe for infrastructure monitoring
+      description: |
+        Liveness/readiness probe for infrastructure monitoring.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: none
+        Surface: system:health
+        Guard Tags: G-TRACE=1.0
       tags:
         - SYSTEM
       responses:
@@ -59,7 +66,14 @@ paths:
     post:
       operationId: mrf_report_create
       summary: Create lost/found report
-      description: Create a new lost or found item report. Triggers matching engine and notifications.
+      description: |
+        Create a new lost or found item report. Triggers matching engine and notifications.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/report-create, web-app:mrf/report-create
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: create_report
@@ -92,7 +106,14 @@ paths:
     get:
       operationId: mrf_reports_list
       summary: List reports
-      description: List user's lost/found reports with optional filters
+      description: |
+        List user's lost/found reports with optional filters.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/reports, web-app:mrf/reports
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: list_reports
@@ -133,7 +154,14 @@ paths:
     get:
       operationId: mrf_report_get
       summary: Get report details
-      description: Get detailed information about a specific report
+      description: |
+        Get detailed information about a specific report.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/report-details, web-app:mrf/report-details
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: get_report
@@ -168,7 +196,14 @@ paths:
     get:
       operationId: mrf_report_matches_list
       summary: Get matches for report
-      description: List all matches found for a specific report
+      description: |
+        List all matches found for a specific report.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/report-matches, web-app:mrf/report-matches
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: list_matches
@@ -201,7 +236,14 @@ paths:
     post:
       operationId: mrf_match_respond
       summary: Respond to match
-      description: Accept or decline a match. Triggers notifications.
+      description: |
+        Accept or decline a match. Triggers notifications.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/match-respond, web-app:mrf/match-respond
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: respond_match
@@ -241,7 +283,14 @@ paths:
     post:
       operationId: mrf_claim_create
       summary: Create claim
-      description: Create a claim for item recovery. Requires match to be accepted.
+      description: |
+        Create a claim for item recovery. Requires match to be accepted.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/claim-create, web-app:mrf/claim-create
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: create_claim
@@ -281,7 +330,14 @@ paths:
     post:
       operationId: mrf_message_create
       summary: Send chat message
-      description: Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+      description: |
+        Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/chat, web-app:mrf/chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: create_message
@@ -320,7 +376,14 @@ paths:
     get:
       operationId: mrf_messages_list
       summary: List chat messages
-      description: List chat messages for a match. Messages are decrypted automatically.
+      description: |
+        List chat messages for a match. Messages are decrypted automatically.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:mrf/chat, web-app:mrf/chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
       x-action-id: list_messages
@@ -355,7 +418,14 @@ paths:
     get:
       operationId: mrf_admin_reports_list
       summary: Admin list all reports
-      description: List all reports with filters. Step-Up authentication required.
+      description: |
+        List all reports with filters. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/reports
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_list_reports
@@ -396,7 +466,14 @@ paths:
     get:
       operationId: mrf_admin_report_get
       summary: Admin get report details
-      description: Get detailed information about a specific report. Step-Up authentication required.
+      description: |
+        Get detailed information about a specific report. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/report-details
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_get_report
@@ -429,7 +506,14 @@ paths:
     post:
       operationId: mrf_admin_report_status_update
       summary: Update report status
-      description: Update report status. Step-Up authentication required.
+      description: |
+        Update report status. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/report-details
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_update_report_status
@@ -475,7 +559,14 @@ paths:
     get:
       operationId: mrf_admin_claims_list
       summary: Admin list all claims
-      description: List all claims with optional status filter. Step-Up authentication required.
+      description: |
+        List all claims with optional status filter. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/claims
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_list_claims
@@ -513,7 +604,14 @@ paths:
     get:
       operationId: mrf_admin_claim_get
       summary: Admin get claim details
-      description: Get detailed information about a specific claim. Step-Up authentication required.
+      description: |
+        Get detailed information about a specific claim. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/claim-details
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_get_claim
@@ -546,7 +644,14 @@ paths:
     post:
       operationId: mrf_admin_claim_approve
       summary: Approve claim
-      description: Approve a claim. Step-Up authentication required.
+      description: |
+        Approve a claim. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/claim-details
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_approve_claim
@@ -580,7 +685,14 @@ paths:
     post:
       operationId: mrf_admin_claim_reject
       summary: Reject claim
-      description: Reject a claim with reason. Step-Up authentication required.
+      description: |
+        Reject a claim with reason. Step-Up authentication required.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-admin:mrf/claim-details
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-ADMIN
       x-action-id: admin_reject_claim
@@ -626,7 +738,14 @@ paths:
     get:
       operationId: mrf_support_reports_list
       summary: Support list reports
-      description: List reports for support operations
+      description: |
+        List reports for support operations.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:mrf/reports
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-action-id: support_list_reports
@@ -667,7 +786,14 @@ paths:
     get:
       operationId: mrf_support_report_get
       summary: Support get report details
-      description: Get detailed information about a specific report for support
+      description: |
+        Get detailed information about a specific report for support.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:mrf/report-details
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-action-id: support_get_report
@@ -700,7 +826,14 @@ paths:
     get:
       operationId: mrf_support_match_get
       summary: Support get match details
-      description: Get detailed information about a specific match for support
+      description: |
+        Get detailed information about a specific match for support.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:mrf/match-details
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-action-id: support_get_match
@@ -733,7 +866,14 @@ paths:
     get:
       operationId: mrf_support_claim_get
       summary: Support get claim details
-      description: Get detailed information about a specific claim for support
+      description: |
+        Get detailed information about a specific claim for support.
+        
+        Service Scope: MRF
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:mrf/claim-details
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-action-id: support_get_claim

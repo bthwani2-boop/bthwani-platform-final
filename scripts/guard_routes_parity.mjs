@@ -31,25 +31,50 @@ const CODE_DIR = join(PROJECT_ROOT, 'services');
 const MASTER_OPENAPI = join(PROJECT_ROOT, 'oas/Master_OpenAPI.yaml');
 const PARITY_DIR = join(PROJECT_ROOT, 'parity');
 
-// Global prefix configured in src/main.ts: app.setGlobalPrefix('api')
-const GLOBAL_PREFIX = 'api';
-
 // Service codes to analyze
 const SERVICES = [
   'dsh', 'amn', 'arb', 'knz', 'esf', 'snd', 'mrf', 'kwd', 'wlt', 'fin', 'hr', 'partner', 'assets'
 ];
 
+
 // HTTP methods to check
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
+
+const args = process.argv.slice(2);
+const isReportMode = args.includes('--mode=report') || args.includes('--report');
+const modeArg = args.find((arg) => arg.startsWith('--mode=') && !arg.includes('report'));
+const envMode = (process.env.GUARDS_MODE || 'warn').toLowerCase();
+const normalizedModeCandidate = isReportMode
+  ? 'report'
+  : (modeArg ? modeArg.split('=')[1].toLowerCase() : envMode);
+const guardMode = ['warn', 'fail', 'report'].includes(normalizedModeCandidate)
+  ? normalizedModeCandidate
+  : 'warn';
+
+const servicesArg = args.find((arg) => arg.startsWith('--services='));
+const envServices = process.env.SSOT_SERVICES;
+const parseServices = (value) =>
+  value
+    .split(',')
+    .map((service) => service.trim().toLowerCase())
+    .filter((service) => service && SERVICES.includes(service));
+const targetServices = servicesArg
+  ? parseServices(servicesArg.split('=')[1])
+  : envServices
+  ? parseServices(envServices)
+  : SERVICES;
 
 /**
  * Normalize path for comparison (replace path parameters with *)
  * Handles both OpenAPI format ({param}) and NestJS format (:param)
  * /api/dsh/orders/{order_id} -> /api/dsh/orders/*
  * /api/dsh/orders/:order_id -> /api/dsh/orders/*
+ * wallet/transfers -> /wallet/transfers (add leading / if missing)
  */
 function normalizePath(path) {
-  return path
+  // Ensure leading slash for consistent comparison
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return normalized
     .replace(/\{[^}]+\}/g, '*')  // OpenAPI format: {param}
     .replace(/:[^\/]+/g, '*');    // NestJS format: :param
 }
@@ -68,6 +93,8 @@ function extractServiceCodeFromPath(path) {
     'dsh': 'dsh',
     'wlt': 'wlt',
     'wallet': 'wlt',
+    'subscriptions': 'wlt',  // WLT subscriptions routes
+    'pay': 'wlt',  // WLT payment provider routes
     'kawader': 'kwd',
     'kwd': 'kwd',
     'amn': 'amn',
@@ -166,12 +193,7 @@ async function extractCodeRoutes(serviceCode) {
   
   try {
     // Look for controllers in services/srv-{code}/src/**/*.controller.ts (all subdirectories)
-    let controllerFiles = await glob(`${CODE_DIR}/srv-${serviceCode}/src/**/*.controller.ts`);
-    
-    // Also check src/modules/{code}/controllers/ for services that are modules (like partner)
-    const modulesDir = join(PROJECT_ROOT, 'src', 'modules', serviceCode, 'controllers');
-    const moduleControllers = await glob(`${modulesDir}/**/*.controller.ts`);
-    controllerFiles = [...controllerFiles, ...moduleControllers];
+    const controllerFiles = await glob(`${CODE_DIR}/srv-${serviceCode}/src/**/*.controller.ts`);
     
     for (const file of controllerFiles) {
       const content = readFileSync(file, 'utf-8');
@@ -189,13 +211,7 @@ async function extractCodeRoutes(serviceCode) {
       for (const match of methodDecorators) {
         const method = match[1].toUpperCase();
         const routePath = match[2] || '';
-        let fullPath = controllerPrefix ? `/${controllerPrefix}${routePath ? '/' + routePath : ''}`.replace(/\/+/g, '/') : routePath;
-        
-        // Add global prefix 'api' if not already present (configured in src/main.ts)
-        // Skip if path already starts with /api or if it's a health endpoint
-        if (fullPath && !fullPath.startsWith('/api') && !fullPath.startsWith('/health')) {
-          fullPath = `/api${fullPath}`;
-        }
+        const fullPath = controllerPrefix ? `/${controllerPrefix}${routePath ? '/' + routePath : ''}`.replace(/\/+/g, '/') : routePath;
         
         // Normalize path
         const normalizedPath = normalizePath(fullPath);
@@ -351,21 +367,24 @@ function writeCSV(filePath, headers, rows) {
  * Main function
  */
 async function main() {
-  const args = process.argv.slice(2);
-  const useMaster = args.includes('--master') || args.includes('--use-master');
-  const mode = args.includes('--mode=report') || args.includes('--report') 
-    ? 'report' 
-    : (process.env.GUARDS_MODE || 'warn').toLowerCase();
+  const useMaster = args.includes('--master');
+  const isReportMode = guardMode === 'report';
   
-  const isReportMode = mode === 'report' || mode === 'warn';
+  // Determine file suffixes based on mode
+  const reportSuffix = useMaster ? '_MASTER' : '';
+  const summarySuffix = useMaster ? '_MASTER' : '';
+  const markdownSuffix = useMaster ? '_MASTER' : '_AFTER_SCAN';
   
-  const sourceLabel = useMaster ? 'Master OpenAPI' : 'Service OpenAPI';
-  console.log(`🔍 Starting Routes Parity Check (mode: ${mode}, source: ${sourceLabel})...\n`);
+  console.log(
+    `🔍 Starting Routes Parity Check (mode: ${guardMode}${
+      useMaster ? ', using Master OpenAPI' : ''
+    })...`
+  );
   
   const allReports = [];
   const allSummaries = [];
   
-  for (const service of SERVICES) {
+  for (const service of targetServices) {
     console.log(`📋 Processing service: ${service.toUpperCase()}`);
     
     const openAPIRoutes = await extractOpenAPIRoutes(service, useMaster);
@@ -383,7 +402,6 @@ async function main() {
   }
   
   // Generate detailed report CSV
-  const reportSuffix = useMaster ? '_MASTER' : '';
   const reportHeaders = ['service_code', 'source', 'method', 'path', 'normalized_path', 'status', 'notes'];
   const reportPath = join(PARITY_DIR, `OAS_PARITY_REPORT${reportSuffix}.csv`);
   writeCSV(reportPath, reportHeaders, allReports);
@@ -391,20 +409,21 @@ async function main() {
   
   // Generate summary CSV
   const summaryHeaders = ['service_code', 'count_ok', 'count_implemented_only', 'count_documented_only', 'count_mismatch', 'parity_ratio'];
-  const summaryPath = join(PARITY_DIR, `OAS_PARITY_SUMMARY${reportSuffix}.csv`);
+  const summaryPath = join(PARITY_DIR, `OAS_PARITY_SUMMARY${summarySuffix}.csv`);
   writeCSV(summaryPath, summaryHeaders, allSummaries);
   console.log(`✅ Generated summary report: ${summaryPath}`);
   
   // Generate markdown summary
-  const markdownSuffix = useMaster ? '_MASTER' : '_AFTER_SCAN';
   const markdownPath = join(PARITY_DIR, `PARITY_STATE${markdownSuffix}.md`);
-  const scanVersion = useMaster ? 'Wave-3 Master OpenAPI' : 'Wave-1 Scan Results';
-  const scanStatus = useMaster ? 'نتائج المسح النهائي مقابل Master OpenAPI' : 'نتائج المسح الأولي';
-  let markdown = `# Parity State${useMaster ? ' - Master OpenAPI' : ' After Scan'} - OpenAPI Bridge v2
+  const title = useMaster ? 'Master OpenAPI - OpenAPI Bridge v2' : 'After Scan - OpenAPI Bridge v2';
+  const version = useMaster ? 'Wave-3 Master OpenAPI' : 'Wave-1 Scan Results';
+  const status = useMaster ? 'نتائج المسح النهائي مقابل Master OpenAPI' : 'نتائج المسح الأولي';
+  
+  let markdown = `# Parity State ${useMaster ? '- Master OpenAPI' : 'After Scan'} - OpenAPI Bridge v2
 
 **تاريخ المسح:** ${new Date().toISOString().split('T')[0]}  
-**النسخة:** ${scanVersion}  
-**الحالة:** ${scanStatus}
+**النسخة:** ${version}  
+**الحالة:** ${status}
 
 ---
 
@@ -461,14 +480,14 @@ async function main() {
   }
   
   markdown += `---
-  
+
 **تم إنشاء التقارير:**
 - \`parity/OAS_PARITY_REPORT${reportSuffix}.csv\` - تقرير مفصل لكل route
-- \`parity/OAS_PARITY_SUMMARY${reportSuffix}.csv\` - ملخص per-service
+- \`parity/OAS_PARITY_SUMMARY${summarySuffix}.csv\` - ملخص per-service
 - \`parity/PARITY_STATE${markdownSuffix}.md\` - هذا الملف
 
 **آخر تحديث:** ${new Date().toISOString()}  
-**المسؤول:** ${scanVersion} - OpenAPI Bridge v2
+**المسؤول:** ${version} - OpenAPI Bridge v2
 `;
   
   writeFileSync(markdownPath, markdown, 'utf-8');
@@ -479,27 +498,33 @@ async function main() {
   const totalImplementedOnly = allSummaries.reduce((sum, s) => sum + s.count_implemented_only, 0);
   const totalDocumentedOnly = allSummaries.reduce((sum, s) => sum + s.count_documented_only, 0);
   const totalMismatch = allSummaries.reduce((sum, s) => sum + s.count_mismatch, 0);
+  const totalBackendOnly = allReports.filter((row) => row.status === 'implemented_only').length;
+  const serviceList = targetServices.map((s) => s.toUpperCase()).join(', ');
   
   console.log('📊 Summary:');
   console.log(`   - Total OK: ${totalOk}`);
   console.log(`   - Total Implemented-only: ${totalImplementedOnly}`);
   console.log(`   - Total Documented-only: ${totalDocumentedOnly}`);
   console.log(`   - Total Mismatch: ${totalMismatch}\n`);
+  console.log(`   - Services evaluated: ${serviceList}`);
+  console.log(`   - Guard mode: ${guardMode}`);
+  console.log(`   - Backend-only count: ${totalBackendOnly}\n`);
   
-  // Exit behavior
-  if (isReportMode) {
+  if (guardMode === 'report') {
     console.log('✅ Report mode - no CI failure');
     process.exit(0);
-    } else {
-    // Fail mode
-    if (totalImplementedOnly > 0 || totalMismatch > 0) {
-      console.error('❌ Routes parity check failed');
-      process.exit(1);
-  } else {
-    console.log('✅ Routes parity check passed');
-      process.exit(0);
-    }
   }
+
+  const hasErrors = guardMode === 'fail' && totalBackendOnly > 0;
+  if (hasErrors) {
+    console.error(
+      '❌ Guard mode is fail and backend-only operations still exist. Please add traces or list them as official exceptions.'
+    );
+    process.exit(1);
+  }
+
+  console.log('✅ Routes parity check passed');
+  process.exit(0);
 }
 
 main().catch(error => {

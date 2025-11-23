@@ -15,7 +15,7 @@ info:
     - Admin configuration and metrics
     - Support dispute resolution
     
-    Namespace: /arb/*
+    Namespace: /api/arb/*
     Timezone: Asia/Aden
     Default Currency: YER
   contact:
@@ -52,11 +52,18 @@ tags:
   - name: SYSTEM
     description: System endpoints (health)
 paths:
-  /arb/offers:
+  /api/arb/offers:
     get:
       operationId: arb_offers_search
       summary: Search offers
-      description: Search and filter service offers
+      description: |
+        Search and filter service offers.
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:arb/offers, web-app:arb/offers
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
       tags:
         - APP-USER
       parameters:
@@ -91,7 +98,14 @@ paths:
     post:
       operationId: arb_offers_create
       summary: Create offer
-      description: Create a new service offer with deposit rules
+      description: |
+        Create a new service offer with deposit rules.
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:arb/offer-create, web-partner:arb/offer-create
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-PARTNER
       x-action-id: create_offer
@@ -117,11 +131,18 @@ paths:
         - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/Idempotency-Key'
-  /arb/offers/{offer_id}:
+  /api/arb/offers/{offer_id}:
     get:
       operationId: arb_offers_get
       summary: Get offer details
-      description: Get offer details by ID
+      description: |
+        Get offer details by ID.
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:arb/offer-details, web-app:arb/offer-details
+        Guard Tags: G-TRACE=1.0
       tags:
         - APP-USER
       parameters:
@@ -141,7 +162,14 @@ paths:
     patch:
       operationId: arb_offers_update
       summary: Update offer
-      description: Update offer details (partner only)
+      description: |
+        Update offer details (partner only).
+        
+        Service Scope: ARB
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-partner:arb/offer-edit, web-partner:arb/offer-edit
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-PARTNER
       x-action-id: update_offer
@@ -170,11 +198,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings:
+  /api/arb/bookings:
     get:
       operationId: arb_bookings_list
       summary: List customer bookings
-      description: List bookings for authenticated customer
+      description: |
+        List bookings for authenticated customer.
+        
+        Service Scope: ARB
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:arb/bookings, web-app:arb/bookings
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
       x-rbac-role: customer
@@ -204,7 +239,14 @@ paths:
     post:
       operationId: arb_bookings_create
       summary: Create booking
-      description: Create a new booking with escrow hold
+      description: |
+        Create a new booking with escrow hold.
+        
+        Service Scope: ARB+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-create, web-app:arb/booking-create
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-USER
       x-action-id: create_booking
@@ -230,11 +272,18 @@ paths:
         - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/Idempotency-Key'
-  /arb/bookings/{booking_id}:
+  /api/arb/bookings/{booking_id}:
     get:
       operationId: arb_bookings_get
       summary: Get booking details
-      description: Get booking details by ID (customer or partner)
+      description: |
+        Get booking details by ID (customer or partner).
+        
+        Service Scope: ARB
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
         - APP-PARTNER
@@ -256,7 +305,14 @@ paths:
     post:
       operationId: arb_bookings_update_status
       summary: Update booking status
-      description: Update booking status (customer or partner)
+      description: |
+        Update booking status (customer or partner).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-USER
         - APP-PARTNER
@@ -285,11 +341,152 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings/{booking_id}/chat/messages:
+  /api/arb/bookings/{booking_id}/status:
+    post:
+      operationId: arb_bookings_update_status_via_path
+      summary: Update booking status via status endpoint
+      description: |
+        Update booking status using the status endpoint (customer or partner).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: update_booking_status
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBookingStatus'
+      responses:
+        '200':
+          description: Booking status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/arb/bookings/{booking_id}/confirm:
+    post:
+      operationId: arb_bookings_confirm
+      summary: Confirm booking
+      description: |
+        Confirm a booking (customer or partner).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: confirm_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: Booking confirmed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/arb/bookings/{booking_id}/reject:
+    post:
+      operationId: arb_bookings_reject
+      summary: Reject booking
+      description: |
+        Reject a booking (customer or partner).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+      tags:
+        - APP-USER
+        - APP-PARTNER
+      x-action-id: reject_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                  description: Reason for rejection (required)
+                notes:
+                  type: string
+                  description: Additional notes
+      responses:
+        '200':
+          description: Booking rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+      security:
+        - bearerAuth: []
+  /api/arb/bookings/{booking_id}/chat/messages:
     get:
       operationId: arb_chat_messages_list
       summary: List chat messages
-      description: List chat messages for a booking (customer or partner)
+      description: |
+        List chat messages for a booking (customer or partner).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
         - APP-PARTNER
@@ -319,7 +516,14 @@ paths:
     post:
       operationId: arb_chat_messages_create
       summary: Send chat message
-      description: Send a chat message (encrypted, phone/link masked)
+      description: |
+        Send a chat message (encrypted, phone/link masked).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
         - APP-PARTNER
@@ -346,11 +550,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings/{booking_id}/chat/escalate:
+  /api/arb/bookings/{booking_id}/chat/escalate:
     post:
       operationId: arb_chat_escalate
       summary: Escalate chat to support
-      description: Escalate a booking chat to support (customer or partner)
+      description: |
+        Escalate a booking chat to support (customer or partner).
+        
+        Service Scope: ARB+SND
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
       tags:
         - APP-USER
         - APP-PARTNER
@@ -379,11 +590,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings/{booking_id}/chat/audit:
+  /api/arb/bookings/{booking_id}/chat/audit:
     get:
       operationId: arb_chat_audit_get
       summary: Get audit chat messages
-      description: Get unencrypted chat messages for compliance (support/admin only, step-up required)
+      description: |
+        Get unencrypted chat messages for compliance (support/admin only, step-up required).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
         - DASH-ADMIN
@@ -405,11 +623,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings/{booking_id}/amendments:
+  /api/arb/bookings/{booking_id}/amendments:
     get:
       operationId: arb_amendments_list
       summary: List booking amendments
-      description: List amendments for a booking (customer or partner)
+      description: |
+        List amendments for a booking (customer or partner).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
         - APP-PARTNER
@@ -440,7 +665,14 @@ paths:
     post:
       operationId: arb_amendments_create
       summary: Create booking amendment
-      description: Create a booking amendment (price change or schedule change)
+      description: |
+        Create a booking amendment (price change or schedule change).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-USER
         - APP-PARTNER
@@ -467,11 +699,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings/{booking_id}/amendments/{amendment_id}/accept:
+  /api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept:
     post:
       operationId: arb_amendments_accept
       summary: Accept amendment
-      description: Accept a booking amendment (counterparty only)
+      description: |
+        Accept a booking amendment (counterparty only).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-USER
         - APP-PARTNER
@@ -495,11 +734,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/bookings/{booking_id}/amendments/{amendment_id}/reject:
+  /api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject:
     post:
       operationId: arb_amendments_reject
       summary: Reject amendment
-      description: Reject a booking amendment (counterparty only)
+      description: |
+        Reject a booking amendment (counterparty only).
+        
+        Service Scope: ARB
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+        Guard Tags: G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-USER
         - APP-PARTNER
@@ -523,11 +769,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/partner/bookings:
+  /api/arb/partner/bookings:
     get:
       operationId: arb_partner_bookings_list
       summary: List partner bookings
-      description: List bookings for authenticated partner
+      description: |
+        List bookings for authenticated partner.
+        
+        Service Scope: ARB
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:arb/bookings, web-partner:arb/bookings
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-PARTNER
       x-rbac-role: partner
@@ -554,11 +807,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/partner/bookings/{booking_id}:
+  /api/arb/partner/bookings/{booking_id}:
     get:
       operationId: arb_partner_bookings_get
       summary: Get partner booking details
-      description: Get booking details by ID (partner only)
+      description: |
+        Get booking details by ID (partner only).
+        
+        Service Scope: ARB
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-PARTNER
       x-rbac-role: partner
@@ -577,11 +837,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/partner/bookings/{booking_id}/confirm:
+  /api/arb/partner/bookings/{booking_id}/confirm:
     post:
       operationId: arb_partner_bookings_confirm
       summary: Confirm booking
-      description: Confirm a booking (partner only)
+      description: |
+        Confirm a booking (partner only).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-PARTNER
       x-action-id: confirm_booking
@@ -613,11 +880,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/partner/bookings/{booking_id}/reject:
+  /api/arb/partner/bookings/{booking_id}/reject:
     post:
       operationId: arb_partner_bookings_reject
       summary: Reject booking
-      description: Reject a booking (partner only)
+      description: |
+        Reject a booking (partner only).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
       tags:
         - APP-PARTNER
       x-action-id: reject_booking
@@ -657,11 +931,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/admin/config:
+  /api/arb/admin/config:
     get:
       operationId: arb_admin_config_get
       summary: Get configuration
-      description: Get ARB service configuration (admin only)
+      description: |
+        Get ARB service configuration (admin only).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:arb/config
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
       tags:
         - DASH-ADMIN
       x-rbac-role: admin
@@ -682,7 +963,14 @@ paths:
     patch:
       operationId: arb_admin_config_update
       summary: Update configuration
-      description: Update ARB service configuration (admin only, step-up required)
+      description: |
+        Update ARB service configuration (admin only, step-up required).
+        
+        Service Scope: ARB
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: dash-admin:arb/config
+        Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
       tags:
         - DASH-ADMIN
       x-action-id: update_config
@@ -708,11 +996,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/admin/kpis:
+  /api/arb/admin/kpis:
     get:
       operationId: arb_admin_kpis_get
       summary: Get KPIs
-      description: Get ARB service KPIs (admin only)
+      description: |
+        Get ARB service KPIs (admin only).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: dash-admin:arb/kpis
+        Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
       tags:
         - DASH-ADMIN
       x-rbac-role: admin
@@ -727,11 +1022,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/support/disputes:
+  /api/arb/support/disputes:
     get:
       operationId: arb_support_disputes_list
       summary: List disputes
-      description: List booking disputes (support only)
+      description: |
+        List booking disputes (support only).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:arb/disputes
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-rbac-role: support
@@ -757,11 +1059,18 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/support/bookings/{booking_id}:
+  /api/arb/support/bookings/{booking_id}:
     get:
       operationId: arb_support_bookings_get
       summary: Get support booking
-      description: Get booking details with audit messages (support only)
+      description: |
+        Get booking details with audit messages (support only).
+        
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: high
+        Surface: dash-support:arb/booking-details
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-rbac-role: support
@@ -779,19 +1088,26 @@ paths:
                     $ref: '#/components/schemas/Booking'
                   chat_messages:
                     type: array
-                  items:
-                    $ref: '#/components/schemas/ArbChatMessage'
+                    items:
+                      $ref: '#/components/schemas/ArbChatMessage'
         '404':
           $ref: '#/components/responses/NotFound'
         default:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
-  /arb/support/resolutions:
+  /api/arb/support/resolutions:
     post:
       operationId: arb_support_resolutions_apply
       summary: Apply dispute resolution
-      description: Apply dispute resolution (support only, step-up required)
+      description: |
+        Apply dispute resolution (support only, step-up required).
+        
+        Service Scope: ARB+WLT
+        Finance Impact: high
+        Privacy Impact: high
+        Surface: dash-support:arb/resolutions
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
       tags:
         - DASH-SUPPORT
       x-action-id: apply_resolution
@@ -819,6 +1135,481 @@ paths:
           $ref: '#/components/responses/Problem'
       security:
         - bearerAuth: []
+
+  /api/arb/disputes/{dispute_id}/messages:
+    get:
+      operationId: arb_dispute_messages_list
+      summary: List dispute messages
+      description: |
+        List chat messages for a dispute.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:arb/dispute-chat
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: dispute_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Dispute ID
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of dispute messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessage'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: arb_dispute_message_send
+      summary: Send dispute message
+      description: |
+        Send a chat message in a dispute.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:arb/dispute-chat
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: dispute_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Dispute ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/disputes/{dispute_id}/escalate:
+    post:
+      operationId: arb_dispute_escalate
+      summary: Escalate dispute
+      description: |
+        Escalate a dispute to support.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-user:arb/dispute-escalate
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: dispute_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Dispute ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EscalateDisputeRequest'
+      responses:
+        '200':
+          description: Dispute escalated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/vouchers:
+    get:
+      operationId: arb_vouchers_list
+      summary: List user vouchers
+      description: |
+        List vouchers available to the authenticated user.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:arb/vouchers
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of vouchers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Voucher'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/personal/offers:
+    get:
+      operationId: arb_personal_offers_list
+      summary: List personal offers
+      description: |
+        List personalized offers for the authenticated user.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-user:arb/personal-offers
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of personal offers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Offer'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/personal/offers/{offer_id}:
+    patch:
+      operationId: arb_personal_offer_update
+      summary: Update personal offer
+      description: |
+        Update a personal offer (accept/reject/modify).
+
+        Service Scope: ARB
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:arb/personal-offers
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: offer_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Offer ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOfferRequest'
+      responses:
+        '200':
+          description: Offer updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/partner/personal/offers:
+    get:
+      operationId: arb_partner_personal_offers_list
+      summary: List partner personal offers
+      description: |
+        List personal offers for the authenticated partner.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: low
+        Surface: app-partner:arb/personal-offers
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of personal offers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Offer'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/partner/finance/overview:
+    get:
+      operationId: arb_partner_finance_overview
+      summary: Partner finance overview
+      description: |
+        Get financial overview for the authenticated partner.
+
+        Service Scope: ARB+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:arb/finance
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Finance overview
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceOverview'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/partner/finance/ledger:
+    get:
+      operationId: arb_partner_finance_ledger
+      summary: Partner finance ledger
+      description: |
+        Get financial ledger entries for the authenticated partner.
+
+        Service Scope: ARB+WLT
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:arb/finance
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: from_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Start date (inclusive)
+        - name: to_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: End date (inclusive)
+      responses:
+        '200':
+          description: Ledger entries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LedgerEntry'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/arb/partner/bookings/{booking_id}/chat/messages:
+    get:
+      operationId: arb_partner_chat_messages_list
+      summary: List partner booking chat messages
+      description: |
+        List chat messages for a partner booking.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:arb/booking-chat
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: booking_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Booking ID
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of chat messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessage'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: arb_partner_chat_messages_create
+      summary: Send partner booking chat message
+      description: |
+        Send a chat message in a partner booking.
+
+        Service Scope: ARB
+        Finance Impact: none
+        Privacy Impact: medium
+        Surface: app-partner:arb/booking-chat
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: booking_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Booking ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   schemas:
     MoneyValue:
@@ -1207,6 +1998,7 @@ components:
         id:
           type: string
           format: uuid
+          description: Message ID
         booking_id:
           type: string
           format: uuid
@@ -1690,11 +2482,23 @@ components:
         type: string
   responses:
     NotFound:
-      description: Resource not found
+      description: Not found (404) error response.
       content:
-        application/json:
+        application/problem+json:
           schema:
             $ref: '#/components/schemas/Problem'
+          examples:
+            not_found:
+              summary: Not found example
+              description: Not found error response
+              value:
+                type: https://errors.bthwani.com/common/not_found
+                title: Not Found
+                status: 404
+                code: ARB-404-NOT-FOUND
+                detail: The requested resource was not found.
+                traceId: '00000000000000000000000000000000'
+                errors: []
     Problem:
       description: Error response
       content:

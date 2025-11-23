@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { tokens } from '../../lib/tokens';
 
 interface EmptyStateProps {
   title: string;
@@ -26,21 +27,21 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 32,
+    padding: tokens.spacing[8],
   },
   iconContainer: {
-    marginBottom: 16,
+    marginBottom: tokens.spacing[4],
   },
   title: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#666',
-    marginBottom: 8,
+    fontSize: tokens.typography.fontSizes.lg,
+    fontWeight: tokens.typography.fontWeights.semibold,
+    color: tokens.colors.text.secondary,
+    marginBottom: tokens.spacing[2],
     textAlign: 'center',
   },
   message: {
-    fontSize: 14,
-    color: '#999',
+    fontSize: tokens.typography.fontSizes.sm,
+    color: tokens.colors.text.muted,
     textAlign: 'center',
   },
 });

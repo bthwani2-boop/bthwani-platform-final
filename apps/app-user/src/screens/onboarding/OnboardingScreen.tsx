@@ -4,11 +4,12 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
   Dimensions,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { tokens } from '../../lib/tokens';
+import { Button } from '../../components/ui/Button';
 
 const { width } = Dimensions.get('window');
 
@@ -94,15 +95,21 @@ export const OnboardingScreen: React.FC = () => {
 
         <View style={styles.buttons}>
           {currentPage < onboardingData.length - 1 && (
-            <TouchableOpacity style={styles.skipButton} onPress={handleSkip}>
-              <Text style={styles.skipText}>تخطي</Text>
-            </TouchableOpacity>
+            <Button
+              variant="ghost"
+              onPress={handleSkip}
+              style={styles.skipButton}
+            >
+              تخطي
+            </Button>
           )}
-          <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
-            <Text style={styles.nextText}>
+          <Button
+            variant="primary"
+            onPress={handleNext}
+            style={styles.nextButton}
+          >
               {currentPage === onboardingData.length - 1 ? 'ابدأ' : 'التالي'}
-            </Text>
-          </TouchableOpacity>
+          </Button>
         </View>
       </View>
     </View>
@@ -112,51 +119,53 @@ export const OnboardingScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: tokens.colors.background.primary,
   },
   page: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 32,
+    padding: tokens.spacing[8],
   },
   icon: {
-    fontSize: 80,
-    marginBottom: 32,
+    fontSize: tokens.typography.fontSizes['5xl'],
+    marginBottom: tokens.spacing[8],
   },
   title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 16,
+    fontSize: tokens.typography.fontSizes['3xl'],
+    fontWeight: tokens.typography.fontWeights.bold,
+    color: tokens.colors.text.primary,
+    marginBottom: tokens.spacing[4],
     textAlign: 'center',
+    fontFamily: tokens.typography.fontFamilies.arabic[0],
   },
   description: {
-    fontSize: 16,
-    color: '#666',
+    fontSize: tokens.typography.fontSizes.base,
+    color: tokens.colors.text.secondary,
     textAlign: 'center',
-    lineHeight: 24,
-    paddingHorizontal: 32,
+    lineHeight: tokens.typography.lineHeights.normal,
+    paddingHorizontal: tokens.spacing[8],
+    fontFamily: tokens.typography.fontFamilies.arabic[0],
   },
   footer: {
-    padding: 24,
-    paddingBottom: 48,
+    padding: tokens.spacing[6],
+    paddingBottom: tokens.spacing[12],
   },
   pagination: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginBottom: 24,
-    gap: 8,
+    marginBottom: tokens.spacing[6],
+    gap: tokens.spacing[2],
   },
   dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#ddd',
+    width: tokens.spacing[2],
+    height: tokens.spacing[2],
+    borderRadius: tokens.borderRadius.sm,
+    backgroundColor: tokens.colors.neutral[300],
   },
   dotActive: {
-    backgroundColor: '#0066CC',
-    width: 24,
+    backgroundColor: tokens.colors.primary.main,
+    width: tokens.spacing[6],
   },
   buttons: {
     flexDirection: 'row',
@@ -164,21 +173,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   skipButton: {
-    padding: 12,
-  },
-  skipText: {
-    fontSize: 16,
-    color: '#666',
+    padding: tokens.spacing[3],
   },
   nextButton: {
-    backgroundColor: '#0066CC',
-    paddingHorizontal: 32,
-    paddingVertical: 12,
-    borderRadius: 8,
-  },
-  nextText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+    minWidth: tokens.spacing[16],
   },
 });

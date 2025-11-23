@@ -1,17 +1,9 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
-    "declaration": true,
     "removeComments": true,
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
-    "target": "ES2021",
-    "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
-    "skipLibCheck": true,
     "strictNullChecks": true,
     "noImplicitAny": true,
     "strictBindCallApply": true,
@@ -22,20 +14,8 @@
     "strictPropertyInitialization": false,
     "useUnknownInCatchVariables": false,
     "resolveJsonModule": true,
-    "strict": true,
-    "paths": {
-      "@core/*": ["src/core/*"],
-      "@shared/*": ["src/shared/*"],
-      "@modules/*": ["src/modules/*"],
-      "@services/*": ["services/*"],
-      "@bthwani/api-types": ["libs/shared/api-types/src/index.ts"],
-      "@bthwani/api-types/*": ["libs/shared/api-types/src/*"],
-      "@bthwani/api-clients": ["libs/shared/api-clients/src/index.ts"],
-      "@bthwani/api-clients/*": ["libs/shared/api-clients/src/*"],
-      "@bthwani/http-core": ["libs/shared/http-core/src/index.ts"],
-      "@bthwani/http-core/*": ["libs/shared/http-core/src/*"]
-    }
+    "strict": true
   },
   "include": ["src/**/*", "services/**/*", "test/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "extends": "./tsconfig.base.json"
 }

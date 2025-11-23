@@ -1,0 +1,10 @@
+screen_id,component_or_hook,old_http_call,new_client_method,operation_id,status,test_coverage,notes,Service Scope,Finance Impact,Privacy Impact,Surface,Guard Tags
+APP_USER_MRF_REPORT_CREATE,MrfReportScreen,POST /api/mrf/reports,mrfClient.mrf_report_create,mrf_report_create,planned,unit,Create lost/found report,MRF,none,high,"app-user:mrf/report-create|web-app:mrf/report-create","G-PRIVACY-EXPORT|G-NO-SECRETS|G-TRACE=1.0"
+APP_USER_MRF_REPORTS_LIST,MrfReportsScreen,GET /api/mrf/reports,mrfClient.mrf_reports_list,mrf_reports_list,planned,unit,List user reports with filters,MRF,none,high,"app-user:mrf/reports|web-app:mrf/reports","G-PRIVACY-EXPORT|G-NO-SECRETS|G-TRACE=1.0"
+APP_USER_MRF_REPORT_DETAILS,MrfReportScreen,GET /api/mrf/reports/{id},mrfClient.mrf_report_get,mrf_report_get,planned,unit,Fetch detailed report info,MRF,none,high,"app-user:mrf/report-details|web-app:mrf/report-details","G-PRIVACY-EXPORT|G-NO-SECRETS|G-TRACE=1.0"
+APP_USER_MRF_MATCHES_LIST,MrfReportScreen,GET /api/mrf/reports/{id}/matches,mrfClient.mrf_report_matches_list,mrf_report_matches_list,planned,unit,List matches for report,MRF,none,medium,"app-user:mrf/matches-suggestions","G-TRACE=1.0"
+APP_USER_MRF_MATCH_RESPOND,MrfMatchReviewScreen,POST /api/mrf/matches/{matchId}/confirm,mrfClient.mrf_match_respond,mrf_match_respond,planned,unit,Respond to suggested match (confirm/reject),MRF,none,medium,"app-user:mrf/match-review","G-TRACE=1.0"
+APP_USER_MRF_CLAIM_CREATE,MrfClaimsScreen,POST /api/mrf/claims/start,mrfClient.mrf_claim_create,mrf_claim_create,planned,unit,Start claim verification flow,MRF,none,high,"app-user:mrf/claim-start","G-PRIVACY-EXPORT|G-NO-SECRETS|G-TRACE=1.0"
+APP_USER_MRF_CHAT_LIST,MrfChatScreen,GET /api/mrf/chats/{threadId}/messages,mrfClient.mrf_messages_list,mrf_messages_list,planned,unit,Read chat messages between parties,MRF,none,high,"app-user:mrf/chat-thread","G-PRIVACY-EXPORT|G-NO-SECRETS|G-TRACE=1.0"
+APP_USER_MRF_CHAT_SEND,MrfChatScreen,POST /api/mrf/chats/{threadId}/messages,mrfClient.mrf_message_create,mrf_message_create,planned,unit,Send new chat message,MRF,none,high,"app-user:mrf/chat-thread","G-PRIVACY-EXPORT|G-NO-SECRETS|G-TRACE=1.0"
+

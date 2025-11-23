@@ -16,6 +16,15 @@
       "compilerOptions": {
         "tsConfigPath": "tsconfig.json"
       }
+    },
+    "shared/ui": {
+      "type": "library",
+      "root": "libs/shared/ui",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/ui/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared/ui/tsconfig.lib.json"
+      }
     }
   }
 }

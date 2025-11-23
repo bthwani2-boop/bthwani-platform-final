@@ -21,8 +21,25 @@ jobs:
         run: npm run check:openapi
       - name: Run OpenAPI guard
         run: node scripts/guard_openapi.mjs
-      - name: Run routes parity guard
-        run: node scripts/guard_routes_parity.mjs
+
+  oas_validation:
+    name: 'oas / lint + clients'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run OpenAPI lint
+        run: pnpm oas:lint
+      - name: Generate OpenAPI clients & types
+        run: pnpm oas:all
+      - name: Ensure generated clients unchanged
+        run: |
+          git diff --quiet -- libs/shared/api-types libs/shared/api-clients
 
   gates_build:
     name: 'gates / build'
@@ -186,7 +203,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo parity ok
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run routes parity guard (warn)
+        run: GUARDS_MODE=warn node scripts/guard_routes_parity.mjs
+
+  guard_routes_parity_ssot:
+    name: 'guards / G-SSOT-PARITY'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run routes parity guard (fail for SSoT)
+        run: GUARDS_MODE=fail node scripts/guard_routes_parity.mjs --services=kwd,mrf,knz,esf,amn
+
+  guard_http_shared:
+    name: 'guards / G-HTTP-SHARED'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run HTTP guard ESLint
+        run: npx eslint "apps/**/*.{ts,tsx}" "dashboards/**/*.{ts,tsx}" "web/**/*.{ts,tsx}"
 
   guard_snapshot_stale_block:
     name: 'guards / G-SNAPSHOT-STALE-BLOCK'
@@ -392,6 +444,9 @@ jobs:
       - guard_backup_policy
       - guard_trace
       - guard_parity
+      - guard_routes_parity_ssot
+      - guard_http_shared
+      - oas_validation
       - guard_snapshot_stale_block
       - guard_db_migrations_idempotent
       - guard_sbom_licenses

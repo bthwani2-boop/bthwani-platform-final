@@ -1,156 +1,461 @@
 openapi: 3.0.3
 info:
-  title: BThwani — Help (SND) API (سند)
-  version: '2025-02-01'
-  description: |
-    Specialized services (SND - سند) for the BThwani platform.
-    
-    This service provides specialized service requests with routing, chat, and completion workflows.
-    
-    Features:
-    - Request creation (specialized only)
-    - Routing engine (specialized provider/manual queue)
-    - Encrypted chat with phone masking
-    - Provider management and assignment
-    - Admin configuration and KPIs
-    - Support dispute resolution
-    
-    Note: Instant help requests have been migrated to DSH Thwani submodule.
-    
-    Service Code: SRV-SND-01
-    Namespace: /api/snd/*
-    Timezone: Asia/Aden
-    Default Currency: YER
+  title: BThwani — Service Requests (SND) API
+  description: Service requests and provider management API
   contact:
     name: BThwani Support
     email: support@bthwani.com
+  version: '1.0.0'
 servers:
   - url: https://api-dev.bthwani.com
-    description: Development environment
+    description: Dev
   - url: https://api-stage.bthwani.com
-    description: Staging environment
+    description: Stage
   - url: https://api.bthwani.com
-    description: Production environment
-x-host-policy:
-  https://api.bthwani.com:
-    scope: SRV-SND-01 v1.0 API
-    allowedOrigins:
-      - https://app.bthwani.com
-      - https://admin.bthwani.com
-    notes:
-      - JWT bearerAuth required; Idempotency-Key mandatory for writes.
-      - Chat messages encrypted with AES-256-GCM.
-      - Phone numbers masked in all responses.
-      - Wallet=Ledger internal only (no bank payouts).
+    description: Prod
 tags:
   - name: APP-USER
-    description: User-facing endpoints
-  - name: DASH-ADMIN
-    description: Admin dashboard endpoints
-  - name: DASH-SUPPORT
-    description: Support console endpoints
-  - name: SYSTEM
-    description: System endpoints (health)
+    description: User service request endpoints
+  - name: APP-PARTNER
+    description: Partner service request endpoints
+  - name: APP-CAPTAIN
+    description: Captain service request endpoints
 paths:
-  /api/snd/requests:
+  /api/snd/requests/{request_id}/close:
     post:
-      operationId: snd_requests_create
-      summary: Create SND request
+      operationId: snd_request_close_with_code
+      summary: Close service request
       description: |
-        Create a new specialized service request.
-        
-        Specialized requests are chat-only tracking with external payment processing.
-        
-        Requires Idempotency-Key header.
+        Close a service request with completion code.
+
+        Service Scope: SND
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-user:snd-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
-      x-action-id: create_request
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: customer
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SndCreateRequest'
+              $ref: '#/components/schemas/CloseServiceRequest'
       responses:
-        '201':
-          description: Request created successfully
+        '200':
+          description: Request closed successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SndRequest'
-        default:
-          $ref: '#/components/responses/Problem'
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/dashboard:
+    get:
+      operationId: snd_provider_dashboard
+      summary: Get provider dashboard
+      description: |
+        Get service provider dashboard with key metrics.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:snd-provider-dashboard
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Provider dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderDashboard'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/earnings:
+    get:
+      operationId: snd_provider_earnings
+      summary: Get provider earnings
+      description: |
+        Get service provider earnings summary.
+
+        Service Scope: SND
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:snd-provider-earnings
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [weekly, monthly, yearly]
+            default: monthly
+          description: Earnings period
+      responses:
+        '200':
+          description: Provider earnings data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderEarnings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/payouts:
+    post:
+      operationId: snd_provider_payout_request
+      summary: Request provider payout
+      description: |
+        Request payout for service provider earnings.
+
+        Service Scope: SND
+        Finance Impact: high
+        Privacy Impact: medium
+        Surface: app-user:snd-provider-payouts
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
       security:
         - bearerAuth: []
       parameters:
         - $ref: '#/components/parameters/Idempotency-Key'
-    get:
-      operationId: snd_requests_list_user
-      summary: List user requests
-      description: List SND requests for the authenticated user
-      tags:
-        - APP-USER
-      x-action-id: list_requests
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Auth,Problem,Pagination)
-      x-rbac-role: customer
-      parameters:
-        - $ref: '#/components/parameters/Status'
-        - $ref: '#/components/parameters/RequestType'
-        - $ref: '#/components/parameters/Cursor'
-        - $ref: '#/components/parameters/Limit'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutRequest'
       responses:
-        '200':
-          description: Requests list
+        '201':
+          description: Payout request created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SndRequestList'
-        default:
-          $ref: '#/components/responses/Problem'
+                $ref: '#/components/schemas/PayoutRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/requests/{request_id}/assign:
+    post:
+      operationId: snd_request_assign
+      summary: Assign service request
+      description: |
+        Assign a service request to a provider.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-user:snd-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
       security:
         - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Request assigned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/requests/{request_id}/complete:
+    post:
+      operationId: snd_request_complete
+      summary: Complete service request
+      description: |
+        Mark a service request as completed.
+
+        Service Scope: SND
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-user:snd-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteServiceRequest'
+      responses:
+        '200':
+          description: Request completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/requests/{request_id}/cancel:
+    post:
+      operationId: snd_request_cancel
+      summary: Cancel service request
+      description: |
+        Cancel a service request.
+
+        Service Scope: SND
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-user:snd-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelServiceRequest'
+      responses:
+        '200':
+          description: Request cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # User endpoints
+  /api/snd/requests:
+    get:
+      operationId: snd_requests_list
+      summary: List service requests
+      description: |
+        List service requests for the authenticated user.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-user:snd-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, assigned, in_progress, completed, cancelled]
+          description: Filter by request status
+      responses:
+        '200':
+          description: List of service requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ServiceRequest'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: snd_requests_create
+      summary: Create service request
+      description: |
+        Create a new service request.
+
+        Service Scope: SND
+        Finance Impact: medium
+        Privacy Impact: medium
+        Surface: app-user:snd-create-request
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-USER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateServiceRequest'
+      responses:
+        '201':
+          description: Service request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
   /api/snd/requests/{request_id}:
     get:
       operationId: snd_request_get_user
-      summary: Get request details
-      description: Get SND request details (accessible by requester or provider)
+      summary: Get service request details
+      description: |
+        Get detailed information about a service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-user:snd-request-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
-      x-action-id: get_request
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Auth,Problem,PathParam)
-      x-rbac-role: customer
+      security:
+        - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/RequestId'
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
       responses:
         '200':
-          description: Request details
+          description: Service request details
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SndRequest'
+                $ref: '#/components/schemas/ServiceRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
+        '500':
+          $ref: '#/components/responses/InternalServerError'
     post:
       operationId: snd_request_status_update
-      summary: Update request status
-      description: Update request status (requester or provider)
+      summary: Update service request status
+      description: |
+        Update the status of a service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-user:snd-request-status
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
-      x-action-id: update_status
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: customer
+      security:
+        - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/RequestId'
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
@@ -160,733 +465,981 @@ paths:
               $ref: '#/components/schemas/UpdateRequestStatus'
       responses:
         '200':
-          description: Status updated successfully
+          description: Request status updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SndRequest'
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
   /api/snd/requests/{request_id}/messages:
     get:
       operationId: snd_messages_list
-      summary: List chat messages
-      description: List chat messages for a request (requester, provider, or support)
+      summary: List request messages
+      description: |
+        List chat messages for a service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:snd-chat
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
-      x-action-id: list_messages
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Auth,Problem,Pagination)
-      x-rbac-role: customer
+      security:
+        - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/RequestId'
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
       responses:
         '200':
-          description: Chat messages list
+          description: List of messages
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatMessageList'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessage'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
     post:
       operationId: snd_message_create
-      summary: Send chat message
+      summary: Send message
       description: |
-        Send a chat message (encrypted with AES-256-GCM, phone/link masked).
-        Only for participants (requester or provider).
+        Send a chat message for a service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-user:snd-chat-send
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
         - APP-USER
-      x-action-id: create_message
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,Problem)
-      x-rbac-role: customer
+      security:
+        - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/RequestId'
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SndCreateChatMessage'
+              $ref: '#/components/schemas/CreateMessage'
       responses:
         '201':
           description: Message sent successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SndChatMessage'
-        default:
-          $ref: '#/components/responses/Problem'
+                $ref: '#/components/schemas/ChatMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # Captain endpoints
+  /api/snd/captain/requests:
+    get:
+      operationId: snd_requests_list_captain
+      summary: List captain requests
+      description: |
+        List service requests assigned to the captain.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-captain:snd-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-CAPTAIN
       security:
         - bearerAuth: []
-  /api/snd/admin/config:
-    get:
-      operationId: snd_admin_config_get
-      summary: Get SND configuration
-      description: Get SND service configuration (admin only)
-      tags:
-        - DASH-ADMIN
-      x-action-id: get_config
-      x-entity-code: SRV-SND-01
-      x-rbac-role: admin
       parameters:
-        - $ref: '#/components/parameters/SndConfigScope'
-        - $ref: '#/components/parameters/ScopeValue'
-        - $ref: '#/components/parameters/CategoryId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [assigned, in_progress, completed]
+          description: Filter by request status
       responses:
         '200':
-          description: Configuration
+          description: List of captain requests
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  config:
-                    type: object
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-    patch:
-      operationId: snd_admin_config_update
-      summary: Update SND configuration
-      description: Update SND service configuration (admin only, step-up required)
-      tags:
-        - DASH-ADMIN
-      x-action-id: update_config
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,StepUp,Problem)
-      x-rbac-role: admin
-      parameters:
-        - $ref: '#/components/parameters/Idempotency-Key'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SndUpdateConfig'
-      responses:
-        '200':
-          description: Configuration updated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/admin/kpis:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ServiceRequest'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/captain/requests/{request_id}:
     get:
-      operationId: snd_admin_kpis
-      summary: Get SND KPIs
-      description: Get SND service KPIs and metrics (admin/ops/finance only)
+      operationId: snd_request_get_captain
+      summary: Get captain request details
+      description: |
+        Get detailed information about a captain's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-captain:snd-request-details
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
       tags:
-        - DASH-ADMIN
-      x-action-id: get_kpis
-      x-entity-code: SRV-SND-01
-      x-rbac-role: admin
-      parameters:
-        - name: startDate
-          in: query
-          required: false
-          schema:
-            type: string
-            format: date-time
-        - name: endDate
-          in: query
-          required: false
-          schema:
-            type: string
-            format: date-time
-      responses:
-        '200':
-          description: KPIs and metrics
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndKPIs'
-        default:
-          $ref: '#/components/responses/Problem'
+        - APP-CAPTAIN
       security:
         - bearerAuth: []
-  /api/snd/support/cases:
-    get:
-      operationId: snd_support_cases_list
-      summary: List support cases
-      description: List SND support cases (support only)
-      tags:
-        - DASH-SUPPORT
-      x-action-id: list_cases
-      x-entity-code: SRV-SND-01
-      x-rbac-role: support
       parameters:
-        - $ref: '#/components/parameters/Status'
-        - $ref: '#/components/parameters/RequestType'
-        - $ref: '#/components/parameters/CategoryId'
-        - $ref: '#/components/parameters/Cursor'
-        - $ref: '#/components/parameters/Limit'
-      responses:
-        '200':
-          description: Support cases list
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SndRequestList'
-        default:
-          $ref: '#/components/responses/Problem'
-      security:
-        - bearerAuth: []
-  /api/snd/support/cases/{case_id}:
-    get:
-      operationId: snd_support_case_detail
-      summary: Get case details
-      description: Get support case details with audit messages (support only)
-      tags:
-        - DASH-SUPPORT
-      x-action-id: get_case
-      x-entity-code: SRV-SND-01
-      x-rbac-role: support
-      parameters:
-        - name: case_id
+        - name: request_id
           in: path
           required: true
           schema:
             type: string
             format: uuid
+          description: Service request ID
       responses:
         '200':
-          description: Case details with chat messages
+          description: Service request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/captain/requests/{request_id}/accept:
+    post:
+      operationId: snd_request_accept_captain
+      summary: Accept captain request
+      description: |
+        Accept a service request as captain.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-captain:snd-request-accept
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-CAPTAIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+            schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Request accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/captain/requests/{request_id}/close-code:
+    post:
+      operationId: snd_request_generate_close_code
+      summary: Generate close code
+      description: |
+        Generate a close code for completing a service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-captain:snd-request-close-code
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-CAPTAIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+        required: true
+            schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Close code generated successfully
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  request:
-                    $ref: '#/components/schemas/SndRequest'
-                  messages:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/SndChatMessage'
+                  close_code:
+                    type: string
+                    description: Generated close code
+                  expires_at:
+                    type: string
+                    format: date-time
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/captain/requests/{request_id}/status:
+    post:
+      operationId: snd_request_status_update_captain
+      summary: Update captain request status
+      description: |
+        Update the status of a captain's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-captain:snd-request-status
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-CAPTAIN
       security:
         - bearerAuth: []
-  /api/snd/support/actions:
-    post:
-      operationId: snd_support_action_apply
-      summary: Apply support action
-      description: |
-        Apply support action (discount, cancel, reroute, manual close, escalate).
-        Step-up required for sensitive operations.
-      tags:
-        - DASH-SUPPORT
-      x-action-id: apply_support_action
-      x-entity-code: SRV-SND-01
-      x-guards: PASS(Idem,Auth,StepUp,Problem)
-      x-rbac-role: support
       parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
         - $ref: '#/components/parameters/Idempotency-Key'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApplySupportAction'
+              $ref: '#/components/schemas/UpdateRequestStatus'
       responses:
         '200':
-          description: Action applied successfully
+          description: Request status updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SndRequest'
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
-        default:
-          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/captain/requests/{request_id}/messages:
+    get:
+      operationId: snd_messages_list_captain
+      summary: List captain messages
+      description: |
+        List chat messages for a captain's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-captain:snd-chat-list
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-CAPTAIN
       security:
         - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessage'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: snd_message_create_captain
+      summary: Send captain message
+      description: |
+        Send a chat message for a captain's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-captain:snd-chat-send
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-CAPTAIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMessage'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # Partner/Provider endpoints
+  /api/snd/provider/requests:
+    get:
+      operationId: snd_provider_requests_list
+      summary: List provider requests
+      description: |
+        List service requests available to the provider.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-partner:snd-provider-requests
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, assigned, in_progress, completed]
+          description: Filter by request status
+        - name: service_type
+          in: query
+          schema:
+            type: string
+          description: Filter by service type
+      responses:
+        '200':
+          description: List of provider requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ServiceRequest'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/requests/{request_id}:
+    get:
+      operationId: snd_provider_request_get
+      summary: Get provider request details
+      description: |
+        Get detailed information about a provider's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-partner:snd-provider-request
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+        required: true
+            schema:
+            type: string
+            format: uuid
+          description: Service request ID
+      responses:
+        '200':
+          description: Service request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/requests/{request_id}/accept:
+    post:
+      operationId: snd_provider_request_accept
+      summary: Accept provider request
+      description: |
+        Accept a service request as provider.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-partner:snd-provider-accept
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Request accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/requests/{request_id}/status:
+    patch:
+      operationId: snd_provider_request_status_update
+      summary: Update provider request status
+      description: |
+        Update the status of a provider's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: low
+        Surface: app-partner:snd-provider-status
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRequestStatus'
+      responses:
+        '200':
+          description: Request status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/requests/{request_id}/messages:
+    get:
+      operationId: snd_provider_messages_list
+      summary: List provider messages
+      description: |
+        List chat messages for a provider's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:snd-provider-messages
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessage'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: snd_provider_message_create
+      summary: Send provider message
+      description: |
+        Send a chat message for a provider's service request.
+
+        Service Scope: SND
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:snd-provider-message-send
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMessage'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/snd/provider/requests/{request_id}/complete:
+    post:
+      operationId: snd_provider_request_complete
+      summary: Complete provider request
+      description: |
+        Mark a provider's service request as completed.
+
+        Service Scope: SND
+        Finance Impact: medium
+        Privacy Impact: low
+        Surface: app-partner:snd-provider-complete
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Service request ID
+        - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteServiceRequest'
+      responses:
+        '200':
+          description: Request completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   schemas:
-    SndRequest:
+    ServiceRequest:
       type: object
-      required:
-        - id
-        - requester_id
-        - type
-        - title
-        - description
-        - status
-        - created_at
-        - updated_at
       properties:
-        id:
+        request_id:
           type: string
           format: uuid
-        requester_id:
-          type: string
-        type:
-          type: string
-          enum:
-            - specialized
-        category_id:
-          type: string
-          format: uuid
-          nullable: true
-        title:
-          type: string
-          maxLength: 500
-        description:
-          type: string
-        images:
-          type: array
-          items:
-            type: string
-          nullable: true
-        location:
-          type: object
-          nullable: true
-          properties:
-            lat:
-              type: number
-            lon:
-              type: number
-        address:
-          type: string
-          maxLength: 500
-          nullable: true
         status:
           type: string
-          enum:
-            - pending
-            - routed
-            - accepted
-            - in_progress
-            - completed
-            - cancelled
-            - escalated
-            - disputed
-        routing_type:
+          enum: [pending, assigned, in_progress, completed, cancelled, closed]
+        service_type:
           type: string
-          enum:
-            - specialized_provider
-            - manual_queue
-          nullable: true
-        assigned_provider_id:
+          example: "home_cleaning"
+        description:
           type: string
-          nullable: true
-        routed_at:
+        provider_id:
+            type: string
+          format: uuid
+        customer_id:
+          type: string
+          format: uuid
+        scheduled_at:
           type: string
           format: date-time
-          nullable: true
-        accepted_at:
-          type: string
-          format: date-time
-          nullable: true
-        in_progress_at:
-          type: string
-          format: date-time
-          nullable: true
         completed_at:
           type: string
           format: date-time
-          nullable: true
-        cancelled_at:
-          type: string
-          format: date-time
-          nullable: true
-        escalation_reason:
-          type: string
-          nullable: true
-        resolution_time_minutes:
-          type: integer
-          nullable: true
         created_at:
           type: string
           format: date-time
         updated_at:
           type: string
           format: date-time
-    SndCreateRequest:
-      type: object
-      required:
-        - type
-        - title
-        - description
-      properties:
-        type:
-          type: string
-          enum:
-            - specialized
-        category_id:
-          type: string
-          format: uuid
-        title:
-          type: string
-          maxLength: 500
-        description:
-          type: string
-        images:
-          type: array
-          items:
-            type: string
-        location:
-          type: object
-          properties:
-            lat:
-              type: number
-            lon:
-              type: number
-        address:
-          type: string
-          maxLength: 500
-    UpdateRequestStatus:
-      type: object
-      required:
-        - status
-      properties:
-        status:
-          type: string
-          enum:
-            - pending
-            - routed
-            - accepted
-            - in_progress
-            - completed
-            - cancelled
-            - escalated
-            - disputed
-        reason:
-          type: string
-          maxLength: 500
-    AcceptRequest:
+
+    CloseServiceRequest:
       type: object
       properties:
+        completion_code:
+          type: string
+          enum: [satisfied, issues_resolved, no_show, other]
         notes:
           type: string
           maxLength: 500
-    SndRequestList:
-      type: object
-      properties:
-        items:
-          type: array
-          items:
-            $ref: '#/components/schemas/SndRequest'
-        next_cursor:
-          type: string
-          nullable: true
-    SndChatMessage:
-      type: object
       required:
-        - id
-        - request_id
-        - sender_id
-        - recipient_id
-        - direction
-        - body_encrypted
-        - created_at
+        - completion_code
+
+    ProviderDashboard:
+      type: object
       properties:
-        id:
+        provider_id:
           type: string
           format: uuid
+        active_requests:
+          type: integer
+        completed_today:
+          type: integer
+        earnings_today:
+          type: number
+          format: decimal
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        upcoming_schedule:
+          type: array
+          items:
+      type: object
+      properties:
         request_id:
           type: string
           format: uuid
-        sender_id:
+              scheduled_at:
           type: string
-        recipient_id:
+                format: date-time
+              service_type:
           type: string
-        direction:
-          type: string
-          enum:
-            - requester_to_provider
-            - provider_to_requester
-        body_encrypted:
-          type: string
-          description: Decrypted message body (encrypted at rest)
-        phone_masked:
-          type: string
-          nullable: true
-        links_masked:
-          type: array
-          items:
-            type: string
-          nullable: true
-        is_read:
-          type: boolean
-          default: false
-        read_at:
-          type: string
-          format: date-time
-          nullable: true
-        is_urgent:
-          type: boolean
-          default: false
-        created_at:
-          type: string
-          format: date-time
-    SndCreateChatMessage:
-      type: object
-      required:
-        - body
-      properties:
-        body:
-          type: string
-          maxLength: 2000
-        is_urgent:
-          type: boolean
-          default: false
-    ChatMessageList:
+
+    ProviderEarnings:
       type: object
       properties:
-        items:
-          type: array
-          items:
-            $ref: '#/components/schemas/SndChatMessage'
-        next_cursor:
-          type: string
-          nullable: true
-    SndUpdateConfig:
-      type: object
-      required:
-        - scope
-        - key
-        - value
-      properties:
-        scope:
-          type: string
-          enum:
-            - global
-            - region
-            - category
-            - category_region
-        scope_value:
-          type: string
-        category_id:
+        provider_id:
           type: string
           format: uuid
-        key:
+        period:
           type: string
-        value:
+        total_earnings:
+          type: number
+          format: decimal
+        completed_services:
+          type: integer
+        average_rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        pending_payout:
+          type: number
+          format: decimal
+        breakdown:
+          type: array
+          items:
+      type: object
+      properties:
+              date:
+          type: string
+                format: date
+              earnings:
+                type: number
+                format: decimal
+              services_count:
+                type: integer
+
+    PayoutRequest:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: decimal
+          minimum: 0
+        currency:
+          type: string
+          default: "SAR"
+        payout_method:
+          type: string
+          enum: ["bank_transfer", "wallet"]
+        bank_details:
+      type: object
+      properties:
+            account_number:
+          type: string
+            iban:
+          type: string
+            bank_name:
+          type: string
+      required:
+        - amount
+        - payout_method
+
+    CompleteServiceRequest:
           type: object
-        description:
-          type: string
-        is_active:
-          type: boolean
-          default: true
-    ApplySupportAction:
-      type: object
-      required:
-        - request_id
-        - action
-        - reason
       properties:
-        request_id:
+        completion_notes:
           type: string
-          format: uuid
-        action:
-          type: string
-          enum:
-            - discount
-            - cancel
-            - reroute
-            - manual_close
-            - escalate
-        reason:
+          maxLength: 1000
+        customer_rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        customer_feedback:
           type: string
           maxLength: 500
-        discount_amount_yer:
-          type: integer
-          minimum: 0
-          description: Discount amount in YER (for discount action)
-        new_assigned_id:
-          type: string
-          description: New provider ID (for reroute action)
-    SndKPIs:
+
+    CancelServiceRequest:
       type: object
       properties:
-        requests_total:
-          type: integer
-        requests_specialized_count:
-          type: integer
-        sla_compliance_rate:
-          type: number
-        cancellation_rate:
-          type: number
-        dispute_rate:
-          type: number
-        reroute_count:
-          type: integer
-        avg_resolution_time_minutes:
-          type: number
-        requests_by_status:
-          type: object
-          additionalProperties:
-            type: integer
-        requests_by_type:
-          type: object
-          additionalProperties:
-            type: integer
-    Problem:
-      type: object
-      description: RFC7807-compliant error envelope with service catalog codes.
+        cancellation_reason:
+          type: string
+          enum: [customer_request, provider_unavailable, service_issue, other]
+        notes:
+          type: string
+          maxLength: 500
       required:
-        - type
-        - title
-        - status
-        - code
-        - traceId
-      properties:
-        type:
-          type: string
-          format: uri
-          description: Machine-readable problem type URI.
-        title:
-          type: string
-          description: Human-readable summary of the error condition.
-        status:
-          type: integer
-          description: HTTP status code applied to the response.
-        code:
-          type: string
-          description: Service-specific error code following {SERVICE}-{HTTP}-{KEY}.
-          pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
-        detail:
-          type: string
-          description: Additional context; must not contain raw PII.
-        traceId:
-          type: string
-          description: Correlation identifier to link logs and traces.
-        instance:
-          type: string
-          format: uri
-          description: Optional URI reference to a support ticket or incident.
-        errorCatalog:
-          $ref: '#/components/schemas/ErrorCatalog'
-        errors:
-          type: array
-          description: Field-level validation or domain errors.
-          items:
-            $ref: '#/components/schemas/ProblemDetail'
-    ProblemDetail:
+        - cancellation_reason
+
+  responses:
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
       type: object
       properties:
-        field:
+              error:
           type: string
-          description: Field or entity associated with the error detail.
+              message:
+          type: string
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+      type: object
+      properties:
+              error:
+          type: string
         message:
           type: string
-          description: Localized, sanitized description safe for clients and logs.
-    ErrorCode:
-      type: string
-      description: Application-specific standardized error code.
-      pattern: '^[A-Z]{3}-[0-9]{3}-[A-Z0-9\-]+$'
-      example: SVR-500-UNEXPECTED
-    ErrorCatalog:
-      type: array
-      description: Enumerated catalog of standard error codes relevant to the context.
-      minItems: 1
-      uniqueItems: true
-      items:
-        $ref: '#/components/schemas/ErrorCode'
-  parameters:
-    RequestId:
-      name: request_id
-      in: path
-      required: true
-      schema:
-        type: string
-        format: uuid
-    Status:
-      name: status
-      in: query
-      required: false
-      description: Filter by status
-      schema:
-        type: string
-    RequestType:
-      name: type
-      in: query
-      required: false
-      schema:
-        type: string
-        enum:
-          - specialized
-    CategoryId:
-      name: category_id
-      in: query
-      required: false
-      description: Filter by category ID
-      schema:
-        type: string
-        format: uuid
-    Cursor:
-      name: cursor
-      in: query
-      required: false
-      description: Cursor for pagination
-      schema:
-        type: string
-    Limit:
-      name: limit
-      in: query
-      required: false
-      description: Maximum number of items to return
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 20
-    Idempotency-Key:
-      name: Idempotency-Key
-      in: header
-      required: true
-      description: Idempotency key for safely retrying requests.
-      schema:
-        type: string
-    SndConfigScope:
-      name: scope
-      in: query
-      required: false
-      description: Configuration scope filter
-      schema:
-        type: string
-        enum:
-          - global
-          - region
-          - category
-          - category_region
-    ScopeValue:
-      name: scope_value
-      in: query
-      required: false
-      schema:
-        type: string
-  responses:
     NotFound:
       description: Resource not found
       content:
         application/json:
-          schema:
-            $ref: '#/components/schemas/Problem'
-    Problem:
-      description: Error response
+      schema:
+            type: object
+            properties:
+              error:
+        type: string
+              message:
+        type: string
+    Conflict:
+      description: Request conflict
       content:
         application/json:
-          schema:
-            $ref: '#/components/schemas/Problem'
+      schema:
+            type: object
+            properties:
+              error:
+        type: string
+              message:
+        type: string
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+      schema:
+            type: object
+            properties:
+              error:
+        type: string
+              message:
+                type: string
+
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+      description: Unique key to prevent duplicate requests
+
   securitySchemes:
     bearerAuth:
       type: http

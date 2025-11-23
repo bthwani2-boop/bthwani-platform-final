@@ -5,150 +5,796 @@
 
 
 export interface paths {
-  "/admin/audit/logs": {
+  "/api/amn/quotes": {
     /**
-     * Search audit logs by entity/action/date
-     * @description Search audit logs by entity/action/date
+     * Create price quote and estimated arrival time
+     * @description Create a price quote for a trip between pickup and dropoff locations.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:amn/quote, web-app:amn/quote
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
+    post: operations["amn_quote_create"];
+  };
+  "/api/amn/trips": {
+    /**
+     * List passenger trips
+     * @description List trips for the authenticated passenger with cursor-based pagination.
+     *
+     * Service Scope: AMN
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trips, web-app:amn/trips
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_trips_list"];
+    /**
+     * Create new trip from accepted quote
+     * @description Create a new trip based on an accepted quote.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-create, web-app:amn/trip-create
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_create"];
+  };
+  "/api/amn/trips/{id}": {
+    /**
+     * Get trip details
+     * @description Get current status and details of a specific trip.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_trip_get"];
+  };
+  "/api/amn/trips/{id}/cancel": {
+    /**
+     * Cancel trip (passenger)
+     * @description Cancel a pending or in-progress trip.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_cancel"];
+  };
+  "/api/amn/trips/{id}/rating": {
+    /**
+     * Rate completed trip
+     * @description Submit rating and feedback for a completed trip.
+     *
+     * Service Scope: AMN
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-rating, web-app:amn/trip-rating
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    post: operations["amn_trip_rate"];
+  };
+  "/api/amn/trips/{id}/sos": {
+    /**
+     * Create SOS event (passenger)
+     * @description Trigger an SOS event for an in-progress trip.
+     *
+     * Service Scope: AMN+SND
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:amn/trip-sos, web-app:amn/trip-sos
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["amn_trip_sos"];
+  };
+  "/api/amn/trips/{id}/offers": {
+    /**
+     * Create counter offer (passenger)
+     * @description Create a counter offer for trip pricing.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_offer_create"];
+  };
+  "/api/amn/trips/{id}/offers/{offer_id}/accept": {
+    /**
+     * Accept captain's offer (passenger)
+     * @description Accept a counter offer from captain.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_offer_accept"];
+  };
+  "/api/amn/places/suggestions": {
+    /**
+     * Autocomplete places
+     * @description Get place suggestions for pickup/dropoff locations.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:amn/places, web-app:amn/places
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    get: operations["amn_places_autocomplete"];
+  };
+  "/api/amn/driver/trips/{id}": {
+    /**
+     * Get assigned trip details (captain)
+     * @description Get details of assigned trip for captain.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_trip_get_assigned"];
+  };
+  "/api/amn/driver/trips/{id}/accept": {
+    /**
+     * Accept assigned trip (captain)
+     * @description Accept an assigned trip.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-accept
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_accept"];
+  };
+  "/api/amn/driver/trips/{id}/status": {
+    /**
+     * Update trip status (captain)
+     * @description Update trip status (arrived, onboard, in_trip, completed).
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-status
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_update_status"];
+  };
+  "/api/amn/driver/trips/{id}/payment-confirm": {
+    /**
+     * Confirm payment (captain)
+     * @description Confirm payment receipt (cash) or verify wallet payment.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/payment-confirm
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_confirm_payment"];
+  };
+  "/api/amn/driver/trips/{id}/sos": {
+    /**
+     * Create SOS event (captain)
+     * @description Trigger an SOS event for an in-progress trip (captain).
+     *
+     * Service Scope: AMN+SND
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-captain:amn/trip-sos
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["amn_trip_sos_driver"];
+  };
+  "/api/amn/driver/trips/{id}/offers/{offer_id}/respond": {
+    /**
+     * Respond to passenger offer (captain)
+     * @description Accept, reject, or counter passenger's offer.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-offers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_trip_offer_respond"];
+  };
+  "/api/amn/captain/offers": {
+    /**
+     * List pending offers (captain)
+     * @description List pending trip offers for the authenticated captain.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/offers
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_captain_offers_list"];
+  };
+  "/api/amn/captain/offers/{offer_id}/accept": {
+    /**
+     * Accept offer (captain)
+     * @description Accept, reject, or counter a trip offer.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/offers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_captain_offer_accept"];
+  };
+  "/api/amn/captain/trips": {
+    /**
+     * List captain trips
+     * @description List trips for the authenticated captain with cursor-based pagination.
+     *
+     * Service Scope: AMN
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trips
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_captain_trips_list"];
+  };
+  "/api/amn/captain/trips/{id}/status": {
+    /**
+     * Update trip status (captain)
+     * @description Update trip status (arrived, onboard, in_trip, completed).
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/trip-status
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_captain_trip_update_status"];
+  };
+  "/api/amn/negotiations": {
+    /**
+     * Start fare negotiation (passenger)
+     * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_negotiation_start"];
+  };
+  "/api/amn/negotiations/{id}": {
+    /**
+     * Get negotiation session
+     * @description Get negotiation session details.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:amn/negotiation, app-captain:amn/negotiation
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_negotiation_get"];
+  };
+  "/api/amn/negotiations/{id}/propose": {
+    /**
+     * Propose next round (passenger)
+     * @description Propose a new fare for the next negotiation round.
+     *
+     * Service Scope: AMN
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_negotiation_propose_next"];
+  };
+  "/api/amn/captain/negotiations/{id}/respond": {
+    /**
+     * Respond to negotiation (captain)
+     * @description Accept or reject a negotiation proposal.
+     *
+     * Service Scope: AMN+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/negotiation
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["amn_captain_negotiation_respond"];
+  };
+  "/api/amn/captain/negotiations": {
+    /**
+     * List negotiations (captain)
+     * @description List negotiation sessions for the authenticated captain.
+     *
+     * Service Scope: AMN
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-captain:amn/negotiations
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["amn_captain_negotiations_list"];
+  };
+  "/api/arb/offers": {
+    /**
+     * Search offers
+     * @description Search and filter service offers.
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:arb/offers, web-app:arb/offers
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    get: operations["arb_offers_search"];
+    /**
+     * Create offer
+     * @description Create a new service offer with deposit rules.
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/offer-create, web-partner:arb/offer-create
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_offers_create"];
+  };
+  "/api/arb/offers/{offer_id}": {
+    /**
+     * Get offer details
+     * @description Get offer details by ID.
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:arb/offer-details, web-app:arb/offer-details
+     * Guard Tags: G-TRACE=1.0
+     */
+    get: operations["arb_offers_get"];
+    /**
+     * Update offer
+     * @description Update offer details (partner only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/offer-edit, web-partner:arb/offer-edit
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    patch: operations["arb_offers_update"];
+  };
+  "/api/arb/bookings": {
+    /**
+     * List customer bookings
+     * @description List bookings for authenticated customer.
+     *
+     * Service Scope: ARB
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:arb/bookings, web-app:arb/bookings
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["arb_bookings_list"];
+    /**
+     * Create booking
+     * @description Create a new booking with escrow hold.
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-create, web-app:arb/booking-create
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_bookings_create"];
+  };
+  "/api/arb/bookings/{booking_id}": {
+    /**
+     * Get booking details
+     * @description Get booking details by ID (customer or partner).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["arb_bookings_get"];
+    /**
+     * Update booking status
+     * @description Update booking status (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_bookings_update_status"];
+  };
+  "/api/arb/bookings/{booking_id}/status": {
+    /**
+     * Update booking status via status endpoint
+     * @description Update booking status using the status endpoint (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_bookings_update_status_via_path"];
+  };
+  "/api/arb/bookings/{booking_id}/confirm": {
+    /**
+     * Confirm booking
+     * @description Confirm a booking (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_bookings_confirm"];
+  };
+  "/api/arb/bookings/{booking_id}/reject": {
+    /**
+     * Reject booking
+     * @description Reject a booking (customer or partner).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_bookings_reject"];
+  };
+  "/api/arb/bookings/{booking_id}/chat/messages": {
+    /**
+     * List chat messages
+     * @description List chat messages for a booking (customer or partner).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    get: operations["arb_chat_messages_list"];
+    /**
+     * Send chat message
+     * @description Send a chat message (encrypted, phone/link masked).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["arb_chat_messages_create"];
+  };
+  "/api/arb/bookings/{booking_id}/chat/escalate": {
+    /**
+     * Escalate chat to support
+     * @description Escalate a booking chat to support (customer or partner).
+     *
+     * Service Scope: ARB+SND
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["arb_chat_escalate"];
+  };
+  "/api/arb/bookings/{booking_id}/chat/audit": {
+    /**
+     * Get audit chat messages
+     * @description Get unencrypted chat messages for compliance (support/admin only, step-up required).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["arb_chat_audit_get"];
+  };
+  "/api/arb/bookings/{booking_id}/amendments": {
+    /**
+     * List booking amendments
+     * @description List amendments for a booking (customer or partner).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["arb_amendments_list"];
+    /**
+     * Create booking amendment
+     * @description Create a booking amendment (price change or schedule change).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_amendments_create"];
+  };
+  "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept": {
+    /**
+     * Accept amendment
+     * @description Accept a booking amendment (counterparty only).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_amendments_accept"];
+  };
+  "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject": {
+    /**
+     * Reject amendment
+     * @description Reject a booking amendment (counterparty only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+     * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_amendments_reject"];
+  };
+  "/api/arb/partner/bookings": {
+    /**
+     * List partner bookings
+     * @description List bookings for authenticated partner.
+     *
+     * Service Scope: ARB
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/bookings, web-partner:arb/bookings
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["arb_partner_bookings_list"];
+  };
+  "/api/arb/partner/bookings/{booking_id}": {
+    /**
+     * Get partner booking details
+     * @description Get booking details by ID (partner only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    get: operations["arb_partner_bookings_get"];
+  };
+  "/api/arb/partner/bookings/{booking_id}/confirm": {
+    /**
+     * Confirm booking
+     * @description Confirm a booking (partner only).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_partner_bookings_confirm"];
+  };
+  "/api/arb/partner/bookings/{booking_id}/reject": {
+    /**
+     * Reject booking
+     * @description Reject a booking (partner only).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["arb_partner_bookings_reject"];
+  };
+  "/api/arb/admin/config": {
+    /**
+     * Get configuration
+     * @description Get ARB service configuration (admin only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:arb/config
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+     */
+    get: operations["arb_admin_config_get"];
+    /**
+     * Update configuration
+     * @description Update ARB service configuration (admin only, step-up required).
+     *
+     * Service Scope: ARB
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-admin:arb/config
+     * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+     */
+    patch: operations["arb_admin_config_update"];
+  };
+  "/api/arb/admin/kpis": {
+    /**
+     * Get KPIs
+     * @description Get ARB service KPIs (admin only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:arb/kpis
+     * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
+     */
+    get: operations["arb_admin_kpis_get"];
+  };
+  "/api/arb/support/disputes": {
+    /**
+     * List disputes
+     * @description List booking disputes (support only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:arb/disputes
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["arb_support_disputes_list"];
+  };
+  "/api/arb/support/bookings/{booking_id}": {
+    /**
+     * Get support booking
+     * @description Get booking details with audit messages (support only).
+     *
+     * Service Scope: ARB
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:arb/booking-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["arb_support_bookings_get"];
+  };
+  "/api/arb/support/resolutions": {
+    /**
+     * Apply dispute resolution
+     * @description Apply dispute resolution (support only, step-up required).
+     *
+     * Service Scope: ARB+WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: dash-support:arb/resolutions
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
+     */
+    post: operations["arb_support_resolutions_apply"];
+  };
+  "/assets/assets": {
+    /**
+     * List assets
+     * @description List all fixed assets
+     */
+    get: operations["assets_list_assets"];
+    /**
+     * Create asset
+     * @description Create a new fixed asset
+     */
+    post: operations["assets_create_asset"];
+  };
+  "/assets/assets/{id}": {
+    /**
+     * Get asset by ID
+     * @description Get asset details by ID
+     */
+    get: operations["assets_get_asset"];
+  };
+  "/assets/depreciation/calculate": {
+    /**
+     * Calculate depreciation
+     * @description Calculate depreciation for assets
+     */
+    post: operations["assets_calculate_depreciation"];
+  };
+  "/admin/audit/logs": {
+    /** Search audit logs by entity/action/date */
     get: operations["dash_admin_audit_search"];
   };
   "/admin/decisions": {
-    /**
-     * List governance decisions and statuses.
-     * @description List governance decisions and statuses.
-     */
+    /** List governance decisions and statuses. */
     get: operations["admin_decisions_list"];
   };
   "/admin/dls/orders": {
-    /**
-     * List platform orders with filters
-     * @description List platform orders with filters
-     */
+    /** List platform orders with filters */
     get: operations["dash_admin_orders_list"];
   };
   "/admin/dls/orders/{order_id}": {
-    /**
-     * Get order details with audit trail
-     * @description Get order details with audit trail
-     */
+    /** Get order details with audit trail */
     get: operations["dash_admin_orders_get"];
   };
   "/admin/feature-flags": {
-    /**
-     * List feature flags with environment and scope.
-     * @description List feature flags with environment and scope.
-     */
+    /** List feature flags with environment and scope. */
     get: operations["admin_feature_flags_list"];
   };
   "/admin/feature-flags/{flag}/toggle": {
-    /**
-     * Toggle a feature flag on/off for a scope.
-     * @description Toggle a feature flag on/off for a scope.
-     */
+    /** Toggle a feature flag on/off for a scope. */
     post: operations["admin_feature_flag_toggle"];
   };
   "/admin/fin/settlements": {
-    /**
-     * Create vendor settlement batch (dual-sign required)
-     * @description Create vendor settlement batch (dual-sign required)
-     */
+    /** Create vendor settlement batch (dual-sign required) */
     post: operations["dash_admin_fin_settlement_create"];
   };
   "/admin/fin/settlements/{batch_id}/approve": {
-    /**
-     * Approve settlement batch (dual-sign)
-     * @description Approve settlement batch (dual-sign)
-     */
+    /** Approve settlement batch (dual-sign) */
     post: operations["dash_admin_fin_settlement_approve"];
   };
   "/admin/metrics": {
-    /**
-     * Admin overview metrics
-     * @description Admin overview metrics
-     */
+    /** Admin overview metrics */
     get: operations["dash_admin_metrics_get"];
   };
   "/admin/partners": {
-    /**
-     * List partners with filters
-     * @description List partners with filters
-     */
+    /** List partners with filters */
     get: operations["dash_admin_partners_list"];
-    /**
-     * Create partner account
-     * @description Create partner account
-     */
+    /** Create partner account */
     post: operations["dash_admin_partners_create"];
   };
   "/admin/partners/{partner_id}": {
-    /**
-     * Load partner details including policies/zones.
-     * @description Load partner details including policies/zones.
-     */
+    /** Load partner details including policies/zones. */
     get: operations["admin_partner_get"];
-    /**
-     * Update partner profile and policies
-     * @description Update partner profile and policies
-     */
+    /** Update partner profile and policies */
     patch: operations["dash_admin_partners_update"];
   };
   "/admin/partners/{partner_id}/approve": {
-    /**
-     * Approve partner after KYC review.
-     * @description Approve partner after KYC review.
-     */
+    /** Approve partner after KYC review. */
     post: operations["admin_partner_approve"];
   };
   "/admin/partners/{partner_id}/reject": {
-    /**
-     * Reject partner application with reason.
-     * @description Reject partner application with reason.
-     */
+    /** Reject partner application with reason. */
     post: operations["admin_partner_reject"];
   };
   "/admin/runtime/vars": {
-    /**
-     * List runtime variables with scope precedence.
-     * @description List runtime variables with scope precedence.
-     */
+    /** List runtime variables with scope precedence. */
     get: operations["admin_runtime_vars_list"];
-    /**
-     * Update runtime VAR_* with audit and previews
-     * @description Update runtime VAR_* with audit and previews
-     */
+    /** Update runtime VAR_* with audit and previews */
     patch: operations["dash_admin_runtime_vars_update"];
   };
   "/admin/runtime/vars/{key}": {
-    /**
-     * Create or update a runtime variable.
-     * @description Create or update a runtime variable.
-     */
+    /** Create or update a runtime variable. */
     put: operations["admin_runtime_var_upsert"];
-    /**
-     * Delete a runtime variable.
-     * @description Delete a runtime variable.
-     */
+    /** Delete a runtime variable. */
     delete: operations["admin_runtime_var_delete"];
   };
   "/admin/security/rotate-keys": {
-    /**
-     * Rotate keys; enforce vault storage; record audit
-     * @description Rotate keys; enforce vault storage; record audit
-     */
+    /** Rotate keys; enforce vault storage; record audit */
     post: operations["dash_admin_security_rotate_keys"];
   };
   "/admin/users": {
-    /**
-     * List users with roles and status.
-     * @description List users with roles and status.
-     */
+    /** List users with roles and status. */
     get: operations["admin_users_list"];
   };
   "/admin/users/{user_id}/roles": {
-    /**
-     * Assign or update user roles with step-up.
-     * @description Assign or update user roles with step-up.
-     */
+    /** Assign or update user roles with step-up. */
     post: operations["admin_user_role_assign"];
   };
   "/api/bi/alerts": {
@@ -196,637 +842,723 @@ export interface paths {
     post: operations["bi_reports_create"];
   };
   "/api/crm/customers": {
-    /**
-     * Search customers, masked PII, cursor pagination.
-     * @description Search customers, masked PII, cursor pagination.
-     */
+    /** Search customers, masked PII, cursor pagination. */
     get: operations["crm_customers_search"];
   };
   "/api/crm/customers/{customer_id}": {
-    /**
-     * Customer profile with masking and role-based reveal.
-     * @description Customer profile with masking and role-based reveal.
-     */
+    /** Customer profile with masking and role-based reveal. */
     get: operations["crm_customer_get"];
   };
   "/api/crm/customers/{customer_id}/unmask-request": {
-    /**
-     * Create controlled unmask request; requires Step-Up and auditing.
-     * @description Create controlled unmask request; requires Step-Up and auditing.
-     */
+    /** Create controlled unmask request; requires Step-Up and auditing. */
     post: operations["crm_customer_unmask_request"];
   };
   "/api/crm/exports/masked": {
-    /**
-     * Start masked export; Privacy-Export enforced.
-     * @description Start masked export; Privacy-Export enforced.
-     */
+    /** Start masked export; Privacy-Export enforced. */
     post: operations["crm_export_masked"];
   };
   "/api/crm/exports/unmasked/dry-run": {
-    /**
-     * Dry-run only unmasked export; blocked in Sensitive Mode.
-     * @description Dry-run only unmasked export; blocked in Sensitive Mode.
-     */
+    /** Dry-run only unmasked export; blocked in Sensitive Mode. */
     post: operations["crm_export_unmasked_dryrun"];
   };
   "/api/crm/inbound/messages": {
-    /**
-     * Inbound provider messages; signature + anti-replay enforced.
-     * @description Inbound provider messages; signature + anti-replay enforced.
-     */
+    /** Inbound provider messages; signature + anti-replay enforced. */
     post: operations["crm_inbound_webhook"];
   };
   "/api/crm/reports": {
-    /**
-     * List available CRM reports.
-     * @description List available CRM reports.
-     */
+    /** List available CRM reports. */
     get: operations["crm_reports_list"];
-    /**
-     * Generate a report; background job id returned.
-     * @description Generate a report; background job id returned.
-     */
+    /** Generate a report; background job id returned. */
     post: operations["crm_reports_generate"];
   };
   "/api/crm/tickets": {
-    /**
-     * List tickets with cursor pagination; masked PII.
-     * @description List tickets with cursor pagination; masked PII.
-     */
+    /** List tickets with cursor pagination; masked PII. */
     get: operations["crm_tickets_list"];
   };
   "/api/crm/tickets/{ticket_id}": {
-    /**
-     * Get ticket details and timeline.
-     * @description Get ticket details and timeline.
-     */
+    /** Get ticket details and timeline. */
     get: operations["crm_ticket_get"];
   };
   "/api/crm/tickets/{ticket_id}/assign": {
-    /**
-     * Assign ticket to agent; step-up may be required.
-     * @description Assign ticket to agent; step-up may be required.
-     */
+    /** Assign ticket to agent; step-up may be required. */
     post: operations["crm_ticket_assign"];
   };
   "/api/crm/tickets/{ticket_id}/messages": {
-    /**
-     * Post a masked reply; AES-GCM field encryption; audit log.
-     * @description Post a masked reply; AES-GCM field encryption; audit log.
-     */
+    /** Post a masked reply; AES-GCM field encryption; audit log. */
     post: operations["crm_ticket_reply"];
   };
   "/api/crm/tickets/{ticket_id}/read-ack": {
-    /**
-     * Acknowledge messages as read.
-     * @description Acknowledge messages as read.
-     */
+    /** Acknowledge messages as read. */
     post: operations["crm_ticket_read_ack"];
   };
   "/api/crm/tickets/{ticket_id}/tags": {
-    /**
-     * Update tags.
-     * @description Update tags.
-     */
+    /** Update tags. */
     patch: operations["crm_ticket_tags_update"];
   };
   "/api/crm/unmask/{request_id}/approve": {
-    /**
-     * Approve unmask after dual control.
-     * @description Approve unmask after dual control.
-     */
+    /** Approve unmask after dual control. */
     post: operations["crm_customer_unmask_approve"];
   };
   "/api/dls/cancel-reasons": {
-    /**
-     * List allowed cancel reasons.
-     * @description List allowed cancel reasons.
-     */
+    /** List allowed cancel reasons. */
     get: operations["dls_cancel_reasons_list"];
   };
+  "/api/dls/captain/status": {
+    /** Toggle captain status (on-duty/off-duty). */
+    post: operations["dls_captain_status_toggle"];
+  };
   "/api/dls/captain/availability": {
-    /**
-     * Set on-duty/off-duty and service zones.
-     * @description Set on-duty/off-duty and service zones.
-     */
+    /** Set on-duty/off-duty and service zones. */
     post: operations["dls_cap_availability_set"];
   };
   "/api/dls/captain/earnings": {
-    /**
-     * Captain earnings summary.
-     * @description Captain earnings summary.
-     */
+    /** Captain earnings summary. */
     get: operations["dls_cap_earnings_get"];
   };
+  "/api/dls/captain/cod-balance": {
+    /** Get captain COD (Cash on Delivery) balance. */
+    get: operations["dls_captain_cod_balance"];
+  };
   "/api/dls/captain/location": {
-    /**
-     * Periodic captain location heartbeat.
-     * @description Periodic captain location heartbeat.
-     */
+    /** Periodic captain location heartbeat. */
     post: operations["dls_cap_location_update"];
   };
   "/api/dls/captain/orders": {
-    /**
-     * List assigned/available orders for captain (cursor/limit).
-     * @description List assigned/available orders for captain (cursor/limit).
-     */
+    /** List assigned/available orders for captain (cursor/limit). */
     get: operations["dls_cap_orders_list"];
   };
   "/api/dls/captain/orders/{order_id}": {
-    /**
-     * Get order details and current state.
-     * @description Get order details and current state.
-     */
+    /** Get order details and current state. */
     get: operations["dls_cap_orders_get"];
   };
   "/api/dls/captain/orders/{order_id}/accept": {
-    /**
-     * Accept an available order.
-     * @description Accept an available order.
-     */
+    /** Accept an available order. */
     post: operations["dls_cap_orders_accept"];
   };
   "/api/dls/captain/orders/{order_id}/arrived-customer": {
-    /**
-     * Mark arrived at customer location.
-     * @description Mark arrived at customer location.
-     */
+    /** Mark arrived at customer location. */
     post: operations["dls_cap_orders_arrived_customer"];
   };
   "/api/dls/captain/orders/{order_id}/arrived-store": {
-    /**
-     * Mark arrived at store.
-     * @description Mark arrived at store.
-     */
+    /** Mark arrived at store. */
     post: operations["dls_cap_orders_arrived_store"];
   };
   "/api/dls/captain/orders/{order_id}/chat/messages": {
-    /**
-     * Chat history with masking and pagination.
-     * @description Chat history with masking and pagination.
-     */
+    /** Chat history with masking and pagination. */
     get: operations["dls_cap_chat_list"];
-    /**
-     * Send chat message with phone/links masking.
-     * @description Send chat message with phone/links masking.
-     */
+    /** Send chat message with phone/links masking. */
     post: operations["dls_cap_chat_send"];
   };
   "/api/dls/captain/orders/{order_id}/chat/read-ack": {
-    /**
-     * Mark chat messages as read.
-     * @description Mark chat messages as read.
-     */
+    /** Mark chat messages as read. */
     post: operations["dls_cap_chat_read_ack"];
   };
   "/api/dls/captain/orders/{order_id}/delivered": {
-    /**
-     * Close order with PoD code when required.
-     * @description Close order with PoD code when required.
-     */
+    /** Close order with PoD code when required. */
     post: operations["dls_cap_orders_delivered"];
   };
   "/api/dls/captain/orders/{order_id}/picked-up": {
-    /**
-     * Confirm items picked up.
-     * @description Confirm items picked up.
-     */
+    /** Confirm items picked up. */
     post: operations["dls_cap_orders_picked_up"];
   };
   "/api/dls/captain/orders/{order_id}/reject": {
-    /**
-     * Reject an offered order.
-     * @description Reject an offered order.
-     */
+    /** Reject an offered order. */
     post: operations["dls_cap_orders_reject"];
   };
   "/api/dls/captain/orders/{order_id}/timeline": {
-    /**
-     * View order event timeline.
-     * @description View order event timeline.
-     */
+    /** View order event timeline. */
     get: operations["dls_cap_orders_timeline_get"];
   };
   "/api/dls/inbound/messages": {
-    /**
-     * Inbound provider messages webhook.
-     * @description Inbound provider messages webhook.
-     */
+    /** Inbound provider messages webhook. */
     post: operations["dls_inbound_messages_webhook"];
   };
+  "/api/dls/home": {
+    /**
+     * Load DSH home feed
+     * @description Load DSH home feed (categories + featured stores) for current zone/city.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/home, web-app:dls/home
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    get: operations["dsh_home_load"];
+  };
+  "/api/dls/home/banners": {
+    /**
+     * List DSH banners & campaigns
+     * @description Fetch marketing banners and campaigns for DSH home by zone.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/home, web-app:dls/home
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    get: operations["dsh_home_banners_list"];
+  };
+  "/api/dls/zone/select": {
+    /**
+     * Change active DSH zone
+     * @description Switch active delivery zone/city and refresh home feed.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/zone-picker, web-app:header/zone-picker
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    post: operations["dsh_zone_change"];
+  };
+  "/api/dls/stores": {
+    /**
+     * List stores by category
+     * @description List stores for a given category with filters (rating, ETA, distance).
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/stores-list, web-app:dls/stores-list
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    get: operations["dsh_stores_list"];
+  };
+  "/api/dls/stores/{store_id}/items": {
+    /**
+     * List store items/menu
+     * @description List items/menu for a store with variants/options.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+     * Guard Tags: G-TRACE=1.0
+     */
+    get: operations["dsh_store_items_list"];
+  };
+  "/api/dls/search": {
+    /**
+     * Search items/stores
+     * @description Search within DSH (stores/items) using text and filters.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:dls/search, web-app:dls/search
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+     */
+    get: operations["dsh_search_items"];
+  };
+  "/api/dls/cart/init": {
+    /**
+     * Init or load cart
+     * @description Create or load active cart for user, zone and store(s).
+     *
+     * Service Scope: DSH
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    post: operations["dsh_cart_init"];
+  };
+  "/api/dls/cart/{cart_id}/items": {
+    /**
+     * Add item to cart
+     * @description Add item with options to active cart and recalc line totals.
+     *
+     * Service Scope: DSH
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    post: operations["dsh_cart_item_add"];
+  };
+  "/api/dls/cart/{cart_id}/items/{item_id}": {
+    /**
+     * Update/remove cart item
+     * @description Update quantity/options or remove an item from cart.
+     *
+     * Service Scope: DSH
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    patch: operations["dsh_cart_item_update"];
+  };
+  "/api/dls/cart/{cart_id}/pricing": {
+    /**
+     * Price cart snapshot
+     * @description Calculate cart totals (subtotal, delivery fees) with timeout guard.
+     *
+     * Service Scope: DSH
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
+     */
+    get: operations["dsh_cart_price"];
+  };
+  "/api/dls/cart/{cart_id}/coupon/apply": {
+    /**
+     * Apply coupon to cart
+     * @description Validate and apply coupon/discount to cart if enabled.
+     *
+     * Service Scope: DSH+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:dls/cart, web-app:dls/cart
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+     */
+    post: operations["dsh_cart_coupon_apply"];
+  };
+  "/api/dls/checkout/payment-method": {
+    /**
+     * Select payment method
+     * @description Select payment method for DSH order (COD, wallet, later).
+     *
+     * Service Scope: DSH+WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:dls/checkout, web-app:dls/checkout
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["dsh_checkout_payment_method_select"];
+  };
+  "/api/dls/orders/{order_id}/chat": {
+    /**
+     * Open order chat
+     * @description Open user-captain chat room for specific DSH order.
+     *
+     * Service Scope: DSH
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:dls/order-chat, app-captain:dls/order-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    get: operations["dsh_order_chat_open"];
+  };
+  "/api/dls/orders/{order_id}/disputes": {
+    /**
+     * Open dispute/support case
+     * @description Open dispute or support ticket for specific DSH order.
+     *
+     * Service Scope: DSH+ARB+MRF
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-user:dls/order-details, dash-crm:dls/case-create
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["dsh_order_dispute_open"];
+  };
   "/api/dls/orders": {
-    /**
-     * List user orders with pagination.
-     * @description List user orders with pagination.
-     */
+    /** List user orders with pagination. */
     get: operations["dls_orders_list"];
-    /**
-     * Create order according to channel and payment.
-     * @description Create order according to channel and payment.
-     */
+    /** Create order according to channel and payment. */
     post: operations["dls_orders_create"];
   };
   "/api/dls/orders/{order_id}": {
-    /**
-     * Get order details including state history.
-     * @description Get order details including state history.
-     */
+    /** Get order details including state history. */
     get: operations["dls_orders_get"];
-    /**
-     * Confirm Dark-Store slot or update order minor fields.
-     * @description Confirm Dark-Store slot or update order minor fields.
-     */
+    /** Confirm Dark-Store slot or update order minor fields. */
     patch: operations["dls_orders_update"];
   };
   "/api/dls/orders/{order_id}/cancel": {
-    /**
-     * Cancel order within free window if allowed.
-     * @description Cancel order within free window if allowed.
-     */
+    /** Cancel order within free window if allowed. */
     post: operations["dls_orders_cancel"];
   };
   "/api/dls/orders/{order_id}/chat/messages": {
     /**
-     * List chat messages with cursor pagination.
-     * @description List chat messages with cursor pagination.
+     * List chat messages with cursor pagination..
+     * @description ? PLANNED: Customer-facing chat messages feature scheduled for future implementation.
      */
     get: operations["dls_chat_list"];
     /**
-     * Send chat message with masking and field encryption.
-     * @description Send chat message with masking and field encryption.
+     * Send chat message with masking and field encryption..
+     * @description ? PLANNED: Customer-facing chat send feature scheduled for future implementation.
      */
     post: operations["dls_chat_send"];
   };
   "/api/dls/orders/{order_id}/chat/read-ack": {
     /**
-     * Acknowledge chat messages as read.
-     * @description Acknowledge chat messages as read.
+     * Acknowledge chat messages as read..
+     * @description ? PLANNED: Customer-facing chat read acknowledgment feature scheduled for future implementation.
      */
     post: operations["dls_chat_read_ack"];
   };
   "/api/dls/orders/{order_id}/eta": {
-    /**
-     * Get ETA independent of tracking UI.
-     * @description Get ETA independent of tracking UI.
-     */
+    /** Get ETA independent of tracking UI.. */
     get: operations["dls_orders_eta_get"];
   };
   "/api/dls/orders/{order_id}/feedback": {
     /**
-     * Submit feedback for order/store/captain.
-     * @description Submit feedback for order/store/captain.
+     * Submit feedback for order/store/captain..
+     * @description ? PLANNED: Order feedback feature scheduled for future implementation.
      */
     post: operations["dls_feedback_create"];
   };
   "/api/dls/orders/{order_id}/notes": {
     /**
-     * List order notes with pagination.
-     * @description List order notes with pagination.
+     * List order notes with pagination..
+     * @description ? PLANNED: Customer-facing order notes list feature scheduled for future implementation.
      */
     get: operations["dls_order_notes_list"];
     /**
-     * Add short encrypted note to order timeline.
-     * @description Add short encrypted note to order timeline.
+     * Add short encrypted note to order timeline..
+     * @description ? PLANNED: Customer-facing order notes create feature scheduled for future implementation.
      */
     post: operations["dls_order_notes_create"];
   };
   "/api/dls/orders/{order_id}/pickup/close": {
     /**
-     * Close pickup using 6-digit code.
-     * @description Close pickup using 6-digit code.
+     * Close pickup using 6-digit code..
+     * @description ? PLANNED: Pickup close feature scheduled for future implementation.
      */
     post: operations["dls_pickup_close"];
   };
   "/api/dls/orders/{order_id}/pod/verify": {
     /**
-     * Verify proof of delivery for platform channel.
-     * @description Verify proof of delivery for platform channel.
+     * Verify proof of delivery for platform channel..
+     * @description ? PLANNED: Proof of delivery verification feature scheduled for future implementation.
      */
     post: operations["dls_pod_verify"];
   };
   "/api/dls/orders/{order_id}/receipt": {
     /**
-     * Get final receipt for the order.
-     * @description Get final receipt for the order.
+     * Get final receipt for the order..
+     * @description ? PLANNED: Order receipt feature scheduled for future implementation.
      */
     get: operations["dls_receipt_get"];
   };
   "/api/dls/orders/{order_id}/reorder": {
-    /**
-     * Reorder quickly from a previous order.
-     * @description Reorder quickly from a previous order.
-     */
+    /** Reorder quickly from a previous order.. */
     post: operations["dls_orders_reorder"];
   };
   "/api/dls/orders/{order_id}/timeline": {
-    /**
-     * Get order timeline with timestamps and notes.
-     * @description Get order timeline with timestamps and notes.
-     */
+    /** Get order timeline with timestamps and notes.. */
     get: operations["dls_orders_timeline_get"];
   };
   "/api/dls/orders/{order_id}/tracking": {
     /**
-     * Get delivery tracking info.
-     * @description Get delivery tracking info.
+     * Get delivery tracking info..
+     * @description ? PLANNED: Order tracking feature scheduled for future implementation.
      */
     get: operations["dls_tracking_get"];
   };
+  "/api/dls/partner/store": {
+    /** Get current partner store profile. */
+    get: operations["dls_partner_store_get"];
+    /** Update current partner store profile. */
+    patch: operations["dls_partner_store_update"];
+  };
+  "/api/dls/partner/store/toggle-open": {
+    /** Toggle store open/closed status. */
+    post: operations["dls_partner_store_toggle_open"];
+  };
+  "/api/dls/partner/menu/items": {
+    /** List menu items for current partner store. */
+    get: operations["dls_partner_menu_items_list"];
+    /** Create new menu item. */
+    post: operations["dls_partner_menu_items_create"];
+    /** Update menu item. */
+    patch: operations["dls_partner_menu_items_update"];
+  };
+  "/api/dls/partner/menu/items/{itemId}/toggle-availability": {
+    /** Toggle menu item availability. */
+    post: operations["dls_partner_menu_items_toggle_availability"];
+  };
+  "/api/dls/partner/finance/summary": {
+    /** Get partner finance summary. */
+    get: operations["dls_partner_finance_summary"];
+  };
   "/api/dls/partner/inbound/status": {
-    /**
-     * Inbound status webhook from external partner middleware.
-     * @description Inbound status webhook from external partner middleware.
-     */
+    /** Inbound status webhook from external partner middleware.. */
     post: operations["dls_partner_inbound_status_webhook"];
   };
   "/api/dls/partner/orders": {
-    /**
-     * List partner orders with cursor/limit and filters.
-     * @description List partner orders with cursor/limit and filters.
-     */
+    /** List partner orders with cursor/limit and filters.. */
     get: operations["dls_partner_orders_list"];
   };
   "/api/dls/partner/orders/{order_id}": {
-    /**
-     * Get order details including items and timeline pointer.
-     * @description Get order details including items and timeline pointer.
-     */
+    /** Get order details including items and timeline pointer.. */
     get: operations["dls_partner_orders_get"];
   };
   "/api/dls/partner/orders/{order_id}/accept": {
-    /**
-     * Accept order for fulfillment (partner or pickup modes).
-     * @description Accept order for fulfillment (partner or pickup modes).
-     */
+    /** Accept order for fulfillment (partner or pickup modes).. */
     post: operations["dls_partner_orders_accept"];
   };
+  "/api/dls/partner/orders/{order_id}/preparing": {
+    /** Mark order as preparing. */
+    post: operations["dls_partner_orders_preparing"];
+  };
   "/api/dls/partner/orders/{order_id}/chat/messages": {
-    /**
-     * List chat messages with pagination.
-     * @description List chat messages with pagination.
-     */
+    /** List chat messages with pagination.. */
     get: operations["dls_partner_chat_list"];
-    /**
-     * Send chat message with masking and AES-GCM field encryption.
-     * @description Send chat message with masking and AES-GCM field encryption.
-     */
+    /** Send chat message with masking and AES-GCM field encryption.. */
     post: operations["dls_partner_chat_send"];
   };
   "/api/dls/partner/orders/{order_id}/chat/read-ack": {
-    /**
-     * Acknowledge chat read status.
-     * @description Acknowledge chat read status.
-     */
+    /** Acknowledge chat read status.. */
     post: operations["dls_partner_chat_read_ack"];
   };
   "/api/dls/partner/orders/{order_id}/handoff": {
-    /**
-     * Confirm handoff to platform captain with PoD token scan if applicable.
-     * @description Confirm handoff to platform captain with PoD token scan if applicable.
-     */
+    /** Confirm handoff to platform captain with PoD token scan if applicable.. */
     post: operations["dls_partner_orders_handoff"];
   };
   "/api/dls/partner/orders/{order_id}/notes": {
-    /**
-     * List order notes with pagination.
-     * @description List order notes with pagination.
-     */
+    /** List order notes with pagination.. */
     get: operations["dls_partner_order_notes_list"];
-    /**
-     * Create encrypted short note visible to staff and user as policy allows.
-     * @description Create encrypted short note visible to staff and user as policy allows.
-     */
+    /** Create encrypted short note visible to staff and user as policy allows. */
     post: operations["dls_partner_order_notes_create"];
   };
   "/api/dls/partner/orders/{order_id}/pickup/close": {
-    /**
-     * Close pickup by verifying 6-digit code from customer.
-     * @description Close pickup by verifying 6-digit code from customer.
-     */
+    /** Close pickup by verifying 6-digit code from customer.. */
     post: operations["dls_partner_pickup_close"];
   };
   "/api/dls/partner/orders/{order_id}/ready": {
-    /**
-     * Mark order as ready for pickup/hand-off.
-     * @description Mark order as ready for pickup/hand-off.
-     */
+    /** Mark order as ready for pickup/hand-off.. */
     post: operations["dls_partner_orders_ready"];
   };
   "/api/dls/partner/orders/{order_id}/receipt/issue": {
     /**
-     * Issue final receipt payload after fulfillment review.
-     * @description Issue final receipt payload after fulfillment review.
+     * Issue final receipt payload after fulfillment review..
+     * @description ? PLANNED: Feature scheduled for future implementation.
      */
     post: operations["dls_partner_receipt_issue"];
   };
   "/api/dls/partner/orders/{order_id}/reject": {
-    /**
-     * Reject order with a standard reason catalog.
-     * @description Reject order with a standard reason catalog.
-     */
+    /** Reject order with a standard reason catalog.. */
     post: operations["dls_partner_orders_reject"];
   };
   "/api/dls/partner/orders/{order_id}/timeline": {
-    /**
-     * View order timeline for auditing.
-     * @description View order timeline for auditing.
-     */
+    /** View order timeline for auditing.. */
     get: operations["dls_partner_orders_timeline_get"];
+  };
+  "/api/dls/field/stores/prospects": {
+    /** Create store prospect for field agent. */
+    post: operations["dls_field_store_prospect_create"];
+  };
+  "/api/dls/field/stores/{storeId}/visits": {
+    /** Log field visit to store. */
+    post: operations["dls_field_store_visit_log"];
+  };
+  "/api/dls/field/stores/{storeId}/geo": {
+    /** Pin/update store geo location. */
+    post: operations["dls_field_store_geo_pin"];
+  };
+  "/api/dls/field/stores/{storeId}/activation-request": {
+    /** Request store activation. */
+    post: operations["dls_field_store_activation_request"];
   };
   "/api/dls/partners/intake": {
     /**
-     * Start partner intake case and create a provisional partner record.
-     * @description Start partner intake case and create a provisional partner record.
+     * Start partner intake case and create a provisional partner record..
+     * @description ? PLANNED: Partner intake feature scheduled for future implementation.
      */
     post: operations["dls_partner_intake_start"];
   };
+  "/api/dls/admin/orders/{orderId}/force-reassign": {
+    /** Force reassign order to different captain. */
+    post: operations["dls_admin_order_force_reassign"];
+  };
+  "/api/dls/admin/pricing/profiles": {
+    /** List pricing profiles. */
+    get: operations["dls_admin_pricing_profiles_list"];
+  };
+  "/api/dls/admin/pricing/profiles/{profileId}": {
+    /** Update pricing profile. */
+    patch: operations["dls_admin_pricing_profiles_update"];
+  };
+  "/api/dls/fin/settlements/batches": {
+    /** List settlement batches. */
+    get: operations["dls_fin_settlements_batches_list"];
+  };
+  "/api/dls/fin/settlements/batches/run": {
+    /** Run settlement batch. */
+    post: operations["dls_fin_settlements_batches_run"];
+  };
+  "/api/dls/crm/cases/{caseId}": {
+    /** Get CRM case details. */
+    get: operations["dls_crm_cases_get"];
+  };
+  "/api/dls/fin/adjustments": {
+    /** Issue financial adjustment. */
+    post: operations["dls_fin_adjustments_create"];
+  };
+  "/api/dls/fleet/captains/map": {
+    /** Get fleet captains map view. */
+    get: operations["dls_fleet_captains_map"];
+  };
+  "/api/dls/bi/kpis": {
+    /** Get DSH KPIs. */
+    get: operations["dls_bi_kpis_get"];
+  };
   "/api/dls/partners/me/inventory/adjust": {
     /**
-     * Adjust stock/count for specific SKUs (optional profile).
-     * @description Adjust stock/count for specific SKUs (optional profile).
+     * Adjust stock/count for specific SKUs (optional profile)..
+     * @description ? PLANNED: Partner inventory adjustment feature scheduled for future implementation.
      */
     post: operations["dls_partner_inventory_adjust"];
   };
   "/api/dls/partners/me/policies": {
     /**
-     * Get active delivery modes/platform-partner-pickup policy toggles.
-     * @description Get active delivery modes/platform-partner-pickup policy toggles.
+     * Get active delivery modes/platform-partner-pickup policy toggles..
+     * @description ? PLANNED: Partner policies management feature scheduled for future implementation.
      */
     get: operations["dls_partner_policies_me_get"];
     /**
-     * Update partner policy toggles subject to admin approval gates.
-     * @description Update partner policy toggles subject to admin approval gates.
+     * Update partner policy toggles subject to admin approval gates..
+     * @description ? PLANNED: Partner policies update feature scheduled for future implementation.
      */
     patch: operations["dls_partner_policies_update"];
   };
   "/api/dls/partners/me/slots": {
     /**
      * List partner-defined pickup/delivery time slots for dark-store mode.
-     * @description List partner-defined pickup/delivery time slots for dark-store mode.
+     * @description ? PLANNED: Partner slots management feature scheduled for future implementation.
      */
     get: operations["dls_partner_slots_list"];
     /**
-     * Create or update a time slot definition.
-     * @description Create or update a time slot definition.
+     * Create or update a time slot definition..
+     * @description ? PLANNED: Partner slots upsert feature scheduled for future implementation.
      */
     post: operations["dls_partner_slots_upsert"];
   };
   "/api/dls/partners/me/slots/{slot_id}": {
     /**
-     * Delete an existing time slot definition.
-     * @description Delete an existing time slot definition.
+     * Delete an existing time slot definition..
+     * @description ? PLANNED: Partner slot deletion feature scheduled for future implementation.
      */
     delete: operations["dls_partner_slots_delete"];
   };
   "/api/dls/partners/me/zones": {
     /**
-     * Get coverage zones of the store.
-     * @description Get coverage zones of the store.
+     * Get coverage zones of the store..
+     * @description ? PLANNED: Partner zones management feature scheduled for future implementation.
      */
     get: operations["dls_partner_zones_me_get"];
     /**
-     * Update coverage zones subject to review/approval if flagged.
-     * @description Update coverage zones subject to review/approval if flagged.
+     * Update coverage zones subject to review/approval if flagged..
+     * @description ? PLANNED: Partner zones update feature scheduled for future implementation.
      */
     patch: operations["dls_partner_zones_update"];
   };
   "/api/dls/partners/pending": {
     /**
-     * List pending partner intakes with pagination.
-     * @description List pending partner intakes with pagination.
+     * List pending partner intakes with pagination..
+     * @description ? PLANNED: Pending partners list feature scheduled for future implementation.
      */
     get: operations["dls_partner_pending_list"];
   };
   "/api/dls/partners/{partner_id}": {
     /**
-     * Get partner details.
-     * @description Get partner details.
+     * Get partner details..
+     * @description ? PLANNED: Partner details feature scheduled for future implementation.
      */
     get: operations["dls_partner_get"];
   };
   "/api/dls/partners/{partner_id}/approve": {
     /**
-     * Approve partner; requires step-up; writes immutable audit.
-     * @description Approve partner; requires step-up; writes immutable audit.
+     * Approve partner; requires step-up; writes immutable audit..
+     * @description ? PLANNED: Partner approval feature scheduled for future implementation.
      */
     post: operations["dls_partner_approve"];
   };
   "/api/dls/partners/{partner_id}/bank": {
     /**
-     * Set payout bank details with step-up verification.
-     * @description Set payout bank details with step-up verification.
+     * Set payout bank details with step-up verification..
+     * @description ? PLANNED: Partner bank details feature scheduled for future implementation.
      */
     put: operations["dls_partner_bank_set"];
   };
   "/api/dls/partners/{partner_id}/documents": {
     /**
-     * Upload KYC/permit documents with AV scan and immutable audit trail.
-     * @description Upload KYC/permit documents with AV scan and immutable audit trail.
+     * Upload KYC/permit documents with AV scan and immutable audit trail..
+     * @description ? PLANNED: Partner document upload feature scheduled for future implementation.
      */
     post: operations["dls_partner_doc_upload"];
   };
   "/api/dls/partners/{partner_id}/identity": {
     /**
-     * Submit legal name, CRN, tax id, owner info. Sensitive fields masked
-     * @description Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.
+     * Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.
+     * @description ? PLANNED: Partner identity submission feature scheduled for future implementation.
      */
     post: operations["dls_partner_identity_submit"];
   };
   "/api/dls/partners/{partner_id}/notifications": {
     /**
-     * Dispatch SMS/WhatsApp notification to partner.
-     * @description Dispatch SMS/WhatsApp notification to partner.
+     * Dispatch SMS/WhatsApp notification to partner..
+     * @description ? PLANNED: Partner notifications dispatch feature scheduled for future implementation.
      */
     post: operations["dls_partner_notifications_dispatch"];
   };
   "/api/dls/partners/{partner_id}/policies": {
     /**
-     * Get partner policies for platform/partner/pickup modes.
-     * @description Get partner policies for platform/partner/pickup modes.
+     * Get partner policies for platform/partner/pickup modes..
+     * @description ? PLANNED: Partner policies retrieval feature scheduled for future implementation.
      */
     get: operations["dls_partner_policies_get"];
   };
   "/api/dls/partners/{partner_id}/reject": {
     /**
-     * Reject with reason; ticket remains for follow up.
-     * @description Reject with reason; ticket remains for follow up.
+     * Reject with reason; ticket remains for follow up..
+     * @description ? PLANNED: Partner rejection feature scheduled for future implementation.
      */
     post: operations["dls_partner_reject"];
   };
   "/api/dls/partners/{partner_id}/stores": {
-    /**
-     * Create a store under the partner.
-     * @description Create a store under the partner.
-     */
+    /** Create a store under the partner.. */
     post: operations["dls_store_create"];
   };
   "/api/dls/partners/{partner_id}/submit-review": {
     /**
-     * Submit partner onboarding package for Ops review.
-     * @description Submit partner onboarding package for Ops review.
+     * Submit partner onboarding package for Ops review..
+     * @description ? PLANNED: Partner review submission feature scheduled for future implementation.
      */
     post: operations["dls_partner_submit_review"];
   };
   "/api/dls/partners/{partner_id}/users/invite": {
     /**
-     * Invite partner manager to Partner App.
-     * @description Invite partner manager to Partner App.
+     * Invite partner manager to Partner App..
+     * @description ? PLANNED: Partner manager invitation feature scheduled for future implementation.
      */
     post: operations["dls_partner_manager_invite"];
   };
   "/api/dls/partners/{partner_id}/zones": {
     /**
-     * Get partner coverage zones.
-     * @description Get partner coverage zones.
+     * Get partner coverage zones..
+     * @description ? PLANNED: Partner zones retrieval feature scheduled for future implementation.
      */
     get: operations["dls_partner_zones_get"];
   };
   "/api/dls/quotes": {
-    /**
-     * Create preliminary quote or slot for Dark-Store.
-     * @description Create preliminary quote or slot for Dark-Store.
-     */
+    /** Create preliminary quote or slot for Dark-Store.. */
     post: operations["dls_quotes_create"];
   };
   "/api/dls/slots": {
-    /**
-     * List general Dark-Store delivery/pickup slots.
-     * @description List general Dark-Store delivery/pickup slots.
-     */
+    /** List general Dark-Store delivery/pickup slots.. */
     get: operations["dls_slots_list"];
   };
   "/api/dls/stores/{store_id}": {
-    /**
-     * Get store details.
-     * @description Get store details.
-     */
+    /** Get store details.. */
     get: operations["dls_store_get"];
-    /**
-     * Update store profile, hours, contacts.
-     * @description Update store profile, hours, contacts.
-     */
+    /** Update store profile, hours, contacts.. */
     patch: operations["dls_store_update"];
   };
   "/api/dls/stores/{store_id}/commission": {
-    /**
-     * Set sales commission policy; write to audit logs.
-     * @description Set sales commission policy; write to audit logs.
-     */
+    /** Set sales commission policy; write to audit logs.. */
     put: operations["dls_store_commission_set"];
   };
   "/api/dls/stores/{store_id}/delivery-modes": {
-    /**
-     * Enable platform/partner/pickup modes as agreed with the partner.
-     * @description Enable platform/partner/pickup modes as agreed with the partner.
-     */
+    /** Enable platform/partner/pickup modes as agreed with the partner.. */
     put: operations["dls_store_modes_set"];
   };
   "/api/dls/stores/{store_id}/zones": {
-    /**
-     * Define delivery coverage zones for the store.
-     * @description Define delivery coverage zones for the store.
-     */
+    /** Define delivery coverage zones for the store.. */
     put: operations["dls_store_zones_set"];
   };
   "/api/fin/settlements/requests": {
@@ -849,295 +1581,237 @@ export interface paths {
      * @description Settlement batches for store
      */
     get: operations["partner_settlements_list"];
+    /**
+     * Create settlement batch
+     * @description Builds a new settlement batch awaiting finance approval
+     */
+    post: operations["fin_settlement_create"];
   };
   "/api/fleet/captains/{captain_id}": {
-    /**
-     * Load captain profile for review
-     * @description Load captain profile for review
-     */
+    /** Load captain profile for review */
     get: operations["fleet_captain_review_get"];
   };
   "/api/fleet/captains/{captain_id}/approve": {
-    /**
-     * Approve captain after KYC and vehicle check
-     * @description Approve captain after KYC and vehicle check
-     */
+    /** Approve captain after KYC and vehicle check */
     post: operations["fleet_captain_approve"];
   };
   "/api/fleet/captains/{captain_id}/force-offline": {
-    /**
-     * Force captain offline with reason and TTL
-     * @description Force captain offline with reason and TTL
-     */
+    /** Force captain offline with reason and TTL */
     post: operations["fleet_captain_force_offline"];
   };
   "/api/fleet/captains/{captain_id}/reject": {
-    /**
-     * Reject captain with reason
-     * @description Reject captain with reason
-     */
+    /** Reject captain with reason */
     post: operations["fleet_captain_reject"];
   };
   "/api/fleet/dispatch/orders/{order_id}/assign": {
-    /**
-     * Assign order to captain manually
-     * @description Assign order to captain manually
-     */
+    /** Assign order to captain manually */
     post: operations["fleet_assign_order"];
   };
   "/api/fleet/dispatch/orders/{order_id}/reassign": {
-    /**
-     * Reassign order to another captain
-     * @description Reassign order to another captain
-     */
+    /** Reassign order to another captain */
     post: operations["fleet_reassign_order"];
   };
   "/api/fleet/dispatch/unassigned": {
-    /**
-     * List unassigned delivery orders
-     * @description List unassigned delivery orders
-     */
+    /** List unassigned delivery orders */
     get: operations["fleet_unassigned_orders_list"];
   };
   "/api/fleet/inbound/location": {
-    /**
-     * Inbound location webhook with HMAC
-     * @description Inbound location webhook with HMAC
-     */
+    /** Inbound location webhook with HMAC */
     post: operations["fleet_inbound_location_webhook"];
   };
   "/api/fleet/incidents": {
-    /**
-     * List incidents with filters
-     * @description List incidents with filters
-     */
+    /** List incidents with filters */
     get: operations["fleet_incidents_list"];
-    /**
-     * Log operational or safety incident
-     * @description Log operational or safety incident
-     */
+    /** Log operational or safety incident */
     post: operations["fleet_incident_create"];
   };
   "/api/fleet/live/locations": {
-    /**
-     * Query live captain locations
-     * @description Query live captain locations
-     */
+    /** Query live captain locations */
     get: operations["fleet_live_locations_list"];
   };
   "/api/fleet/shifts/{shift_id}/assign": {
-    /**
-     * Assign captain(s) to shift
-     * @description Assign captain(s) to shift
-     */
+    /** Assign captain(s) to shift */
     post: operations["fleet_shift_assign"];
   };
   "/api/fleet/shifts": {
-    /**
-     * List active and planned shifts
-     * @description List active and planned shifts
-     */
+    /** List active and planned shifts */
     get: operations["fleet_shifts_list"];
   };
   "/api/hr/attendance/{employee_id}/adjust": {
     /**
-     * Adjust attendance record with audit.
-     * @description Adjust attendance record with audit.
+     * Adjust attendance record
+     * @description Adjust attendance record with audit
      */
     post: operations["hr_attendance_adjust"];
   };
   "/api/hr/attendance": {
     /**
-     * Attendance window summary.
-     * @description Attendance window summary.
+     * Get attendance range
+     * @description Attendance window summary
      */
     get: operations["hr_attendance_range_get"];
   };
   "/api/hr/benefits": {
     /**
-     * List benefits.
-     * @description List benefits.
+     * List benefits
+     * @description List all benefits
      */
     get: operations["hr_benefits_list"];
   };
   "/api/hr/benefits/{benefit_id}": {
     /**
-     * Update benefit.
-     * @description Update benefit.
+     * Update benefit
+     * @description Update a benefit
      */
     patch: operations["hr_benefit_update"];
   };
   "/api/hr/contracts": {
     /**
-     * List contracts.
-     * @description List contracts.
+     * List contracts
+     * @description List all employment contracts
      */
     get: operations["hr_contracts_list"];
     /**
-     * Create new contract.
-     * @description Create new contract.
+     * Create contract
+     * @description Create a new employment contract
      */
     post: operations["hr_contract_create"];
   };
   "/api/hr/contracts/{contract_id}": {
     /**
-     * Update contract.
-     * @description Update contract.
+     * Update contract
+     * @description Update an employment contract
      */
     patch: operations["hr_contract_update"];
   };
   "/api/dsh/hr/employees": {
-    /**
-     * List employees with pagination.
-     * @description List employees with pagination.
-     */
+    /** List employees with pagination.. */
     get: operations["hr_employees_list"];
-    /**
-     * Create employee.
-     * @description Create employee.
-     */
+    /** Create employee.. */
     post: operations["hr_employee_create"];
   };
   "/api/dsh/hr/employees/{employee_id}": {
-    /**
-     * Get employee profile.
-     * @description Get employee profile.
-     */
+    /** Get employee profile.. */
     get: operations["hr_employee_get"];
-    /**
-     * Update employee.
-     * @description Update employee.
-     */
+    /** Update employee.. */
     patch: operations["hr_employee_update"];
   };
   "/api/dsh/hr/employees/{employee_id}/deactivate": {
-    /**
-     * Deactivate employee (requires Step-Up).
-     * @description Deactivate employee (requires Step-Up).
-     */
+    /** Deactivate employee (requires Step-Up).. */
     post: operations["hr_employee_deactivate"];
   };
   "/api/hr/holidays": {
     /**
-     * List holidays calendar.
-     * @description List holidays calendar.
+     * List holidays
+     * @description List holidays calendar
      */
     get: operations["hr_holidays_list"];
     /**
-     * Create holiday.
-     * @description Create holiday.
+     * Create holiday
+     * @description Create a new holiday
      */
     post: operations["hr_holiday_create"];
   };
   "/api/hr/inbound/payroll-status": {
     /**
-     * Inbound payroll processing status.
-     * @description Inbound payroll processing status.
+     * Payroll status webhook
+     * @description Inbound payroll processing status webhook
      */
     post: operations["hr_payroll_status_webhook"];
   };
   "/api/hr/incentives/configure": {
     /**
-     * Configure incentive pool and rules.
-     * @description Configure incentive pool and rules.
+     * Configure incentives
+     * @description Configure incentive pool and rules
      */
     post: operations["hr_incentives_configure"];
   };
   "/api/hr/leaves": {
     /**
-     * List leave requests.
-     * @description List leave requests.
+     * List leave requests
+     * @description List all leave requests
      */
     get: operations["hr_leaves_list"];
   };
   "/api/hr/leaves/{leave_id}/approve": {
-    /**
-     * Approve leave.
-     * @description Approve leave.
-     */
+    /** Approve leave.. */
     post: operations["hr_leave_approve"];
   };
   "/api/hr/leaves/{leave_id}/reject": {
     /**
-     * Reject leave.
-     * @description Reject leave.
+     * Reject leave request
+     * @description Reject a leave request
      */
     post: operations["hr_leave_reject"];
   };
   "/api/hr/metrics": {
     /**
-     * Load HR KPIs summary.
-     * @description Load HR KPIs summary.
+     * Get HR metrics
+     * @description Load HR KPIs summary
      */
     get: operations["hr_metrics_get"];
   };
   "/api/hr/payroll/build": {
     /**
-     * Build payroll draft for a period.
-     * @description Build payroll draft for a period.
+     * Build payroll
+     * @description Build payroll draft for a period
      */
     post: operations["hr_payroll_build"];
   };
   "/api/hr/payroll/runs": {
     /**
-     * List payroll runs.
-     * @description List payroll runs.
+     * List payroll runs
+     * @description List all payroll runs
      */
     get: operations["hr_payroll_runs_list"];
   };
   "/api/hr/payroll/runs/{run_id}/approve": {
-    /**
-     * Approve payroll run.
-     * @description Approve payroll run.
-     */
+    /** Approve payroll run.. */
     post: operations["hr_payroll_approve"];
   };
   "/api/hr/payroll/runs/{run_id}/export": {
     /**
-     * Export masked payroll for bank file.
-     * @description Export masked payroll for bank file.
+     * Export payroll
+     * @description Export masked payroll for bank file
      */
     post: operations["hr_payroll_export"];
   };
   "/api/hr/payroll/runs/{run_id}/lock": {
-    /**
-     * Lock payroll run (no further edits).
-     * @description Lock payroll run (no further edits).
-     */
+    /** Lock payroll run (no further edits).. */
     post: operations["hr_payroll_lock"];
   };
   "/api/hr/payroll/runs/{run_id}/payouts/queue": {
     /**
-     * Queue bank payouts batch with dual-sign policy.
-     * @description Queue bank payouts batch with dual-sign policy.
+     * Queue payroll payouts
+     * @description Queue bank payouts batch with dual-sign policy
      */
     post: operations["hr_payroll_payouts_queue"];
   };
   "/api/hr/shifts": {
     /**
-     * List shifts.
-     * @description List shifts.
+     * List shifts
+     * @description List all shifts
      */
     get: operations["hr_shifts_list"];
   };
   "/api/hr/shifts/{shift_id}/assign": {
     /**
-     * Assign shift to employee.
-     * @description Assign shift to employee.
+     * Assign shift
+     * @description Assign shift to employee
      */
     post: operations["hr_shift_assign"];
   };
   "/api/hr/timesheets": {
     /**
-     * List timesheets.
-     * @description List timesheets.
+     * List timesheets
+     * @description List all timesheets
      */
     get: operations["hr_timesheets_list"];
   };
   "/api/hr/timesheets/{timesheet_id}/approve": {
     /**
-     * Approve timesheet.
-     * @description Approve timesheet.
+     * Approve timesheet
+     * @description Approve a timesheet
      */
     post: operations["hr_timesheet_approve"];
   };
@@ -1230,311 +1904,173 @@ export interface paths {
     patch: operations["ops_dls_slots_update"];
   };
   "/api/partner/inbound/messages": {
-    /**
-     * Inbound channel webhook with HMAC
-     * @description Inbound channel webhook with HMAC
-     */
+    /** Inbound channel webhook with HMAC */
     post: operations["partner_inbound_messages_webhook"];
   };
   "/api/partner/media/signed-url": {
-    /**
-     * Create signed URL for media upload
-     * @description Create signed URL for media upload
-     */
+    /** Create signed URL for media upload */
     post: operations["partner_media_signed_url_create"];
   };
   "/api/partner/overview": {
-    /**
-     * Overview KPIs and alerts
-     * @description Overview KPIs and alerts
-     */
+    /** Overview KPIs and alerts */
     get: operations["partner_overview_get"];
   };
   "/api/partner/stores": {
-    /**
-     * List partner stores with pagination
-     * @description List partner stores with pagination
-     */
+    /** List partner stores with pagination */
     get: operations["partner_stores_list"];
   };
   "/api/partner/stores/{store_id}": {
-    /**
-     * Get store details
-     * @description Get store details
-     */
+    /** Get store details */
     get: operations["partner_store_get"];
-    /**
-     * Update store profile and settings
-     * @description Update store profile and settings
-     */
+    /** Update store profile and settings */
     patch: operations["partner_store_update"];
   };
   "/api/partner/stores/{store_id}/availability": {
-    /**
-     * Open/close store
-     * @description Open/close store
-     */
+    /** Open/close store */
     post: operations["partner_store_availability_toggle"];
   };
   "/api/partner/stores/{store_id}/chat/threads": {
-    /**
-     * List chat threads (masked)
-     * @description List chat threads (masked)
-     */
+    /** List chat threads (masked) */
     get: operations["partner_chat_threads_list"];
   };
   "/api/partner/stores/{store_id}/chat/threads/{thread_id}/messages": {
-    /**
-     * Send chat message (masked)
-     * @description Send chat message (masked)
-     */
+    /** Send chat message (masked) */
     post: operations["partner_chat_messages_send"];
   };
   "/api/partner/stores/{store_id}/coupons": {
-    /**
-     * List coupons
-     * @description List coupons
-     */
+    /** List coupons */
     get: operations["partner_coupons_list"];
-    /**
-     * Create coupon
-     * @description Create coupon
-     */
+    /** Create coupon */
     post: operations["partner_coupons_create"];
   };
   "/api/partner/stores/{store_id}/delivery-modes": {
-    /**
-     * Configure platform/partner/pickup modes
-     * @description Configure platform/partner/pickup modes
-     */
+    /** Configure platform/partner/pickup modes */
     put: operations["partner_delivery_modes_set"];
   };
   "/api/partner/stores/{store_id}/hours": {
-    /**
-     * Set business hours
-     * @description Set business hours
-     */
+    /** Set business hours */
     put: operations["partner_store_hours_update"];
   };
   "/api/partner/stores/{store_id}/inventory/bulk": {
-    /**
-     * Bulk inventory update
-     * @description Bulk inventory update
-     */
+    /** Bulk inventory update */
     post: operations["partner_inventory_bulk_update"];
   };
   "/api/partner/stores/{store_id}/menus": {
-    /**
-     * List menus
-     * @description List menus
-     */
+    /** List menus */
     get: operations["partner_menus_list"];
-    /**
-     * Create menu
-     * @description Create menu
-     */
+    /** Create menu */
     post: operations["partner_menus_create"];
   };
   "/api/partner/stores/{store_id}/menus/{menu_id}/items": {
-    /**
-     * List items in menu
-     * @description List items in menu
-     */
+    /** List items in menu */
     get: operations["partner_menu_items_list"];
   };
   "/api/partner/stores/{store_id}/menus/{menu_id}/items/{item_id}": {
-    /**
-     * Create or update item
-     * @description Create or update item
-     */
+    /** Create or update item */
     put: operations["partner_menu_items_upsert"];
   };
   "/api/partner/stores/{store_id}/orders": {
-    /**
-     * List orders with filters
-     * @description List orders with filters
-     */
+    /** List orders with filters */
     get: operations["partner_orders_list"];
   };
   "/api/partner/stores/{store_id}/orders/{order_id}": {
-    /**
-     * Order details
-     * @description Order details
-     */
+    /** Order details */
     get: operations["partner_order_get"];
   };
   "/api/partner/stores/{store_id}/orders/{order_id}/accept": {
-    /**
-     * Accept order
-     * @description Accept order
-     */
+    /** Accept order */
     post: operations["partner_order_accept"];
   };
   "/api/partner/stores/{store_id}/orders/{order_id}/ready": {
-    /**
-     * Mark order as ready for pickup/delivery
-     * @description Mark order as ready for pickup/delivery
-     */
+    /** Mark order as ready for pickup/delivery */
     post: operations["partner_order_ready"];
   };
   "/api/partner/stores/{store_id}/orders/{order_id}/reject": {
-    /**
-     * Reject order with reason
-     * @description Reject order with reason
-     */
+    /** Reject order with reason */
     post: operations["partner_order_reject"];
   };
   "/api/partner/stores/{store_id}/pricing-profiles": {
-    /**
-     * Create or update pricing profiles
-     * @description Create or update pricing profiles
-     */
+    /** Create or update pricing profiles */
     put: operations["partner_pricing_profiles_upsert"];
   };
   "/api/partner/stores/{store_id}/promotions": {
-    /**
-     * List promotions
-     * @description List promotions
-     */
+    /** List promotions */
     get: operations["partner_promotions_list"];
-    /**
-     * Create promotion
-     * @description Create promotion
-     */
+    /** Create promotion */
     post: operations["partner_promotions_create"];
   };
   "/api/ssot/decisions": {
-    /**
-     * List decisions with pagination and filters.
-     * @description List decisions with pagination and filters.
-     */
+    /** List decisions with pagination and filters.. */
     get: operations["ssot_decisions_list"];
-    /**
-     * Create a new decision record, immutable with audit trail.
-     * @description Create a new decision record, immutable with audit trail.
-     */
+    /** Create a new decision record, immutable with audit trail.. */
     post: operations["ssot_decisions_create"];
   };
   "/api/ssot/guards/report": {
-    /**
-     * Fetch latest guards report and metrics.
-     * @description Fetch latest guards report and metrics.
-     */
+    /** Fetch latest guards report and metrics.. */
     get: operations["ssot_guards_report_get"];
   };
   "/api/ssot/guards/run": {
-    /**
-     * Trigger guards execution with scope selection. Step-Up required.
-     * @description Trigger guards execution with scope selection. Step-Up required.
-     */
+    /** Trigger guards execution with scope selection. Step-Up required.. */
     post: operations["ssot_guards_run"];
   };
   "/api/ssot/inbound": {
-    /**
-     * Inbound provider webhook with HMAC and anti-replay.
-     * @description Inbound provider webhook with HMAC and anti-replay.
-     */
+    /** Inbound provider webhook with HMAC and anti-replay.. */
     post: operations["ssot_inbound_webhook"];
   };
   "/api/ssot/index": {
-    /**
-     * Fetch global SSOT index summary with locks and guards status.
-     * @description Fetch global SSOT index summary with locks and guards status.
-     */
+    /** Fetch global SSOT index summary with locks and guards status.. */
     get: operations["ssot_index_get"];
-    /**
-     * Update SSOT index fields (locked services/apps, guards).
-     * @description Update SSOT index fields (locked services/apps, guards).
-     */
+    /** Update SSOT index fields (locked services/apps, guards).. */
     put: operations["ssot_index_put"];
   };
   "/api/ssot/registry/chats": {
-    /**
-     * List chat registry entries and link status.
-     * @description List chat registry entries and link status.
-     */
+    /** List chat registry entries and link status.. */
     get: operations["ssot_registry_chats_list"];
   };
   "/api/ssot/registry/patch": {
-    /**
-     * Apply chat registry patch (append-only).
-     * @description Apply chat registry patch (append-only).
-     */
+    /** Apply chat registry patch (append-only).. */
     post: operations["ssot_registry_patch"];
   };
   "/api/ssot/snapshots": {
-    /**
-     * Produce a pre/post snapshot with SHA256 of artifacts.
-     * @description Produce a pre/post snapshot with SHA256 of artifacts.
-     */
+    /** Produce a pre/post snapshot with SHA256 of artifacts.. */
     post: operations["ssot_snapshots_create"];
   };
   "/crm/support/export/masked": {
-    /**
-     * Export masked dataset only
-     * @description Export masked dataset only
-     */
+    /** Export masked dataset only */
     post: operations["crm_support_export_masked"];
   };
   "/crm/support/inbound/events": {
-    /**
-     * Inbound provider webhook events
-     * @description Inbound provider webhook events
-     */
+    /** Inbound provider webhook events */
     post: operations["crm_support_inbound_webhook"];
   };
   "/crm/support/tickets": {
-    /**
-     * List tickets with filters and pagination
-     * @description List tickets with filters and pagination
-     */
+    /** List tickets with filters and pagination */
     get: operations["crm_support_tickets_list"];
   };
   "/crm/support/tickets/{ticket_id}": {
-    /**
-     * Get ticket details and timeline
-     * @description Get ticket details and timeline
-     */
+    /** Get ticket details and timeline */
     get: operations["crm_support_ticket_get"];
   };
   "/crm/support/tickets/{ticket_id}/assign": {
-    /**
-     * Assign or reassign ticket owner
-     * @description Assign or reassign ticket owner
-     */
+    /** Assign or reassign ticket owner */
     post: operations["crm_support_ticket_assign"];
   };
   "/crm/support/tickets/{ticket_id}/attachments": {
-    /**
-     * Upload attachment with antivirus scan
-     * @description Upload attachment with antivirus scan
-     */
+    /** Upload attachment with antivirus scan */
     post: operations["crm_support_ticket_attachment_upload"];
   };
   "/crm/support/tickets/{ticket_id}/chat/redact": {
-    /**
-     * Redact PII from chat transcript
-     * @description Redact PII from chat transcript
-     */
+    /** Redact PII from chat transcript */
     post: operations["crm_support_chat_redact"];
   };
   "/crm/support/tickets/{ticket_id}/notes": {
-    /**
-     * List ticket notes with cursor
-     * @description List ticket notes with cursor
-     */
+    /** List ticket notes with cursor */
     get: operations["crm_support_ticket_notes_list"];
-    /**
-     * Add encrypted internal note
-     * @description Add encrypted internal note
-     */
+    /** Add encrypted internal note */
     post: operations["crm_support_ticket_notes_create"];
   };
   "/crm/support/tickets/{ticket_id}/status": {
-    /**
-     * Update ticket status with Step-Up
-     * @description Update ticket status with Step-Up
-     */
+    /** Update ticket status with Step-Up */
     patch: operations["crm_support_ticket_status_update"];
   };
   "/dash/qa/policies": {
@@ -1576,439 +2112,414 @@ export interface paths {
     post: operations["qa_ci_webhook_receive"];
   };
   "/fin/cod/controls": {
-    /**
-     * Update COD settlement controls.
-     * @description Updates cash-on-delivery risk controls and thresholds managed by finance.
-     */
+    /** Update COD settlement controls.. */
     patch: operations["fin_cod_controls_update"];
   };
   "/fin/exports": {
-    /**
-     * Create finance export job.
-     * @description Starts an asynchronous finance export and returns its tracking reference.
-     */
+    /** Create finance export job.. */
     post: operations["fin_export_create"];
   };
   "/fin/exports/{id}": {
-    /**
-     * Fetch finance export details.
-     * @description Loads the status and download metadata for a finance export job.
-     */
+    /** Fetch finance export details.. */
     get: operations["fin_export_get"];
   };
   "/fin/ledger/entries": {
-    /**
-     * List general ledger entries.
-     * @description Provides paginated general ledger entries filtered by cursor parameters.
-     */
+    /** List general ledger entries.. */
     get: operations["fin_ledger_entries_list"];
   };
   "/fin/ledger/journal": {
-    /**
-     * Post manual journal entry.
-     * @description Records a balanced manual journal entry with audit and step-up controls.
-     */
+    /** Post manual journal entry.. */
     post: operations["fin_journal_post"];
   };
   "/fin/payouts": {
-    /**
-     * List payout runs.
-     * @description Returns paginated payout batches with optional cursor controls.
-     */
+    /** List payout runs.. */
     get: operations["fin_payouts_list"];
-    /**
-     * Create payout run.
-     * @description Initiates a new payout batch for suppliers with dual approval controls.
-     */
+    /** Create payout run.. */
     post: operations["fin_payout_create"];
   };
   "/fin/payouts/{id}": {
-    /**
-     * Fetch payout run details.
-     * @description Retrieves status, totals, and audit info for a payout batch.
-     */
+    /** Fetch payout run details.. */
     get: operations["fin_payout_get"];
   };
   "/fin/reconcile/run": {
-    /**
-     * Trigger reconciliation run.
-     * @description Launches an on-demand reconciliation process across ledgers and payouts.
-     */
+    /** Trigger reconciliation run.. */
     post: operations["fin_reconcile_run"];
   };
   "/fin/reports/kpis": {
-    /**
-     * Retrieve finance KPI report.
-     * @description Returns current finance key performance indicator metrics for dashboards.
-     */
+    /** Retrieve finance KPI report.. */
     get: operations["fin_reports_kpis"];
   };
   "/fin/settlements": {
-    /**
-     * List settlement batches.
-     * @description Provides paginated settlement batches with filters for finance teams.
-     */
+    /** List settlement batches.. */
     get: operations["fin_settlements_list"];
-    /**
-     * Create settlement batch.
-     * @description Builds a new settlement batch awaiting finance approval.
-     */
+    /** Create settlement batch.. */
     post: operations["fin_settlement_create"];
   };
   "/fin/settlements/{id}": {
-    /**
-     * Fetch settlement batch details.
-     * @description Retrieves totals, approvals, and status for a settlement batch.
-     */
+    /** Fetch settlement batch details.. */
     get: operations["fin_settlement_get"];
   };
   "/fin/settlements/{id}/approve": {
-    /**
-     * Approve settlement batch.
-     * @description Finalizes a settlement batch after dual approval and audit checks.
-     */
+    /** Approve settlement batch.. */
     post: operations["fin_settlement_approve"];
   };
   "/pay/confirm": {
-    /**
-     * Confirm payment after provider callback.
-     * @description Confirm payment after provider callback.
-     */
+    /** Confirm payment after provider callback.. */
     post: operations["pay_confirm"];
   };
   "/wallet/captures/adjust": {
-    /**
-     * Adjust capture amount for substitutions/returns (server-side)
-     * @description Adjust capture amount for substitutions/returns (server-side)
-     */
+    /** Adjust capture amount for substitutions/returns (server-side) */
     post: operations["wallet_capture_adjust"];
   };
   "/wallet/intents": {
-    /**
-     * Create payment intent for goods amount.
-     * @description Create payment intent for goods amount.
-     */
+    /** Create payment intent for goods amount.. */
     post: operations["wallet_intents_create"];
   };
   "/wallet/intents/{id}": {
-    /**
-     * Poll payment intent status.
-     * @description Poll payment intent status.
-     */
+    /** Poll payment intent status.. */
     get: operations["wallet_intents_get"];
   };
-  "/api/wlt/intents": {
+  "/api/dls/thwani/requests": {
     /**
-     * إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
-     * @description Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+     * List user Thwani requests
+     * @description List all instant help requests for the current user
      */
-    post: operations["wlt_intents_create"];
+    get: operations["dsh_thwani_request_list"];
+    /**
+     * Create Thwani instant help request
+     * @description Create a new instant help request (Thwani service)
+     */
+    post: operations["dsh_thwani_request_create"];
   };
-  "/api/wlt/intents/{intent_id}": {
+  "/api/dls/thwani/requests/{request_id}": {
     /**
-     * استعلام حالة نية الدفع الحالية.
-     * @description Retrieves the latest state of an existing wallet payment intent.
+     * Get Thwani request details
+     * @description Get details of a specific instant help request
      */
-    get: operations["wlt_intents_get"];
+    get: operations["dsh_thwani_request_get"];
   };
-  "/api/wlt/intents/{intent_id}/confirm": {
+  "/api/dls/thwani/requests/{request_id}/close": {
     /**
-     * تأكيد نية الدفع بعد رد مزود الدفع.
-     * @description Confirms a wallet payment intent using the PSP callback payload.
+     * Close request with 6-digit code
+     * @description Close an instant help request by verifying the 6-digit close code
      */
-    post: operations["wlt_intents_confirm"];
+    post: operations["dsh_thwani_request_close"];
   };
-  "/api/wlt/intents/{intent_id}/capture-adjust": {
-    /**
-     * تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
-     * @description Applies a capture delta to align wallet settlement amounts with downstream order changes.
-     */
-    post: operations["wlt_capture_adjust"];
-  };
-  "/api/wlt/inbound/refunds": {
-    /**
-     * Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
-     * @description Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
-     */
-    post: operations["wlt_refunds_inbound"];
-  };
-  "/wallet/accounts/{account_id}/balance": {
-    /**
-     * استعلام رصيد حساب محفظة محدد.
-     * @description Retrieves the current balance for a specific wallet account.
-     */
-    get: operations["wlt_accounts_balance"];
-  };
-  "/wallet/accounts/{account_id}/transactions": {
-    /**
-     * قائمة المعاملات المالية للحساب.
-     * @description Lists ledger transactions for a wallet account with cursor pagination.
-     */
-    get: operations["wlt_accounts_transactions"];
-  };
-  "/wallet/transfers": {
-    /**
-     * تحويل داخلي بين حسابات المحفظة.
-     * @description Executes an internal transfer between two wallet accounts.
-     */
-    post: operations["wlt_transfers_create"];
-  };
-  "/wallet/holds": {
-    /**
-     * إنشاء حجز (escrow/hold) على حساب.
-     * @description Creates an escrow hold on a customer account for an order/booking/trip.
-     */
-    post: operations["wlt_holds_create"];
-  };
-  "/wallet/holds/{hold_id}/release": {
-    /**
-     * إطلاق حجز إلى الرصيد أو حساب مستهدف.
-     * @description Releases a hold to balance or target accounts.
-     */
-    post: operations["wlt_holds_release"];
-  };
-  "/pay/providers/{provider_code}/charge": {
-    /**
-     * شحن عبر مقدم خدمة الدفع الخارجي.
-     * @description Charges via external payment provider and maps to wallet.
-     */
-    post: operations["wlt_providers_charge"];
-  };
-  "/pay/providers/{provider_code}/webhook": {
-    /**
-     * Webhook لإشعارات مقدم الخدمة.
-     * @description Webhook endpoint for payment provider notifications with HMAC verification.
-     */
-    post: operations["wlt_providers_webhook"];
-  };
-  "/wallet/settlements": {
-    /**
-     * قائمة دفعات التسوية.
-     * @description Lists settlement batches with cursor pagination.
-     */
-    get: operations["wlt_settlements_list"];
-    /**
-     * إنشاء دفعة تسوية جديدة.
-     * @description Creates a new settlement batch per criteria with Step-Up authentication required.
-     */
-    post: operations["wlt_settlements_create"];
-  };
-  "/wallet/settlements/{batch_id}/approve": {
-    /**
-     * الموافقة على دفعة تسوية (dual-sign).
-     * @description Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
-     */
-    post: operations["wlt_settlements_approve"];
-  };
-  "/wallet/exports/statements": {
-    /**
-     * تصدير بيانات مالية.
-     * @description Generates finance/HR statement export with privacy levels. Step-Up authentication required.
-     */
-    post: operations["wlt_exports_statements"];
-  };
-  "/wallet/partner/finance/overview": {
-    /**
-     * نظرة عامة على الوضع المالي للشريك.
-     * @description Gets partner finance overview including total sales, commissions, net payable, and pending balance.
-     */
-    get: operations["wlt_partner_finance_overview"];
-  };
-  "/wallet/partner/ledger": {
-    /**
-     * دفتر الأستاذ للشريك.
-     * @description Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
-     */
-    get: operations["wlt_partner_ledger"];
-  };
-  "/wallet/partner/settlements": {
-    /**
-     * قائمة تسويات الشريك.
-     * @description Lists partner settlements. Read-only, masked.
-     */
-    get: operations["wlt_partner_settlements_list"];
-  };
-  "/wallet/partner/settlements/{settlement_id}": {
-    /**
-     * تفاصيل تسوية شريك محدد.
-     * @description Gets settlement details for a partner. Read-only, masked.
-     */
-    get: operations["wlt_partner_settlements_get"];
-  };
-  "/wallet/partner/exports": {
-    /**
-     * تصدير تقرير مالي للشريك.
-     * @description Exports finance report for partner. Always masked.
-     */
-    post: operations["wlt_partner_exports"];
-  };
-  "/subscriptions/status": {
-    /**
-     * حالة الاشتراك الحالية للشريك.
-     * @description Gets current subscription status for partner.
-     */
-    get: operations["wlt_subscriptions_status"];
-  };
-  "/subscriptions/plans": {
-    /**
-     * قائمة خطط الاشتراك المتاحة.
-     * @description Gets available subscription plans (Free, Pro, Pro+).
-     */
-    get: operations["wlt_subscriptions_plans"];
-  };
-  "/subscriptions/checkout": {
-    /**
-     * إتمام شراء اشتراك.
-     * @description Checks out subscription with payment via wallet balance or settlement deduction.
-     */
-    post: operations["wlt_subscriptions_checkout"];
-  };
-  "/wallet/cod/captains/{captain_id}/limits": {
-    /**
-     * حدود COD للكابتن.
-     * @description Gets COD float/exposure limits for a captain.
-     */
-    get: operations["wlt_cod_captains_limits"];
-  };
-  "/wallet/admin/config": {
-    /**
-     * استرجاع إعدادات WLT.
-     * @description Gets WLT runtime config (scoped VARs).
-     */
-    get: operations["wlt_config_get"];
-    /**
-     * تحديث إعدادات WLT.
-     * @description Updates WLT runtime config via preview/publish. Step-Up authentication required.
-     */
-    patch: operations["wlt_config_update"];
-  };
-  "/wallet/admin/config/publish": {
-    /**
-     * نشر إعدادات مسودة.
-     * @description Publishes draft config. Step-Up authentication required.
-     */
-    post: operations["wlt_config_publish"];
-  };
-  "/wallet/admin/config/rollback": {
-    /**
-     * التراجع عن إعدادات منشورة.
-     * @description Rollbacks published config. Step-Up authentication required.
-     */
-    post: operations["wlt_config_rollback"];
-  };
-  "/wallet/support/accounts/{account_id}/snapshot": {
-    /**
-     * لقطة محجوبة للحساب للتشخيص.
-     * @description Gets masked snapshot for support diagnostics.
-     */
-    get: operations["wlt_support_account_snapshot"];
-  };
-  "/arb/offers": {
-    /**
-     * Search offers
-     * @description Search and filter service offers
-     */
-    get: operations["arb_offers_search"];
-    /**
-     * Create offer
-     * @description Create a new service offer with deposit rules
-     */
-    post: operations["arb_offers_create"];
-  };
-  "/arb/offers/{offer_id}": {
-    /**
-     * Get offer details
-     * @description Get offer details by ID
-     */
-    get: operations["arb_offers_get"];
-    /**
-     * Update offer
-     * @description Update offer details (partner only)
-     */
-    patch: operations["arb_offers_update"];
-  };
-  "/arb/bookings": {
-    /**
-     * List customer bookings
-     * @description List bookings for authenticated customer
-     */
-    get: operations["arb_bookings_list"];
-    /**
-     * Create booking
-     * @description Create a new booking with escrow hold
-     */
-    post: operations["arb_bookings_create"];
-  };
-  "/arb/bookings/{booking_id}": {
-    /**
-     * Get booking details
-     * @description Get booking details by ID (customer or partner)
-     */
-    get: operations["arb_bookings_get"];
-    /**
-     * Update booking status
-     * @description Update booking status (customer or partner)
-     */
-    post: operations["arb_bookings_update_status"];
-  };
-  "/arb/bookings/{booking_id}/chat/messages": {
+  "/api/dls/thwani/requests/{request_id}/messages": {
     /**
      * List chat messages
-     * @description List chat messages for a booking (customer or partner)
+     * @description List chat messages for an instant help request
      */
-    get: operations["arb_chat_messages_list"];
+    get: operations["dsh_thwani_request_messages_list"];
     /**
      * Send chat message
-     * @description Send a chat message (encrypted, phone/link masked)
+     * @description Send a chat message in an instant help request
      */
-    post: operations["arb_chat_messages_create"];
+    post: operations["dsh_thwani_request_message_create"];
   };
-  "/arb/partner/bookings": {
+  "/api/dls/thwani/captain/requests": {
     /**
-     * List partner bookings
-     * @description List bookings for authenticated partner
+     * List instant requests for captain
+     * @description List all available instant help requests for the captain
      */
-    get: operations["arb_partner_bookings_list"];
+    get: operations["dsh_thwani_captain_requests_list"];
   };
-  "/arb/admin/config": {
+  "/api/dls/thwani/captain/requests/{request_id}": {
     /**
-     * Get configuration
-     * @description Get ARB service configuration (admin only)
+     * Get request details
+     * @description Get details of a specific instant help request
      */
-    get: operations["arb_admin_config_get"];
+    get: operations["dsh_thwani_captain_request_get"];
     /**
-     * Update configuration
-     * @description Update ARB service configuration (admin only, step-up required)
+     * Accept instant request
+     * @description Accept an instant help request
      */
-    patch: operations["arb_admin_config_update"];
+    post: operations["dsh_thwani_captain_request_accept"];
   };
-  "/arb/admin/kpis": {
+  "/api/dls/thwani/captain/requests/{request_id}/accept": {
     /**
-     * Get KPIs
-     * @description Get ARB service KPIs (admin only)
+     * Accept instant request (with /accept path)
+     * @description Accept an instant help request (alternative path with /accept suffix)
      */
-    get: operations["arb_admin_kpis_get"];
+    post: operations["dsh_thwani_captain_request_accept_path"];
   };
-  "/arb/support/disputes": {
+  "/api/dls/thwani/captain/requests/{request_id}/status": {
     /**
-     * List disputes
-     * @description List booking disputes (support only)
+     * Update request status
+     * @description Update the status of an instant help request (captain side)
      */
-    get: operations["arb_support_disputes_list"];
+    post: operations["dsh_thwani_captain_request_status_update"];
   };
-  "/arb/support/bookings/{booking_id}": {
+  "/api/dls/thwani/captain/requests/{request_id}/close-code": {
     /**
-     * Get support booking
-     * @description Get booking details with audit messages (support only)
+     * Generate close code
+     * @description Generate a 6-digit close code for an instant help request
      */
-    get: operations["arb_support_bookings_get"];
+    post: operations["dsh_thwani_captain_request_close_code_generate"];
   };
-  "/arb/support/resolutions": {
+  "/api/dls/thwani/captain/requests/{request_id}/messages": {
     /**
-     * Apply dispute resolution
-     * @description Apply dispute resolution (support only, step-up required)
+     * List chat messages
+     * @description List chat messages for an instant help request (captain side)
      */
-    post: operations["arb_support_resolutions_apply"];
+    get: operations["dsh_thwani_captain_request_messages_list"];
+    /**
+     * Send chat message
+     * @description Send a chat message in an instant help request (captain side)
+     */
+    post: operations["dsh_thwani_captain_request_message_create"];
+  };
+  "/api/dls/shein/requests": {
+    /**
+     * List user Shein requests
+     * @description List all Shein product requests for the current user
+     */
+    get: operations["dsh_shein_request_list"];
+    /**
+     * Create a new Shein product request
+     * @description Creates a request for purchasing a product from Shein. The request will be reviewed by operations team who will contact the customer to confirm details and pricing before purchase.
+     */
+    post: operations["dsh_shein_request_create"];
+  };
+  "/api/dls/shein/requests/{request_id}": {
+    /**
+     * Get Shein request details
+     * @description Get details of a specific Shein product request
+     */
+    get: operations["dsh_shein_request_get"];
+  };
+  "/api/dls/shein/requests/{request_id}/confirm": {
+    /**
+     * Confirm Shein request after operations team contact
+     * @description User confirms the request after operations team has contacted them with pricing and details.
+     */
+    patch: operations["dsh_shein_request_confirm"];
+  };
+  "/api/dls/shein/requests/{request_id}/cancel": {
+    /**
+     * Cancel Shein request (before purchase)
+     * @description Cancel a Shein product request before purchase
+     */
+    patch: operations["dsh_shein_request_cancel"];
+  };
+  "/dls/partner/profile": {
+    /**
+     * Get current partner profile
+     * @description Get the profile of the current partner
+     */
+    get: operations["dsh_partner_profile_get"];
+  };
+  "/dls/partner/orders": {
+    /**
+     * List partner orders
+     * @description List all orders for the current partner
+     */
+    get: operations["dsh_partner_orders_list"];
+  };
+  "/dls/partner/orders/{order_id}": {
+    /**
+     * Get order details
+     * @description Get details of a specific order
+     */
+    get: operations["dsh_partner_order_get"];
+    /**
+     * Accept order for fulfillment
+     * @description Accept an order for fulfillment
+     */
+    post: operations["dsh_partner_order_accept"];
+  };
+  "/dls/partner/orders/{order_id}/reject": {
+    /**
+     * Reject order with reason
+     * @description Reject an order with a reason
+     */
+    post: operations["dsh_partner_order_reject"];
+  };
+  "/dls/partner/orders/{order_id}/prepare": {
+    /**
+     * Mark order as preparing
+     * @description Mark an order as being prepared
+     */
+    post: operations["dsh_partner_order_prepare"];
+  };
+  "/dls/partner/orders/{order_id}/ready": {
+    /**
+     * Mark order as ready for pickup
+     * @description Mark an order as ready for pickup
+     */
+    post: operations["dsh_partner_order_ready"];
+  };
+  "/dls/partner/orders/{order_id}/handoff": {
+    /**
+     * Handoff order to platform captain
+     * @description Handoff an order to a platform captain for delivery
+     */
+    post: operations["dsh_partner_order_handoff"];
+  };
+  "/dls/partner/orders/{order_id}/notes": {
+    /**
+     * List order notes
+     * @description List all notes for an order
+     */
+    get: operations["dsh_partner_order_notes_list"];
+    /**
+     * Create order note
+     * @description Create a new note for an order
+     */
+    post: operations["dsh_partner_order_note_create"];
+  };
+  "/dls/partner/orders/{order_id}/chat/messages": {
+    /**
+     * List chat messages
+     * @description List all chat messages for an order
+     */
+    get: operations["dsh_partner_order_chat_messages_list"];
+    /**
+     * Send chat message
+     * @description Send a chat message in an order
+     */
+    post: operations["dsh_partner_order_chat_message_create"];
+  };
+  "/dls/partner/orders/{order_id}/chat/read-ack": {
+    /**
+     * Mark messages as read
+     * @description Mark chat messages as read
+     */
+    post: operations["dsh_partner_order_chat_read_ack"];
+  };
+  "/api/dls/categories": {
+    /**
+     * List DSH categories
+     * @description List all DSH categories (restaurants, supermarkets, fashion, etc.). Includes Thwani (dsh_quick_task) as a category.
+     */
+    get: operations["dsh_categories_list"];
+  };
+  "/api/dls/categories/featured": {
+    /**
+     * List featured DSH categories
+     * @description List featured DSH categories
+     */
+    get: operations["dsh_categories_featured_list"];
+  };
+  "/api/dls/categories/{code}": {
+    /**
+     * Get category by code
+     * @description Get details of a specific category by code
+     */
+    get: operations["dsh_category_get"];
+  };
+  "/dls/customers/me": {
+    /**
+     * Get current customer profile
+     * @description Get the profile of the current customer
+     */
+    get: operations["dsh_customer_profile_get"];
+    /**
+     * Update customer profile
+     * @description Update the profile of the current customer
+     */
+    patch: operations["dsh_customer_profile_update"];
+  };
+  "/dls/customers/addresses": {
+    /**
+     * List customer addresses
+     * @description List all addresses for the current customer
+     */
+    get: operations["dsh_customer_addresses_list"];
+  };
+  "/dls/customers/preferences": {
+    /**
+     * Get customer preferences
+     * @description Get preferences for the current customer
+     */
+    get: operations["dsh_customer_preferences_get"];
+  };
+  "/dls/captains/me": {
+    /**
+     * Get current captain profile
+     * @description Get the profile of the current captain
+     */
+    get: operations["dsh_captain_profile_get"];
+  };
+  "/dls/captains/orders": {
+    /**
+     * List assigned orders
+     * @description List all orders assigned to the current captain
+     */
+    get: operations["dsh_captain_orders_list"];
+  };
+  "/dls/captains/orders/{order_id}": {
+    /**
+     * Get order details
+     * @description Get details of a specific order assigned to the captain
+     */
+    get: operations["dsh_captain_order_get"];
+    /**
+     * Accept order assignment
+     * @description Accept an order assignment
+     */
+    patch: operations["dsh_captain_order_accept"];
+  };
+  "/dls/captains/orders/{order_id}/pickup": {
+    /**
+     * Mark order as picked up
+     * @description Mark an order as picked up from the store
+     */
+    patch: operations["dsh_captain_order_pickup"];
+  };
+  "/dls/captains/orders/{order_id}/deliver": {
+    /**
+     * Mark order as delivered
+     * @description Mark an order as delivered to the customer
+     */
+    patch: operations["dsh_captain_order_deliver"];
+  };
+  "/dls/captains/orders/{order_id}/change-wallet": {
+    /**
+     * Apply COD change via wallet
+     * @description Used when the customer pays more cash than the invoice total and agrees to receive the difference as wallet balance instead of physical change. Only allowed for delivered COD orders.
+     */
+    patch: operations["dsh_captain_order_change_wallet"];
+  };
+  "/dls/orders": {
+    /**
+     * List orders
+     * @description List all orders for the current user
+     */
+    get: operations["dsh_orders_list"];
+    /**
+     * Create order
+     * @description Create a new order
+     */
+    post: operations["dsh_orders_create"];
+  };
+  "/dls/orders/{order_id}": {
+    /**
+     * Get order details
+     * @description Get details of a specific order
+     */
+    get: operations["dsh_order_get"];
+  };
+  "/dls/partner/orders/{order_id}/accept": {
+    /**
+     * Accept order for fulfillment (alternative path)
+     * @description Accept an order for fulfillment (alternative path without /api prefix)
+     */
+    post: operations["dsh_partner_order_accept_alt"];
+  };
+  "/dls/captains/orders/{order_id}/accept": {
+    /**
+     * Accept order assignment (alternative path)
+     * @description Accept an order assignment (alternative path without /api prefix, PATCH method)
+     */
+    patch: operations["dsh_captain_order_accept_alt"];
+  };
+  "/api/dls/thwani/requests/{request_id}/status": {
+    /**
+     * Update request status
+     * @description Update the status of an instant help request
+     */
+    post: operations["dsh_thwani_request_status_update"];
   };
   "/esf/health": {
     /**
@@ -2020,12 +2531,24 @@ export interface paths {
   "/esf/requests": {
     /**
      * List my requests
-     * @description List all requests created by the authenticated user
+     * @description List all requests created by the authenticated user.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:esf/requests
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["esf_requests_list"];
     /**
      * Create ESF request
      * @description Create a new blood donation request. Triggers matching engine and notifications.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/request-create
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS
      */
     post: operations["esf_request_create"];
   };
@@ -2033,27 +2556,51 @@ export interface paths {
     /**
      * Get request details
      * @description Get details of a specific request. Accessible by requester or matched donor.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:esf/request-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["esf_request_get"];
   };
   "/esf/matches/inbox": {
     /**
      * Donor matches inbox
-     * @description List all matches for the authenticated donor
+     * @description List all matches for the authenticated donor.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/matches
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["esf_donor_matches_inbox"];
   };
   "/esf/me/availability": {
     /**
      * Update donor availability
-     * @description Update donor availability status and profile information
+     * @description Update donor availability status and profile information.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/me/availability
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
      */
     patch: operations["esf_donor_availability_update"];
   };
   "/esf/me/profile": {
     /**
      * Get ESF donor profile
-     * @description Get the authenticated user's ESF donor profile
+     * @description Get the authenticated user's ESF donor profile.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/me/profile
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["esf_me_profile_get"];
   };
@@ -2061,11 +2608,23 @@ export interface paths {
     /**
      * List chat messages
      * @description List chat messages for a request. Messages are decrypted automatically.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:esf/requests/{request_id}/messages
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
      */
     get: operations["esf_request_messages_list"];
     /**
      * Send chat message
      * @description Send an encrypted chat message. Phone numbers and payment content are filtered.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:esf/requests/{request_id}/messages
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
      */
     post: operations["esf_request_message_create"];
   };
@@ -2073,6 +2632,12 @@ export interface paths {
     /**
      * Accept match
      * @description Accept a blood donation match. Updates request status to confirmed and notifies requester.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/matches/{match_id}/accept
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     patch: operations["esf_match_accept"];
   };
@@ -2080,6 +2645,12 @@ export interface paths {
     /**
      * Decline match
      * @description Decline a blood donation match. Does not affect request status.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:esf/matches/{match_id}/decline
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     patch: operations["esf_match_decline"];
   };
@@ -2087,6 +2658,12 @@ export interface paths {
     /**
      * Admin search
      * @description Search requests with filters. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: high
+     * Surface: dash-admin:esf/requests
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
      */
     get: operations["esf_admin_requests_search"];
   };
@@ -2094,11 +2671,23 @@ export interface paths {
     /**
      * Get runtime config
      * @description Get runtime configuration. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
      */
     get: operations["esf_admin_config_get"];
     /**
      * Update runtime config
      * @description Update runtime configuration. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY
      */
     patch: operations["esf_admin_config_update"];
   };
@@ -2106,6 +2695,12 @@ export interface paths {
     /**
      * Get metrics
      * @description Get service metrics and KPIs. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/metrics
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
      */
     get: operations["esf_admin_metrics_get"];
   };
@@ -2113,6 +2708,12 @@ export interface paths {
     /**
      * Get alerts
      * @description Get yellow/red alerts. Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:esf/alerts
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
      */
     get: operations["esf_admin_alerts_get"];
   };
@@ -2120,6 +2721,12 @@ export interface paths {
     /**
      * Support view of a request
      * @description Get request details with masking. RBAC/ABAC enforced.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:esf/requests/{request_id}
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["esf_support_request_detail"];
   };
@@ -2127,6 +2734,12 @@ export interface paths {
     /**
      * Support messages (masked)
      * @description Get chat messages with masking. Strict RBAC/ABAC enforced.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:esf/requests/{request_id}/messages
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
      */
     get: operations["esf_support_messages_list"];
   };
@@ -2134,206 +2747,382 @@ export interface paths {
     /**
      * Apply moderation action
      * @description Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.
+     *
+     * Service Scope: ESF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:esf/actions
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY
      */
     post: operations["esf_support_action_apply"];
   };
-  "/mrf/health": {
+  "/fin/ledger/accounts": {
     /**
-     * Service health probe
-     * @description Liveness/readiness probe for infrastructure monitoring
+     * List all ledger accounts
+     * @description List all ledger accounts
      */
-    get: operations["mrf_health"];
+    get: operations["fin_list_ledger_accounts"];
+    /**
+     * Create ledger account
+     * @description Create a new ledger account in chart of accounts
+     */
+    post: operations["fin_create_ledger_account"];
   };
-  "/mrf/reports": {
+  "/fin/ledger/accounts/tree": {
     /**
-     * List reports
-     * @description List user's lost/found reports with optional filters
+     * Get chart of accounts tree
+     * @description Get hierarchical chart of accounts tree
      */
-    get: operations["mrf_reports_list"];
-    /**
-     * Create lost/found report
-     * @description Create a new lost or found item report. Triggers matching engine and notifications.
-     */
-    post: operations["mrf_report_create"];
+    get: operations["fin_get_chart_of_accounts_tree"];
   };
-  "/mrf/reports/{id}": {
+  "/fin/ledger/accounts/{id}": {
     /**
-     * Get report details
-     * @description Get detailed information about a specific report
+     * Get ledger account by ID
+     * @description Get ledger account details by ID
      */
-    get: operations["mrf_report_get"];
+    get: operations["fin_get_ledger_account"];
   };
-  "/mrf/reports/{id}/matches": {
+  "/fin/journal": {
     /**
-     * Get matches for report
-     * @description List all matches found for a specific report
+     * Create journal entry
+     * @description Create a new journal entry
      */
-    get: operations["mrf_report_matches_list"];
+    post: operations["fin_create_journal_entry"];
   };
-  "/mrf/matches/{id}/respond": {
+  "/fin/journal/{id}": {
     /**
-     * Respond to match
-     * @description Accept or decline a match. Triggers notifications.
+     * Get journal entry by ID
+     * @description Get journal entry details by ID
      */
-    post: operations["mrf_match_respond"];
+    get: operations["fin_get_journal_entry"];
+    /**
+     * Post journal entry
+     * @description Post a journal entry to ledger
+     */
+    post: operations["fin_post_journal_entry"];
   };
-  "/mrf/matches/{id}/claims": {
+  "/fin/journal/{id}/reverse": {
     /**
-     * Create claim
-     * @description Create a claim for item recovery. Requires match to be accepted.
+     * Reverse journal entry
+     * @description Reverse a posted journal entry
      */
-    post: operations["mrf_claim_create"];
+    post: operations["fin_reverse_journal_entry"];
   };
-  "/mrf/matches/{id}/messages": {
+  "/fin/parties": {
     /**
-     * List chat messages
-     * @description List chat messages for a match. Messages are decrypted automatically.
+     * List parties
+     * @description List all financial parties
      */
-    get: operations["mrf_messages_list"];
+    get: operations["fin_list_parties"];
     /**
-     * Send chat message
-     * @description Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+     * Create party
+     * @description Create a new financial party
      */
-    post: operations["mrf_message_create"];
+    post: operations["fin_create_party"];
   };
-  "/mrf/admin/reports": {
+  "/fin/parties/{id}": {
     /**
-     * Admin list all reports
-     * @description List all reports with filters. Step-Up authentication required.
+     * Get party by ID
+     * @description Get party details by ID
      */
-    get: operations["mrf_admin_reports_list"];
+    get: operations["fin_get_party"];
   };
-  "/mrf/admin/reports/{id}": {
+  "/fin/export/payroll": {
     /**
-     * Admin get report details
-     * @description Get detailed information about a specific report. Step-Up authentication required.
+     * Export payroll data
+     * @description Export payroll data for processing
      */
-    get: operations["mrf_admin_report_get"];
+    post: operations["fin_export_payroll"];
   };
-  "/mrf/admin/reports/{id}/status": {
+  "/fin/export/settlement": {
     /**
-     * Update report status
-     * @description Update report status. Step-Up authentication required.
+     * Export settlement data
+     * @description Export settlement data for processing
      */
-    post: operations["mrf_admin_report_status_update"];
+    post: operations["fin_export_settlement"];
   };
-  "/mrf/admin/claims": {
+  "/api/fin/admin/settlements": {
     /**
-     * Admin list all claims
-     * @description List all claims with optional status filter. Step-Up authentication required.
+     * List settlement batches
+     * @description Provides paginated settlement batches with filters for finance teams
      */
-    get: operations["mrf_admin_claims_list"];
+    get: operations["fin_settlements_list"];
   };
-  "/mrf/admin/claims/{id}": {
+  "/api/fin/cod/controls": {
     /**
-     * Admin get claim details
-     * @description Get detailed information about a specific claim. Step-Up authentication required.
+     * Update COD settlement controls
+     * @description Updates cash-on-delivery risk controls and thresholds managed by finance
      */
-    get: operations["mrf_admin_claim_get"];
+    patch: operations["fin_cod_controls_update"];
   };
-  "/mrf/admin/claims/{id}/approve": {
+  "/api/fin/exports": {
     /**
-     * Approve claim
-     * @description Approve a claim. Step-Up authentication required.
+     * Create finance export job
+     * @description Starts an asynchronous finance export and returns its tracking reference
      */
-    post: operations["mrf_admin_claim_approve"];
+    post: operations["fin_export_create"];
   };
-  "/mrf/admin/claims/{id}/reject": {
+  "/api/fin/exports/{id}": {
     /**
-     * Reject claim
-     * @description Reject a claim with reason. Step-Up authentication required.
+     * Fetch finance export details
+     * @description Loads the status and download metadata for a finance export job
      */
-    post: operations["mrf_admin_claim_reject"];
+    get: operations["fin_export_get"];
   };
-  "/mrf/support/reports": {
+  "/api/fin/ledger/entries": {
     /**
-     * Support list reports
-     * @description List reports for support operations
+     * List general ledger entries
+     * @description Provides paginated general ledger entries filtered by cursor parameters
      */
-    get: operations["mrf_support_reports_list"];
+    get: operations["fin_ledger_entries_list"];
   };
-  "/mrf/support/reports/{id}": {
+  "/api/fin/ledger/journal": {
     /**
-     * Support get report details
-     * @description Get detailed information about a specific report for support
+     * Post manual journal entry
+     * @description Records a balanced manual journal entry with audit and step-up controls
      */
-    get: operations["mrf_support_report_get"];
+    post: operations["fin_journal_post"];
   };
-  "/mrf/support/matches/{id}": {
+  "/api/fin/payouts": {
     /**
-     * Support get match details
-     * @description Get detailed information about a specific match for support
+     * List payout runs
+     * @description Returns paginated payout batches with optional cursor controls
      */
-    get: operations["mrf_support_match_get"];
+    get: operations["fin_payouts_list"];
+    /**
+     * Create payout run
+     * @description Initiates a new payout batch for suppliers with dual approval controls
+     */
+    post: operations["fin_payout_create"];
   };
-  "/mrf/support/claims/{id}": {
+  "/api/fin/payouts/{id}": {
     /**
-     * Support get claim details
-     * @description Get detailed information about a specific claim for support
+     * Fetch payout run details
+     * @description Retrieves status, totals, and audit info for a payout batch
      */
-    get: operations["mrf_support_claim_get"];
+    get: operations["fin_payout_get"];
+  };
+  "/api/fin/reconcile/run": {
+    /**
+     * Trigger reconciliation run
+     * @description Launches an on-demand reconciliation process across ledgers and payouts
+     */
+    post: operations["fin_reconcile_run"];
+  };
+  "/api/fin/reports/kpis": {
+    /**
+     * Retrieve finance KPI report
+     * @description Returns current finance key performance indicator metrics for dashboards
+     */
+    get: operations["fin_reports_kpis"];
+  };
+  "/api/fin/settlements/{id}": {
+    /**
+     * Fetch settlement batch details
+     * @description Retrieves totals, approvals, and status for a settlement batch
+     */
+    get: operations["fin_settlement_get"];
+  };
+  "/api/fin/settlements/{id}/approve": {
+    /**
+     * Approve settlement batch
+     * @description Finalizes a settlement batch after dual approval and audit checks
+     */
+    post: operations["fin_settlement_approve"];
+  };
+  "/api/hr/employees": {
+    /**
+     * List employees
+     * @description List all employees
+     */
+    get: operations["hr_list_employees"];
+    /**
+     * Create employee
+     * @description Create a new employee record
+     */
+    post: operations["hr_create_employee"];
+  };
+  "/api/hr/employees/{id}": {
+    /**
+     * Get employee by ID
+     * @description Get employee details by ID
+     */
+    get: operations["hr_get_employee"];
+  };
+  "/api/hr/attendance/record": {
+    /**
+     * Record attendance
+     * @description Record employee attendance
+     */
+    post: operations["hr_record_attendance"];
+  };
+  "/api/hr/attendance/summary/{employeeId}": {
+    /**
+     * Get attendance summary
+     * @description Get attendance summary for employee
+     */
+    get: operations["hr_get_attendance_summary"];
+  };
+  "/api/hr/leaves/request": {
+    /**
+     * Create leave request
+     * @description Create a new leave request
+     */
+    post: operations["hr_create_leave_request"];
+  };
+  "/api/hr/leaves/request/{id}/approve": {
+    /**
+     * Approve leave request
+     * @description Approve a leave request
+     */
+    post: operations["hr_approve_leave_request"];
+  };
+  "/api/hr/payroll/calculate": {
+    /**
+     * Calculate payroll
+     * @description Calculate payroll for employees
+     */
+    post: operations["hr_calculate_payroll"];
+  };
+  "/api/hr/payroll/{id}/approve": {
+    /**
+     * Approve payroll
+     * @description Approve a payroll run
+     */
+    post: operations["hr_approve_payroll"];
+  };
+  "/api/hr/payroll/{id}/lock": {
+    /**
+     * Lock payroll
+     * @description Lock a payroll run
+     */
+    post: operations["hr_lock_payroll"];
   };
   "/knz/home-feed": {
     /**
      * Get home feed (categories and featured listings)
-     * @description Returns categories and featured/recent listings for marketplace home page
+     * @description Returns categories and featured/recent listings for marketplace home page.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/home, web-app:knz/home
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["knz_get_home_feed"];
   };
   "/knz/search": {
     /**
      * Search listings
-     * @description Search and filter marketplace listings
+     * @description Search and filter marketplace listings.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/search, web-app:knz/search
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["knz_search_listings"];
   };
   "/knz/categories": {
     /**
      * List categories
-     * @description Get list of active categories
+     * @description Get list of active categories.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/categories, web-app:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
      */
     get: operations["knz_get_categories"];
   };
   "/knz/listings/{listing_id}": {
     /**
      * Get listing by ID
-     * @description Retrieve a single listing by ID
+     * @description Retrieve a single listing by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-TRACE=1.0
      */
     get: operations["knz_get_listing"];
+  };
+  "/knz/listings/{listing_id}/favorite": {
     /**
      * Toggle favorite for a listing
-     * @description Add or remove a listing from user favorites
+     * @description Add or remove a listing from user favorites.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     post: operations["knz_toggle_favorite"];
   };
   "/knz/listings/favorites": {
     /**
      * List user favorites
-     * @description Get list of user's favorite listings
+     * @description Get list of user's favorite listings.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:knz/favorites, web-app:knz/favorites
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["knz_get_favorites"];
   };
   "/knz/orders": {
     /**
      * List orders
-     * @description Get list of user orders (as buyer or seller)
+     * @description Get list of user orders (as buyer or seller).
+     *
+     * Service Scope: KNZ
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: app-user:knz/orders, web-app:knz/orders
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["knz_list_orders"];
     /**
      * Create a new KNZ order
      * @description Create a new order for a marketplace listing. Requires Idempotency-Key header.
+     *
+     * Service Scope: KNZ+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_create_order"];
   };
   "/knz/orders/{id}": {
     /**
      * Get order by ID
-     * @description Retrieve a single order by ID
+     * @description Retrieve a single order by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     get: operations["knz_get_order"];
+  };
+  "/knz/orders/{id}/pay": {
     /**
      * Fund escrow for an order
      * @description Create escrow hold for order payment. Requires Idempotency-Key header.
+     *
+     * Service Scope: KNZ+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_fund_escrow"];
   };
@@ -2341,63 +3130,123 @@ export interface paths {
     /**
      * Dispatch order to DLS for delivery
      * @description Create DLS delivery job for order. Requires Idempotency-Key header.
+     *
+     * Service Scope: KNZ+DSH
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_dispatch_dls"];
   };
   "/knz/orders/{id}/cancel": {
     /**
      * Cancel an order
-     * @description Cancel an order (buyer only)
+     * @description Cancel an order (buyer only).
+     *
+     * Service Scope: KNZ+WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:knz/order-details, web-app:knz/order-details
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
      */
     post: operations["knz_cancel_order"];
   };
   "/knz/listings/{listing_id}/chat/messages": {
     /**
      * List chat messages for a listing
-     * @description Get chat messages between buyer and seller for a listing
+     * @description Get chat messages between buyer and seller for a listing.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     get: operations["knz_list_chat_messages"];
     /**
      * Send a chat message
-     * @description Send a message in listing chat thread
+     * @description Send a message in listing chat thread.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["knz_send_chat_message"];
   };
   "/knz/listings/{listing_id}/chat/messages/read": {
     /**
      * Mark messages as read
-     * @description Mark chat messages as read
+     * @description Mark chat messages as read.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
      */
     put: operations["knz_mark_messages_read"];
   };
   "/knz/reports": {
     /**
      * Report abuse for a listing
-     * @description Create an abuse report for a listing
+     * @description Create an abuse report for a listing.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
      */
     post: operations["knz_create_abuse_report"];
   };
   "/knz/admin/categories": {
     /**
      * List categories
-     * @description Get list of categories with filtering
+     * @description Get list of categories with filtering.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_list_categories"];
     /**
      * Create a new category
      * @description Create a new marketplace category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_create_category"];
   };
   "/knz/admin/categories/{category_id}": {
     /**
      * Get category by ID
-     * @description Retrieve a single category by ID
+     * @description Retrieve a single category by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_get_category"];
     /**
      * Update a category
      * @description Update an existing category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     put: operations["knz_admin_update_category"];
   };
@@ -2405,6 +3254,12 @@ export interface paths {
     /**
      * Enable a category
      * @description Enable a category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_enable_category"];
   };
@@ -2412,112 +3267,216 @@ export interface paths {
     /**
      * Disable a category
      * @description Disable a category. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:knz/categories
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_disable_category"];
   };
   "/knz/admin/fees": {
     /**
      * List fee profiles
-     * @description Get list of fee profiles with filtering
+     * @description Get list of fee profiles with filtering.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_list_fee_profiles"];
     /**
      * Create a new fee profile
      * @description Create a new fee profile. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     post: operations["knz_admin_create_fee_profile"];
   };
   "/knz/admin/fees/{id}": {
     /**
      * Get fee profile by ID
-     * @description Retrieve a single fee profile by ID
+     * @description Retrieve a single fee profile by ID.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_get_fee_profile"];
     /**
      * Update a fee profile
      * @description Update an existing fee profile. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     put: operations["knz_admin_update_fee_profile"];
   };
   "/knz/admin/fees/scope/{scope}": {
     /**
      * Find fee profiles by scope
-     * @description Find fee profiles matching a specific scope
+     * @description Find fee profiles matching a specific scope.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:knz/fees
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_admin_find_fee_profiles_by_scope"];
   };
   "/knz/admin/abuse/reports": {
     /**
      * List abuse reports
-     * @description Get list of abuse reports with filtering
+     * @description Get list of abuse reports with filtering.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_admin_list_abuse_reports"];
   };
   "/knz/admin/abuse/reports/{id}": {
     /**
      * Get abuse report by ID
-     * @description Retrieve a single abuse report by ID
+     * @description Retrieve a single abuse report by ID.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_admin_get_abuse_report"];
+  };
+  "/knz/admin/abuse/reports/{id}/resolve": {
     /**
      * Resolve an abuse report
-     * @description Resolve an abuse report with action (dismiss, resolve, escalate)
+     * @description Resolve an abuse report with action (dismiss, resolve, escalate).
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     put: operations["knz_admin_resolve_abuse_report"];
   };
   "/knz/admin/abuse/listings/{id}/moderate": {
     /**
      * Moderate a listing
-     * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate)
+     * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: dash-ops:knz/listings
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["knz_admin_moderate_listing"];
   };
   "/knz/reporting/listings": {
     /**
      * List listings with filtering
-     * @description Get list of listings for reporting/analytics
+     * @description Get list of listings for reporting/analytics.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/listings
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_list_listings"];
   };
   "/knz/reporting/listings/{id}": {
     /**
      * Get listing by ID
-     * @description Retrieve a single listing by ID for reporting
+     * @description Retrieve a single listing by ID for reporting.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/listings
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_get_listing"];
   };
   "/knz/reporting/orders": {
     /**
      * List orders with filtering
-     * @description Get list of orders for reporting/analytics
+     * @description Get list of orders for reporting/analytics.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/orders
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_list_orders"];
   };
   "/knz/reporting/orders/{id}": {
     /**
      * Get order by ID
-     * @description Retrieve a single order by ID for reporting
+     * @description Retrieve a single order by ID for reporting.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/orders
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_get_order"];
   };
   "/knz/reporting/abuse-reports": {
     /**
      * List abuse reports with filtering
-     * @description Get list of abuse reports for reporting/analytics
+     * @description Get list of abuse reports for reporting/analytics.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-bi:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_list_abuse_reports"];
   };
   "/knz/reporting/abuse-reports/{id}": {
     /**
      * Get abuse report by ID
-     * @description Retrieve a single abuse report by ID for reporting
+     * @description Retrieve a single abuse report by ID for reporting.
+     *
+     * Service Scope: KNZ+MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-bi:knz/abuse-reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     get: operations["knz_reporting_get_abuse_report"];
   };
   "/knz/reporting/metrics": {
     /**
      * Get KNZ metrics and KPIs
-     * @description Get marketplace metrics and KPIs
+     * @description Get marketplace metrics and KPIs.
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-bi:knz/metrics
+     * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
      */
     get: operations["knz_reporting_get_metrics"];
   };
@@ -2525,27 +3484,51 @@ export interface paths {
     /**
      * Export KNZ data (masked)
      * @description Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+     *
+     * Service Scope: KNZ
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:knz/export
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
      */
     post: operations["knz_export_data"];
   };
   "/knz/admin/ssot/decisions": {
     /**
      * Get KNZ-related SSOT decisions
-     * @description Get SSOT decisions related to KNZ service
+     * @description Get SSOT decisions related to KNZ service.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/decisions
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_ssot_get_decisions"];
   };
   "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}": {
     /**
      * Get parity/trace/gaps for KNZ artifacts
-     * @description Get parity, traceability, and gap information for KNZ artifacts
+     * @description Get parity, traceability, and gap information for KNZ artifacts.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/parity
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_ssot_get_parity"];
   };
   "/knz/admin/ssot/guards": {
     /**
      * Get guard statuses for KNZ
-     * @description Get status of all guards for KNZ service
+     * @description Get status of all guards for KNZ service.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/guards
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["knz_ssot_get_guard_statuses"];
   };
@@ -2553,327 +3536,14 @@ export interface paths {
     /**
      * Approve an SSOT decision
      * @description Approve an SSOT decision. Requires Step-Up authentication.
+     *
+     * Service Scope: KNZ+SSOT
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-ssot:knz/decisions
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     post: operations["knz_ssot_approve_decision"];
-  };
-  "/api/amn/quotes": {
-    /**
-     * Create price quote and estimated arrival time
-     * @description Create a price quote for a trip between pickup and dropoff locations
-     */
-    post: operations["amn_quote_create"];
-  };
-  "/api/amn/trips": {
-    /**
-     * List passenger trips
-     * @description List trips for the authenticated passenger with cursor-based pagination
-     */
-    get: operations["amn_trips_list"];
-    /**
-     * Create new trip from accepted quote
-     * @description Create a new trip based on an accepted quote
-     */
-    post: operations["amn_trip_create"];
-  };
-  "/api/amn/trips/{trip_id}": {
-    /**
-     * Get trip details
-     * @description Get current status and details of a specific trip
-     */
-    get: operations["amn_trip_get"];
-  };
-  "/api/amn/trips/{trip_id}/cancel": {
-    /**
-     * Cancel trip (passenger)
-     * @description Cancel a pending or in-progress trip
-     */
-    post: operations["amn_trip_cancel"];
-  };
-  "/api/amn/trips/{trip_id}/rating": {
-    /**
-     * Rate completed trip
-     * @description Submit rating and feedback for a completed trip
-     */
-    post: operations["amn_trip_rate"];
-  };
-  "/api/amn/trips/{trip_id}/sos": {
-    /**
-     * Create SOS event (passenger)
-     * @description Trigger an SOS event for an in-progress trip
-     */
-    post: operations["amn_trip_sos"];
-  };
-  "/api/amn/trips/{trip_id}/offers": {
-    /**
-     * Create counter offer (passenger)
-     * @description Create a counter offer for trip pricing
-     */
-    post: operations["amn_trip_offer_create"];
-  };
-  "/api/amn/trips/{trip_id}/offers/{offer_id}/accept": {
-    /**
-     * Accept captain's offer (passenger)
-     * @description Accept a counter offer from captain
-     */
-    post: operations["amn_trip_offer_accept"];
-  };
-  "/api/amn/places/suggestions": {
-    /**
-     * Autocomplete places
-     * @description Get place suggestions for pickup/dropoff locations
-     */
-    get: operations["amn_places_autocomplete"];
-  };
-  "/api/amn/driver/trips/{trip_id}": {
-    /**
-     * Get assigned trip details (captain)
-     * @description Get details of assigned trip for captain
-     */
-    get: operations["amn_trip_get_assigned"];
-  };
-  "/api/amn/driver/trips/{trip_id}/accept": {
-    /**
-     * Accept assigned trip (captain)
-     * @description Accept an assigned trip
-     */
-    post: operations["amn_trip_accept"];
-  };
-  "/api/amn/driver/trips/{trip_id}/status": {
-    /**
-     * Update trip status (captain)
-     * @description Update trip status (arrived, onboard, in_trip, completed)
-     */
-    post: operations["amn_trip_update_status"];
-  };
-  "/api/amn/driver/trips/{trip_id}/payment-confirm": {
-    /**
-     * Confirm payment (captain)
-     * @description Confirm payment receipt (cash) or verify wallet payment
-     */
-    post: operations["amn_trip_confirm_payment"];
-  };
-  "/api/amn/driver/trips/{trip_id}/sos": {
-    /**
-     * Create SOS event (captain)
-     * @description Trigger an SOS event for an in-progress trip (captain)
-     */
-    post: operations["amn_trip_sos_driver"];
-  };
-  "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond": {
-    /**
-     * Respond to passenger offer (captain)
-     * @description Accept, reject, or counter passenger's offer
-     */
-    post: operations["amn_trip_offer_respond"];
-  };
-  "/api/amn/captain/offers": {
-    /**
-     * List pending offers (captain)
-     * @description List pending trip offers for the authenticated captain
-     */
-    get: operations["amn_captain_offers_list"];
-  };
-  "/api/amn/captain/offers/{offer_id}/accept": {
-    /**
-     * Accept offer (captain)
-     * @description Accept a trip offer
-     */
-    post: operations["amn_captain_offer_accept"];
-  };
-  "/api/amn/captain/trips": {
-    /**
-     * List captain trips
-     * @description List trips for the authenticated captain with cursor-based pagination
-     */
-    get: operations["amn_captain_trips_list"];
-  };
-  "/api/amn/captain/trips/{trip_id}/status": {
-    /**
-     * Update trip status (captain)
-     * @description Update trip status (arrived, onboard, in_trip, completed)
-     */
-    post: operations["amn_captain_trip_update_status"];
-  };
-  "/api/amn/negotiations": {
-    /**
-     * Start fare negotiation (passenger)
-     * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range
-     */
-    post: operations["amn_negotiation_start"];
-  };
-  "/api/amn/negotiations/{session_id}": {
-    /**
-     * Get negotiation session
-     * @description Get negotiation session details
-     */
-    get: operations["amn_negotiation_get"];
-  };
-  "/api/amn/negotiations/{session_id}/propose": {
-    /**
-     * Propose next round (passenger)
-     * @description Propose a new fare for the next negotiation round
-     */
-    post: operations["amn_negotiation_propose_next"];
-  };
-  "/api/amn/captain/negotiations/{session_id}/respond": {
-    /**
-     * Respond to negotiation (captain)
-     * @description Accept or reject a negotiation proposal
-     */
-    post: operations["amn_captain_negotiation_respond"];
-  };
-  "/api/amn/captain/negotiations": {
-    /**
-     * List negotiations (captain)
-     * @description List negotiation sessions for the authenticated captain
-     */
-    get: operations["amn_captain_negotiations_list"];
-  };
-  "/api/snd/requests": {
-    /**
-     * List user requests
-     * @description List SND requests for the authenticated user
-     */
-    get: operations["snd_requests_list_user"];
-    /**
-     * Create SND request
-     * @description Create a new SND request (instant or specialized).
-     *
-     * - **Instant**: Includes pricing calculation, routing, and completion workflow
-     * - **Specialized**: Chat-only tracking with external payment processing
-     *
-     * Requires Idempotency-Key header.
-     */
-    post: operations["snd_requests_create"];
-  };
-  "/api/snd/requests/{request_id}": {
-    /**
-     * Get request details
-     * @description Get SND request details (accessible by requester, captain, or provider)
-     */
-    get: operations["snd_request_get_user"];
-    /**
-     * Update request status
-     * @description Update request status (requester, captain, or provider)
-     */
-    post: operations["snd_request_status_update"];
-  };
-  "/api/snd/requests/{request_id}/close": {
-    /**
-     * Close request with code
-     * @description Close instant request with 6-digit code and recipient name.
-     * Creates ledger entry via WLT adapter.
-     * Only for instant requests.
-     */
-    post: operations["snd_request_close_with_code"];
-  };
-  "/api/snd/requests/{request_id}/messages": {
-    /**
-     * List chat messages
-     * @description List chat messages for a request (requester, captain, provider, or support)
-     */
-    get: operations["snd_messages_list"];
-    /**
-     * Send chat message
-     * @description Send a chat message (encrypted with AES-256-GCM, phone/link masked).
-     * Only for participants (requester, captain, or provider).
-     */
-    post: operations["snd_message_create"];
-  };
-  "/api/snd/captain/requests": {
-    /**
-     * List instant requests for captain
-     * @description List instant requests available for captain (instant type only)
-     */
-    get: operations["snd_requests_list_captain"];
-  };
-  "/api/snd/captain/requests/{request_id}": {
-    /**
-     * Get request details
-     * @description Get instant request details for captain
-     */
-    get: operations["snd_request_get_captain"];
-  };
-  "/api/snd/captain/requests/{request_id}/accept": {
-    /**
-     * Accept instant request
-     * @description Accept an instant request (captain only)
-     */
-    post: operations["snd_request_accept_captain"];
-  };
-  "/api/snd/captain/requests/{request_id}/close-code": {
-    /**
-     * Generate close code
-     * @description Generate 6-digit close code for instant request (captain only)
-     */
-    post: operations["snd_request_generate_close_code"];
-  };
-  "/api/snd/captain/requests/{request_id}/status": {
-    /**
-     * Update request status
-     * @description Update request status (captain only)
-     */
-    post: operations["snd_request_status_update_captain"];
-  };
-  "/api/snd/captain/requests/{request_id}/messages": {
-    /**
-     * List chat messages
-     * @description List chat messages for a request (captain)
-     */
-    get: operations["snd_messages_list_captain"];
-    /**
-     * Send chat message
-     * @description Send a chat message (captain)
-     */
-    post: operations["snd_message_create_captain"];
-  };
-  "/api/snd/admin/config": {
-    /**
-     * Get SND configuration
-     * @description Get SND service configuration (admin only)
-     */
-    get: operations["snd_admin_config_get"];
-    /**
-     * Update SND configuration
-     * @description Update SND service configuration (admin only, step-up required)
-     */
-    patch: operations["snd_admin_config_update"];
-  };
-  "/api/snd/admin/pricing": {
-    /**
-     * Update pricing profile
-     * @description Update pricing profile for instant requests (admin only, step-up required)
-     */
-    patch: operations["snd_admin_pricing_update"];
-  };
-  "/api/snd/admin/kpis": {
-    /**
-     * Get SND KPIs
-     * @description Get SND service KPIs and metrics (admin/ops/finance only)
-     */
-    get: operations["snd_admin_kpis"];
-  };
-  "/api/snd/support/cases": {
-    /**
-     * List support cases
-     * @description List SND support cases (support only)
-     */
-    get: operations["snd_support_cases_list"];
-  };
-  "/api/snd/support/cases/{case_id}": {
-    /**
-     * Get case details
-     * @description Get support case details with audit messages (support only)
-     */
-    get: operations["snd_support_case_detail"];
-  };
-  "/api/snd/support/actions": {
-    /**
-     * Apply support action
-     * @description Apply support action (discount, cancel, reroute, manual close, escalate).
-     * Step-up required for sensitive operations.
-     */
-    post: operations["snd_support_action_apply"];
   };
   "/api/kawader/search": {
     /**
@@ -2885,6 +3555,12 @@ export interface paths {
      * **Auth:** Optional. Anonymous for web; JWT for personalized results in app.
      *
      * **Filters:** keyword, region, city, skills, experience_years, entity_type, status.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: web:kwd/search, app-user:kwd/search
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["kwd_listings_search"];
   };
@@ -2894,6 +3570,12 @@ export interface paths {
      * @description Get full details of a job listing.
      *
      * **Auth:** Optional. Published listings are publicly readable.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: web:kwd/listing, app-user:kwd/listing
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
      */
     get: operations["kwd_listing_get"];
     /**
@@ -2903,6 +3585,12 @@ export interface paths {
      * **Auth:** User JWT (owner) or Admin JWT.
      *
      * **Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-delete
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     delete: operations["kwd_listing_delete"];
     /**
@@ -2912,6 +3600,12 @@ export interface paths {
      * **Auth:** User JWT (owner) or Admin JWT.
      *
      * **Note:** Some fields may be locked after approval per policy.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-update
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     patch: operations["kwd_listing_update"];
   };
@@ -2925,6 +3619,12 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Initial Status:** Typically pending_review (subject to moderation workflow).
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-create
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     post: operations["kwd_listing_create"];
   };
@@ -2938,6 +3638,12 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Severity:** Aggregated across multiple reports.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: app-user:kwd/listing-report
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
      */
     post: operations["kwd_listing_report"];
   };
@@ -2949,6 +3655,12 @@ export interface paths {
      * **Auth:** Admin JWT.
      *
      * **Pagination:** Cursor-based.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: medium
+     * Surface: dash-admin:kwd/review-queue
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT
      */
     get: operations["kwd_admin_listings_review"];
   };
@@ -2962,6 +3674,12 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/decision
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     post: operations["kwd_admin_listing_decision"];
   };
@@ -2971,6 +3689,12 @@ export interface paths {
      * @description Get skills catalog with synonyms for autocomplete and filters.
      *
      * **Auth:** Admin JWT.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/catalog/skills
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["kwd_admin_catalog"];
     /**
@@ -2980,6 +3704,12 @@ export interface paths {
      * **Auth:** Admin JWT + Step-Up.
      *
      * **Audit:** Immutable audit log; may trigger search index rebuild.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/catalog/skills
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     patch: operations["kwd_admin_catalog_update"];
   };
@@ -2989,6 +3719,12 @@ export interface paths {
      * @description Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).
      *
      * **Auth:** Admin JWT.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/ranking
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
      */
     get: operations["kwd_admin_ranking_config"];
     /**
@@ -2998,6 +3734,12 @@ export interface paths {
      * **Auth:** Admin JWT + Step-Up.
      *
      * **Audit:** Immutable audit log.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: low
+     * Surface: dash-admin:kwd/ranking
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
      */
     patch: operations["kwd_admin_ranking_update"];
   };
@@ -3009,6 +3751,12 @@ export interface paths {
      * **Auth:** Support JWT.
      *
      * **Pagination:** Cursor-based.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:kwd/reports
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
      */
     get: operations["kwd_support_reports_inbox"];
   };
@@ -3018,6 +3766,12 @@ export interface paths {
      * @description Get full listing details including all reports and prior actions.
      *
      * **Auth:** Support JWT.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:kwd/listing-detail
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
      */
     get: operations["kwd_support_listing_detail"];
   };
@@ -3031,8 +3785,270 @@ export interface paths {
      * **Idempotency:** Idempotency-Key header required.
      *
      * **Audit:** Immutable audit log; reason required.
+     *
+     * Service Scope: KWD
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:kwd/actions
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
      */
     post: operations["kwd_support_action_apply"];
+  };
+  "/api/mrf/health": {
+    /**
+     * Service health probe
+     * @description Liveness/readiness probe for infrastructure monitoring.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: none
+     * Surface: system:health
+     * Guard Tags: G-TRACE=1.0
+     */
+    get: operations["mrf_health"];
+  };
+  "/api/mrf/reports": {
+    /**
+     * List reports
+     * @description List user's lost/found reports with optional filters.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/reports, web-app:mrf/reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    get: operations["mrf_reports_list"];
+    /**
+     * Create lost/found report
+     * @description Create a new lost or found item report. Triggers matching engine and notifications.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/report-create, web-app:mrf/report-create
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["mrf_report_create"];
+  };
+  "/api/mrf/reports/{id}": {
+    /**
+     * Get report details
+     * @description Get detailed information about a specific report.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/report-details, web-app:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    get: operations["mrf_report_get"];
+  };
+  "/api/mrf/reports/{id}/matches": {
+    /**
+     * Get matches for report
+     * @description List all matches found for a specific report.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/report-matches, web-app:mrf/report-matches
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    get: operations["mrf_report_matches_list"];
+  };
+  "/api/mrf/matches/{id}/respond": {
+    /**
+     * Respond to match
+     * @description Accept or decline a match. Triggers notifications.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/match-respond, web-app:mrf/match-respond
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["mrf_match_respond"];
+  };
+  "/api/mrf/matches/{id}/claims": {
+    /**
+     * Create claim
+     * @description Create a claim for item recovery. Requires match to be accepted.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/claim-create, web-app:mrf/claim-create
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["mrf_claim_create"];
+  };
+  "/api/mrf/matches/{id}/messages": {
+    /**
+     * List chat messages
+     * @description List chat messages for a match. Messages are decrypted automatically.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/chat, web-app:mrf/chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    get: operations["mrf_messages_list"];
+    /**
+     * Send chat message
+     * @description Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: app-user:mrf/chat, web-app:mrf/chat
+     * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+     */
+    post: operations["mrf_message_create"];
+  };
+  "/api/mrf/admin/reports": {
+    /**
+     * Admin list all reports
+     * @description List all reports with filters. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_admin_reports_list"];
+  };
+  "/api/mrf/admin/reports/{id}": {
+    /**
+     * Admin get report details
+     * @description Get detailed information about a specific report. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_admin_report_get"];
+  };
+  "/api/mrf/admin/reports/{id}/status": {
+    /**
+     * Update report status
+     * @description Update report status. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    post: operations["mrf_admin_report_status_update"];
+  };
+  "/api/mrf/admin/claims": {
+    /**
+     * Admin list all claims
+     * @description List all claims with optional status filter. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claims
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_admin_claims_list"];
+  };
+  "/api/mrf/admin/claims/{id}": {
+    /**
+     * Admin get claim details
+     * @description Get detailed information about a specific claim. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_admin_claim_get"];
+  };
+  "/api/mrf/admin/claims/{id}/approve": {
+    /**
+     * Approve claim
+     * @description Approve a claim. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    post: operations["mrf_admin_claim_approve"];
+  };
+  "/api/mrf/admin/claims/{id}/reject": {
+    /**
+     * Reject claim
+     * @description Reject a claim with reason. Step-Up authentication required.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-admin:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    post: operations["mrf_admin_claim_reject"];
+  };
+  "/api/mrf/support/reports": {
+    /**
+     * Support list reports
+     * @description List reports for support operations.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/reports
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_support_reports_list"];
+  };
+  "/api/mrf/support/reports/{id}": {
+    /**
+     * Support get report details
+     * @description Get detailed information about a specific report for support.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/report-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_support_report_get"];
+  };
+  "/api/mrf/support/matches/{id}": {
+    /**
+     * Support get match details
+     * @description Get detailed information about a specific match for support.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/match-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_support_match_get"];
+  };
+  "/api/mrf/support/claims/{id}": {
+    /**
+     * Support get claim details
+     * @description Get detailed information about a specific claim for support.
+     *
+     * Service Scope: MRF
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:mrf/claim-details
+     * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+     */
+    get: operations["mrf_support_claim_get"];
   };
   "/partner/auth/login": {
     /**
@@ -3262,184 +4278,746 @@ export interface paths {
      */
     get: operations["partner_branches_list"];
   };
-  "/api/assets/assets": {
+  "/partner/portal/dashboard": {
     /**
-     * List assets
-     * @description List all fixed assets
+     * Get partner dashboard overview
+     * @description Get partner dashboard overview with today's stats, revenue, and alerts
      */
-    get: operations["assets_list_assets"];
-    /**
-     * Create asset
-     * @description Create a new fixed asset
-     */
-    post: operations["assets_create_asset"];
+    get: operations["partner_portal_dashboard_get"];
   };
-  "/api/assets/assets/{id}": {
+  "/partner/portal/orders": {
     /**
-     * Get asset by ID
-     * @description Get asset details by ID
+     * List partner orders
+     * @description List orders for authenticated partner with filters and cursor pagination
      */
-    get: operations["assets_get_asset"];
+    get: operations["partner_portal_orders_list"];
   };
-  "/api/assets/depreciation/calculate": {
+  "/partner/portal/orders/{order_id}": {
     /**
-     * Calculate depreciation
-     * @description Calculate depreciation for assets
+     * Get order details
+     * @description Get order details by ID
      */
-    post: operations["assets_calculate_depreciation"];
+    get: operations["partner_portal_orders_get"];
   };
-  "/api/fin/ledger/accounts": {
+  "/partner/portal/orders/{order_id}/accept": {
     /**
-     * List all ledger accounts
-     * @description List all ledger accounts
+     * Accept order
+     * @description Accept order for fulfillment
      */
-    get: operations["fin_list_ledger_accounts"];
-    /**
-     * Create ledger account
-     * @description Create a new ledger account in chart of accounts
-     */
-    post: operations["fin_create_ledger_account"];
+    post: operations["partner_portal_orders_accept"];
   };
-  "/api/fin/ledger/accounts/tree": {
+  "/partner/portal/orders/{order_id}/reject": {
     /**
-     * Get chart of accounts tree
-     * @description Get hierarchical chart of accounts tree
+     * Reject order
+     * @description Reject order with reason
      */
-    get: operations["fin_get_chart_of_accounts_tree"];
+    post: operations["partner_portal_orders_reject"];
   };
-  "/api/fin/ledger/accounts/{id}": {
+  "/partner/portal/orders/{order_id}/ready": {
     /**
-     * Get ledger account by ID
-     * @description Get ledger account details by ID
+     * Mark order as ready
+     * @description Mark order as ready for pickup/delivery
      */
-    get: operations["fin_get_ledger_account"];
+    post: operations["partner_portal_orders_ready"];
   };
-  "/api/fin/journal": {
+  "/partner/portal/orders/{order_id}/handoff": {
     /**
-     * Create journal entry
-     * @description Create a new journal entry
+     * Handoff order to platform
+     * @description Handoff order to platform captain for delivery
      */
-    post: operations["fin_create_journal_entry"];
+    post: operations["partner_portal_orders_handoff"];
   };
-  "/api/fin/journal/{id}": {
+  "/partner/portal/bookings": {
     /**
-     * Get journal entry by ID
-     * @description Get journal entry details by ID
+     * List partner bookings
+     * @description List bookings for authenticated partner with filters and cursor pagination
      */
-    get: operations["fin_get_journal_entry"];
-    /**
-     * Post journal entry
-     * @description Post a journal entry to ledger
-     */
-    post: operations["fin_post_journal_entry"];
+    get: operations["partner_portal_bookings_list"];
   };
-  "/api/fin/journal/{id}/reverse": {
+  "/partner/portal/bookings/{booking_id}": {
     /**
-     * Reverse journal entry
-     * @description Reverse a posted journal entry
+     * Get booking details
+     * @description Get booking details by ID
      */
-    post: operations["fin_reverse_journal_entry"];
+    get: operations["partner_portal_bookings_get"];
   };
-  "/api/fin/parties": {
+  "/partner/portal/bookings/{booking_id}/confirm": {
     /**
-     * List parties
-     * @description List all financial parties
+     * Confirm booking
+     * @description Confirm booking (partner only)
      */
-    get: operations["fin_list_parties"];
-    /**
-     * Create party
-     * @description Create a new financial party
-     */
-    post: operations["fin_create_party"];
+    post: operations["partner_portal_bookings_confirm"];
   };
-  "/api/fin/parties/{id}": {
+  "/partner/portal/bookings/{booking_id}/reject": {
     /**
-     * Get party by ID
-     * @description Get party details by ID
+     * Reject booking
+     * @description Reject booking with reason
      */
-    get: operations["fin_get_party"];
+    post: operations["partner_portal_bookings_reject"];
   };
-  "/api/fin/export/payroll": {
+  "/partner/portal/finance/overview": {
     /**
-     * Export payroll data
-     * @description Export payroll data for processing
+     * Get finance overview
+     * @description Get finance overview with simplified numbers for partner
      */
-    post: operations["fin_export_payroll"];
+    get: operations["partner_portal_finance_overview_get"];
   };
-  "/api/fin/export/settlement": {
+  "/partner/portal/finance/ledger": {
     /**
-     * Export settlement data
-     * @description Export settlement data for processing
+     * Get partner ledger view
+     * @description Get partner ledger transactions (read-only view from WLT)
      */
-    post: operations["fin_export_settlement"];
+    get: operations["partner_portal_finance_ledger_get"];
   };
-  "/api/hr/employees": {
+  "/partner/portal/finance/settlements": {
     /**
-     * List employees
-     * @description List all employees
+     * List partner settlements
+     * @description List settlement batches for authenticated partner (read-only)
      */
-    get: operations["hr_list_employees"];
-    /**
-     * Create employee
-     * @description Create a new employee record
-     */
-    post: operations["hr_create_employee"];
+    get: operations["partner_portal_finance_settlements_list"];
   };
-  "/api/hr/employees/{id}": {
+  "/partner/portal/finance/exports": {
     /**
-     * Get employee by ID
-     * @description Get employee details by ID
+     * Export finance report
+     * @description Export finance report as CSV or PDF
      */
-    get: operations["hr_get_employee"];
+    post: operations["partner_portal_finance_exports_post"];
   };
-  "/api/hr/attendance/record": {
+  "/partner/portal/subscriptions/status": {
     /**
-     * Record attendance
-     * @description Record employee attendance
+     * Get subscription status
+     * @description Get current Partner Pro subscription status and effects
      */
-    post: operations["hr_record_attendance"];
+    get: operations["partner_portal_subscriptions_status_get"];
   };
-  "/api/hr/attendance/summary/{employeeId}": {
+  "/partner/portal/subscriptions/plans": {
     /**
-     * Get attendance summary
-     * @description Get attendance summary for employee
+     * Get subscription plans
+     * @description Get available Partner Pro subscription plans
      */
-    get: operations["hr_get_attendance_summary"];
+    get: operations["partner_portal_subscriptions_plans_get"];
   };
-  "/api/hr/leaves/request": {
+  "/partner/portal/subscriptions/checkout": {
     /**
-     * Create leave request
-     * @description Create a new leave request
+     * Checkout subscription
+     * @description Request subscription upgrade/downgrade
      */
-    post: operations["hr_create_leave_request"];
+    post: operations["partner_portal_subscriptions_checkout_post"];
   };
-  "/api/hr/leaves/request/{id}/approve": {
+  "/partner/portal/store/toggle": {
     /**
-     * Approve leave request
-     * @description Approve a leave request
+     * Toggle store open/close
+     * @description Toggle store open/close status
      */
-    post: operations["hr_approve_leave_request"];
+    post: operations["partner_portal_store_toggle_post"];
   };
-  "/api/hr/payroll/calculate": {
+  "/partner/portal/branches": {
     /**
-     * Calculate payroll
-     * @description Calculate payroll for employees
+     * List partner branches
+     * @description List partner branches/stores
      */
-    post: operations["hr_calculate_payroll"];
+    get: operations["partner_portal_branches_list"];
   };
-  "/api/hr/payroll/{id}/approve": {
+  "/api/snd/requests": {
     /**
-     * Approve payroll
-     * @description Approve a payroll run
+     * List user requests
+     * @description List SND requests for the authenticated user
      */
-    post: operations["hr_approve_payroll"];
+    get: operations["snd_requests_list_user"];
+    /**
+     * Create SND request
+     * @description Create a new specialized service request.
+     *
+     * Specialized requests are chat-only tracking with external payment processing.
+     *
+     * Requires Idempotency-Key header.
+     */
+    post: operations["snd_requests_create"];
   };
-  "/api/hr/payroll/{id}/lock": {
+  "/api/snd/requests/{request_id}": {
     /**
-     * Lock payroll
-     * @description Lock a payroll run
+     * Get request details
+     * @description Get SND request details (accessible by requester or provider)
      */
-    post: operations["hr_lock_payroll"];
+    get: operations["snd_request_get_user"];
+    /**
+     * Update request status
+     * @description Update request status (requester or provider)
+     */
+    post: operations["snd_request_status_update"];
+  };
+  "/api/snd/requests/{request_id}/messages": {
+    /**
+     * List chat messages
+     * @description List chat messages for a request (requester, provider, or support)
+     */
+    get: operations["snd_messages_list"];
+    /**
+     * Send chat message
+     * @description Send a chat message (encrypted with AES-256-GCM, phone/link masked).
+     * Only for participants (requester or provider).
+     */
+    post: operations["snd_message_create"];
+  };
+  "/api/snd/provider/requests": {
+    /**
+     * List available specialized requests for provider
+     * @description List pending specialized requests available for provider assignment
+     */
+    get: operations["snd_provider_requests_list"];
+  };
+  "/api/snd/provider/requests/{request_id}": {
+    /**
+     * Get specialized request details
+     * @description Get specialized request details for provider
+     */
+    get: operations["snd_provider_request_get"];
+  };
+  "/api/snd/provider/requests/{request_id}/accept": {
+    /**
+     * Accept specialized request
+     * @description Accept a specialized request (provider only)
+     */
+    post: operations["snd_provider_request_accept"];
+  };
+  "/api/snd/provider/requests/{request_id}/status": {
+    /**
+     * Update request status
+     * @description Update request status (provider only)
+     */
+    patch: operations["snd_provider_request_status_update"];
+  };
+  "/api/snd/provider/requests/{request_id}/messages": {
+    /**
+     * Get chat messages for request
+     * @description List chat messages for a request (provider)
+     */
+    get: operations["snd_provider_messages_list"];
+    /**
+     * Send chat message
+     * @description Send a chat message (provider)
+     */
+    post: operations["snd_provider_message_create"];
+  };
+  "/api/snd/provider/requests/{request_id}/complete": {
+    /**
+     * Complete specialized service request
+     * @description Complete a specialized service request (provider only)
+     */
+    post: operations["snd_provider_request_complete"];
+  };
+  "/api/snd/captain/requests": {
+    /**
+     * List instant requests for captain
+     * @description List instant requests available for captain (instant type only)
+     */
+    get: operations["snd_captain_requests_list"];
+  };
+  "/api/snd/captain/requests/{request_id}": {
+    /**
+     * Get request details
+     * @description Get instant request details for captain
+     */
+    get: operations["snd_captain_request_get"];
+  };
+  "/api/snd/captain/requests/{request_id}/accept": {
+    /**
+     * Accept instant request
+     * @description Accept an instant request (captain only)
+     */
+    post: operations["snd_captain_request_accept"];
+  };
+  "/api/snd/captain/requests/{request_id}/status": {
+    /**
+     * Update request status
+     * @description Update request status (captain only)
+     */
+    post: operations["snd_captain_request_status_update"];
+  };
+  "/api/snd/captain/requests/{request_id}/close-code": {
+    /**
+     * Generate close code
+     * @description Generate 6-digit close code for instant request (captain only)
+     */
+    post: operations["snd_captain_request_generate_close_code"];
+  };
+  "/api/snd/captain/requests/{request_id}/messages": {
+    /**
+     * List chat messages
+     * @description List chat messages for a request (captain)
+     */
+    get: operations["snd_captain_messages_list"];
+    /**
+     * Send chat message
+     * @description Send a chat message (captain)
+     */
+    post: operations["snd_captain_message_create"];
+  };
+  "/api/snd/admin/config": {
+    /**
+     * Get SND configuration
+     * @description Get SND service configuration (admin only)
+     */
+    get: operations["snd_admin_config_get"];
+    /**
+     * Update SND configuration
+     * @description Update SND service configuration (admin only, step-up required)
+     */
+    patch: operations["snd_admin_config_update"];
+  };
+  "/api/snd/admin/kpis": {
+    /**
+     * Get SND KPIs
+     * @description Get SND service KPIs and metrics (admin/ops/finance only)
+     */
+    get: operations["snd_admin_kpis"];
+  };
+  "/api/snd/support/cases": {
+    /**
+     * List support cases
+     * @description List SND support cases (support only)
+     */
+    get: operations["snd_support_cases_list"];
+  };
+  "/api/snd/support/cases/{case_id}": {
+    /**
+     * Get case details
+     * @description Get support case details with audit messages (support only)
+     */
+    get: operations["snd_support_case_detail"];
+  };
+  "/api/snd/support/actions": {
+    /**
+     * Apply support action
+     * @description Apply support action (discount, cancel, reroute, manual close, escalate).
+     * Step-up required for sensitive operations.
+     */
+    post: operations["snd_support_action_apply"];
+  };
+  "/api/wlt/intents": {
+    /**
+     * إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
+     * @description Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:checkout.payment
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["wlt_intents_create"];
+  };
+  "/api/wlt/intents/{intent_id}": {
+    /**
+     * استعلام حالة نية الدفع الحالية.
+     * @description Retrieves the latest state of an existing wallet payment intent.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:checkout.payment
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_intents_get"];
+  };
+  "/api/wlt/intents/{intent_id}/confirm": {
+    /**
+     * تأكيد نية الدفع بعد رد مزود الدفع.
+     * @description Confirms a wallet payment intent using the PSP callback payload.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-user:checkout.payment
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
+     */
+    post: operations["wlt_intents_confirm"];
+  };
+  "/api/wlt/intents/{intent_id}/capture-adjust": {
+    /**
+     * تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
+     * @description Applies a capture delta to align wallet settlement amounts with downstream order changes.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:settlements.capture
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
+     */
+    post: operations["wlt_capture_adjust"];
+  };
+  "/api/wlt/inbound/refunds": {
+    /**
+     * Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
+     * @description Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: system:webhooks.refunds
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
+     */
+    post: operations["wlt_refunds_inbound"];
+  };
+  "/wallet/accounts/{account_id}/balance": {
+    /**
+     * استعلام رصيد حساب محفظة محدد.
+     * @description Retrieves the current balance for a specific wallet account.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-user:wlt.wallet
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_accounts_balance"];
+  };
+  "/wallet/accounts/{account_id}/transactions": {
+    /**
+     * قائمة المعاملات المالية للحساب.
+     * @description Lists ledger transactions for a wallet account with cursor pagination.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-user:wlt.wallet
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+     */
+    get: operations["wlt_accounts_transactions"];
+  };
+  "/wallet/transfers": {
+    /**
+     * تحويل داخلي بين حسابات المحفظة.
+     * @description Executes an internal transfer between two wallet accounts.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: system:transfers
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+     */
+    post: operations["wlt_transfers_create"];
+  };
+  "/wallet/holds": {
+    /**
+     * إنشاء حجز (escrow/hold) على حساب.
+     * @description Creates an escrow hold on a customer account for an order/booking/trip.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:holds
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
+     */
+    post: operations["wlt_holds_create"];
+  };
+  "/subscriptions/status": {
+    /**
+     * حالة الاشتراك الحالية للشريك
+     * @description Gets current subscription status for partner.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.status
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_subscriptions_status"];
+  };
+  "/subscriptions/plans": {
+    /**
+     * قائمة خطط الاشتراك المتاحة
+     * @description Gets available subscription plans (Free, Pro, Pro+).
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.plans
+     * Guard Tags: G-TRACE=1.0
+     */
+    get: operations["wlt_subscriptions_plans"];
+  };
+  "/subscriptions/checkout": {
+    /**
+     * إتمام شراء اشتراك
+     * @description Checks out subscription with payment via wallet balance or settlement deduction.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-partner:subscriptions.checkout
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
+     */
+    post: operations["wlt_subscriptions_checkout"];
+  };
+  "/subscriptions/invoices": {
+    /**
+     * قائمة فواتير الاشتراك
+     * @description List partner subscription invoices.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.invoices
+     * Guard Tags: G-TRACE=1.0, G-PAGINATION
+     */
+    get: operations["wlt_subscriptions_invoices_list"];
+  };
+  "/subscriptions/invoices/{invoice_id}": {
+    /**
+     * تفاصيل فاتورة الاشتراك
+     * @description Get subscription invoice details.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: low
+     * Surface: app-partner:subscriptions.invoice
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_subscriptions_invoice_get"];
+  };
+  "/subscriptions/cancel": {
+    /**
+     * إلغاء الاشتراك
+     * @description Cancel subscription.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-partner:subscriptions.cancel
+     * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
+     */
+    post: operations["wlt_subscriptions_cancel"];
+  };
+  "/wallet/holds/{hold_id}/release": {
+    /**
+     * إطلاق حجز إلى الرصيد أو حساب مستهدف.
+     * @description Releases a hold to balance or target accounts.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:holds
+     * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
+     */
+    post: operations["wlt_holds_release"];
+  };
+  "/pay/providers/{provider_code}/charge": {
+    /**
+     * شحن عبر مقدم خدمة الدفع الخارجي.
+     * @description Charges via external payment provider and maps to wallet.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: system:payments.charge
+     * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
+     */
+    post: operations["wlt_providers_charge"];
+  };
+  "/pay/providers/{provider_code}/webhook": {
+    /**
+     * Webhook لإشعارات مقدم الخدمة.
+     * @description Webhook endpoint for payment provider notifications with HMAC verification.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: system:webhooks.provider
+     * Guard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
+     */
+    post: operations["wlt_providers_webhook"];
+  };
+  "/wallet/settlements": {
+    /**
+     * قائمة دفعات التسوية.
+     * @description Lists settlement batches with cursor pagination.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: dash-finance:settlements
+     * Guard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_settlements_list"];
+    /**
+     * إنشاء دفعة تسوية جديدة.
+     * @description Creates a new settlement batch per criteria with Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: dash-finance:settlements
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
+     */
+    post: operations["wlt_settlements_create"];
+  };
+  "/wallet/settlements/{batch_id}/approve": {
+    /**
+     * الموافقة على دفعة تسوية (dual-sign).
+     * @description Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: high
+     * Surface: dash-finance:settlements
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC
+     */
+    post: operations["wlt_settlements_approve"];
+  };
+  "/wallet/exports/statements": {
+    /**
+     * تصدير بيانات مالية.
+     * @description Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: high
+     * Surface: dash-finance:exports
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
+     */
+    post: operations["wlt_exports_statements"];
+  };
+  "/wallet/partner/finance/overview": {
+    /**
+     * نظرة عامة على الوضع المالي للشريك.
+     * @description Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+     *
+     * Service Scope: WLT
+     * Finance Impact: high
+     * Privacy Impact: medium
+     * Surface: app-partner:partner.finance.overview
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_partner_finance_overview"];
+  };
+  "/wallet/partner/ledger": {
+    /**
+     * دفتر الأستاذ للشريك.
+     * @description Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-partner:partner.ledger
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+     */
+    get: operations["wlt_partner_ledger"];
+  };
+  "/wallet/partner/settlements": {
+    /**
+     * قائمة تسويات الشريك.
+     * @description Lists partner settlements. Read-only, masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-partner:partner.settlements
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+     */
+    get: operations["wlt_partner_settlements_list"];
+  };
+  "/wallet/partner/settlements/{settlement_id}": {
+    /**
+     * تفاصيل تسوية شريك محدد.
+     * @description Gets settlement details for a partner. Read-only, masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: high
+     * Surface: app-partner:partner.settlements
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_partner_settlements_get"];
+  };
+  "/wallet/partner/exports": {
+    /**
+     * تصدير تقرير مالي للشريك.
+     * @description Exports finance report for partner. Always masked.
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: high
+     * Surface: app-partner:partner.finance.overview
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    post: operations["wlt_partner_exports"];
+  };
+  "/wallet/cod/captains/{captain_id}/limits": {
+    /**
+     * حدود COD للكابتن.
+     * @description Gets COD float/exposure limits for a captain.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: app-captain:captain.cod.limits
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+     */
+    get: operations["wlt_cod_captains_limits"];
+  };
+  "/wallet/admin/config": {
+    /**
+     * استرجاع إعدادات WLT.
+     * @description Gets WLT runtime config (scoped VARs).
+     *
+     * Service Scope: WLT
+     * Finance Impact: low
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+     */
+    get: operations["wlt_config_get"];
+    /**
+     * تحديث إعدادات WLT.
+     * @description Updates WLT runtime config via preview/publish. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+     */
+    patch: operations["wlt_config_update"];
+  };
+  "/wallet/admin/config/publish": {
+    /**
+     * نشر إعدادات مسودة.
+     * @description Publishes draft config. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+     */
+    post: operations["wlt_config_publish"];
+  };
+  "/wallet/admin/config/rollback": {
+    /**
+     * التراجع عن إعدادات منشورة.
+     * @description Rollbacks published config. Step-Up authentication required.
+     *
+     * Service Scope: WLT
+     * Finance Impact: medium
+     * Privacy Impact: medium
+     * Surface: dash-admin:admin.wallet.config
+     * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+     */
+    post: operations["wlt_config_rollback"];
+  };
+  "/wallet/support/accounts/{account_id}/snapshot": {
+    /**
+     * لقطة محجوبة للحساب للتشخيص.
+     * @description Gets masked snapshot for support diagnostics.
+     *
+     * Service Scope: WLT
+     * Finance Impact: none
+     * Privacy Impact: high
+     * Surface: dash-support:support.wallet.snapshot
+     * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
+     */
+    get: operations["wlt_support_account_snapshot"];
   };
 }
 
@@ -3447,6 +5025,680 @@ export type webhooks = Record<string, never>;
 
 export interface components {
   schemas: {
+    AmnGeoPoint: {
+      /**
+       * Format: double
+       * @description Latitude
+       */
+      lat: number;
+      /**
+       * Format: double
+       * @description Longitude
+       */
+      lng: number;
+      /** @description City code (e.g., SANA) */
+      city?: string;
+      /** @description Region code */
+      region?: string;
+    };
+    /** @description Monetary value expressed in the smallest unit for the given ISO-4217 currency. */
+    MoneyValue: {
+      /** @description Amount in minor units (e.g. fils). */
+      amount: number;
+      /** @description ISO-4217 currency code (YER by default). */
+      currency: string;
+    };
+    CreateQuoteRequest: {
+      pickup_location: components["schemas"]["AmnGeoPoint"];
+      dropoff_location: components["schemas"]["AmnGeoPoint"];
+      preferences?: {
+        family_mode?: boolean;
+        mahram_required?: boolean;
+      };
+    };
+    AmnQuoteResponse: {
+      /** Format: uuid */
+      id?: string;
+      passenger_id?: string;
+      pickup_location?: Record<string, never>;
+      dropoff_location?: Record<string, never>;
+      pricing?: Record<string, never>;
+      route?: Record<string, never>;
+      preferences?: Record<string, never>;
+      city_code?: string;
+      is_expired?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      expires_at?: string;
+    };
+    CreateTripRequest: {
+      /** Format: uuid */
+      quote_id: string;
+      /** @enum {string} */
+      payment_method: "wallet" | "cash";
+      notes_for_captain?: string;
+      preferences?: {
+        family_mode?: boolean;
+        mahram_required?: boolean;
+      };
+    };
+    TripResponse: {
+      /** Format: uuid */
+      id?: string;
+      passenger_id?: string;
+      /** Format: uuid */
+      captain_id?: string;
+      pickup_location?: Record<string, never>;
+      dropoff_location?: Record<string, never>;
+      /**
+       * @description Trip status state machine:
+       * - pending: Quote accepted, waiting for captain
+       * - searching: Searching for available captain
+       * - accepted: Captain accepted the trip
+       * - arrived: Captain arrived at pickup location
+       * - onboard: Passenger onboard, trip starting
+       * - in_trip: Trip in progress
+       * - completed: Trip completed successfully
+       * - cancelled: Trip cancelled
+       * - disputed: Dispute raised, admin intervention required
+       * - sos: Emergency situation triggered
+       *
+       * @enum {string}
+       */
+      status?: "pending" | "searching" | "accepted" | "arrived" | "onboard" | "in_trip" | "completed" | "cancelled" | "disputed" | "sos";
+      /** @enum {string} */
+      payment_method?: "wallet" | "cash";
+      /** @enum {string} */
+      payment_status?: "pending" | "authorized" | "captured" | "confirmed" | "failed" | "refunded";
+      pricing?: Record<string, never>;
+      route?: Record<string, never>;
+      preferences?: Record<string, never>;
+      rating?: number;
+      feedback?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    TripListResponse: {
+      items?: components["schemas"]["TripResponse"][];
+      nextCursor?: string;
+      prevCursor?: string;
+    };
+    CreateOfferRequest: {
+      pricing: {
+        total: components["schemas"]["MoneyValue"];
+        base_fare: components["schemas"]["MoneyValue"];
+      };
+      notes?: string;
+    };
+    OfferResponse: {
+      /**
+       * Format: uuid
+       * @description Unique offer identifier
+       */
+      id: string;
+      /**
+       * Format: uuid
+       * @description Associated trip ID
+       */
+      trip_id: string;
+      /**
+       * Format: uuid
+       * @description Captain ID (null for passenger counter offers)
+       */
+      captain_id?: string | null;
+      /**
+       * @description Type of offer (passenger or captain counter)
+       * @enum {string}
+       */
+      offer_type: "passenger_counter" | "captain_counter";
+      /** @description ID of the user who created this offer */
+      offered_by?: string;
+      /** @description Pricing details with total and base_fare (MoneyValue) */
+      pricing?: {
+        total?: components["schemas"]["MoneyValue"];
+        base_fare?: components["schemas"]["MoneyValue"];
+      };
+      /**
+       * @description Current offer status. 'countered' indicates a counter offer was created in response.
+       * @enum {string}
+       */
+      status: "pending" | "accepted" | "rejected" | "countered" | "expired";
+      /** @description Optional notes from the offer creator */
+      notes?: string | null;
+      /**
+       * Format: date-time
+       * @description When the offer was created
+       */
+      created_at: string;
+      /**
+       * Format: date-time
+       * @description When the offer expires (if applicable)
+       */
+      expires_at?: string | null;
+    };
+    UpdateTripStatusRequest: {
+      /** @enum {string} */
+      status: "arrived" | "onboard" | "in_trip" | "completed";
+      location?: {
+        /** Format: double */
+        lat?: number;
+        /** Format: double */
+        lng?: number;
+      };
+    };
+    ConfirmPaymentRequest: {
+      /** @enum {string} */
+      payment_method: "cash" | "wallet";
+      amount_received?: components["schemas"]["MoneyValue"];
+      notes?: string;
+    };
+    CreateSosRequest: {
+      location: {
+        /** Format: double */
+        lat: number;
+        /** Format: double */
+        lng: number;
+        address?: string;
+      };
+      description?: string;
+    };
+    SosEventResponse: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      trip_id?: string;
+      reported_by?: string;
+      /** @enum {string} */
+      reporter_type?: "passenger" | "captain";
+      location?: Record<string, never>;
+      /** @enum {string} */
+      status?: "active" | "escalated" | "resolved" | "false_alarm";
+      /** @enum {string} */
+      severity?: "low" | "medium" | "high" | "critical";
+      description?: string;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    RateTripRequest: {
+      rating: number;
+      feedback?: string;
+      safety_flags?: string[];
+    };
+    /** @description Request to respond to an offer. Use 'counter' action to create a counter offer with pricing. */
+    RespondOfferRequest: {
+      /**
+       * @description Action to take on the offer. 'counter' requires counter_pricing to be provided.
+       * @enum {string}
+       */
+      action: "accept" | "reject" | "counter";
+      /** @description Counter pricing (required when action is 'counter') */
+      counter_pricing?: {
+        /** @description Total fare for the counter offer */
+        total: components["schemas"]["MoneyValue"];
+        /** @description Base fare for the counter offer */
+        base_fare: components["schemas"]["MoneyValue"];
+      };
+      /** @description Optional notes for the response */
+      notes?: string | null;
+    };
+    PlacesAutocompleteResponse: {
+      suggestions: {
+          place_id?: string;
+          description?: string;
+          location?: components["schemas"]["AmnGeoPoint"];
+          address?: string;
+        }[];
+      /** @description Pagination cursor for next page. Omitted when there are no more results. */
+      nextCursor?: string | null;
+    };
+    StartNegotiationRequest: {
+      /**
+       * Format: uuid
+       * @description Offer ID to negotiate
+       */
+      offer_id: string;
+      /** @description Proposed fare in YER (must be 80-120% of base fare) */
+      proposed_fare_yer: number;
+    };
+    ProposeNextRoundRequest: {
+      /** @description Proposed fare in YER for next round (must be 80-120% of base fare) */
+      proposed_fare_yer: number;
+    };
+    RespondToNegotiationRequest: {
+      /**
+       * @description Response to negotiation proposal
+       * @enum {string}
+       */
+      response: "accepted" | "rejected";
+    };
+    NegotiationResponse: {
+      /** Format: uuid */
+      session_id?: string;
+      /**
+       * @description Negotiation session status
+       * @enum {string}
+       */
+      status?: "pending" | "accepted" | "rejected" | "expired" | "completed";
+      /** @description Current negotiation round (1-based) */
+      current_round?: number;
+      /** @description Maximum number of rounds allowed (SSOT: 2) */
+      max_rounds?: number;
+      /** @description Currently proposed fare in YER */
+      proposed_fare_yer?: number;
+      /** @description Final negotiated fare (if accepted) */
+      final_fare_yer?: number;
+      /**
+       * Format: date-time
+       * @description When current round expires (SSOT: 90 seconds per round)
+       */
+      expires_at?: string;
+      /** @description History of negotiation rounds */
+      rounds?: ({
+          round?: number;
+          proposed_fare_yer?: number;
+          /** @description Percentage of base fare (80-120%) */
+          proposed_percentage?: number;
+          /** Format: date-time */
+          proposed_at?: string;
+          /** Format: date-time */
+          responded_at?: string;
+          /** @enum {string} */
+          response?: "accepted" | "rejected" | "expired";
+        })[];
+    };
+    ErrorResponse: {
+      /** Format: uri */
+      type: string;
+      title: string;
+      status: number;
+      code?: string;
+      detail: string;
+      traceId?: string;
+    };
+    /** @description RFC7807-compliant error envelope with service catalog codes. */
+    Problem: {
+      /**
+       * Format: uri
+       * @description Machine-readable problem type URI.
+       */
+      type: string;
+      /** @description Human-readable summary of the error condition. */
+      title: string;
+      /** @description HTTP status code applied to the response. */
+      status: number;
+      /** @description Service-specific error code following {SERVICE}-{HTTP}-{KEY}. */
+      code: string;
+      /** @description Additional context; must not contain raw PII. */
+      detail?: string;
+      /** @description Correlation identifier to link logs and traces. */
+      traceId: string;
+      /**
+       * Format: uri
+       * @description Optional URI reference to a support ticket or incident.
+       */
+      instance?: string;
+      errorCatalog?: components["schemas"]["ErrorCatalog"];
+      /** @description Field-level validation or domain errors. */
+      errors?: components["schemas"]["ProblemDetail"][];
+    };
+    Offer: {
+      /** Format: uuid */
+      id: string;
+      partner_id: string;
+      title_ar: string;
+      title_en: string;
+      description_ar?: string | null;
+      description_en?: string | null;
+      images?: string[];
+      price: components["schemas"]["MoneyValue"];
+      deposit_amount: components["schemas"]["MoneyValue"];
+      category_id?: string | null;
+      subcategory_id?: string | null;
+      region_code?: string | null;
+      location?: Record<string, unknown> | null;
+      /** @enum {string} */
+      deposit_policy?: "full_refund" | "partial_refund" | "no_refund";
+      release_days?: number | null;
+      /** @enum {string} */
+      status: "draft" | "active" | "paused" | "expired" | "deleted";
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    CreateOffer: {
+      title_ar: string;
+      title_en: string;
+      description_ar?: string;
+      description_en?: string;
+      images: string[];
+      price: components["schemas"]["MoneyValue"];
+      deposit_amount: components["schemas"]["MoneyValue"];
+      category_id?: string;
+      subcategory_id?: string;
+      region_code?: string;
+      location?: {
+        city?: string;
+        district?: string;
+        coordinates?: {
+          lat?: number;
+          lon?: number;
+        };
+      };
+      /** @enum {string} */
+      deposit_policy?: "full_refund" | "partial_refund" | "no_refund";
+      release_days?: number;
+      slots?: {
+          id: string;
+          /** @example 09:00 */
+          start_time: string;
+          /** @example 10:00 */
+          end_time: string;
+          /** @example "2025-12-01T00:00:00.000Z" */
+          date: string;
+          available: boolean;
+        }[];
+      calendar_config?: {
+        timezone?: string;
+        working_hours?: {
+          [key: string]: {
+            start?: string;
+            end?: string;
+          };
+        };
+        blocked_dates?: string[];
+      };
+      /** @enum {string} */
+      status?: "draft" | "active" | "paused" | "expired" | "deleted";
+    };
+    UpdateOffer: {
+      title_ar?: string;
+      title_en?: string;
+      description_ar?: string;
+      description_en?: string;
+      images?: string[];
+      price?: components["schemas"]["MoneyValue"];
+      deposit_amount?: components["schemas"]["MoneyValue"];
+      category_id?: string;
+      subcategory_id?: string;
+      region_code?: string;
+      location?: {
+        city?: string;
+        district?: string;
+        coordinates?: {
+          lat?: number;
+          lon?: number;
+        };
+      };
+      /** @enum {string} */
+      deposit_policy?: "full_refund" | "partial_refund" | "no_refund";
+      release_days?: number;
+      slots?: {
+          id: string;
+          /** @example 09:00 */
+          start_time: string;
+          /** @example 10:00 */
+          end_time: string;
+          /** @example "2025-12-01T00:00:00.000Z" */
+          date: string;
+          available: boolean;
+        }[];
+      calendar_config?: {
+        timezone?: string;
+        working_hours?: {
+          [key: string]: {
+            start?: string;
+            end?: string;
+          };
+        };
+        blocked_dates?: string[];
+      };
+      /** @enum {string} */
+      status?: "draft" | "active" | "paused" | "expired" | "deleted";
+    };
+    Booking: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      offer_id: string;
+      customer_id: string;
+      partner_id: string;
+      /** @enum {string} */
+      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
+      /** @enum {string} */
+      escrow_status: "hold" | "released" | "partial_release" | "refunded" | "captured" | "on_dispute";
+      escrow_transaction_id?: string | null;
+      deposit_amount: components["schemas"]["MoneyValue"];
+      slot?: Record<string, unknown> | null;
+      customer_notes?: string | null;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    CreateBooking: {
+      /** Format: uuid */
+      offer_id: string;
+      slot?: Record<string, never>;
+      customer_notes?: string;
+    };
+    UpdateBookingStatus: {
+      /** @enum {string} */
+      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
+      notes?: string;
+    };
+    ArbChatMessage: {
+      /**
+       * Format: uuid
+       * @description Message ID
+       */
+      id: string;
+      /** Format: uuid */
+      booking_id: string;
+      sender_id: string;
+      recipient_id: string;
+      /** @enum {string} */
+      direction: "customer_to_partner" | "partner_to_customer";
+      body_encrypted: string;
+      phone_masked?: boolean;
+      links_masked?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    CreateChatMessage: {
+      body: string;
+      /**
+       * @description Is urgent message
+       * @default false
+       */
+      is_urgent?: boolean;
+    };
+    Config: {
+      /** Format: uuid */
+      id?: string;
+      /** @enum {string} */
+      scope?: "global" | "region" | "category" | "subcategory";
+      scope_value?: string;
+      release_days?: number;
+      no_show_keep_pct?: number;
+      no_show_cap?: components["schemas"]["MoneyValue"];
+      is_active?: boolean;
+    };
+    ArbUpdateConfig: {
+      /** @enum {string} */
+      scope?: "global" | "region" | "category" | "subcategory";
+      scope_value?: string;
+      release_days?: number;
+      no_show_keep_pct?: number;
+      no_show_cap?: components["schemas"]["MoneyValue"];
+      is_active?: boolean;
+    };
+    KPIs: {
+      total_offers?: number;
+      active_offers?: number;
+      total_bookings?: number;
+      pending_bookings?: number;
+      confirmed_bookings?: number;
+      completed_bookings?: number;
+      no_show_bookings?: number;
+      active_escrow_balance?: number;
+      escrow_on_hold?: number;
+      escrow_released?: number;
+      escrow_refunded?: number;
+      conversion_rate?: number;
+      no_show_rate?: number;
+      dispute_rate?: number;
+      avg_release_time_days?: number;
+    };
+    ApplyResolution: {
+      /** Format: uuid */
+      booking_id: string;
+      /** @enum {string} */
+      resolution_type: "full_refund" | "partial_refund" | "release_to_partner" | "partial_release";
+      refund_amount?: components["schemas"]["MoneyValue"];
+      release_amount?: components["schemas"]["MoneyValue"];
+      /** @enum {string} */
+      new_status?: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
+      reason: string;
+    };
+    BookingAmendment: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      booking_id: string;
+      initiator_id: string;
+      /** @enum {string} */
+      type: "price_quote" | "schedule_change";
+      /** @enum {string} */
+      status: "pending" | "accepted" | "rejected" | "expired";
+      price_change?: ({
+        old_amount?: components["schemas"]["MoneyValue"];
+        new_amount?: components["schemas"]["MoneyValue"];
+        reason?: string | null;
+      }) | null;
+      schedule_change?: ({
+        old_slot?: {
+          id?: string;
+          start_time?: string;
+          end_time?: string;
+          date?: string;
+        } | null;
+        new_slot?: {
+          id?: string;
+          start_time?: string;
+          end_time?: string;
+          date?: string;
+        };
+        reason?: string | null;
+      }) | null;
+      notes?: string | null;
+      accepted_by?: string | null;
+      rejected_by?: string | null;
+      /** Format: date-time */
+      accepted_at?: string | null;
+      /** Format: date-time */
+      rejected_at?: string | null;
+      /** Format: date-time */
+      expired_at?: string | null;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    CreateAmendment: {
+      /** @enum {string} */
+      type: "price_quote" | "schedule_change";
+      price_change?: {
+        new_amount?: components["schemas"]["MoneyValue"];
+        reason?: string;
+      };
+      schedule_change?: {
+        new_slot?: {
+          id: string;
+          start_time: string;
+          end_time: string;
+          date: string;
+        };
+        reason?: string;
+      };
+      notes?: string;
+    };
+    ProblemDetail: {
+      /** @description Field or entity associated with the error detail. */
+      field?: string;
+      /** @description Localized, sanitized description safe for clients and logs. */
+      message?: string;
+    };
+    /**
+     * @description Application-specific standardized error code.
+     * @example SVR-500-UNEXPECTED
+     */
+    ErrorCode: string;
+    /** @description Enumerated catalog of standard error codes relevant to the context. */
+    ErrorCatalog: components["schemas"]["ErrorCode"][];
+    CreateAssetRequest: {
+      /** @description Unique asset code */
+      asset_code: string;
+      /** @description Asset name */
+      name: string;
+      /** @description Asset category */
+      category: string;
+      /**
+       * Format: date
+       * @description Purchase date
+       */
+      purchase_date: string;
+      /**
+       * Format: double
+       * @description Purchase cost
+       */
+      purchase_cost: number;
+      /** @description Useful life in months */
+      useful_life_months: number;
+      /**
+       * Format: double
+       * @description Residual value
+       */
+      residual_value?: number;
+      /** @description Ledger account for cost */
+      ledger_account_cost_id?: string;
+      /** @description Ledger account for depreciation */
+      ledger_account_depr_id?: string;
+      /** @description Asset description */
+      description?: string;
+    };
+    Asset: {
+      id?: string;
+      asset_code?: string;
+      name?: string;
+      category?: string;
+      /** Format: date */
+      purchase_date?: string;
+      /** Format: double */
+      purchase_cost?: number;
+      useful_life_months?: number;
+      /** Format: double */
+      residual_value?: number;
+      ledger_account_cost_id?: string;
+      ledger_account_depr_id?: string;
+      description?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    DepreciationEntry: {
+      id?: string;
+      asset_id?: string;
+      /** Format: date */
+      period?: string;
+      /** Format: double */
+      amount?: number;
+      journal_entry_id?: string;
+    };
     /** @description Placeholder schema for AcceptOrderRequest. */
     AcceptOrderRequest: Record<string, never>;
     /** @description Placeholder schema for Ack. */
@@ -3503,10 +5755,25 @@ export interface components {
     };
     /** @description Placeholder schema for AttachmentUploadRequest. */
     AttachmentUploadRequest: Record<string, never>;
-    /** @description Placeholder schema for AttendanceAdjustRequest. */
-    AttendanceAdjustRequest: Record<string, never>;
-    /** @description Placeholder schema for AttendanceRange. */
-    AttendanceRange: Record<string, never>;
+    AttendanceAdjustRequest: {
+      /** Format: date */
+      date: string;
+      /** Format: date-time */
+      check_in: string;
+      /** Format: date-time */
+      check_out?: string;
+      reason?: string;
+    };
+    AttendanceRange: {
+      /** Format: date */
+      from?: string;
+      /** Format: date */
+      to?: string;
+      total_records?: number;
+      /** Format: double */
+      total_hours?: number;
+      records?: components["schemas"]["AttendanceRecord"][];
+    };
     AttendanceRecord: {
       id?: string;
       employee_id?: string;
@@ -3528,15 +5795,32 @@ export interface components {
     AvailabilityToggle: Record<string, never>;
     /** @description Placeholder schema for BankInfo. */
     BankInfo: Record<string, never>;
-    /** @description Placeholder schema for Benefit. */
-    Benefit: Record<string, never>;
-    /** @description Placeholder schema for BenefitList. */
-    BenefitList: Record<string, never>;
-    /** @description Placeholder schema for BenefitUpdateRequest. */
-    BenefitUpdateRequest: Record<string, never>;
-    /** @description Placeholder schema for CODControls. */
+    Benefit: {
+      id?: string;
+      name?: string;
+      type?: string;
+      /** Format: double */
+      amount?: number;
+      currency?: string;
+      is_active?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    BenefitList: {
+      items?: components["schemas"]["Benefit"][];
+      nextCursor?: string;
+    };
+    BenefitUpdateRequest: {
+      name?: string;
+      /** Format: double */
+      amount?: number;
+      is_active?: boolean;
+    };
+    /** @description COD settlement controls configuration */
     CODControls: Record<string, never>;
-    /** @description Placeholder schema for CODControlsUpdate. */
+    /** @description Update request for COD controls */
     CODControlsUpdate: Record<string, never>;
     /** @description Placeholder schema for Campaign. */
     Campaign: Record<string, never>;
@@ -3631,14 +5915,49 @@ export interface components {
     CommissionPolicy: Record<string, never>;
     /** @description Placeholder schema for ConsentState. */
     ConsentState: Record<string, never>;
-    /** @description Placeholder schema for Contract. */
-    Contract: Record<string, never>;
-    /** @description Placeholder schema for ContractCreateRequest. */
-    ContractCreateRequest: Record<string, never>;
-    /** @description Placeholder schema for ContractList. */
-    ContractList: Record<string, never>;
-    /** @description Placeholder schema for ContractUpdateRequest. */
-    ContractUpdateRequest: Record<string, never>;
+    Contract: {
+      id?: string;
+      employee_id?: string;
+      /** Format: date */
+      start_date?: string;
+      /** Format: date */
+      end_date?: string;
+      employment_type?: string;
+      /** Format: double */
+      base_salary?: number;
+      currency?: string;
+      payroll_cycle?: string;
+      is_active?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    ContractCreateRequest: {
+      employee_id: string;
+      /** Format: date */
+      start_date: string;
+      /** Format: date */
+      end_date?: string;
+      employment_type: string;
+      /** Format: double */
+      base_salary: number;
+      /** @default YER */
+      currency?: string;
+      /** @default monthly */
+      payroll_cycle?: string;
+    };
+    ContractList: {
+      items?: components["schemas"]["Contract"][];
+      nextCursor?: string;
+    };
+    ContractUpdateRequest: {
+      /** Format: date */
+      end_date?: string;
+      /** Format: double */
+      base_salary?: number;
+      is_active?: boolean;
+    };
     /** @description Placeholder schema for Coupon. */
     Coupon: Record<string, never>;
     /** @description Placeholder schema for CouponCreate. */
@@ -3706,16 +6025,21 @@ export interface components {
     Eta: Record<string, never>;
     /** @description Placeholder schema for ExecuteRequest. */
     ExecuteRequest: Record<string, never>;
-    /** @description Placeholder schema for Export. */
+    /** @description Finance export job details */
     Export: Record<string, never>;
-    /** @description Placeholder schema for ExportCreateRequest. */
+    /** @description Request to create a finance export job */
     ExportCreateRequest: Record<string, never>;
     /** @description Placeholder schema for ExportDryRun. */
     ExportDryRun: Record<string, never>;
     /** @description Placeholder schema for ExportJob. */
     ExportJob: Record<string, never>;
-    /** @description Placeholder schema for ExportReceipt. */
-    ExportReceipt: Record<string, never>;
+    ExportReceipt: {
+      id?: string;
+      format?: string;
+      url?: string;
+      /** Format: date-time */
+      expires_at?: string;
+    };
     ExportRequest: {
       /** Format: date */
       period_start: string;
@@ -3747,14 +6071,36 @@ export interface components {
     GuardsReport: Record<string, never>;
     /** @description Placeholder schema for HandoffRequest. */
     HandoffRequest: Record<string, never>;
-    /** @description Placeholder schema for Holiday. */
-    Holiday: Record<string, never>;
-    /** @description Placeholder schema for HolidayCreateRequest. */
-    HolidayCreateRequest: Record<string, never>;
-    /** @description Placeholder schema for HolidayList. */
-    HolidayList: Record<string, never>;
-    /** @description Placeholder schema for HrMetrics. */
-    HrMetrics: Record<string, never>;
+    Holiday: {
+      id?: string;
+      name?: string;
+      /** Format: date */
+      date?: string;
+      is_recurring?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    HolidayCreateRequest: {
+      name: string;
+      /** Format: date */
+      date: string;
+      /** @default false */
+      is_recurring?: boolean;
+    };
+    HolidayList: {
+      items?: components["schemas"]["Holiday"][];
+    };
+    HrMetrics: {
+      total_employees?: number;
+      active_employees?: number;
+      on_leave?: number;
+      /** Format: double */
+      attendance_rate?: number;
+      pending_leaves?: number;
+      pending_timesheets?: number;
+      /** Format: date */
+      period?: string;
+    };
     /** @description Placeholder schema for ImportResult. */
     ImportResult: Record<string, never>;
     /** @description Placeholder schema for InboundMessage. */
@@ -3765,10 +6111,25 @@ export interface components {
     InboundSupportEvent: Record<string, never>;
     /** @description Placeholder schema for InboundWebhook. */
     InboundWebhook: Record<string, never>;
-    /** @description Placeholder schema for IncentivesConfig. */
-    IncentivesConfig: Record<string, never>;
-    /** @description Placeholder schema for IncentivesConfigRequest. */
-    IncentivesConfigRequest: Record<string, never>;
+    IncentivesConfig: {
+      id?: string;
+      /** Format: double */
+      pool_amount?: number;
+      currency?: string;
+      rules?: Record<string, never>;
+      is_active?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    IncentivesConfigRequest: {
+      /** Format: double */
+      pool_amount: number;
+      /** @default YER */
+      currency?: string;
+      rules?: Record<string, never>;
+    };
     /** @description Placeholder schema for Incident. */
     Incident: Record<string, never>;
     /** @description Placeholder schema for IncidentCreateRequest. */
@@ -3789,39 +6150,28 @@ export interface components {
     ItemList: Record<string, never>;
     /** @description Placeholder schema for ItemUpsert. */
     ItemUpsert: Record<string, never>;
-    /** @description Placeholder schema for JournalPostRequest. */
+    /** @description Request to post a manual journal entry */
     JournalPostRequest: Record<string, never>;
-    /** @description Placeholder schema for JournalPostResult. */
+    /** @description Result of posting a journal entry */
     JournalPostResult: Record<string, never>;
-    KPIs: {
-      total_offers?: number;
-      active_offers?: number;
-      total_bookings?: number;
-      pending_bookings?: number;
-      confirmed_bookings?: number;
-      completed_bookings?: number;
-      no_show_bookings?: number;
-      active_escrow_balance?: number;
-      escrow_on_hold?: number;
-      escrow_released?: number;
-      escrow_refunded?: number;
-      conversion_rate?: number;
-      no_show_rate?: number;
-      dispute_rate?: number;
-      avg_release_time_days?: number;
-    };
     /** @description Placeholder schema for KeyRotationRequest. */
     KeyRotationRequest: Record<string, never>;
     /** @description Placeholder schema for KeyRotationResult. */
     KeyRotationResult: Record<string, never>;
     /** @description Placeholder schema for Leave. */
     Leave: Record<string, never>;
-    /** @description Placeholder schema for LeaveDecisionRequest. */
-    LeaveDecisionRequest: Record<string, never>;
-    /** @description Placeholder schema for LeaveList. */
-    LeaveList: Record<string, never>;
-    /** @description Placeholder schema for LedgerEntryList. */
-    LedgerEntryList: Record<string, never>;
+    LeaveDecisionRequest: {
+      notes?: string;
+    };
+    LeaveList: {
+      items?: components["schemas"]["LeaveRequest"][];
+      nextCursor?: string;
+    };
+    LedgerEntryList: {
+      items?: Record<string, never>[];
+      next_cursor?: string | null;
+      prev_cursor?: string | null;
+    };
     /** @description Placeholder schema for LocationAck. */
     LocationAck: Record<string, never>;
     /** @description Placeholder schema for LocationWebhook. */
@@ -4072,7 +6422,7 @@ export interface components {
       id?: string;
       /** @enum {string} */
       status?: "queued" | "processing" | "paid" | "failed";
-      amount?: components["schemas"]["MoneyValue"];
+      amount?: Record<string, never>;
       currency?: string;
       beneficiary?: string;
       /** Format: date-time */
@@ -4082,7 +6432,7 @@ export interface components {
     };
     PayoutCreateRequest: {
       settlement_id: string;
-      amount: components["schemas"]["MoneyValue"];
+      amount: Record<string, never>;
       beneficiary?: string;
       notes?: string;
     };
@@ -4090,13 +6440,22 @@ export interface components {
       items?: components["schemas"]["Payout"][];
       next_cursor?: string | null;
     };
-    /** @description Placeholder schema for PayoutRequest. */
+    /** @description Request to create a payout */
     PayoutRequest: Record<string, never>;
-    /** @description Placeholder schema for PayoutTicket. */
+    /** @description Payout ticket response */
     PayoutTicket: Record<string, never>;
-    /** @description Placeholder schema for PayoutsBatch. */
-    PayoutsBatch: Record<string, never>;
+    PayoutsBatch: {
+      id?: string;
+      run_id?: string;
+      status?: string;
+      /** Format: double */
+      total_amount?: number;
+      item_count?: number;
+      /** Format: date-time */
+      created_at?: string;
+    };
     PayoutsQueueRequest: {
+      bank_account_id: string;
       run_id?: string;
       notes?: string;
     };
@@ -4105,12 +6464,8 @@ export interface components {
     };
     PayrollBuildRequest: {
       /** Format: date */
-      period_start: string;
-      /** Format: date */
-      period_end: string;
-      /** @default true */
-      include_incentives?: boolean;
-      notes?: string;
+      period: string;
+      employee_ids?: string[];
     };
     PayrollExportRequest: {
       /** @enum {string} */
@@ -4143,17 +6498,16 @@ export interface components {
       approved_at?: string | null;
     };
     PayrollRunList: {
-      items?: components["schemas"]["PayrollRun"][];
-      next_cursor?: string | null;
+      items?: components["schemas"]["HrPayrollRun"][];
+      nextCursor?: string;
     };
     PayrollStatusWebhook: {
-      run_id?: string;
-      status?: string;
+      run_id: string;
+      /** @enum {string} */
+      status: "processing" | "completed" | "failed";
+      message?: string;
       /** Format: date-time */
-      occurred_at?: string;
-      payload?: {
-        [key: string]: unknown;
-      };
+      timestamp?: string;
     };
     /** @description Payload used to confirm store pickup. */
     PickupCloseRequest: {
@@ -4173,26 +6527,6 @@ export interface components {
     PricingProfiles: Record<string, never>;
     /** @description Placeholder schema for PricingProfilesUpsert. */
     PricingProfilesUpsert: Record<string, never>;
-    Problem: {
-      type?: string;
-      title?: string;
-      status?: number;
-      detail?: string;
-      traceId?: string;
-    };
-    ProblemDetail: {
-      /** @description Field or entity associated with the error detail. */
-      field?: string;
-      /** @description Localized, sanitized description safe for clients and logs. */
-      message?: string;
-    };
-    /**
-     * @description Application-specific standardized error code.
-     * @example SVR-500-UNEXPECTED
-     */
-    ErrorCode: string;
-    /** @description Enumerated catalog of standard error codes relevant to the context. */
-    ErrorCatalog: components["schemas"]["ErrorCode"][];
     /** @description Placeholder schema for Promotion. */
     Promotion: Record<string, never>;
     /** @description Placeholder schema for PromotionCreate. */
@@ -4242,6 +6576,69 @@ export interface components {
     };
     /** @description Placeholder schema for ReassignOrderRequest. */
     ReassignOrderRequest: Record<string, never>;
+    /** @description Thwani instant help request model */
+    ThwaniRequest: {
+      /**
+       * Format: uuid
+       * @description Unique identifier for the request
+       */
+      request_id: string;
+      /**
+       * @description Type of task requested
+       * @enum {string}
+       */
+      task_type: "delivery" | "pickup" | "errand" | "other";
+      /**
+       * @description Current status of the request
+       * @enum {string}
+       */
+      status: "pending" | "accepted" | "in_progress" | "completed" | "cancelled";
+      location?: {
+        /** Format: double */
+        lat?: number;
+        /** Format: double */
+        lon?: number;
+        address?: string;
+      };
+      description?: string;
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      updated_at?: string;
+      /** Format: uuid */
+      captain_id?: string | null;
+      /** @description 6-digit code for closing the request */
+      close_code?: string | null;
+    };
+    /** @description Thwani chat message model */
+    ThwaniMessage: {
+      /**
+       * Format: uuid
+       * @description Unique identifier for the message
+       */
+      message_id: string;
+      /**
+       * Format: uuid
+       * @description Thwani request this message belongs to
+       */
+      request_id: string;
+      /**
+       * Format: uuid
+       * @description ID of the message sender (user or captain)
+       */
+      sender_id: string;
+      /**
+       * @description Type of sender
+       * @enum {string}
+       */
+      sender_type?: "user" | "captain";
+      /** @description Message content */
+      content: string;
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      read_at?: string | null;
+    };
     /** @description Final receipt presented after fulfillment. */
     Receipt: {
       order_id?: string;
@@ -4254,9 +6651,9 @@ export interface components {
     };
     /** @description Placeholder schema for ReceiptIssueRequest. */
     ReceiptIssueRequest: Record<string, never>;
-    /** @description Placeholder schema for ReconcileRunRequest. */
+    /** @description Request to trigger a reconciliation run */
     ReconcileRunRequest: Record<string, never>;
-    /** @description Placeholder schema for ReconcileRunResult. */
+    /** @description Result of a reconciliation run */
     ReconcileRunResult: Record<string, never>;
     /** @description Placeholder schema for RegistryPatch. */
     RegistryPatch: Record<string, never>;
@@ -4321,7 +6718,7 @@ export interface components {
       /** @enum {string} */
       status: "draft" | "pending_approval" | "approved" | "rejected" | "paid";
       currency: string;
-      total_amount: components["schemas"]["MoneyValue"];
+      total_amount: Record<string, never>;
       /** Format: date-time */
       period_start?: string;
       /** Format: date-time */
@@ -4334,7 +6731,7 @@ export interface components {
     };
     SettlementApproveRequest: {
       decision_note?: string;
-      /** @description Identifier for dual-sign policy. */
+      /** @description Identifier for dual-sign policy */
       second_signer?: string;
     };
     SettlementBatch: {
@@ -4380,14 +6777,33 @@ export interface components {
       items?: components["schemas"]["Settlement"][];
       next_cursor?: string | null;
     };
-    /** @description Placeholder schema for Shift. */
-    Shift: Record<string, never>;
-    /** @description Placeholder schema for ShiftAssignRequest. */
-    ShiftAssignRequest: Record<string, never>;
-    /** @description Placeholder schema for ShiftAssignment. */
-    ShiftAssignment: Record<string, never>;
-    /** @description Placeholder schema for ShiftList. */
-    ShiftList: Record<string, never>;
+    Shift: {
+      id?: string;
+      name?: string;
+      start_time?: string;
+      end_time?: string;
+      is_active?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    ShiftAssignRequest: {
+      employee_id: string;
+      /** Format: date */
+      date: string;
+    };
+    ShiftAssignment: {
+      id?: string;
+      shift_id?: string;
+      employee_id?: string;
+      /** Format: date */
+      date?: string;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    ShiftList: {
+      items?: components["schemas"]["Shift"][];
+      nextCursor?: string;
+    };
     /** @description Placeholder schema for SignedUrlRequest. */
     SignedUrlRequest: Record<string, never>;
     /** @description Placeholder schema for SignedUrlResponse. */
@@ -4438,12 +6854,29 @@ export interface components {
     TicketList: Record<string, never>;
     /** @description Placeholder schema for TicketStatusUpdate. */
     TicketStatusUpdate: Record<string, never>;
-    /** @description Placeholder schema for Timesheet. */
-    Timesheet: Record<string, never>;
-    /** @description Placeholder schema for TimesheetDecisionRequest. */
-    TimesheetDecisionRequest: Record<string, never>;
-    /** @description Placeholder schema for TimesheetList. */
-    TimesheetList: Record<string, never>;
+    Timesheet: {
+      id?: string;
+      employee_id?: string;
+      /** Format: date */
+      period_start?: string;
+      /** Format: date */
+      period_end?: string;
+      /** Format: double */
+      total_hours?: number;
+      /** @enum {string} */
+      status?: "draft" | "submitted" | "approved" | "rejected";
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    TimesheetDecisionRequest: {
+      notes?: string;
+    };
+    TimesheetList: {
+      items?: components["schemas"]["Timesheet"][];
+      nextCursor?: string;
+    };
     /** @description Tracking snapshot presented to the customer UI. */
     TrackingInfo: {
       current_status?: string;
@@ -4466,13 +6899,6 @@ export interface components {
     WhatsAppInboundWebhook: Record<string, never>;
     /** @description Placeholder schema for WhatsAppTestRequest. */
     WhatsAppTestRequest: Record<string, never>;
-    /** @description Monetary value expressed in the smallest unit for the given ISO-4217 currency. */
-    MoneyValue: {
-      /** @description Amount in minor units (e.g. fils). */
-      amount: number;
-      /** @description ISO-4217 currency code (YER by default). */
-      currency: string;
-    };
     /** @description Geographic point used for delivery or pickup locations. */
     GeoPoint: {
       lat: number;
@@ -4554,6 +6980,1538 @@ export interface components {
       id?: string;
       name?: string;
       coordinates?: number[][][];
+    };
+    HealthResponse: {
+      /** @example ok */
+      status?: string;
+    };
+    EsfCreateRequest: {
+      patient_name: string;
+      hospital_name: string;
+      city: string;
+      district?: string;
+      hospital_address?: string;
+      location?: {
+        lat?: number;
+        lon?: number;
+      };
+      /** @enum {string} */
+      abo_type: "A" | "B" | "AB" | "O";
+      /** @enum {string} */
+      rh_factor: "+" | "-";
+      notes?: string;
+    };
+    EsfRequest: {
+      /** Format: uuid */
+      id?: string;
+      requester_id?: string;
+      patient_name?: string;
+      hospital_name?: string;
+      city?: string;
+      district?: string;
+      hospital_address?: string;
+      location?: {
+        lat?: number;
+        lon?: number;
+      };
+      /** @enum {string} */
+      abo_type?: "A" | "B" | "AB" | "O";
+      /** @enum {string} */
+      rh_factor?: "+" | "-";
+      /** @enum {string} */
+      status?: "pending" | "matched" | "confirmed" | "completed" | "cancelled" | "closed";
+      notes?: string;
+      /** Format: date-time */
+      matched_at?: string;
+      /** Format: date-time */
+      confirmed_at?: string;
+      /** Format: date-time */
+      completed_at?: string;
+      /** Format: date-time */
+      cancelled_at?: string;
+      match_time_minutes?: number;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    EsfRequestList: {
+      items?: components["schemas"]["EsfRequest"][];
+      nextCursor?: string;
+    };
+    EsfRequestSupport: {
+      /** Format: uuid */
+      id?: string;
+      patient_name?: string;
+      hospital_name?: string;
+      city?: string;
+      district?: string;
+      /** @enum {string} */
+      abo_type?: "A" | "B" | "AB" | "O";
+      /** @enum {string} */
+      rh_factor?: "+" | "-";
+      /** @enum {string} */
+      status?: "pending" | "matched" | "confirmed" | "completed" | "cancelled" | "closed";
+      is_abuse?: boolean;
+      abuse_reason?: string;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    UpdateAvailability: {
+      is_available?: boolean;
+      /** @enum {string} */
+      abo_type?: "A" | "B" | "AB" | "O";
+      /** @enum {string} */
+      rh_factor?: "+" | "-";
+      city?: string;
+      district?: string;
+      location?: {
+        lat?: number;
+        lon?: number;
+      };
+    };
+    EsfDonorProfile: {
+      /** Format: uuid */
+      id?: string;
+      user_id?: string;
+      /** @enum {string} */
+      abo_type?: "A" | "B" | "AB" | "O";
+      /** @enum {string} */
+      rh_factor?: "+" | "-";
+      is_available?: boolean;
+      city?: string;
+      district?: string;
+      location?: {
+        lat?: number;
+        lon?: number;
+      };
+      /** Format: date-time */
+      last_donation_at?: string;
+      /** Format: date-time */
+      cooldown_until?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    EsfMatch: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      request_id?: string;
+      donor_id?: string;
+      /** @enum {string} */
+      status?: "pending" | "accepted" | "declined" | "expired";
+      distance_km?: number;
+      /** Format: date-time */
+      notified_at?: string;
+      /** Format: date-time */
+      accepted_at?: string;
+      /** Format: date-time */
+      declined_at?: string;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    EsfMatchList: {
+      items?: components["schemas"]["EsfMatch"][];
+      nextCursor?: string;
+    };
+    EsfCreateMessage: {
+      body: string;
+      is_urgent?: boolean;
+    };
+    EsfChatMessage: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      request_id?: string;
+      sender_id?: string;
+      recipient_id?: string;
+      /** @enum {string} */
+      direction?: "requester_to_donor" | "donor_to_requester";
+      body_encrypted?: string;
+      phone_masked?: string;
+      links_masked?: string[];
+      is_read?: boolean;
+      is_urgent?: boolean;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    EsfChatMessageList: {
+      items?: components["schemas"]["EsfChatMessage"][];
+      nextCursor?: string;
+    };
+    EsfChatMessageListSupport: {
+      items?: {
+          /** Format: uuid */
+          id?: string;
+          sender_id?: string;
+          recipient_id?: string;
+          direction?: string;
+          /** @example *** */
+          body_encrypted?: string;
+          phone_masked?: string;
+          links_masked?: string[];
+          is_read?: boolean;
+          is_urgent?: boolean;
+          /** Format: date-time */
+          created_at?: string;
+        }[];
+      nextCursor?: string;
+    };
+    EsfUpdateConfig: {
+      scope?: string;
+      key: string;
+      value: string;
+      description?: string;
+    };
+    EsfConfig: {
+      /** Format: uuid */
+      id?: string;
+      scope?: string;
+      key?: string;
+      value?: string;
+      description?: string;
+      updated_by?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    EsfMetrics: {
+      matchTimeMinutes?: number;
+      noShowRate?: number;
+      closureTimeHours?: number;
+      activeDonorsCount?: number;
+      requestsPerCity?: {
+        [key: string]: number;
+      };
+    };
+    EsfAlerts: {
+      yellow?: string[];
+      red?: string[];
+    };
+    ApplyAction: {
+      /** @enum {string} */
+      action_type: "warn" | "mute" | "temp_ban" | "mark_abuse" | "close_request" | "escalate";
+      entity_type: string;
+      entity_id: string;
+      reason?: string;
+      notes?: string;
+    };
+    ActionResponse: {
+      success?: boolean;
+      action_type?: string;
+      entity_id?: string;
+    };
+    CreateLedgerAccountRequest: {
+      /** @description Account code */
+      account_code: string;
+      /** @description Account name */
+      name: string;
+      /** @enum {string} */
+      account_type: "asset" | "liability" | "equity" | "revenue" | "expense";
+      /** @description Parent account ID */
+      parent_id?: string;
+    };
+    LedgerAccount: {
+      id?: string;
+      account_code?: string;
+      name?: string;
+      account_type?: string;
+      parent_id?: string;
+      /** Format: double */
+      balance?: number;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    LedgerAccountTree: {
+      id?: string;
+      account_code?: string;
+      name?: string;
+      children?: components["schemas"]["LedgerAccountTree"][];
+    };
+    CreateJournalEntryRequest: {
+      /** Format: date */
+      entry_date: string;
+      description: string;
+      source?: string;
+      lines: components["schemas"]["JournalLineRequest"][];
+    };
+    JournalLineRequest: {
+      account_id: string;
+      /** Format: double */
+      debit: number;
+      /** Format: double */
+      credit: number;
+      description?: string;
+    };
+    JournalEntry: {
+      id?: string;
+      /** Format: date */
+      entry_date?: string;
+      description?: string;
+      source?: string;
+      /** @enum {string} */
+      status?: "draft" | "posted" | "reversed";
+      lines?: components["schemas"]["JournalLine"][];
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    JournalLine: {
+      id?: string;
+      account_id?: string;
+      /** Format: double */
+      debit?: number;
+      /** Format: double */
+      credit?: number;
+      description?: string;
+    };
+    CreatePartyRequest: {
+      party_code: string;
+      name: string;
+      /** @enum {string} */
+      party_type: "vendor" | "captain" | "employee" | "bank" | "provider";
+      contact_info?: Record<string, never>;
+    };
+    Party: {
+      id?: string;
+      party_code?: string;
+      name?: string;
+      party_type?: string;
+      contact_info?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    CreateEmployeeRequest: {
+      /** @description Employee code */
+      emp_code: string;
+      /** @description Full name (English) */
+      full_name: string;
+      /** @description Full name (Arabic) */
+      full_name_ar?: string;
+      /** @description Employee role */
+      role: string;
+      /** @description Department */
+      department: string;
+      /**
+       * @default active
+       * @enum {string}
+       */
+      status?: "active" | "inactive" | "terminated";
+      /** @description Financial party ID */
+      party_id?: string;
+      /** @description Contact information */
+      contact_info?: Record<string, never>;
+    };
+    RecordAttendanceRequest: {
+      employee_id: string;
+      /** Format: date */
+      date: string;
+      /** Format: date-time */
+      check_in: string;
+      /** Format: date-time */
+      check_out?: string;
+      /** @enum {string} */
+      source?: "biometric" | "manual" | "import";
+    };
+    AttendanceSummary: {
+      employee_id?: string;
+      /** Format: date */
+      period_start?: string;
+      /** Format: date */
+      period_end?: string;
+      /** Format: double */
+      total_hours?: number;
+      total_days?: number;
+      records?: components["schemas"]["AttendanceRecord"][];
+    };
+    CreateLeaveRequest: {
+      employee_id: string;
+      /** @enum {string} */
+      leave_type: "annual" | "sick" | "personal" | "unpaid";
+      /** Format: date */
+      start_date: string;
+      /** Format: date */
+      end_date: string;
+      reason?: string;
+    };
+    LeaveRequest: {
+      id?: string;
+      employee_id?: string;
+      leave_type?: string;
+      /** Format: date */
+      start_date?: string;
+      /** Format: date */
+      end_date?: string;
+      reason?: string;
+      /** @enum {string} */
+      status?: "pending" | "approved" | "rejected";
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    HrPayrollRun: {
+      id?: string;
+      /** Format: date */
+      period?: string;
+      /** @enum {string} */
+      status?: "draft" | "calculated" | "approved" | "locked" | "posted";
+      items?: components["schemas"]["PayrollItem"][];
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    PayrollItem: {
+      id?: string;
+      employee_id?: string;
+      /** Format: double */
+      gross_salary?: number;
+      /** Format: double */
+      deductions?: number;
+      /** Format: double */
+      net_salary?: number;
+    };
+    HomeFeedResponse: {
+      categories?: components["schemas"]["Category"][];
+      featured_listings?: components["schemas"]["Listing"][];
+      recent_listings?: components["schemas"]["Listing"][];
+      nextCursor?: string;
+    };
+    SearchListingsResponse: {
+      items?: components["schemas"]["Listing"][];
+      nextCursor?: string;
+    };
+    Category: {
+      /** Format: uuid */
+      id?: string;
+      code?: string;
+      name_ar?: string;
+      name_en?: string;
+      description_ar?: string;
+      description_en?: string;
+      /** Format: uuid */
+      parent_id?: string;
+      sort_order?: number;
+      status?: components["schemas"]["CategoryStatus"];
+      is_sensitive?: boolean;
+      metadata?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    /** @enum {string} */
+    CategoryStatus: "active" | "inactive" | "archived";
+    Listing: {
+      /** Format: uuid */
+      id?: string;
+      seller_id?: string;
+      /** Format: uuid */
+      category_id?: string;
+      title_ar?: string;
+      title_en?: string;
+      description_ar?: string;
+      description_en?: string;
+      images?: string[];
+      price?: components["schemas"]["MoneyValue"];
+      quantity?: number;
+      status?: components["schemas"]["ListingStatus"];
+      priority?: components["schemas"]["ListingPriority"];
+      view_count?: number;
+      search_count?: number;
+      click_count?: number;
+      report_count?: number;
+      location?: {
+        city?: string;
+        district?: string;
+        coordinates?: {
+          lat?: number;
+          lon?: number;
+        };
+      };
+      metadata?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    /** @enum {string} */
+    ListingStatus: "draft" | "pending_review" | "approved" | "rejected" | "active" | "paused" | "sold_out" | "expired" | "flagged" | "soft_disabled" | "hard_disabled";
+    /** @enum {string} */
+    ListingPriority: "normal" | "featured" | "sponsored";
+    FavoriteToggleResponse: {
+      is_favorite?: boolean;
+    };
+    FavoritesResponse: {
+      items?: {
+          /** Format: uuid */
+          id?: string;
+          user_id?: string;
+          /** Format: uuid */
+          listing_id?: string;
+          /** Format: date-time */
+          created_at?: string;
+        }[];
+      nextCursor?: string;
+    };
+    CreateOrderRequest: {
+      /** Format: uuid */
+      listing_id: string;
+      quantity: number;
+      /**
+       * @default pickup
+       * @enum {string}
+       */
+      fulfilment_mode?: "pickup" | "delivery_through_dls";
+      shipping_address?: {
+        city?: string;
+        district?: string;
+        street?: string;
+        building?: string;
+        unit?: string;
+        notes?: string;
+        location?: {
+          lat?: number;
+          lon?: number;
+        };
+      };
+      notes?: string;
+    };
+    KnzOrder: {
+      /** Format: uuid */
+      id?: string;
+      buyer_id?: string;
+      seller_id?: string;
+      /** Format: uuid */
+      listing_id?: string;
+      quantity?: number;
+      pricing?: {
+        unit_price?: components["schemas"]["MoneyValue"];
+        subtotal?: components["schemas"]["MoneyValue"];
+        fee?: components["schemas"]["MoneyValue"];
+        total?: components["schemas"]["MoneyValue"];
+        /** Format: uuid */
+        fee_profile_id?: string;
+      };
+      status?: components["schemas"]["OrderStatus"];
+      escrow_status?: components["schemas"]["EscrowStatus"];
+      /** Format: uuid */
+      escrow_account_id?: string;
+      fulfilment_mode?: string;
+      shipping_address?: {
+        city?: string;
+        district?: string;
+        street?: string;
+        building?: string;
+        unit?: string;
+        notes?: string;
+        location?: {
+          lat?: number;
+          lon?: number;
+        };
+      };
+      notes?: string;
+      metadata?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+      /** Format: date-time */
+      cancelled_at?: string;
+      /** Format: date-time */
+      delivered_at?: string;
+      /** Format: date-time */
+      escrow_released_at?: string;
+    };
+    /** @enum {string} */
+    OrderStatus: "pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" | "disputed" | "refunded";
+    /** @enum {string} */
+    EscrowStatus: "pending" | "held" | "released" | "refunded" | "disputed";
+    OrdersListResponse: {
+      items?: components["schemas"]["KnzOrder"][];
+      nextCursor?: string;
+    };
+    DispatchDlsResponse: {
+      dls_order_id?: string;
+      order?: components["schemas"]["KnzOrder"];
+    };
+    CreateChatMessageRequest: {
+      body: string;
+    };
+    KnzChatMessage: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      listing_id?: string;
+      sender_id?: string;
+      recipient_id?: string;
+      direction?: components["schemas"]["ChatMessageDirection"];
+      body_encrypted?: string;
+      phone_masked?: string;
+      links_masked?: string[];
+      is_read?: boolean;
+      /** Format: date-time */
+      read_at?: string;
+      metadata?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    /** @enum {string} */
+    ChatMessageDirection: "user_to_seller" | "seller_to_user";
+    ChatMessagesResponse: {
+      items?: components["schemas"]["KnzChatMessage"][];
+      nextCursor?: string;
+    };
+    CreateAbuseReportRequest: {
+      /** Format: uuid */
+      listing_id: string;
+      report_type: components["schemas"]["AbuseReportType"];
+      description: string;
+      evidence?: string[];
+    };
+    /** @enum {string} */
+    AbuseReportType: "spam" | "fraud" | "inappropriate_content" | "counterfeit" | "wrong_category" | "misleading" | "other";
+    AbuseReport: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      listing_id?: string;
+      reporter_id?: string;
+      reporter_email?: string;
+      report_type?: components["schemas"]["AbuseReportType"];
+      description?: string;
+      evidence?: string[];
+      status?: components["schemas"]["AbuseReportStatus"];
+      reviewed_by?: string;
+      review_notes?: string;
+      moderation_action?: {
+        /** @enum {string} */
+        action?: "warn" | "hide" | "soft_block" | "hard_block" | "escalate";
+        reason?: string;
+        /** Format: date-time */
+        effective_until?: string;
+      };
+      metadata?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+      /** Format: date-time */
+      resolved_at?: string;
+    };
+    /** @enum {string} */
+    AbuseReportStatus: "pending" | "reviewing" | "resolved" | "dismissed" | "escalated";
+    AbuseReportsListResponse: {
+      items?: components["schemas"]["AbuseReport"][];
+      nextCursor?: string;
+    };
+    CreateCategoryRequest: {
+      code: string;
+      name_ar: string;
+      name_en: string;
+      description_ar?: string;
+      description_en?: string;
+      /** Format: uuid */
+      parent_id?: string;
+      /** @default 0 */
+      sort_order?: number;
+      /** @default false */
+      is_sensitive?: boolean;
+      metadata?: Record<string, never>;
+    };
+    UpdateCategoryRequest: {
+      name_ar?: string;
+      name_en?: string;
+      description_ar?: string;
+      description_en?: string;
+      /** Format: uuid */
+      parent_id?: string;
+      sort_order?: number;
+      status?: components["schemas"]["CategoryStatus"];
+      is_sensitive?: boolean;
+      metadata?: Record<string, never>;
+    };
+    CreateFeeProfileRequest: {
+      code: string;
+      name: string;
+      description?: string;
+      scope: components["schemas"]["FeeProfileScope"];
+      region_code?: string;
+      /** Format: uuid */
+      category_id?: string;
+      /** Format: uuid */
+      subcategory_id?: string;
+      /** @description Fee percentage as decimal (e.g., "5.50" for 5.5%) */
+      fee_percentage: string;
+      fee_overrides?: {
+          condition?: Record<string, never>;
+          fee_percentage?: string;
+          /** Format: date-time */
+          effective_from?: string;
+          /** Format: date-time */
+          effective_until?: string;
+        }[];
+      metadata?: Record<string, never>;
+    };
+    /** @enum {string} */
+    FeeProfileScope: "global" | "region" | "category" | "subcategory";
+    /** @enum {string} */
+    FeeProfileStatus: "active" | "inactive" | "archived";
+    FeeProfile: {
+      /** Format: uuid */
+      id?: string;
+      code?: string;
+      name?: string;
+      description?: string;
+      scope?: components["schemas"]["FeeProfileScope"];
+      region_code?: string;
+      /** Format: uuid */
+      category_id?: string;
+      /** Format: uuid */
+      subcategory_id?: string;
+      fee_percentage?: string;
+      fee_overrides?: Record<string, never>[];
+      status?: components["schemas"]["FeeProfileStatus"];
+      metadata?: Record<string, never>;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    UpdateFeeProfileRequest: {
+      name?: string;
+      description?: string;
+      fee_percentage?: string;
+      fee_overrides?: Record<string, never>[];
+      status?: components["schemas"]["FeeProfileStatus"];
+      metadata?: Record<string, never>;
+    };
+    ModerateListingRequest: {
+      /** @enum {string} */
+      action: "warn" | "hide" | "soft_block" | "hard_block" | "escalate";
+      reason: string;
+      /** Format: date-time */
+      effective_until?: string;
+      metadata?: Record<string, never>;
+    };
+    ResolveReportRequest: {
+      /** @enum {string} */
+      action: "dismiss" | "resolve" | "escalate";
+      review_notes?: string;
+    };
+    ListingsListResponse: {
+      items?: components["schemas"]["Listing"][];
+      nextCursor?: string;
+    };
+    MetricsResponse: {
+      active_listings?: number;
+      reports_per_100_listings?: number;
+      search_CTR?: number;
+      listing_view_count?: number;
+      listing_click_count?: number;
+      order_conversion_rate?: number;
+    };
+    ExportDataRequest: {
+      /** @enum {string} */
+      entity_type: "listings" | "orders" | "abuse_reports" | "metrics";
+      /**
+       * @default csv
+       * @enum {string}
+       */
+      format?: "csv" | "excel" | "json";
+      /** Format: date-time */
+      start_date?: string;
+      /** Format: date-time */
+      end_date?: string;
+      filters?: Record<string, never>;
+      fields?: string[];
+      /**
+       * @description Whether to mask sensitive data (enforced for PII)
+       * @default true
+       */
+      mask_sensitive?: boolean;
+    };
+    KnzExportResponse: {
+      /** Format: uuid */
+      export_id?: string;
+      /** @enum {string} */
+      status?: "pending" | "processing" | "completed" | "failed";
+      /** Format: uri */
+      download_url?: string;
+      /** Format: date-time */
+      expires_at?: string;
+    };
+    KwdListing: {
+      /**
+       * Format: uuid
+       * @description Listing unique ID
+       */
+      id: string;
+      /**
+       * @description Employer type
+       * @enum {string}
+       */
+      entity_type: "individual" | "company";
+      /** @description Job title */
+      title: string;
+      /** @description Job description */
+      description: string;
+      location: components["schemas"]["Location"];
+      /** @description Required skills */
+      skills: string[];
+      /** @description Required years of experience */
+      experience_years: number;
+      /** @description Supporting documents (optional) */
+      attachments?: components["schemas"]["Attachment"][];
+      /** @description Whether listing is sponsored (affects ranking) */
+      is_sponsored: boolean;
+      /**
+       * Format: float
+       * @description Ranking boost score
+       */
+      boost_score: number;
+      /**
+       * @description Listing status
+       * @enum {string}
+       */
+      status: "pending_review" | "published" | "rejected" | "closed" | "hidden";
+      /**
+       * Format: uuid
+       * @description Owner user ID
+       */
+      owner_id: string;
+      /** @description Reason for rejection (if status is rejected) */
+      rejection_reason?: string | null;
+      /**
+       * Format: date-time
+       * @description Creation timestamp (Asia/Aden)
+       */
+      created_at: string;
+      /**
+       * Format: date-time
+       * @description Last update timestamp (Asia/Aden)
+       */
+      updated_at: string;
+    };
+    Location: {
+      /** @description Region (governorate) */
+      region: string;
+      /** @description City */
+      city: string;
+      geo?: components["schemas"]["GeoCoordinates"];
+    };
+    GeoCoordinates: {
+      /**
+       * Format: double
+       * @description Latitude
+       */
+      lat: number;
+      /**
+       * Format: double
+       * @description Longitude
+       */
+      lon: number;
+    };
+    SkillsCatalog: {
+      skills: components["schemas"]["Skill"][];
+      /** Format: date-time */
+      updated_at: string;
+    };
+    Skill: {
+      /** Format: uuid */
+      id: string;
+      /** @description Canonical skill name */
+      name: string;
+      /** @description Skill synonyms for search */
+      synonyms: string[];
+    };
+    RankingConfig: {
+      weights: {
+        /**
+         * Format: float
+         * @description Weight for sponsored listings
+         */
+        sponsored: number;
+        /**
+         * Format: float
+         * @description Weight for freshness (recency)
+         */
+        freshness: number;
+        /**
+         * Format: float
+         * @description Weight for location proximity
+         */
+        proximity: number;
+        /**
+         * Format: float
+         * @description Weight for text relevance
+         */
+        text_score: number;
+      };
+      /** Format: date-time */
+      updated_at: string;
+      /** Format: uuid */
+      updated_by: string;
+    };
+    CreateListingRequest: {
+      /** @enum {string} */
+      entity_type: "individual" | "company";
+      title: string;
+      description: string;
+      location: components["schemas"]["Location"];
+      skills: string[];
+      experience_years: number;
+      attachments?: components["schemas"]["Attachment"][];
+    };
+    UpdateListingRequest: {
+      title?: string;
+      description?: string;
+      location?: components["schemas"]["Location"];
+      skills?: string[];
+      experience_years?: number;
+      attachments?: components["schemas"]["Attachment"][];
+      /**
+       * @description Only published/closed allowed for user updates
+       * @enum {string}
+       */
+      status?: "published" | "closed";
+    };
+    ReportListingRequest: {
+      /** @enum {string} */
+      reason: "fraud" | "spam" | "offensive" | "misleading" | "duplicate" | "other";
+      description?: string;
+    };
+    AdminDecisionRequest: {
+      /** @enum {string} */
+      decision: "approve" | "reject";
+      /** @description Required for reject; optional for approve */
+      reason?: string;
+    };
+    UpdateSkillsCatalogRequest: {
+      operations: components["schemas"]["CatalogOperation"][];
+    };
+    CatalogOperation: {
+      /** @enum {string} */
+      op: "add" | "update" | "remove";
+      skill: components["schemas"]["Skill"];
+    };
+    UpdateRankingConfigRequest: {
+      weights: {
+        /** Format: float */
+        sponsored: number;
+        /** Format: float */
+        freshness: number;
+        /** Format: float */
+        proximity: number;
+        /** Format: float */
+        text_score: number;
+      };
+    };
+    SupportActionRequest: {
+      /** Format: uuid */
+      listing_id: string;
+      /** @enum {string} */
+      action: "hide" | "soft_delete" | "warn" | "temp_block";
+      reason: string;
+      /** @description For temp_block action */
+      duration_days?: number;
+    };
+    ListingSearchResponse: {
+      data: components["schemas"]["KwdListing"][];
+      pagination: components["schemas"]["CursorPagination"];
+    };
+    AdminListingsResponse: {
+      data: components["schemas"]["KwdListing"][];
+      pagination: components["schemas"]["CursorPagination"];
+    };
+    ReportsInboxResponse: {
+      data: components["schemas"]["ReportWithListing"][];
+      pagination: components["schemas"]["CursorPagination"];
+    };
+    ReportWithListing: components["schemas"]["Report"] & {
+      listing?: components["schemas"]["KwdListing"];
+    };
+    SupportListingDetail: {
+      listing: components["schemas"]["KwdListing"];
+      reports: components["schemas"]["Report"][];
+      actions: components["schemas"]["ModerationAction"][];
+    };
+    ModerationAction: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      listing_id: string;
+      /** @enum {string} */
+      action: "hide" | "soft_delete" | "warn" | "temp_block" | "approve" | "reject";
+      reason: string;
+      /** Format: uuid */
+      applied_by: string;
+      /** Format: date-time */
+      created_at: string;
+    };
+    ModerationActionResult: {
+      /** Format: uuid */
+      action_id: string;
+      listing: components["schemas"]["KwdListing"];
+      /** Format: date-time */
+      applied_at: string;
+    };
+    CursorPagination: {
+      /** @description Cursor for next page */
+      next_cursor?: string | null;
+      /** @description Cursor for previous page */
+      prev_cursor?: string | null;
+      has_next: boolean;
+      has_prev?: boolean;
+    };
+    KwdErrorResponse: {
+      /**
+       * Format: uri
+       * @description Error type URI
+       */
+      type: string;
+      /** @description Short, human-readable error title */
+      title: string;
+      /** @description HTTP status code */
+      status: number;
+      /** @description Application-specific error code */
+      code: string;
+      /** @description Detailed error message */
+      detail: string;
+      /** @description Request trace ID for debugging */
+      trace_id: string;
+      /** Format: date-time */
+      timestamp?: string;
+      /** @description URI of specific occurrence */
+      instance?: string;
+    };
+    MrfHealthResponse: {
+      /** @enum {string} */
+      status?: "ok" | "degraded";
+      /** Format: date-time */
+      timestamp?: string;
+    };
+    GeoLocation: {
+      lat?: number;
+      lng?: number;
+      address?: string;
+      city?: string;
+      district?: string;
+    };
+    CreateReport: {
+      /** @enum {string} */
+      type: "lost" | "found";
+      item_description: string;
+      detailed_description?: string;
+      item_images?: string[];
+      location?: components["schemas"]["GeoLocation"];
+      /** Format: date-time */
+      lost_or_found_date?: string;
+      contact_phone?: string;
+      /** Format: uuid */
+      idempotency_key: string;
+    };
+    MrfReport: {
+      /** Format: uuid */
+      id?: string;
+      user_id?: string;
+      /** @enum {string} */
+      type?: "lost" | "found";
+      /** @enum {string} */
+      status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+      item_description?: string;
+      detailed_description?: string;
+      item_images?: string[];
+      location?: components["schemas"]["GeoLocation"];
+      /** Format: date-time */
+      lost_or_found_date?: string;
+      contact_phone?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+      /** Format: date-time */
+      matched_at?: string;
+      /** Format: date-time */
+      claimed_at?: string;
+      /** Format: date-time */
+      recovered_at?: string;
+      /** Format: date-time */
+      expired_at?: string;
+    };
+    MrfReportList: {
+      reports?: components["schemas"]["MrfReport"][];
+      nextCursor?: string;
+    };
+    RespondMatch: {
+      /** @enum {string} */
+      response: "accepted" | "declined";
+      /** Format: uuid */
+      idempotency_key: string;
+    };
+    MrfMatch: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      lost_report_id?: string;
+      /** Format: uuid */
+      found_report_id?: string;
+      /** @enum {string} */
+      status?: "pending" | "accepted" | "declined" | "expired";
+      /** Format: decimal */
+      similarity_score?: number;
+      distance_km?: number;
+      /** Format: date-time */
+      notified_at?: string;
+      /** Format: date-time */
+      accepted_at?: string;
+      /** Format: date-time */
+      declined_at?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    MrfMatchList: {
+      matches?: components["schemas"]["MrfMatch"][];
+    };
+    CreateClaim: {
+      verification_proof?: string;
+      verification_images?: string[];
+      /** Format: uuid */
+      idempotency_key: string;
+    };
+    MrfClaim: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      match_id?: string;
+      claimant_id?: string;
+      /** @enum {string} */
+      status?: "pending" | "verified" | "approved" | "rejected" | "completed" | "cancelled";
+      verification_proof?: string;
+      verification_images?: string[];
+      verified_by?: string;
+      /** Format: date-time */
+      verified_at?: string;
+      /** Format: date-time */
+      approved_at?: string;
+      /** Format: date-time */
+      completed_at?: string;
+      /** Format: date-time */
+      created_at?: string;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    MrfCreateMessage: {
+      content: string;
+      /** Format: uuid */
+      idempotency_key: string;
+    };
+    MrfChatMessage: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      match_id?: string;
+      sender_id?: string;
+      encrypted_content?: string;
+      content_hash?: string;
+      is_read?: boolean;
+      /** Format: date-time */
+      read_at?: string;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    MrfChatMessageList: {
+      messages?: components["schemas"]["MrfChatMessage"][];
+      nextCursor?: string;
+    };
+    PartnerLoginRequest: {
+      /** @description Phone number */
+      phone: string;
+      /** @description OTP code */
+      otp: string;
+    };
+    PartnerRefreshRequest: {
+      /** @description Refresh token */
+      refresh_token: string;
+    };
+    PartnerAuthResponse: {
+      /** @description JWT access token */
+      access_token: string;
+      /** @description Refresh token */
+      refresh_token: string;
+      /** @description Token expiration in seconds */
+      expires_in: number;
+    };
+    PartnerProfile: {
+      id: string;
+      name: string;
+      store_name: string;
+      /** @enum {string} */
+      status: "pending" | "approved" | "rejected" | "suspended";
+      services?: ("DSH" | "ARB")[];
+    };
+    PartnerOrder: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      status: "new" | "accepted" | "preparing" | "ready" | "handed_off" | "delivered" | "cancelled" | "rejected";
+      total: components["schemas"]["MoneyValue"];
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      delivery_time_estimated?: string | null;
+      /**
+       * @description Order channel (APP-USER only, no KNZ)
+       * @enum {string}
+       */
+      channel?: "APP-USER";
+    };
+    PartnerOrderDetail: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      status: "new" | "accepted" | "preparing" | "ready" | "handed_off" | "delivered" | "cancelled" | "rejected";
+      total: components["schemas"]["MoneyValue"];
+      items: {
+          name?: string;
+          quantity?: number;
+          price?: components["schemas"]["MoneyValue"];
+        }[];
+      customer: {
+        name?: string;
+        delivery_area?: string;
+        /** @description Masked phone number (no raw phone) */
+        phone_masked?: string;
+      };
+      /** @enum {string} */
+      delivery_mode?: "platform" | "partner" | "pickup";
+      /** Format: date-time */
+      created_at?: string;
+    };
+    PartnerBooking: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
+      /** @enum {string} */
+      escrow_status: "hold" | "released" | "partial_release" | "refunded" | "captured" | "on_dispute";
+      deposit_amount: components["schemas"]["MoneyValue"];
+      slot?: Record<string, unknown> | null;
+      /** @description Partially masked customer name */
+      customer_name_masked?: string;
+      /** Format: date-time */
+      created_at: string;
+    };
+    PartnerBookingDetail: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
+      /** @enum {string} */
+      escrow_status: "hold" | "released" | "partial_release" | "refunded" | "captured" | "on_dispute";
+      deposit_amount: components["schemas"]["MoneyValue"];
+      final_amount?: components["schemas"]["MoneyValue"];
+      slot?: Record<string, unknown> | null;
+      /** @description Partially masked customer name */
+      customer_name_masked?: string;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    RejectBookingRequest: {
+      /** @description Rejection reason */
+      reason: string;
+    };
+    PartnerChatMessage: {
+      /** Format: uuid */
+      id: string;
+      /** @description Message body (phone numbers and links masked) */
+      body: string;
+      sender_id?: string;
+      /** Format: date-time */
+      created_at: string;
+    };
+    PartnerCreateChatMessage: {
+      /** @description Message body (will be masked automatically) */
+      body: string;
+    };
+    PartnerLedgerEntry: {
+      /** Format: uuid */
+      id: string;
+      /** Format: date-time */
+      date: string;
+      /** @description Order or booking ID */
+      reference?: string | null;
+      /** @description Transaction description (sale, commission, refund, subscription fee, etc.) */
+      description: string;
+      /** @description Amount from partner perspective (+income, -deductions) */
+      amount: string;
+      /** @enum {string} */
+      type: "sale" | "commission" | "settlement" | "refund" | "subscription_fee";
+      /** @enum {string|null} */
+      service?: "DSH" | "ARB" | null;
+      /** @description CoA short code for accounting mapping */
+      coa_code?: string | null;
+      /** @enum {string|null} */
+      settlement_status?: "pending" | "settled" | "not_settled" | null;
+    };
+    PartnerSettlementView: {
+      /** Format: uuid */
+      id: string;
+      /** Format: date */
+      period_start: string;
+      /** Format: date */
+      period_end: string;
+      total_sales?: components["schemas"]["MoneyValue"];
+      total_commissions?: components["schemas"]["MoneyValue"];
+      net_amount: components["schemas"]["MoneyValue"];
+      /** @enum {string} */
+      status: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
+      /** @description Internal bank transfer reference (no sensitive data) */
+      bank_reference?: string | null;
+      /** Format: date-time */
+      created_at?: string;
+    };
+    SettlementDetail: {
+      /** Format: uuid */
+      id: string;
+      /** Format: date */
+      period_start: string;
+      /** Format: date */
+      period_end: string;
+      total_sales?: components["schemas"]["MoneyValue"];
+      total_commissions?: components["schemas"]["MoneyValue"];
+      net_amount: components["schemas"]["MoneyValue"];
+      /** @enum {string} */
+      status: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
+      /** @description Internal bank transfer reference (no sensitive data) */
+      bank_reference?: string | null;
+      transactions: components["schemas"]["PartnerLedgerEntry"][];
+      /** Format: date-time */
+      created_at?: string;
+    };
+    FinanceOverview: {
+      total_sales: {
+        dsh?: components["schemas"]["MoneyValue"];
+        arb?: components["schemas"]["MoneyValue"];
+        total?: components["schemas"]["MoneyValue"];
+      };
+      total_commissions: {
+        dsh?: components["schemas"]["MoneyValue"];
+        arb?: components["schemas"]["MoneyValue"];
+        total?: components["schemas"]["MoneyValue"];
+      };
+      /** @description Settleable amount */
+      net_payable: components["schemas"]["MoneyValue"];
+      /** @description Pending balance (e.g., unclosed escrow deposits) */
+      pending_balance: components["schemas"]["MoneyValue"];
+      next_settlement?: {
+        /** Format: date */
+        date?: string;
+        amount_estimate?: components["schemas"]["MoneyValue"];
+      } | null;
+    };
+    PartnerExportResponse: {
+      /** Format: uuid */
+      export_id: string;
+      /** @enum {string} */
+      status: "pending" | "ready" | "failed";
+      /** Format: uri */
+      download_url?: string | null;
+    };
+    PartnerSubscriptionStatus: {
+      /** @enum {string} */
+      plan_code: "partner_free" | "partner_pro" | "partner_pro_plus";
+      plan_name?: string;
+      /** @enum {string} */
+      status: "active" | "expired" | "cancelled";
+      /** Format: date */
+      start_date?: string;
+      /** Format: date */
+      end_date?: string | null;
+      commission_effect?: {
+        base_commission_pct?: number;
+        default_commission_pct_without_plan?: number;
+      };
+    };
+    PartnerSubscriptionPlan: {
+      /** @enum {string} */
+      code: "partner_free" | "partner_pro" | "partner_pro_plus";
+      name: string;
+      price: components["schemas"]["MoneyValue"];
+      /** @enum {string} */
+      billing_cycle?: "monthly" | "quarterly" | "yearly";
+      benefits: string[];
+      /** @description Commission discount percentage */
+      commission_discount_pct?: number;
+    };
+    PartnerSubscriptionCheckoutRequest: {
+      /** @enum {string} */
+      plan_code: "partner_free" | "partner_pro" | "partner_pro_plus";
+      /** @enum {string} */
+      billing_cycle: "monthly" | "quarterly" | "yearly";
+      /**
+       * @default settlement_deduction
+       * @enum {string}
+       */
+      payment_method?: "settlement_deduction" | "wallet_balance";
+    };
+    ToggleStoreRequest: {
+      /** @description Store open status */
+      is_open: boolean;
+    };
+    StoreStatus: {
+      is_open: boolean;
+      /** Format: date-time */
+      updated_at?: string;
+    };
+    Branch: {
+      id: string;
+      name: string;
+      address?: string;
+    };
+    SndRequest: {
+      /** Format: uuid */
+      id: string;
+      requester_id: string;
+      /** @enum {string} */
+      type: "specialized";
+      /** Format: uuid */
+      category_id?: string | null;
+      title: string;
+      description: string;
+      images?: string[] | null;
+      location?: {
+        lat?: number;
+        lon?: number;
+      } | null;
+      address?: string | null;
+      /** @enum {string} */
+      status: "pending" | "routed" | "accepted" | "in_progress" | "completed" | "cancelled" | "escalated" | "disputed";
+      /** @enum {string|null} */
+      routing_type?: "specialized_provider" | "manual_queue" | null;
+      assigned_provider_id?: string | null;
+      /** Format: date-time */
+      routed_at?: string | null;
+      /** Format: date-time */
+      accepted_at?: string | null;
+      /** Format: date-time */
+      in_progress_at?: string | null;
+      /** Format: date-time */
+      completed_at?: string | null;
+      /** Format: date-time */
+      cancelled_at?: string | null;
+      escalation_reason?: string | null;
+      resolution_time_minutes?: number | null;
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      updated_at: string;
+    };
+    SndCreateRequest: {
+      /** @enum {string} */
+      type: "specialized";
+      /** Format: uuid */
+      category_id?: string;
+      title: string;
+      description: string;
+      images?: string[];
+      location?: {
+        lat?: number;
+        lon?: number;
+      };
+      address?: string;
+    };
+    UpdateRequestStatus: {
+      /** @enum {string} */
+      status: "pending" | "routed" | "accepted" | "in_progress" | "completed" | "cancelled" | "escalated" | "disputed";
+      reason?: string;
+    };
+    AcceptRequest: {
+      notes?: string;
+    };
+    SndRequestList: {
+      items?: components["schemas"]["SndRequest"][];
+      next_cursor?: string | null;
+    };
+    SndChatMessage: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      request_id: string;
+      sender_id: string;
+      recipient_id: string;
+      /** @enum {string} */
+      direction: "requester_to_provider" | "provider_to_requester";
+      /** @description Decrypted message body (encrypted at rest) */
+      body_encrypted: string;
+      phone_masked?: string | null;
+      links_masked?: string[] | null;
+      /** @default false */
+      is_read?: boolean;
+      /** Format: date-time */
+      read_at?: string | null;
+      /** @default false */
+      is_urgent?: boolean;
+      /** Format: date-time */
+      created_at: string;
+    };
+    SndCreateChatMessage: {
+      body: string;
+      /** @default false */
+      is_urgent?: boolean;
+    };
+    ChatMessageList: {
+      items?: components["schemas"]["SndChatMessage"][];
+      next_cursor?: string | null;
+    };
+    SndUpdateConfig: {
+      /** @enum {string} */
+      scope: "global" | "region" | "category" | "category_region";
+      scope_value?: string;
+      /** Format: uuid */
+      category_id?: string;
+      key: string;
+      value: Record<string, never>;
+      description?: string;
+      /** @default true */
+      is_active?: boolean;
+    };
+    ApplySupportAction: {
+      /** Format: uuid */
+      request_id: string;
+      /** @enum {string} */
+      action: "discount" | "cancel" | "reroute" | "manual_close" | "escalate";
+      reason: string;
+      /** @description Discount amount in YER (for discount action) */
+      discount_amount_yer?: number;
+      /** @description New provider ID (for reroute action) */
+      new_assigned_id?: string;
+    };
+    SndKPIs: {
+      requests_total?: number;
+      requests_specialized_count?: number;
+      sla_compliance_rate?: number;
+      cancellation_rate?: number;
+      dispute_rate?: number;
+      reroute_count?: number;
+      avg_resolution_time_minutes?: number;
+      requests_by_status?: {
+        [key: string]: number;
+      };
+      requests_by_type?: {
+        [key: string]: number;
+      };
     };
     PaymentIntentCreateRequest: {
       /** @description قيمة الطلب بالعملة الأساسية (YER افتراضيًا). */
@@ -5117,2045 +9075,8 @@ export interface components {
       balance: components["schemas"]["BalanceResponse"];
       recent_transactions?: components["schemas"]["Transaction"][];
     };
-    Offer: {
-      /** Format: uuid */
-      id: string;
-      partner_id: string;
-      title_ar: string;
-      title_en: string;
-      description_ar?: string | null;
-      description_en?: string | null;
-      images?: string[];
-      price: components["schemas"]["MoneyValue"];
-      deposit_amount: components["schemas"]["MoneyValue"];
-      category_id?: string | null;
-      subcategory_id?: string | null;
-      region_code?: string | null;
-      location?: Record<string, unknown> | null;
-      /** @enum {string} */
-      deposit_policy?: "full_refund" | "partial_refund" | "no_refund";
-      release_days?: number | null;
-      /** @enum {string} */
-      status: "draft" | "active" | "paused" | "expired" | "deleted";
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    CreateOffer: {
-      title_ar: string;
-      title_en: string;
-      description_ar?: string;
-      description_en?: string;
-      images: string[];
-      price: components["schemas"]["MoneyValue"];
-      deposit_amount: components["schemas"]["MoneyValue"];
-      category_id?: string;
-      subcategory_id?: string;
-      region_code?: string;
-      location?: Record<string, never>;
-      /** @enum {string} */
-      deposit_policy?: "full_refund" | "partial_refund" | "no_refund";
-      release_days?: number;
-      /** @enum {string} */
-      status?: "draft" | "active" | "paused" | "expired" | "deleted";
-    };
-    UpdateOffer: {
-      title_ar?: string;
-      title_en?: string;
-      description_ar?: string;
-      description_en?: string;
-      images?: string[];
-      price?: components["schemas"]["MoneyValue"];
-      deposit_amount?: components["schemas"]["MoneyValue"];
-      category_id?: string;
-      subcategory_id?: string;
-      region_code?: string;
-      location?: Record<string, never>;
-      /** @enum {string} */
-      deposit_policy?: "full_refund" | "partial_refund" | "no_refund";
-      release_days?: number;
-      /** @enum {string} */
-      status?: "draft" | "active" | "paused" | "expired" | "deleted";
-    };
-    Booking: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      offer_id: string;
-      customer_id: string;
-      partner_id: string;
-      /** @enum {string} */
-      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
-      /** @enum {string} */
-      escrow_status: "hold" | "released" | "partial_release" | "refunded" | "captured" | "on_dispute";
-      escrow_transaction_id?: string | null;
-      deposit_amount: components["schemas"]["MoneyValue"];
-      slot?: Record<string, unknown> | null;
-      customer_notes?: string | null;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    CreateBooking: {
-      /** Format: uuid */
-      offer_id: string;
-      slot?: Record<string, never>;
-      customer_notes?: string;
-    };
-    UpdateBookingStatus: {
-      /** @enum {string} */
-      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
-      notes?: string;
-    };
-    ArbChatMessage: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      booking_id: string;
-      sender_id: string;
-      recipient_id: string;
-      /** @enum {string} */
-      direction: "customer_to_partner" | "partner_to_customer";
-      body_encrypted: string;
-      phone_masked?: boolean;
-      links_masked?: boolean;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    CreateChatMessage: {
-      body: string;
-    };
-    Config: {
-      /** Format: uuid */
-      id?: string;
-      /** @enum {string} */
-      scope?: "global" | "region" | "category" | "subcategory";
-      scope_value?: string;
-      release_days?: number;
-      no_show_keep_pct?: number;
-      no_show_cap?: components["schemas"]["MoneyValue"];
-      is_active?: boolean;
-    };
-    ArbUpdateConfig: {
-      /** @enum {string} */
-      scope?: "global" | "region" | "category" | "subcategory";
-      scope_value?: string;
-      release_days?: number;
-      no_show_keep_pct?: number;
-      no_show_cap?: components["schemas"]["MoneyValue"];
-      is_active?: boolean;
-    };
-    ApplyResolution: {
-      /** Format: uuid */
-      booking_id: string;
-      /** @enum {string} */
-      resolution_type: "full_refund" | "partial_refund" | "release_to_partner" | "partial_release";
-      refund_amount?: components["schemas"]["MoneyValue"];
-      release_amount?: components["schemas"]["MoneyValue"];
-      /** @enum {string} */
-      new_status?: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
-      reason: string;
-    };
-    HealthResponse: {
-      /** @example ok */
-      status?: string;
-    };
-    EsfCreateRequest: {
-      patient_name: string;
-      hospital_name: string;
-      city: string;
-      district?: string;
-      hospital_address?: string;
-      location?: {
-        lat?: number;
-        lon?: number;
-      };
-      /** @enum {string} */
-      abo_type: "A" | "B" | "AB" | "O";
-      /** @enum {string} */
-      rh_factor: "+" | "-";
-      notes?: string;
-    };
-    EsfRequest: {
-      /** Format: uuid */
-      id?: string;
-      requester_id?: string;
-      patient_name?: string;
-      hospital_name?: string;
-      city?: string;
-      district?: string;
-      hospital_address?: string;
-      location?: {
-        lat?: number;
-        lon?: number;
-      };
-      /** @enum {string} */
-      abo_type?: "A" | "B" | "AB" | "O";
-      /** @enum {string} */
-      rh_factor?: "+" | "-";
-      /** @enum {string} */
-      status?: "pending" | "matched" | "confirmed" | "completed" | "cancelled" | "closed";
-      notes?: string;
-      /** Format: date-time */
-      matched_at?: string;
-      /** Format: date-time */
-      confirmed_at?: string;
-      /** Format: date-time */
-      completed_at?: string;
-      /** Format: date-time */
-      cancelled_at?: string;
-      match_time_minutes?: number;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    EsfRequestList: {
-      items?: components["schemas"]["EsfRequest"][];
-      nextCursor?: string;
-    };
-    EsfRequestSupport: {
-      /** Format: uuid */
-      id?: string;
-      patient_name?: string;
-      hospital_name?: string;
-      city?: string;
-      district?: string;
-      /** @enum {string} */
-      abo_type?: "A" | "B" | "AB" | "O";
-      /** @enum {string} */
-      rh_factor?: "+" | "-";
-      /** @enum {string} */
-      status?: "pending" | "matched" | "confirmed" | "completed" | "cancelled" | "closed";
-      is_abuse?: boolean;
-      abuse_reason?: string;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    UpdateAvailability: {
-      is_available?: boolean;
-      /** @enum {string} */
-      abo_type?: "A" | "B" | "AB" | "O";
-      /** @enum {string} */
-      rh_factor?: "+" | "-";
-      city?: string;
-      district?: string;
-      location?: {
-        lat?: number;
-        lon?: number;
-      };
-    };
-    EsfDonorProfile: {
-      /** Format: uuid */
-      id?: string;
-      user_id?: string;
-      /** @enum {string} */
-      abo_type?: "A" | "B" | "AB" | "O";
-      /** @enum {string} */
-      rh_factor?: "+" | "-";
-      is_available?: boolean;
-      city?: string;
-      district?: string;
-      location?: {
-        lat?: number;
-        lon?: number;
-      };
-      /** Format: date-time */
-      last_donation_at?: string;
-      /** Format: date-time */
-      cooldown_until?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    EsfMatch: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      request_id?: string;
-      donor_id?: string;
-      /** @enum {string} */
-      status?: "pending" | "accepted" | "declined" | "expired";
-      distance_km?: number;
-      /** Format: date-time */
-      notified_at?: string;
-      /** Format: date-time */
-      accepted_at?: string;
-      /** Format: date-time */
-      declined_at?: string;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    EsfMatchList: {
-      items?: components["schemas"]["EsfMatch"][];
-      nextCursor?: string;
-    };
-    EsfCreateMessage: {
-      body: string;
-      is_urgent?: boolean;
-    };
-    EsfChatMessage: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      request_id?: string;
-      sender_id?: string;
-      recipient_id?: string;
-      /** @enum {string} */
-      direction?: "requester_to_donor" | "donor_to_requester";
-      body_encrypted?: string;
-      phone_masked?: string;
-      links_masked?: string[];
-      is_read?: boolean;
-      is_urgent?: boolean;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    EsfChatMessageList: {
-      items?: components["schemas"]["EsfChatMessage"][];
-      nextCursor?: string;
-    };
-    EsfChatMessageListSupport: {
-      items?: {
-          /** Format: uuid */
-          id?: string;
-          sender_id?: string;
-          recipient_id?: string;
-          direction?: string;
-          /** @example *** */
-          body_encrypted?: string;
-          phone_masked?: string;
-          links_masked?: string[];
-          is_read?: boolean;
-          is_urgent?: boolean;
-          /** Format: date-time */
-          created_at?: string;
-        }[];
-      nextCursor?: string;
-    };
-    EsfUpdateConfig: {
-      scope?: string;
-      key: string;
-      value: string;
-      description?: string;
-    };
-    EsfConfig: {
-      /** Format: uuid */
-      id?: string;
-      scope?: string;
-      key?: string;
-      value?: string;
-      description?: string;
-      updated_by?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    EsfMetrics: {
-      matchTimeMinutes?: number;
-      noShowRate?: number;
-      closureTimeHours?: number;
-      activeDonorsCount?: number;
-      requestsPerCity?: {
-        [key: string]: number;
-      };
-    };
-    EsfAlerts: {
-      yellow?: string[];
-      red?: string[];
-    };
-    ApplyAction: {
-      /** @enum {string} */
-      action_type: "warn" | "mute" | "temp_ban" | "mark_abuse" | "close_request" | "escalate";
-      entity_type: string;
-      entity_id: string;
-      reason?: string;
-      notes?: string;
-    };
-    ActionResponse: {
-      success?: boolean;
-      action_type?: string;
-      entity_id?: string;
-    };
-    MrfHealthResponse: {
-      /** @enum {string} */
-      status?: "ok" | "degraded";
-      /** Format: date-time */
-      timestamp?: string;
-    };
-    GeoLocation: {
-      lat?: number;
-      lng?: number;
-      address?: string;
-      city?: string;
-      district?: string;
-    };
-    CreateReport: {
-      /** @enum {string} */
-      type: "lost" | "found";
-      item_description: string;
-      detailed_description?: string;
-      item_images?: string[];
-      location?: components["schemas"]["GeoLocation"];
-      /** Format: date-time */
-      lost_or_found_date?: string;
-      contact_phone?: string;
-      /** Format: uuid */
-      idempotency_key: string;
-    };
-    MrfReport: {
-      /** Format: uuid */
-      id?: string;
-      user_id?: string;
-      /** @enum {string} */
-      type?: "lost" | "found";
-      /** @enum {string} */
-      status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
-      item_description?: string;
-      detailed_description?: string;
-      item_images?: string[];
-      location?: components["schemas"]["GeoLocation"];
-      /** Format: date-time */
-      lost_or_found_date?: string;
-      contact_phone?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-      /** Format: date-time */
-      matched_at?: string;
-      /** Format: date-time */
-      claimed_at?: string;
-      /** Format: date-time */
-      recovered_at?: string;
-      /** Format: date-time */
-      expired_at?: string;
-    };
-    MrfReportList: {
-      reports?: components["schemas"]["MrfReport"][];
-      nextCursor?: string;
-    };
-    RespondMatch: {
-      /** @enum {string} */
-      response: "accepted" | "declined";
-      /** Format: uuid */
-      idempotency_key: string;
-    };
-    MrfMatch: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      lost_report_id?: string;
-      /** Format: uuid */
-      found_report_id?: string;
-      /** @enum {string} */
-      status?: "pending" | "accepted" | "declined" | "expired";
-      /** Format: decimal */
-      similarity_score?: number;
-      distance_km?: number;
-      /** Format: date-time */
-      notified_at?: string;
-      /** Format: date-time */
-      accepted_at?: string;
-      /** Format: date-time */
-      declined_at?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    MrfMatchList: {
-      matches?: components["schemas"]["MrfMatch"][];
-    };
-    CreateClaim: {
-      verification_proof?: string;
-      verification_images?: string[];
-      /** Format: uuid */
-      idempotency_key: string;
-    };
-    MrfClaim: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      match_id?: string;
-      claimant_id?: string;
-      /** @enum {string} */
-      status?: "pending" | "verified" | "approved" | "rejected" | "completed" | "cancelled";
-      verification_proof?: string;
-      verification_images?: string[];
-      verified_by?: string;
-      /** Format: date-time */
-      verified_at?: string;
-      /** Format: date-time */
-      approved_at?: string;
-      /** Format: date-time */
-      completed_at?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    MrfCreateMessage: {
-      content: string;
-      /** Format: uuid */
-      idempotency_key: string;
-    };
-    MrfChatMessage: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      match_id?: string;
-      sender_id?: string;
-      encrypted_content?: string;
-      content_hash?: string;
-      is_read?: boolean;
-      /** Format: date-time */
-      read_at?: string;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    MrfChatMessageList: {
-      messages?: components["schemas"]["MrfChatMessage"][];
-      nextCursor?: string;
-    };
-    HomeFeedResponse: {
-      categories?: components["schemas"]["Category"][];
-      featured_listings?: components["schemas"]["Listing"][];
-      recent_listings?: components["schemas"]["Listing"][];
-      nextCursor?: string;
-    };
-    SearchListingsResponse: {
-      items?: components["schemas"]["Listing"][];
-      nextCursor?: string;
-    };
-    Category: {
-      /** Format: uuid */
-      id?: string;
-      code?: string;
-      name_ar?: string;
-      name_en?: string;
-      description_ar?: string;
-      description_en?: string;
-      /** Format: uuid */
-      parent_id?: string;
-      sort_order?: number;
-      status?: components["schemas"]["CategoryStatus"];
-      is_sensitive?: boolean;
-      metadata?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    /** @enum {string} */
-    CategoryStatus: "active" | "inactive" | "archived";
-    Listing: {
-      /** Format: uuid */
-      id?: string;
-      seller_id?: string;
-      /** Format: uuid */
-      category_id?: string;
-      title_ar?: string;
-      title_en?: string;
-      description_ar?: string;
-      description_en?: string;
-      images?: string[];
-      price?: components["schemas"]["MoneyValue"];
-      quantity?: number;
-      status?: components["schemas"]["ListingStatus"];
-      priority?: components["schemas"]["ListingPriority"];
-      view_count?: number;
-      search_count?: number;
-      click_count?: number;
-      report_count?: number;
-      location?: {
-        city?: string;
-        district?: string;
-        coordinates?: {
-          lat?: number;
-          lon?: number;
-        };
-      };
-      metadata?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    /** @enum {string} */
-    ListingStatus: "draft" | "pending_review" | "approved" | "rejected" | "active" | "paused" | "sold_out" | "expired" | "flagged" | "soft_disabled" | "hard_disabled";
-    /** @enum {string} */
-    ListingPriority: "normal" | "featured" | "sponsored";
-    FavoriteToggleResponse: {
-      is_favorite?: boolean;
-    };
-    FavoritesResponse: {
-      items?: {
-          /** Format: uuid */
-          id?: string;
-          user_id?: string;
-          /** Format: uuid */
-          listing_id?: string;
-          /** Format: date-time */
-          created_at?: string;
-        }[];
-      nextCursor?: string;
-    };
-    CreateOrderRequest: {
-      /** Format: uuid */
-      listing_id: string;
-      quantity: number;
-      /**
-       * @default pickup
-       * @enum {string}
-       */
-      fulfilment_mode?: "pickup" | "delivery_through_dls";
-      shipping_address?: {
-        city?: string;
-        district?: string;
-        street?: string;
-        building?: string;
-        unit?: string;
-        notes?: string;
-        location?: {
-          lat?: number;
-          lon?: number;
-        };
-      };
-      notes?: string;
-    };
-    KnzOrder: {
-      /** Format: uuid */
-      id?: string;
-      buyer_id?: string;
-      seller_id?: string;
-      /** Format: uuid */
-      listing_id?: string;
-      quantity?: number;
-      pricing?: {
-        unit_price?: components["schemas"]["MoneyValue"];
-        subtotal?: components["schemas"]["MoneyValue"];
-        fee?: components["schemas"]["MoneyValue"];
-        total?: components["schemas"]["MoneyValue"];
-        /** Format: uuid */
-        fee_profile_id?: string;
-      };
-      status?: components["schemas"]["OrderStatus"];
-      escrow_status?: components["schemas"]["EscrowStatus"];
-      /** Format: uuid */
-      escrow_account_id?: string;
-      fulfilment_mode?: string;
-      shipping_address?: {
-        city?: string;
-        district?: string;
-        street?: string;
-        building?: string;
-        unit?: string;
-        notes?: string;
-        location?: {
-          lat?: number;
-          lon?: number;
-        };
-      };
-      notes?: string;
-      metadata?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-      /** Format: date-time */
-      cancelled_at?: string;
-      /** Format: date-time */
-      delivered_at?: string;
-      /** Format: date-time */
-      escrow_released_at?: string;
-    };
-    /** @enum {string} */
-    OrderStatus: "pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" | "disputed" | "refunded";
-    /** @enum {string} */
-    EscrowStatus: "pending" | "held" | "released" | "refunded" | "disputed";
-    OrdersListResponse: {
-      items?: components["schemas"]["KnzOrder"][];
-      nextCursor?: string;
-    };
-    DispatchDlsResponse: {
-      dls_order_id?: string;
-      order?: components["schemas"]["KnzOrder"];
-    };
-    CreateChatMessageRequest: {
-      body: string;
-    };
-    KnzChatMessage: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      listing_id?: string;
-      sender_id?: string;
-      recipient_id?: string;
-      direction?: components["schemas"]["ChatMessageDirection"];
-      body_encrypted?: string;
-      phone_masked?: string;
-      links_masked?: string[];
-      is_read?: boolean;
-      /** Format: date-time */
-      read_at?: string;
-      metadata?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    /** @enum {string} */
-    ChatMessageDirection: "user_to_seller" | "seller_to_user";
-    ChatMessagesResponse: {
-      items?: components["schemas"]["KnzChatMessage"][];
-      nextCursor?: string;
-    };
-    CreateAbuseReportRequest: {
-      /** Format: uuid */
-      listing_id: string;
-      report_type: components["schemas"]["AbuseReportType"];
-      description: string;
-      evidence?: string[];
-    };
-    /** @enum {string} */
-    AbuseReportType: "spam" | "fraud" | "inappropriate_content" | "counterfeit" | "wrong_category" | "misleading" | "other";
-    AbuseReport: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      listing_id?: string;
-      reporter_id?: string;
-      reporter_email?: string;
-      report_type?: components["schemas"]["AbuseReportType"];
-      description?: string;
-      evidence?: string[];
-      status?: components["schemas"]["AbuseReportStatus"];
-      reviewed_by?: string;
-      review_notes?: string;
-      moderation_action?: {
-        /** @enum {string} */
-        action?: "warn" | "hide" | "soft_block" | "hard_block" | "escalate";
-        reason?: string;
-        /** Format: date-time */
-        effective_until?: string;
-      };
-      metadata?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-      /** Format: date-time */
-      resolved_at?: string;
-    };
-    /** @enum {string} */
-    AbuseReportStatus: "pending" | "reviewing" | "resolved" | "dismissed" | "escalated";
-    AbuseReportsListResponse: {
-      items?: components["schemas"]["AbuseReport"][];
-      nextCursor?: string;
-    };
-    CreateCategoryRequest: {
-      code: string;
-      name_ar: string;
-      name_en: string;
-      description_ar?: string;
-      description_en?: string;
-      /** Format: uuid */
-      parent_id?: string;
-      /** @default 0 */
-      sort_order?: number;
-      /** @default false */
-      is_sensitive?: boolean;
-      metadata?: Record<string, never>;
-    };
-    UpdateCategoryRequest: {
-      name_ar?: string;
-      name_en?: string;
-      description_ar?: string;
-      description_en?: string;
-      /** Format: uuid */
-      parent_id?: string;
-      sort_order?: number;
-      status?: components["schemas"]["CategoryStatus"];
-      is_sensitive?: boolean;
-      metadata?: Record<string, never>;
-    };
-    CreateFeeProfileRequest: {
-      code: string;
-      name: string;
-      description?: string;
-      scope: components["schemas"]["FeeProfileScope"];
-      region_code?: string;
-      /** Format: uuid */
-      category_id?: string;
-      /** Format: uuid */
-      subcategory_id?: string;
-      /** @description Fee percentage as decimal (e.g., "5.50" for 5.5%) */
-      fee_percentage: string;
-      fee_overrides?: {
-          condition?: Record<string, never>;
-          fee_percentage?: string;
-          /** Format: date-time */
-          effective_from?: string;
-          /** Format: date-time */
-          effective_until?: string;
-        }[];
-      metadata?: Record<string, never>;
-    };
-    /** @enum {string} */
-    FeeProfileScope: "global" | "region" | "category" | "subcategory";
-    /** @enum {string} */
-    FeeProfileStatus: "active" | "inactive" | "archived";
-    FeeProfile: {
-      /** Format: uuid */
-      id?: string;
-      code?: string;
-      name?: string;
-      description?: string;
-      scope?: components["schemas"]["FeeProfileScope"];
-      region_code?: string;
-      /** Format: uuid */
-      category_id?: string;
-      /** Format: uuid */
-      subcategory_id?: string;
-      fee_percentage?: string;
-      fee_overrides?: Record<string, never>[];
-      status?: components["schemas"]["FeeProfileStatus"];
-      metadata?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    UpdateFeeProfileRequest: {
-      name?: string;
-      description?: string;
-      fee_percentage?: string;
-      fee_overrides?: Record<string, never>[];
-      status?: components["schemas"]["FeeProfileStatus"];
-      metadata?: Record<string, never>;
-    };
-    ModerateListingRequest: {
-      /** @enum {string} */
-      action: "warn" | "hide" | "soft_block" | "hard_block" | "escalate";
-      reason: string;
-      /** Format: date-time */
-      effective_until?: string;
-      metadata?: Record<string, never>;
-    };
-    ResolveReportRequest: {
-      /** @enum {string} */
-      action: "dismiss" | "resolve" | "escalate";
-      review_notes?: string;
-    };
-    ListingsListResponse: {
-      items?: components["schemas"]["Listing"][];
-      nextCursor?: string;
-    };
-    MetricsResponse: {
-      active_listings?: number;
-      reports_per_100_listings?: number;
-      search_CTR?: number;
-      listing_view_count?: number;
-      listing_click_count?: number;
-      order_conversion_rate?: number;
-    };
-    ExportDataRequest: {
-      /** @enum {string} */
-      entity_type: "listings" | "orders" | "abuse_reports" | "metrics";
-      /**
-       * @default csv
-       * @enum {string}
-       */
-      format?: "csv" | "excel" | "json";
-      /** Format: date-time */
-      start_date?: string;
-      /** Format: date-time */
-      end_date?: string;
-      filters?: Record<string, never>;
-      fields?: string[];
-      /**
-       * @description Whether to mask sensitive data (enforced for PII)
-       * @default true
-       */
-      mask_sensitive?: boolean;
-    };
-    KnzExportResponse: {
-      /** Format: uuid */
-      export_id?: string;
-      /** @enum {string} */
-      status?: "pending" | "processing" | "completed" | "failed";
-      /** Format: uri */
-      download_url?: string;
-      /** Format: date-time */
-      expires_at?: string;
-    };
-    AmnGeoPoint: {
-      /** Format: double */
-      lat: number;
-      /** Format: double */
-      lon: number;
-    };
-    CreateQuoteRequest: {
-      pickup_location: {
-        /** @example SANA */
-        city: string;
-        coordinates: components["schemas"]["AmnGeoPoint"];
-      };
-      dropoff_location: {
-        /** @example SANA */
-        city: string;
-        coordinates: components["schemas"]["AmnGeoPoint"];
-      };
-      preferences?: {
-        family_mode?: boolean;
-        mahram_required?: boolean;
-      };
-    };
-    AmnQuoteResponse: {
-      /** Format: uuid */
-      id?: string;
-      passenger_id?: string;
-      pickup_location?: Record<string, never>;
-      dropoff_location?: Record<string, never>;
-      pricing?: Record<string, never>;
-      route?: Record<string, never>;
-      preferences?: Record<string, never>;
-      city_code?: string;
-      is_expired?: boolean;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      expires_at?: string;
-    };
-    CreateTripRequest: {
-      /** Format: uuid */
-      quote_id: string;
-      /** @enum {string} */
-      payment_method: "wallet" | "cash";
-      notes_for_captain?: string;
-      preferences?: {
-        family_mode?: boolean;
-        mahram_required?: boolean;
-      };
-    };
-    TripResponse: {
-      /** Format: uuid */
-      id?: string;
-      passenger_id?: string;
-      /** Format: uuid */
-      captain_id?: string;
-      pickup_location?: Record<string, never>;
-      dropoff_location?: Record<string, never>;
-      /**
-       * @description Trip status state machine:
-       * - pending: Quote accepted, waiting for captain
-       * - searching: Searching for available captain
-       * - accepted: Captain accepted the trip
-       * - arrived: Captain arrived at pickup location
-       * - onboard: Passenger onboard, trip starting
-       * - in_trip: Trip in progress
-       * - completed: Trip completed successfully
-       * - cancelled: Trip cancelled
-       * - disputed: Dispute raised, admin intervention required
-       * - sos: Emergency situation triggered
-       *
-       * @enum {string}
-       */
-      status?: "pending" | "searching" | "accepted" | "arrived" | "onboard" | "in_trip" | "completed" | "cancelled" | "disputed" | "sos";
-      /** @enum {string} */
-      payment_method?: "wallet" | "cash";
-      /** @enum {string} */
-      payment_status?: "pending" | "authorized" | "captured" | "confirmed" | "failed" | "refunded";
-      pricing?: Record<string, never>;
-      route?: Record<string, never>;
-      preferences?: Record<string, never>;
-      rating?: number;
-      feedback?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    TripListResponse: {
-      items?: components["schemas"]["TripResponse"][];
-      nextCursor?: string;
-      prevCursor?: string;
-    };
-    CreateOfferRequest: {
-      pricing: {
-        total: components["schemas"]["MoneyValue"];
-        base_fare: components["schemas"]["MoneyValue"];
-      };
-      notes?: string;
-    };
-    OfferResponse: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      trip_id?: string;
-      /** @enum {string} */
-      offer_type?: "passenger_counter" | "captain_counter";
-      offered_by?: string;
-      pricing?: Record<string, never>;
-      /** @enum {string} */
-      status?: "pending" | "accepted" | "rejected" | "countered" | "expired";
-      notes?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      expires_at?: string;
-    };
-    UpdateTripStatusRequest: {
-      /** @enum {string} */
-      status: "arrived" | "onboard" | "in_trip" | "completed";
-      location?: {
-        coordinates?: components["schemas"]["AmnGeoPoint"];
-      };
-    };
-    ConfirmPaymentRequest: {
-      /** @enum {string} */
-      payment_method: "cash" | "wallet";
-      amount_received?: components["schemas"]["MoneyValue"];
-      notes?: string;
-    };
-    CreateSosRequest: {
-      location: {
-        coordinates: components["schemas"]["AmnGeoPoint"];
-        address?: string;
-      };
-      description?: string;
-    };
-    SosEventResponse: {
-      /** Format: uuid */
-      id?: string;
-      /** Format: uuid */
-      trip_id?: string;
-      reported_by?: string;
-      /** @enum {string} */
-      reporter_type?: "passenger" | "captain";
-      location?: Record<string, never>;
-      /** @enum {string} */
-      status?: "active" | "escalated" | "resolved" | "false_alarm";
-      /** @enum {string} */
-      severity?: "low" | "medium" | "high" | "critical";
-      description?: string;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    RateTripRequest: {
-      rating: number;
-      feedback?: string;
-      safety_flags?: string[];
-    };
-    RespondOfferRequest: {
-      /** @enum {string} */
-      action: "accept" | "reject" | "counter";
-      counter_pricing?: {
-        total?: components["schemas"]["MoneyValue"];
-        base_fare?: components["schemas"]["MoneyValue"];
-      };
-      notes?: string;
-    };
-    PlacesAutocompleteResponse: {
-      suggestions?: {
-          place_id?: string;
-          description?: string;
-          location?: components["schemas"]["AmnGeoPoint"];
-          address?: string;
-        }[];
-      nextCursor?: string;
-    };
-    StartNegotiationRequest: {
-      /**
-       * Format: uuid
-       * @description Offer ID to negotiate
-       */
-      offer_id: string;
-      /** @description Proposed fare in YER (must be 80-120% of base fare) */
-      proposed_fare_yer: number;
-    };
-    ProposeNextRoundRequest: {
-      /** @description Proposed fare in YER for next round (must be 80-120% of base fare) */
-      proposed_fare_yer: number;
-    };
-    RespondToNegotiationRequest: {
-      /**
-       * @description Response to negotiation proposal
-       * @enum {string}
-       */
-      response: "accepted" | "rejected";
-    };
-    NegotiationResponse: {
-      /** Format: uuid */
-      session_id?: string;
-      /**
-       * @description Negotiation session status
-       * @enum {string}
-       */
-      status?: "pending" | "accepted" | "rejected" | "expired" | "completed";
-      /** @description Current negotiation round (1-based) */
-      current_round?: number;
-      /** @description Maximum number of rounds allowed (SSOT: 2) */
-      max_rounds?: number;
-      /** @description Currently proposed fare in YER */
-      proposed_fare_yer?: number;
-      /** @description Final negotiated fare (if accepted) */
-      final_fare_yer?: number;
-      /**
-       * Format: date-time
-       * @description When current round expires (SSOT: 90 seconds per round)
-       */
-      expires_at?: string;
-      /** @description History of negotiation rounds */
-      rounds?: ({
-          round?: number;
-          proposed_fare_yer?: number;
-          /** @description Percentage of base fare (80-120%) */
-          proposed_percentage?: number;
-          /** Format: date-time */
-          proposed_at?: string;
-          /** Format: date-time */
-          responded_at?: string;
-          /** @enum {string} */
-          response?: "accepted" | "rejected" | "expired";
-        })[];
-    };
-    ErrorResponse: {
-      /** Format: uri */
-      type: string;
-      title: string;
-      status: number;
-      code?: string;
-      detail: string;
-      traceId?: string;
-    };
-    SndRequest: {
-      /** Format: uuid */
-      id: string;
-      requester_id: string;
-      /** @enum {string} */
-      type: "instant" | "specialized";
-      /** Format: uuid */
-      category_id?: string | null;
-      title: string;
-      description: string;
-      images?: string[] | null;
-      location?: {
-        lat?: number;
-        lon?: number;
-      } | null;
-      address?: string | null;
-      /** @enum {string} */
-      status: "pending" | "pricing_review" | "routed" | "accepted" | "in_progress" | "completed" | "cancelled" | "escalated" | "disputed" | "closed";
-      /** @enum {string|null} */
-      routing_type?: "captain" | "specialized_provider" | "manual_queue" | null;
-      assigned_captain_id?: string | null;
-      assigned_provider_id?: string | null;
-      /** @description Minimum price in YER (minor units) */
-      price_min_yer?: number | null;
-      /** @description Maximum price in YER (minor units) */
-      price_max_yer?: number | null;
-      /** @description Final price in YER (minor units) */
-      price_final_yer?: number | null;
-      /** @default false */
-      pricing_requires_review?: boolean;
-      close_code?: string | null;
-      close_recipient_name?: string | null;
-      /** Format: date-time */
-      closed_at?: string | null;
-      /** Format: uuid */
-      ledger_transaction_id?: string | null;
-      /** Format: date-time */
-      priced_at?: string | null;
-      /** Format: date-time */
-      routed_at?: string | null;
-      /** Format: date-time */
-      accepted_at?: string | null;
-      /** Format: date-time */
-      in_progress_at?: string | null;
-      /** Format: date-time */
-      completed_at?: string | null;
-      /** Format: date-time */
-      cancelled_at?: string | null;
-      escalation_reason?: string | null;
-      resolution_time_minutes?: number | null;
-      /** Format: date-time */
-      created_at: string;
-      /** Format: date-time */
-      updated_at: string;
-    };
-    SndCreateRequest: {
-      /** @enum {string} */
-      type: "instant" | "specialized";
-      /** Format: uuid */
-      category_id?: string;
-      title: string;
-      description: string;
-      images?: string[];
-      location?: {
-        lat?: number;
-        lon?: number;
-      };
-      address?: string;
-    };
-    UpdateRequestStatus: {
-      /** @enum {string} */
-      status: "pending" | "pricing_review" | "routed" | "accepted" | "in_progress" | "completed" | "cancelled" | "escalated" | "disputed" | "closed";
-      reason?: string;
-    };
-    CloseRequest: {
-      /**
-       * @description 6-digit close code
-       * @example 123456
-       */
-      close_code: string;
-      recipient_name: string;
-    };
-    AcceptRequest: {
-      notes?: string;
-    };
-    SndRequestList: {
-      items?: components["schemas"]["SndRequest"][];
-      next_cursor?: string | null;
-    };
-    SndChatMessage: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      request_id: string;
-      sender_id: string;
-      recipient_id: string;
-      /** @enum {string} */
-      direction: "requester_to_captain" | "captain_to_requester" | "requester_to_provider" | "provider_to_requester";
-      /** @description Decrypted message body (encrypted at rest) */
-      body_encrypted: string;
-      phone_masked?: string | null;
-      links_masked?: string[] | null;
-      /** @default false */
-      is_read?: boolean;
-      /** Format: date-time */
-      read_at?: string | null;
-      /** @default false */
-      is_urgent?: boolean;
-      /** Format: date-time */
-      created_at: string;
-    };
-    SndCreateChatMessage: {
-      body: string;
-      /** @default false */
-      is_urgent?: boolean;
-    };
-    ChatMessageList: {
-      items?: components["schemas"]["SndChatMessage"][];
-      next_cursor?: string | null;
-    };
-    SndUpdateConfig: {
-      /** @enum {string} */
-      scope: "global" | "region" | "category" | "category_region";
-      scope_value?: string;
-      /** Format: uuid */
-      category_id?: string;
-      key: string;
-      value: Record<string, never>;
-      description?: string;
-      /** @default true */
-      is_active?: boolean;
-    };
-    UpdatePricingProfile: {
-      /** @enum {string} */
-      scope: "global" | "region" | "category" | "category_region";
-      scope_value?: string;
-      /** Format: uuid */
-      category_id?: string;
-      /** @description Minimum price in YER (minor units) */
-      min_price_yer: number;
-      /** @description Maximum price in YER (minor units) */
-      max_price_yer: number;
-      /** @default false */
-      requires_review?: boolean;
-      /** @default true */
-      is_active?: boolean;
-    };
-    ApplySupportAction: {
-      /** Format: uuid */
-      request_id: string;
-      /** @enum {string} */
-      action: "discount" | "cancel" | "reroute" | "manual_close" | "escalate";
-      reason: string;
-      /** @description Discount amount in YER (for discount action) */
-      discount_amount_yer?: number;
-      /** @description New captain/provider ID (for reroute action) */
-      new_assigned_id?: string;
-      /** @description Close code (for manual close) */
-      close_code?: string;
-      /** @description Recipient name (for manual close) */
-      recipient_name?: string;
-    };
-    SndKPIs: {
-      requests_total?: number;
-      requests_instant_count?: number;
-      requests_specialized_count?: number;
-      requests_instant_vs_specialized_ratio?: number;
-      sla_compliance_rate?: number;
-      cancellation_rate?: number;
-      dispute_rate?: number;
-      reroute_count?: number;
-      avg_resolution_time_minutes?: number;
-      requests_by_status?: {
-        [key: string]: number;
-      };
-      requests_by_type?: {
-        [key: string]: number;
-      };
-    };
-    KwdListing: {
-      /**
-       * Format: uuid
-       * @description Listing unique ID
-       */
-      id: string;
-      /**
-       * @description Employer type
-       * @enum {string}
-       */
-      entity_type: "individual" | "company";
-      /** @description Job title */
-      title: string;
-      /** @description Job description */
-      description: string;
-      location: components["schemas"]["Location"];
-      /** @description Required skills */
-      skills: string[];
-      /** @description Required years of experience */
-      experience_years: number;
-      /** @description Supporting documents (optional) */
-      attachments?: components["schemas"]["Attachment"][];
-      /** @description Whether listing is sponsored (affects ranking) */
-      is_sponsored: boolean;
-      /**
-       * Format: float
-       * @description Ranking boost score
-       */
-      boost_score: number;
-      /**
-       * @description Listing status
-       * @enum {string}
-       */
-      status: "pending_review" | "published" | "rejected" | "closed" | "hidden";
-      /**
-       * Format: uuid
-       * @description Owner user ID
-       */
-      owner_id: string;
-      /** @description Reason for rejection (if status is rejected) */
-      rejection_reason?: string | null;
-      /**
-       * Format: date-time
-       * @description Creation timestamp (Asia/Aden)
-       */
-      created_at: string;
-      /**
-       * Format: date-time
-       * @description Last update timestamp (Asia/Aden)
-       */
-      updated_at: string;
-    };
-    Location: {
-      /** @description Region (governorate) */
-      region: string;
-      /** @description City */
-      city: string;
-      geo?: components["schemas"]["GeoCoordinates"];
-    };
-    GeoCoordinates: {
-      /**
-       * Format: double
-       * @description Latitude
-       */
-      lat: number;
-      /**
-       * Format: double
-       * @description Longitude
-       */
-      lon: number;
-    };
-    SkillsCatalog: {
-      skills: components["schemas"]["Skill"][];
-      /** Format: date-time */
-      updated_at: string;
-    };
-    Skill: {
-      /** Format: uuid */
-      id: string;
-      /** @description Canonical skill name */
-      name: string;
-      /** @description Skill synonyms for search */
-      synonyms: string[];
-    };
-    RankingConfig: {
-      weights: {
-        /**
-         * Format: float
-         * @description Weight for sponsored listings
-         */
-        sponsored: number;
-        /**
-         * Format: float
-         * @description Weight for freshness (recency)
-         */
-        freshness: number;
-        /**
-         * Format: float
-         * @description Weight for location proximity
-         */
-        proximity: number;
-        /**
-         * Format: float
-         * @description Weight for text relevance
-         */
-        text_score: number;
-      };
-      /** Format: date-time */
-      updated_at: string;
-      /** Format: uuid */
-      updated_by: string;
-    };
-    CreateListingRequest: {
-      /** @enum {string} */
-      entity_type: "individual" | "company";
-      title: string;
-      description: string;
-      location: components["schemas"]["Location"];
-      skills: string[];
-      experience_years: number;
-      attachments?: components["schemas"]["Attachment"][];
-    };
-    UpdateListingRequest: {
-      title?: string;
-      description?: string;
-      location?: components["schemas"]["Location"];
-      skills?: string[];
-      experience_years?: number;
-      attachments?: components["schemas"]["Attachment"][];
-      /**
-       * @description Only published/closed allowed for user updates
-       * @enum {string}
-       */
-      status?: "published" | "closed";
-    };
-    ReportListingRequest: {
-      /** @enum {string} */
-      reason: "fraud" | "spam" | "offensive" | "misleading" | "duplicate" | "other";
-      description?: string;
-    };
-    AdminDecisionRequest: {
-      /** @enum {string} */
-      decision: "approve" | "reject";
-      /** @description Required for reject; optional for approve */
-      reason?: string;
-    };
-    UpdateSkillsCatalogRequest: {
-      operations: components["schemas"]["CatalogOperation"][];
-    };
-    CatalogOperation: {
-      /** @enum {string} */
-      op: "add" | "update" | "remove";
-      skill: components["schemas"]["Skill"];
-    };
-    UpdateRankingConfigRequest: {
-      weights: {
-        /** Format: float */
-        sponsored: number;
-        /** Format: float */
-        freshness: number;
-        /** Format: float */
-        proximity: number;
-        /** Format: float */
-        text_score: number;
-      };
-    };
-    SupportActionRequest: {
-      /** Format: uuid */
-      listing_id: string;
-      /** @enum {string} */
-      action: "hide" | "soft_delete" | "warn" | "temp_block";
-      reason: string;
-      /** @description For temp_block action */
-      duration_days?: number;
-    };
-    ListingSearchResponse: {
-      data: components["schemas"]["KwdListing"][];
-      pagination: components["schemas"]["CursorPagination"];
-    };
-    AdminListingsResponse: {
-      data: components["schemas"]["KwdListing"][];
-      pagination: components["schemas"]["CursorPagination"];
-    };
-    ReportsInboxResponse: {
-      data: components["schemas"]["ReportWithListing"][];
-      pagination: components["schemas"]["CursorPagination"];
-    };
-    ReportWithListing: components["schemas"]["Report"] & {
-      listing?: components["schemas"]["KwdListing"];
-    };
-    SupportListingDetail: {
-      listing: components["schemas"]["KwdListing"];
-      reports: components["schemas"]["Report"][];
-      actions: components["schemas"]["ModerationAction"][];
-    };
-    ModerationAction: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      listing_id: string;
-      /** @enum {string} */
-      action: "hide" | "soft_delete" | "warn" | "temp_block" | "approve" | "reject";
-      reason: string;
-      /** Format: uuid */
-      applied_by: string;
-      /** Format: date-time */
-      created_at: string;
-    };
-    ModerationActionResult: {
-      /** Format: uuid */
-      action_id: string;
-      listing: components["schemas"]["KwdListing"];
-      /** Format: date-time */
-      applied_at: string;
-    };
-    CursorPagination: {
-      /** @description Cursor for next page */
-      next_cursor?: string | null;
-      /** @description Cursor for previous page */
-      prev_cursor?: string | null;
-      has_next: boolean;
-      has_prev?: boolean;
-    };
-    KwdErrorResponse: {
-      /**
-       * Format: uri
-       * @description Error type URI
-       */
-      type: string;
-      /** @description Short, human-readable error title */
-      title: string;
-      /** @description HTTP status code */
-      status: number;
-      /** @description Application-specific error code */
-      code: string;
-      /** @description Detailed error message */
-      detail: string;
-      /** @description Request trace ID for debugging */
-      trace_id: string;
-      /** Format: date-time */
-      timestamp?: string;
-      /** @description URI of specific occurrence */
-      instance?: string;
-    };
-    PartnerLoginRequest: {
-      /** @description Phone number */
-      phone: string;
-      /** @description OTP code */
-      otp: string;
-    };
-    PartnerRefreshRequest: {
-      /** @description Refresh token */
-      refresh_token: string;
-    };
-    PartnerAuthResponse: {
-      /** @description JWT access token */
-      access_token: string;
-      /** @description Refresh token */
-      refresh_token: string;
-      /** @description Token expiration in seconds */
-      expires_in: number;
-    };
-    PartnerProfile: {
-      id: string;
-      name: string;
-      store_name: string;
-      /** @enum {string} */
-      status: "pending" | "approved" | "rejected" | "suspended";
-      services?: ("DSH" | "ARB")[];
-    };
-    PartnerOrder: {
-      /** Format: uuid */
-      id: string;
-      /** @enum {string} */
-      status: "new" | "accepted" | "preparing" | "ready" | "handed_off" | "delivered" | "cancelled" | "rejected";
-      total: components["schemas"]["MoneyValue"];
-      /** Format: date-time */
-      created_at: string;
-      /** Format: date-time */
-      delivery_time_estimated?: string | null;
-      /**
-       * @description Order channel (APP-USER only, no KNZ)
-       * @enum {string}
-       */
-      channel?: "APP-USER";
-    };
-    PartnerOrderDetail: {
-      /** Format: uuid */
-      id: string;
-      /** @enum {string} */
-      status: "new" | "accepted" | "preparing" | "ready" | "handed_off" | "delivered" | "cancelled" | "rejected";
-      total: components["schemas"]["MoneyValue"];
-      items: {
-          name?: string;
-          quantity?: number;
-          price?: components["schemas"]["MoneyValue"];
-        }[];
-      customer: {
-        name?: string;
-        delivery_area?: string;
-        /** @description Masked phone number (no raw phone) */
-        phone_masked?: string;
-      };
-      /** @enum {string} */
-      delivery_mode?: "platform" | "partner" | "pickup";
-      /** Format: date-time */
-      created_at?: string;
-    };
-    PartnerBooking: {
-      /** Format: uuid */
-      id: string;
-      /** @enum {string} */
-      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
-      /** @enum {string} */
-      escrow_status: "hold" | "released" | "partial_release" | "refunded" | "captured" | "on_dispute";
-      deposit_amount: components["schemas"]["MoneyValue"];
-      slot?: Record<string, unknown> | null;
-      /** @description Partially masked customer name */
-      customer_name_masked?: string;
-      /** Format: date-time */
-      created_at: string;
-    };
-    PartnerBookingDetail: {
-      /** Format: uuid */
-      id: string;
-      /** @enum {string} */
-      status: "pending" | "confirmed" | "attended" | "no_show" | "cancelled" | "completed" | "disputed" | "resolved";
-      /** @enum {string} */
-      escrow_status: "hold" | "released" | "partial_release" | "refunded" | "captured" | "on_dispute";
-      deposit_amount: components["schemas"]["MoneyValue"];
-      final_amount?: components["schemas"]["MoneyValue"];
-      slot?: Record<string, unknown> | null;
-      /** @description Partially masked customer name */
-      customer_name_masked?: string;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    RejectBookingRequest: {
-      /** @description Rejection reason */
-      reason: string;
-    };
-    PartnerChatMessage: {
-      /** Format: uuid */
-      id: string;
-      /** @description Message body (phone numbers and links masked) */
-      body: string;
-      sender_id?: string;
-      /** Format: date-time */
-      created_at: string;
-    };
-    PartnerCreateChatMessage: {
-      /** @description Message body (will be masked automatically) */
-      body: string;
-    };
-    PartnerLedgerEntry: {
-      /** Format: uuid */
-      id: string;
-      /** Format: date-time */
-      date: string;
-      /** @description Order or booking ID */
-      reference?: string | null;
-      /** @description Transaction description (sale, commission, refund, subscription fee, etc.) */
-      description: string;
-      /** @description Amount from partner perspective (+income, -deductions) */
-      amount: string;
-      /** @enum {string} */
-      type: "sale" | "commission" | "settlement" | "refund" | "subscription_fee";
-      /** @enum {string|null} */
-      service?: "DSH" | "ARB" | null;
-      /** @description CoA short code for accounting mapping */
-      coa_code?: string | null;
-      /** @enum {string|null} */
-      settlement_status?: "pending" | "settled" | "not_settled" | null;
-    };
-    PartnerSettlementView: {
-      /** Format: uuid */
-      id: string;
-      /** Format: date */
-      period_start: string;
-      /** Format: date */
-      period_end: string;
-      total_sales?: components["schemas"]["MoneyValue"];
-      total_commissions?: components["schemas"]["MoneyValue"];
-      net_amount: components["schemas"]["MoneyValue"];
-      /** @enum {string} */
-      status: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
-      /** @description Internal bank transfer reference (no sensitive data) */
-      bank_reference?: string | null;
-      /** Format: date-time */
-      created_at?: string;
-    };
-    SettlementDetail: {
-      /** Format: uuid */
-      id: string;
-      /** Format: date */
-      period_start: string;
-      /** Format: date */
-      period_end: string;
-      total_sales?: components["schemas"]["MoneyValue"];
-      total_commissions?: components["schemas"]["MoneyValue"];
-      net_amount: components["schemas"]["MoneyValue"];
-      /** @enum {string} */
-      status: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
-      /** @description Internal bank transfer reference (no sensitive data) */
-      bank_reference?: string | null;
-      transactions: components["schemas"]["PartnerLedgerEntry"][];
-      /** Format: date-time */
-      created_at?: string;
-    };
-    FinanceOverview: {
-      total_sales: {
-        dsh?: components["schemas"]["MoneyValue"];
-        arb?: components["schemas"]["MoneyValue"];
-        total?: components["schemas"]["MoneyValue"];
-      };
-      total_commissions: {
-        dsh?: components["schemas"]["MoneyValue"];
-        arb?: components["schemas"]["MoneyValue"];
-        total?: components["schemas"]["MoneyValue"];
-      };
-      /** @description Settleable amount */
-      net_payable: components["schemas"]["MoneyValue"];
-      /** @description Pending balance (e.g., unclosed escrow deposits) */
-      pending_balance: components["schemas"]["MoneyValue"];
-      next_settlement?: {
-        /** Format: date */
-        date?: string;
-        amount_estimate?: components["schemas"]["MoneyValue"];
-      } | null;
-    };
-    PartnerExportResponse: {
-      /** Format: uuid */
-      export_id: string;
-      /** @enum {string} */
-      status: "pending" | "ready" | "failed";
-      /** Format: uri */
-      download_url?: string | null;
-    };
-    PartnerSubscriptionStatus: {
-      /** @enum {string} */
-      plan_code: "partner_free" | "partner_pro" | "partner_pro_plus";
-      plan_name?: string;
-      /** @enum {string} */
-      status: "active" | "expired" | "cancelled";
-      /** Format: date */
-      start_date?: string;
-      /** Format: date */
-      end_date?: string | null;
-      commission_effect?: {
-        base_commission_pct?: number;
-        default_commission_pct_without_plan?: number;
-      };
-    };
-    PartnerSubscriptionPlan: {
-      /** @enum {string} */
-      code: "partner_free" | "partner_pro" | "partner_pro_plus";
-      name: string;
-      price: components["schemas"]["MoneyValue"];
-      /** @enum {string} */
-      billing_cycle?: "monthly" | "quarterly" | "yearly";
-      benefits: string[];
-      /** @description Commission discount percentage */
-      commission_discount_pct?: number;
-    };
-    PartnerSubscriptionCheckoutRequest: {
-      /** @enum {string} */
-      plan_code: "partner_free" | "partner_pro" | "partner_pro_plus";
-      /** @enum {string} */
-      billing_cycle: "monthly" | "quarterly" | "yearly";
-      /**
-       * @default settlement_deduction
-       * @enum {string}
-       */
-      payment_method?: "settlement_deduction" | "wallet_balance";
-    };
-    ToggleStoreRequest: {
-      /** @description Store open status */
-      is_open: boolean;
-    };
-    StoreStatus: {
-      is_open: boolean;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    Branch: {
-      id: string;
-      name: string;
-      address?: string;
-    };
-    CreateAssetRequest: {
-      /** @description Unique asset code */
-      asset_code: string;
-      /** @description Asset name */
-      name: string;
-      /** @description Asset category */
-      category: string;
-      /**
-       * Format: date
-       * @description Purchase date
-       */
-      purchase_date: string;
-      /**
-       * Format: double
-       * @description Purchase cost
-       */
-      purchase_cost: number;
-      /** @description Useful life in months */
-      useful_life_months: number;
-      /**
-       * Format: double
-       * @description Residual value
-       */
-      residual_value?: number;
-      /** @description Ledger account for cost */
-      ledger_account_cost_id?: string;
-      /** @description Ledger account for depreciation */
-      ledger_account_depr_id?: string;
-      /** @description Asset description */
-      description?: string;
-    };
-    Asset: {
-      id?: string;
-      asset_code?: string;
-      name?: string;
-      category?: string;
-      /** Format: date */
-      purchase_date?: string;
-      /** Format: double */
-      purchase_cost?: number;
-      useful_life_months?: number;
-      /** Format: double */
-      residual_value?: number;
-      ledger_account_cost_id?: string;
-      ledger_account_depr_id?: string;
-      description?: string;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    DepreciationEntry: {
-      id?: string;
-      asset_id?: string;
-      /** Format: date */
-      period?: string;
-      /** Format: double */
-      amount?: number;
-      journal_entry_id?: string;
-    };
-    CreateLedgerAccountRequest: {
-      /** @description Account code */
-      account_code: string;
-      /** @description Account name */
-      name: string;
-      /** @enum {string} */
-      account_type: "asset" | "liability" | "equity" | "revenue" | "expense";
-      /** @description Parent account ID */
-      parent_id?: string;
-    };
-    LedgerAccount: {
-      id?: string;
-      account_code?: string;
-      name?: string;
-      account_type?: string;
-      parent_id?: string;
-      /** Format: double */
-      balance?: number;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    LedgerAccountTree: {
-      id?: string;
-      account_code?: string;
-      name?: string;
-      children?: components["schemas"]["LedgerAccountTree"][];
-    };
-    CreateJournalEntryRequest: {
-      /** Format: date */
-      entry_date: string;
-      description: string;
-      source?: string;
-      lines: components["schemas"]["JournalLineRequest"][];
-    };
-    JournalLineRequest: {
-      account_id: string;
-      /** Format: double */
-      debit: number;
-      /** Format: double */
-      credit: number;
-      description?: string;
-    };
-    JournalEntry: {
-      id?: string;
-      /** Format: date */
-      entry_date?: string;
-      description?: string;
-      source?: string;
-      /** @enum {string} */
-      status?: "draft" | "posted" | "reversed";
-      lines?: components["schemas"]["JournalLine"][];
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    JournalLine: {
-      id?: string;
-      account_id?: string;
-      /** Format: double */
-      debit?: number;
-      /** Format: double */
-      credit?: number;
-      description?: string;
-    };
-    CreatePartyRequest: {
-      party_code: string;
-      name: string;
-      /** @enum {string} */
-      party_type: "vendor" | "captain" | "employee" | "bank" | "provider";
-      contact_info?: Record<string, never>;
-    };
-    Party: {
-      id?: string;
-      party_code?: string;
-      name?: string;
-      party_type?: string;
-      contact_info?: Record<string, never>;
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    CreateEmployeeRequest: {
-      /** @description Employee code */
-      emp_code: string;
-      /** @description Full name (English) */
-      full_name: string;
-      /** @description Full name (Arabic) */
-      full_name_ar?: string;
-      /** @description Employee role */
-      role: string;
-      /** @description Department */
-      department: string;
-      /**
-       * @default active
-       * @enum {string}
-       */
-      status?: "active" | "inactive" | "terminated";
-      /** @description Financial party ID */
-      party_id?: string;
-      /** @description Contact information */
-      contact_info?: Record<string, never>;
-    };
-    RecordAttendanceRequest: {
-      employee_id: string;
-      /** Format: date */
-      date: string;
-      /** Format: date-time */
-      check_in: string;
-      /** Format: date-time */
-      check_out?: string;
-      /** @enum {string} */
-      source?: "biometric" | "manual" | "import";
-    };
-    AttendanceSummary: {
-      employee_id?: string;
-      /** Format: date */
-      period_start?: string;
-      /** Format: date */
-      period_end?: string;
-      /** Format: double */
-      total_hours?: number;
-      total_days?: number;
-      records?: components["schemas"]["AttendanceRecord"][];
-    };
-    CreateLeaveRequest: {
-      employee_id: string;
-      /** @enum {string} */
-      leave_type: "annual" | "sick" | "personal" | "unpaid";
-      /** Format: date */
-      start_date: string;
-      /** Format: date */
-      end_date: string;
-      reason?: string;
-    };
-    LeaveRequest: {
-      id?: string;
-      employee_id?: string;
-      leave_type?: string;
-      /** Format: date */
-      start_date?: string;
-      /** Format: date */
-      end_date?: string;
-      reason?: string;
-      /** @enum {string} */
-      status?: "pending" | "approved" | "rejected";
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    HrPayrollRun: {
-      id?: string;
-      /** Format: date */
-      period?: string;
-      /** @enum {string} */
-      status?: "draft" | "calculated" | "approved" | "locked" | "posted";
-      items?: components["schemas"]["PayrollItem"][];
-      /** Format: date-time */
-      created_at?: string;
-      /** Format: date-time */
-      updated_at?: string;
-    };
-    PayrollItem: {
-      id?: string;
-      employee_id?: string;
-      /** Format: double */
-      gross_salary?: number;
-      /** Format: double */
-      deductions?: number;
-      /** Format: double */
-      net_salary?: number;
-    };
   };
   responses: {
-    /** @description RFC7807 problem+json envelope for error responses. */
-    StandardError: {
-      content: {
-        "application/problem+json": components["schemas"]["Problem"];
-      };
-    };
-    /** @description Resource not found */
-    NotFound: {
-      content: {
-        "application/json": components["schemas"]["Problem"];
-      };
-    };
-    /** @description Error response */
-    Problem: {
-      content: {
-        "application/json": components["schemas"]["Problem"];
-      };
-    };
     /** @description Bad request */
     BadRequest: {
       content: {
@@ -7168,8 +9089,8 @@ export interface components {
         "application/json": components["schemas"]["Problem"];
       };
     };
-    /** @description Forbidden */
-    Forbidden: {
+    /** @description Resource not found */
+    NotFound: {
       content: {
         "application/json": components["schemas"]["Problem"];
       };
@@ -7186,6 +9107,24 @@ export interface components {
         "application/json": components["schemas"]["Problem"];
       };
     };
+    /** @description Error response */
+    Problem: {
+      content: {
+        "application/json": components["schemas"]["Problem"];
+      };
+    };
+    /** @description RFC7807 problem+json envelope for error responses. */
+    StandardError: {
+      content: {
+        "application/problem+json": components["schemas"]["Problem"];
+      };
+    };
+    /** @description Forbidden */
+    Forbidden: {
+      content: {
+        "application/json": components["schemas"]["Problem"];
+      };
+    };
     /** @description Too Many Requests */
     TooManyRequests: {
       content: {
@@ -7194,8 +9133,41 @@ export interface components {
     };
   };
   parameters: {
+    /** @description Trip ID */
+    TripId: string;
+    OfferId: string;
     /** @description Idempotency key for safely retrying requests. */
     "Idempotency-Key": string;
+    /** @description Cursor for pagination */
+    Cursor?: string;
+    /** @description Maximum number of items to return */
+    Limit?: number;
+    BookingId: string;
+    AmendmentId: string;
+    Query?: string;
+    /** @description Filter by category ID */
+    CategoryId?: string;
+    /** @description Filter by subcategory ID */
+    SubcategoryId?: string;
+    RegionCode?: string;
+    /** @description Minimum price in minor units (e.g. fils) */
+    MinPrice?: number;
+    /** @description Maximum price in minor units (e.g. fils) */
+    MaxPrice?: number;
+    /** @description Sort order */
+    Sort?: "price_asc" | "price_desc" | "created_desc";
+    /** @description Filter by offer status */
+    OfferStatus?: "draft" | "active" | "paused" | "expired" | "deleted";
+    /** @description Filter by status */
+    Status?: string;
+    /** @description Configuration scope filter */
+    ConfigScope?: "global" | "region" | "category" | "subcategory";
+    ScopeValue?: string;
+    OrderId: string;
+    RequestId: string;
+    RequestType?: "specialized";
+    /** @description Configuration scope filter */
+    SndConfigScope?: "global" | "region" | "category" | "category_region";
     /** @description معرّف نية الدفع داخل WLT. */
     IntentId: string;
     /** @description معرّف حساب المحفظة. */
@@ -7208,31 +9180,6 @@ export interface components {
     CaptainId: string;
     /** @description رمز مقدم خدمة الدفع. */
     ProviderCode: "kuraimi_epay";
-    /** @description Cursor for pagination */
-    Cursor?: string;
-    /** @description Maximum number of items to return */
-    Limit?: number;
-    OfferId: string;
-    BookingId: string;
-    Query?: string;
-    /** @description Filter by category ID */
-    CategoryId?: string;
-    RegionCode?: string;
-    MinPrice?: number;
-    MaxPrice?: number;
-    Sort?: "price_asc" | "price_desc" | "created_desc";
-    /** @description Filter by status */
-    Status?: string;
-    /** @description Configuration scope filter */
-    ConfigScope?: "global" | "region" | "category" | "subcategory";
-    ScopeValue?: string;
-    /** @description Trip ID */
-    TripId: string;
-    RequestId: string;
-    RequestType?: "instant" | "specialized";
-    /** @description Configuration scope filter */
-    SndConfigScope?: "global" | "region" | "category" | "category_region";
-    OrderId: string;
   };
   requestBodies: never;
   headers: never;
@@ -7246,9 +9193,1938 @@ export type external = Record<string, never>;
 export interface operations {
 
   /**
-   * Search audit logs by entity/action/date
-   * @description Search audit logs by entity/action/date
+   * Create price quote and estimated arrival time
+   * @description Create a price quote for a trip between pickup and dropoff locations.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:amn/quote, web-app:amn/quote
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
+  amn_quote_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateQuoteRequest"];
+      };
+    };
+    responses: {
+      /** @description Quote created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["AmnQuoteResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * List passenger trips
+   * @description List trips for the authenticated passenger with cursor-based pagination.
+   *
+   * Service Scope: AMN
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trips, web-app:amn/trips
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_trips_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description List of trips */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripListResponse"];
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Create new trip from accepted quote
+   * @description Create a new trip based on an accepted quote.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-create, web-app:amn/trip-create
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateTripRequest"];
+      };
+    };
+    responses: {
+      /** @description Trip created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Get trip details
+   * @description Get current status and details of a specific trip.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_trip_get: {
+    parameters: {
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Trip details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Cancel trip (passenger)
+   * @description Cancel a pending or in-progress trip.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-details, web-app:amn/trip-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_cancel: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          /** @description Cancellation reason */
+          reason?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Trip cancelled successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Rate completed trip
+   * @description Submit rating and feedback for a completed trip.
+   *
+   * Service Scope: AMN
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-rating, web-app:amn/trip-rating
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_trip_rate: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RateTripRequest"];
+      };
+    };
+    responses: {
+      /** @description Rating submitted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Create SOS event (passenger)
+   * @description Trigger an SOS event for an in-progress trip.
+   *
+   * Service Scope: AMN+SND
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:amn/trip-sos, web-app:amn/trip-sos
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  amn_trip_sos: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateSosRequest"];
+      };
+    };
+    responses: {
+      /** @description SOS event created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["SosEventResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Create counter offer (passenger)
+   * @description Create a counter offer for trip pricing.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_offer_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateOfferRequest"];
+      };
+    };
+    responses: {
+      /** @description Offer created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["OfferResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Accept captain's offer (passenger)
+   * @description Accept a counter offer from captain.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_offer_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+        offer_id: components["parameters"]["OfferId"];
+      };
+    };
+    responses: {
+      /** @description Offer accepted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["OfferResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Autocomplete places
+   * @description Get place suggestions for pickup/dropoff locations.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:amn/places, web-app:amn/places
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+   */
+  amn_places_autocomplete: {
+    parameters: {
+      query: {
+        /** @description Search query (minimum 1 character) */
+        query: string;
+        /** @description City code for filtering */
+        city_code?: string;
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description List of place suggestions (currently empty - integration pending) */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PlacesAutocompleteResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Get assigned trip details (captain)
+   * @description Get details of assigned trip for captain.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_trip_get_assigned: {
+    parameters: {
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Trip details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Accept assigned trip (captain)
+   * @description Accept an assigned trip.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-accept
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          notes?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Trip accepted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Update trip status (captain)
+   * @description Update trip status (arrived, onboard, in_trip, completed).
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-status
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_update_status: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateTripStatusRequest"];
+      };
+    };
+    responses: {
+      /** @description Status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Confirm payment (captain)
+   * @description Confirm payment receipt (cash) or verify wallet payment.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/payment-confirm
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_confirm_payment: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ConfirmPaymentRequest"];
+      };
+    };
+    responses: {
+      /** @description Payment confirmed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Create SOS event (captain)
+   * @description Trigger an SOS event for an in-progress trip (captain).
+   *
+   * Service Scope: AMN+SND
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-captain:amn/trip-sos
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  amn_trip_sos_driver: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateSosRequest"];
+      };
+    };
+    responses: {
+      /** @description SOS event created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["SosEventResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Respond to passenger offer (captain)
+   * @description Accept, reject, or counter passenger's offer.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-offers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_trip_offer_respond: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+        offer_id: components["parameters"]["OfferId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RespondOfferRequest"];
+      };
+    };
+    responses: {
+      /** @description Offer response processed successfully. Returns OfferResponse when action is 'counter', TripResponse when action is 'accept' or 'reject'. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["OfferResponse"] | components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * List pending offers (captain)
+   * @description List pending trip offers for the authenticated captain.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/offers
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_captain_offers_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description List of pending offers */
+      200: {
+        content: {
+          "application/json": {
+            offers?: components["schemas"]["OfferResponse"][];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Accept offer (captain)
+   * @description Accept, reject, or counter a trip offer.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/offers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_captain_offer_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        offer_id: components["parameters"]["OfferId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RespondOfferRequest"];
+      };
+    };
+    responses: {
+      /** @description Offer response processed successfully. Returns OfferResponse when action is 'counter', TripResponse when action is 'accept' or 'reject'. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["OfferResponse"] | components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * List captain trips
+   * @description List trips for the authenticated captain with cursor-based pagination.
+   *
+   * Service Scope: AMN
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trips
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_captain_trips_list: {
+    parameters: {
+      query?: {
+        /** @description Filter by trip status */
+        status?: "pending" | "searching" | "accepted" | "arrived" | "onboard" | "in_trip" | "completed" | "cancelled" | "disputed" | "sos";
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description List of trips */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["TripResponse"][];
+            nextCursor?: string;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Update trip status (captain)
+   * @description Update trip status (arrived, onboard, in_trip, completed).
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/trip-status
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_captain_trip_update_status: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Trip ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateTripStatusRequest"];
+      };
+    };
+    responses: {
+      /** @description Status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TripResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Start fare negotiation (passenger)
+   * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_negotiation_start: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StartNegotiationRequest"];
+      };
+    };
+    responses: {
+      /** @description Negotiation session started successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["NegotiationResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Get negotiation session
+   * @description Get negotiation session details.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:amn/negotiation, app-captain:amn/negotiation
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_negotiation_get: {
+    parameters: {
+      path: {
+        /** @description Negotiation session ID */
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Negotiation session details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["NegotiationResponse"];
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Propose next round (passenger)
+   * @description Propose a new fare for the next negotiation round.
+   *
+   * Service Scope: AMN
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:amn/negotiation, web-app:amn/negotiation
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_negotiation_propose_next: {
+    parameters: {
+      path: {
+        /** @description Negotiation session ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ProposeNextRoundRequest"];
+      };
+    };
+    responses: {
+      /** @description Next round proposed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["NegotiationResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Respond to negotiation (captain)
+   * @description Accept or reject a negotiation proposal.
+   *
+   * Service Scope: AMN+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/negotiation
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  amn_captain_negotiation_respond: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        /** @description Negotiation session ID */
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RespondToNegotiationRequest"];
+      };
+    };
+    responses: {
+      /** @description Negotiation response processed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["NegotiationResponse"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * List negotiations (captain)
+   * @description List negotiation sessions for the authenticated captain.
+   *
+   * Service Scope: AMN
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-captain:amn/negotiations
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  amn_captain_negotiations_list: {
+    parameters: {
+      query?: {
+        /** @description Filter by trip ID */
+        trip_id?: string;
+        /** @description Filter by offer ID */
+        offer_id?: string;
+      };
+    };
+    responses: {
+      /** @description List of negotiation sessions */
+      200: {
+        content: {
+          "application/json": {
+            negotiations?: components["schemas"]["NegotiationResponse"][];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Search offers
+   * @description Search and filter service offers.
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:arb/offers, web-app:arb/offers
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+   */
+  arb_offers_search: {
+    parameters: {
+      query?: {
+        q?: components["parameters"]["Query"];
+        category_id?: components["parameters"]["CategoryId"];
+        subcategory_id?: components["parameters"]["SubcategoryId"];
+        region_code?: components["parameters"]["RegionCode"];
+        min_price?: components["parameters"]["MinPrice"];
+        max_price?: components["parameters"]["MaxPrice"];
+        sort?: components["parameters"]["Sort"];
+        status?: components["parameters"]["OfferStatus"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Offers list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["Offer"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Create offer
+   * @description Create a new service offer with deposit rules.
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/offer-create, web-partner:arb/offer-create
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_offers_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateOffer"];
+      };
+    };
+    responses: {
+      /** @description Offer created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Offer"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get offer details
+   * @description Get offer details by ID.
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:arb/offer-details, web-app:arb/offer-details
+   * Guard Tags: G-TRACE=1.0
+   */
+  arb_offers_get: {
+    parameters: {
+      path: {
+        offer_id: components["parameters"]["OfferId"];
+      };
+    };
+    responses: {
+      /** @description Offer details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Offer"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update offer
+   * @description Update offer details (partner only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/offer-edit, web-partner:arb/offer-edit
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_offers_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        offer_id: components["parameters"]["OfferId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateOffer"];
+      };
+    };
+    responses: {
+      /** @description Offer updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Offer"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List customer bookings
+   * @description List bookings for authenticated customer.
+   *
+   * Service Scope: ARB
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:arb/bookings, web-app:arb/bookings
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  arb_bookings_list: {
+    parameters: {
+      query?: {
+        status?: components["parameters"]["Status"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Bookings list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["Booking"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Create booking
+   * @description Create a new booking with escrow hold.
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-create, web-app:arb/booking-create
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_bookings_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateBooking"];
+      };
+    };
+    responses: {
+      /** @description Booking created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get booking details
+   * @description Get booking details by ID (customer or partner).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  arb_bookings_get: {
+    parameters: {
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Booking details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update booking status
+   * @description Update booking status (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_bookings_update_status: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateBookingStatus"];
+      };
+    };
+    responses: {
+      /** @description Booking status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update booking status via status endpoint
+   * @description Update booking status using the status endpoint (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_bookings_update_status_via_path: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateBookingStatus"];
+      };
+    };
+    responses: {
+      /** @description Booking status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Confirm booking
+   * @description Confirm a booking (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_bookings_confirm: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          notes?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Booking confirmed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Reject booking
+   * @description Reject a booking (customer or partner).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-details, app-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_bookings_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @description Reason for rejection (required) */
+          reason: string;
+          /** @description Additional notes */
+          notes?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Booking rejected successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      400: components["responses"]["Problem"];
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List chat messages
+   * @description List chat messages for a booking (customer or partner).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  arb_chat_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Chat messages list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["ArbChatMessage"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send a chat message (encrypted, phone/link masked).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  arb_chat_messages_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateChatMessage"];
+      };
+    };
+    responses: {
+      /** @description Message sent successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["ArbChatMessage"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Escalate chat to support
+   * @description Escalate a booking chat to support (customer or partner).
+   *
+   * Service Scope: ARB+SND
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  arb_chat_escalate: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Chat escalated successfully */
+      200: {
+        content: {
+          "application/json": {
+            /** Format: uuid */
+            booking_id?: string;
+            escalated?: boolean;
+            escalated_by?: string;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get audit chat messages
+   * @description Get unencrypted chat messages for compliance (support/admin only, step-up required).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  arb_chat_audit_get: {
+    parameters: {
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Audit chat messages */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ArbChatMessage"][];
+        };
+      };
+      403: components["responses"]["Problem"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List booking amendments
+   * @description List amendments for a booking (customer or partner).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  arb_amendments_list: {
+    parameters: {
+      query?: {
+        status?: components["parameters"]["Status"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Amendments list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["BookingAmendment"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Create booking amendment
+   * @description Create a booking amendment (price change or schedule change).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_amendments_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateAmendment"];
+      };
+    };
+    responses: {
+      /** @description Amendment created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["BookingAmendment"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Accept amendment
+   * @description Accept a booking amendment (counterparty only).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_amendments_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+        amendment_id: components["parameters"]["AmendmentId"];
+      };
+    };
+    responses: {
+      /** @description Amendment accepted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["BookingAmendment"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Reject amendment
+   * @description Reject a booking amendment (counterparty only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
+   * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_amendments_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+        amendment_id: components["parameters"]["AmendmentId"];
+      };
+    };
+    responses: {
+      /** @description Amendment rejected successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["BookingAmendment"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List partner bookings
+   * @description List bookings for authenticated partner.
+   *
+   * Service Scope: ARB
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/bookings, web-partner:arb/bookings
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  arb_partner_bookings_list: {
+    parameters: {
+      query?: {
+        status?: components["parameters"]["Status"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Bookings list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["Booking"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get partner booking details
+   * @description Get booking details by ID (partner only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  arb_partner_bookings_get: {
+    parameters: {
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Booking details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Confirm booking
+   * @description Confirm a booking (partner only).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_partner_bookings_confirm: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          notes?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Booking confirmed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Reject booking
+   * @description Reject a booking (partner only).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  arb_partner_bookings_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @description Reason for rejection (required) */
+          reason: string;
+          /** @description Additional notes */
+          notes?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Booking rejected successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      400: components["responses"]["Problem"];
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get configuration
+   * @description Get ARB service configuration (admin only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:arb/config
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+   */
+  arb_admin_config_get: {
+    parameters: {
+      query?: {
+        scope?: components["parameters"]["ConfigScope"];
+        scope_value?: components["parameters"]["ScopeValue"];
+      };
+    };
+    responses: {
+      /** @description Configuration */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Config"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update configuration
+   * @description Update ARB service configuration (admin only, step-up required).
+   *
+   * Service Scope: ARB
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-admin:arb/config
+   * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+   */
+  arb_admin_config_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ArbUpdateConfig"];
+      };
+    };
+    responses: {
+      /** @description Configuration updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Config"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get KPIs
+   * @description Get ARB service KPIs (admin only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:arb/kpis
+   * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
+   */
+  arb_admin_kpis_get: {
+    responses: {
+      /** @description KPIs */
+      200: {
+        content: {
+          "application/json": components["schemas"]["KPIs"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List disputes
+   * @description List booking disputes (support only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:arb/disputes
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  arb_support_disputes_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Disputes list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["Booking"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get support booking
+   * @description Get booking details with audit messages (support only).
+   *
+   * Service Scope: ARB
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:arb/booking-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  arb_support_bookings_get: {
+    parameters: {
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Booking details with audit messages */
+      200: {
+        content: {
+          "application/json": {
+            booking?: components["schemas"]["Booking"];
+            chat_messages?: components["schemas"]["ArbChatMessage"][];
+          };
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Apply dispute resolution
+   * @description Apply dispute resolution (support only, step-up required).
+   *
+   * Service Scope: ARB+WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: dash-support:arb/resolutions
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
+   */
+  arb_support_resolutions_apply: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ApplyResolution"];
+      };
+    };
+    responses: {
+      /** @description Resolution applied successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Booking"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List assets
+   * @description List all fixed assets
+   */
+  assets_list_assets: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Assets list */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Asset"][];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Create asset
+   * @description Create a new fixed asset
+   */
+  assets_create_asset: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateAssetRequest"];
+      };
+    };
+    responses: {
+      /** @description Asset created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Asset"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Get asset by ID
+   * @description Get asset details by ID
+   */
+  assets_get_asset: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Asset found */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Asset"];
+        };
+      };
+      /** @description Asset not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Calculate depreciation
+   * @description Calculate depreciation for assets
+   */
+  assets_calculate_depreciation: {
+    requestBody: {
+      content: {
+        "application/json": {
+          asset_id?: string;
+          /** Format: date */
+          period?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Depreciation calculated */
+      200: {
+        content: {
+          "application/json": components["schemas"]["DepreciationEntry"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Search audit logs by entity/action/date */
   dash_admin_audit_search: {
     parameters: {
       query?: {
@@ -7271,10 +11147,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List governance decisions and statuses.
-   * @description List governance decisions and statuses.
-   */
+  /** List governance decisions and statuses. */
   admin_decisions_list: {
     parameters: {
       query?: {
@@ -7297,10 +11170,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List platform orders with filters
-   * @description List platform orders with filters
-   */
+  /** List platform orders with filters */
   dash_admin_orders_list: {
     parameters: {
       query?: {
@@ -7323,10 +11193,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get order details with audit trail
-   * @description Get order details with audit trail
-   */
+  /** Get order details with audit trail */
   dash_admin_orders_get: {
     parameters: {
       path: {
@@ -7348,10 +11215,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List feature flags with environment and scope.
-   * @description List feature flags with environment and scope.
-   */
+  /** List feature flags with environment and scope. */
   admin_feature_flags_list: {
     parameters: {
       query?: {
@@ -7374,10 +11238,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Toggle a feature flag on/off for a scope.
-   * @description Toggle a feature flag on/off for a scope.
-   */
+  /** Toggle a feature flag on/off for a scope. */
   admin_feature_flag_toggle: {
     parameters: {
       header: {
@@ -7407,10 +11268,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create vendor settlement batch (dual-sign required)
-   * @description Create vendor settlement batch (dual-sign required)
-   */
+  /** Create vendor settlement batch (dual-sign required) */
   dash_admin_fin_settlement_create: {
     parameters: {
       header: {
@@ -7437,10 +11295,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Approve settlement batch (dual-sign)
-   * @description Approve settlement batch (dual-sign)
-   */
+  /** Approve settlement batch (dual-sign) */
   dash_admin_fin_settlement_approve: {
     parameters: {
       header: {
@@ -7470,10 +11325,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Admin overview metrics
-   * @description Admin overview metrics
-   */
+  /** Admin overview metrics */
   dash_admin_metrics_get: {
     responses: {
       /** @description Admin overview metrics */
@@ -7490,10 +11342,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List partners with filters
-   * @description List partners with filters
-   */
+  /** List partners with filters */
   dash_admin_partners_list: {
     parameters: {
       query?: {
@@ -7516,10 +11365,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create partner account
-   * @description Create partner account
-   */
+  /** Create partner account */
   dash_admin_partners_create: {
     parameters: {
       header: {
@@ -7546,10 +11392,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Load partner details including policies/zones.
-   * @description Load partner details including policies/zones.
-   */
+  /** Load partner details including policies/zones. */
   admin_partner_get: {
     parameters: {
       path: {
@@ -7571,10 +11414,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update partner profile and policies
-   * @description Update partner profile and policies
-   */
+  /** Update partner profile and policies */
   dash_admin_partners_update: {
     parameters: {
       header: {
@@ -7604,10 +11444,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Approve partner after KYC review.
-   * @description Approve partner after KYC review.
-   */
+  /** Approve partner after KYC review. */
   admin_partner_approve: {
     parameters: {
       header: {
@@ -7637,10 +11474,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reject partner application with reason.
-   * @description Reject partner application with reason.
-   */
+  /** Reject partner application with reason. */
   admin_partner_reject: {
     parameters: {
       header: {
@@ -7670,10 +11504,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List runtime variables with scope precedence.
-   * @description List runtime variables with scope precedence.
-   */
+  /** List runtime variables with scope precedence. */
   admin_runtime_vars_list: {
     parameters: {
       query?: {
@@ -7696,10 +11527,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update runtime VAR_* with audit and previews
-   * @description Update runtime VAR_* with audit and previews
-   */
+  /** Update runtime VAR_* with audit and previews */
   dash_admin_runtime_vars_update: {
     parameters: {
       header: {
@@ -7726,10 +11554,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create or update a runtime variable.
-   * @description Create or update a runtime variable.
-   */
+  /** Create or update a runtime variable. */
   admin_runtime_var_upsert: {
     parameters: {
       header: {
@@ -7759,10 +11584,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Delete a runtime variable.
-   * @description Delete a runtime variable.
-   */
+  /** Delete a runtime variable. */
   admin_runtime_var_delete: {
     parameters: {
       header: {
@@ -7785,10 +11607,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Rotate keys; enforce vault storage; record audit
-   * @description Rotate keys; enforce vault storage; record audit
-   */
+  /** Rotate keys; enforce vault storage; record audit */
   dash_admin_security_rotate_keys: {
     parameters: {
       header: {
@@ -7815,10 +11634,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List users with roles and status.
-   * @description List users with roles and status.
-   */
+  /** List users with roles and status. */
   admin_users_list: {
     parameters: {
       query?: {
@@ -7841,10 +11657,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Assign or update user roles with step-up.
-   * @description Assign or update user roles with step-up.
-   */
+  /** Assign or update user roles with step-up. */
   admin_user_role_assign: {
     parameters: {
       header: {
@@ -8171,10 +11984,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Search customers, masked PII, cursor pagination.
-   * @description Search customers, masked PII, cursor pagination.
-   */
+  /** Search customers, masked PII, cursor pagination. */
   crm_customers_search: {
     parameters: {
       query?: {
@@ -8197,10 +12007,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Customer profile with masking and role-based reveal.
-   * @description Customer profile with masking and role-based reveal.
-   */
+  /** Customer profile with masking and role-based reveal. */
   crm_customer_get: {
     parameters: {
       path: {
@@ -8222,10 +12029,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create controlled unmask request; requires Step-Up and auditing.
-   * @description Create controlled unmask request; requires Step-Up and auditing.
-   */
+  /** Create controlled unmask request; requires Step-Up and auditing. */
   crm_customer_unmask_request: {
     parameters: {
       header: {
@@ -8255,10 +12059,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Start masked export; Privacy-Export enforced.
-   * @description Start masked export; Privacy-Export enforced.
-   */
+  /** Start masked export; Privacy-Export enforced. */
   crm_export_masked: {
     parameters: {
       header: {
@@ -8285,10 +12086,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Dry-run only unmasked export; blocked in Sensitive Mode.
-   * @description Dry-run only unmasked export; blocked in Sensitive Mode.
-   */
+  /** Dry-run only unmasked export; blocked in Sensitive Mode. */
   crm_export_unmasked_dryrun: {
     parameters: {
       header: {
@@ -8315,10 +12113,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound provider messages; signature + anti-replay enforced.
-   * @description Inbound provider messages; signature + anti-replay enforced.
-   */
+  /** Inbound provider messages; signature + anti-replay enforced. */
   crm_inbound_webhook: {
     requestBody: {
       content: {
@@ -8338,10 +12133,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List available CRM reports.
-   * @description List available CRM reports.
-   */
+  /** List available CRM reports. */
   crm_reports_list: {
     parameters: {
       query?: {
@@ -8364,10 +12156,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Generate a report; background job id returned.
-   * @description Generate a report; background job id returned.
-   */
+  /** Generate a report; background job id returned. */
   crm_reports_generate: {
     parameters: {
       header: {
@@ -8394,10 +12183,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List tickets with cursor pagination; masked PII.
-   * @description List tickets with cursor pagination; masked PII.
-   */
+  /** List tickets with cursor pagination; masked PII. */
   crm_tickets_list: {
     parameters: {
       query?: {
@@ -8420,10 +12206,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get ticket details and timeline.
-   * @description Get ticket details and timeline.
-   */
+  /** Get ticket details and timeline. */
   crm_ticket_get: {
     parameters: {
       path: {
@@ -8445,10 +12228,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Assign ticket to agent; step-up may be required.
-   * @description Assign ticket to agent; step-up may be required.
-   */
+  /** Assign ticket to agent; step-up may be required. */
   crm_ticket_assign: {
     parameters: {
       header: {
@@ -8478,10 +12258,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Post a masked reply; AES-GCM field encryption; audit log.
-   * @description Post a masked reply; AES-GCM field encryption; audit log.
-   */
+  /** Post a masked reply; AES-GCM field encryption; audit log. */
   crm_ticket_reply: {
     parameters: {
       header: {
@@ -8511,10 +12288,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Acknowledge messages as read.
-   * @description Acknowledge messages as read.
-   */
+  /** Acknowledge messages as read. */
   crm_ticket_read_ack: {
     parameters: {
       header: {
@@ -8542,10 +12316,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update tags.
-   * @description Update tags.
-   */
+  /** Update tags. */
   crm_ticket_tags_update: {
     parameters: {
       header: {
@@ -8575,10 +12346,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Approve unmask after dual control.
-   * @description Approve unmask after dual control.
-   */
+  /** Approve unmask after dual control. */
   crm_customer_unmask_approve: {
     parameters: {
       header: {
@@ -8608,10 +12376,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List allowed cancel reasons.
-   * @description List allowed cancel reasons.
-   */
+  /** List allowed cancel reasons. */
   dls_cancel_reasons_list: {
     responses: {
       /** @description List allowed cancel reasons. */
@@ -8628,10 +12393,40 @@ export interface operations {
       };
     };
   };
-  /**
-   * Set on-duty/off-duty and service zones.
-   * @description Set on-duty/off-duty and service zones.
-   */
+  /** Toggle captain status (on-duty/off-duty). */
+  dls_captain_status_toggle: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          is_on_duty?: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Toggle captain status (on-duty/off-duty). */
+      200: {
+        content: {
+          "application/json": {
+            is_on_duty?: boolean;
+            /** @enum {string} */
+            status?: "on_duty" | "off_duty";
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Set on-duty/off-duty and service zones. */
   dls_cap_availability_set: {
     parameters: {
       header: {
@@ -8658,10 +12453,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Captain earnings summary.
-   * @description Captain earnings summary.
-   */
+  /** Captain earnings summary. */
   dls_cap_earnings_get: {
     responses: {
       /** @description Captain earnings summary. */
@@ -8678,10 +12470,37 @@ export interface operations {
       };
     };
   };
-  /**
-   * Periodic captain location heartbeat.
-   * @description Periodic captain location heartbeat.
-   */
+  /** Get captain COD (Cash on Delivery) balance. */
+  dls_captain_cod_balance: {
+    responses: {
+      /** @description Get captain COD (Cash on Delivery) balance. */
+      200: {
+        content: {
+          "application/json": {
+            /**
+             * Format: float
+             * @description Current COD balance
+             */
+            cod_balance?: number;
+            /**
+             * Format: float
+             * @description Pending collections
+             */
+            pending_collections?: number;
+            /** @description Currency code */
+            currency?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Periodic captain location heartbeat. */
   dls_cap_location_update: {
     parameters: {
       header: {
@@ -8708,10 +12527,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List assigned/available orders for captain (cursor/limit).
-   * @description List assigned/available orders for captain (cursor/limit).
-   */
+  /** List assigned/available orders for captain (cursor/limit). */
   dls_cap_orders_list: {
     parameters: {
       query?: {
@@ -8734,10 +12550,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get order details and current state.
-   * @description Get order details and current state.
-   */
+  /** Get order details and current state. */
   dls_cap_orders_get: {
     parameters: {
       path: {
@@ -8759,10 +12572,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Accept an available order.
-   * @description Accept an available order.
-   */
+  /** Accept an available order. */
   dls_cap_orders_accept: {
     parameters: {
       header: {
@@ -8792,10 +12602,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Mark arrived at customer location.
-   * @description Mark arrived at customer location.
-   */
+  /** Mark arrived at customer location. */
   dls_cap_orders_arrived_customer: {
     parameters: {
       header: {
@@ -8825,10 +12632,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Mark arrived at store.
-   * @description Mark arrived at store.
-   */
+  /** Mark arrived at store. */
   dls_cap_orders_arrived_store: {
     parameters: {
       header: {
@@ -8858,10 +12662,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Chat history with masking and pagination.
-   * @description Chat history with masking and pagination.
-   */
+  /** Chat history with masking and pagination. */
   dls_cap_chat_list: {
     parameters: {
       query?: {
@@ -8887,10 +12688,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Send chat message with phone/links masking.
-   * @description Send chat message with phone/links masking.
-   */
+  /** Send chat message with phone/links masking. */
   dls_cap_chat_send: {
     parameters: {
       header: {
@@ -8920,10 +12718,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Mark chat messages as read.
-   * @description Mark chat messages as read.
-   */
+  /** Mark chat messages as read. */
   dls_cap_chat_read_ack: {
     parameters: {
       header: {
@@ -8951,10 +12746,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Close order with PoD code when required.
-   * @description Close order with PoD code when required.
-   */
+  /** Close order with PoD code when required. */
   dls_cap_orders_delivered: {
     parameters: {
       header: {
@@ -8984,10 +12776,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Confirm items picked up.
-   * @description Confirm items picked up.
-   */
+  /** Confirm items picked up. */
   dls_cap_orders_picked_up: {
     parameters: {
       header: {
@@ -9017,10 +12806,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reject an offered order.
-   * @description Reject an offered order.
-   */
+  /** Reject an offered order. */
   dls_cap_orders_reject: {
     parameters: {
       header: {
@@ -9050,10 +12836,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * View order event timeline.
-   * @description View order event timeline.
-   */
+  /** View order event timeline. */
   dls_cap_orders_timeline_get: {
     parameters: {
       path: {
@@ -9075,10 +12858,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound provider messages webhook.
-   * @description Inbound provider messages webhook.
-   */
+  /** Inbound provider messages webhook. */
   dls_inbound_messages_webhook: {
     requestBody: {
       content: {
@@ -9099,9 +12879,567 @@ export interface operations {
     };
   };
   /**
-   * List user orders with pagination.
-   * @description List user orders with pagination.
+   * Load DSH home feed
+   * @description Load DSH home feed (categories + featured stores) for current zone/city.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/home, web-app:dls/home
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
+  dsh_home_load: {
+    parameters: {
+      query?: {
+        zone_id?: string;
+        city_code?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Home feed loaded */
+      200: {
+        content: {
+          "application/json": {
+            categories?: Record<string, never>[];
+            featured_stores?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List DSH banners & campaigns
+   * @description Fetch marketing banners and campaigns for DSH home by zone.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/home, web-app:dls/home
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+   */
+  dsh_home_banners_list: {
+    parameters: {
+      query?: {
+        zone_id?: string;
+        city_code?: string;
+      };
+    };
+    responses: {
+      /** @description Banners listed */
+      200: {
+        content: {
+          "application/json": {
+            banners?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Change active DSH zone
+   * @description Switch active delivery zone/city and refresh home feed.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/zone-picker, web-app:header/zone-picker
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+   */
+  dsh_zone_change: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          zone_id: string;
+          city_code?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Zone changed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List stores by category
+   * @description List stores for a given category with filters (rating, ETA, distance).
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/stores-list, web-app:dls/stores-list
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+   */
+  dsh_stores_list: {
+    parameters: {
+      query?: {
+        categoryId?: string;
+        zoneId?: string;
+        rating_min?: number;
+        limit?: number;
+        offset?: number;
+      };
+    };
+    responses: {
+      /** @description Stores listed */
+      200: {
+        content: {
+          "application/json": {
+            data?: components["schemas"]["Store"][];
+            pagination?: Record<string, never>;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List store items/menu
+   * @description List items/menu for a store with variants/options.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+   * Guard Tags: G-TRACE=1.0
+   */
+  dsh_store_items_list: {
+    parameters: {
+      query?: {
+        category?: string;
+        limit?: number;
+        offset?: number;
+      };
+      path: {
+        store_id: string;
+      };
+    };
+    responses: {
+      /** @description Store items listed */
+      200: {
+        content: {
+          "application/json": {
+            data?: Record<string, never>[];
+            pagination?: Record<string, never>;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Search items/stores
+   * @description Search within DSH (stores/items) using text and filters.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:dls/search, web-app:dls/search
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+   */
+  dsh_search_items: {
+    parameters: {
+      query: {
+        q: string;
+        scope?: "stores" | "items" | "all";
+        zone_id?: string;
+        limit?: number;
+        offset?: number;
+      };
+    };
+    responses: {
+      /** @description Search results */
+      200: {
+        content: {
+          "application/json": {
+            stores?: Record<string, never>[];
+            items?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Init or load cart
+   * @description Create or load active cart for user, zone and store(s).
+   *
+   * Service Scope: DSH
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  dsh_cart_init: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          zone_id?: string;
+          store_id?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Cart initialized */
+      201: {
+        content: {
+          "application/json": {
+            cart_id?: string;
+            items?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Add item to cart
+   * @description Add item with options to active cart and recalc line totals.
+   *
+   * Service Scope: DSH
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:dls/store-menu, web-app:dls/store-menu
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  dsh_cart_item_add: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        cart_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          item_id: string;
+          quantity: number;
+          options?: Record<string, never>[];
+        };
+      };
+    };
+    responses: {
+      /** @description Item added to cart */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Update/remove cart item
+   * @description Update quantity/options or remove an item from cart.
+   *
+   * Service Scope: DSH
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  dsh_cart_item_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        cart_id: string;
+        item_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          quantity?: number;
+          options?: Record<string, never>[];
+        };
+      };
+    };
+    responses: {
+      /** @description Cart item updated */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Price cart snapshot
+   * @description Calculate cart totals (subtotal, delivery fees) with timeout guard.
+   *
+   * Service Scope: DSH
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
+   */
+  dsh_cart_price: {
+    parameters: {
+      path: {
+        cart_id: string;
+      };
+    };
+    responses: {
+      /** @description Cart pricing calculated */
+      200: {
+        content: {
+          "application/json": {
+            subtotal?: number;
+            delivery_fee?: number;
+            total?: number;
+            currency?: string;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Apply coupon to cart
+   * @description Validate and apply coupon/discount to cart if enabled.
+   *
+   * Service Scope: DSH+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:dls/cart, web-app:dls/cart
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+   */
+  dsh_cart_coupon_apply: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        cart_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          coupon_code: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Coupon applied */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Select payment method
+   * @description Select payment method for DSH order (COD, wallet, later).
+   *
+   * Service Scope: DSH+WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:dls/checkout, web-app:dls/checkout
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
+   */
+  dsh_checkout_payment_method_select: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          payment_method: "cod" | "wallet" | "card";
+          cart_id?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Payment method selected */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Open order chat
+   * @description Open user-captain chat room for specific DSH order.
+   *
+   * Service Scope: DSH
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:dls/order-chat, app-captain:dls/order-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  dsh_order_chat_open: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Chat room opened */
+      200: {
+        content: {
+          "application/json": {
+            chat_id?: string;
+            participants?: Record<string, never>[];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Open dispute/support case
+   * @description Open dispute or support ticket for specific DSH order.
+   *
+   * Service Scope: DSH+ARB+MRF
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-user:dls/order-details, dash-crm:dls/case-create
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  dsh_order_dispute_open: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          reason: string;
+          description?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Dispute opened */
+      201: {
+        content: {
+          "application/json": {
+            dispute_id?: string;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List user orders with pagination. */
   dls_orders_list: {
     parameters: {
       query?: {
@@ -9110,7 +13448,16 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List user orders with pagination. */
+      /**
+       * @description List user active DSH orders (pending, accepted, ontheway).
+       * Use status=active for active orders, status=history for completed/cancelled.
+       *
+       * Service Scope: DSH
+       * Finance Impact: low
+       * Privacy Impact: medium
+       * Surface: app-user:dls/orders-active, web-app:dls/orders-active
+       * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["OrderList"];
@@ -9124,10 +13471,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create order according to channel and payment.
-   * @description Create order according to channel and payment.
-   */
+  /** Create order according to channel and payment. */
   dls_orders_create: {
     parameters: {
       header: {
@@ -9140,7 +13484,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Create order according to channel and payment. */
+      /**
+       * @description Create DSH order from cart with Idempotency-Key and reserve amount or COD exposure.
+       *
+       * Service Scope: DSH+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: app-user:dls/checkout, web-app:dls/checkout
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+       */
       201: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -9154,10 +13506,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get order details including state history.
-   * @description Get order details including state history.
-   */
+  /** Get order details including state history. */
   dls_orders_get: {
     parameters: {
       path: {
@@ -9165,7 +13514,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get order details including state history. */
+      /**
+       * @description Get full details for a single DSH order (items, store, captain, status).
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-user:dls/order-details, web-app:dls/order-details
+       * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -9179,10 +13536,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Confirm Dark-Store slot or update order minor fields.
-   * @description Confirm Dark-Store slot or update order minor fields.
-   */
+  /** Confirm Dark-Store slot or update order minor fields. */
   dls_orders_update: {
     parameters: {
       header: {
@@ -9212,10 +13566,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Cancel order within free window if allowed.
-   * @description Cancel order within free window if allowed.
-   */
+  /** Cancel order within free window if allowed. */
   dls_orders_cancel: {
     parameters: {
       header: {
@@ -9246,8 +13597,8 @@ export interface operations {
     };
   };
   /**
-   * List chat messages with cursor pagination.
-   * @description List chat messages with cursor pagination.
+   * List chat messages with cursor pagination..
+   * @description ? PLANNED: Customer-facing chat messages feature scheduled for future implementation.
    */
   dls_chat_list: {
     parameters: {
@@ -9275,8 +13626,8 @@ export interface operations {
     };
   };
   /**
-   * Send chat message with masking and field encryption.
-   * @description Send chat message with masking and field encryption.
+   * Send chat message with masking and field encryption..
+   * @description ? PLANNED: Customer-facing chat send feature scheduled for future implementation.
    */
   dls_chat_send: {
     parameters: {
@@ -9308,8 +13659,8 @@ export interface operations {
     };
   };
   /**
-   * Acknowledge chat messages as read.
-   * @description Acknowledge chat messages as read.
+   * Acknowledge chat messages as read..
+   * @description ? PLANNED: Customer-facing chat read acknowledgment feature scheduled for future implementation.
    */
   dls_chat_read_ack: {
     parameters: {
@@ -9338,10 +13689,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get ETA independent of tracking UI.
-   * @description Get ETA independent of tracking UI.
-   */
+  /** Get ETA independent of tracking UI.. */
   dls_orders_eta_get: {
     parameters: {
       path: {
@@ -9364,8 +13712,8 @@ export interface operations {
     };
   };
   /**
-   * Submit feedback for order/store/captain.
-   * @description Submit feedback for order/store/captain.
+   * Submit feedback for order/store/captain..
+   * @description ? PLANNED: Order feedback feature scheduled for future implementation.
    */
   dls_feedback_create: {
     parameters: {
@@ -9397,8 +13745,8 @@ export interface operations {
     };
   };
   /**
-   * List order notes with pagination.
-   * @description List order notes with pagination.
+   * List order notes with pagination..
+   * @description ? PLANNED: Customer-facing order notes list feature scheduled for future implementation.
    */
   dls_order_notes_list: {
     parameters: {
@@ -9426,8 +13774,8 @@ export interface operations {
     };
   };
   /**
-   * Add short encrypted note to order timeline.
-   * @description Add short encrypted note to order timeline.
+   * Add short encrypted note to order timeline..
+   * @description ? PLANNED: Customer-facing order notes create feature scheduled for future implementation.
    */
   dls_order_notes_create: {
     parameters: {
@@ -9459,8 +13807,8 @@ export interface operations {
     };
   };
   /**
-   * Close pickup using 6-digit code.
-   * @description Close pickup using 6-digit code.
+   * Close pickup using 6-digit code..
+   * @description ? PLANNED: Pickup close feature scheduled for future implementation.
    */
   dls_pickup_close: {
     parameters: {
@@ -9492,8 +13840,8 @@ export interface operations {
     };
   };
   /**
-   * Verify proof of delivery for platform channel.
-   * @description Verify proof of delivery for platform channel.
+   * Verify proof of delivery for platform channel..
+   * @description ? PLANNED: Proof of delivery verification feature scheduled for future implementation.
    */
   dls_pod_verify: {
     parameters: {
@@ -9525,8 +13873,8 @@ export interface operations {
     };
   };
   /**
-   * Get final receipt for the order.
-   * @description Get final receipt for the order.
+   * Get final receipt for the order..
+   * @description ? PLANNED: Order receipt feature scheduled for future implementation.
    */
   dls_receipt_get: {
     parameters: {
@@ -9549,10 +13897,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reorder quickly from a previous order.
-   * @description Reorder quickly from a previous order.
-   */
+  /** Reorder quickly from a previous order.. */
   dls_orders_reorder: {
     parameters: {
       header: {
@@ -9568,7 +13913,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Reorder quickly from a previous order. */
+      /**
+       * @description Create new cart from previous order lines with new pricing check.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-user:dls/orders-history, web-app:dls/orders-history
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Order"];
@@ -9582,10 +13935,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get order timeline with timestamps and notes.
-   * @description Get order timeline with timestamps and notes.
-   */
+  /** Get order timeline with timestamps and notes.. */
   dls_orders_timeline_get: {
     parameters: {
       path: {
@@ -9608,8 +13958,8 @@ export interface operations {
     };
   };
   /**
-   * Get delivery tracking info.
-   * @description Get delivery tracking info.
+   * Get delivery tracking info..
+   * @description ? PLANNED: Order tracking feature scheduled for future implementation.
    */
   dls_tracking_get: {
     parameters: {
@@ -9632,10 +13982,285 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound status webhook from external partner middleware.
-   * @description Inbound status webhook from external partner middleware.
-   */
+  /** Get current partner store profile. */
+  dls_partner_store_get: {
+    responses: {
+      /**
+       * @description Load DSH store profile for current partner account.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/store-profile, web-partner:dls/store-profile
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Store"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Update current partner store profile. */
+  dls_partner_store_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StoreUpdate"];
+      };
+    };
+    responses: {
+      /**
+       * @description Update contact info, hours, delivery options and status.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-partner:dls/store-profile-edit, web-partner:dls/store-profile-edit
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Store"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Toggle store open/closed status. */
+  dls_partner_store_toggle_open: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          is_open?: boolean;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Switch DSH store availability for receiving orders.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: low
+       * Surface: app-partner:dls/store-dashboard, web-partner:dls/store-dashboard
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Store"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List menu items for current partner store. */
+  dls_partner_menu_items_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /**
+       * @description List all menu items for partner DSH store.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: low
+       * Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       * List all menu items for partner DSH store.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: low
+       * Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ItemList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Create new menu item. */
+  dls_partner_menu_items_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ItemUpsert"];
+      };
+    };
+    responses: {
+      /**
+       * @description Create or update item name, price, availability and options.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Item"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Update menu item. */
+  dls_partner_menu_items_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ItemUpsert"];
+      };
+    };
+    responses: {
+      /**
+       * @description Create or update item name, price, availability and options.
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Item"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Toggle menu item availability. */
+  dls_partner_menu_items_toggle_availability: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        itemId: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          is_available?: boolean;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Quick toggle availability for specific item.
+       *
+       * Service Scope: DSH
+       * Finance Impact: low
+       * Privacy Impact: low
+       * Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+       * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Item"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get partner finance summary. */
+  dls_partner_finance_summary: {
+    responses: {
+      /**
+       * @description View store earnings, settlements and COD exposure for DSH.
+       *
+       * Service Scope: DSH+FIN+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/finance-summary, web-partner:dls/finance-summary
+       * Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": {
+            /** Format: float */
+            total_earnings?: number;
+            /** Format: float */
+            pending_settlements?: number;
+            /** Format: float */
+            completed_settlements?: number;
+            currency?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Inbound status webhook from external partner middleware.. */
   dls_partner_inbound_status_webhook: {
     requestBody: {
       content: {
@@ -9655,10 +14280,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List partner orders with cursor/limit and filters.
-   * @description List partner orders with cursor/limit and filters.
-   */
+  /** List partner orders with cursor/limit and filters.. */
   dls_partner_orders_list: {
     parameters: {
       query?: {
@@ -9681,10 +14303,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get order details including items and timeline pointer.
-   * @description Get order details including items and timeline pointer.
-   */
+  /** Get order details including items and timeline pointer.. */
   dls_partner_orders_get: {
     parameters: {
       path: {
@@ -9706,10 +14325,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Accept order for fulfillment (partner or pickup modes).
-   * @description Accept order for fulfillment (partner or pickup modes).
-   */
+  /** Accept order for fulfillment (partner or pickup modes).. */
   dls_partner_orders_accept: {
     parameters: {
       header: {
@@ -9739,10 +14355,45 @@ export interface operations {
       };
     };
   };
-  /**
-   * List chat messages with pagination.
-   * @description List chat messages with pagination.
-   */
+  /** Mark order as preparing. */
+  dls_partner_orders_preparing: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /**
+       * @description Mark order as preparing or being packed.
+       *
+       * Service Scope: DSH
+       * Finance Impact: low
+       * Privacy Impact: medium
+       * Surface: app-partner:dls/order-details, web-partner:dls/order-details
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Order"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List chat messages with pagination.. */
   dls_partner_chat_list: {
     parameters: {
       query?: {
@@ -9768,10 +14419,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Send chat message with masking and AES-GCM field encryption.
-   * @description Send chat message with masking and AES-GCM field encryption.
-   */
+  /** Send chat message with masking and AES-GCM field encryption.. */
   dls_partner_chat_send: {
     parameters: {
       header: {
@@ -9801,10 +14449,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Acknowledge chat read status.
-   * @description Acknowledge chat read status.
-   */
+  /** Acknowledge chat read status.. */
   dls_partner_chat_read_ack: {
     parameters: {
       header: {
@@ -9832,10 +14477,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Confirm handoff to platform captain with PoD token scan if applicable.
-   * @description Confirm handoff to platform captain with PoD token scan if applicable.
-   */
+  /** Confirm handoff to platform captain with PoD token scan if applicable.. */
   dls_partner_orders_handoff: {
     parameters: {
       header: {
@@ -9865,10 +14507,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List order notes with pagination.
-   * @description List order notes with pagination.
-   */
+  /** List order notes with pagination.. */
   dls_partner_order_notes_list: {
     parameters: {
       query?: {
@@ -9894,10 +14533,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create encrypted short note visible to staff and user as policy allows.
-   * @description Create encrypted short note visible to staff and user as policy allows.
-   */
+  /** Create encrypted short note visible to staff and user as policy allows. */
   dls_partner_order_notes_create: {
     parameters: {
       header: {
@@ -9927,10 +14563,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Close pickup by verifying 6-digit code from customer.
-   * @description Close pickup by verifying 6-digit code from customer.
-   */
+  /** Close pickup by verifying 6-digit code from customer.. */
   dls_partner_pickup_close: {
     parameters: {
       header: {
@@ -9960,10 +14593,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Mark order as ready for pickup/hand-off.
-   * @description Mark order as ready for pickup/hand-off.
-   */
+  /** Mark order as ready for pickup/hand-off.. */
   dls_partner_orders_ready: {
     parameters: {
       header: {
@@ -9994,8 +14624,8 @@ export interface operations {
     };
   };
   /**
-   * Issue final receipt payload after fulfillment review.
-   * @description Issue final receipt payload after fulfillment review.
+   * Issue final receipt payload after fulfillment review..
+   * @description ? PLANNED: Feature scheduled for future implementation.
    */
   dls_partner_receipt_issue: {
     parameters: {
@@ -10026,10 +14656,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reject order with a standard reason catalog.
-   * @description Reject order with a standard reason catalog.
-   */
+  /** Reject order with a standard reason catalog.. */
   dls_partner_orders_reject: {
     parameters: {
       header: {
@@ -10059,10 +14686,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * View order timeline for auditing.
-   * @description View order timeline for auditing.
-   */
+  /** View order timeline for auditing.. */
   dls_partner_orders_timeline_get: {
     parameters: {
       path: {
@@ -10084,9 +14708,201 @@ export interface operations {
       };
     };
   };
+  /** Create store prospect for field agent. */
+  dls_field_store_prospect_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          name: string;
+          location: {
+            /** Format: float */
+            latitude?: number;
+            /** Format: float */
+            longitude?: number;
+          };
+          contact_info?: Record<string, never>;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Create new potential DSH store with basic info and geo.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-field:dls/store-prospect-form
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
+      201: {
+        content: {
+          "application/json": {
+            id?: string;
+            /** @enum {string} */
+            status?: "prospect" | "pending_review" | "active";
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Log field visit to store. */
+  dls_field_store_visit_log: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        storeId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          visit_type?: "inspection" | "follow_up" | "activation";
+          notes?: string;
+          photos?: string[];
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Log a visit to prospect or active store with notes and photos.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-field:dls/store-visit
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
+      201: {
+        content: {
+          "application/json": {
+            visit_id?: string;
+            /** Format: date-time */
+            timestamp?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Pin/update store geo location. */
+  dls_field_store_geo_pin: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        storeId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: float */
+          latitude: number;
+          /** Format: float */
+          longitude: number;
+          /** Format: float */
+          accuracy?: number;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Pin or adjust store geo-location for delivery accuracy.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: high
+       * Surface: app-field:dls/store-geo
+       * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": {
+            location?: {
+              /** Format: float */
+              latitude?: number;
+              /** Format: float */
+              longitude?: number;
+            };
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Request store activation. */
+  dls_field_store_activation_request: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        storeId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          reason?: string;
+          supporting_docs?: string[];
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Submit store for activation in DSH after verification.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: app-field:dls/store-activation
+       * Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+       */
+      201: {
+        content: {
+          "application/json": {
+            request_id?: string;
+            /** @enum {string} */
+            status?: "pending" | "approved" | "rejected";
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
   /**
-   * Start partner intake case and create a provisional partner record.
-   * @description Start partner intake case and create a provisional partner record.
+   * Start partner intake case and create a provisional partner record..
+   * @description ? PLANNED: Partner intake feature scheduled for future implementation.
    */
   dls_partner_intake_start: {
     parameters: {
@@ -10114,9 +14930,354 @@ export interface operations {
       };
     };
   };
+  /** Force reassign order to different captain. */
+  dls_admin_order_force_reassign: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        orderId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          captain_id: string;
+          reason?: string;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Force reassign DSH order to different captain (manual intervention).
+       *
+       * Service Scope: DSH
+       * Finance Impact: medium
+       * Privacy Impact: medium
+       * Surface: dash-ops:dls/order-details
+       * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+       */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Order"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List pricing profiles. */
+  dls_admin_pricing_profiles_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /**
+       * @description View DSH pricing profiles by zone and category.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: dash-admin:dls/pricing-profiles
+       * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+       */
+      200: {
+        content: {
+          "application/json": {
+            profiles?: Record<string, never>[];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Update pricing profile. */
+  dls_admin_pricing_profiles_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        profileId: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /**
+       * @description Update base and zone pricing parameters for DSH subject to guards.
+       *
+       * Service Scope: DSH
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: dash-admin:dls/pricing-profiles-edit
+       * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+       */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** List settlement batches. */
+  dls_fin_settlements_batches_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /**
+       * @description View vendor and captain settlement batches generated from DSH ledger.
+       *
+       * Service Scope: DSH+FIN+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: dash-fin:dls/settlements
+       * Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": {
+            batches?: Record<string, never>[];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Run settlement batch. */
+  dls_fin_settlements_batches_run: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          partner_ids?: string[];
+          /** Format: date */
+          date_from?: string;
+          /** Format: date */
+          date_to?: string;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description Trigger settlement batch run for DSH vendors or captains above thresholds.
+       *
+       * Service Scope: DSH+FIN+WLT
+       * Finance Impact: high
+       * Privacy Impact: medium
+       * Surface: dash-fin:dls/settlements
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-TRACE=1.0
+       */
+      201: {
+        content: {
+          "application/json": {
+            batch_id?: string;
+            status?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get CRM case details. */
+  dls_crm_cases_get: {
+    parameters: {
+      path: {
+        caseId: string;
+      };
+    };
+    responses: {
+      /**
+       * @description CRM agent views support case linked to DSH order.
+       *
+       * Service Scope: DSH+SND+ARB
+       * Finance Impact: medium
+       * Privacy Impact: high
+       * Surface: dash-crm:dls/case-details
+       * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": {
+            case_id?: string;
+            status?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Issue financial adjustment. */
+  dls_fin_adjustments_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: float */
+          amount: number;
+          reason: string;
+          partner_id?: string;
+          order_id?: string;
+        };
+      };
+    };
+    responses: {
+      /**
+       * @description CRM or Fin issues financial adjustment or refund for DSH order via WLT or ARB.
+       *
+       * Service Scope: DSH+FIN+WLT+ARB
+       * Finance Impact: high
+       * Privacy Impact: high
+       * Surface: dash-fin:dls/adjustments
+       * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0
+       */
+      201: {
+        content: {
+          "application/json": {
+            adjustment_id?: string;
+            status?: string;
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get fleet captains map view. */
+  dls_fleet_captains_map: {
+    parameters: {
+      query?: {
+        zone_id?: string;
+      };
+    };
+    responses: {
+      /**
+       * @description View live captains locations and order heatmap per zone for DSH.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: dash-fleet:dls/map
+       * Guard Tags: G-PRIVACY-EXPORT, G-BAR-A11Y, G-TRACE=1.0
+       */
+      200: {
+        content: {
+          "application/json": {
+            captains?: {
+                captain_id?: string;
+                location?: {
+                  /** Format: float */
+                  latitude?: number;
+                  /** Format: float */
+                  longitude?: number;
+                };
+              }[];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Get DSH KPIs. */
+  dls_bi_kpis_get: {
+    parameters: {
+      query?: {
+        date_from?: string;
+        date_to?: string;
+      };
+    };
+    responses: {
+      /**
+       * @description BI dashboard KPIs: orders per day, cancellation rate, average ETA, and so on.
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: medium
+       * Surface: dash-bi:dls/kpis
+       * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
+       */
+      200: {
+        content: {
+          "application/json": {
+            kpis?: {
+              total_orders?: number;
+              active_orders?: number;
+              completed_orders?: number;
+              /** Format: float */
+              revenue?: number;
+            };
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
   /**
-   * Adjust stock/count for specific SKUs (optional profile).
-   * @description Adjust stock/count for specific SKUs (optional profile).
+   * Adjust stock/count for specific SKUs (optional profile)..
+   * @description ? PLANNED: Partner inventory adjustment feature scheduled for future implementation.
    */
   dls_partner_inventory_adjust: {
     parameters: {
@@ -10145,8 +15306,8 @@ export interface operations {
     };
   };
   /**
-   * Get active delivery modes/platform-partner-pickup policy toggles.
-   * @description Get active delivery modes/platform-partner-pickup policy toggles.
+   * Get active delivery modes/platform-partner-pickup policy toggles..
+   * @description ? PLANNED: Partner policies management feature scheduled for future implementation.
    */
   dls_partner_policies_me_get: {
     responses: {
@@ -10165,8 +15326,8 @@ export interface operations {
     };
   };
   /**
-   * Update partner policy toggles subject to admin approval gates.
-   * @description Update partner policy toggles subject to admin approval gates.
+   * Update partner policy toggles subject to admin approval gates..
+   * @description ? PLANNED: Partner policies update feature scheduled for future implementation.
    */
   dls_partner_policies_update: {
     parameters: {
@@ -10196,7 +15357,7 @@ export interface operations {
   };
   /**
    * List partner-defined pickup/delivery time slots for dark-store mode.
-   * @description List partner-defined pickup/delivery time slots for dark-store mode.
+   * @description ? PLANNED: Partner slots management feature scheduled for future implementation.
    */
   dls_partner_slots_list: {
     parameters: {
@@ -10221,8 +15382,8 @@ export interface operations {
     };
   };
   /**
-   * Create or update a time slot definition.
-   * @description Create or update a time slot definition.
+   * Create or update a time slot definition..
+   * @description ? PLANNED: Partner slots upsert feature scheduled for future implementation.
    */
   dls_partner_slots_upsert: {
     parameters: {
@@ -10251,8 +15412,8 @@ export interface operations {
     };
   };
   /**
-   * Delete an existing time slot definition.
-   * @description Delete an existing time slot definition.
+   * Delete an existing time slot definition..
+   * @description ? PLANNED: Partner slot deletion feature scheduled for future implementation.
    */
   dls_partner_slots_delete: {
     parameters: {
@@ -10277,8 +15438,8 @@ export interface operations {
     };
   };
   /**
-   * Get coverage zones of the store.
-   * @description Get coverage zones of the store.
+   * Get coverage zones of the store..
+   * @description ? PLANNED: Partner zones management feature scheduled for future implementation.
    */
   dls_partner_zones_me_get: {
     responses: {
@@ -10297,8 +15458,8 @@ export interface operations {
     };
   };
   /**
-   * Update coverage zones subject to review/approval if flagged.
-   * @description Update coverage zones subject to review/approval if flagged.
+   * Update coverage zones subject to review/approval if flagged..
+   * @description ? PLANNED: Partner zones update feature scheduled for future implementation.
    */
   dls_partner_zones_update: {
     parameters: {
@@ -10327,8 +15488,8 @@ export interface operations {
     };
   };
   /**
-   * List pending partner intakes with pagination.
-   * @description List pending partner intakes with pagination.
+   * List pending partner intakes with pagination..
+   * @description ? PLANNED: Pending partners list feature scheduled for future implementation.
    */
   dls_partner_pending_list: {
     parameters: {
@@ -10353,8 +15514,8 @@ export interface operations {
     };
   };
   /**
-   * Get partner details.
-   * @description Get partner details.
+   * Get partner details..
+   * @description ? PLANNED: Partner details feature scheduled for future implementation.
    */
   dls_partner_get: {
     parameters: {
@@ -10378,8 +15539,8 @@ export interface operations {
     };
   };
   /**
-   * Approve partner; requires step-up; writes immutable audit.
-   * @description Approve partner; requires step-up; writes immutable audit.
+   * Approve partner; requires step-up; writes immutable audit..
+   * @description ? PLANNED: Partner approval feature scheduled for future implementation.
    */
   dls_partner_approve: {
     parameters: {
@@ -10411,8 +15572,8 @@ export interface operations {
     };
   };
   /**
-   * Set payout bank details with step-up verification.
-   * @description Set payout bank details with step-up verification.
+   * Set payout bank details with step-up verification..
+   * @description ? PLANNED: Partner bank details feature scheduled for future implementation.
    */
   dls_partner_bank_set: {
     parameters: {
@@ -10444,8 +15605,8 @@ export interface operations {
     };
   };
   /**
-   * Upload KYC/permit documents with AV scan and immutable audit trail.
-   * @description Upload KYC/permit documents with AV scan and immutable audit trail.
+   * Upload KYC/permit documents with AV scan and immutable audit trail..
+   * @description ? PLANNED: Partner document upload feature scheduled for future implementation.
    */
   dls_partner_doc_upload: {
     parameters: {
@@ -10477,8 +15638,8 @@ export interface operations {
     };
   };
   /**
-   * Submit legal name, CRN, tax id, owner info. Sensitive fields masked
-   * @description Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.
+   * Submit legal name, CRN, tax id, owner info. Sensitive fields masked on export.
+   * @description ? PLANNED: Partner identity submission feature scheduled for future implementation.
    */
   dls_partner_identity_submit: {
     parameters: {
@@ -10510,8 +15671,8 @@ export interface operations {
     };
   };
   /**
-   * Dispatch SMS/WhatsApp notification to partner.
-   * @description Dispatch SMS/WhatsApp notification to partner.
+   * Dispatch SMS/WhatsApp notification to partner..
+   * @description ? PLANNED: Partner notifications dispatch feature scheduled for future implementation.
    */
   dls_partner_notifications_dispatch: {
     parameters: {
@@ -10541,8 +15702,8 @@ export interface operations {
     };
   };
   /**
-   * Get partner policies for platform/partner/pickup modes.
-   * @description Get partner policies for platform/partner/pickup modes.
+   * Get partner policies for platform/partner/pickup modes..
+   * @description ? PLANNED: Partner policies retrieval feature scheduled for future implementation.
    */
   dls_partner_policies_get: {
     parameters: {
@@ -10566,8 +15727,8 @@ export interface operations {
     };
   };
   /**
-   * Reject with reason; ticket remains for follow up.
-   * @description Reject with reason; ticket remains for follow up.
+   * Reject with reason; ticket remains for follow up..
+   * @description ? PLANNED: Partner rejection feature scheduled for future implementation.
    */
   dls_partner_reject: {
     parameters: {
@@ -10598,10 +15759,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create a store under the partner.
-   * @description Create a store under the partner.
-   */
+  /** Create a store under the partner.. */
   dls_store_create: {
     parameters: {
       header: {
@@ -10632,8 +15790,8 @@ export interface operations {
     };
   };
   /**
-   * Submit partner onboarding package for Ops review.
-   * @description Submit partner onboarding package for Ops review.
+   * Submit partner onboarding package for Ops review..
+   * @description ? PLANNED: Partner review submission feature scheduled for future implementation.
    */
   dls_partner_submit_review: {
     parameters: {
@@ -10665,8 +15823,8 @@ export interface operations {
     };
   };
   /**
-   * Invite partner manager to Partner App.
-   * @description Invite partner manager to Partner App.
+   * Invite partner manager to Partner App..
+   * @description ? PLANNED: Partner manager invitation feature scheduled for future implementation.
    */
   dls_partner_manager_invite: {
     parameters: {
@@ -10698,8 +15856,8 @@ export interface operations {
     };
   };
   /**
-   * Get partner coverage zones.
-   * @description Get partner coverage zones.
+   * Get partner coverage zones..
+   * @description ? PLANNED: Partner zones retrieval feature scheduled for future implementation.
    */
   dls_partner_zones_get: {
     parameters: {
@@ -10722,10 +15880,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create preliminary quote or slot for Dark-Store.
-   * @description Create preliminary quote or slot for Dark-Store.
-   */
+  /** Create preliminary quote or slot for Dark-Store.. */
   dls_quotes_create: {
     parameters: {
       header: {
@@ -10752,10 +15907,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List general Dark-Store delivery/pickup slots.
-   * @description List general Dark-Store delivery/pickup slots.
-   */
+  /** List general Dark-Store delivery/pickup slots.. */
   dls_slots_list: {
     parameters: {
       query?: {
@@ -10778,10 +15930,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get store details.
-   * @description Get store details.
-   */
+  /** Get store details.. */
   dls_store_get: {
     parameters: {
       path: {
@@ -10789,7 +15938,15 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Get store details. */
+      /**
+       * @description Load full store profile (name, hours, fees, rating, tags).
+       *
+       * Service Scope: DSH
+       * Finance Impact: none
+       * Privacy Impact: low
+       * Surface: app-user:dls/store-details, web-app:dls/store-details
+       * Guard Tags: G-TRACE=1.0
+       */
       200: {
         content: {
           "application/json": components["schemas"]["Store"];
@@ -10803,10 +15960,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update store profile, hours, contacts.
-   * @description Update store profile, hours, contacts.
-   */
+  /** Update store profile, hours, contacts.. */
   dls_store_update: {
     parameters: {
       header: {
@@ -10836,10 +15990,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Set sales commission policy; write to audit logs.
-   * @description Set sales commission policy; write to audit logs.
-   */
+  /** Set sales commission policy; write to audit logs.. */
   dls_store_commission_set: {
     parameters: {
       header: {
@@ -10869,10 +16020,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Enable platform/partner/pickup modes as agreed with the partner.
-   * @description Enable platform/partner/pickup modes as agreed with the partner.
-   */
+  /** Enable platform/partner/pickup modes as agreed with the partner.. */
   dls_store_modes_set: {
     parameters: {
       header: {
@@ -10902,10 +16050,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Define delivery coverage zones for the store.
-   * @description Define delivery coverage zones for the store.
-   */
+  /** Define delivery coverage zones for the store.. */
   dls_store_zones_set: {
     parameters: {
       header: {
@@ -10942,7 +16087,7 @@ export interface operations {
   partner_payout_request: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
@@ -10995,13 +16140,6 @@ export interface operations {
    * @description Settlement batches for store
    */
   partner_settlements_list: {
-    parameters: {
-      query: {
-        cursor?: string;
-        limit?: number;
-        store_id: string;
-      };
-    };
     responses: {
       /** @description Settlement batches for store */
       200: {
@@ -11017,10 +16155,34 @@ export interface operations {
       };
     };
   };
-  /**
-   * Load captain profile for review
-   * @description Load captain profile for review
-   */
+  /** Create settlement batch.. */
+  fin_settlement_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SettlementCreateRequest"];
+      };
+    };
+    responses: {
+      /** @description Success */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Settlement"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /** Load captain profile for review */
   fleet_captain_review_get: {
     parameters: {
       path: {
@@ -11042,10 +16204,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Approve captain after KYC and vehicle check
-   * @description Approve captain after KYC and vehicle check
-   */
+  /** Approve captain after KYC and vehicle check */
   fleet_captain_approve: {
     parameters: {
       header: {
@@ -11075,10 +16234,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Force captain offline with reason and TTL
-   * @description Force captain offline with reason and TTL
-   */
+  /** Force captain offline with reason and TTL */
   fleet_captain_force_offline: {
     parameters: {
       header: {
@@ -11108,10 +16264,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reject captain with reason
-   * @description Reject captain with reason
-   */
+  /** Reject captain with reason */
   fleet_captain_reject: {
     parameters: {
       header: {
@@ -11141,10 +16294,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Assign order to captain manually
-   * @description Assign order to captain manually
-   */
+  /** Assign order to captain manually */
   fleet_assign_order: {
     parameters: {
       header: {
@@ -11174,10 +16324,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reassign order to another captain
-   * @description Reassign order to another captain
-   */
+  /** Reassign order to another captain */
   fleet_reassign_order: {
     parameters: {
       header: {
@@ -11207,10 +16354,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List unassigned delivery orders
-   * @description List unassigned delivery orders
-   */
+  /** List unassigned delivery orders */
   fleet_unassigned_orders_list: {
     parameters: {
       query?: {
@@ -11233,10 +16377,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound location webhook with HMAC
-   * @description Inbound location webhook with HMAC
-   */
+  /** Inbound location webhook with HMAC */
   fleet_inbound_location_webhook: {
     requestBody: {
       content: {
@@ -11256,10 +16397,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List incidents with filters
-   * @description List incidents with filters
-   */
+  /** List incidents with filters */
   fleet_incidents_list: {
     parameters: {
       query?: {
@@ -11283,10 +16421,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Log operational or safety incident
-   * @description Log operational or safety incident
-   */
+  /** Log operational or safety incident */
   fleet_incident_create: {
     parameters: {
       header: {
@@ -11313,10 +16448,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Query live captain locations
-   * @description Query live captain locations
-   */
+  /** Query live captain locations */
   fleet_live_locations_list: {
     parameters: {
       query?: {
@@ -11339,10 +16471,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Assign captain(s) to shift
-   * @description Assign captain(s) to shift
-   */
+  /** Assign captain(s) to shift */
   fleet_shift_assign: {
     parameters: {
       header: {
@@ -11372,10 +16501,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List active and planned shifts
-   * @description List active and planned shifts
-   */
+  /** List active and planned shifts */
   fleet_shifts_list: {
     parameters: {
       query?: {
@@ -11399,14 +16525,11 @@ export interface operations {
     };
   };
   /**
-   * Adjust attendance record with audit.
-   * @description Adjust attendance record with audit.
+   * Adjust attendance record
+   * @description Adjust attendance record with audit
    */
   hr_attendance_adjust: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         employee_id: string;
       };
@@ -11417,7 +16540,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Adjust attendance record with audit. */
+      /** @description Attendance adjusted successfully */
       200: {
         content: {
           "application/json": components["schemas"]["AttendanceRecord"];
@@ -11432,8 +16555,8 @@ export interface operations {
     };
   };
   /**
-   * Attendance window summary.
-   * @description Attendance window summary.
+   * Get attendance range
+   * @description Attendance window summary
    */
   hr_attendance_range_get: {
     parameters: {
@@ -11443,7 +16566,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Attendance window summary. */
+      /** @description Attendance range summary */
       200: {
         content: {
           "application/json": components["schemas"]["AttendanceRange"];
@@ -11458,8 +16581,8 @@ export interface operations {
     };
   };
   /**
-   * List benefits.
-   * @description List benefits.
+   * List benefits
+   * @description List all benefits
    */
   hr_benefits_list: {
     parameters: {
@@ -11469,7 +16592,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List benefits. */
+      /** @description Benefits list */
       200: {
         content: {
           "application/json": components["schemas"]["BenefitList"];
@@ -11484,14 +16607,11 @@ export interface operations {
     };
   };
   /**
-   * Update benefit.
-   * @description Update benefit.
+   * Update benefit
+   * @description Update a benefit
    */
   hr_benefit_update: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         benefit_id: string;
       };
@@ -11502,7 +16622,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Update benefit. */
+      /** @description Benefit updated successfully */
       200: {
         content: {
           "application/json": components["schemas"]["Benefit"];
@@ -11517,8 +16637,8 @@ export interface operations {
     };
   };
   /**
-   * List contracts.
-   * @description List contracts.
+   * List contracts
+   * @description List all employment contracts
    */
   hr_contracts_list: {
     parameters: {
@@ -11528,7 +16648,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List contracts. */
+      /** @description Contracts list */
       200: {
         content: {
           "application/json": components["schemas"]["ContractList"];
@@ -11543,22 +16663,17 @@ export interface operations {
     };
   };
   /**
-   * Create new contract.
-   * @description Create new contract.
+   * Create contract
+   * @description Create a new employment contract
    */
   hr_contract_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["ContractCreateRequest"];
       };
     };
     responses: {
-      /** @description Create new contract. */
+      /** @description Contract created successfully */
       201: {
         content: {
           "application/json": components["schemas"]["Contract"];
@@ -11573,14 +16688,11 @@ export interface operations {
     };
   };
   /**
-   * Update contract.
-   * @description Update contract.
+   * Update contract
+   * @description Update an employment contract
    */
   hr_contract_update: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         contract_id: string;
       };
@@ -11591,7 +16703,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Update contract. */
+      /** @description Contract updated successfully */
       200: {
         content: {
           "application/json": components["schemas"]["Contract"];
@@ -11605,10 +16717,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List employees with pagination.
-   * @description List employees with pagination.
-   */
+  /** List employees with pagination.. */
   hr_employees_list: {
     parameters: {
       query?: {
@@ -11631,10 +16740,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create employee.
-   * @description Create employee.
-   */
+  /** Create employee.. */
   hr_employee_create: {
     parameters: {
       header: {
@@ -11661,10 +16767,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get employee profile.
-   * @description Get employee profile.
-   */
+  /** Get employee profile.. */
   hr_employee_get: {
     parameters: {
       path: {
@@ -11686,10 +16789,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update employee.
-   * @description Update employee.
-   */
+  /** Update employee.. */
   hr_employee_update: {
     parameters: {
       header: {
@@ -11719,10 +16819,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Deactivate employee (requires Step-Up).
-   * @description Deactivate employee (requires Step-Up).
-   */
+  /** Deactivate employee (requires Step-Up).. */
   hr_employee_deactivate: {
     parameters: {
       header: {
@@ -11753,12 +16850,12 @@ export interface operations {
     };
   };
   /**
-   * List holidays calendar.
-   * @description List holidays calendar.
+   * List holidays
+   * @description List holidays calendar
    */
   hr_holidays_list: {
     responses: {
-      /** @description List holidays calendar. */
+      /** @description Holidays list */
       200: {
         content: {
           "application/json": components["schemas"]["HolidayList"];
@@ -11773,22 +16870,17 @@ export interface operations {
     };
   };
   /**
-   * Create holiday.
-   * @description Create holiday.
+   * Create holiday
+   * @description Create a new holiday
    */
   hr_holiday_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["HolidayCreateRequest"];
       };
     };
     responses: {
-      /** @description Create holiday. */
+      /** @description Holiday created successfully */
       201: {
         content: {
           "application/json": components["schemas"]["Holiday"];
@@ -11803,8 +16895,8 @@ export interface operations {
     };
   };
   /**
-   * Inbound payroll processing status.
-   * @description Inbound payroll processing status.
+   * Payroll status webhook
+   * @description Inbound payroll processing status webhook
    */
   hr_payroll_status_webhook: {
     requestBody: {
@@ -11813,7 +16905,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Inbound payroll processing status. */
+      /** @description Webhook processed successfully */
       200: {
         content: never;
       };
@@ -11826,22 +16918,17 @@ export interface operations {
     };
   };
   /**
-   * Configure incentive pool and rules.
-   * @description Configure incentive pool and rules.
+   * Configure incentives
+   * @description Configure incentive pool and rules
    */
   hr_incentives_configure: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["IncentivesConfigRequest"];
       };
     };
     responses: {
-      /** @description Configure incentive pool and rules. */
+      /** @description Incentives configured successfully */
       200: {
         content: {
           "application/json": components["schemas"]["IncentivesConfig"];
@@ -11856,8 +16943,8 @@ export interface operations {
     };
   };
   /**
-   * List leave requests.
-   * @description List leave requests.
+   * List leave requests
+   * @description List all leave requests
    */
   hr_leaves_list: {
     parameters: {
@@ -11867,7 +16954,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List leave requests. */
+      /** @description Leave requests list */
       200: {
         content: {
           "application/json": components["schemas"]["LeaveList"];
@@ -11881,10 +16968,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Approve leave.
-   * @description Approve leave.
-   */
+  /** Approve leave.. */
   hr_leave_approve: {
     parameters: {
       header: {
@@ -11915,14 +16999,11 @@ export interface operations {
     };
   };
   /**
-   * Reject leave.
-   * @description Reject leave.
+   * Reject leave request
+   * @description Reject a leave request
    */
   hr_leave_reject: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         leave_id: string;
       };
@@ -11933,10 +17014,10 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Reject leave. */
+      /** @description Leave request rejected successfully */
       200: {
         content: {
-          "application/json": components["schemas"]["Leave"];
+          "application/json": components["schemas"]["LeaveRequest"];
         };
       };
       /** @description Error response */
@@ -11948,12 +17029,12 @@ export interface operations {
     };
   };
   /**
-   * Load HR KPIs summary.
-   * @description Load HR KPIs summary.
+   * Get HR metrics
+   * @description Load HR KPIs summary
    */
   hr_metrics_get: {
     responses: {
-      /** @description Load HR KPIs summary. */
+      /** @description HR metrics */
       200: {
         content: {
           "application/json": components["schemas"]["HrMetrics"];
@@ -11968,25 +17049,20 @@ export interface operations {
     };
   };
   /**
-   * Build payroll draft for a period.
-   * @description Build payroll draft for a period.
+   * Build payroll
+   * @description Build payroll draft for a period
    */
   hr_payroll_build: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["PayrollBuildRequest"];
       };
     };
     responses: {
-      /** @description Build payroll draft for a period. */
+      /** @description Payroll built successfully */
       201: {
         content: {
-          "application/json": components["schemas"]["PayrollRun"];
+          "application/json": components["schemas"]["HrPayrollRun"];
         };
       };
       /** @description Error response */
@@ -11998,8 +17074,8 @@ export interface operations {
     };
   };
   /**
-   * List payroll runs.
-   * @description List payroll runs.
+   * List payroll runs
+   * @description List all payroll runs
    */
   hr_payroll_runs_list: {
     parameters: {
@@ -12009,7 +17085,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List payroll runs. */
+      /** @description Payroll runs list */
       200: {
         content: {
           "application/json": components["schemas"]["PayrollRunList"];
@@ -12023,10 +17099,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Approve payroll run.
-   * @description Approve payroll run.
-   */
+  /** Approve payroll run.. */
   hr_payroll_approve: {
     parameters: {
       header: {
@@ -12057,14 +17130,11 @@ export interface operations {
     };
   };
   /**
-   * Export masked payroll for bank file.
-   * @description Export masked payroll for bank file.
+   * Export payroll
+   * @description Export masked payroll for bank file
    */
   hr_payroll_export: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         run_id: string;
       };
@@ -12075,7 +17145,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Export masked payroll for bank file. */
+      /** @description Payroll exported successfully */
       201: {
         content: {
           "application/json": components["schemas"]["ExportReceipt"];
@@ -12089,10 +17159,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Lock payroll run (no further edits).
-   * @description Lock payroll run (no further edits).
-   */
+  /** Lock payroll run (no further edits).. */
   hr_payroll_lock: {
     parameters: {
       header: {
@@ -12123,14 +17190,11 @@ export interface operations {
     };
   };
   /**
-   * Queue bank payouts batch with dual-sign policy.
-   * @description Queue bank payouts batch with dual-sign policy.
+   * Queue payroll payouts
+   * @description Queue bank payouts batch with dual-sign policy
    */
   hr_payroll_payouts_queue: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         run_id: string;
       };
@@ -12141,7 +17205,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Queue bank payouts batch with dual-sign policy. */
+      /** @description Payouts queued successfully */
       201: {
         content: {
           "application/json": components["schemas"]["PayoutsBatch"];
@@ -12156,8 +17220,8 @@ export interface operations {
     };
   };
   /**
-   * List shifts.
-   * @description List shifts.
+   * List shifts
+   * @description List all shifts
    */
   hr_shifts_list: {
     parameters: {
@@ -12167,7 +17231,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List shifts. */
+      /** @description Shifts list */
       200: {
         content: {
           "application/json": components["schemas"]["ShiftList"];
@@ -12182,14 +17246,11 @@ export interface operations {
     };
   };
   /**
-   * Assign shift to employee.
-   * @description Assign shift to employee.
+   * Assign shift
+   * @description Assign shift to employee
    */
   hr_shift_assign: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         shift_id: string;
       };
@@ -12200,7 +17261,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Assign shift to employee. */
+      /** @description Shift assigned successfully */
       200: {
         content: {
           "application/json": components["schemas"]["ShiftAssignment"];
@@ -12215,8 +17276,8 @@ export interface operations {
     };
   };
   /**
-   * List timesheets.
-   * @description List timesheets.
+   * List timesheets
+   * @description List all timesheets
    */
   hr_timesheets_list: {
     parameters: {
@@ -12226,7 +17287,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description List timesheets. */
+      /** @description Timesheets list */
       200: {
         content: {
           "application/json": components["schemas"]["TimesheetList"];
@@ -12241,14 +17302,11 @@ export interface operations {
     };
   };
   /**
-   * Approve timesheet.
-   * @description Approve timesheet.
+   * Approve timesheet
+   * @description Approve a timesheet
    */
   hr_timesheet_approve: {
     parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
       path: {
         timesheet_id: string;
       };
@@ -12259,7 +17317,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Approve timesheet. */
+      /** @description Timesheet approved successfully */
       200: {
         content: {
           "application/json": components["schemas"]["Timesheet"];
@@ -12848,10 +17906,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound channel webhook with HMAC
-   * @description Inbound channel webhook with HMAC
-   */
+  /** Inbound channel webhook with HMAC */
   partner_inbound_messages_webhook: {
     requestBody: {
       content: {
@@ -12871,10 +17926,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create signed URL for media upload
-   * @description Create signed URL for media upload
-   */
+  /** Create signed URL for media upload */
   partner_media_signed_url_create: {
     parameters: {
       header: {
@@ -12901,10 +17953,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Overview KPIs and alerts
-   * @description Overview KPIs and alerts
-   */
+  /** Overview KPIs and alerts */
   partner_overview_get: {
     responses: {
       /** @description Overview KPIs and alerts */
@@ -12921,10 +17970,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List partner stores with pagination
-   * @description List partner stores with pagination
-   */
+  /** List partner stores with pagination */
   partner_stores_list: {
     parameters: {
       query?: {
@@ -12947,10 +17993,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get store details
-   * @description Get store details
-   */
+  /** Get store details */
   partner_store_get: {
     parameters: {
       path: {
@@ -12972,10 +18015,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update store profile and settings
-   * @description Update store profile and settings
-   */
+  /** Update store profile and settings */
   partner_store_update: {
     parameters: {
       header: {
@@ -13005,10 +18045,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Open/close store
-   * @description Open/close store
-   */
+  /** Open/close store */
   partner_store_availability_toggle: {
     parameters: {
       header: {
@@ -13038,10 +18075,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List chat threads (masked)
-   * @description List chat threads (masked)
-   */
+  /** List chat threads (masked) */
   partner_chat_threads_list: {
     parameters: {
       query?: {
@@ -13067,10 +18101,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Send chat message (masked)
-   * @description Send chat message (masked)
-   */
+  /** Send chat message (masked) */
   partner_chat_messages_send: {
     parameters: {
       header: {
@@ -13101,10 +18132,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List coupons
-   * @description List coupons
-   */
+  /** List coupons */
   partner_coupons_list: {
     parameters: {
       query?: {
@@ -13130,10 +18158,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create coupon
-   * @description Create coupon
-   */
+  /** Create coupon */
   partner_coupons_create: {
     parameters: {
       header: {
@@ -13163,10 +18188,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Configure platform/partner/pickup modes
-   * @description Configure platform/partner/pickup modes
-   */
+  /** Configure platform/partner/pickup modes */
   partner_delivery_modes_set: {
     parameters: {
       header: {
@@ -13196,10 +18218,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Set business hours
-   * @description Set business hours
-   */
+  /** Set business hours */
   partner_store_hours_update: {
     parameters: {
       header: {
@@ -13229,10 +18248,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Bulk inventory update
-   * @description Bulk inventory update
-   */
+  /** Bulk inventory update */
   partner_inventory_bulk_update: {
     parameters: {
       header: {
@@ -13262,10 +18278,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List menus
-   * @description List menus
-   */
+  /** List menus */
   partner_menus_list: {
     parameters: {
       query?: {
@@ -13291,10 +18304,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create menu
-   * @description Create menu
-   */
+  /** Create menu */
   partner_menus_create: {
     parameters: {
       header: {
@@ -13324,10 +18334,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List items in menu
-   * @description List items in menu
-   */
+  /** List items in menu */
   partner_menu_items_list: {
     parameters: {
       query?: {
@@ -13354,10 +18361,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create or update item
-   * @description Create or update item
-   */
+  /** Create or update item */
   partner_menu_items_upsert: {
     parameters: {
       header: {
@@ -13417,10 +18421,7 @@ export interface operations {
       default: components["responses"]["Problem"];
     };
   };
-  /**
-   * Order details
-   * @description Order details
-   */
+  /** Order details */
   partner_order_get: {
     parameters: {
       path: {
@@ -13443,10 +18444,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Accept order
-   * @description Accept order
-   */
+  /** Accept order */
   partner_order_accept: {
     parameters: {
       header: {
@@ -13477,10 +18475,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Mark order as ready for pickup/delivery
-   * @description Mark order as ready for pickup/delivery
-   */
+  /** Mark order as ready for pickup/delivery */
   partner_order_ready: {
     parameters: {
       header: {
@@ -13511,10 +18506,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Reject order with reason
-   * @description Reject order with reason
-   */
+  /** Reject order with reason */
   partner_order_reject: {
     parameters: {
       header: {
@@ -13545,10 +18537,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create or update pricing profiles
-   * @description Create or update pricing profiles
-   */
+  /** Create or update pricing profiles */
   partner_pricing_profiles_upsert: {
     parameters: {
       header: {
@@ -13578,10 +18567,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List promotions
-   * @description List promotions
-   */
+  /** List promotions */
   partner_promotions_list: {
     parameters: {
       query?: {
@@ -13607,10 +18593,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create promotion
-   * @description Create promotion
-   */
+  /** Create promotion */
   partner_promotions_create: {
     parameters: {
       header: {
@@ -13640,10 +18623,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List decisions with pagination and filters.
-   * @description List decisions with pagination and filters.
-   */
+  /** List decisions with pagination and filters.. */
   ssot_decisions_list: {
     parameters: {
       query?: {
@@ -13666,10 +18646,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create a new decision record, immutable with audit trail.
-   * @description Create a new decision record, immutable with audit trail.
-   */
+  /** Create a new decision record, immutable with audit trail.. */
   ssot_decisions_create: {
     parameters: {
       header: {
@@ -13696,10 +18673,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Fetch latest guards report and metrics.
-   * @description Fetch latest guards report and metrics.
-   */
+  /** Fetch latest guards report and metrics.. */
   ssot_guards_report_get: {
     responses: {
       /** @description Fetch latest guards report and metrics. */
@@ -13716,10 +18690,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Trigger guards execution with scope selection. Step-Up required.
-   * @description Trigger guards execution with scope selection. Step-Up required.
-   */
+  /** Trigger guards execution with scope selection. Step-Up required.. */
   ssot_guards_run: {
     parameters: {
       header: {
@@ -13746,10 +18717,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound provider webhook with HMAC and anti-replay.
-   * @description Inbound provider webhook with HMAC and anti-replay.
-   */
+  /** Inbound provider webhook with HMAC and anti-replay.. */
   ssot_inbound_webhook: {
     requestBody: {
       content: {
@@ -13769,10 +18737,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Fetch global SSOT index summary with locks and guards status.
-   * @description Fetch global SSOT index summary with locks and guards status.
-   */
+  /** Fetch global SSOT index summary with locks and guards status.. */
   ssot_index_get: {
     responses: {
       /** @description Fetch global SSOT index summary with locks and guards status. */
@@ -13789,10 +18754,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update SSOT index fields (locked services/apps, guards).
-   * @description Update SSOT index fields (locked services/apps, guards).
-   */
+  /** Update SSOT index fields (locked services/apps, guards).. */
   ssot_index_put: {
     parameters: {
       header: {
@@ -13819,10 +18781,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List chat registry entries and link status.
-   * @description List chat registry entries and link status.
-   */
+  /** List chat registry entries and link status.. */
   ssot_registry_chats_list: {
     parameters: {
       query?: {
@@ -13845,10 +18804,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Apply chat registry patch (append-only).
-   * @description Apply chat registry patch (append-only).
-   */
+  /** Apply chat registry patch (append-only).. */
   ssot_registry_patch: {
     parameters: {
       header: {
@@ -13875,10 +18831,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Produce a pre/post snapshot with SHA256 of artifacts.
-   * @description Produce a pre/post snapshot with SHA256 of artifacts.
-   */
+  /** Produce a pre/post snapshot with SHA256 of artifacts.. */
   ssot_snapshots_create: {
     parameters: {
       header: {
@@ -13905,10 +18858,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Export masked dataset only
-   * @description Export masked dataset only
-   */
+  /** Export masked dataset only */
   crm_support_export_masked: {
     parameters: {
       header: {
@@ -13935,10 +18885,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Inbound provider webhook events
-   * @description Inbound provider webhook events
-   */
+  /** Inbound provider webhook events */
   crm_support_inbound_webhook: {
     requestBody: {
       content: {
@@ -13958,10 +18905,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List tickets with filters and pagination
-   * @description List tickets with filters and pagination
-   */
+  /** List tickets with filters and pagination */
   crm_support_tickets_list: {
     parameters: {
       query?: {
@@ -13984,10 +18928,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Get ticket details and timeline
-   * @description Get ticket details and timeline
-   */
+  /** Get ticket details and timeline */
   crm_support_ticket_get: {
     parameters: {
       path: {
@@ -14009,10 +18950,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Assign or reassign ticket owner
-   * @description Assign or reassign ticket owner
-   */
+  /** Assign or reassign ticket owner */
   crm_support_ticket_assign: {
     parameters: {
       header: {
@@ -14042,10 +18980,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Upload attachment with antivirus scan
-   * @description Upload attachment with antivirus scan
-   */
+  /** Upload attachment with antivirus scan */
   crm_support_ticket_attachment_upload: {
     parameters: {
       header: {
@@ -14075,10 +19010,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Redact PII from chat transcript
-   * @description Redact PII from chat transcript
-   */
+  /** Redact PII from chat transcript */
   crm_support_chat_redact: {
     parameters: {
       header: {
@@ -14108,10 +19040,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * List ticket notes with cursor
-   * @description List ticket notes with cursor
-   */
+  /** List ticket notes with cursor */
   crm_support_ticket_notes_list: {
     parameters: {
       query?: {
@@ -14137,10 +19066,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Add encrypted internal note
-   * @description Add encrypted internal note
-   */
+  /** Add encrypted internal note */
   crm_support_ticket_notes_create: {
     parameters: {
       header: {
@@ -14170,10 +19096,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Update ticket status with Step-Up
-   * @description Update ticket status with Step-Up
-   */
+  /** Update ticket status with Step-Up */
   crm_support_ticket_status_update: {
     parameters: {
       header: {
@@ -14463,13 +19386,13 @@ export interface operations {
     };
   };
   /**
-   * Update COD settlement controls.
-   * @description Updates cash-on-delivery risk controls and thresholds managed by finance.
+   * Update COD settlement controls
+   * @description Updates cash-on-delivery risk controls and thresholds managed by finance
    */
   fin_cod_controls_update: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
@@ -14493,13 +19416,13 @@ export interface operations {
     };
   };
   /**
-   * Create finance export job.
-   * @description Starts an asynchronous finance export and returns its tracking reference.
+   * Create finance export job
+   * @description Starts an asynchronous finance export and returns its tracking reference
    */
   fin_export_create: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
@@ -14523,8 +19446,8 @@ export interface operations {
     };
   };
   /**
-   * Fetch finance export details.
-   * @description Loads the status and download metadata for a finance export job.
+   * Fetch finance export details
+   * @description Loads the status and download metadata for a finance export job
    */
   fin_export_get: {
     parameters: {
@@ -14548,8 +19471,8 @@ export interface operations {
     };
   };
   /**
-   * List general ledger entries.
-   * @description Provides paginated general ledger entries filtered by cursor parameters.
+   * List general ledger entries
+   * @description Provides paginated general ledger entries filtered by cursor parameters
    */
   fin_ledger_entries_list: {
     parameters: {
@@ -14574,13 +19497,13 @@ export interface operations {
     };
   };
   /**
-   * Post manual journal entry.
-   * @description Records a balanced manual journal entry with audit and step-up controls.
+   * Post manual journal entry
+   * @description Records a balanced manual journal entry with audit and step-up controls
    */
   fin_journal_post: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
@@ -14604,8 +19527,8 @@ export interface operations {
     };
   };
   /**
-   * List payout runs.
-   * @description Returns paginated payout batches with optional cursor controls.
+   * List payout runs
+   * @description Returns paginated payout batches with optional cursor controls
    */
   fin_payouts_list: {
     parameters: {
@@ -14630,13 +19553,13 @@ export interface operations {
     };
   };
   /**
-   * Create payout run.
-   * @description Initiates a new payout batch for suppliers with dual approval controls.
+   * Create payout run
+   * @description Initiates a new payout batch for suppliers with dual approval controls
    */
   fin_payout_create: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
@@ -14660,8 +19583,8 @@ export interface operations {
     };
   };
   /**
-   * Fetch payout run details.
-   * @description Retrieves status, totals, and audit info for a payout batch.
+   * Fetch payout run details
+   * @description Retrieves status, totals, and audit info for a payout batch
    */
   fin_payout_get: {
     parameters: {
@@ -14685,13 +19608,13 @@ export interface operations {
     };
   };
   /**
-   * Trigger reconciliation run.
-   * @description Launches an on-demand reconciliation process across ledgers and payouts.
+   * Trigger reconciliation run
+   * @description Launches an on-demand reconciliation process across ledgers and payouts
    */
   fin_reconcile_run: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
@@ -14715,8 +19638,8 @@ export interface operations {
     };
   };
   /**
-   * Retrieve finance KPI report.
-   * @description Returns current finance key performance indicator metrics for dashboards.
+   * Retrieve finance KPI report
+   * @description Returns current finance key performance indicator metrics for dashboards
    */
   fin_reports_kpis: {
     responses: {
@@ -14735,8 +19658,8 @@ export interface operations {
     };
   };
   /**
-   * List settlement batches.
-   * @description Provides paginated settlement batches with filters for finance teams.
+   * List settlement batches
+   * @description Provides paginated settlement batches with filters for finance teams
    */
   fin_settlements_list: {
     parameters: {
@@ -14761,38 +19684,8 @@ export interface operations {
     };
   };
   /**
-   * Create settlement batch.
-   * @description Builds a new settlement batch awaiting finance approval.
-   */
-  fin_settlement_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SettlementCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description Success */
-      201: {
-        content: {
-          "application/json": components["schemas"]["Settlement"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Fetch settlement batch details.
-   * @description Retrieves totals, approvals, and status for a settlement batch.
+   * Fetch settlement batch details
+   * @description Retrieves totals, approvals, and status for a settlement batch
    */
   fin_settlement_get: {
     parameters: {
@@ -14816,13 +19709,13 @@ export interface operations {
     };
   };
   /**
-   * Approve settlement batch.
-   * @description Finalizes a settlement batch after dual approval and audit checks.
+   * Approve settlement batch
+   * @description Finalizes a settlement batch after dual approval and audit checks
    */
   fin_settlement_approve: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
       path: {
         id: string;
@@ -14830,7 +19723,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["ApproveRequest"];
+        "application/json": components["schemas"]["SettlementApproveRequest"];
       };
     };
     responses: {
@@ -14848,10 +19741,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Confirm payment after provider callback.
-   * @description Confirm payment after provider callback.
-   */
+  /** Confirm payment after provider callback.. */
   pay_confirm: {
     parameters: {
       header: {
@@ -14878,10 +19768,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Adjust capture amount for substitutions/returns (server-side)
-   * @description Adjust capture amount for substitutions/returns (server-side)
-   */
+  /** Adjust capture amount for substitutions/returns (server-side) */
   wallet_capture_adjust: {
     parameters: {
       header: {
@@ -14908,10 +19795,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Create payment intent for goods amount.
-   * @description Create payment intent for goods amount.
-   */
+  /** Create payment intent for goods amount.. */
   wallet_intents_create: {
     parameters: {
       header: {
@@ -14938,10 +19822,7 @@ export interface operations {
       };
     };
   };
-  /**
-   * Poll payment intent status.
-   * @description Poll payment intent status.
-   */
+  /** Poll payment intent status.. */
   wallet_intents_get: {
     parameters: {
       path: {
@@ -14964,1147 +19845,1374 @@ export interface operations {
     };
   };
   /**
-   * إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
-   * @description Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+   * List user Thwani requests
+   * @description List all instant help requests for the current user
    */
-  wlt_intents_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PaymentIntentCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description تم إنشاء نية الدفع. */
-      201: {
-        content: {
-          "application/json": components["schemas"]["PaymentIntent"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * استعلام حالة نية الدفع الحالية.
-   * @description Retrieves the latest state of an existing wallet payment intent.
-   */
-  wlt_intents_get: {
-    parameters: {
-      path: {
-        intent_id: components["parameters"]["IntentId"];
-      };
-    };
-    responses: {
-      /** @description بيانات نية الدفع الحالية. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PaymentIntent"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تأكيد نية الدفع بعد رد مزود الدفع.
-   * @description Confirms a wallet payment intent using the PSP callback payload.
-   */
-  wlt_intents_confirm: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        intent_id: components["parameters"]["IntentId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PaymentConfirmationRequest"];
-      };
-    };
-    responses: {
-      /** @description تم تأكيد نية الدفع. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PaymentIntent"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
-   * @description Applies a capture delta to align wallet settlement amounts with downstream order changes.
-   */
-  wlt_capture_adjust: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        intent_id: components["parameters"]["IntentId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CaptureAdjustRequest"];
-      };
-    };
-    responses: {
-      /** @description تم تعديل قيمة الالتقاط. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PaymentIntent"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
-   * @description Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
-   */
-  wlt_refunds_inbound: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WltRefundWebhook"];
-      };
-    };
-    responses: {
-      /** @description تم قبول الحدث. */
-      204: {
-        content: never;
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * استعلام رصيد حساب محفظة محدد.
-   * @description Retrieves the current balance for a specific wallet account.
-   */
-  wlt_accounts_balance: {
-    parameters: {
-      path: {
-        account_id: components["parameters"]["AccountId"];
-      };
-    };
-    responses: {
-      /** @description تم استرجاع الرصيد بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["BalanceResponse"];
-        };
-      };
-      /** @description الحساب غير موجود. */
-      404: components["responses"]["StandardError"];
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * قائمة المعاملات المالية للحساب.
-   * @description Lists ledger transactions for a wallet account with cursor pagination.
-   */
-  wlt_accounts_transactions: {
+  dsh_thwani_request_list: {
     parameters: {
       query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        /** @description تصنيف المعاملة للفلترة. */
-        category?: "PAYMENT" | "SETTLEMENT" | "HOLD" | "TRANSFER" | "CHARGE" | "REFUND" | "COMMISSION";
-        /** @description مرجع الخدمة للفلترة (DSH/ARB/AMN). */
-        service_ref?: string;
-        /** @description تاريخ البداية للفلترة. */
-        date_from?: string;
-        /** @description تاريخ النهاية للفلترة. */
-        date_to?: string;
-      };
-      path: {
-        account_id: components["parameters"]["AccountId"];
+        status?: "pending" | "accepted" | "in_progress" | "completed" | "cancelled";
+        cursor?: string;
+        limit?: number;
       };
     };
     responses: {
-      /** @description تم استرجاع المعاملات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TransactionsResponse"];
-        };
-      };
-      /** @description الحساب غير موجود. */
-      404: components["responses"]["StandardError"];
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تحويل داخلي بين حسابات المحفظة.
-   * @description Executes an internal transfer between two wallet accounts.
-   */
-  wlt_transfers_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["InternalTransferRequest"];
-      };
-    };
-    responses: {
-      /** @description تم التحويل بنجاح. */
-      201: {
-        content: {
-          "application/json": components["schemas"]["TransferResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * إنشاء حجز (escrow/hold) على حساب.
-   * @description Creates an escrow hold on a customer account for an order/booking/trip.
-   */
-  wlt_holds_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateHoldRequest"];
-      };
-    };
-    responses: {
-      /** @description تم إنشاء الحجز بنجاح. */
-      201: {
-        content: {
-          "application/json": components["schemas"]["HoldResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * إطلاق حجز إلى الرصيد أو حساب مستهدف.
-   * @description Releases a hold to balance or target accounts.
-   */
-  wlt_holds_release: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        hold_id: components["parameters"]["HoldId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ReleaseHoldRequest"];
-      };
-    };
-    responses: {
-      /** @description تم إطلاق الحجز بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["HoldResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * شحن عبر مقدم خدمة الدفع الخارجي.
-   * @description Charges via external payment provider and maps to wallet.
-   */
-  wlt_providers_charge: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        provider_code: components["parameters"]["ProviderCode"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ProviderChargeRequest"];
-      };
-    };
-    responses: {
-      /** @description تم بدء الشحن بنجاح. */
-      201: {
-        content: {
-          "application/json": components["schemas"]["ProviderChargeResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * Webhook لإشعارات مقدم الخدمة.
-   * @description Webhook endpoint for payment provider notifications with HMAC verification.
-   */
-  wlt_providers_webhook: {
-    parameters: {
-      path: {
-        provider_code: components["parameters"]["ProviderCode"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ProviderWebhookPayload"];
-      };
-    };
-    responses: {
-      /** @description تم معالجة Webhook بنجاح. */
-      204: {
-        content: never;
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * قائمة دفعات التسوية.
-   * @description Lists settlement batches with cursor pagination.
-   */
-  wlt_settlements_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        /** @description حالة الدفعة للفلترة. */
-        status?: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
-        /** @description معرف الشريك للفلترة. */
-        partner_id?: string;
-      };
-    };
-    responses: {
-      /** @description تم استرجاع الدفعات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SettlementsResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * إنشاء دفعة تسوية جديدة.
-   * @description Creates a new settlement batch per criteria with Step-Up authentication required.
-   */
-  wlt_settlements_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateSettlementRequest"];
-      };
-    };
-    responses: {
-      /** @description تم إنشاء الدفعة بنجاح. */
-      201: {
-        content: {
-          "application/json": components["schemas"]["SettlementBatch"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * الموافقة على دفعة تسوية (dual-sign).
-   * @description Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
-   */
-  wlt_settlements_approve: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        batch_id: components["parameters"]["BatchId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ApproveSettlementRequest"];
-      };
-    };
-    responses: {
-      /** @description تمت الموافقة بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SettlementBatch"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تصدير بيانات مالية.
-   * @description Generates finance/HR statement export with privacy levels. Step-Up authentication required.
-   */
-  wlt_exports_statements: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ExportStatementRequest"];
-      };
-    };
-    responses: {
-      /** @description تم إنشاء التصدير بنجاح. */
-      201: {
-        content: {
-          "application/json": components["schemas"]["ExportResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * نظرة عامة على الوضع المالي للشريك.
-   * @description Gets partner finance overview including total sales, commissions, net payable, and pending balance.
-   */
-  wlt_partner_finance_overview: {
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PartnerFinanceOverview"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * دفتر الأستاذ للشريك.
-   * @description Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
-   */
-  wlt_partner_ledger: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        /** @description فلترة حسب الخدمة (DSH/ARB). */
-        service?: string;
-        /** @description فلترة حسب التصنيف. */
-        category?: string;
-        /** @description تاريخ البداية. */
-        date_from?: string;
-        /** @description تاريخ النهاية. */
-        date_to?: string;
-      };
-    };
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PartnerLedgerResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * قائمة تسويات الشريك.
-   * @description Lists partner settlements. Read-only, masked.
-   */
-  wlt_partner_settlements_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        /** @description فلترة حسب الحالة. */
-        status?: string;
-      };
-    };
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PartnerSettlementsResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تفاصيل تسوية شريك محدد.
-   * @description Gets settlement details for a partner. Read-only, masked.
-   */
-  wlt_partner_settlements_get: {
-    parameters: {
-      path: {
-        /** @description معرف التسوية. */
-        settlement_id: string;
-      };
-    };
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PartnerSettlementDetails"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تصدير تقرير مالي للشريك.
-   * @description Exports finance report for partner. Always masked.
-   */
-  wlt_partner_exports: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PartnerExportRequest"];
-      };
-    };
-    responses: {
-      /** @description تم بدء التصدير بنجاح. */
-      202: {
-        content: {
-          "application/json": components["schemas"]["ExportResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * حالة الاشتراك الحالية للشريك.
-   * @description Gets current subscription status for partner.
-   */
-  wlt_subscriptions_status: {
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SubscriptionStatus"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * قائمة خطط الاشتراك المتاحة.
-   * @description Gets available subscription plans (Free, Pro, Pro+).
-   */
-  wlt_subscriptions_plans: {
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SubscriptionPlansResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * إتمام شراء اشتراك.
-   * @description Checks out subscription with payment via wallet balance or settlement deduction.
-   */
-  wlt_subscriptions_checkout: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SubscriptionCheckoutRequest"];
-      };
-    };
-    responses: {
-      /** @description تم شراء الاشتراك بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SubscriptionStatus"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * حدود COD للكابتن.
-   * @description Gets COD float/exposure limits for a captain.
-   */
-  wlt_cod_captains_limits: {
-    parameters: {
-      query?: {
-        /** @description معرف المدينة للفلترة. */
-        city_id?: string;
-        /** @description مرجع الخدمة للفلترة. */
-        service_ref?: string;
-      };
-      path: {
-        captain_id: components["parameters"]["CaptainId"];
-      };
-    };
-    responses: {
-      /** @description تم استرجاع البيانات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["CodLimitsResponse"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * استرجاع إعدادات WLT.
-   * @description Gets WLT runtime config (scoped VARs).
-   */
-  wlt_config_get: {
-    parameters: {
-      query: {
-        /** @description مفتاح المتغير. */
-        key: string;
-        /** @description النطاق (global/region/city/service). */
-        scope?: "global" | "region" | "city" | "service";
-        /** @description قيمة النطاق. */
-        scope_value?: string;
-      };
-    };
-    responses: {
-      /** @description تم استرجاع الإعدادات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["RuntimeConfig"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * تحديث إعدادات WLT.
-   * @description Updates WLT runtime config via preview/publish. Step-Up authentication required.
-   */
-  wlt_config_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateConfigRequest"];
-      };
-    };
-    responses: {
-      /** @description تم تحديث الإعدادات بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["RuntimeConfig"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * نشر إعدادات مسودة.
-   * @description Publishes draft config. Step-Up authentication required.
-   */
-  wlt_config_publish: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PublishConfigRequest"];
-      };
-    };
-    responses: {
-      /** @description تم النشر بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["RuntimeConfig"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * التراجع عن إعدادات منشورة.
-   * @description Rollbacks published config. Step-Up authentication required.
-   */
-  wlt_config_rollback: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RollbackConfigRequest"];
-      };
-    };
-    responses: {
-      /** @description تم التراجع بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["RuntimeConfig"];
-        };
-      };
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * لقطة محجوبة للحساب للتشخيص.
-   * @description Gets masked snapshot for support diagnostics.
-   */
-  wlt_support_account_snapshot: {
-    parameters: {
-      path: {
-        account_id: components["parameters"]["AccountId"];
-      };
-    };
-    responses: {
-      /** @description تم استرجاع اللقطة بنجاح. */
-      200: {
-        content: {
-          "application/json": components["schemas"]["AccountSnapshot"];
-        };
-      };
-      /** @description الحساب غير موجود. */
-      404: components["responses"]["StandardError"];
-      default: components["responses"]["StandardError"];
-    };
-  };
-  /**
-   * Search offers
-   * @description Search and filter service offers
-   */
-  arb_offers_search: {
-    parameters: {
-      query?: {
-        q?: components["parameters"]["Query"];
-        category_id?: components["parameters"]["CategoryId"];
-        region_code?: components["parameters"]["RegionCode"];
-        min_price?: components["parameters"]["MinPrice"];
-        max_price?: components["parameters"]["MaxPrice"];
-        sort?: components["parameters"]["Sort"];
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description Offers list */
+      /** @description Requests listed */
       200: {
         content: {
           "application/json": {
-            items?: components["schemas"]["Offer"][];
-            next_cursor?: string | null;
+            data?: components["schemas"]["ThwaniRequest"][];
+            pagination?: components["schemas"]["CursorPagination"];
           };
         };
       };
-      default: components["responses"]["Problem"];
+      401: components["responses"]["Unauthorized"];
     };
   };
   /**
-   * Create offer
-   * @description Create a new service offer with deposit rules
+   * Create Thwani instant help request
+   * @description Create a new instant help request (Thwani service)
    */
-  arb_offers_create: {
+  dsh_thwani_request_create: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CreateOffer"];
-      };
-    };
-    responses: {
-      /** @description Offer created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["Offer"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get offer details
-   * @description Get offer details by ID
-   */
-  arb_offers_get: {
-    parameters: {
-      path: {
-        offer_id: components["parameters"]["OfferId"];
-      };
-    };
-    responses: {
-      /** @description Offer details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Offer"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Update offer
-   * @description Update offer details (partner only)
-   */
-  arb_offers_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        offer_id: components["parameters"]["OfferId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateOffer"];
-      };
-    };
-    responses: {
-      /** @description Offer updated successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Offer"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * List customer bookings
-   * @description List bookings for authenticated customer
-   */
-  arb_bookings_list: {
-    parameters: {
-      query?: {
-        status?: components["parameters"]["Status"];
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description Bookings list */
-      200: {
-        content: {
-          "application/json": {
-            items?: components["schemas"]["Booking"][];
-            next_cursor?: string | null;
+        "application/json": {
+          /** @enum {string} */
+          task_type: "delivery" | "pickup" | "errand" | "other";
+          location: {
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lon: number;
+            address?: string;
           };
+          description?: string;
         };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Create booking
-   * @description Create a new booking with escrow hold
-   */
-  arb_bookings_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateBooking"];
       };
     };
     responses: {
-      /** @description Booking created successfully */
+      /** @description Request created */
       201: {
         content: {
-          "application/json": components["schemas"]["Booking"];
+          "application/json": components["schemas"]["ThwaniRequest"];
         };
       };
-      default: components["responses"]["Problem"];
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      409: components["responses"]["Conflict"];
     };
   };
   /**
-   * Get booking details
-   * @description Get booking details by ID (customer or partner)
+   * Get Thwani request details
+   * @description Get details of a specific instant help request
    */
-  arb_bookings_get: {
+  dsh_thwani_request_get: {
     parameters: {
       path: {
-        booking_id: components["parameters"]["BookingId"];
+        request_id: string;
       };
     };
     responses: {
-      /** @description Booking details */
+      /** @description Request details */
       200: {
         content: {
-          "application/json": components["schemas"]["Booking"];
+          "application/json": components["schemas"]["ThwaniRequest"];
         };
       };
+      401: components["responses"]["Unauthorized"];
       404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Update booking status
-   * @description Update booking status (customer or partner)
+   * Close request with 6-digit code
+   * @description Close an instant help request by verifying the 6-digit close code
    */
-  arb_bookings_update_status: {
+  dsh_thwani_request_close: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
       path: {
-        booking_id: components["parameters"]["BookingId"];
+        request_id: string;
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["UpdateBookingStatus"];
+        "application/json": {
+          /** @description 6-digit close code */
+          close_code: string;
+        };
       };
     };
     responses: {
-      /** @description Booking status updated successfully */
+      /** @description Request closed */
       200: {
         content: {
-          "application/json": components["schemas"]["Booking"];
+          "application/json": components["schemas"]["ThwaniRequest"];
         };
       };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
       404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
     };
   };
   /**
    * List chat messages
-   * @description List chat messages for a booking (customer or partner)
+   * @description List chat messages for an instant help request
    */
-  arb_chat_messages_list: {
+  dsh_thwani_request_messages_list: {
     parameters: {
       query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
+        cursor?: string;
+        limit?: number;
       };
       path: {
-        booking_id: components["parameters"]["BookingId"];
+        request_id: string;
       };
     };
     responses: {
-      /** @description Chat messages list */
+      /** @description Messages listed */
       200: {
         content: {
           "application/json": {
-            items?: components["schemas"]["ArbChatMessage"][];
-            next_cursor?: string | null;
+            data?: components["schemas"]["ThwaniMessage"][];
+            pagination?: components["schemas"]["CursorPagination"];
           };
         };
       };
-      default: components["responses"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
     };
   };
   /**
    * Send chat message
-   * @description Send a chat message (encrypted, phone/link masked)
+   * @description Send a chat message in an instant help request
    */
-  arb_chat_messages_create: {
+  dsh_thwani_request_message_create: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
       };
       path: {
-        booking_id: components["parameters"]["BookingId"];
+        request_id: string;
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CreateChatMessage"];
+        "application/json": {
+          body: string;
+        };
       };
     };
     responses: {
-      /** @description Message sent successfully */
+      /** @description Message sent */
       201: {
         content: {
-          "application/json": components["schemas"]["ArbChatMessage"];
+          "application/json": components["schemas"]["ThwaniMessage"];
         };
       };
-      default: components["responses"]["Problem"];
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
     };
   };
   /**
-   * List partner bookings
-   * @description List bookings for authenticated partner
+   * List instant requests for captain
+   * @description List all available instant help requests for the captain
    */
-  arb_partner_bookings_list: {
+  dsh_thwani_captain_requests_list: {
     parameters: {
       query?: {
-        status?: components["parameters"]["Status"];
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
+        status?: "pending" | "accepted" | "in_progress" | "completed" | "cancelled";
+        cursor?: string;
+        limit?: number;
       };
     };
     responses: {
-      /** @description Bookings list */
+      /** @description Requests listed */
       200: {
         content: {
           "application/json": {
-            items?: components["schemas"]["Booking"][];
-            next_cursor?: string | null;
+            data?: components["schemas"]["ThwaniRequest"][];
+            pagination?: components["schemas"]["CursorPagination"];
           };
         };
       };
-      default: components["responses"]["Problem"];
+      401: components["responses"]["Unauthorized"];
     };
   };
   /**
-   * Get configuration
-   * @description Get ARB service configuration (admin only)
+   * Get request details
+   * @description Get details of a specific instant help request
    */
-  arb_admin_config_get: {
-    parameters: {
-      query?: {
-        scope?: components["parameters"]["ConfigScope"];
-        scope_value?: components["parameters"]["ScopeValue"];
-      };
-    };
-    responses: {
-      /** @description Configuration */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Config"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Update configuration
-   * @description Update ARB service configuration (admin only, step-up required)
-   */
-  arb_admin_config_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ArbUpdateConfig"];
-      };
-    };
-    responses: {
-      /** @description Configuration updated successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Config"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get KPIs
-   * @description Get ARB service KPIs (admin only)
-   */
-  arb_admin_kpis_get: {
-    responses: {
-      /** @description KPIs */
-      200: {
-        content: {
-          "application/json": components["schemas"]["KPIs"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * List disputes
-   * @description List booking disputes (support only)
-   */
-  arb_support_disputes_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description Disputes list */
-      200: {
-        content: {
-          "application/json": {
-            items?: components["schemas"]["Booking"][];
-            next_cursor?: string | null;
-          };
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get support booking
-   * @description Get booking details with audit messages (support only)
-   */
-  arb_support_bookings_get: {
+  dsh_thwani_captain_request_get: {
     parameters: {
       path: {
-        booking_id: components["parameters"]["BookingId"];
+        request_id: string;
       };
     };
     responses: {
-      /** @description Booking details with audit messages */
+      /** @description Request details */
       200: {
         content: {
-          "application/json": {
-            booking?: components["schemas"]["Booking"];
-            chat_messages?: unknown[];
-            items?: components["schemas"]["ArbChatMessage"];
-          };
+          "application/json": components["schemas"]["ThwaniRequest"];
         };
       };
+      401: components["responses"]["Unauthorized"];
       404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Apply dispute resolution
-   * @description Apply dispute resolution (support only, step-up required)
+   * Accept instant request
+   * @description Accept an instant help request
    */
-  arb_support_resolutions_apply: {
+  dsh_thwani_captain_request_accept: {
     parameters: {
       header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+        "Idempotency-Key": string;
+      };
+      path: {
+        request_id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          /** Format: date-time */
+          estimated_arrival?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Request accepted */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ThwaniRequest"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Accept instant request (with /accept path)
+   * @description Accept an instant help request (alternative path with /accept suffix)
+   */
+  dsh_thwani_captain_request_accept_path: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        request_id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          /** Format: date-time */
+          estimated_arrival?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Request accepted */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ThwaniRequest"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Update request status
+   * @description Update the status of an instant help request (captain side)
+   */
+  dsh_thwani_captain_request_status_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        request_id: string;
       };
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["ApplyResolution"];
+        "application/json": {
+          /** @enum {string} */
+          status: "in_progress" | "completed" | "cancelled";
+        };
       };
     };
     responses: {
-      /** @description Resolution applied successfully */
+      /** @description Status updated */
       200: {
         content: {
-          "application/json": components["schemas"]["Booking"];
+          "application/json": components["schemas"]["ThwaniRequest"];
         };
       };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
       404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Generate close code
+   * @description Generate a 6-digit close code for an instant help request
+   */
+  dsh_thwani_captain_request_close_code_generate: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        request_id: string;
+      };
+    };
+    responses: {
+      /** @description Close code generated */
+      200: {
+        content: {
+          "application/json": {
+            close_code?: string;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * List chat messages
+   * @description List chat messages for an instant help request (captain side)
+   */
+  dsh_thwani_captain_request_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+      path: {
+        request_id: string;
+      };
+    };
+    responses: {
+      /** @description Messages listed */
+      200: {
+        content: {
+          "application/json": {
+            data?: components["schemas"]["ThwaniMessage"][];
+            pagination?: components["schemas"]["CursorPagination"];
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send a chat message in an instant help request (captain side)
+   */
+  dsh_thwani_captain_request_message_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        request_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          body: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Message sent */
+      201: {
+        content: {
+          "application/json": components["schemas"]["ThwaniMessage"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * List user Shein requests
+   * @description List all Shein product requests for the current user
+   */
+  dsh_shein_request_list: {
+    parameters: {
+      query?: {
+        status?: string;
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Requests listed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * Create a new Shein product request
+   * @description Creates a request for purchasing a product from Shein. The request will be reviewed by operations team who will contact the customer to confirm details and pricing before purchase.
+   */
+  dsh_shein_request_create: {
+    parameters: {
+      header?: {
+        "Idempotency-Key"?: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: uri */
+          sheinProductUrl: string;
+          requestedQty: number;
+          variantInfo?: {
+            size?: string;
+            color?: string;
+            notes?: string;
+          };
+          addressSnapshot?: {
+            city?: string;
+            district?: string;
+            street?: string;
+            building?: string;
+            unit?: string;
+            notes?: string;
+            location?: {
+              /** Format: double */
+              lat?: number;
+              /** Format: double */
+              lon?: number;
+            };
+          };
+          region?: string;
+          city?: string;
+          idempotencyKey?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Request created */
+      201: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Get Shein request details
+   * @description Get details of a specific Shein product request
+   */
+  dsh_shein_request_get: {
+    parameters: {
+      path: {
+        request_id: string;
+      };
+    };
+    responses: {
+      /** @description Request details */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Confirm Shein request after operations team contact
+   * @description User confirms the request after operations team has contacted them with pricing and details.
+   */
+  dsh_shein_request_confirm: {
+    parameters: {
+      path: {
+        request_id: string;
+      };
+    };
+    responses: {
+      /** @description Request confirmed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Cancel Shein request (before purchase)
+   * @description Cancel a Shein product request before purchase
+   */
+  dsh_shein_request_cancel: {
+    parameters: {
+      path: {
+        request_id: string;
+      };
+    };
+    responses: {
+      /** @description Request cancelled */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Get current partner profile
+   * @description Get the profile of the current partner
+   */
+  dsh_partner_profile_get: {
+    responses: {
+      /** @description Partner profile */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+    };
+  };
+  /**
+   * List partner orders
+   * @description List all orders for the current partner
+   */
+  dsh_partner_orders_list: {
+    parameters: {
+      query?: {
+        status?: string;
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Orders listed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+    };
+  };
+  /**
+   * Get order details
+   * @description Get details of a specific order
+   */
+  dsh_partner_order_get: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order details */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Accept order for fulfillment
+   * @description Accept an order for fulfillment
+   */
+  dsh_partner_order_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order accepted */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Reject order with reason
+   * @description Reject an order with a reason
+   */
+  dsh_partner_order_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          reason: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Order rejected */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Mark order as preparing
+   * @description Mark an order as being prepared
+   */
+  dsh_partner_order_prepare: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order marked as preparing */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Mark order as ready for pickup
+   * @description Mark an order as ready for pickup
+   */
+  dsh_partner_order_ready: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order marked as ready */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Handoff order to platform captain
+   * @description Handoff an order to a platform captain for delivery
+   */
+  dsh_partner_order_handoff: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order handed off */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * List order notes
+   * @description List all notes for an order
+   */
+  dsh_partner_order_notes_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Notes listed */
+      200: {
+        content: {
+          "application/json": {
+            items?: Record<string, never>[];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Create order note
+   * @description Create a new note for an order
+   */
+  dsh_partner_order_note_create: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          note: string;
+          /** @enum {string} */
+          note_type?: "internal" | "customer" | "system";
+        };
+      };
+    };
+    responses: {
+      /** @description Note created */
+      201: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * List chat messages
+   * @description List all chat messages for an order
+   */
+  dsh_partner_order_chat_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Messages listed */
+      200: {
+        content: {
+          "application/json": {
+            items?: Record<string, never>[];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send a chat message in an order
+   */
+  dsh_partner_order_chat_message_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          body: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Message sent */
+      201: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Mark messages as read
+   * @description Mark chat messages as read
+   */
+  dsh_partner_order_chat_read_ack: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          message_ids?: string[];
+        };
+      };
+    };
+    responses: {
+      /** @description Messages marked as read */
+      200: {
+        content: {
+          "application/json": {
+            acknowledged?: boolean;
+          };
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * List DSH categories
+   * @description List all DSH categories (restaurants, supermarkets, fashion, etc.). Includes Thwani (dsh_quick_task) as a category.
+   */
+  dsh_categories_list: {
+    parameters: {
+      query?: {
+        region?: string;
+        city?: string;
+        /** @description Comma-separated list of tags */
+        tags?: string;
+        limit?: number;
+        offset?: number;
+        include_thwani?: boolean;
+      };
+    };
+    responses: {
+      /** @description Categories listed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * List featured DSH categories
+   * @description List featured DSH categories
+   */
+  dsh_categories_featured_list: {
+    parameters: {
+      query?: {
+        region?: string;
+        city?: string;
+      };
+    };
+    responses: {
+      /** @description Featured categories listed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * Get category by code
+   * @description Get details of a specific category by code
+   */
+  dsh_category_get: {
+    parameters: {
+      path: {
+        code: string;
+      };
+    };
+    responses: {
+      /** @description Category details */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Get current customer profile
+   * @description Get the profile of the current customer
+   */
+  dsh_customer_profile_get: {
+    responses: {
+      /** @description Customer profile */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * Update customer profile
+   * @description Update the profile of the current customer
+   */
+  dsh_customer_profile_update: {
+    requestBody: {
+      content: {
+        "application/json": {
+          name?: string;
+          phone?: string;
+          addresses?: Record<string, never>[];
+        };
+      };
+    };
+    responses: {
+      /** @description Profile updated */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * List customer addresses
+   * @description List all addresses for the current customer
+   */
+  dsh_customer_addresses_list: {
+    responses: {
+      /** @description Addresses listed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * Get customer preferences
+   * @description Get preferences for the current customer
+   */
+  dsh_customer_preferences_get: {
+    responses: {
+      /** @description Customer preferences */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * Get current captain profile
+   * @description Get the profile of the current captain
+   */
+  dsh_captain_profile_get: {
+    responses: {
+      /** @description Captain profile */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+    };
+  };
+  /**
+   * List assigned orders
+   * @description List all orders assigned to the current captain
+   */
+  dsh_captain_orders_list: {
+    parameters: {
+      query?: {
+        status?: string;
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Orders listed */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+    };
+  };
+  /**
+   * Get order details
+   * @description Get details of a specific order assigned to the captain
+   */
+  dsh_captain_order_get: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order details */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Accept order assignment
+   * @description Accept an order assignment
+   */
+  dsh_captain_order_accept: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order accepted */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Mark order as picked up
+   * @description Mark an order as picked up from the store
+   */
+  dsh_captain_order_pickup: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order marked as picked up */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Mark order as delivered
+   * @description Mark an order as delivered to the customer
+   */
+  dsh_captain_order_deliver: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": {
+          signature?: string;
+          /** Format: uri */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Order marked as delivered */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Apply COD change via wallet
+   * @description Used when the customer pays more cash than the invoice total and agrees to receive the difference as wallet balance instead of physical change. Only allowed for delivered COD orders.
+   */
+  dsh_captain_order_change_wallet: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          amountYer: number;
+          reason?: string;
+          idempotencyKey?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Change applied to wallet */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * List orders
+   * @description List all orders for the current user
+   */
+  dsh_orders_list: {
+    parameters: {
+      query?: {
+        status?: string;
+        cursor?: string;
+        limit?: number;
+      };
+    };
+    responses: {
+      /** @description Orders listed */
+      200: {
+        content: {
+          "application/json": components["schemas"]["OrderList"];
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+    };
+  };
+  /**
+   * Create order
+   * @description Create a new order
+   */
+  dsh_orders_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["OrderCreateRequest"];
+      };
+    };
+    responses: {
+      /** @description Order created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["Order"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Get order details
+   * @description Get details of a specific order
+   */
+  dsh_order_get: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Order"];
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+    };
+  };
+  /**
+   * Accept order for fulfillment (alternative path)
+   * @description Accept an order for fulfillment (alternative path without /api prefix)
+   */
+  dsh_partner_order_accept_alt: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order accepted */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Accept order assignment (alternative path)
+   * @description Accept an order assignment (alternative path without /api prefix, PATCH method)
+   */
+  dsh_captain_order_accept_alt: {
+    parameters: {
+      path: {
+        order_id: string;
+      };
+    };
+    responses: {
+      /** @description Order accepted */
+      200: {
+        content: {
+          "application/json": Record<string, never>;
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
+    };
+  };
+  /**
+   * Update request status
+   * @description Update the status of an instant help request
+   */
+  dsh_thwani_request_status_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": string;
+      };
+      path: {
+        request_id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          status: "cancelled";
+        };
+      };
+    };
+    responses: {
+      /** @description Status updated */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ThwaniRequest"];
+        };
+      };
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
     };
   };
   /**
@@ -16129,7 +21237,13 @@ export interface operations {
   };
   /**
    * List my requests
-   * @description List all requests created by the authenticated user
+   * @description List all requests created by the authenticated user.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:esf/requests
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   esf_requests_list: {
     parameters: {
@@ -16157,6 +21271,12 @@ export interface operations {
   /**
    * Create ESF request
    * @description Create a new blood donation request. Triggers matching engine and notifications.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/request-create
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS
    */
   esf_request_create: {
     parameters: {
@@ -16187,6 +21307,12 @@ export interface operations {
   /**
    * Get request details
    * @description Get details of a specific request. Accessible by requester or matched donor.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:esf/request-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_request_get: {
     parameters: {
@@ -16217,7 +21343,13 @@ export interface operations {
   };
   /**
    * Donor matches inbox
-   * @description List all matches for the authenticated donor
+   * @description List all matches for the authenticated donor.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/matches
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_donor_matches_inbox: {
     parameters: {
@@ -16243,7 +21375,13 @@ export interface operations {
   };
   /**
    * Update donor availability
-   * @description Update donor availability status and profile information
+   * @description Update donor availability status and profile information.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/me/availability
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
    */
   esf_donor_availability_update: {
     parameters: {
@@ -16273,7 +21411,13 @@ export interface operations {
   };
   /**
    * Get ESF donor profile
-   * @description Get the authenticated user's ESF donor profile
+   * @description Get the authenticated user's ESF donor profile.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/me/profile
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_me_profile_get: {
     responses: {
@@ -16294,6 +21438,12 @@ export interface operations {
   /**
    * List chat messages
    * @description List chat messages for a request. Messages are decrypted automatically.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:esf/requests/{request_id}/messages
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
    */
   esf_request_messages_list: {
     parameters: {
@@ -16323,6 +21473,12 @@ export interface operations {
   /**
    * Send chat message
    * @description Send an encrypted chat message. Phone numbers and payment content are filtered.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:esf/requests/{request_id}/messages
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
    */
   esf_request_message_create: {
     parameters: {
@@ -16356,6 +21512,12 @@ export interface operations {
   /**
    * Accept match
    * @description Accept a blood donation match. Updates request status to confirmed and notifies requester.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/matches/{match_id}/accept
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_match_accept: {
     parameters: {
@@ -16381,6 +21543,12 @@ export interface operations {
   /**
    * Decline match
    * @description Decline a blood donation match. Does not affect request status.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:esf/matches/{match_id}/decline
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   esf_match_decline: {
     parameters: {
@@ -16406,6 +21574,12 @@ export interface operations {
   /**
    * Admin search
    * @description Search requests with filters. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: high
+   * Surface: dash-admin:esf/requests
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
    */
   esf_admin_requests_search: {
     parameters: {
@@ -16439,6 +21613,12 @@ export interface operations {
   /**
    * Get runtime config
    * @description Get runtime configuration. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
    */
   esf_admin_config_get: {
     parameters: {
@@ -16464,6 +21644,12 @@ export interface operations {
   /**
    * Update runtime config
    * @description Update runtime configuration. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY
    */
   esf_admin_config_update: {
     parameters: {
@@ -16494,6 +21680,12 @@ export interface operations {
   /**
    * Get metrics
    * @description Get service metrics and KPIs. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/metrics
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
    */
   esf_admin_metrics_get: {
     responses: {
@@ -16514,6 +21706,12 @@ export interface operations {
   /**
    * Get alerts
    * @description Get yellow/red alerts. Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:esf/alerts
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
    */
   esf_admin_alerts_get: {
     responses: {
@@ -16534,6 +21732,12 @@ export interface operations {
   /**
    * Support view of a request
    * @description Get request details with masking. RBAC/ABAC enforced.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:esf/requests/{request_id}
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   esf_support_request_detail: {
     parameters: {
@@ -16559,6 +21763,12 @@ export interface operations {
   /**
    * Support messages (masked)
    * @description Get chat messages with masking. Strict RBAC/ABAC enforced.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:esf/requests/{request_id}/messages
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
    */
   esf_support_messages_list: {
     parameters: {
@@ -16588,6 +21798,12 @@ export interface operations {
   /**
    * Apply moderation action
    * @description Apply moderation action (warn, mute, temp ban, mark abuse, close request, escalate). Step-Up authentication required.
+   *
+   * Service Scope: ESF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:esf/actions
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY
    */
   esf_support_action_apply: {
     parameters: {
@@ -16616,43 +21832,21 @@ export interface operations {
     };
   };
   /**
-   * Service health probe
-   * @description Liveness/readiness probe for infrastructure monitoring
+   * List all ledger accounts
+   * @description List all ledger accounts
    */
-  mrf_health: {
-    responses: {
-      /** @description Service is healthy */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MrfHealthResponse"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * List reports
-   * @description List user's lost/found reports with optional filters
-   */
-  mrf_reports_list: {
+  fin_list_ledger_accounts: {
     parameters: {
       query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        type?: "lost" | "found";
-        status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+        cursor?: string;
+        limit?: number;
       };
     };
     responses: {
-      /** @description List of reports */
+      /** @description Ledger accounts list */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfReportList"];
+          "application/json": components["schemas"]["LedgerAccount"][];
         };
       };
       /** @description Error response */
@@ -16664,25 +21858,20 @@ export interface operations {
     };
   };
   /**
-   * Create lost/found report
-   * @description Create a new lost or found item report. Triggers matching engine and notifications.
+   * Create ledger account
+   * @description Create a new ledger account in chart of accounts
    */
-  mrf_report_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
+  fin_create_ledger_account: {
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CreateReport"];
+        "application/json": components["schemas"]["CreateLedgerAccountRequest"];
       };
     };
     responses: {
-      /** @description Report created successfully */
+      /** @description Ledger account created successfully */
       201: {
         content: {
-          "application/json": components["schemas"]["MrfReport"];
+          "application/json": components["schemas"]["LedgerAccount"];
         };
       };
       /** @description Error response */
@@ -16694,46 +21883,46 @@ export interface operations {
     };
   };
   /**
-   * Get report details
-   * @description Get detailed information about a specific report
+   * Get chart of accounts tree
+   * @description Get hierarchical chart of accounts tree
    */
-  mrf_report_get: {
+  fin_get_chart_of_accounts_tree: {
+    responses: {
+      /** @description Chart of accounts tree */
+      200: {
+        content: {
+          "application/json": components["schemas"]["LedgerAccountTree"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Get ledger account by ID
+   * @description Get ledger account details by ID
+   */
+  fin_get_ledger_account: {
     parameters: {
       path: {
         id: string;
       };
     };
     responses: {
-      /** @description Report details */
+      /** @description Ledger account found */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfReport"];
+          "application/json": components["schemas"]["LedgerAccount"];
         };
       };
-      404: components["responses"]["NotFound"];
-      /** @description Error response */
-      default: {
+      /** @description Ledger account not found */
+      404: {
         content: {
           "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Get matches for report
-   * @description List all matches found for a specific report
-   */
-  mrf_report_matches_list: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description List of matches */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MrfMatchList"];
         };
       };
       /** @description Error response */
@@ -16745,61 +21934,20 @@ export interface operations {
     };
   };
   /**
-   * Respond to match
-   * @description Accept or decline a match. Triggers notifications.
+   * Create journal entry
+   * @description Create a new journal entry
    */
-  mrf_match_respond: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        id: string;
-      };
-    };
+  fin_create_journal_entry: {
     requestBody: {
       content: {
-        "application/json": components["schemas"]["RespondMatch"];
+        "application/json": components["schemas"]["CreateJournalEntryRequest"];
       };
     };
     responses: {
-      /** @description Match response processed */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MrfMatch"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Create claim
-   * @description Create a claim for item recovery. Requires match to be accepted.
-   */
-  mrf_claim_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        id: string;
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateClaim"];
-      };
-    };
-    responses: {
-      /** @description Claim created successfully */
+      /** @description Journal entry created successfully */
       201: {
         content: {
-          "application/json": components["schemas"]["MrfClaim"];
+          "application/json": components["schemas"]["JournalEntry"];
         };
       };
       /** @description Error response */
@@ -16811,24 +21959,102 @@ export interface operations {
     };
   };
   /**
-   * List chat messages
-   * @description List chat messages for a match. Messages are decrypted automatically.
+   * Get journal entry by ID
+   * @description Get journal entry details by ID
    */
-  mrf_messages_list: {
+  fin_get_journal_entry: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Journal entry found */
+      200: {
+        content: {
+          "application/json": components["schemas"]["JournalEntry"];
+        };
+      };
+      /** @description Journal entry not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Post journal entry
+   * @description Post a journal entry to ledger
+   */
+  fin_post_journal_entry: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Journal entry posted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["JournalEntry"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Reverse journal entry
+   * @description Reverse a posted journal entry
+   */
+  fin_reverse_journal_entry: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Journal entry reversed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["JournalEntry"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List parties
+   * @description List all financial parties
+   */
+  fin_list_parties: {
     parameters: {
       query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-      path: {
-        id: string;
+        cursor?: string;
+        limit?: number;
       };
     };
     responses: {
-      /** @description List of messages */
+      /** @description Parties list */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfChatMessageList"];
+          "application/json": components["schemas"]["Party"][];
         };
       };
       /** @description Error response */
@@ -16840,28 +22066,20 @@ export interface operations {
     };
   };
   /**
-   * Send chat message
-   * @description Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+   * Create party
+   * @description Create a new financial party
    */
-  mrf_message_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        id: string;
-      };
-    };
+  fin_create_party: {
     requestBody: {
       content: {
-        "application/json": components["schemas"]["MrfCreateMessage"];
+        "application/json": components["schemas"]["CreatePartyRequest"];
       };
     };
     responses: {
-      /** @description Message sent */
+      /** @description Party created successfully */
       201: {
         content: {
-          "application/json": components["schemas"]["MrfChatMessage"];
+          "application/json": components["schemas"]["Party"];
         };
       };
       /** @description Error response */
@@ -16873,48 +22091,26 @@ export interface operations {
     };
   };
   /**
-   * Admin list all reports
-   * @description List all reports with filters. Step-Up authentication required.
+   * Get party by ID
+   * @description Get party details by ID
    */
-  mrf_admin_reports_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        type?: "lost" | "found";
-        status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
-      };
-    };
-    responses: {
-      /** @description List of reports */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MrfReportList"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Admin get report details
-   * @description Get detailed information about a specific report. Step-Up authentication required.
-   */
-  mrf_admin_report_get: {
+  fin_get_party: {
     parameters: {
       path: {
         id: string;
       };
     };
     responses: {
-      /** @description Report details */
+      /** @description Party found */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfReport"];
+          "application/json": components["schemas"]["Party"];
+        };
+      };
+      /** @description Party not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
         };
       };
       /** @description Error response */
@@ -16926,31 +22122,22 @@ export interface operations {
     };
   };
   /**
-   * Update report status
-   * @description Update report status. Step-Up authentication required.
+   * Export payroll data
+   * @description Export payroll data for processing
    */
-  mrf_admin_report_status_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        id: string;
-      };
-    };
+  fin_export_payroll: {
     requestBody: {
       content: {
         "application/json": {
-          /** @enum {string} */
-          status: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+          payroll_run_id?: string;
         };
       };
     };
     responses: {
-      /** @description Report status updated */
+      /** @description Payroll data exported */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfReport"];
+          "application/json": Record<string, never>;
         };
       };
       /** @description Error response */
@@ -16962,110 +22149,22 @@ export interface operations {
     };
   };
   /**
-   * Admin list all claims
-   * @description List all claims with optional status filter. Step-Up authentication required.
+   * Export settlement data
+   * @description Export settlement data for processing
    */
-  mrf_admin_claims_list: {
-    parameters: {
-      query?: {
-        status?: "pending" | "verified" | "approved" | "rejected" | "completed" | "cancelled";
-      };
-    };
-    responses: {
-      /** @description List of claims */
-      200: {
-        content: {
-          "application/json": {
-            claims?: components["schemas"]["MrfClaim"][];
-          };
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Admin get claim details
-   * @description Get detailed information about a specific claim. Step-Up authentication required.
-   */
-  mrf_admin_claim_get: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Claim details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MrfClaim"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Approve claim
-   * @description Approve a claim. Step-Up authentication required.
-   */
-  mrf_admin_claim_approve: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Claim approved */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MrfClaim"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Reject claim
-   * @description Reject a claim with reason. Step-Up authentication required.
-   */
-  mrf_admin_claim_reject: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        id: string;
-      };
-    };
+  fin_export_settlement: {
     requestBody: {
       content: {
         "application/json": {
-          reason: string;
+          settlement_batch_id?: string;
         };
       };
     };
     responses: {
-      /** @description Claim rejected */
+      /** @description Settlement data exported */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfClaim"];
+          "application/json": Record<string, never>;
         };
       };
       /** @description Error response */
@@ -17077,23 +22176,21 @@ export interface operations {
     };
   };
   /**
-   * Support list reports
-   * @description List reports for support operations
+   * List employees
+   * @description List all employees
    */
-  mrf_support_reports_list: {
+  hr_list_employees: {
     parameters: {
       query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-        type?: "lost" | "found";
-        status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+        cursor?: string;
+        limit?: number;
       };
     };
     responses: {
-      /** @description List of reports */
+      /** @description Employees list */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfReportList"];
+          "application/json": components["schemas"]["Employee"][];
         };
       };
       /** @description Error response */
@@ -17105,20 +22202,20 @@ export interface operations {
     };
   };
   /**
-   * Support get report details
-   * @description Get detailed information about a specific report for support
+   * Create employee
+   * @description Create a new employee record
    */
-  mrf_support_report_get: {
-    parameters: {
-      path: {
-        id: string;
+  hr_create_employee: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateEmployeeRequest"];
       };
     };
     responses: {
-      /** @description Report details */
-      200: {
+      /** @description Employee created successfully */
+      201: {
         content: {
-          "application/json": components["schemas"]["MrfReport"];
+          "application/json": components["schemas"]["Employee"];
         };
       };
       /** @description Error response */
@@ -17130,20 +22227,26 @@ export interface operations {
     };
   };
   /**
-   * Support get match details
-   * @description Get detailed information about a specific match for support
+   * Get employee by ID
+   * @description Get employee details by ID
    */
-  mrf_support_match_get: {
+  hr_get_employee: {
     parameters: {
       path: {
         id: string;
       };
     };
     responses: {
-      /** @description Match details */
+      /** @description Employee found */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfMatch"];
+          "application/json": components["schemas"]["Employee"];
+        };
+      };
+      /** @description Employee not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
         };
       };
       /** @description Error response */
@@ -17155,20 +22258,178 @@ export interface operations {
     };
   };
   /**
-   * Support get claim details
-   * @description Get detailed information about a specific claim for support
+   * Record attendance
+   * @description Record employee attendance
    */
-  mrf_support_claim_get: {
+  hr_record_attendance: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RecordAttendanceRequest"];
+      };
+    };
+    responses: {
+      /** @description Attendance recorded successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["AttendanceRecord"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Get attendance summary
+   * @description Get attendance summary for employee
+   */
+  hr_get_attendance_summary: {
+    parameters: {
+      query?: {
+        start_date?: string;
+        end_date?: string;
+      };
+      path: {
+        employeeId: string;
+      };
+    };
+    responses: {
+      /** @description Attendance summary */
+      200: {
+        content: {
+          "application/json": components["schemas"]["AttendanceSummary"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Create leave request
+   * @description Create a new leave request
+   */
+  hr_create_leave_request: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateLeaveRequest"];
+      };
+    };
+    responses: {
+      /** @description Leave request created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["LeaveRequest"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Approve leave request
+   * @description Approve a leave request
+   */
+  hr_approve_leave_request: {
     parameters: {
       path: {
         id: string;
       };
     };
     responses: {
-      /** @description Claim details */
+      /** @description Leave request approved successfully */
       200: {
         content: {
-          "application/json": components["schemas"]["MrfClaim"];
+          "application/json": components["schemas"]["LeaveRequest"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Calculate payroll
+   * @description Calculate payroll for employees
+   */
+  hr_calculate_payroll: {
+    requestBody: {
+      content: {
+        "application/json": {
+          /** Format: date */
+          period?: string;
+          employee_ids?: string[];
+        };
+      };
+    };
+    responses: {
+      /** @description Payroll calculated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["HrPayrollRun"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Approve payroll
+   * @description Approve a payroll run
+   */
+  hr_approve_payroll: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Payroll approved successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["HrPayrollRun"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Lock payroll
+   * @description Lock a payroll run
+   */
+  hr_lock_payroll: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Payroll locked successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["HrPayrollRun"];
         };
       };
       /** @description Error response */
@@ -17181,7 +22442,13 @@ export interface operations {
   };
   /**
    * Get home feed (categories and featured listings)
-   * @description Returns categories and featured/recent listings for marketplace home page
+   * @description Returns categories and featured/recent listings for marketplace home page.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/home, web-app:knz/home
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   knz_get_home_feed: {
     parameters: {
@@ -17203,7 +22470,13 @@ export interface operations {
   };
   /**
    * Search listings
-   * @description Search and filter marketplace listings
+   * @description Search and filter marketplace listings.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/search, web-app:knz/search
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   knz_search_listings: {
     parameters: {
@@ -17230,7 +22503,13 @@ export interface operations {
   };
   /**
    * List categories
-   * @description Get list of active categories
+   * @description Get list of active categories.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/categories, web-app:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
    */
   knz_get_categories: {
     parameters: {
@@ -17250,7 +22529,13 @@ export interface operations {
   };
   /**
    * Get listing by ID
-   * @description Retrieve a single listing by ID
+   * @description Retrieve a single listing by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-TRACE=1.0
    */
   knz_get_listing: {
     parameters: {
@@ -17265,18 +22550,19 @@ export interface operations {
           "application/json": components["schemas"]["Listing"];
         };
       };
-      /** @description Listing not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Toggle favorite for a listing
-   * @description Add or remove a listing from user favorites
+   * @description Add or remove a listing from user favorites.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_toggle_favorite: {
     parameters: {
@@ -17291,14 +22577,20 @@ export interface operations {
           "application/json": components["schemas"]["FavoriteToggleResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List user favorites
-   * @description Get list of user's favorite listings
+   * @description Get list of user's favorite listings.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:knz/favorites, web-app:knz/favorites
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_get_favorites: {
     parameters: {
@@ -17314,13 +22606,19 @@ export interface operations {
           "application/json": components["schemas"]["FavoritesResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List orders
-   * @description Get list of user orders (as buyer or seller)
+   * @description Get list of user orders (as buyer or seller).
+   *
+   * Service Scope: KNZ
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: app-user:knz/orders, web-app:knz/orders
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_list_orders: {
     parameters: {
@@ -17339,15 +22637,26 @@ export interface operations {
           "application/json": components["schemas"]["OrdersListResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Create a new KNZ order
    * @description Create a new order for a marketplace listing. Requires Idempotency-Key header.
+   *
+   * Service Scope: KNZ+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_create_order: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["CreateOrderRequest"];
@@ -17360,15 +22669,21 @@ export interface operations {
           "application/json": components["schemas"]["KnzOrder"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
-      409: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get order by ID
-   * @description Retrieve a single order by ID
+   * @description Retrieve a single order by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_get_order: {
     parameters: {
@@ -17383,17 +22698,26 @@ export interface operations {
           "application/json": components["schemas"]["KnzOrder"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Fund escrow for an order
    * @description Create escrow hold for order payment. Requires Idempotency-Key header.
+   *
+   * Service Scope: KNZ+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_fund_escrow: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         id: string;
       };
@@ -17405,18 +22729,27 @@ export interface operations {
           "application/json": components["schemas"]["KnzOrder"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
-      409: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Dispatch order to DLS for delivery
    * @description Create DLS delivery job for order. Requires Idempotency-Key header.
+   *
+   * Service Scope: KNZ+DSH
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_dispatch_dls: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         id: string;
       };
@@ -17428,16 +22761,22 @@ export interface operations {
           "application/json": components["schemas"]["DispatchDlsResponse"];
         };
       };
-      400: components["schemas"]["Problem"];
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
-      409: components["schemas"]["Problem"];
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Cancel an order
-   * @description Cancel an order (buyer only)
+   * @description Cancel an order (buyer only).
+   *
+   * Service Scope: KNZ+WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:knz/order-details, web-app:knz/order-details
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
    */
   knz_cancel_order: {
     parameters: {
@@ -17452,15 +22791,21 @@ export interface operations {
           "application/json": components["schemas"]["KnzOrder"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
-      409: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
+      409: components["responses"]["Conflict"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List chat messages for a listing
-   * @description Get chat messages between buyer and seller for a listing
+   * @description Get chat messages between buyer and seller for a listing.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   knz_list_chat_messages: {
     parameters: {
@@ -17479,14 +22824,20 @@ export interface operations {
           "application/json": components["schemas"]["ChatMessagesResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Send a chat message
-   * @description Send a message in listing chat thread
+   * @description Send a message in listing chat thread.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   knz_send_chat_message: {
     parameters: {
@@ -17506,14 +22857,20 @@ export interface operations {
           "application/json": components["schemas"]["KnzChatMessage"];
         };
       };
-      401: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Mark messages as read
-   * @description Mark chat messages as read
+   * @description Mark chat messages as read.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
    */
   knz_mark_messages_read: {
     parameters: {
@@ -17537,13 +22894,19 @@ export interface operations {
           };
         };
       };
-      401: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Report abuse for a listing
-   * @description Create an abuse report for a listing
+   * @description Create an abuse report for a listing.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:knz/listing-details, web-app:knz/listing-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
    */
   knz_create_abuse_report: {
     requestBody: {
@@ -17558,13 +22921,19 @@ export interface operations {
           "application/json": components["schemas"]["AbuseReport"];
         };
       };
-      404: components["schemas"]["Problem"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List categories
-   * @description Get list of categories with filtering
+   * @description Get list of categories with filtering.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_list_categories: {
     parameters: {
@@ -17583,16 +22952,27 @@ export interface operations {
           "application/json": components["schemas"]["Category"][];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Create a new category
    * @description Create a new marketplace category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_create_category: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["CreateCategoryRequest"];
@@ -17605,15 +22985,21 @@ export interface operations {
           "application/json": components["schemas"]["Category"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      409: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      409: components["responses"]["Conflict"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get category by ID
-   * @description Retrieve a single category by ID
+   * @description Retrieve a single category by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_get_category: {
     parameters: {
@@ -17628,18 +23014,27 @@ export interface operations {
           "application/json": components["schemas"]["Category"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Update a category
    * @description Update an existing category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_update_category: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         category_id: string;
       };
@@ -17656,18 +23051,27 @@ export interface operations {
           "application/json": components["schemas"]["Category"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Enable a category
    * @description Enable a category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_enable_category: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         category_id: string;
       };
@@ -17679,18 +23083,27 @@ export interface operations {
           "application/json": components["schemas"]["Category"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Disable a category
    * @description Disable a category. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:knz/categories
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_admin_disable_category: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         category_id: string;
       };
@@ -17702,15 +23115,21 @@ export interface operations {
           "application/json": components["schemas"]["Category"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List fee profiles
-   * @description Get list of fee profiles with filtering
+   * @description Get list of fee profiles with filtering.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_list_fee_profiles: {
     parameters: {
@@ -17728,16 +23147,27 @@ export interface operations {
           "application/json": components["schemas"]["FeeProfile"][];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Create a new fee profile
    * @description Create a new fee profile. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_create_fee_profile: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["CreateFeeProfileRequest"];
@@ -17750,15 +23180,21 @@ export interface operations {
           "application/json": components["schemas"]["FeeProfile"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      409: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      409: components["responses"]["Conflict"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get fee profile by ID
-   * @description Retrieve a single fee profile by ID
+   * @description Retrieve a single fee profile by ID.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_get_fee_profile: {
     parameters: {
@@ -17773,18 +23209,27 @@ export interface operations {
           "application/json": components["schemas"]["FeeProfile"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Update a fee profile
    * @description Update an existing fee profile. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_update_fee_profile: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         id: string;
       };
@@ -17801,15 +23246,21 @@ export interface operations {
           "application/json": components["schemas"]["FeeProfile"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Find fee profiles by scope
-   * @description Find fee profiles matching a specific scope
+   * @description Find fee profiles matching a specific scope.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:knz/fees
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_admin_find_fee_profiles_by_scope: {
     parameters: {
@@ -17830,14 +23281,20 @@ export interface operations {
           "application/json": components["schemas"]["FeeProfile"][];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List abuse reports
-   * @description Get list of abuse reports with filtering
+   * @description Get list of abuse reports with filtering.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_list_abuse_reports: {
     parameters: {
@@ -17855,14 +23312,20 @@ export interface operations {
           "application/json": components["schemas"]["AbuseReportsListResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get abuse report by ID
-   * @description Retrieve a single abuse report by ID
+   * @description Retrieve a single abuse report by ID.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_get_abuse_report: {
     parameters: {
@@ -17877,18 +23340,27 @@ export interface operations {
           "application/json": components["schemas"]["AbuseReport"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Resolve an abuse report
-   * @description Resolve an abuse report with action (dismiss, resolve, escalate)
+   * @description Resolve an abuse report with action (dismiss, resolve, escalate).
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_resolve_abuse_report: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         id: string;
       };
@@ -17905,18 +23377,27 @@ export interface operations {
           "application/json": components["schemas"]["AbuseReport"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Moderate a listing
-   * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate)
+   * @description Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: dash-ops:knz/listings
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_admin_moderate_listing: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         id: string;
       };
@@ -17933,15 +23414,21 @@ export interface operations {
           "application/json": components["schemas"]["Listing"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List listings with filtering
-   * @description Get list of listings for reporting/analytics
+   * @description Get list of listings for reporting/analytics.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/listings
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_list_listings: {
     parameters: {
@@ -17960,14 +23447,20 @@ export interface operations {
           "application/json": components["schemas"]["ListingsListResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get listing by ID
-   * @description Retrieve a single listing by ID for reporting
+   * @description Retrieve a single listing by ID for reporting.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/listings
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_get_listing: {
     parameters: {
@@ -17982,15 +23475,21 @@ export interface operations {
           "application/json": components["schemas"]["Listing"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List orders with filtering
-   * @description Get list of orders for reporting/analytics
+   * @description Get list of orders for reporting/analytics.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/orders
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_list_orders: {
     parameters: {
@@ -18010,14 +23509,20 @@ export interface operations {
           "application/json": components["schemas"]["OrdersListResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get order by ID
-   * @description Retrieve a single order by ID for reporting
+   * @description Retrieve a single order by ID for reporting.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/orders
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_get_order: {
     parameters: {
@@ -18032,15 +23537,21 @@ export interface operations {
           "application/json": components["schemas"]["KnzOrder"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * List abuse reports with filtering
-   * @description Get list of abuse reports for reporting/analytics
+   * @description Get list of abuse reports for reporting/analytics.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-bi:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_list_abuse_reports: {
     parameters: {
@@ -18058,14 +23569,20 @@ export interface operations {
           "application/json": components["schemas"]["AbuseReportsListResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get abuse report by ID
-   * @description Retrieve a single abuse report by ID for reporting
+   * @description Retrieve a single abuse report by ID for reporting.
+   *
+   * Service Scope: KNZ+MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-bi:knz/abuse-reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_reporting_get_abuse_report: {
     parameters: {
@@ -18080,15 +23597,21 @@ export interface operations {
           "application/json": components["schemas"]["AbuseReport"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get KNZ metrics and KPIs
-   * @description Get marketplace metrics and KPIs
+   * @description Get marketplace metrics and KPIs.
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-bi:knz/metrics
+   * Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
    */
   knz_reporting_get_metrics: {
     parameters: {
@@ -18104,16 +23627,27 @@ export interface operations {
           "application/json": components["schemas"]["MetricsResponse"];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Export KNZ data (masked)
    * @description Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
+   *
+   * Service Scope: KNZ
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:knz/export
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
    */
   knz_export_data: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
     requestBody: {
       content: {
         "application/json": components["schemas"]["ExportDataRequest"];
@@ -18126,15 +23660,21 @@ export interface operations {
           "application/json": components["schemas"]["KnzExportResponse"];
         };
       };
-      400: components["schemas"]["Problem"];
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      400: components["responses"]["BadRequest"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get KNZ-related SSOT decisions
-   * @description Get SSOT decisions related to KNZ service
+   * @description Get SSOT decisions related to KNZ service.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/decisions
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_ssot_get_decisions: {
     parameters: {
@@ -18151,14 +23691,20 @@ export interface operations {
           "application/json": Record<string, never>[];
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get parity/trace/gaps for KNZ artifacts
-   * @description Get parity, traceability, and gap information for KNZ artifacts
+   * @description Get parity, traceability, and gap information for KNZ artifacts.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/parity
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_ssot_get_parity: {
     parameters: {
@@ -18174,14 +23720,20 @@ export interface operations {
           "application/json": Record<string, never>;
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Get guard statuses for KNZ
-   * @description Get status of all guards for KNZ service
+   * @description Get status of all guards for KNZ service.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/guards
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   knz_ssot_get_guard_statuses: {
     responses: {
@@ -18191,17 +23743,26 @@ export interface operations {
           "application/json": Record<string, never>;
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
       default: components["schemas"]["Problem"];
     };
   };
   /**
    * Approve an SSOT decision
    * @description Approve an SSOT decision. Requires Step-Up authentication.
+   *
+   * Service Scope: KNZ+SSOT
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-ssot:knz/decisions
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   knz_ssot_approve_decision: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
         id: string;
       };
@@ -18220,1292 +23781,10 @@ export interface operations {
           "application/json": Record<string, never>;
         };
       };
-      401: components["schemas"]["Problem"];
-      403: components["schemas"]["Problem"];
-      404: components["schemas"]["Problem"];
+      401: components["responses"]["Unauthorized"];
+      403: components["responses"]["Forbidden"];
+      404: components["responses"]["NotFound"];
       default: components["schemas"]["Problem"];
-    };
-  };
-  /**
-   * Create price quote and estimated arrival time
-   * @description Create a price quote for a trip between pickup and dropoff locations
-   */
-  amn_quote_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateQuoteRequest"];
-      };
-    };
-    responses: {
-      /** @description Quote created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["AmnQuoteResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * List passenger trips
-   * @description List trips for the authenticated passenger with cursor-based pagination
-   */
-  amn_trips_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description List of trips */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripListResponse"];
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Create new trip from accepted quote
-   * @description Create a new trip based on an accepted quote
-   */
-  amn_trip_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateTripRequest"];
-      };
-    };
-    responses: {
-      /** @description Trip created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Get trip details
-   * @description Get current status and details of a specific trip
-   */
-  amn_trip_get: {
-    parameters: {
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    responses: {
-      /** @description Trip details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Cancel trip (passenger)
-   * @description Cancel a pending or in-progress trip
-   */
-  amn_trip_cancel: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody?: {
-      content: {
-        "application/json": {
-          /** @description Cancellation reason */
-          reason?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Trip cancelled successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Rate completed trip
-   * @description Submit rating and feedback for a completed trip
-   */
-  amn_trip_rate: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RateTripRequest"];
-      };
-    };
-    responses: {
-      /** @description Rating submitted successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Create SOS event (passenger)
-   * @description Trigger an SOS event for an in-progress trip
-   */
-  amn_trip_sos: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateSosRequest"];
-      };
-    };
-    responses: {
-      /** @description SOS event created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["SosEventResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Create counter offer (passenger)
-   * @description Create a counter offer for trip pricing
-   */
-  amn_trip_offer_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateOfferRequest"];
-      };
-    };
-    responses: {
-      /** @description Offer created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["OfferResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Accept captain's offer (passenger)
-   * @description Accept a counter offer from captain
-   */
-  amn_trip_offer_accept: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-        offer_id: components["parameters"]["OfferId"];
-      };
-    };
-    responses: {
-      /** @description Offer accepted successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["OfferResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Autocomplete places
-   * @description Get place suggestions for pickup/dropoff locations
-   */
-  amn_places_autocomplete: {
-    parameters: {
-      query: {
-        /** @description Search query */
-        query: string;
-        /** @description City code for filtering */
-        city_code?: string;
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description List of place suggestions */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PlacesAutocompleteResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Get assigned trip details (captain)
-   * @description Get details of assigned trip for captain
-   */
-  amn_trip_get_assigned: {
-    parameters: {
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    responses: {
-      /** @description Trip details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Accept assigned trip (captain)
-   * @description Accept an assigned trip
-   */
-  amn_trip_accept: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody?: {
-      content: {
-        "application/json": {
-          notes?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Trip accepted successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Update trip status (captain)
-   * @description Update trip status (arrived, onboard, in_trip, completed)
-   */
-  amn_trip_update_status: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateTripStatusRequest"];
-      };
-    };
-    responses: {
-      /** @description Status updated successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Confirm payment (captain)
-   * @description Confirm payment receipt (cash) or verify wallet payment
-   */
-  amn_trip_confirm_payment: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConfirmPaymentRequest"];
-      };
-    };
-    responses: {
-      /** @description Payment confirmed successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Create SOS event (captain)
-   * @description Trigger an SOS event for an in-progress trip (captain)
-   */
-  amn_trip_sos_driver: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateSosRequest"];
-      };
-    };
-    responses: {
-      /** @description SOS event created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["SosEventResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Respond to passenger offer (captain)
-   * @description Accept, reject, or counter passenger's offer
-   */
-  amn_trip_offer_respond: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-        offer_id: components["parameters"]["OfferId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RespondOfferRequest"];
-      };
-    };
-    responses: {
-      /** @description Offer response processed successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["OfferResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * List pending offers (captain)
-   * @description List pending trip offers for the authenticated captain
-   */
-  amn_captain_offers_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description List of pending offers */
-      200: {
-        content: {
-          "application/json": {
-            offers?: components["schemas"]["OfferResponse"][];
-          };
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Accept offer (captain)
-   * @description Accept a trip offer
-   */
-  amn_captain_offer_accept: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        offer_id: components["parameters"]["OfferId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RespondOfferRequest"];
-      };
-    };
-    responses: {
-      /** @description Offer accepted successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * List captain trips
-   * @description List trips for the authenticated captain with cursor-based pagination
-   */
-  amn_captain_trips_list: {
-    parameters: {
-      query?: {
-        /** @description Filter by trip status */
-        status?: "pending" | "searching" | "accepted" | "arrived" | "onboard" | "in_trip" | "completed" | "cancelled" | "disputed" | "sos";
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description List of trips */
-      200: {
-        content: {
-          "application/json": {
-            items?: components["schemas"]["TripResponse"][];
-            nextCursor?: string;
-          };
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Update trip status (captain)
-   * @description Update trip status (arrived, onboard, in_trip, completed)
-   */
-  amn_captain_trip_update_status: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        trip_id: components["parameters"]["TripId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateTripStatusRequest"];
-      };
-    };
-    responses: {
-      /** @description Status updated successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["TripResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Start fare negotiation (passenger)
-   * @description Start a fare negotiation session for an offer. SSOT: 2 rounds max, 90s timeout per round, 80-120% range
-   */
-  amn_negotiation_start: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["StartNegotiationRequest"];
-      };
-    };
-    responses: {
-      /** @description Negotiation session started successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["NegotiationResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Get negotiation session
-   * @description Get negotiation session details
-   */
-  amn_negotiation_get: {
-    parameters: {
-      path: {
-        /** @description Negotiation session ID */
-        session_id: string;
-      };
-    };
-    responses: {
-      /** @description Negotiation session details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["NegotiationResponse"];
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Propose next round (passenger)
-   * @description Propose a new fare for the next negotiation round
-   */
-  amn_negotiation_propose_next: {
-    parameters: {
-      path: {
-        /** @description Negotiation session ID */
-        session_id: string;
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ProposeNextRoundRequest"];
-      };
-    };
-    responses: {
-      /** @description Next round proposed successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["NegotiationResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * Respond to negotiation (captain)
-   * @description Accept or reject a negotiation proposal
-   */
-  amn_captain_negotiation_respond: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        /** @description Negotiation session ID */
-        session_id: string;
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RespondToNegotiationRequest"];
-      };
-    };
-    responses: {
-      /** @description Negotiation response processed successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["NegotiationResponse"];
-        };
-      };
-      400: components["responses"]["BadRequest"];
-      401: components["responses"]["Unauthorized"];
-      404: components["responses"]["NotFound"];
-      409: components["responses"]["Conflict"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * List negotiations (captain)
-   * @description List negotiation sessions for the authenticated captain
-   */
-  amn_captain_negotiations_list: {
-    parameters: {
-      query?: {
-        /** @description Filter by trip ID */
-        trip_id?: string;
-        /** @description Filter by offer ID */
-        offer_id?: string;
-      };
-    };
-    responses: {
-      /** @description List of negotiation sessions */
-      200: {
-        content: {
-          "application/json": {
-            negotiations?: components["schemas"]["NegotiationResponse"][];
-          };
-        };
-      };
-      401: components["responses"]["Unauthorized"];
-      500: components["responses"]["InternalServerError"];
-    };
-  };
-  /**
-   * List user requests
-   * @description List SND requests for the authenticated user
-   */
-  snd_requests_list_user: {
-    parameters: {
-      query?: {
-        status?: components["parameters"]["Status"];
-        type?: components["parameters"]["RequestType"];
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description Requests list */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequestList"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Create SND request
-   * @description Create a new SND request (instant or specialized).
-   *
-   * - **Instant**: Includes pricing calculation, routing, and completion workflow
-   * - **Specialized**: Chat-only tracking with external payment processing
-   *
-   * Requires Idempotency-Key header.
-   */
-  snd_requests_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SndCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description Request created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get request details
-   * @description Get SND request details (accessible by requester, captain, or provider)
-   */
-  snd_request_get_user: {
-    parameters: {
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    responses: {
-      /** @description Request details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Update request status
-   * @description Update request status (requester, captain, or provider)
-   */
-  snd_request_status_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateRequestStatus"];
-      };
-    };
-    responses: {
-      /** @description Status updated successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Close request with code
-   * @description Close instant request with 6-digit code and recipient name.
-   * Creates ledger entry via WLT adapter.
-   * Only for instant requests.
-   */
-  snd_request_close_with_code: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CloseRequest"];
-      };
-    };
-    responses: {
-      /** @description Request closed successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      /** @description Invalid close code or request type */
-      400: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * List chat messages
-   * @description List chat messages for a request (requester, captain, provider, or support)
-   */
-  snd_messages_list: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    responses: {
-      /** @description Chat messages list */
-      200: {
-        content: {
-          "application/json": components["schemas"]["ChatMessageList"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Send chat message
-   * @description Send a chat message (encrypted with AES-256-GCM, phone/link masked).
-   * Only for participants (requester, captain, or provider).
-   */
-  snd_message_create: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SndCreateChatMessage"];
-      };
-    };
-    responses: {
-      /** @description Message sent successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["SndChatMessage"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * List instant requests for captain
-   * @description List instant requests available for captain (instant type only)
-   */
-  snd_requests_list_captain: {
-    parameters: {
-      query?: {
-        status?: components["parameters"]["Status"];
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description Requests list */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequestList"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get request details
-   * @description Get instant request details for captain
-   */
-  snd_request_get_captain: {
-    parameters: {
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    responses: {
-      /** @description Request details */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Accept instant request
-   * @description Accept an instant request (captain only)
-   */
-  snd_request_accept_captain: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["AcceptRequest"];
-      };
-    };
-    responses: {
-      /** @description Request accepted successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      /** @description Invalid request type or status */
-      400: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Generate close code
-   * @description Generate 6-digit close code for instant request (captain only)
-   */
-  snd_request_generate_close_code: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    responses: {
-      /** @description Close code generated successfully */
-      200: {
-        content: {
-          "application/json": {
-            /**
-             * @description 6-digit close code
-             * @example 123456
-             */
-            close_code?: string;
-          };
-        };
-      };
-      /** @description Invalid request type or already closed */
-      400: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Update request status
-   * @description Update request status (captain only)
-   */
-  snd_request_status_update_captain: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdateRequestStatus"];
-      };
-    };
-    responses: {
-      /** @description Status updated successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * List chat messages
-   * @description List chat messages for a request (captain)
-   */
-  snd_messages_list_captain: {
-    parameters: {
-      query?: {
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    responses: {
-      /** @description Chat messages list */
-      200: {
-        content: {
-          "application/json": components["schemas"]["ChatMessageList"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Send chat message
-   * @description Send a chat message (captain)
-   */
-  snd_message_create_captain: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-      path: {
-        request_id: components["parameters"]["RequestId"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SndCreateChatMessage"];
-      };
-    };
-    responses: {
-      /** @description Message sent successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["SndChatMessage"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get SND configuration
-   * @description Get SND service configuration (admin only)
-   */
-  snd_admin_config_get: {
-    parameters: {
-      query?: {
-        scope?: components["parameters"]["SndConfigScope"];
-        scope_value?: components["parameters"]["ScopeValue"];
-        category_id?: components["parameters"]["CategoryId"];
-      };
-    };
-    responses: {
-      /** @description Configuration */
-      200: {
-        content: {
-          "application/json": {
-            config?: Record<string, never>;
-          };
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Update SND configuration
-   * @description Update SND service configuration (admin only, step-up required)
-   */
-  snd_admin_config_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SndUpdateConfig"];
-      };
-    };
-    responses: {
-      /** @description Configuration updated successfully */
-      200: {
-        content: {
-          "application/json": Record<string, never>;
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Update pricing profile
-   * @description Update pricing profile for instant requests (admin only, step-up required)
-   */
-  snd_admin_pricing_update: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UpdatePricingProfile"];
-      };
-    };
-    responses: {
-      /** @description Pricing profile updated successfully */
-      200: {
-        content: {
-          "application/json": Record<string, never>;
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get SND KPIs
-   * @description Get SND service KPIs and metrics (admin/ops/finance only)
-   */
-  snd_admin_kpis: {
-    parameters: {
-      query?: {
-        startDate?: string;
-        endDate?: string;
-      };
-    };
-    responses: {
-      /** @description KPIs and metrics */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndKPIs"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * List support cases
-   * @description List SND support cases (support only)
-   */
-  snd_support_cases_list: {
-    parameters: {
-      query?: {
-        status?: components["parameters"]["Status"];
-        type?: components["parameters"]["RequestType"];
-        category_id?: components["parameters"]["CategoryId"];
-        cursor?: components["parameters"]["Cursor"];
-        limit?: components["parameters"]["Limit"];
-      };
-    };
-    responses: {
-      /** @description Support cases list */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequestList"];
-        };
-      };
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Get case details
-   * @description Get support case details with audit messages (support only)
-   */
-  snd_support_case_detail: {
-    parameters: {
-      path: {
-        case_id: string;
-      };
-    };
-    responses: {
-      /** @description Case details with chat messages */
-      200: {
-        content: {
-          "application/json": {
-            request?: components["schemas"]["SndRequest"];
-            messages?: components["schemas"]["SndChatMessage"][];
-          };
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
-    };
-  };
-  /**
-   * Apply support action
-   * @description Apply support action (discount, cancel, reroute, manual close, escalate).
-   * Step-up required for sensitive operations.
-   */
-  snd_support_action_apply: {
-    parameters: {
-      header: {
-        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ApplySupportAction"];
-      };
-    };
-    responses: {
-      /** @description Action applied successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["SndRequest"];
-        };
-      };
-      404: components["responses"]["NotFound"];
-      default: components["responses"]["Problem"];
     };
   };
   /**
@@ -19517,6 +23796,12 @@ export interface operations {
    * **Auth:** Optional. Anonymous for web; JWT for personalized results in app.
    *
    * **Filters:** keyword, region, city, skills, experience_years, entity_type, status.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: web:kwd/search, app-user:kwd/search
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   kwd_listings_search: {
     parameters: {
@@ -19564,6 +23849,12 @@ export interface operations {
    * @description Get full details of a job listing.
    *
    * **Auth:** Optional. Published listings are publicly readable.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: web:kwd/listing, app-user:kwd/listing
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
    */
   kwd_listing_get: {
     parameters: {
@@ -19590,6 +23881,12 @@ export interface operations {
    * **Auth:** User JWT (owner) or Admin JWT.
    *
    * **Note:** Soft-delete or closed status based on policy. Audit retained up to 180 days.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-delete
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_delete: {
     parameters: {
@@ -19616,6 +23913,12 @@ export interface operations {
    * **Auth:** User JWT (owner) or Admin JWT.
    *
    * **Note:** Some fields may be locked after approval per policy.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-update
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_update: {
     parameters: {
@@ -19652,6 +23955,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Initial Status:** Typically pending_review (subject to moderation workflow).
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-create
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_create: {
     parameters: {
@@ -19688,6 +23997,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Severity:** Aggregated across multiple reports.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: app-user:kwd/listing-report
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-PRIVACY-EXPORT
    */
   kwd_listing_report: {
     parameters: {
@@ -19726,6 +24041,12 @@ export interface operations {
    * **Auth:** Admin JWT.
    *
    * **Pagination:** Cursor-based.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: medium
+   * Surface: dash-admin:kwd/review-queue
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC, G-PRIVACY-EXPORT
    */
   kwd_admin_listings_review: {
     parameters: {
@@ -19762,6 +24083,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Audit:** Immutable audit log; affects KPIs (admin_approval_time, rejection_rate).
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/decision
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   kwd_admin_listing_decision: {
     parameters: {
@@ -19799,6 +24126,12 @@ export interface operations {
    * @description Get skills catalog with synonyms for autocomplete and filters.
    *
    * **Auth:** Admin JWT.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/catalog/skills
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   kwd_admin_catalog: {
     responses: {
@@ -19820,6 +24153,12 @@ export interface operations {
    * **Auth:** Admin JWT + Step-Up.
    *
    * **Audit:** Immutable audit log; may trigger search index rebuild.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/catalog/skills
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   kwd_admin_catalog_update: {
     parameters: {
@@ -19851,6 +24190,12 @@ export interface operations {
    * @description Get current ranking configuration (weights for sponsored, freshness, proximity, text_score).
    *
    * **Auth:** Admin JWT.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/ranking
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
    */
   kwd_admin_ranking_config: {
     responses: {
@@ -19872,6 +24217,12 @@ export interface operations {
    * **Auth:** Admin JWT + Step-Up.
    *
    * **Audit:** Immutable audit log.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: low
+   * Surface: dash-admin:kwd/ranking
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
    */
   kwd_admin_ranking_update: {
     parameters: {
@@ -19905,6 +24256,12 @@ export interface operations {
    * **Auth:** Support JWT.
    *
    * **Pagination:** Cursor-based.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:kwd/reports
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
    */
   kwd_support_reports_inbox: {
     parameters: {
@@ -19937,6 +24294,12 @@ export interface operations {
    * @description Get full listing details including all reports and prior actions.
    *
    * **Auth:** Support JWT.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:kwd/listing-detail
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
    */
   kwd_support_listing_detail: {
     parameters: {
@@ -19967,6 +24330,12 @@ export interface operations {
    * **Idempotency:** Idempotency-Key header required.
    *
    * **Audit:** Immutable audit log; reason required.
+   *
+   * Service Scope: KWD
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:kwd/actions
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
    */
   kwd_support_action_apply: {
     parameters: {
@@ -19993,6 +24362,690 @@ export interface operations {
       403: components["responses"]["Forbidden"];
       404: components["responses"]["NotFound"];
       500: components["responses"]["InternalServerError"];
+    };
+  };
+  /**
+   * Service health probe
+   * @description Liveness/readiness probe for infrastructure monitoring.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: none
+   * Surface: system:health
+   * Guard Tags: G-TRACE=1.0
+   */
+  mrf_health: {
+    responses: {
+      /** @description Service is healthy */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfHealthResponse"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List reports
+   * @description List user's lost/found reports with optional filters.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/reports, web-app:mrf/reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_reports_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        type?: "lost" | "found";
+        status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+      };
+    };
+    responses: {
+      /** @description List of reports */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReportList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Create lost/found report
+   * @description Create a new lost or found item report. Triggers matching engine and notifications.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/report-create, web-app:mrf/report-create
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_report_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateReport"];
+      };
+    };
+    responses: {
+      /** @description Report created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["MrfReport"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Get report details
+   * @description Get detailed information about a specific report.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/report-details, web-app:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_report_get: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Report details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReport"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Get matches for report
+   * @description List all matches found for a specific report.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/report-matches, web-app:mrf/report-matches
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_report_matches_list: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description List of matches */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfMatchList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Respond to match
+   * @description Accept or decline a match. Triggers notifications.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/match-respond, web-app:mrf/match-respond
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_match_respond: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RespondMatch"];
+      };
+    };
+    responses: {
+      /** @description Match response processed */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfMatch"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Create claim
+   * @description Create a claim for item recovery. Requires match to be accepted.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/claim-create, web-app:mrf/claim-create
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_claim_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateClaim"];
+      };
+    };
+    responses: {
+      /** @description Claim created successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["MrfClaim"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * List chat messages
+   * @description List chat messages for a match. Messages are decrypted automatically.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/chat, web-app:mrf/chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description List of messages */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfChatMessageList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send an encrypted chat message. Content is encrypted with AES-256-GCM.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: app-user:mrf/chat, web-app:mrf/chat
+   * Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+   */
+  mrf_message_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MrfCreateMessage"];
+      };
+    };
+    responses: {
+      /** @description Message sent */
+      201: {
+        content: {
+          "application/json": components["schemas"]["MrfChatMessage"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Admin list all reports
+   * @description List all reports with filters. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_reports_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        type?: "lost" | "found";
+        status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+      };
+    };
+    responses: {
+      /** @description List of reports */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReportList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Admin get report details
+   * @description Get detailed information about a specific report. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_report_get: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Report details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReport"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Update report status
+   * @description Update report status. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_report_status_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          status: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+        };
+      };
+    };
+    responses: {
+      /** @description Report status updated */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReport"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Admin list all claims
+   * @description List all claims with optional status filter. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claims
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_claims_list: {
+    parameters: {
+      query?: {
+        status?: "pending" | "verified" | "approved" | "rejected" | "completed" | "cancelled";
+      };
+    };
+    responses: {
+      /** @description List of claims */
+      200: {
+        content: {
+          "application/json": {
+            claims?: components["schemas"]["MrfClaim"][];
+          };
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Admin get claim details
+   * @description Get detailed information about a specific claim. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_claim_get: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Claim details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfClaim"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Approve claim
+   * @description Approve a claim. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_claim_approve: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Claim approved */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfClaim"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Reject claim
+   * @description Reject a claim with reason. Step-Up authentication required.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-admin:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_admin_claim_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        id: string;
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          reason: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Claim rejected */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfClaim"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Support list reports
+   * @description List reports for support operations.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/reports
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_support_reports_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        type?: "lost" | "found";
+        status?: "pending" | "matched" | "claimed" | "recovered" | "closed" | "expired";
+      };
+    };
+    responses: {
+      /** @description List of reports */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReportList"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Support get report details
+   * @description Get detailed information about a specific report for support.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/report-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_support_report_get: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Report details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfReport"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Support get match details
+   * @description Get detailed information about a specific match for support.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/match-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_support_match_get: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Match details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfMatch"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  /**
+   * Support get claim details
+   * @description Get detailed information about a specific claim for support.
+   *
+   * Service Scope: MRF
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:mrf/claim-details
+   * Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+   */
+  mrf_support_claim_get: {
+    parameters: {
+      path: {
+        id: string;
+      };
+    };
+    responses: {
+      /** @description Claim details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MrfClaim"];
+        };
+      };
+      /** @description Error response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["Problem"];
+        };
+      };
     };
   };
   /**
@@ -20642,723 +25695,2166 @@ export interface operations {
     };
   };
   /**
-   * List assets
-   * @description List all fixed assets
+   * Get partner dashboard overview
+   * @description Get partner dashboard overview with today's stats, revenue, and alerts
    */
-  assets_list_assets: {
+  partner_portal_dashboard_get: {
+    responses: {
+      /** @description Dashboard overview */
+      200: {
+        content: {
+          "application/json": {
+            store_status?: Record<string, never>;
+            today?: {
+              orders_count?: number;
+              bookings_count?: number;
+              cancellations?: number;
+            };
+            revenue_today?: components["schemas"]["MoneyValue"];
+            alerts?: Record<string, never>[];
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List partner orders
+   * @description List orders for authenticated partner with filters and cursor pagination
+   */
+  partner_portal_orders_list: {
     parameters: {
       query?: {
-        cursor?: string;
-        limit?: number;
+        status?: components["parameters"]["Status"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
       };
     };
     responses: {
-      /** @description Assets list */
+      /** @description Orders list */
       200: {
         content: {
-          "application/json": components["schemas"]["Asset"][];
+          "application/json": {
+            items?: components["schemas"]["PartnerOrder"][];
+            next_cursor?: string | null;
+          };
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Create asset
-   * @description Create a new fixed asset
+   * Get order details
+   * @description Get order details by ID
    */
-  assets_create_asset: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateAssetRequest"];
-      };
-    };
-    responses: {
-      /** @description Asset created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["Asset"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Get asset by ID
-   * @description Get asset details by ID
-   */
-  assets_get_asset: {
+  partner_portal_orders_get: {
     parameters: {
       path: {
-        id: string;
+        order_id: components["parameters"]["OrderId"];
       };
     };
     responses: {
-      /** @description Asset found */
+      /** @description Order details */
       200: {
         content: {
-          "application/json": components["schemas"]["Asset"];
+          "application/json": components["schemas"]["PartnerOrderDetail"];
         };
       };
-      /** @description Asset not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Calculate depreciation
-   * @description Calculate depreciation for assets
+   * Accept order
+   * @description Accept order for fulfillment
    */
-  assets_calculate_depreciation: {
+  partner_portal_orders_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: components["parameters"]["OrderId"];
+      };
+    };
+    responses: {
+      /** @description Order accepted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerOrderDetail"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Reject order
+   * @description Reject order with reason
+   */
+  partner_portal_orders_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: components["parameters"]["OrderId"];
+      };
+    };
     requestBody: {
       content: {
-        "application/json": {
-          asset_id?: string;
-          /** Format: date */
-          period?: string;
-        };
+        "application/json": components["schemas"]["RejectOrderRequest"];
       };
     };
     responses: {
-      /** @description Depreciation calculated */
+      /** @description Order rejected successfully */
       200: {
         content: {
-          "application/json": components["schemas"]["DepreciationEntry"];
+          "application/json": components["schemas"]["PartnerOrderDetail"];
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * List all ledger accounts
-   * @description List all ledger accounts
+   * Mark order as ready
+   * @description Mark order as ready for pickup/delivery
    */
-  fin_list_ledger_accounts: {
+  partner_portal_orders_ready: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: components["parameters"]["OrderId"];
+      };
+    };
+    responses: {
+      /** @description Order marked as ready */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerOrderDetail"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Handoff order to platform
+   * @description Handoff order to platform captain for delivery
+   */
+  partner_portal_orders_handoff: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        order_id: components["parameters"]["OrderId"];
+      };
+    };
+    responses: {
+      /** @description Order handed off successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerOrderDetail"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List partner bookings
+   * @description List bookings for authenticated partner with filters and cursor pagination
+   */
+  partner_portal_bookings_list: {
     parameters: {
       query?: {
-        cursor?: string;
-        limit?: number;
+        status?: components["parameters"]["Status"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
       };
     };
     responses: {
-      /** @description Ledger accounts list */
+      /** @description Bookings list */
       200: {
         content: {
-          "application/json": components["schemas"]["LedgerAccount"][];
+          "application/json": {
+            items?: components["schemas"]["PartnerBooking"][];
+            next_cursor?: string | null;
+          };
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Create ledger account
-   * @description Create a new ledger account in chart of accounts
+   * Get booking details
+   * @description Get booking details by ID
    */
-  fin_create_ledger_account: {
+  partner_portal_bookings_get: {
+    parameters: {
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Booking details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerBookingDetail"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Confirm booking
+   * @description Confirm booking (partner only)
+   */
+  partner_portal_bookings_confirm: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
+    responses: {
+      /** @description Booking confirmed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerBookingDetail"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Reject booking
+   * @description Reject booking with reason
+   */
+  partner_portal_bookings_reject: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        booking_id: components["parameters"]["BookingId"];
+      };
+    };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["CreateLedgerAccountRequest"];
+        "application/json": components["schemas"]["RejectBookingRequest"];
       };
     };
     responses: {
-      /** @description Ledger account created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["LedgerAccount"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Get chart of accounts tree
-   * @description Get hierarchical chart of accounts tree
-   */
-  fin_get_chart_of_accounts_tree: {
-    responses: {
-      /** @description Chart of accounts tree */
+      /** @description Booking rejected successfully */
       200: {
         content: {
-          "application/json": components["schemas"]["LedgerAccountTree"];
+          "application/json": components["schemas"]["PartnerBookingDetail"];
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Get ledger account by ID
-   * @description Get ledger account details by ID
+   * Get finance overview
+   * @description Get finance overview with simplified numbers for partner
    */
-  fin_get_ledger_account: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
+  partner_portal_finance_overview_get: {
     responses: {
-      /** @description Ledger account found */
+      /** @description Finance overview */
       200: {
         content: {
-          "application/json": components["schemas"]["LedgerAccount"];
+          "application/json": components["schemas"]["FinanceOverview"];
         };
       };
-      /** @description Ledger account not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Create journal entry
-   * @description Create a new journal entry
+   * Get partner ledger view
+   * @description Get partner ledger transactions (read-only view from WLT)
    */
-  fin_create_journal_entry: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateJournalEntryRequest"];
-      };
-    };
-    responses: {
-      /** @description Journal entry created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["JournalEntry"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Get journal entry by ID
-   * @description Get journal entry details by ID
-   */
-  fin_get_journal_entry: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Journal entry found */
-      200: {
-        content: {
-          "application/json": components["schemas"]["JournalEntry"];
-        };
-      };
-      /** @description Journal entry not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Post journal entry
-   * @description Post a journal entry to ledger
-   */
-  fin_post_journal_entry: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Journal entry posted successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["JournalEntry"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Reverse journal entry
-   * @description Reverse a posted journal entry
-   */
-  fin_reverse_journal_entry: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Journal entry reversed successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["JournalEntry"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * List parties
-   * @description List all financial parties
-   */
-  fin_list_parties: {
+  partner_portal_finance_ledger_get: {
     parameters: {
       query?: {
-        cursor?: string;
-        limit?: number;
+        /** @description Service filter (DSH or ARB) */
+        service?: "DSH" | "ARB";
+        /** @description Transaction category */
+        category?: "sale" | "commission" | "settlement" | "refund" | "subscription_fee";
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
       };
     };
     responses: {
-      /** @description Parties list */
+      /** @description Ledger transactions */
       200: {
         content: {
-          "application/json": components["schemas"]["Party"][];
+          "application/json": {
+            items?: components["schemas"]["PartnerLedgerEntry"][];
+            next_cursor?: string | null;
+          };
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Create party
-   * @description Create a new financial party
+   * List partner settlements
+   * @description List settlement batches for authenticated partner (read-only)
    */
-  fin_create_party: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreatePartyRequest"];
+  partner_portal_finance_settlements_list: {
+    parameters: {
+      query?: {
+        /** @description Settlement status */
+        status?: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
       };
     };
     responses: {
-      /** @description Party created successfully */
+      /** @description Settlements list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["PartnerSettlementView"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Export finance report
+   * @description Export finance report as CSV or PDF
+   */
+  partner_portal_finance_exports_post: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ExportRequest"];
+      };
+    };
+    responses: {
+      /** @description Export request accepted */
+      202: {
+        content: {
+          "application/json": components["schemas"]["PartnerExportResponse"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get subscription status
+   * @description Get current Partner Pro subscription status and effects
+   */
+  partner_portal_subscriptions_status_get: {
+    responses: {
+      /** @description Subscription status */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerSubscriptionStatus"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get subscription plans
+   * @description Get available Partner Pro subscription plans
+   */
+  partner_portal_subscriptions_plans_get: {
+    responses: {
+      /** @description Subscription plans */
+      200: {
+        content: {
+          "application/json": {
+            plans?: components["schemas"]["PartnerSubscriptionPlan"][];
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Checkout subscription
+   * @description Request subscription upgrade/downgrade
+   */
+  partner_portal_subscriptions_checkout_post: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PartnerSubscriptionCheckoutRequest"];
+      };
+    };
+    responses: {
+      /** @description Subscription checkout successful */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerSubscriptionStatus"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Toggle store open/close
+   * @description Toggle store open/close status
+   */
+  partner_portal_store_toggle_post: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ToggleStoreRequest"];
+      };
+    };
+    responses: {
+      /** @description Store status updated */
+      200: {
+        content: {
+          "application/json": components["schemas"]["StoreStatus"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List partner branches
+   * @description List partner branches/stores
+   */
+  partner_portal_branches_list: {
+    responses: {
+      /** @description Branches list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["Branch"][];
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List user requests
+   * @description List SND requests for the authenticated user
+   */
+  snd_requests_list_user: {
+    parameters: {
+      query?: {
+        status?: components["parameters"]["Status"];
+        type?: components["parameters"]["RequestType"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Requests list */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequestList"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Create SND request
+   * @description Create a new specialized service request.
+   *
+   * Specialized requests are chat-only tracking with external payment processing.
+   *
+   * Requires Idempotency-Key header.
+   */
+  snd_requests_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndCreateRequest"];
+      };
+    };
+    responses: {
+      /** @description Request created successfully */
       201: {
         content: {
-          "application/json": components["schemas"]["Party"];
+          "application/json": components["schemas"]["SndRequest"];
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Get party by ID
-   * @description Get party details by ID
+   * Get request details
+   * @description Get SND request details (accessible by requester or provider)
    */
-  fin_get_party: {
+  snd_request_get_user: {
     parameters: {
       path: {
-        id: string;
+        request_id: components["parameters"]["RequestId"];
       };
     };
     responses: {
-      /** @description Party found */
+      /** @description Request details */
       200: {
         content: {
-          "application/json": components["schemas"]["Party"];
+          "application/json": components["schemas"]["SndRequest"];
         };
       };
-      /** @description Party not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Export payroll data
-   * @description Export payroll data for processing
+   * Update request status
+   * @description Update request status (requester or provider)
    */
-  fin_export_payroll: {
+  snd_request_status_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
     requestBody: {
       content: {
-        "application/json": {
-          payroll_run_id?: string;
-        };
+        "application/json": components["schemas"]["UpdateRequestStatus"];
       };
     };
     responses: {
-      /** @description Payroll data exported */
+      /** @description Status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List chat messages
+   * @description List chat messages for a request (requester, provider, or support)
+   */
+  snd_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Chat messages list */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ChatMessageList"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send a chat message (encrypted with AES-256-GCM, phone/link masked).
+   * Only for participants (requester or provider).
+   */
+  snd_message_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndCreateChatMessage"];
+      };
+    };
+    responses: {
+      /** @description Message sent successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["SndChatMessage"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List available specialized requests for provider
+   * @description List pending specialized requests available for provider assignment
+   */
+  snd_provider_requests_list: {
+    parameters: {
+      query?: {
+        category_id?: components["parameters"]["CategoryId"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description List of requests */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["SndRequest"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get specialized request details
+   * @description Get specialized request details for provider
+   */
+  snd_provider_request_get: {
+    parameters: {
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Request details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Accept specialized request
+   * @description Accept a specialized request (provider only)
+   */
+  snd_provider_request_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Request accepted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update request status
+   * @description Update request status (provider only)
+   */
+  snd_provider_request_status_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndUpdateRequestStatus"];
+      };
+    };
+    responses: {
+      /** @description Status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get chat messages for request
+   * @description List chat messages for a request (provider)
+   */
+  snd_provider_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description List of messages */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["SndChatMessage"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send a chat message (provider)
+   */
+  snd_provider_message_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndCreateChatMessage"];
+      };
+    };
+    responses: {
+      /** @description Message sent successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["SndChatMessage"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Complete specialized service request
+   * @description Complete a specialized service request (provider only)
+   */
+  snd_provider_request_complete: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Request completed successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List instant requests for captain
+   * @description List instant requests available for captain (instant type only)
+   */
+  snd_captain_requests_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Requests list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["SndRequest"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get request details
+   * @description Get instant request details for captain
+   */
+  snd_captain_request_get: {
+    parameters: {
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Request details */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Accept instant request
+   * @description Accept an instant request (captain only)
+   */
+  snd_captain_request_accept: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    requestBody?: {
+      content: {
+        "application/json": Record<string, never>;
+      };
+    };
+    responses: {
+      /** @description Request accepted successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      400: components["responses"]["Problem"];
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update request status
+   * @description Update request status (captain only)
+   */
+  snd_captain_request_status_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndUpdateRequestStatus"];
+      };
+    };
+    responses: {
+      /** @description Status updated successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Generate close code
+   * @description Generate 6-digit close code for instant request (captain only)
+   */
+  snd_captain_request_generate_close_code: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Close code generated successfully */
+      200: {
+        content: {
+          "application/json": {
+            close_code?: string;
+          };
+        };
+      };
+      400: components["responses"]["Problem"];
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List chat messages
+   * @description List chat messages for a request (captain)
+   */
+  snd_captain_messages_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    responses: {
+      /** @description Chat messages list */
+      200: {
+        content: {
+          "application/json": {
+            items?: components["schemas"]["SndChatMessage"][];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Send chat message
+   * @description Send a chat message (captain)
+   */
+  snd_captain_message_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        request_id: components["parameters"]["RequestId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndCreateChatMessage"];
+      };
+    };
+    responses: {
+      /** @description Message sent successfully */
+      201: {
+        content: {
+          "application/json": components["schemas"]["SndChatMessage"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get SND configuration
+   * @description Get SND service configuration (admin only)
+   */
+  snd_admin_config_get: {
+    parameters: {
+      query?: {
+        scope?: components["parameters"]["SndConfigScope"];
+        scope_value?: components["parameters"]["ScopeValue"];
+        category_id?: components["parameters"]["CategoryId"];
+      };
+    };
+    responses: {
+      /** @description Configuration */
+      200: {
+        content: {
+          "application/json": {
+            config?: Record<string, never>;
+          };
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Update SND configuration
+   * @description Update SND service configuration (admin only, step-up required)
+   */
+  snd_admin_config_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SndUpdateConfig"];
+      };
+    };
+    responses: {
+      /** @description Configuration updated successfully */
       200: {
         content: {
           "application/json": Record<string, never>;
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["Problem"];
     };
   };
   /**
-   * Export settlement data
-   * @description Export settlement data for processing
+   * Get SND KPIs
+   * @description Get SND service KPIs and metrics (admin/ops/finance only)
    */
-  fin_export_settlement: {
+  snd_admin_kpis: {
+    parameters: {
+      query?: {
+        startDate?: string;
+        endDate?: string;
+      };
+    };
+    responses: {
+      /** @description KPIs and metrics */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndKPIs"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * List support cases
+   * @description List SND support cases (support only)
+   */
+  snd_support_cases_list: {
+    parameters: {
+      query?: {
+        status?: components["parameters"]["Status"];
+        type?: components["parameters"]["RequestType"];
+        category_id?: components["parameters"]["CategoryId"];
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description Support cases list */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequestList"];
+        };
+      };
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Get case details
+   * @description Get support case details with audit messages (support only)
+   */
+  snd_support_case_detail: {
+    parameters: {
+      path: {
+        case_id: string;
+      };
+    };
+    responses: {
+      /** @description Case details with chat messages */
+      200: {
+        content: {
+          "application/json": {
+            request?: components["schemas"]["SndRequest"];
+            messages?: components["schemas"]["SndChatMessage"][];
+          };
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * Apply support action
+   * @description Apply support action (discount, cancel, reroute, manual close, escalate).
+   * Step-up required for sensitive operations.
+   */
+  snd_support_action_apply: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ApplySupportAction"];
+      };
+    };
+    responses: {
+      /** @description Action applied successfully */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SndRequest"];
+        };
+      };
+      404: components["responses"]["NotFound"];
+      default: components["responses"]["Problem"];
+    };
+  };
+  /**
+   * إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
+   * @description Creates a new wallet payment intent for an upstream order while enforcing idempotency.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:checkout.payment
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  wlt_intents_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PaymentIntentCreateRequest"];
+      };
+    };
+    responses: {
+      /** @description تم إنشاء نية الدفع. */
+      201: {
+        content: {
+          "application/json": components["schemas"]["PaymentIntent"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * استعلام حالة نية الدفع الحالية.
+   * @description Retrieves the latest state of an existing wallet payment intent.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:checkout.payment
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_intents_get: {
+    parameters: {
+      path: {
+        intent_id: components["parameters"]["IntentId"];
+      };
+    };
+    responses: {
+      /** @description بيانات نية الدفع الحالية. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentIntent"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تأكيد نية الدفع بعد رد مزود الدفع.
+   * @description Confirms a wallet payment intent using the PSP callback payload.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-user:checkout.payment
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
+   */
+  wlt_intents_confirm: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        intent_id: components["parameters"]["IntentId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PaymentConfirmationRequest"];
+      };
+    };
+    responses: {
+      /** @description تم تأكيد نية الدفع. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentIntent"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
+   * @description Applies a capture delta to align wallet settlement amounts with downstream order changes.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:settlements.capture
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
+   */
+  wlt_capture_adjust: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        intent_id: components["parameters"]["IntentId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CaptureAdjustRequest"];
+      };
+    };
+    responses: {
+      /** @description تم تعديل قيمة الالتقاط. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentIntent"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
+   * @description Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: system:webhooks.refunds
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
+   */
+  wlt_refunds_inbound: {
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WltRefundWebhook"];
+      };
+    };
+    responses: {
+      /** @description تم قبول الحدث. */
+      204: {
+        content: never;
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * استعلام رصيد حساب محفظة محدد.
+   * @description Retrieves the current balance for a specific wallet account.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-user:wlt.wallet
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_accounts_balance: {
+    parameters: {
+      path: {
+        account_id: components["parameters"]["AccountId"];
+      };
+    };
+    responses: {
+      /** @description تم استرجاع الرصيد بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["BalanceResponse"];
+        };
+      };
+      /** @description الحساب غير موجود. */
+      404: components["responses"]["StandardError"];
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * قائمة المعاملات المالية للحساب.
+   * @description Lists ledger transactions for a wallet account with cursor pagination.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-user:wlt.wallet
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+   */
+  wlt_accounts_transactions: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        /** @description تصنيف المعاملة للفلترة. */
+        category?: "PAYMENT" | "SETTLEMENT" | "HOLD" | "TRANSFER" | "CHARGE" | "REFUND" | "COMMISSION";
+        /** @description مرجع الخدمة للفلترة (DSH/ARB/AMN). */
+        service_ref?: string;
+        /** @description تاريخ البداية للفلترة. */
+        date_from?: string;
+        /** @description تاريخ النهاية للفلترة. */
+        date_to?: string;
+      };
+      path: {
+        account_id: components["parameters"]["AccountId"];
+      };
+    };
+    responses: {
+      /** @description تم استرجاع المعاملات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TransactionsResponse"];
+        };
+      };
+      /** @description الحساب غير موجود. */
+      404: components["responses"]["StandardError"];
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تحويل داخلي بين حسابات المحفظة.
+   * @description Executes an internal transfer between two wallet accounts.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: system:transfers
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+   */
+  wlt_transfers_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["InternalTransferRequest"];
+      };
+    };
+    responses: {
+      /** @description تم التحويل بنجاح. */
+      201: {
+        content: {
+          "application/json": components["schemas"]["TransferResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * إنشاء حجز (escrow/hold) على حساب.
+   * @description Creates an escrow hold on a customer account for an order/booking/trip.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:holds
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
+   */
+  wlt_holds_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateHoldRequest"];
+      };
+    };
+    responses: {
+      /** @description تم إنشاء الحجز بنجاح. */
+      201: {
+        content: {
+          "application/json": components["schemas"]["HoldResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * حالة الاشتراك الحالية للشريك
+   * @description Gets current subscription status for partner.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.status
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_subscriptions_status: {
+    responses: {
+      /** @description حالة الاشتراك */
+      200: {
+        content: {
+          "application/json": {
+            plan_code?: string;
+            plan_name?: string;
+            status?: string;
+            /** Format: date */
+            start_date?: string;
+            /** Format: date */
+            end_date?: string | null;
+            commission_effect?: string;
+          };
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * قائمة خطط الاشتراك المتاحة
+   * @description Gets available subscription plans (Free, Pro, Pro+).
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.plans
+   * Guard Tags: G-TRACE=1.0
+   */
+  wlt_subscriptions_plans: {
+    responses: {
+      /** @description قائمة الخطط */
+      200: {
+        content: {
+          "application/json": {
+            plans?: {
+                code?: string;
+                name?: string;
+                name_ar?: string;
+                price?: number;
+                billing_cycle?: string;
+                benefits?: unknown[];
+                commission_discount_pct?: number;
+                base_commission_pct?: number;
+                default_commission_pct_without_plan?: number;
+                listing_rank_boost?: number;
+                featured_badge?: boolean;
+                access_to_shared_coupons?: boolean;
+                access_to_marketing_tools?: boolean;
+              }[];
+          };
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * إتمام شراء اشتراك
+   * @description Checks out subscription with payment via wallet balance or settlement deduction.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-partner:subscriptions.checkout
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
+   */
+  wlt_subscriptions_checkout: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
     requestBody: {
       content: {
         "application/json": {
-          settlement_batch_id?: string;
+          plan_code: string;
+          /** @enum {string} */
+          billing_cycle: "monthly" | "quarterly" | "yearly";
+          /** @enum {string} */
+          payment_method?: "settlement_deduction" | "wallet_balance";
         };
       };
     };
     responses: {
-      /** @description Settlement data exported */
+      /** @description تم شراء الاشتراك بنجاح */
+      200: {
+        content: {
+          "application/json": {
+            plan_code?: string;
+            plan_name?: string;
+            status?: string;
+            /** Format: date */
+            start_date?: string;
+            /** Format: date */
+            end_date?: string | null;
+            commission_effect?: string;
+          };
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * قائمة فواتير الاشتراك
+   * @description List partner subscription invoices.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.invoices
+   * Guard Tags: G-TRACE=1.0, G-PAGINATION
+   */
+  wlt_subscriptions_invoices_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+      };
+    };
+    responses: {
+      /** @description قائمة الفواتير */
+      200: {
+        content: {
+          "application/json": {
+            items?: Record<string, never>[];
+            next_cursor?: string | null;
+          };
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تفاصيل فاتورة الاشتراك
+   * @description Get subscription invoice details.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: low
+   * Surface: app-partner:subscriptions.invoice
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_subscriptions_invoice_get: {
+    parameters: {
+      path: {
+        invoice_id: string;
+      };
+    };
+    responses: {
+      /** @description تفاصيل الفاتورة */
       200: {
         content: {
           "application/json": Record<string, never>;
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      404: components["responses"]["StandardError"];
+      default: components["responses"]["StandardError"];
     };
   };
   /**
-   * List employees
-   * @description List all employees
+   * إلغاء الاشتراك
+   * @description Cancel subscription.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-partner:subscriptions.cancel
+   * Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
    */
-  hr_list_employees: {
+  wlt_subscriptions_cancel: {
     parameters: {
-      query?: {
-        cursor?: string;
-        limit?: number;
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
       };
     };
-    responses: {
-      /** @description Employees list */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Employee"][];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Create employee
-   * @description Create a new employee record
-   */
-  hr_create_employee: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateEmployeeRequest"];
-      };
-    };
-    responses: {
-      /** @description Employee created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["Employee"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Get employee by ID
-   * @description Get employee details by ID
-   */
-  hr_get_employee: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Employee found */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Employee"];
-        };
-      };
-      /** @description Employee not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Record attendance
-   * @description Record employee attendance
-   */
-  hr_record_attendance: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RecordAttendanceRequest"];
-      };
-    };
-    responses: {
-      /** @description Attendance recorded successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["AttendanceRecord"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Get attendance summary
-   * @description Get attendance summary for employee
-   */
-  hr_get_attendance_summary: {
-    parameters: {
-      query?: {
-        start_date?: string;
-        end_date?: string;
-      };
-      path: {
-        employeeId: string;
-      };
-    };
-    responses: {
-      /** @description Attendance summary */
-      200: {
-        content: {
-          "application/json": components["schemas"]["AttendanceSummary"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Create leave request
-   * @description Create a new leave request
-   */
-  hr_create_leave_request: {
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CreateLeaveRequest"];
-      };
-    };
-    responses: {
-      /** @description Leave request created successfully */
-      201: {
-        content: {
-          "application/json": components["schemas"]["LeaveRequest"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Approve leave request
-   * @description Approve a leave request
-   */
-  hr_approve_leave_request: {
-    parameters: {
-      path: {
-        id: string;
-      };
-    };
-    responses: {
-      /** @description Leave request approved successfully */
-      200: {
-        content: {
-          "application/json": components["schemas"]["LeaveRequest"];
-        };
-      };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
-    };
-  };
-  /**
-   * Calculate payroll
-   * @description Calculate payroll for employees
-   */
-  hr_calculate_payroll: {
-    requestBody: {
+    requestBody?: {
       content: {
         "application/json": {
-          /** Format: date */
-          period?: string;
-          employee_ids?: string[];
+          reason?: string;
+          cancel_at_period_end?: boolean;
         };
       };
     };
     responses: {
-      /** @description Payroll calculated successfully */
+      /** @description تم إلغاء الاشتراك */
       200: {
         content: {
-          "application/json": components["schemas"]["HrPayrollRun"];
+          "application/json": {
+            id?: string;
+            plan_code?: string;
+            plan_name?: string;
+            status?: string;
+            /** Format: date-time */
+            cancelled_at?: string | null;
+            cancellation_reason?: string | null;
+            /** Format: date */
+            end_date?: string | null;
+          };
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["StandardError"];
     };
   };
   /**
-   * Approve payroll
-   * @description Approve a payroll run
+   * إطلاق حجز إلى الرصيد أو حساب مستهدف.
+   * @description Releases a hold to balance or target accounts.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:holds
+   * Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
    */
-  hr_approve_payroll: {
+  wlt_holds_release: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
-        id: string;
+        hold_id: components["parameters"]["HoldId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReleaseHoldRequest"];
       };
     };
     responses: {
-      /** @description Payroll approved successfully */
+      /** @description تم إطلاق الحجز بنجاح. */
       200: {
         content: {
-          "application/json": components["schemas"]["HrPayrollRun"];
+          "application/json": components["schemas"]["HoldResponse"];
         };
       };
-      /** @description Error response */
-      default: {
-        content: {
-          "application/json": components["schemas"]["Problem"];
-        };
-      };
+      default: components["responses"]["StandardError"];
     };
   };
   /**
-   * Lock payroll
-   * @description Lock a payroll run
+   * شحن عبر مقدم خدمة الدفع الخارجي.
+   * @description Charges via external payment provider and maps to wallet.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: system:payments.charge
+   * Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
    */
-  hr_lock_payroll: {
+  wlt_providers_charge: {
     parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
       path: {
-        id: string;
+        provider_code: components["parameters"]["ProviderCode"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ProviderChargeRequest"];
       };
     };
     responses: {
-      /** @description Payroll locked successfully */
+      /** @description تم بدء الشحن بنجاح. */
+      201: {
+        content: {
+          "application/json": components["schemas"]["ProviderChargeResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * Webhook لإشعارات مقدم الخدمة.
+   * @description Webhook endpoint for payment provider notifications with HMAC verification.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: system:webhooks.provider
+   * Guard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
+   */
+  wlt_providers_webhook: {
+    parameters: {
+      path: {
+        provider_code: components["parameters"]["ProviderCode"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ProviderWebhookPayload"];
+      };
+    };
+    responses: {
+      /** @description تم معالجة Webhook بنجاح. */
+      204: {
+        content: never;
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * قائمة دفعات التسوية.
+   * @description Lists settlement batches with cursor pagination.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: dash-finance:settlements
+   * Guard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT
+   */
+  wlt_settlements_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        /** @description حالة الدفعة للفلترة. */
+        status?: "draft" | "pending_approval" | "approved" | "exported" | "reconciled";
+        /** @description معرف الشريك للفلترة. */
+        partner_id?: string;
+      };
+    };
+    responses: {
+      /** @description تم استرجاع الدفعات بنجاح. */
       200: {
         content: {
-          "application/json": components["schemas"]["HrPayrollRun"];
+          "application/json": components["schemas"]["SettlementsResponse"];
         };
       };
-      /** @description Error response */
-      default: {
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * إنشاء دفعة تسوية جديدة.
+   * @description Creates a new settlement batch per criteria with Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: dash-finance:settlements
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
+   */
+  wlt_settlements_create: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CreateSettlementRequest"];
+      };
+    };
+    responses: {
+      /** @description تم إنشاء الدفعة بنجاح. */
+      201: {
         content: {
-          "application/json": components["schemas"]["Problem"];
+          "application/json": components["schemas"]["SettlementBatch"];
         };
       };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * الموافقة على دفعة تسوية (dual-sign).
+   * @description Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: high
+   * Surface: dash-finance:settlements
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC
+   */
+  wlt_settlements_approve: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+      path: {
+        batch_id: components["parameters"]["BatchId"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ApproveSettlementRequest"];
+      };
+    };
+    responses: {
+      /** @description تمت الموافقة بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["SettlementBatch"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تصدير بيانات مالية.
+   * @description Generates finance/HR statement export with privacy levels. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: high
+   * Surface: dash-finance:exports
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
+   */
+  wlt_exports_statements: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ExportStatementRequest"];
+      };
+    };
+    responses: {
+      /** @description تم إنشاء التصدير بنجاح. */
+      201: {
+        content: {
+          "application/json": components["schemas"]["ExportResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * نظرة عامة على الوضع المالي للشريك.
+   * @description Gets partner finance overview including total sales, commissions, net payable, and pending balance.
+   *
+   * Service Scope: WLT
+   * Finance Impact: high
+   * Privacy Impact: medium
+   * Surface: app-partner:partner.finance.overview
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_partner_finance_overview: {
+    responses: {
+      /** @description تم استرجاع البيانات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerFinanceOverview"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * دفتر الأستاذ للشريك.
+   * @description Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-partner:partner.ledger
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+   */
+  wlt_partner_ledger: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        /** @description فلترة حسب الخدمة (DSH/ARB). */
+        service?: string;
+        /** @description فلترة حسب التصنيف. */
+        category?: string;
+        /** @description تاريخ البداية. */
+        date_from?: string;
+        /** @description تاريخ النهاية. */
+        date_to?: string;
+      };
+    };
+    responses: {
+      /** @description تم استرجاع البيانات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerLedgerResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * قائمة تسويات الشريك.
+   * @description Lists partner settlements. Read-only, masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-partner:partner.settlements
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+   */
+  wlt_partner_settlements_list: {
+    parameters: {
+      query?: {
+        cursor?: components["parameters"]["Cursor"];
+        limit?: components["parameters"]["Limit"];
+        /** @description فلترة حسب الحالة. */
+        status?: string;
+      };
+    };
+    responses: {
+      /** @description تم استرجاع البيانات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerSettlementsResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تفاصيل تسوية شريك محدد.
+   * @description Gets settlement details for a partner. Read-only, masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: high
+   * Surface: app-partner:partner.settlements
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_partner_settlements_get: {
+    parameters: {
+      path: {
+        /** @description معرف التسوية. */
+        settlement_id: string;
+      };
+    };
+    responses: {
+      /** @description تم استرجاع البيانات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PartnerSettlementDetails"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تصدير تقرير مالي للشريك.
+   * @description Exports finance report for partner. Always masked.
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: high
+   * Surface: app-partner:partner.finance.overview
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_partner_exports: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PartnerExportRequest"];
+      };
+    };
+    responses: {
+      /** @description تم بدء التصدير بنجاح. */
+      202: {
+        content: {
+          "application/json": components["schemas"]["ExportResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * حدود COD للكابتن.
+   * @description Gets COD float/exposure limits for a captain.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: app-captain:captain.cod.limits
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+   */
+  wlt_cod_captains_limits: {
+    parameters: {
+      query?: {
+        /** @description معرف المدينة للفلترة. */
+        city_id?: string;
+        /** @description مرجع الخدمة للفلترة. */
+        service_ref?: string;
+      };
+      path: {
+        captain_id: components["parameters"]["CaptainId"];
+      };
+    };
+    responses: {
+      /** @description تم استرجاع البيانات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["CodLimitsResponse"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * استرجاع إعدادات WLT.
+   * @description Gets WLT runtime config (scoped VARs).
+   *
+   * Service Scope: WLT
+   * Finance Impact: low
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+   */
+  wlt_config_get: {
+    parameters: {
+      query: {
+        /** @description مفتاح المتغير. */
+        key: string;
+        /** @description النطاق (global/region/city/service). */
+        scope?: "global" | "region" | "city" | "service";
+        /** @description قيمة النطاق. */
+        scope_value?: string;
+      };
+    };
+    responses: {
+      /** @description تم استرجاع الإعدادات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["RuntimeConfig"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * تحديث إعدادات WLT.
+   * @description Updates WLT runtime config via preview/publish. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+   */
+  wlt_config_update: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateConfigRequest"];
+      };
+    };
+    responses: {
+      /** @description تم تحديث الإعدادات بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["RuntimeConfig"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * نشر إعدادات مسودة.
+   * @description Publishes draft config. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+   */
+  wlt_config_publish: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PublishConfigRequest"];
+      };
+    };
+    responses: {
+      /** @description تم النشر بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["RuntimeConfig"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * التراجع عن إعدادات منشورة.
+   * @description Rollbacks published config. Step-Up authentication required.
+   *
+   * Service Scope: WLT
+   * Finance Impact: medium
+   * Privacy Impact: medium
+   * Surface: dash-admin:admin.wallet.config
+   * Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+   */
+  wlt_config_rollback: {
+    parameters: {
+      header: {
+        "Idempotency-Key": components["parameters"]["Idempotency-Key"];
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RollbackConfigRequest"];
+      };
+    };
+    responses: {
+      /** @description تم التراجع بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["RuntimeConfig"];
+        };
+      };
+      default: components["responses"]["StandardError"];
+    };
+  };
+  /**
+   * لقطة محجوبة للحساب للتشخيص.
+   * @description Gets masked snapshot for support diagnostics.
+   *
+   * Service Scope: WLT
+   * Finance Impact: none
+   * Privacy Impact: high
+   * Surface: dash-support:support.wallet.snapshot
+   * Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
+   */
+  wlt_support_account_snapshot: {
+    parameters: {
+      path: {
+        account_id: components["parameters"]["AccountId"];
+      };
+    };
+    responses: {
+      /** @description تم استرجاع اللقطة بنجاح. */
+      200: {
+        content: {
+          "application/json": components["schemas"]["AccountSnapshot"];
+        };
+      };
+      /** @description الحساب غير موجود. */
+      404: components["responses"]["StandardError"];
+      default: components["responses"]["StandardError"];
     };
   };
 }
