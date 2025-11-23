@@ -1,0 +1,26 @@
+{
+  "name": "@bthwani/srv-knz",
+  "version": "1.1.0",
+  "description": "BThwani KNZ Service - Marketplace Service",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "private": true,
+  "scripts": {
+    "lint": "eslint \"src/**/*.ts\" --fix",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:cov": "jest --coverage",
+    "build": "tsc --build"
+  },
+  "keywords": [
+    "bthwani",
+    "knz",
+    "marketplace",
+    "trading",
+    "commerce",
+    "nestjs",
+    "typescript"
+  ],
+  "author": "BThwani Platform Team",
+  "license": "ISC"
+}

@@ -1,24 +1,31 @@
+/** Root ESLint config — minimal, بدون أي تكامل مع Prettier */
+
 module.exports = {
+  root: true,
+  ignorePatterns: ['dist', 'coverage', 'node_modules'],
   parser: '@typescript-eslint/parser',
   parserOptions: {
-    project: 'tsconfig.eslint.json',
-    tsconfigRootDir: __dirname,
     sourceType: 'module',
+    ecmaVersion: 2020,
+    ecmaFeatures: {
+      jsx: true,
+    },
   },
-  plugins: ['@typescript-eslint/eslint-plugin'],
-  extends: ['plugin:@typescript-eslint/recommended'],
-  root: true,
   env: {
+    es2020: true,
     node: true,
-    jest: true,
+    browser: true,
   },
-  ignorePatterns: ['.eslintrc.js', 'dist/**/*', 'coverage/**/*'],
+  plugins: ['@typescript-eslint'],
+  extends: [
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+  ],
   rules: {
-    '@typescript-eslint/interface-name-prefix': 'off',
-    '@typescript-eslint/explicit-function-return-type': 'off',
-    '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-explicit-any': 'error',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    // إلغاء أي إعدادات داخلية تحاول تفعيل prettier
+    'prettier/prettier': 'off',
   },
   overrides: [
     // Apply strict HTTP guard to apps, dashboards, and public web bundles

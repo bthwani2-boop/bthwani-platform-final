@@ -1,0 +1,27 @@
+{
+  "name": "@bthwani/srv-assets",
+  "version": "1.0.0",
+  "description": "BThwani ASSETS Service - Fixed Assets Service",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "private": true,
+  "scripts": {
+    "lint": "eslint \"src/**/*.ts\" --fix",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:cov": "jest --coverage",
+    "build": "tsc --build"
+  },
+  "keywords": [
+    "bthwani",
+    "assets",
+    "fixed-assets",
+    "depreciation",
+    "equipment",
+    "inventory",
+    "nestjs",
+    "typescript"
+  ],
+  "author": "BThwani Platform Team",
+  "license": "ISC"
+}

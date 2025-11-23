@@ -1,0 +1,26 @@
+{
+  "name": "@bthwani/srv-snd",
+  "version": "1.0.0",
+  "description": "BThwani SND Service - On-demand Services Service (سند)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "private": true,
+  "scripts": {
+    "lint": "eslint \"src/**/*.ts\" --fix",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:cov": "jest --coverage",
+    "build": "tsc --build"
+  },
+  "keywords": [
+    "bthwani",
+    "snd",
+    "on-demand",
+    "services",
+    "handyman",
+    "nestjs",
+    "typescript"
+  ],
+  "author": "BThwani Platform Team",
+  "license": "ISC"
+}
