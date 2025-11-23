@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, ActivityIndicator, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { tokens } from '../../lib/tokens';
 
 interface LoadingSpinnerProps {
   message?: string;
@@ -15,7 +16,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 
   return (
     <View style={styles.container}>
-      <ActivityIndicator size={size} color="#0066CC" />
+      <ActivityIndicator size={size} color={tokens.colors.primary.main} />
       {message && <Text style={styles.message}>{message}</Text>}
       {!message && <Text style={styles.message}>{t('common.loading')}</Text>}
     </View>
@@ -27,12 +28,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    padding: tokens.spacing[6],
   },
   message: {
-    marginTop: 16,
-    fontSize: 14,
-    color: '#666',
+    marginTop: tokens.spacing[4],
+    fontSize: tokens.typography.fontSizes.sm,
+    color: tokens.colors.text.secondary,
     textAlign: 'center',
   },
 });

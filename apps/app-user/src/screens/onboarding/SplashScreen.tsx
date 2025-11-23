@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useAuthStore } from '../../store/authStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { tokens } from '../../lib/tokens';
 
 export const SplashScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -44,7 +45,7 @@ export const SplashScreen: React.FC = () => {
     <View style={styles.container}>
       <Text style={styles.logo}>BThwani</Text>
       <Text style={styles.tagline}>منصة الخدمات الشاملة</Text>
-      <ActivityIndicator size="large" color="#0066CC" style={styles.loader} />
+      <ActivityIndicator size="large" color={tokens.colors.primary.onPrimary} style={styles.loader} />
     </View>
   );
 };
@@ -52,23 +53,25 @@ export const SplashScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0066CC',
+    backgroundColor: tokens.colors.primary.main,
     justifyContent: 'center',
     alignItems: 'center',
   },
   logo: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 8,
+    fontSize: tokens.typography.fontSizes['5xl'],
+    fontWeight: tokens.typography.fontWeights.bold,
+    color: tokens.colors.primary.onPrimary,
+    marginBottom: tokens.spacing[2],
+    fontFamily: tokens.typography.fontFamilies.arabic[0],
   },
   tagline: {
-    fontSize: 16,
-    color: '#fff',
+    fontSize: tokens.typography.fontSizes.base,
+    color: tokens.colors.primary.onPrimary,
     opacity: 0.9,
-    marginBottom: 32,
+    marginBottom: tokens.spacing[8],
+    fontFamily: tokens.typography.fontFamilies.arabic[0],
   },
   loader: {
-    marginTop: 32,
+    marginTop: tokens.spacing[8],
   },
 });

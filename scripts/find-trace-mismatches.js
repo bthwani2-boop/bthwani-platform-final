@@ -40,6 +40,12 @@ for (let i = 1; i < lines.length; i += 1) {
   const pathStr = cols[5] || '';
   const norm = normalize(pathStr);
   const key = `${method} ${norm}`;
+
+  // Debug for BI widget
+  if (pathStr.includes('bi/widgets')) {
+    console.log(`DEBUG BI: method=${method}, pathStr=${pathStr}, norm=${norm}, key=${key}, hasKey=${ops.has(key)}`);
+  }
+
   if (!ops.has(key)) {
     const surface = cols[0] || '';
     const operation = cols[3] || '';

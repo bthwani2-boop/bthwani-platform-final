@@ -13574,6 +13574,48 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
 
+  /api/dls/partners/me/analytics/heatmap:
+    get:
+      operationId: dls_partner_analytics_heatmap
+      summary: Get partner analytics heatmap
+      description: |
+        Get delivery analytics heatmap for partner performance.
+
+        Service Scope: DLS
+        Finance Impact: low
+        Privacy Impact: medium
+        Surface: app-partner:dls/analytics-heatmap
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+      tags:
+        - APP-PARTNER
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [daily, weekly, monthly]
+            default: daily
+          description: Time period for heatmap
+        - name: zone_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by specific zone
+      responses:
+        '200':
+          description: Analytics heatmap data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsHeatmap'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
 components:
   securitySchemes:
     bearerAuth:
