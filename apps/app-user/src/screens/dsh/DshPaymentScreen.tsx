@@ -127,7 +127,7 @@ export const DshPaymentScreen: React.FC = () => {
             <Text style={styles.paymentMethodName}>المحفظة</Text>
             <Text style={styles.paymentMethodDesc}>الدفع من رصيد المحفظة</Text>
           </View>
-          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
+          {processing && <ActivityIndicator size="small" color={colors.primary.main} />}
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -144,7 +144,7 @@ export const DshPaymentScreen: React.FC = () => {
               الدفع نقداً عند استلام الطلب
             </Text>
           </View>
-          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
+          {processing && <ActivityIndicator size="small" color={colors.primary.main} />}
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -161,13 +161,13 @@ export const DshPaymentScreen: React.FC = () => {
               الدفع بالبطاقة الائتمانية
             </Text>
           </View>
-          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
+          {processing && <ActivityIndicator size="small" color={colors.primary.main} />}
         </TouchableOpacity>
       </View>
 
       {paymentStatus === 'processing' && (
         <View style={styles.processingSection}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
@@ -300,6 +300,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
+
 
 
 

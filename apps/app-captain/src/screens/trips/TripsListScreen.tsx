@@ -52,7 +52,7 @@ export const TripsListScreen: React.FC = () => {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color=colors.primary.main />
+        <ActivityIndicator size="large" color={colors.primary.main} />
       </View>
     );
   }
@@ -119,6 +119,7 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
 });
+
 
 
 

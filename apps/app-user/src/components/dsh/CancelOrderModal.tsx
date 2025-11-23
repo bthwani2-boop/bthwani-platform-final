@@ -75,7 +75,7 @@ export const CancelOrderModal: React.FC<CancelOrderModalProps> = ({
 
           {loading && (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="small" color=colors.primary.main />
+              <ActivityIndicator size="small" color={colors.primary.main} />
             </View>
           )}
 
@@ -248,6 +248,9 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 });
+
+
+
 
 
 

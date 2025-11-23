@@ -211,7 +211,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
 
       {selectedPaymentIntent.status === 'processing' && (
         <View style={styles.processingSection}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
@@ -315,6 +315,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+
+
 
 
 

@@ -42,7 +42,7 @@ export const SplashScreen: React.FC = () => {
     <View style={styles.container}>
       <Text style={styles.logo}>BThwani</Text>
       <Text style={styles.tagline}>تطبيق الكابتن</Text>
-      <ActivityIndicator size="large" color=colors.primary.main style={styles.loader} />
+      <ActivityIndicator size="large" color={colors.primary.main} style={styles.loader} />
     </View>
   );
 };
@@ -70,6 +70,7 @@ const styles = StyleSheet.create({
     marginTop: 32,
   },
 });
+
 
 
 

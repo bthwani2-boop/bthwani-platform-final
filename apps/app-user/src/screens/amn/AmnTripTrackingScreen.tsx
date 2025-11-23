@@ -26,7 +26,7 @@ export const AmnTripTrackingScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.trackingCard}>
-        <ActivityIndicator size="large" color=colors.primary.main />
+        <ActivityIndicator size="large" color={colors.primary.main} />
         <Text style={styles.trackingText}>جاري تتبع الرحلة...</Text>
         {trackingInfo.estimatedArrival && (
           <Text style={styles.etaText}>
@@ -71,6 +71,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+
+
 
 
 

@@ -48,8 +48,8 @@ interface ThemeTokens {
   };
   typography: {
     fontFamilies: {
-      ar: string[];
-      en: string[];
+      arabic: string[];
+      english: string[];
     };
     fontSizes: Record<string, string>;
     fontWeights: Record<string, number>;

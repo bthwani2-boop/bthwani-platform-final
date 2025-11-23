@@ -113,7 +113,7 @@ export const DshEtaScreen: React.FC = () => {
 
       {loading && !eta && (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.loadingText}>جاري حساب الوقت المتوقع...</Text>
         </View>
       )}
@@ -275,6 +275,9 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
 });
+
+
+
 
 
 

@@ -115,7 +115,7 @@ export const DshTrackingScreen: React.FC = () => {
 
       {trackingLoading && (
         <View style={styles.loadingIndicator}>
-          <ActivityIndicator size="small" color=colors.primary.main />
+          <ActivityIndicator size="small" color={colors.primary.main} />
           <Text style={styles.loadingText}>جاري التحديث...</Text>
         </View>
       )}
@@ -197,6 +197,9 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
 });
+
+
+
 
 
 

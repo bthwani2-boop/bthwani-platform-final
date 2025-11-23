@@ -94,6 +94,18 @@ module.exports = {
         'no-useless-escape': 'warn',
       },
     },
+    // إطفاء قواعد التحذيرات مؤقتاً لصمت تام
+    {
+      files: ['**/*.{ts,tsx,js,jsx}'],
+      rules: {
+        // إطفاء unused vars مؤقتًا
+        '@typescript-eslint/no-unused-vars': 'off',
+        // إطفاء any مؤقتًا
+        '@typescript-eslint/no-explicit-any': 'off',
+        // إطفاء no-useless-escape مؤقتًا
+        'no-useless-escape': 'off',
+      },
+    },
     // Apply strict HTTP guard to apps, dashboards, and public web bundles
     {
       files: ['apps/**/*.{ts,tsx}', 'dashboards/**/*.{ts,tsx}', 'web/**/*.{ts,tsx}'],

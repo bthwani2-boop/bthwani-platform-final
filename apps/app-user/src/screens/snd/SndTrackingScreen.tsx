@@ -92,7 +92,7 @@ export const SndTrackingScreen: React.FC = () => {
 
       <View style={styles.section}>
         <View style={styles.statusCard}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.statusText}>
             {getStatusText(selectedRequest.status)}
           </Text>
@@ -195,6 +195,9 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
+
+
+
 
 
 

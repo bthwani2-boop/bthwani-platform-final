@@ -100,7 +100,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
         {slotsLoading && (
           <ActivityIndicator
             size="small"
-            color=colors.primary.main
+            color={colors.primary.main}
             style={styles.loader}
           />
         )}
@@ -196,7 +196,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
                 onPress={handleRequestQuote}
                 disabled={quoteLoading}>
                 {quoteLoading ? (
-                  <ActivityIndicator color=colors.primary.main />
+                  <ActivityIndicator color={colors.primary.main} />
                 ) : (
                   <Text style={[styles.buttonText, styles.refreshButtonText]}>
                     تحديث التسعير
@@ -374,6 +374,9 @@ const styles = StyleSheet.create({
     color: colors.primary.main,
   },
 });
+
+
+
 
 
 

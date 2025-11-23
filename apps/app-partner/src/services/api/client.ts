@@ -1,25 +1,23 @@
-/* eslint-disable no-restricted-imports */
-/* TODO: replace direct axios with @bthwani/api-clients wrapper */
+// apps/app-partner/src/services/api/client.ts
 
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
+import { createHttpClient } from '@bthwani/api-clients';
 import { API_BASE_URL } from '../../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { colors } from '../../../lib/tokens';
-
 
 const TOKEN_KEY = '@bthwani:auth_token';
 const IDEMPOTENCY_KEY_PREFIX = '@bthwani:idempotency_';
 
 export class ApiClient {
-  private client: AxiosInstance;
+  private client: any;
 
   constructor() {
-    this.client = axios.create({
+    this.client = createHttpClient({
       baseURL: API_BASE_URL,
       timeout: 30000,
       headers: {
         'Content-Type': 'application/json',
       },
+      appName: 'app-partner',
     });
 
     this.setupInterceptors();

@@ -143,7 +143,7 @@ export const DshOrderUpdateScreen: React.FC = () => {
           {slotsLoading && (
             <ActivityIndicator
               size="small"
-              color=colors.primary.main
+              color={colors.primary.main}
               style={styles.loader}
             />
           )}
@@ -324,6 +324,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
+
 
 
 

@@ -34,3 +34,6 @@ export * from './assets.client';
 export * from './fin.client';
 export * from './hr.client';
 
+// Export HTTP client utilities
+export * from './http-client';
+

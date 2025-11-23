@@ -117,7 +117,7 @@ export const KnzCreateListingScreen: React.FC = () => {
 
         <Text style={styles.label}>الفئة *</Text>
         {categoriesLoading ? (
-          <ActivityIndicator size="small" color=colors.primary.main />
+          <ActivityIndicator size="small" color={colors.primary.main} />
         ) : (
           <View style={styles.categoriesList}>
             {categories.map(category => (
@@ -300,6 +300,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
 
 
 
