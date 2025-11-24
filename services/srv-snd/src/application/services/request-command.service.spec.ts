@@ -12,7 +12,7 @@ import {
   SndRequestType,
   SndRequestStatus,
   SndRoutingType,
-} from '../entities/request.entity';
+} from '../../infrastructure/entities/request.entity';
 import { SndCategoryEntity } from '../entities/category.entity';
 import { CreateRequestDto } from '../dto/requests/create-request.dto';
 

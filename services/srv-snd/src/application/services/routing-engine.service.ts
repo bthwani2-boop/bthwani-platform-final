@@ -8,7 +8,7 @@ import {
   SndRequestType,
   SndRoutingType,
   SndRequestStatus,
-} from '../entities/request.entity';
+} from '../../infrastructure/entities/request.entity';
 import { SndConfigScope } from '../entities/snd-config.entity';
 
 @Injectable()

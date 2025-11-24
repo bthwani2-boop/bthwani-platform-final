@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
-import { SndRequestStatus, SndRequestType } from '../entities/request.entity';
+import { SndRequestStatus, SndRequestType } from '../../infrastructure/entities/request.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 export interface SndKPIs {
@@ -45,8 +45,8 @@ export class SndMetricsCollectorService {
           completedRequests.length
         : 0;
 
-    const requestsByStatus: Record<string, number> = {};
-    for (const status of Object.values(SndRequestStatus)) {
+    const requestsByStatus: Partial<Record<SndRequestStatus, number>> = {};
+    for (const status of Object.values(SndRequestStatus) as SndRequestStatus[]) {
       requestsByStatus[status] = await this.requestRepository.countByStatus(status);
     }
 

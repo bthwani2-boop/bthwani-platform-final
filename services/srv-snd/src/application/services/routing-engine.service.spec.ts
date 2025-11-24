@@ -10,7 +10,7 @@ import {
   SndRequestType,
   SndRoutingType,
   SndRequestStatus,
-} from '../entities/request.entity';
+} from '../../infrastructure/entities/request.entity';
 import { SndConfigEntity, SndConfigScope } from '../entities/snd-config.entity';
 
 describe('RoutingEngineService', () => {

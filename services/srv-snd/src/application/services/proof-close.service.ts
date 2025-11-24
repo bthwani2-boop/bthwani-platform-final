@@ -7,7 +7,7 @@ import {
 import { SndProofCloseRepository } from '../repositories/proof-close.repository';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndProofCloseEntity } from '../entities/proof-close.entity';
-import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../entities/request.entity';
+import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../../infrastructure/entities/request.entity';
 import { CloseRequestDto } from '../dto/requests/close-request.dto';
 import { LoggerService } from '@core/services/logger.service';
 import { SndWalletAdapter } from '../adapters/wallet.adapter';

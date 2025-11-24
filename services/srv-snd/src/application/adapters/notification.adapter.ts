@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { LoggerService } from '@core/services/logger.service';
-import { SndRequestEntity, SndRequestStatus } from '../entities/request.entity';
+import { SndRequestEntity, SndRequestStatus } from '../../infrastructure/entities/request.entity';
 
 @Injectable()
 export class SndNotificationAdapter {

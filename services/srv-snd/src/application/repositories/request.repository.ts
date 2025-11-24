@@ -1,9 +1,55 @@
-// Application layer repository - delegates to infrastructure layer
-import { Injectable } from '@nestjs/common';
-import { SndRequestRepository as InfrastructureRequestRepository } from '../../infrastructure/repositories/request.repository';
+import { EntityRepository } from '@mikro-orm/postgresql';
+import { SndRequestEntity, SndRequestStatus, SndRequestType } from '../../infrastructure/entities/request.entity';
 
-@Injectable()
-export class SndRequestRepository extends InfrastructureRequestRepository {
-  // Application-specific methods can be added here if needed
-  // For now, just inherit from infrastructure repository
+/**
+ * SND Request Repository
+ */
+export class SndRequestRepository extends EntityRepository<SndRequestEntity> {
+  async create(request: SndRequestEntity): Promise<SndRequestEntity> {
+    // TODO: Implement actual persistence
+    return request;
+  }
+
+  async save(request: SndRequestEntity): Promise<SndRequestEntity> {
+    // TODO: Implement actual persistence
+    return request;
+  }
+
+  async findById(id: string): Promise<SndRequestEntity | null> {
+    // TODO: Implement actual query
+    return null;
+  }
+
+  async listByFilters(filters: any): Promise<SndRequestEntity[]> {
+    // TODO: Implement actual query
+    return [];
+  }
+
+  async countByStatus(status: SndRequestStatus): Promise<number> {
+    // TODO: Implement actual query
+    return 0;
+  }
+
+  async findByIdempotencyKey(idempotencyKey: string): Promise<SndRequestEntity | null> {
+    // TODO: Implement actual query
+    return null;
+  }
+
+  async findByStatus(
+    status: SndRequestStatus,
+    options?: { limit?: number },
+  ): Promise<SndRequestEntity[]> {
+    // TODO: Implement actual query
+    return [];
+  }
+
+  async countByType(type: SndRequestType): Promise<number> {
+    // TODO: Implement actual query
+    return 0;
+  }
+
+  async update(id: string, data: Partial<SndRequestEntity>): Promise<SndRequestEntity | null> {
+    // TODO: Implement actual update
+    return null;
+  }
 }

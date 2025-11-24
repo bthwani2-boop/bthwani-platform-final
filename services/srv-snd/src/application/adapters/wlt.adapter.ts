@@ -66,10 +66,13 @@ export class SndWltAdapter {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
         return null;
       }
-      this.logger.error('Failed to fetch WLT account info', {
-        error: error instanceof Error ? error.message : String(error),
-        userId,
-      });
+      this.logger.error(
+        'Failed to fetch WLT account info ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            userId,
+          }),
+      );
       return null;
     }
   }
@@ -101,11 +104,14 @@ export class SndWltAdapter {
 
       return response.data;
     } catch (error) {
-      this.logger.error('Failed to create ledger entry', {
-        error: error instanceof Error ? error.message : String(error),
-        requestId: request.request_id,
-        amountYer: request.amount_yer,
-      });
+      this.logger.error(
+        'Failed to create ledger entry ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            requestId: request.request_id,
+            amountYer: request.amount_yer,
+          }),
+      );
       throw error;
     }
   }

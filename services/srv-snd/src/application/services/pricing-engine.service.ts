@@ -2,7 +2,7 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { LoggerService } from '@core/services/logger.service';
 import { SndPricingProfileRepository } from '../repositories/pricing-profile.repository';
 import { SndCategoryRepository } from '../repositories/category.repository';
-import { SndRequestEntity, SndRequestType } from '../entities/request.entity';
+import { SndRequestEntity, SndRequestType } from '../../infrastructure/entities/request.entity';
 import { SndPricingScope } from '../entities/pricing-profile.entity';
 
 export interface PricingResult {

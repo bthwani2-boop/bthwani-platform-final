@@ -7,7 +7,7 @@ import {
 import { LoggerService } from '@core/services/logger.service';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndCategoryRepository } from '../repositories/category.repository';
-import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../entities/request.entity';
+import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../../infrastructure/entities/request.entity';
 import { CreateRequestDto } from '../dto/requests/create-request.dto';
 import { UpdateRequestStatusDto } from '../dto/requests/update-request-status.dto';
 import { RoutingEngineService } from './routing-engine.service';

@@ -3,7 +3,7 @@ import { SndMetricsCollectorService } from './metrics-collector.service';
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
 import { LoggerService } from '@core/services/logger.service';
-import { SndRequestStatus, SndRequestType } from '../entities/request.entity';
+import { SndRequestStatus, SndRequestType } from '../../infrastructure/entities/request.entity';
 
 describe('SndMetricsCollectorService', () => {
   let service: SndMetricsCollectorService;

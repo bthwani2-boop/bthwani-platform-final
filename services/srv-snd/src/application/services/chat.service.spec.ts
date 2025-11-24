@@ -5,8 +5,8 @@ import { SndChatMessageRepository } from '../repositories/chat-message.repositor
 import { SndRequestRepository } from '../repositories/request.repository';
 import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { LoggerService } from '@core/services/logger.service';
-import { SndChatMessageEntity, SndChatMessageDirection } from '../entities/chat-message.entity';
-import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../entities/request.entity';
+import { SndChatMessageEntity, SndChatMessageDirection } from '../../infrastructure/entities/chat-message.entity';
+import { SndRequestEntity, SndRequestType, SndRequestStatus } from '../../infrastructure/entities/request.entity';
 import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
 import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
 

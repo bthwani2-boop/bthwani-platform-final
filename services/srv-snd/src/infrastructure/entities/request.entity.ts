@@ -2,8 +2,7 @@ import { Entity, PrimaryKey, Property, Enum, Index } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 
 export enum SndRequestType {
-  // INSTANT requests have been migrated to DSH Thwani
-  // Only SPECIALIZED requests are supported in SND now
+  INSTANT = 'instant', // Legacy support - migrated to DSH Thwani
   SPECIALIZED = 'specialized',
 }
 
@@ -72,6 +71,24 @@ export class SndRequestEntity {
 
   @Property({ type: 'varchar', length: 255, nullable: true })
   assigned_provider_id?: string;
+
+  @Property({ type: 'varchar', length: 255, nullable: true })
+  assigned_captain_id?: string;
+
+  @Property({ type: 'decimal', precision: 10, scale: 2 })
+  amount_yer!: number;
+
+  @Property({ type: 'decimal', precision: 10, scale: 2, nullable: true })
+  price_final_yer?: number;
+
+  @Property({ type: 'varchar', length: 50, nullable: true })
+  close_code?: string;
+
+  @Property({ type: 'varchar', length: 255, nullable: true })
+  close_recipient_name?: string;
+
+  @Property({ type: 'timestamp', nullable: true })
+  closed_at?: Date;
 
   // Payment is handled externally - no in-app payment integration
 
