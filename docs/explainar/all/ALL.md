@@ -310,17 +310,17 @@ _See full documentation: [`docs/explainar/services/srv-snd.md`](../services/srv-
 
 ## 1. Overview
 
-The **SND** service (Ø³Ù†Ø¯) provides on-demand services including instant requests and specialized service requests. It handles request creation, pricing calculation, routing to captains or specialized providers, encrypted chat, proof-of-close workflows, and wallet integration.
+The **SND** service (Ø³Ù†Ø¯) provides **specialized services only** (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©). **Note**: Instant Help requests have been migrated to DSH Thwani submodule. SND handles specialized service request creation, routing to specialized providers, encrypted chat, and external payment processing.
 
 ## 2. Core Journeys
 
-### 2.1 Instant Request (Customer)
+### 2.1 Specialized Service Request (Customer)
 
-1. Customer creates instant request via `POST /api/snd/requests` with category and details.
-2. System calculates pricing and routes to available captain.
-3. Captain accepts and completes request.
-4. Captain generates 6-digit code for proof-of-close.
-5. Customer verifies and closes request.
+1. Customer creates specialized service request via `POST /api/snd/requests` with type `specialized`.
+2. System routes request to specialized provider or manual queue.
+3. Provider accepts and completes request.
+4. Customer and provider communicate via encrypted chat.
+5. Request status updates through completion workflow.
 
 ### 2.2 Specialized Request (Customer)
 

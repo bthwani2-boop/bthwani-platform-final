@@ -32,14 +32,7 @@ export class SndNotificationAdapter {
     }
   }
 
-  async notifyCaptainAssigned(request: SndRequestEntity): Promise<void> {
-    try {
-      this.logger.log(`Sending captain assignment notification for request ${request.id}`);
-      // TODO: Implement actual notification sending
-    } catch (error) {
-      this.logger.error(`Failed to send captain assignment notification: ${error}`);
-    }
-  }
+  // Captain assignment notification removed - migrated to DSH Thwani as "ثواني" category
 
   async notifyNewMessage(
     request: SndRequestEntity,
