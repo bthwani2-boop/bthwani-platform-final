@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@mikro-orm/nestjs';
-import { EntityRepository } from '@mikro-orm/postgresql';
+import { EntityRepository, EntityManager } from '@mikro-orm/postgresql';
 import { OutboxEvent, OutboxEventStatus } from '../entities/outbox-event.entity';
 
 /**
@@ -22,6 +22,7 @@ export class IndexingDispatcherService {
   constructor(
     @InjectRepository(OutboxEvent)
     private readonly outboxRepository: EntityRepository<OutboxEvent>,
+    private readonly em: EntityManager,
   ) {}
 
   /**
@@ -81,14 +82,14 @@ export class IndexingDispatcherService {
       this.logger.warn(`Indexing failed permanently for event ${event.id} after ${retryCount} retries`);
       event.status = OutboxEventStatus.PROCESSED; // Mark as processed anyway
       event.processedAt = new Date();
-      await this.outboxRepository.flush();
+      await this.em.flush();
       return;
     }
 
     // Update event status to processing
     event.status = OutboxEventStatus.PROCESSING;
     event.retryCount = retryCount + 1;
-    await this.outboxRepository.flush();
+    await this.em.flush();
 
     try {
       const success = await this.dispatchIndexingEvents(event);
@@ -112,7 +113,7 @@ export class IndexingDispatcherService {
       event.nextRetryAt = new Date(Date.now() + delay);
     }
 
-    await this.outboxRepository.flush();
+    await this.em.flush();
   }
 
   /**
@@ -289,7 +290,7 @@ export class IndexingDispatcherService {
     }
 
     // Apply custom mapping
-    const transformed = {};
+    const transformed: Record<string, unknown> = {};
 
     for (const [targetField, sourcePath] of Object.entries(mapping)) {
       transformed[targetField] = this.extractValueByPath(event, sourcePath as string);

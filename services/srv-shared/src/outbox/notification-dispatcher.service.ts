@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@mikro-orm/nestjs';
-import { EntityRepository } from '@mikro-orm/postgresql';
+import { EntityRepository, EntityManager } from '@mikro-orm/postgresql';
 import { OutboxEvent, OutboxEventStatus } from '../entities/outbox-event.entity';
 
 /**
@@ -21,6 +21,7 @@ export class NotificationDispatcherService {
   constructor(
     @InjectRepository(OutboxEvent)
     private readonly outboxRepository: EntityRepository<OutboxEvent>,
+    private readonly em: EntityManager,
   ) {}
 
   /**
@@ -82,7 +83,7 @@ export class NotificationDispatcherService {
     // Update event status to processing
     event.status = OutboxEventStatus.PROCESSING;
     event.retryCount = retryCount + 1;
-    await this.outboxRepository.flush();
+    await this.em.flush();
 
     try {
       const success = await this.dispatchNotifications(event);
@@ -106,7 +107,7 @@ export class NotificationDispatcherService {
       event.nextRetryAt = new Date(Date.now() + delay);
     }
 
-    await this.outboxRepository.flush();
+    await this.em.flush();
   }
 
   /**
@@ -259,7 +260,7 @@ export class NotificationDispatcherService {
     event.status = OutboxEventStatus.DEAD_LETTER;
     event.lastError = reason;
     event.lastErrorAt = new Date();
-    await this.outboxRepository.flush();
+    await this.em.flush();
 
     this.logger.warn(`Event ${event.id} marked as dead letter: ${reason}`);
   }

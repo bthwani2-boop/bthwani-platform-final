@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@mikro-orm/nestjs';
-import { EntityRepository } from '@mikro-orm/postgresql';
+import { EntityRepository, EntityManager } from '@mikro-orm/postgresql';
 import { OutboxEvent, OutboxEventStatus } from '../entities/outbox-event.entity';
 import axios, { AxiosResponse } from 'axios';
 import * as crypto from 'crypto';
@@ -24,6 +24,7 @@ export class WebhookDispatcherService {
   constructor(
     @InjectRepository(OutboxEvent)
     private readonly outboxRepository: EntityRepository<OutboxEvent>,
+    private readonly em: EntityManager,
   ) {}
 
   /**
@@ -95,7 +96,7 @@ export class WebhookDispatcherService {
     // Update event status to processing
     event.status = OutboxEventStatus.PROCESSING;
     event.retryCount = retryCount + 1;
-    await this.outboxRepository.flush();
+    await this.em.flush();
 
     try {
       const success = await this.dispatchWebhook(event);
@@ -120,7 +121,7 @@ export class WebhookDispatcherService {
       event.nextRetryAt = new Date(Date.now() + delay);
     }
 
-    await this.outboxRepository.flush();
+    await this.em.flush();
   }
 
   /**
@@ -188,7 +189,7 @@ export class WebhookDispatcherService {
     event.status = OutboxEventStatus.DEAD_LETTER;
     event.lastError = reason;
     event.lastErrorAt = new Date();
-    await this.outboxRepository.flush();
+    await this.em.flush();
 
     this.logger.warn(`Event ${event.id} marked as dead letter: ${reason}`);
   }
@@ -199,9 +200,23 @@ export class WebhookDispatcherService {
   validateWebhookSignature(signature: string, payload: string, secret: string, toleranceSeconds: number = this.REPLAY_WINDOW): boolean {
     try {
       // Parse signature header: t=1640995200,v1=signature
-      const [timestampPart, signaturePart] = signature.split(',');
-      const timestamp = parseInt(timestampPart.split('=')[1]);
-      const receivedSignature = signaturePart.split('=')[1];
+      const parts = signature.split(',');
+      const timestampPart = parts.find((p) => p.startsWith('t='));
+      const signaturePart = parts.find((p) => p.startsWith('v1='));
+
+      if (!timestampPart || !signaturePart) {
+        return false;
+      }
+
+      const timestampStr = timestampPart.split('=')[1];
+      const signatureStr = signaturePart.split('=')[1];
+
+      if (!timestampStr || !signatureStr) {
+        return false;
+      }
+
+      const timestamp = parseInt(timestampStr, 10);
+      const receivedSignature = signatureStr;
 
       // Check timestamp is within tolerance
       const now = Math.floor(Date.now() / 1000);

@@ -1,8 +1,8 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@mikro-orm/nestjs';
-import { EntityRepository } from '@mikro-orm/postgresql';
+import { EntityRepository, EntityManager, FilterQuery } from '@mikro-orm/postgresql';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { OutboxEvent } from '../entities/outbox-event.entity';
+import { OutboxEvent, OutboxEventStatus } from '../entities/outbox-event.entity';
 
 /**
  * Outbox Pattern Processor
@@ -21,6 +21,7 @@ export class OutboxProcessor implements OnModuleInit {
   constructor(
     @InjectRepository(OutboxEvent)
     private readonly outboxRepository: EntityRepository<OutboxEvent>,
+    private readonly em: EntityManager,
   ) {}
 
   onModuleInit() {
@@ -70,9 +71,9 @@ export class OutboxProcessor implements OnModuleInit {
     // Get pending events that are due for processing
     const pendingEvents = await this.outboxRepository.find(
       {
-        status: 'pending',
+        status: OutboxEventStatus.PENDING,
         nextRetryAt: { $lte: new Date() },
-      },
+      } as FilterQuery<OutboxEvent>,
       {
         limit: batchSize,
         orderBy: { createdAt: 'ASC' },
@@ -95,11 +96,11 @@ export class OutboxProcessor implements OnModuleInit {
    */
   private async processEvent(event: OutboxEvent) {
     // Mark as processing to prevent duplicate processing
-    event.status = 'processing';
+    event.status = OutboxEventStatus.PROCESSING;
     event.lockedAt = new Date();
     event.lockedBy = process.env.HOSTNAME || 'unknown-worker';
 
-    await this.outboxRepository.flush();
+    await this.em.flush();
 
     try {
       // Validate idempotency
@@ -111,7 +112,7 @@ export class OutboxProcessor implements OnModuleInit {
       await this.dispatchEvent(event);
 
       // Mark as processed
-      event.status = 'processed';
+      event.status = OutboxEventStatus.PROCESSED;
       event.processedAt = new Date();
       event.lockedAt = null;
       event.lockedBy = null;
@@ -122,7 +123,7 @@ export class OutboxProcessor implements OnModuleInit {
       await this.handleProcessingError(event, error);
     }
 
-    await this.outboxRepository.flush();
+    await this.em.flush();
   }
 
   /**
@@ -132,8 +133,8 @@ export class OutboxProcessor implements OnModuleInit {
     // Check if event with same idempotency key was already processed
     const existingEvent = await this.outboxRepository.findOne({
       idempotencyKey: event.idempotencyKey,
-      status: { $in: ['processed', 'processing'] },
-    });
+      status: { $in: [OutboxEventStatus.PROCESSED, OutboxEventStatus.PROCESSING] },
+    } as FilterQuery<OutboxEvent>);
 
     if (existingEvent && existingEvent.id !== event.id) {
       // Verify payload matches (checksum)
@@ -146,7 +147,7 @@ export class OutboxProcessor implements OnModuleInit {
       }
 
       // Duplicate event - mark current as processed
-      event.status = 'processed';
+      event.status = OutboxEventStatus.PROCESSED;
       event.processedAt = new Date();
       return true;
     }
@@ -241,7 +242,7 @@ export class OutboxProcessor implements OnModuleInit {
 
     if (event.retryCount >= event.maxRetries) {
       // Move to dead letter queue
-      event.status = 'dead_letter';
+      event.status = OutboxEventStatus.DEAD_LETTER;
       event.lockedAt = null;
       event.lockedBy = null;
 
@@ -249,7 +250,7 @@ export class OutboxProcessor implements OnModuleInit {
       this.logger.error(`Event ${event.id} moved to dead letter queue after ${event.retryCount} retries: ${error.message}`);
     } else {
       // Schedule retry with exponential backoff
-      event.status = 'failed';
+      event.status = OutboxEventStatus.FAILED;
       event.lockedAt = null;
       event.lockedBy = null;
 
@@ -273,11 +274,11 @@ export class OutboxProcessor implements OnModuleInit {
    */
   async getStats() {
     const total = await this.outboxRepository.count();
-    const pending = await this.outboxRepository.count({ status: 'pending' });
-    const processing = await this.outboxRepository.count({ status: 'processing' });
-    const processed = await this.outboxRepository.count({ status: 'processed' });
-    const failed = await this.outboxRepository.count({ status: 'failed' });
-    const deadLetter = await this.outboxRepository.count({ status: 'dead_letter' });
+    const pending = await this.outboxRepository.count({ status: OutboxEventStatus.PENDING });
+    const processing = await this.outboxRepository.count({ status: OutboxEventStatus.PROCESSING });
+    const processed = await this.outboxRepository.count({ status: OutboxEventStatus.PROCESSED });
+    const failed = await this.outboxRepository.count({ status: OutboxEventStatus.FAILED });
+    const deadLetter = await this.outboxRepository.count({ status: OutboxEventStatus.DEAD_LETTER });
 
     return {
       total,
