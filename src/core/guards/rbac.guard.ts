@@ -1,52 +1,53 @@
 import {
-  Injectable,
   CanActivate,
   ExecutionContext,
-  UnauthorizedException,
-  ForbiddenException,
+  Injectable,
   SetMetadata,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { Request } from 'express';
+import { JwtAuthGuard } from './jwt-auth.guard';
 
-export const Roles = (...roles: string[]) => SetMetadata('roles', roles);
+export const ROLES_KEY = 'roles';
+// يتيح استخدام: @Roles('admin', 'partner', ...)
+export const Roles = (...roles: string[]) => SetMetadata(ROLES_KEY, roles);
 
 @Injectable()
-export class RbacGuard implements CanActivate {
-  constructor(private reflector: Reflector) {}
+export class RbacGuard extends JwtAuthGuard implements CanActivate {
+  constructor(reflector: Reflector) {
+    super(reflector);
+  }
 
-  canActivate(context: ExecutionContext): boolean {
-    const requiredRoles = this.reflector.get<string[]>('roles', context.getHandler());
+  async canActivate(
+    context: ExecutionContext,
+  ): Promise<boolean> {
+    const requiredRoles =
+      this.reflector.getAllAndOverride<string[]>(ROLES_KEY, [
+        context.getHandler(),
+        context.getClass(),
+      ]);
+
+    // لو ما في أدوار مطلوبة، نرجع لحارس JWT عادي
     if (!requiredRoles || requiredRoles.length === 0) {
-      return true;
+      const base = await super.canActivate(context);
+      return !!base;
     }
 
-    const request = context.switchToHttp().getRequest<Request>();
-    const user = (request as unknown as { user?: { roles?: string[] } }).user;
+    const request = context.switchToHttp().getRequest();
+    const user = request.user as { roles?: string[] } | undefined;
 
-    if (!user) {
-      throw new UnauthorizedException({
-        type: 'https://api.bthwani.com/problems/unauthorized',
-        title: 'Unauthorized',
-        status: 401,
-        code: 'UNAUTHORIZED',
-        detail: 'Authentication required',
-      });
+    if (!user || !Array.isArray(user.roles)) {
+      return false;
     }
 
-    const userRoles = user.roles || [];
-    const hasRole = requiredRoles.some((role) => userRoles.includes(role));
+    const hasRole = requiredRoles.some((role) =>
+      user.roles!.includes(role),
+    );
 
     if (!hasRole) {
-      throw new ForbiddenException({
-        type: 'https://api.bthwani.com/problems/forbidden',
-        title: 'Forbidden',
-        status: 403,
-        code: 'FORBIDDEN',
-        detail: `Required roles: ${requiredRoles.join(', ')}`,
-      });
+      return false;
     }
 
-    return true;
+    const base = await super.canActivate(context);
+    return !!base;
   }
 }

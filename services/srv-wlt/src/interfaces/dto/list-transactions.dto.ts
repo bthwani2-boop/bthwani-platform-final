@@ -1,6 +1,6 @@
 import { IsOptional, IsUUID, IsEnum, IsString, IsDateString, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { EntryCategory } from '../entities/journal-entry.entity';
+import { EntryCategory } from '../../domain/entities/journal-entry.entity';
 
 export class ListTransactionsDto {
   @ApiProperty({ description: 'Account ID', example: '123e4567-e89b-12d3-a456-426614174000' })

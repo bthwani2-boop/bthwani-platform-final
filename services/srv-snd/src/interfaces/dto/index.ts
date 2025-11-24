@@ -2,8 +2,7 @@ export * from './common/pagination.dto';
 export * from './requests/create-request.dto';
 export * from './requests/list-requests.dto';
 export * from './requests/update-request-status.dto';
-export * from './requests/close-request.dto';
-export * from './captain/accept-request.dto';
+// Captain DTOs removed - migrated to DSH Thwani as "ثواني" category
 export * from './chat/create-message.dto';
 export * from './chat/list-messages.dto';
 export * from './admin/update-config.dto';

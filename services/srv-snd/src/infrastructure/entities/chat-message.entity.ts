@@ -2,10 +2,9 @@ import { Entity, PrimaryKey, Property, Enum, Index } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 
 export enum SndChatMessageDirection {
-  REQUESTER_TO_CAPTAIN = 'requester_to_captain',
-  CAPTAIN_TO_REQUESTER = 'captain_to_requester',
+  // REQUESTER_TO_CAPTAIN and CAPTAIN_TO_REQUESTER removed - captain chats migrated to DSH Thwani
   REQUESTER_TO_PROVIDER = 'requester_to_provider',
-  PROVIDER_TO_REQUESTER = 'provider_to_requester',
+  PROVIDER_TO_REQUESTER = 'provider_to_request',
 }
 
 @Entity({ tableName: 'snd_chat_messages' })

@@ -11,18 +11,18 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { SndRequestCommandService } from '../services/request-command.service';
-import { SndRequestQueryService } from '../services/request-query.service';
-import { SndChatService } from '../services/chat.service';
-import { CreateRequestDto } from '../dto/requests/create-request.dto';
-import { ListRequestsDto } from '../dto/requests/list-requests.dto';
-import { UpdateRequestStatusDto } from '../dto/requests/update-request-status.dto';
-import { CreateChatMessageDto } from '../dto/chat/create-message.dto';
-import { ListChatMessagesDto } from '../dto/chat/list-messages.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { SndRequestCommandService } from '../../application/services/request-command.service';
+import { SndRequestQueryService } from '../../application/services/request-query.service';
+import { SndChatService } from '../../application/services/chat.service';
+import { CreateRequestDto } from '../../application/dto/requests/create-request.dto';
+import { ListRequestsDto } from '../../application/dto/requests/list-requests.dto';
+import { UpdateRequestStatusDto } from '../../application/dto/requests/update-request-status.dto';
+import { CreateChatMessageDto } from '../../application/dto/chat/create-message.dto';
+import { ListChatMessagesDto } from '../../application/dto/chat/list-messages.dto';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
 
 @ApiTags('APP-USER')
 @Controller('api/snd/requests')

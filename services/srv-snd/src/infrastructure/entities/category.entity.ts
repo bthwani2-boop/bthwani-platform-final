@@ -2,9 +2,9 @@ import { Entity, PrimaryKey, Property, Enum, Index } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 
 export enum SndCategoryType {
-  INSTANT_ONLY = 'instant_only',
+  // INSTANT_ONLY removed - instant requests migrated to DSH Thwani
   SPECIALIZED_ONLY = 'specialized_only',
-  BOTH = 'both',
+  // BOTH removed - now only specialized services supported
 }
 
 @Entity({ tableName: 'snd_categories' })
@@ -30,7 +30,7 @@ export class SndCategoryEntity {
   description_en?: string;
 
   @Enum(() => SndCategoryType)
-  type: SndCategoryType = SndCategoryType.BOTH;
+  type: SndCategoryType = SndCategoryType.SPECIALIZED_ONLY;
 
   @Property({ type: 'varchar', length: 255, nullable: true })
   icon_url?: string;

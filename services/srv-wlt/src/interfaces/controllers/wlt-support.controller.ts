@@ -1,6 +1,6 @@
 import { Controller, Get, Param, HttpCode, HttpStatus, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { BalanceService } from '../services/balance.service';
+import { BalanceService } from '../../application/services/balance.service';
 import { CurrentUser } from '../../../core/decorators/current-user.decorator';
 import { JwtPayload } from '../../../core/strategies/jwt.strategy';
 import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';

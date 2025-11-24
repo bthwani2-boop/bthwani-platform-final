@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { MetricsService } from '../../../core/services/metrics.service';
+import { MetricsService } from '@core/services/metrics.service';
 import { JournalEntryRepository } from '../repositories/journal-entry.repository';
 import { SettlementBatchRepository } from '../repositories/settlement-batch.repository';
 import { BatchStatus } from '../entities/settlement-batch.entity';

@@ -52,10 +52,13 @@ export class StripePaymentAdapter extends BasePaymentAdapter {
         status: 'created',
       };
     } catch (error) {
-      this.logger.error('Failed to create payment intent via Stripe', {
-        error: error instanceof Error ? error.message : String(error),
-        customerId: intent.customer_id,
-      });
+      this.logger.error(
+        'Failed to create payment intent via Stripe ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            customerId: intent.customer_id,
+          }),
+      );
       throw error;
     }
   }
@@ -78,10 +81,13 @@ export class StripePaymentAdapter extends BasePaymentAdapter {
         amount_yer: capture.amount_yer || 0,
       };
     } catch (error) {
-      this.logger.error('Failed to capture payment via Stripe', {
-        error: error instanceof Error ? error.message : String(error),
-        intentId: capture.intent_id,
-      });
+      this.logger.error(
+        'Failed to capture payment via Stripe ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            intentId: capture.intent_id,
+          }),
+      );
       throw error;
     }
   }
@@ -104,10 +110,13 @@ export class StripePaymentAdapter extends BasePaymentAdapter {
         amount_yer: refund.amount_yer || 0,
       };
     } catch (error) {
-      this.logger.error('Failed to refund payment via Stripe', {
-        error: error instanceof Error ? error.message : String(error),
-        transactionId: refund.transaction_id,
-      });
+      this.logger.error(
+        'Failed to refund payment via Stripe ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            transactionId: refund.transaction_id,
+          }),
+      );
       throw error;
     }
   }
@@ -127,10 +136,13 @@ export class StripePaymentAdapter extends BasePaymentAdapter {
         currency: 'YER',
       };
     } catch (error) {
-      this.logger.error('Failed to get payment status via Stripe', {
-        error: error instanceof Error ? error.message : String(error),
-        transactionId,
-      });
+      this.logger.error(
+        'Failed to get payment status via Stripe ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            transactionId,
+          }),
+      );
       throw error;
     }
   }

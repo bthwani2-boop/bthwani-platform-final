@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, ForbiddenException } from '@nestjs/common';
 import { SndRequestQueryService } from './request-query.service';
 import { SndRequestRepository } from '../repositories/request.repository';
-import { SndRequestEntity, SndRequestStatus, SndRequestType } from '../entities/request.entity';
+import { SndRequestEntity, SndRequestStatus, SndRequestType } from '../../infrastructure/entities/request.entity';
 import { ListRequestsDto } from '../dto/requests/list-requests.dto';
 
 describe('SndRequestQueryService', () => {

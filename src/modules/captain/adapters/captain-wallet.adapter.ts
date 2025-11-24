@@ -51,10 +51,13 @@ export class CaptainWalletAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Wallet adapter: Get balance failed', {
-        captainId,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Wallet adapter: Get balance failed ' +
+          JSON.stringify({
+            captainId,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -81,11 +84,14 @@ export class CaptainWalletAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Wallet adapter: Get earnings failed', {
-        captainId,
-        filters,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Wallet adapter: Get earnings failed ' +
+          JSON.stringify({
+            captainId,
+            filters,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -114,12 +120,15 @@ export class CaptainWalletAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Wallet adapter: Create payout failed', {
-        captainId,
-        amount,
-        channel,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Wallet adapter: Create payout failed ' +
+          JSON.stringify({
+            captainId,
+            amount,
+            channel,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -142,11 +151,14 @@ export class CaptainWalletAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Wallet adapter: Get payout history failed', {
-        captainId,
-        filters,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Wallet adapter: Get payout history failed ' +
+          JSON.stringify({
+            captainId,
+            filters,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }

@@ -2,7 +2,7 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { LoggerService } from '@core/services/logger.service';
 import { SndPricingProfileRepository } from '../repositories/pricing-profile.repository';
 import { SndCategoryRepository } from '../repositories/category.repository';
-import { SndRequestEntity, SndRequestType } from '../entities/request.entity';
+import { SndRequestEntity, SndRequestType } from '../../infrastructure/entities/request.entity';
 import { SndPricingScope } from '../entities/pricing-profile.entity';
 
 export interface PricingResult {
@@ -20,31 +20,26 @@ export class PricingEngineService {
   ) {}
 
   async calculatePricing(request: SndRequestEntity, region?: string): Promise<PricingResult> {
-    if (request.type !== SndRequestType.INSTANT) {
-      throw new BadRequestException({
-        type: 'https://errors.bthwani.com/snd/pricing_not_applicable',
-        title: 'Pricing Not Applicable',
-        status: 400,
-        code: 'SND-400-PRICING-NOT-APPLICABLE',
-        detail: 'Pricing is only applicable for instant requests',
-      });
-    }
+    // Pricing now applies to all specialized service requests (previously only instant)
 
     let profile = null;
 
     if (request.category_id && region) {
-      profile = await this.pricingProfileRepository.findByCategoryAndRegion(
+      const profiles = await this.pricingProfileRepository.findByCategoryAndRegion(
         request.category_id,
         region,
       );
+      profile = profiles.length > 0 ? profiles[0] : null;
     }
 
     if (!profile && request.category_id) {
-      profile = await this.pricingProfileRepository.findByCategory(request.category_id);
+      const profiles = await this.pricingProfileRepository.findByCategory(request.category_id);
+      profile = profiles.length > 0 ? profiles[0] : null;
     }
 
     if (!profile) {
-      profile = await this.pricingProfileRepository.findGlobal();
+      const profiles = await this.pricingProfileRepository.findGlobal();
+      profile = profiles.length > 0 ? profiles[0] : null;
     }
 
     if (!profile) {

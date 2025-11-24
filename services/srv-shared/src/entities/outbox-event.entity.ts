@@ -66,10 +66,10 @@ export class OutboxEvent {
   processedAt?: Date;
 
   @Property({ nullable: true })
-  lockedAt?: Date;
+  lockedAt?: Date | null;
 
   @Property({ length: 255, nullable: true })
-  lockedBy?: string; // Worker instance identifier
+  lockedBy?: string | null; // Worker instance identifier
 
   // Audit timestamps
   @Property()

@@ -1,12 +1,12 @@
 import { Controller, Get, Param, Query, HttpCode, HttpStatus, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { BalanceService } from '../services/balance.service';
+import { BalanceService } from '../../application/services/balance.service';
 import { GetBalanceDto } from '../dto/get-balance.dto';
 import { ListTransactionsDto } from '../dto/list-transactions.dto';
-import { EntryCategory } from '../entities/journal-entry.entity';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
+import { EntryCategory } from '../../domain/entities/journal-entry.entity';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
 
 @ApiTags('Accounts')
 @Controller('wallet/accounts')

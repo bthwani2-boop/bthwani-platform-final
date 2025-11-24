@@ -1,6 +1,6 @@
 import { IsEnum, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { SndRequestStatus } from '../../entities/request.entity';
+import { SndRequestStatus } from '../../../infrastructure/entities/request.entity';
 
 export class UpdateRequestStatusDto {
   @ApiProperty({ description: 'New status', enum: SndRequestStatus })

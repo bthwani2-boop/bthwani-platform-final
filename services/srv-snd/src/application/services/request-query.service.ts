@@ -5,7 +5,7 @@ import {
   SndRequestStatus,
   SndRequestType,
   SndRoutingType,
-} from '../entities/request.entity';
+} from '../../infrastructure/entities/request.entity';
 import { ListRequestsDto } from '../dto/requests/list-requests.dto';
 
 export interface RequestListResult {

@@ -12,9 +12,10 @@ import {
   Headers,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
-import { CurrentUser, JwtPayload } from '../../../core/decorators/current-user.decorator';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
 import { SndRequestQueryService } from '../../application/services/request-query.service';
 import { SndRequestCommandService } from '../../application/services/request-command.service';
 import { SndChatService } from '../../application/services/chat.service';

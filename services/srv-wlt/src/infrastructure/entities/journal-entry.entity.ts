@@ -21,6 +21,7 @@ export enum EntryCategory {
   SALE = 'sale',
   COMMISSION = 'commission',
   REVENUE = 'revenue',
+  PAYMENT = 'payment',
 }
 
 export enum EntryStatus {

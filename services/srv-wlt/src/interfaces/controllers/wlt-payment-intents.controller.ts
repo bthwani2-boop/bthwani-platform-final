@@ -16,9 +16,9 @@ import { PaymentIntentConfirmDto } from '../dto/payment-intent-confirm.dto';
 import { CaptureAdjustDto } from '../dto/capture-adjust.dto';
 import { ProviderWebhookDto } from '../dto/webhook.dto';
 import { ProvidersService } from '../../application/services/providers.service';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
 
 @ApiTags('PaymentIntents', 'PaymentConfirmations', 'Settlements', 'WalletWebhooks')
 @Controller('api/wlt')

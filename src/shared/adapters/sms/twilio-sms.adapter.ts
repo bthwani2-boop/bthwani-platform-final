@@ -40,10 +40,13 @@ export class TwilioSmsAdapter extends BaseSmsAdapter {
         status: 'sent',
       };
     } catch (error) {
-      this.logger.error('Failed to send SMS via Twilio', {
-        error: error instanceof Error ? error.message : String(error),
-        to: message.to,
-      });
+      this.logger.error(
+        'Failed to send SMS via Twilio ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            to: message.to,
+          }),
+      );
       throw error;
     }
   }

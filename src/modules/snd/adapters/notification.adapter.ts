@@ -1,133 +1,57 @@
-import { Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import axios, { AxiosInstance } from 'axios';
-import { LoggerService } from '../../../core/services/logger.service';
-import { SndRequestEntity } from '../entities/request.entity';
+import { Injectable, Logger } from '@nestjs/common';
+import { SndRequestEntity, SndRequestStatus, SndRequestType } from '../entities/request.entity';
 
 @Injectable()
 export class SndNotificationAdapter {
-  private readonly notificationsApiUrl: string;
-  private readonly httpClient: AxiosInstance;
-
-  constructor(
-    private readonly configService: ConfigService,
-    private readonly logger: LoggerService,
-  ) {
-    this.notificationsApiUrl = this.configService.get<string>(
-      'NOTIFICATIONS_API_URL',
-      'http://localhost:3002',
-    );
-    this.httpClient = axios.create({
-      baseURL: this.notificationsApiUrl,
-      timeout: 30000,
-    });
-  }
+  private readonly logger = new Logger(SndNotificationAdapter.name);
 
   async notifyRequestCreated(request: SndRequestEntity): Promise<void> {
     try {
-      await this.httpClient.post(
-        `${this.notificationsApiUrl}/api/notifications/snd/request/created`,
-        {
-          request_id: request.id,
-          requester_id: request.requester_id,
-          type: request.type,
-          status: request.status,
-        },
-      );
+      this.logger.log(`Sending notification for new request ${request.id}`);
+      // TODO: Implement actual notification sending
     } catch (error) {
-      this.logger.error(
-        'Failed to send request created notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId: request.id },
-      );
+      this.logger.error(`Failed to send request creation notification: ${error}`);
     }
   }
 
-  async notifyRequestAccepted(request: SndRequestEntity): Promise<void> {
+  async notifyRequestAssigned(request: SndRequestEntity): Promise<void> {
     try {
-      await this.httpClient.post(
-        `${this.notificationsApiUrl}/api/notifications/snd/request/accepted`,
-        {
-          request_id: request.id,
-          requester_id: request.requester_id,
-          provider_id: request.assigned_provider_id,
-        },
-      );
+      this.logger.log(`Sending assignment notification for request ${request.id}`);
+      // TODO: Implement actual notification sending
     } catch (error) {
-      this.logger.error(
-        'Failed to send request accepted notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId: request.id },
-      );
+      this.logger.error(`Failed to send assignment notification: ${error}`);
     }
   }
 
-  async notifyStatusChange(
-    request: SndRequestEntity,
-    oldStatus: string,
-    newStatus: string,
-  ): Promise<void> {
+  async notifyRequestCompleted(request: SndRequestEntity): Promise<void> {
     try {
-      await this.httpClient.post(
-        `${this.notificationsApiUrl}/api/notifications/snd/request/status`,
-        {
-          request_id: request.id,
-          requester_id: request.requester_id,
-          old_status: oldStatus,
-          new_status: newStatus,
-        },
-      );
+      this.logger.log(`Sending completion notification for request ${request.id}`);
+      // TODO: Implement actual notification sending
     } catch (error) {
-      this.logger.error(
-        'Failed to send status change notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId: request.id },
-      );
+      this.logger.error(`Failed to send completion notification: ${error}`);
+    }
+  }
+
+  async notifyCaptainAssigned(request: SndRequestEntity): Promise<void> {
+    try {
+      this.logger.log(`Sending captain assignment notification for request ${request.id}`);
+      // TODO: Implement actual notification sending
+    } catch (error) {
+      this.logger.error(`Failed to send captain assignment notification: ${error}`);
     }
   }
 
   async notifyNewMessage(
-    recipientId: string,
-    requestId: string,
-    messageId: string,
+    request: SndRequestEntity,
+    message: string,
+    senderId: string,
     isUrgent: boolean,
   ): Promise<void> {
     try {
-      await this.httpClient.post(`${this.notificationsApiUrl}/api/notifications/snd/message/new`, {
-        recipient_id: recipientId,
-        request_id: requestId,
-        message_id: messageId,
-        is_urgent: isUrgent,
-      });
+      this.logger.log(`Sending new message notification for request ${request.id}`);
+      // TODO: Implement actual notification sending
     } catch (error) {
-      this.logger.error(
-        'Failed to send new message notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId, messageId },
-      );
-    }
-  }
-
-
-  async notifyProviderRequestAssigned(
-    request: SndRequestEntity,
-    providerId: string,
-  ): Promise<void> {
-    try {
-      await this.httpClient.post(
-        `${this.notificationsApiUrl}/api/notifications/snd/provider/request/assigned`,
-        {
-          request_id: request.id,
-          provider_id: providerId,
-          requester_id: request.requester_id,
-        },
-      );
-    } catch (error) {
-      this.logger.error(
-        'Failed to send provider request assigned notification',
-        error instanceof Error ? error.stack : String(error),
-        { requestId: request.id, providerId },
-      );
+      this.logger.error(`Failed to send new message notification: ${error}`);
     }
   }
 }

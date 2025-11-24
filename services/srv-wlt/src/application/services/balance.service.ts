@@ -2,8 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { AccountRepository } from '../repositories/account.repository';
 import { JournalEntryRepository } from '../repositories/journal-entry.repository';
 import { AccountService } from './account.service';
-import { AccountEntity } from '../entities/account.entity';
-import { JournalEntryEntity, EntryStatus, EntryCategory } from '../entities/journal-entry.entity';
+import { AccountEntity } from '../../domain/entities/account.entity';
+import { JournalEntryEntity, EntryStatus, EntryCategory } from '../../domain/entities/journal-entry.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 export interface BalanceResponse {
@@ -85,11 +85,11 @@ export class BalanceService {
     const entries = await this.journalEntryRepository.findByAccount(accountId, findOptions);
 
     const filteredEntries = serviceRef
-      ? entries.filter((e) => e.service_ref === serviceRef)
+      ? entries.filter((e: any) => e.service_ref === serviceRef)
       : entries;
 
     const hasMore = filteredEntries.length > limit;
-    const items = (hasMore ? filteredEntries.slice(0, limit) : filteredEntries).map((entry) => {
+    const items = (hasMore ? filteredEntries.slice(0, limit) : filteredEntries).map((entry: any) => {
       const item: TransactionListItem = {
         id: entry.id,
         transactionRef: entry.transaction_ref || '',

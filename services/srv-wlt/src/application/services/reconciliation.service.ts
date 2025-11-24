@@ -41,7 +41,7 @@ export class ReconciliationService {
         });
       } else {
         const journalAmount = journalEntries.reduce(
-          (sum, e) => sum + (e.entry_type === 'credit' ? Number(e.amount) : -Number(e.amount)),
+          (sum: number, e: any) => sum + (e.entry_type === 'credit' ? Number(e.amount) : -Number(e.amount)),
           0,
         );
 

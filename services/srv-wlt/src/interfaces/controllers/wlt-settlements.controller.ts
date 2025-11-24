@@ -11,12 +11,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
-import { SettlementService } from '../services/settlement.service';
-import { BatchStatus } from '../entities/settlement-batch.entity';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { StepUpGuard } from '../../../core/guards/step-up.guard';
+import { SettlementService } from '../../application/services/settlement.service';
+import { BatchStatus } from '../../domain/entities/settlement-batch.entity';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { StepUpGuard } from '@core/guards/step-up.guard';
 
 @ApiTags('Settlements')
 @Controller('wallet/settlements')

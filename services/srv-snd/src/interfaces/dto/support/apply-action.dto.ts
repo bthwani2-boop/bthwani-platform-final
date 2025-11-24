@@ -41,19 +41,5 @@ export class ApplySupportActionDto {
   @Min(0)
   discount_amount_yer?: number;
 
-  @ApiProperty({ description: 'New captain/provider ID (for reroute action)', required: false })
-  @IsOptional()
-  @IsString()
-  new_assigned_id?: string;
-
-  @ApiProperty({ description: 'Close code (for manual close)', required: false })
-  @IsOptional()
-  @IsString()
-  close_code?: string;
-
-  @ApiProperty({ description: 'Recipient name (for manual close)', required: false })
-  @IsOptional()
-  @IsString()
-  @MaxLength(255)
-  recipient_name?: string;
+  // Captain assignment, close code, recipient name fields removed - migrated to DSH Thwani as "ثواني" category
 }

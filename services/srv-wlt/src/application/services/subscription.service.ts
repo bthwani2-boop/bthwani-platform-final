@@ -39,15 +39,16 @@ export interface SubscriptionPlan {
   access_to_marketing_tools?: boolean;
 }
 
-export interface SubscriptionStatus {
+export interface PartnerSubscriptionStatusView {
   plan_code: string;
   plan_name: string;
   status: 'active' | 'expired' | 'cancelled';
   start_date: Date;
   end_date?: Date;
   commission_effect?: {
-    base_commission_pct: number;
-    default_commission_pct_without_plan: number;
+    base_commission_pct?: number;
+    default_commission_pct_without_plan?: number;
+    commission_discount_pct?: number;
   };
 }
 
@@ -135,7 +136,7 @@ export class SubscriptionService {
     });
   }
 
-  async getStatus(partnerId: string): Promise<SubscriptionStatus> {
+  async getStatus(partnerId: string): Promise<PartnerSubscriptionStatusView> {
     const subscription = await this.subscriptionRepo.findActiveByPartnerId(partnerId);
 
     if (!subscription) {
@@ -166,7 +167,18 @@ export class SubscriptionService {
     partnerId: string,
     request: SubscriptionCheckoutRequest,
     idempotencyKey: string,
-  ): Promise<SubscriptionStatus> {
+  ): Promise<PartnerSubscriptionStatusView> {
+    // Helper function to map subscription payment method to invoice payment method
+    const mapToInvoicePaymentMethod = (method: SubscriptionPaymentMethod): InvoicePaymentMethod => {
+      switch (method) {
+        case SubscriptionPaymentMethod.WALLET_BALANCE:
+          return InvoicePaymentMethod.WALLET_BALANCE;
+        case SubscriptionPaymentMethod.SETTLEMENT_DEDUCTION:
+          return InvoicePaymentMethod.SETTLEMENT_DEDUCTION;
+        default:
+          return InvoicePaymentMethod.WALLET_BALANCE;
+      }
+    };
     const plan = (await this.getPlans()).find((p) => p.code === request.plan_code);
     if (!plan) {
       throw new NotFoundException(`Plan not found: ${request.plan_code}`);
@@ -195,9 +207,9 @@ export class SubscriptionService {
 
     // Cancel or update existing subscription if any
     const existingSubscription = await this.subscriptionRepo.findByPartnerId(partnerId);
-    if (existingSubscription && existingSubscription.status === SubscriptionStatus.ACTIVE) {
+    if (existingSubscription && existingSubscription.status === 'active') {
       // Cancel existing subscription (graceful transition)
-      existingSubscription.status = SubscriptionStatus.CANCELLED;
+      existingSubscription.status = 'cancelled';
       existingSubscription.cancelled_at = new Date();
       await this.em.persistAndFlush(existingSubscription);
     }
@@ -215,7 +227,7 @@ export class SubscriptionService {
     subscription.billing_cycle = request.billing_cycle as SubscriptionBillingCycle;
     subscription.price_amount = price;
     subscription.currency = 'YER';
-    subscription.status = SubscriptionStatus.ACTIVE;
+    subscription.status = 'active';
     subscription.payment_method = paymentMethod;
     subscription.start_date = startDate;
     subscription.end_date = endDate;
@@ -238,7 +250,7 @@ export class SubscriptionService {
 
     // Process payment based on method
     if (paymentMethod === SubscriptionPaymentMethod.WALLET_BALANCE) {
-      await this.processInvoicePayment(invoice.id, SubscriptionPaymentMethod.WALLET_BALANCE);
+      await this.processInvoicePayment(invoice.id, mapToInvoicePaymentMethod(SubscriptionPaymentMethod.WALLET_BALANCE));
     } else {
       // For settlement_deduction, invoice remains pending until settlement
       invoice.status = InvoiceStatus.PENDING;
@@ -285,7 +297,7 @@ export class SubscriptionService {
     invoice.amount = subscription.price_amount;
     invoice.currency = subscription.currency;
     invoice.status = InvoiceStatus.DRAFT;
-    invoice.payment_method = subscription.payment_method as InvoicePaymentMethod;
+    invoice.payment_method = mapToInvoicePaymentMethod(subscription.payment_method);
     invoice.due_date = periodEnd;
     invoice.description = `اشتراك ${subscription.plan_name_ar || subscription.plan_name} - ${this.formatPeriod(periodStart, periodEnd)}`;
     invoice.line_items = [
@@ -483,7 +495,7 @@ export class SubscriptionService {
       };
     } else {
       // Cancel immediately
-      subscription.status = SubscriptionStatus.CANCELLED;
+      subscription.status = 'cancelled';
       subscription.cancelled_at = new Date();
       subscription.auto_renew = false;
       subscription.cancellation_reason = reason;
@@ -522,11 +534,14 @@ export class SubscriptionService {
         await this.renewSubscription(subscription);
         processed++;
       } catch (error) {
-        this.logger.error('Failed to renew subscription', {
-          subscriptionId: subscription.id,
-          partnerId: subscription.partner_id,
-          error: error.message,
-        });
+        this.logger.error(
+          'Failed to renew subscription ' +
+            JSON.stringify({
+              subscriptionId: subscription.id,
+              partnerId: subscription.partner_id,
+              error: error.message,
+            }),
+        );
         failed++;
 
         // Mark invoice as overdue if payment fails

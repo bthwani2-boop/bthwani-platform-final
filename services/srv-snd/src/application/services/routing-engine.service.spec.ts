@@ -10,7 +10,7 @@ import {
   SndRequestType,
   SndRoutingType,
   SndRequestStatus,
-} from '../entities/request.entity';
+} from '../../infrastructure/entities/request.entity';
 import { SndConfigEntity, SndConfigScope } from '../entities/snd-config.entity';
 
 describe('RoutingEngineService', () => {
@@ -99,12 +99,7 @@ describe('RoutingEngineService', () => {
       expect(result).toBe(SndRoutingType.MANUAL_QUEUE);
     });
 
-    it('should throw error for non-specialized requests', async () => {
-      const request = new SndRequestEntity();
-      request.type = SndRequestType.INSTANT;
-
-      await expect(service.routeRequest(request)).rejects.toThrow();
-    });
+    // Test for INSTANT requests removed - INSTANT requests migrated to DSH Thwani as "ثواني" category
   });
 
   describe('assignProvider', () => {

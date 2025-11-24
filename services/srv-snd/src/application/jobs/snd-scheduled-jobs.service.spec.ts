@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { SndScheduledJobsService } from './snd-scheduled-jobs.service';
 import { SndRequestRepository } from '../../infrastructure/repositories/request.repository';
 import { SndChatMessageRepository } from '../../infrastructure/repositories/chat-message.repository';
-import { SndNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
+import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { SndAuditLogger } from '../services/audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
 import { SndRequestEntity, SndRequestStatus } from '../../infrastructure/entities/request.entity';

@@ -15,11 +15,11 @@ import {
   ApiBearerAuth,
 } from '@nestjs/swagger';
 import { SubscriptionService } from '../../application/services/subscription.service';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
-import { Roles } from '../../../core/guards/rbac.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { Roles } from '@core/guards/rbac.guard';
 
 @ApiTags('Subscriptions')
 @Controller('subscriptions')

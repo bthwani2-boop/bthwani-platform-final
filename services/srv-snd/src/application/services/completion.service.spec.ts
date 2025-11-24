@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { SndCompletionService } from './completion.service';
 import { SndRequestRepository } from '../../infrastructure/repositories/request.repository';
-import { SndNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
+import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { SndAuditLogger } from './audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
 import { SndRequestEntity, SndRequestStatus } from '../../infrastructure/entities/request.entity';

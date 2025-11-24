@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
-import { SndAuditLogEntity } from '../entities/snd-audit-log.entity';
+import { SndAuditLogEntity } from '../../infrastructure/entities/snd-audit-log.entity';
 import { LoggerService } from '@core/services/logger.service';
 
 export interface AuditLogEntry {
@@ -53,7 +53,7 @@ export class SndAuditLogger {
         log.metadata = entry.metadata;
       }
 
-      await this.auditLogRepository.create(log);
+      await this.auditLogRepository.save(log);
     } catch (error) {
       this.logger.error(
         'Failed to create audit log',

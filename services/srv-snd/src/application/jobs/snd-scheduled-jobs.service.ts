@@ -3,7 +3,7 @@ import { Cron, CronExpression } from '@nestjs/schedule';
 import { SndRequestRepository } from '../../infrastructure/repositories/request.repository';
 import { SndChatMessageRepository } from '../../infrastructure/repositories/chat-message.repository';
 import { SndRequestEntity, SndRequestStatus } from '../../infrastructure/entities/request.entity';
-import { SndNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
+import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { SndAuditLogger } from '../services/audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
 

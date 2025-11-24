@@ -198,7 +198,9 @@ export class HeatmapRepository {
 
           return tile;
         })
-        .filter((tile): tile is HeatmapTileDto => tile !== null);
+        .filter(
+          (tile: HeatmapTileDto | null): tile is HeatmapTileDto => tile !== null,
+        );
 
       return tiles;
     } catch (error) {
@@ -280,8 +282,15 @@ export class HeatmapRepository {
       return { north: 0, south: 0, east: 0, west: 0 };
     }
 
-    const latIndex = parseInt(parts[0]);
-    const lngIndex = parseInt(parts[1]);
+    const latPart = parts[0];
+    const lngPart = parts[1];
+    if (!latPart || !lngPart) {
+      // Fallback: return default bounds
+      return { north: 0, south: 0, east: 0, west: 0 };
+    }
+
+    const latIndex = parseInt(latPart, 10);
+    const lngIndex = parseInt(lngPart, 10);
 
     // Approximate meters per degree
     const metersPerDegreeLat = 111320.0;

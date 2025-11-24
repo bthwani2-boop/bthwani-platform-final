@@ -5,7 +5,7 @@
  */
 
 export enum RequestType {
-  INSTANT = 'instant',
+  // INSTANT removed - migrated to DSH Thwani as "ثواني" category
   SPECIALIZED = 'specialized',
 }
 
@@ -18,7 +18,7 @@ export enum RequestStatus {
 }
 
 export enum RoutingType {
-  CAPTAIN = 'captain',
+  // CAPTAIN removed - migrated to DSH Thwani as "ثواني" category
   SPECIALIZED = 'specialized',
   MANUAL = 'manual',
 }
@@ -33,7 +33,4 @@ export interface PricingResult {
   estimated_distance_km: number;
 }
 
-export interface ProofCloseCode {
-  code: string;
-  expiresAt: Date;
-}
+// ProofCloseCode interface removed - migrated to DSH Thwani as "ثواني" category

@@ -36,7 +36,7 @@ export class ServiceFlagsService implements ServiceFlagsProvider {
     }
     
     try {
-      return config.value as ServiceFlagsConfig;
+      return JSON.parse(config.value || '{}') as ServiceFlagsConfig;
     } catch (error) {
       console.error('[ServiceFlagsService] Failed to parse flags from database', error);
       return this.getDefaultFlags();
@@ -63,19 +63,21 @@ export class ServiceFlagsService implements ServiceFlagsProvider {
     // Save to database
     let config = await this.configRepo.findOne({ key: SERVICE_FLAGS_KEY });
     
+    const em = this.configRepo.getEntityManager();
+
     if (!config) {
       config = new RuntimeConfigEntity();
       config.key = SERVICE_FLAGS_KEY;
-      config.value = currentConfig;
+      config.value = JSON.stringify(currentConfig);
       config.description = 'Service flags configuration for enabling/disabling services and endpoints';
       config.isSensitive = false;
-      this.configRepo.persist(config);
+      em.persist(config);
     } else {
-      config.value = currentConfig;
+      config.value = JSON.stringify(currentConfig);
       config.updatedAt = new Date();
     }
-    
-    await this.configRepo.flush();
+
+    await em.flush();
   }
 
   /**
@@ -110,22 +112,23 @@ export class ServiceFlagsService implements ServiceFlagsProvider {
    */
   async resetFlags(): Promise<void> {
     const defaults = this.getDefaultFlags();
-    
+    const em = this.configRepo.getEntityManager();
+
     let config = await this.configRepo.findOne({ key: SERVICE_FLAGS_KEY });
-    
+
     if (!config) {
       config = new RuntimeConfigEntity();
       config.key = SERVICE_FLAGS_KEY;
-      config.value = defaults;
+      config.value = JSON.stringify(defaults);
       config.description = 'Service flags configuration for enabling/disabling services and endpoints';
       config.isSensitive = false;
-      this.configRepo.persist(config);
+      em.persist(config);
     } else {
-      config.value = defaults;
+      config.value = JSON.stringify(defaults);
       config.updatedAt = new Date();
     }
-    
-    await this.configRepo.flush();
+
+    await em.flush();
   }
 }
 

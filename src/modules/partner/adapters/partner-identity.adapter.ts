@@ -32,8 +32,11 @@ export class PartnerIdentityAdapter {
       return response.data;
     } catch (error) {
       this.logger.error(
-        `Identity adapter: Partner OTP request failed - ${error instanceof Error ? error.message : 'Unknown error'}`,
-        { phone },
+        'Identity adapter: Partner OTP request failed ' +
+          JSON.stringify({
+            phone,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
       );
       throw error;
     }
@@ -58,8 +61,11 @@ export class PartnerIdentityAdapter {
       return response.data;
     } catch (error) {
       this.logger.error(
-        `Identity adapter: Partner OTP verification failed - ${error instanceof Error ? error.message : 'Unknown error'}`,
-        { phone },
+        'Identity adapter: Partner OTP verification failed ' +
+          JSON.stringify({
+            phone,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
       );
       throw error;
     }
@@ -81,8 +87,11 @@ export class PartnerIdentityAdapter {
       return response.data;
     } catch (error) {
       this.logger.error(
-        `Identity adapter: Get partner profile failed - ${error instanceof Error ? error.message : 'Unknown error'}`,
-        { partnerId },
+        'Identity adapter: Get partner profile failed ' +
+          JSON.stringify({
+            partnerId,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
       );
       throw error;
     }

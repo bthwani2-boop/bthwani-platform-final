@@ -8,8 +8,8 @@ import {
   SndRequestType,
   SndRoutingType,
   SndRequestStatus,
-} from '../entities/request.entity';
-import { SndConfigScope } from '../entities/snd-config.entity';
+} from '../../infrastructure/entities/request.entity';
+import { SndConfigScope } from '../../infrastructure/entities/snd-config.entity';
 
 @Injectable()
 export class RoutingEngineService {
@@ -31,7 +31,7 @@ export class RoutingEngineService {
 
     // Check routing policy from config
     const routingConfigOptions: {
-      scope: SndConfigScope;
+      scope?: SndConfigScope;
       categoryId?: string;
     } = {
       scope: SndConfigScope.CATEGORY,
@@ -108,6 +108,6 @@ export class RoutingEngineService {
       request.status = SndRequestStatus.ROUTED;
       request.routed_at = new Date();
     }
-    await this.requestRepository.update(request);
+    await this.requestRepository.update(request.id, request);
   }
 }

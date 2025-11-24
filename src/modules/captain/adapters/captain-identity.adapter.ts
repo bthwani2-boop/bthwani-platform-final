@@ -31,10 +31,13 @@ export class CaptainIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: OTP request failed', {
-        phone,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Identity adapter: OTP request failed ' +
+          JSON.stringify({
+            phone,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -57,10 +60,13 @@ export class CaptainIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: OTP verification failed', {
-        phone,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Identity adapter: OTP verification failed ' +
+          JSON.stringify({
+            phone,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -79,10 +85,13 @@ export class CaptainIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: Get captain profile failed', {
-        captainId,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Identity adapter: Get captain profile failed ' +
+          JSON.stringify({
+            captainId,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -99,10 +108,13 @@ export class CaptainIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: Get eligibility failed', {
-        captainId,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Identity adapter: Get eligibility failed ' +
+          JSON.stringify({
+            captainId,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -119,9 +131,12 @@ export class CaptainIdentityAdapter {
       );
       return response.data;
     } catch (error) {
-      this.logger.error('Identity adapter: Token refresh failed', {
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Identity adapter: Token refresh failed ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -134,10 +149,13 @@ export class CaptainIdentityAdapter {
         }),
       );
     } catch (error) {
-      this.logger.error('Identity adapter: Logout failed', {
-        captainId,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Identity adapter: Logout failed ' +
+          JSON.stringify({
+            captainId,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }

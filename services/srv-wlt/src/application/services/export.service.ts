@@ -59,7 +59,7 @@ export class ExportService {
 
     if (accountType !== undefined && accounts.length === 0) {
       const typeAccounts = await this.accountRepository.findByType(accountType, { limit: 1000 });
-      accounts = typeAccounts.map((a) => a.id);
+      accounts = typeAccounts.map((a: any) => a.id);
     }
 
     if (accounts.length === 0) {

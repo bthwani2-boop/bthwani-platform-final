@@ -1,7 +1,7 @@
 import { IsOptional, IsEnum, IsString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { CursorPaginationDto } from '../common/pagination.dto';
-import { SndRequestStatus, SndRequestType } from '../../entities/request.entity';
+import { SndRequestStatus, SndRequestType } from '../../../infrastructure/entities/request.entity';
 
 export class ListSupportCasesDto extends CursorPaginationDto {
   @ApiProperty({ description: 'Request status', enum: SndRequestStatus, required: false })

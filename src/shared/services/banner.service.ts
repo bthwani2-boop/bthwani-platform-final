@@ -41,7 +41,7 @@ export class BannerService {
    * Get banners for a service
    */
   async getBanners(
-    type: 'dsh' | 'knz' | 'arb',
+    type: BannerType,
     options?: {
       region?: string;
       city?: string;

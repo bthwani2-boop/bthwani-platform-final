@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { SndAuditLogger } from './audit-logger.service';
 import { SndAuditLogRepository } from '../repositories/snd-audit-log.repository';
 import { LoggerService } from '@core/services/logger.service';
-import { SndAuditLogEntity } from '../entities/snd-audit-log.entity';
+import { SndAuditLogEntity } from '../../infrastructure/entities/snd-audit-log.entity';
 
 describe('SndAuditLogger', () => {
   let service: SndAuditLogger;
