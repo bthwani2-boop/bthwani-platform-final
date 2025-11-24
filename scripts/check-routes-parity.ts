@@ -495,21 +495,25 @@ function classifyOperation(
   if (isException(operationId, method, pathStr, exceptions)) {
     return 'exception';
   }
-  
-  // Auto-classify admin/dashboard/system operations as exceptions
-  const isAdminOrDashboard = operation.tags.some((tag) => 
-    tag.startsWith('DASH-') || 
+
+  // Check if in TRACE_TABLE or TRACEABILITY first
+  const inTraceTable = isInTraceTable(method, pathStr, traceTableRows);
+  const inTraceability = isInTraceability(method, pathStr, traceabilityMaps);
+
+  if (inTraceTable || inTraceability) {
+    return 'matched';
+  }
+
+  // Auto-classify admin/dashboard/system operations as exceptions only if not in TRACE_TABLE
+  const isAdminOrDashboard = operation.tags.some((tag) =>
+    tag.startsWith('DASH-') ||
     tag.startsWith('admin.') ||
     tag === 'SYSTEM'
   );
-  
+
   if (isAdminOrDashboard) {
     return 'exception';
   }
-  
-  // Check if in TRACE_TABLE or TRACEABILITY
-  const inTraceTable = isInTraceTable(method, pathStr, traceTableRows);
-  const inTraceability = isInTraceability(method, pathStr, traceabilityMaps);
   
   if (inTraceTable || inTraceability) {
     return 'matched';

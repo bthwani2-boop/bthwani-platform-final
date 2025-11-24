@@ -261,12 +261,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary.surface,
   },
   content: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   logo: {
     width: 80,
@@ -292,10 +292,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   partnerName: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   ratingContainer: {
@@ -304,29 +304,29 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   rating: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.semantic.warning,
     fontWeight: '600',
   },
   reviewCount: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 12,
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 12,
     textAlign: 'right',
   },
   description: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     lineHeight: 20,
     textAlign: 'right',
@@ -334,15 +334,15 @@ const styles = StyleSheet.create({
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   infoLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     fontWeight: '600',
     textAlign: 'right',
@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   linkText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
     textAlign: 'right',
   },
@@ -364,28 +364,28 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.neutral.background,
   },
   zoneName: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
   },
   zoneFee: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
     fontWeight: '600',
   },
   actions: {
     marginTop: 16,
-    marginBottom: 32,
+    marginBottom: spacing[8],
   },
   primaryButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   primaryButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });

@@ -187,32 +187,32 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   label: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     marginTop: 12,
     textAlign: 'right',
   },
   typeButtons: {
     flexDirection: 'row',
     gap: 12,
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   typeButton: {
     flex: 1,
-    padding: 12,
+    padding: padding: spacing[3],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary.surface,
   },
   typeButtonText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   typeButtonTextSelected: {
@@ -235,8 +235,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 12,
-    fontSize: 14,
+    padding: padding: spacing[3],
+    ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
@@ -245,12 +245,12 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   submitButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });

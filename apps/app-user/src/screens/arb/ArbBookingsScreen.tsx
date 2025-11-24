@@ -122,12 +122,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   bookingCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -139,22 +139,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   bookingNumber: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   bookingTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   bookingProvider: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   bookingFooter: {
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   bookingPrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     fontWeight: '600',
   },

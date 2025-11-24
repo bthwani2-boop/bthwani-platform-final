@@ -110,14 +110,14 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    margin: 16,
-    padding: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   statsRow: {
     flexDirection: 'row',
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     color: colors.primary.main,
   },
   statLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginTop: 4,
   },
@@ -140,25 +140,25 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   financeLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginTop: 8,
   },
   financeValue: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   actionButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     marginTop: 8,
     alignItems: 'center',
   },
   actionButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
   },
 });

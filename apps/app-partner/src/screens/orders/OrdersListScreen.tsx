@@ -88,24 +88,24 @@ const styles = StyleSheet.create({
   },
   orderCard: {
     backgroundColor: '#fff',
-    padding: 16,
-    margin: 8,
+    padding: padding: spacing[4],
+    padding: padding: spacing[2],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,
   },
   orderNumber: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     marginBottom: 4,
   },
   orderStatus: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   orderAmount: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     padding: 32,
   },
   emptyText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.neutral.textSubtle,
   },
 });

@@ -53,14 +53,14 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    margin: 16,
-    padding: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   toggleRow: {
     flexDirection: 'row',
@@ -68,18 +68,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   toggleLabel: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
   },
   actionButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 8,
   },
   actionButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
   },
 });

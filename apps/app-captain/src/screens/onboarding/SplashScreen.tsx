@@ -55,16 +55,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    fontSize: 48,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#fff',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   tagline: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: '#fff',
     opacity: 0.9,
-    marginBottom: 32,
+    marginBottom: spacing[8],
   },
   loader: {
     marginTop: 32,

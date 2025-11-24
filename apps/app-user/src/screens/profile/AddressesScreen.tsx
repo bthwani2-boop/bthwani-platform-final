@@ -138,12 +138,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   addressCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -158,10 +158,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   addressTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     textAlign: 'right',
@@ -178,13 +178,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   addressText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   addressLocation: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.surface,
   },
   actionButtonText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.primary.main,
     fontWeight: '600',
   },
@@ -211,14 +211,14 @@ const styles = StyleSheet.create({
   },
   addButton: {
     backgroundColor: colors.primary.main,
-    margin: 16,
-    padding: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   addButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });

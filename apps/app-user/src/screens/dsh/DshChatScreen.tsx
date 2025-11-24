@@ -125,12 +125,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   messagesList: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   messageContainer: {
-    padding: 12,
+    padding: padding: spacing[3],
     borderRadius: 12,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     maxWidth: '80%',
   },
   userMessage: {
@@ -142,13 +142,13 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   senderName: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     fontWeight: '600',
   },
   messageText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     flexDirection: 'row',
-    padding: 12,
+    padding: padding: spacing[3],
     backgroundColor: '#fff',
     borderTopWidth: 1,
     borderTopColor: colors.neutral.surface,
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   sendButtonText: {
     color: '#fff',
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
   },
 });

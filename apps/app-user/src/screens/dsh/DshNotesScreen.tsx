@@ -133,14 +133,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   emptyContainer: {
     flex: 1,
   },
   noteCard: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     marginBottom: 12,
     shadowColor: '#000',
@@ -150,14 +150,14 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   noteText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
     lineHeight: 20,
   },
   noteDate: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   fabText: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     color: '#fff',
     fontWeight: 'bold',
   },
@@ -191,24 +191,24 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    padding: 24,
+    padding: padding: spacing[6],
     maxHeight: '80%',
   },
   modalTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   noteInput: {
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 16,
-    fontSize: 14,
+    padding: padding: spacing[4],
+    ...typography.textVariants.bodyMd,
     minHeight: 120,
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   modalActions: {
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   },
   modalButton: {
     flex: 1,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     color: colors.neutral.textSubtle,
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   saveButton: {
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });

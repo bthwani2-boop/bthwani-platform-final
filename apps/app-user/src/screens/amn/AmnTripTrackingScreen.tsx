@@ -59,14 +59,14 @@ const styles = StyleSheet.create({
   },
   trackingText: {
     marginTop: 16,
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     textAlign: 'center',
   },
   etaText: {
     marginTop: 8,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
   },

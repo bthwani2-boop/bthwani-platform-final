@@ -135,12 +135,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   transactionCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -154,14 +154,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   transactionDescription: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   transactionDate: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
@@ -176,9 +176,9 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   transactionAmount: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   transactionAmountCredit: {
     color: colors.semantic.success,

@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   listingCard: {
     backgroundColor: '#fff',
@@ -170,25 +170,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   listingImageText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   listingInfo: {
     flex: 1,
-    padding: 12,
+    padding: padding: spacing[3],
   },
   listingTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   listingPrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   listingFooter: {
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.warningSurface,
   },
   statusText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
@@ -227,19 +227,19 @@ const styles = StyleSheet.create({
   },
   editButtonText: {
     color: '#fff',
-    fontSize: 12,
+    ...typography.textVariants.caption,
     fontWeight: '600',
   },
   createButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
-    margin: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   createButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });

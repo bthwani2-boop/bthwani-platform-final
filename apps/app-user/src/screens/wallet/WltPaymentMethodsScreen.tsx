@@ -142,12 +142,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   methodCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -171,14 +171,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   methodName: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   methodLast4: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.surface,
   },
   actionButtonText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.primary.main,
     fontWeight: '600',
   },
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.successSurface,
   },
   defaultBadgeText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.semantic.success,
     fontWeight: '600',
   },

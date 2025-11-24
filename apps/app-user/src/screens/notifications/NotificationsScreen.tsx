@@ -128,12 +128,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   notificationCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
@@ -153,20 +153,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   notificationTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   notificationMessage: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   notificationTime: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     textAlign: 'right',
   },

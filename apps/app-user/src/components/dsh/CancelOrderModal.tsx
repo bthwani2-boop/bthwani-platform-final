@@ -158,20 +158,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    padding: 24,
+    padding: padding: spacing[6],
     maxHeight: '80%',
   },
   title: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   subtitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   loadingContainer: {
@@ -180,11 +180,11 @@ const styles = StyleSheet.create({
   },
   reasonsList: {
     maxHeight: 300,
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   reasonCard: {
-    padding: 16,
-    marginBottom: 8,
+    padding: padding: spacing[4],
+    marginBottom: spacing[2],
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
@@ -195,26 +195,26 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary.surface,
   },
   reasonText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
   },
   noteSection: {
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   noteLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   noteInput: {
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 12,
-    fontSize: 14,
+    padding: padding: spacing[3],
+    ...typography.textVariants.bodyMd,
     minHeight: 80,
     textAlign: 'right',
   },
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     color: colors.neutral.textSubtle,
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   confirmButton: {
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
   },
   confirmButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   buttonDisabled: {

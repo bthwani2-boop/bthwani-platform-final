@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   },
   searchSection: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
   },
@@ -117,18 +117,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 12,
-    fontSize: 14,
+    padding: padding: spacing[3],
+    ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   offerCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -140,16 +140,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   offerTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   offerProvider: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   offerFooter: {
@@ -158,12 +158,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   offerPrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
   offerDeposit: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
   },
 });

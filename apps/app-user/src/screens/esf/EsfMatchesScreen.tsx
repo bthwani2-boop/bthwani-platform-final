@@ -118,12 +118,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   matchCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -138,25 +138,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   donorName: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     flex: 1,
     textAlign: 'right',
   },
   bloodType: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: colors.semantic.error,
     marginLeft: 12,
   },
   matchLocation: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   matchFooter: {
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorSurface,
   },
   availabilityText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     color: colors.semantic.error,
   },
   ratingText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.semantic.warning,
     fontWeight: '600',
   },

@@ -128,11 +128,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   timelineContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   timelineItem: {
     flexDirection: 'row',
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   timelineLine: {
     width: 40,
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     width: 2,
     flex: 1,
     backgroundColor: colors.neutral.border,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   timelineDot: {
     width: 32,
@@ -160,12 +160,12 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   timelineIcon: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
   },
   timelineContent: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -174,26 +174,26 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   eventHeader: {
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   eventType: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     textAlign: 'right',
     lineHeight: 20,
   },
   eventActor: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   eventTime: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     textAlign: 'right',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   statusBadge: {
     alignSelf: 'flex-start',

@@ -112,14 +112,14 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   header: {
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   typeBadge: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     fontWeight: '600',
     color: colors.primary.main,
     paddingHorizontal: 8,
@@ -127,10 +127,10 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: colors.primary.surface,
     alignSelf: 'flex-start',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   reportTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
     textAlign: 'right',
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   imagesSection: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    padding: 16,
+    padding: padding: spacing[4],
     gap: 8,
   },
   image: {
@@ -148,29 +148,29 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.surface,
   },
   sectionTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 12,
     textAlign: 'right',
   },
   description: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     lineHeight: 22,
     textAlign: 'right',
   },
   locationText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   button: {
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });

@@ -30,24 +30,24 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     justifyContent: 'center',
     alignItems: 'center',
   },
   title: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
-    marginBottom: 32,
+    marginBottom: spacing[8],
   },
   sosButton: {
     backgroundColor: colors.semantic.error,
-    padding: 24,
+    padding: padding: spacing[6],
     borderRadius: 8,
     alignItems: 'center',
   },
   sosButtonText: {
     color: '#fff',
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
   },
 });

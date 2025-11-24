@@ -1,126 +1,166 @@
 #!/usr/bin/env tsx
 /**
- * Typography Tokens Guard
+ * Guard: G-TYPOGRAPHY-TOKENS
  *
- * يتحقق من استخدام typography tokens في المكونات
- * بدلاً من fontSize و fontWeight مباشرة
+ * Ensures that fontSize properties are not used directly in UI components.
+ * Instead, components should use typography.textVariants from the design system.
+ *
+ * This guard scans .tsx files in apps/ and shared/ directories and reports
+ * any direct usage of fontSize properties.
  */
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { glob } from 'glob';
-
-const ALLOWED_FONT_SIZES = [12, 14, 16, 18, 20, 24, 30, 36, 48];
-const ALLOWED_FONT_WEIGHTS = [300, 400, 500, 600, 700];
 
 interface Violation {
   file: string;
   line: number;
-  type: 'fontSize' | 'fontWeight' | 'fontFamily';
-  value: string | number;
-  suggestion: string;
+  column: number;
+  code: string;
+  message: string;
 }
 
-async function scanFiles(): Promise<Violation[]> {
+function scanDirectory(dirPath: string): Violation[] {
   const violations: Violation[] = [];
-  const files = await glob('apps/**/*.{ts,tsx}');
 
-  for (const file of files) {
-    if (file.includes('node_modules') || file.includes('__generated__')) {
+  if (!fs.existsSync(dirPath)) {
+    return violations;
+  }
+
+  function scanFiles(dir: string): void {
+    const items = fs.readdirSync(dir);
+
+    for (const item of items) {
+      const fullPath = path.join(dir, item);
+      const stat = fs.statSync(fullPath);
+
+      if (stat.isDirectory() && !item.startsWith('.') && item !== 'node_modules') {
+        scanFiles(fullPath);
+      } else if (stat.isFile() && item.endsWith('.tsx')) {
+        const fileViolations = scanFile(fullPath);
+        violations.push(...fileViolations);
+      }
+    }
+  }
+
+  scanFiles(dirPath);
+  return violations;
+}
+
+function scanFile(filePath: string): Violation[] {
+  const violations: Violation[] = [];
+  const content = fs.readFileSync(filePath, 'utf-8');
+  const lines = content.split('\n');
+
+  // Patterns to detect direct fontSize usage
+  const fontSizePatterns = [
+    /fontSize\s*:\s*\d+/g, // fontSize: 14
+    /fontSize\s*:\s*['"`]\d+[^'"]*['"`]/g, // fontSize: '14px'
+    /font-size\s*:\s*\d+/g, // font-size: 14 (in CSS classes)
+  ];
+
+  // Allowed contexts (design system components)
+  const allowedPatterns = [
+    /typography\.textVariants\./g, // typography.textVariants.bodyMd
+    /textVariants\[/g, // textVariants[variant]
+    /@bthwani\/design-system/g, // design system imports
+    /shared\/src\/ui\/theme/g, // theme imports
+  ];
+
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    const lineNumber = index + 1;
+
+    // Check if line contains fontSize
+    let hasFontSize = false;
+    for (const pattern of fontSizePatterns) {
+      if (pattern.test(line)) {
+        hasFontSize = true;
+        break;
+      }
+    }
+
+    if (!hasFontSize) {
       continue;
     }
 
-    const content = fs.readFileSync(file, 'utf-8');
-    const lines = content.split('\n');
+    // Check if it's in an allowed context
+    let isAllowed = false;
+    for (const allowedPattern of allowedPatterns) {
+      if (allowedPattern.test(line)) {
+        isAllowed = true;
+        break;
+      }
+    }
 
-    lines.forEach((line, index) => {
-      const lineNumber = index + 1;
-
-      // Check for direct fontSize usage
-      const fontSizeMatch = line.match(/fontSize:\s*(\d+)/);
-      if (fontSizeMatch) {
-        const fontSize = parseInt(fontSizeMatch[1]);
-        if (!ALLOWED_FONT_SIZES.includes(fontSize)) {
+    if (!isAllowed) {
+      // Find the position of fontSize in the line
+      const fontSizeIndex = line.indexOf('fontSize');
+      if (fontSizeIndex === -1) {
+        const fontSizeDashIndex = line.indexOf('font-size');
+        if (fontSizeDashIndex !== -1) {
           violations.push({
-            file,
+            file: filePath,
             line: lineNumber,
-            type: 'fontSize',
-            value: fontSize,
-            suggestion: `Use typography.textVariants instead of fontSize: ${fontSize}px`
+            column: fontSizeDashIndex + 1,
+            code: 'G-TYPOGRAPHY-TOKENS',
+            message: 'Direct fontSize usage detected. Use typography.textVariants instead.',
           });
         }
-      }
-
-      // Check for direct fontWeight usage
-      const fontWeightMatch = line.match(/fontWeight:\s*['"]?(\d+)['"]?/);
-      if (fontWeightMatch) {
-        const fontWeight = parseInt(fontWeightMatch[1]);
-        if (!ALLOWED_FONT_WEIGHTS.includes(fontWeight)) {
-          violations.push({
-            file,
-            line: lineNumber,
-            type: 'fontWeight',
-            value: fontWeight,
-            suggestion: `Use typography.fontWeights instead of fontWeight: ${fontWeight}`
-          });
-        }
-      }
-
-      // Check for direct fontFamily usage (Arabic/English fonts)
-      const fontFamilyMatch = line.match(/fontFamily:\s*['"]([^'"]*Cairo[^'"]*|Inter[^'"]*)['"]/);
-      if (fontFamilyMatch) {
+      } else {
         violations.push({
-          file,
+          file: filePath,
           line: lineNumber,
-          type: 'fontFamily',
-          value: fontFamilyMatch[1],
-          suggestion: `Use typography.fontFamilies.arabic or typography.fontFamilies.english`
+          column: fontSizeIndex + 1,
+          code: 'G-TYPOGRAPHY-TOKENS',
+          message: 'Direct fontSize usage detected. Use typography.textVariants instead.',
         });
       }
-    });
+    }
   }
 
   return violations;
 }
 
-function printViolations(violations: Violation[]): void {
-  if (violations.length === 0) {
-    console.log('✅ تم اجتياز حارس Typography - لا توجد انتهاكات');
+function run(): void {
+  console.log('🔤 Checking Typography Tokens usage...\n');
+
+  const dirsToScan = [
+    path.join(process.cwd(), 'apps'),
+    path.join(process.cwd(), 'shared'),
+  ];
+
+  let totalViolations: Violation[] = [];
+
+  for (const dir of dirsToScan) {
+    const violations = scanDirectory(dir);
+    totalViolations = totalViolations.concat(violations);
+  }
+
+  if (totalViolations.length === 0) {
+    console.log('✅ No typography token violations found!');
+    console.log('🎉 All components are using typography.textVariants correctly.');
     return;
   }
 
-  console.log('🚨 انتهاكات حارس Typography Tokens:');
-  console.log(`📊 إجمالي المشاكل: ${violations.length}`);
-  console.log('');
+  console.log(`❌ Found ${totalViolations.length} typography token violation(s):\n`);
 
-  violations.forEach((violation, index) => {
-    console.log(`${index + 1}. ${violation.type}: ${violation.value}`);
-    console.log(`   📁 ${violation.file}:${violation.line}`);
-    console.log(`   💡 ${violation.suggestion}`);
+  totalViolations.forEach((violation, index) => {
+    const relativePath = path.relative(process.cwd(), violation.file);
+    console.log(`${index + 1}. ${violation.code}: ${relativePath}:${violation.line}:${violation.column}`);
+    console.log(`   ${violation.message}`);
     console.log('');
   });
+
+  console.log('💡 Fix suggestions:');
+  console.log('   - Replace direct fontSize with Text component variants');
+  console.log('   - Use typography.textVariants[variant] in custom components');
+  console.log('   - Import from @bthwani/design-system or shared/ui/theme');
+
+  process.exit(1);
 }
 
-async function main(): Promise<void> {
-  console.log('🔍 تشغيل G-TYPOGRAPHY-TOKENS - فحص استخدام typography tokens...\n');
-
-  try {
-    const violations = await scanFiles();
-    printViolations(violations);
-
-    if (violations.length > 0) {
-      console.log('❌ فشل الحارس - يجب إصلاح استخدام typography tokens');
-      process.exit(1);
-    }
-
-    console.log('🎯 انتهى فحص G-TYPOGRAPHY-TOKENS');
-
-  } catch (error) {
-    console.error('❌ خطأ في تشغيل الحارس:', error);
-    process.exit(1);
-  }
-}
-
+// Run the guard
 if (require.main === module) {
-  main();
+  run();
 }

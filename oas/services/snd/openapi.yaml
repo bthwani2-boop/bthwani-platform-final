@@ -676,7 +676,7 @@ paths:
         - name: request_id
           in: path
           required: true
-            schema:
+          schema:
             type: string
             format: uuid
           description: Service request ID
@@ -718,8 +718,8 @@ paths:
       parameters:
         - name: request_id
           in: path
-        required: true
-            schema:
+          required: true
+          schema:
             type: string
             format: uuid
           description: Service request ID
@@ -957,8 +957,8 @@ paths:
       parameters:
         - name: request_id
           in: path
-        required: true
-            schema:
+          required: true
+          schema:
             type: string
             format: uuid
           description: Service request ID
@@ -1226,7 +1226,7 @@ components:
         description:
           type: string
         provider_id:
-            type: string
+          type: string
           format: uuid
         customer_id:
           type: string
@@ -1276,16 +1276,16 @@ components:
         upcoming_schedule:
           type: array
           items:
-      type: object
-      properties:
-        request_id:
-          type: string
-          format: uuid
+            type: object
+            properties:
+              request_id:
+                type: string
+                format: uuid
               scheduled_at:
-          type: string
+                type: string
                 format: date-time
               service_type:
-          type: string
+                type: string
 
     ProviderEarnings:
       type: object
@@ -1310,10 +1310,10 @@ components:
         breakdown:
           type: array
           items:
-      type: object
-      properties:
+            type: object
+            properties:
               date:
-          type: string
+                type: string
                 format: date
               earnings:
                 type: number
@@ -1335,20 +1335,20 @@ components:
           type: string
           enum: ["bank_transfer", "wallet"]
         bank_details:
-      type: object
-      properties:
+          type: object
+          properties:
             account_number:
-          type: string
+              type: string
             iban:
-          type: string
+              type: string
             bank_name:
-          type: string
+              type: string
       required:
         - amount
         - payout_method
 
     CompleteServiceRequest:
-          type: object
+      type: object
       properties:
         completion_notes:
           type: string
@@ -1379,54 +1379,54 @@ components:
       content:
         application/json:
           schema:
-      type: object
-      properties:
+            type: object
+            properties:
               error:
-          type: string
+                type: string
               message:
-          type: string
+                type: string
     BadRequest:
       description: Invalid request
       content:
         application/json:
           schema:
-      type: object
-      properties:
+            type: object
+            properties:
               error:
-          type: string
-        message:
-          type: string
+                type: string
+              message:
+                type: string
     NotFound:
       description: Resource not found
       content:
         application/json:
-      schema:
+          schema:
             type: object
             properties:
               error:
-        type: string
+                type: string
               message:
-        type: string
+                type: string
     Conflict:
       description: Request conflict
       content:
         application/json:
-      schema:
+          schema:
             type: object
             properties:
               error:
-        type: string
+                type: string
               message:
-        type: string
+                type: string
     InternalServerError:
       description: Internal server error
       content:
         application/json:
-      schema:
+          schema:
             type: object
             properties:
               error:
-        type: string
+                type: string
               message:
                 type: string
 
