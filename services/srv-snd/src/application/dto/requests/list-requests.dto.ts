@@ -43,4 +43,9 @@ export class ListRequestsDto {
   @IsOptional()
   @IsString()
   cursor?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  categoryId?: string;
 }

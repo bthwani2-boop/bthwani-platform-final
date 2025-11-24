@@ -39,23 +39,7 @@ export class SndNotificationAdapter {
     // TODO: Implement actual notification logic
   }
 
-  async notifyCloseCodeGenerated(request: SndRequestEntity): Promise<void> {
-    this.logger.log('Close code generated notification', {
-      requestId: request.id,
-      requesterId: request.requester_id,
-      assignedProviderId: request.assigned_provider_id,
-    });
-    // TODO: Implement actual notification logic
-  }
-
-  async notifyRequestClosed(request: SndRequestEntity): Promise<void> {
-    this.logger.log('Request closed notification', {
-      requestId: request.id,
-      requesterId: request.requester_id,
-      assignedProviderId: request.assigned_provider_id,
-    });
-    // TODO: Implement actual notification logic
-  }
+  // Close code and request closed notifications removed - migrated to DSH Thwani as "ثواني" category
 
   async notifyNewMessage(message: any, request: SndRequestEntity): Promise<void> {
     this.logger.log('New chat message notification', {

@@ -137,19 +137,7 @@ describe('SndRequestCommandService', () => {
       );
     });
 
-    it('should throw BadRequestException for non-specialized requests', async () => {
-      const invalidDto: CreateRequestDto = {
-        type: SndRequestType.INSTANT,
-        title: 'Test',
-        description: 'Test',
-      };
-
-      requestRepository.findByIdempotencyKey.mockResolvedValue(null);
-
-      await expect(service.createRequest('requester-1', invalidDto, 'key-1')).rejects.toThrow(
-        BadRequestException,
-      );
-    });
+    // Test for INSTANT requests removed - INSTANT requests migrated to DSH Thwani as "ثواني" category
 
     it('should create specialized request successfully', async () => {
       const category = new SndCategoryEntity();

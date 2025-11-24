@@ -20,15 +20,7 @@ export class PricingEngineService {
   ) {}
 
   async calculatePricing(request: SndRequestEntity, region?: string): Promise<PricingResult> {
-    if (request.type !== SndRequestType.INSTANT) {
-      throw new BadRequestException({
-        type: 'https://errors.bthwani.com/snd/pricing_not_applicable',
-        title: 'Pricing Not Applicable',
-        status: 400,
-        code: 'SND-400-PRICING-NOT-APPLICABLE',
-        detail: 'Pricing is only applicable for instant requests',
-      });
-    }
+    // Pricing now applies to all specialized service requests (previously only instant)
 
     let profile = null;
 

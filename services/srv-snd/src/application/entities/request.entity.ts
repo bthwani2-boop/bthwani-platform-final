@@ -29,8 +29,7 @@ export class SndRequestEntity {
   @Property({ type: 'uuid', nullable: true })
   assigned_provider_id?: string | null;
 
-  @Property({ type: 'uuid', nullable: true })
-  assigned_captain_id?: string | null;
+  // Captain assignment removed - migrated to DSH Thwani as "ثواني" category
 
   @Enum({ items: () => SndRequestType })
   type: SndRequestType;
@@ -44,14 +43,7 @@ export class SndRequestEntity {
   @Property({ type: 'decimal', precision: 10, scale: 2, nullable: true })
   price_final_yer?: number | null;
 
-  @Property({ length: 50, nullable: true })
-  close_code?: string | null;
-
-  @Property({ length: 255, nullable: true })
-  close_recipient_name?: string | null;
-
-  @Property({ nullable: true })
-  closed_at?: Date | null;
+  // Proof-of-close fields removed - migrated to DSH Thwani as "ثواني" category
 
   // Additional fields
   @Property({ type: 'text', nullable: true })

@@ -58,8 +58,6 @@ export class SndRequestRepository {
     return this.repository.find(where, findOptions);
   }
 
-  // findByCaptain removed - captain routing migrated to DSH Thwani
-
   async findByProvider(
     providerId: string,
     options?: {
