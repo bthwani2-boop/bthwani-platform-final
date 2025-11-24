@@ -5,11 +5,6 @@ import { SndAuditLogEntity } from '../../infrastructure/entities/snd-audit-log.e
  * SND Audit Log Repository
  */
 export class SndAuditLogRepository extends EntityRepository<SndAuditLogEntity> {
-  async create(log: SndAuditLogEntity): Promise<SndAuditLogEntity> {
-    // TODO: Implement actual persistence
-    return log;
-  }
-
   async save(log: SndAuditLogEntity): Promise<SndAuditLogEntity> {
     // TODO: Implement actual persistence
     return log;

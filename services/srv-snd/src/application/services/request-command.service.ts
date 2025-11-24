@@ -102,7 +102,7 @@ export class SndRequestCommandService {
       request.routed_at = new Date();
     }
 
-    const saved = await this.requestRepository.create(request);
+    const saved = await this.requestRepository.save(request);
 
     await this.notificationAdapter.notifyRequestCreated(saved);
 
@@ -263,7 +263,7 @@ export class SndRequestCommandService {
         break;
     }
 
-    const updated = await this.requestRepository.update(request);
+    const updated = await this.requestRepository.update(request.id, request);
 
     await this.notificationAdapter.notifyStatusChange(request, oldStatus, updateDto.status);
 
@@ -276,7 +276,7 @@ export class SndRequestCommandService {
       newValues: { status: updateDto.status, reason: updateDto.reason },
     });
 
-    return updated;
+    return updated!;
   }
 
   async acceptRequest(requestId: string, providerId: string): Promise<SndRequestEntity> {
@@ -315,7 +315,7 @@ export class SndRequestCommandService {
 
     request.status = SndRequestStatus.ACCEPTED;
     request.accepted_at = new Date();
-    const updated = await this.requestRepository.update(request);
+    const updated = await this.requestRepository.update(request.id, request);
 
     await this.notificationAdapter.notifyRequestAccepted(request);
 
@@ -327,6 +327,6 @@ export class SndRequestCommandService {
       newValues: { status: request.status, assigned_provider_id: providerId },
     });
 
-    return updated;
+    return updated!;
   }
 }

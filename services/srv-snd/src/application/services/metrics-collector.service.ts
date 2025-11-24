@@ -37,7 +37,7 @@ export class SndMetricsCollectorService {
       (r) => r.status === SndRequestStatus.DISPUTED || r.status === SndRequestStatus.ESCALATED,
     );
 
-    const reroutes = await this.auditLogRepository.findByAction('reroute', {});
+    const reroutes = await this.auditLogRepository.findByAction('reroute', 100);
 
     const avgResolutionTime =
       completedRequests.length > 0

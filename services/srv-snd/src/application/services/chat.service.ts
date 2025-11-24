@@ -64,7 +64,6 @@ export class SndChatService {
     }
 
     const messages = await this.chatMessageRepository.findByParticipants(
-      requestId,
       userId,
       otherUserId,
       {
@@ -155,7 +154,7 @@ export class SndChatService {
     message.is_urgent = createDto.is_urgent || false;
     message.idempotency_key = idempotencyKey;
 
-    const saved = await this.chatMessageRepository.create(message);
+    const saved = await this.chatMessageRepository.save(message);
 
     // TODO: Fix notification adapter call - needs request entity
     // await this.notificationAdapter.notifyNewMessage(

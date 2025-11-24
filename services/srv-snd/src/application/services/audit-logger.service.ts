@@ -53,7 +53,7 @@ export class SndAuditLogger {
         log.metadata = entry.metadata;
       }
 
-      await this.auditLogRepository.create(log);
+      await this.auditLogRepository.save(log);
     } catch (error) {
       this.logger.error(
         'Failed to create audit log',

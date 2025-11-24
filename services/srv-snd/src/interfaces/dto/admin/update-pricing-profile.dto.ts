@@ -9,7 +9,7 @@ import {
   IsUUID,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { SndPricingScope } from '../../entities/pricing-profile.entity';
+import { SndPricingScope } from '../../../infrastructure/entities/pricing-profile.entity';
 
 export class UpdatePricingProfileDto {
   @ApiProperty({ description: 'Pricing scope', enum: SndPricingScope })

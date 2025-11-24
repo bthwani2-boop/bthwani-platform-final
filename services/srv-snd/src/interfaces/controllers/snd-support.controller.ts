@@ -11,8 +11,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { SndRequestQueryService } from '../services/request-query.service';
-import { SndChatService } from '../services/chat.service';
+import { SndRequestQueryService } from '../../application/services/request-query.service';
+import { SndChatService } from '../../application/services/chat.service';
 import { ListSupportCasesDto } from '../dto/support/list-cases.dto';
 import { ApplySupportActionDto } from '../dto/support/apply-action.dto';
 import { CurrentUser } from '@core/decorators/current-user.decorator';

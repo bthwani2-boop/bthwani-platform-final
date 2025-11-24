@@ -10,7 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { SndMetricsCollectorService } from '../services/metrics-collector.service';
+import { SndMetricsCollectorService } from '../../application/services/metrics-collector.service';
 import { UpdateConfigDto } from '../dto/admin/update-config.dto';
 import { CurrentUser } from '@core/decorators/current-user.decorator';
 import { JwtPayload } from '@core/strategies/jwt.strategy';

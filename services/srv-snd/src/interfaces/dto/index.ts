@@ -2,7 +2,7 @@ export * from './common/pagination.dto';
 export * from './requests/create-request.dto';
 export * from './requests/list-requests.dto';
 export * from './requests/update-request-status.dto';
-export * from './requests/close-request.dto';
+// close-request.dto removed - proof-of-close migrated to DSH Thwani
 export * from './captain/accept-request.dto';
 export * from './chat/create-message.dto';
 export * from './chat/list-messages.dto';

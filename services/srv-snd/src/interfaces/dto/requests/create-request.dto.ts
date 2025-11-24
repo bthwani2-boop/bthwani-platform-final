@@ -12,7 +12,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
-import { SndRequestType } from '../../entities/request.entity';
+import { SndRequestType } from '../../../infrastructure/entities/request.entity';
 
 export class LocationDto {
   @ApiProperty({ description: 'Latitude' })

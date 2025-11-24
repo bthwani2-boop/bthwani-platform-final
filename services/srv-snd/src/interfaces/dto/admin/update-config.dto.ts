@@ -8,7 +8,7 @@ import {
   IsUUID,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { SndConfigScope } from '../../entities/snd-config.entity';
+import { SndConfigScope } from '../../../infrastructure/entities/snd-config.entity';
 
 export class UpdateConfigDto {
   @ApiProperty({ description: 'Configuration scope', enum: SndConfigScope })

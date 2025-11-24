@@ -5,11 +5,6 @@ import { SndRequestEntity, SndRequestStatus, SndRequestType } from '../../infras
  * SND Request Repository
  */
 export class SndRequestRepository extends EntityRepository<SndRequestEntity> {
-  async create(request: SndRequestEntity): Promise<SndRequestEntity> {
-    // TODO: Implement actual persistence
-    return request;
-  }
-
   async save(request: SndRequestEntity): Promise<SndRequestEntity> {
     // TODO: Implement actual persistence
     return request;
@@ -51,5 +46,20 @@ export class SndRequestRepository extends EntityRepository<SndRequestEntity> {
   async update(id: string, data: Partial<SndRequestEntity>): Promise<SndRequestEntity | null> {
     // TODO: Implement actual update
     return null;
+  }
+
+  async findByRequester(requesterId: string, options?: { limit?: number; offset?: number }): Promise<SndRequestEntity[]> {
+    // TODO: Implement actual query
+    return [];
+  }
+
+  async findByProvider(providerId: string, options?: { limit?: number; offset?: number }): Promise<SndRequestEntity[]> {
+    // TODO: Implement actual query
+    return [];
+  }
+
+  async findPendingSpecializedRequests(options?: { limit?: number; offset?: number }): Promise<SndRequestEntity[]> {
+    // TODO: Implement actual query
+    return [];
   }
 }

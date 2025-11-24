@@ -5,11 +5,6 @@ import { SndChatMessageEntity, SndChatMessageDirection } from '../../infrastruct
  * SND Chat Message Repository
  */
 export class SndChatMessageRepository extends EntityRepository<SndChatMessageEntity> {
-  async create(message: SndChatMessageEntity): Promise<SndChatMessageEntity> {
-    // TODO: Implement actual persistence
-    return message;
-  }
-
   async save(message: SndChatMessageEntity): Promise<SndChatMessageEntity> {
     // TODO: Implement actual persistence
     return message;
