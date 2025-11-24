@@ -2,7 +2,7 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { EsfDonorProfileRepository } from '../repositories/esf-donor-profile.repository';
 import { EsfDonorProfileEntity } from '../entities/esf-donor-profile.entity';
 import { UpdateAvailabilityDto } from '../dto/update-availability.dto';
-import { LoggerService } from '@core/services/logger.service';
+import { LoggerService } from '../../core/services/logger.service';
 import { EsfIdentityAdapter } from './esf-identity.adapter';
 import { EsfAuditLogger } from './esf-audit-logger.service';
 
@@ -125,7 +125,7 @@ export class EsfDonorProfileService {
           identityProfile.abo_type !== profile.abo_type ||
           identityProfile.rh_factor !== profile.rh_factor
         ) {
-          this.logger.warn('Blood type mismatch with identity service', {
+          this.logger.warn(`Blood type mismatch with identity service for user: ${userId}`,
             userId,
             esfProfile: { abo_type: profile.abo_type, rh_factor: profile.rh_factor },
             identityProfile: {

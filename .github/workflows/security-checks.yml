@@ -1,0 +1,312 @@
+name: Security & Privacy Checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'services/**'
+      - 'src/**'
+      - 'security/**'
+      - 'scripts/guard-*.ts'
+      - 'docs/SECURITY_MODEL.md'
+      - 'docs/PRIVACY_MODEL.md'
+
+jobs:
+  security-guards:
+    name: Security Guards
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install OPA
+        run: |
+          curl -L -o opa https://openpolicyagent.org/downloads/v0.63.0/opa_linux_amd64_static
+          chmod +x opa
+          sudo mv opa /usr/local/bin/
+
+      - name: Run Logging PII Guard
+        run: pnpm exec tsx scripts/guard-logging-no-pii.ts
+
+      - name: Run Idempotency Guard
+        run: pnpm exec tsx scripts/guard-idempotency.ts
+
+      - name: Run Webhook HMAC Guard
+        run: pnpm exec tsx scripts/guard-webhook-hmac.ts
+
+  opa-policy-tests:
+    name: OPA Policy Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install OPA
+        run: |
+          curl -L -o opa https://openpolicyagent.org/downloads/v0.63.0/opa_linux_amd64_static
+          chmod +x opa
+          sudo mv opa /usr/local/bin/
+
+      - name: Test Export Masked Only Policy
+        run: opa test security/OPA/tests/export_masked_only_test.rego -v
+
+      - name: Test Bulk Dry Run Required Policy
+        run: opa test security/OPA/tests/bulk_dry_run_required_test.rego -v
+
+      - name: Test Finance Dual Sign Policy
+        run: opa test security/OPA/tests/finance_dual_sign_test.rego -v
+
+      - name: Test Step-Up Required Policy
+        run: opa test security/OPA/tests/stepup_required_test.rego -v
+
+      - name: Run All OPA Tests
+        run: opa test security/OPA/tests/ -v
+
+  privacy-catalog-validation:
+    name: Privacy Catalog Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Privacy Catalog Schema
+        run: |
+          node -e "
+          const fs = require('fs');
+          const csv = fs.readFileSync('security/PRIVACY_CATALOG.csv', 'utf-8');
+          const lines = csv.split('\n').filter(line => line.trim());
+          const headers = lines[0].split(',');
+
+          const requiredHeaders = [
+            'service_code', 'table_name', 'field_name', 'pii_level',
+            'contains_phone', 'contains_location', 'encryption_required',
+            'masking_strategy', 'retention_days', 'export_policy'
+          ];
+
+          const missingHeaders = requiredHeaders.filter(h => !headers.includes(h));
+          if (missingHeaders.length > 0) {
+            console.error('Missing required headers:', missingHeaders);
+            process.exit(1);
+          }
+
+          console.log('✅ Privacy catalog schema is valid');
+          console.log(\`📊 Found \${lines.length - 1} privacy rules\`);
+          "
+
+      - name: Check for Duplicate Rules
+        run: |
+          node -e "
+          const fs = require('fs');
+          const csv = fs.readFileSync('security/PRIVACY_CATALOG.csv', 'utf-8');
+          const lines = csv.split('\n').slice(1).filter(line => line.trim());
+
+          const rules = new Set();
+          let duplicates = [];
+
+          lines.forEach((line, index) => {
+            const [service, table, field] = line.split(',');
+            const key = \`\${service}.\${table}.\${field}\`;
+
+            if (rules.has(key)) {
+              duplicates.push({ key, line: index + 2 });
+            } else {
+              rules.add(key);
+            }
+          });
+
+          if (duplicates.length > 0) {
+            console.error('Duplicate privacy rules found:');
+            duplicates.forEach(dup => {
+              console.error(\`  \${dup.key} (line \${dup.line})\`);
+            });
+            process.exit(1);
+          }
+
+          console.log('✅ No duplicate privacy rules found');
+          "
+
+  security-documentation-check:
+    name: Security Documentation Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check Security Model Documentation
+        run: |
+          if [ ! -f "docs/SECURITY_MODEL.md" ]; then
+            echo "❌ docs/SECURITY_MODEL.md not found"
+            exit 1
+          fi
+
+          # Check for required sections
+          required_sections=(
+            "الهوية والمصادقة"
+            "الخصوصية وتصنيف البيانات"
+            "حُرّاس المنصّة"
+            "سياسات OPA"
+          )
+
+          for section in "${required_sections[@]}"; do
+            if ! grep -q "$section" docs/SECURITY_MODEL.md; then
+              echo "❌ Missing section: $section"
+              exit 1
+            fi
+          done
+
+          echo "✅ Security model documentation is complete"
+
+      - name: Check Privacy Model Documentation
+        run: |
+          if [ ! -f "docs/PRIVACY_MODEL.md" ]; then
+            echo "❌ docs/PRIVACY_MODEL.md not found"
+            exit 1
+          fi
+
+          # Check for required sections
+          required_sections=(
+            "تصنيف البيانات"
+            "استراتيجيات المسح"
+            "الخصوصية وتصنيف البيانات"
+            "كتالوج الخصوصية"
+          )
+
+          for section in "${required_sections[@]}"; do
+            if ! grep -q "$section" docs/PRIVACY_MODEL.md; then
+              echo "❌ Missing section: $section"
+              exit 1
+            fi
+          done
+
+          echo "✅ Privacy model documentation is complete"
+
+  dependency-security-scan:
+    name: Dependency Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run npm audit
+        run: pnpm audit --audit-level moderate
+
+      - name: Check for insecure dependencies
+        run: |
+          # Check for known insecure packages
+          insecure_packages=(
+            "cryptii"  # Weak crypto
+            "md5"      # Weak hashing
+            "sha1"     # Weak hashing
+          )
+
+          for package in "${insecure_packages[@]}"; do
+            if pnpm list | grep -q "$package"; then
+              echo "❌ Insecure package found: $package"
+              echo "   Replace with secure alternatives (crypto, bcrypt, argon2)"
+              exit 1
+            fi
+          done
+
+          echo "✅ No insecure cryptographic packages found"
+
+  secrets-detection:
+    name: Secrets Detection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for hardcoded secrets
+        run: |
+          # Patterns that might indicate hardcoded secrets
+          patterns=(
+            "password.*=.*['\"][^'\"]*['\"]"
+            "secret.*=.*['\"][^'\"]*['\"]"
+            "token.*=.*['\"][^'\"]*['\"]"
+            "key.*=.*['\"][^'\"]*['\"]"
+            "PLACEHOLDER_.*=.*['\"][^'\"]*['\"]"
+          )
+
+          found_secrets=false
+
+          for pattern in "${patterns[@]}"; do
+            matches=$(grep -r -n "$pattern" --include="*.ts" --include="*.js" --include="*.json" . \
+              --exclude-dir=node_modules \
+              --exclude-dir=.git \
+              --exclude-dir=dist \
+              --exclude-dir=coverage \
+              | grep -v "PLACEHOLDER_" | head -10)
+
+            if [ ! -z "$matches" ]; then
+              echo "❌ Potential hardcoded secrets found:"
+              echo "$matches"
+              found_secrets=true
+            fi
+          done
+
+          if [ "$found_secrets" = true ]; then
+            echo ""
+            echo "💡 Replace hardcoded values with:"
+            echo "   • Environment variables"
+            echo "   • Vault secrets"
+            echo "   • PLACEHOLDER_* constants"
+            exit 1
+          fi
+
+          echo "✅ No hardcoded secrets detected"
+
+  summary:
+    name: Security Checks Summary
+    runs-on: ubuntu-latest
+    needs: [security-guards, opa-policy-tests, privacy-catalog-validation, security-documentation-check, dependency-security-scan, secrets-detection]
+
+    steps:
+      - name: All security checks passed
+        run: |
+          echo "🎉 All security and privacy checks passed!"
+          echo ""
+          echo "✅ Security guards executed successfully"
+          echo "✅ OPA policies tested and valid"
+          echo "✅ Privacy catalog validated"
+          echo "✅ Security documentation complete"
+          echo "✅ Dependencies security scanned"
+          echo "✅ No hardcoded secrets detected"
+          echo ""
+          echo "🚀 Code is ready for deployment with security compliance"

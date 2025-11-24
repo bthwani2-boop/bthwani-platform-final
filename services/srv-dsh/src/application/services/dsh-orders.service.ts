@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
-import { CreateOrderDto } from '../dto/create-order.dto';
-import { ListOrdersDto } from '../dto/list-orders.dto';
+import { CreateOrderDto } from '../../interfaces/dto/create-order.dto';
+import { ListOrdersDto } from '../../interfaces/dto/list-orders.dto';
 import { OrderRepository } from '../../infrastructure/repositories/order.repository';
 import {
   OrderEntity,
@@ -14,6 +14,43 @@ import { CatalogService } from '../../../../../src/shared/services/catalog.servi
 import { LoggerService } from '@core/services/logger.service';
 import { DshIncentivesService } from './dsh-incentives.service';
 import { IncentivesCalculationContext } from '../../domain/incentives.types';
+import { MetricsService } from '../../infrastructure/services/metrics.service';
+import { CacheService } from '../../infrastructure/services/cache.service';
+
+// Performance monitoring decorator
+function MeasurePerformance(operation: string) {
+  return function (target: any, propertyName: string, descriptor: PropertyDescriptor) {
+    const method = descriptor.value;
+
+    descriptor.value = async function (...args: any[]) {
+      const startTime = Date.now();
+      let success = true;
+      let errorType: string | undefined;
+
+      try {
+        const result = await method.apply(this, args);
+        return result;
+      } catch (error) {
+        success = false;
+        errorType = error.constructor.name;
+        throw error;
+      } finally {
+        const duration = Date.now() - startTime;
+
+        if (this.metricsService) {
+          this.metricsService.recordPerformanceMetric({
+            operation,
+            duration,
+            success,
+            errorType,
+          });
+        }
+      }
+    };
+
+    return descriptor;
+  };
+}
 
 type OrderPricing = NonNullable<OrderEntity['pricing']>;
 type PricingAdjustmentRecord =
@@ -28,8 +65,11 @@ export class DshOrdersService {
     private readonly catalogService: CatalogService,
     private readonly incentivesService: DshIncentivesService,
     private readonly logger: LoggerService,
+    private readonly metricsService: MetricsService,
+    private readonly cacheService: CacheService,
   ) {}
 
+  @MeasurePerformance('createOrder')
   async createOrder(
     createOrderDto: CreateOrderDto,
     idempotencyKey: string,
@@ -226,7 +266,19 @@ export class DshOrdersService {
     return savedOrder;
   }
 
+  @MeasurePerformance('getOrder')
   async getOrder(orderId: string, customerId?: string): Promise<OrderEntity> {
+    // Try cache first
+    const cacheKey = `order:${orderId}`;
+    const cached = await this.cacheService.get<OrderEntity>(cacheKey);
+    if (cached) {
+      // Still need RBAC check even for cached data
+      if (customerId && cached.customer_id !== customerId) {
+        throw new NotFoundException(`Order ${orderId} not found`);
+      }
+      return cached;
+    }
+
     const order = await this.orderRepository.findOne(orderId);
     if (!order) {
       throw new NotFoundException(`Order ${orderId} not found`);
@@ -236,6 +288,9 @@ export class DshOrdersService {
     if (customerId && order.customer_id !== customerId) {
       throw new NotFoundException(`Order ${orderId} not found`);
     }
+
+    // Cache for 5 minutes
+    await this.cacheService.set(cacheKey, order, { ttl: 300 });
 
     return order;
   }

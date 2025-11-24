@@ -1,0 +1,257 @@
+version: '3.8'
+
+services:
+  # Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: bthwani-postgres
+    environment:
+      POSTGRES_DB: bthwani
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  # Redis (optional, for caching)
+  redis:
+    image: redis:7-alpine
+    container_name: bthwani-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  # BThwani Services
+  srv-dsh:
+    build:
+      context: .
+      dockerfile: services/srv-dsh/Dockerfile
+    container_name: bthwani-dsh
+    environment:
+      - NODE_ENV=production
+      - DSH_HTTP_PORT=3001
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-wlt:
+    build:
+      context: .
+      dockerfile: services/srv-wlt/Dockerfile
+    container_name: bthwani-wlt
+    environment:
+      - NODE_ENV=production
+      - WLT_HTTP_PORT=3002
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3002:3002"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-knz:
+    build:
+      context: .
+      dockerfile: services/srv-knz/Dockerfile
+    container_name: bthwani-knz
+    environment:
+      - NODE_ENV=production
+      - KNZ_HTTP_PORT=3003
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3003:3003"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-amn:
+    build:
+      context: .
+      dockerfile: services/srv-amn/Dockerfile
+    container_name: bthwani-amn
+    environment:
+      - NODE_ENV=production
+      - AMN_HTTP_PORT=3004
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3004:3004"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-arb:
+    build:
+      context: .
+      dockerfile: services/srv-arb/Dockerfile
+    container_name: bthwani-arb
+    environment:
+      - NODE_ENV=production
+      - ARB_HTTP_PORT=3005
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3005:3005"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-snd:
+    build:
+      context: .
+      dockerfile: services/srv-snd/Dockerfile
+    container_name: bthwani-snd
+    environment:
+      - NODE_ENV=production
+      - SND_HTTP_PORT=3006
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3006:3006"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-esf:
+    build:
+      context: .
+      dockerfile: services/srv-esf/Dockerfile
+    container_name: bthwani-esf
+    environment:
+      - NODE_ENV=production
+      - ESF_HTTP_PORT=3007
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3007:3007"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-mrf:
+    build:
+      context: .
+      dockerfile: services/srv-mrf/Dockerfile
+    container_name: bthwani-mrf
+    environment:
+      - NODE_ENV=production
+      - MRF_HTTP_PORT=3008
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3008:3008"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-kwd:
+    build:
+      context: .
+      dockerfile: services/srv-kwd/Dockerfile
+    container_name: bthwani-kwd
+    environment:
+      - NODE_ENV=production
+      - KWD_HTTP_PORT=3009
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3009:3009"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-fin:
+    build:
+      context: .
+      dockerfile: services/srv-fin/Dockerfile
+    container_name: bthwani-fin
+    environment:
+      - NODE_ENV=production
+      - FIN_HTTP_PORT=3010
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3010:3010"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+  srv-hr:
+    build:
+      context: .
+      dockerfile: services/srv-hr/Dockerfile
+    container_name: bthwani-hr
+    environment:
+      - NODE_ENV=production
+      - HR_HTTP_PORT=3011
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "3011:3011"
+    depends_on:
+      - postgres
+    networks:
+      - bthwani-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  bthwani-network:
+    driver: bridge

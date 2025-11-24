@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from '@core/services/logger.service';
+import { LoggerService } from '../../core/services/logger.service';
 import { ConfigService } from '@nestjs/config';
 
 @Injectable()
@@ -14,8 +14,8 @@ export class EsfNotificationAdapter {
   ) {
     const quietHours = process.env.VAR_ESF_QUIET_HOURS || '22:00-08:00';
     const [start, end] = quietHours.split('-');
-    this.quietHoursStart = this.parseTime(start);
-    this.quietHoursEnd = this.parseTime(end);
+    this.quietHoursStart = this.parseTime(start || '22:00');
+    this.quietHoursEnd = this.parseTime(end || '08:00');
     this.dedupHours = parseInt(process.env.VAR_ESF_DEDUP_HOURS || '24', 10);
   }
 
@@ -28,7 +28,7 @@ export class EsfNotificationAdapter {
         body: 'تم العثور على طلب تبرع بالدم متوافق مع فصيلة دمك',
       });
     } else {
-      this.logger.log('Quiet hours: skipping notification', { donorId, requestId });
+      this.logger.log(`Quiet hours: skipping notification for donor: ${donorId}, request: ${requestId}`);
     }
   }
 
@@ -57,11 +57,7 @@ export class EsfNotificationAdapter {
         urgent: isUrgent,
       });
     } else {
-      this.logger.log('Quiet hours: skipping non-urgent notification', {
-        recipientId,
-        requestId,
-        messageId,
-      });
+      this.logger.log(`Quiet hours: skipping non-urgent notification for user: ${recipientId}, request: ${requestId}, message: ${messageId}`);
     }
   }
 
@@ -71,7 +67,7 @@ export class EsfNotificationAdapter {
   ): Promise<void> {
     const notificationsUrl = this.configService.get<string>('NOTIFICATIONS_SERVICE_URL');
     if (!notificationsUrl) {
-      this.logger.warn('Notifications service URL not configured', { userId });
+      this.logger.warn(`Notifications service URL not configured for user: ${userId}`);
       return;
     }
 
@@ -89,14 +85,10 @@ export class EsfNotificationAdapter {
       });
 
       if (!response.ok) {
-        this.logger.error('Failed to send notification', {
-          userId,
-          status: response.status,
-          statusText: response.statusText,
-        });
+        this.logger.error(`Failed to send notification for user: ${userId} - ${response.status} ${response.statusText}`);
       }
     } catch (error) {
-      this.logger.error('Error sending notification', { error, userId });
+      this.logger.error(`Error sending notification for user: ${userId} - ${(error as Error).message}`);
     }
   }
 
@@ -116,6 +108,6 @@ export class EsfNotificationAdapter {
 
   private parseTime(timeStr: string): number {
     const [hours, minutes] = timeStr.split(':').map(Number);
-    return hours * 60 + (minutes || 0);
+    return (hours || 0) * 60 + (minutes || 0);
   }
 }

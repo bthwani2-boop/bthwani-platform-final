@@ -6,7 +6,7 @@ import { EsfMatchingService } from './esf-matching.service';
 import { EsfRequestStatus } from '../entities/esf-request.entity';
 import { EsfMatchStatus } from '../entities/esf-match.entity';
 import { EsfAuditLogger } from './esf-audit-logger.service';
-import { LoggerService } from '@core/services/logger.service';
+import { LoggerService } from '../../core/services/logger.service';
 
 @Injectable()
 export class EsfExpiryService {

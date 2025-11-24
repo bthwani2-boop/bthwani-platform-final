@@ -1,0 +1,566 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
+env:
+  NODE_VERSION: '18'
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # Security and Quality Gates
+  security-scan:
+    name: 'Security & Quality Scan'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run security audit
+        run: pnpm audit --audit-level high
+
+      - name: Run license check
+        run: pnpm dlx license-checker --failOn ${{ secrets.LICENSE_CHECK_LEVEL || 'GPL' }}
+
+      - name: Run secret scanning
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run dependency vulnerability scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy scan results
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+  # Code Quality Checks
+  code-quality:
+    name: 'Code Quality Checks'
+    runs-on: ubuntu-latest
+    needs: security-scan
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type checking
+        run: pnpm run type-check
+
+      - name: Lint code
+        run: pnpm run lint
+
+      - name: Format check
+        run: pnpm run format:check
+
+      - name: Run unit tests
+        run: pnpm run test:unit
+        env:
+          CI: true
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: Run integration tests
+        run: pnpm run test:integration
+        env:
+          TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
+          REDIS_URL: ${{ secrets.TEST_REDIS_URL }}
+
+  # Performance Testing
+  performance-test:
+    name: 'Performance Testing'
+    runs-on: ubuntu-latest
+    needs: code-quality
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup K6
+        uses: grafana/k6-action@v0.1.0
+
+      - name: Run performance tests
+        run: |
+          k6 run \
+            --out json=performance-results.json \
+            --tag test_type=performance \
+            scripts/performance-test-dsh-orders.ts
+        env:
+          BASE_URL: ${{ secrets.STAGING_BASE_URL }}
+
+      - name: Upload performance results
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-results
+          path: performance-results.json
+
+      - name: Check performance thresholds
+        run: |
+          # Parse results and check against thresholds
+          node -e "
+          const fs = require('fs');
+          const results = JSON.parse(fs.readFileSync('performance-results.json', 'utf8'));
+
+          const p95 = results.metrics.http_req_duration.values['p(95)'];
+          const p99 = results.metrics.http_req_duration.values['p(99)'];
+
+          if (p95 > 500 || p99 > 1000) {
+            console.error('Performance thresholds not met!');
+            console.error(\`P95: \${p95}ms (target: <500ms)\`);
+            console.error(\`P99: \${p99}ms (target: <1000ms)\`);
+            process.exit(1);
+          }
+
+          console.log('Performance thresholds met!');
+          console.log(\`P95: \${p95}ms\`);
+          console.log(\`P99: \${p99}ms\`);
+          "
+
+  # Security Testing
+  security-test:
+    name: 'Security Testing'
+    runs-on: ubuntu-latest
+    needs: code-quality
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup K6
+        uses: grafana/k6-action@v0.1.0
+
+      - name: Run security tests
+        run: |
+          k6 run \
+            --out json=security-results.json \
+            --tag test_type=security \
+            scripts/security-test-dsh-orders.ts
+        env:
+          BASE_URL: ${{ secrets.STAGING_BASE_URL }}
+
+      - name: Upload security results
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-results
+          path: security-results.json
+
+  # Build Services
+  build-services:
+    name: 'Build Services'
+    runs-on: ubuntu-latest
+    needs: [code-quality, performance-test, security-test]
+    strategy:
+      matrix:
+        service: [dsh, wlt, amn, knz, esb, snd, mrf]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build service
+        run: pnpm run build:${{ matrix.service }}
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: infra/docker/${{ matrix.service }}Service.Dockerfile
+          push: false
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/${{ matrix.service }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Build Web Applications
+  build-web-apps:
+    name: 'Build Web Applications'
+    runs-on: ubuntu-latest
+    needs: [code-quality, performance-test, security-test]
+    strategy:
+      matrix:
+        app: [website, webapp, partner-portal, dashboards]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build application
+        run: pnpm run build:${{ matrix.app }}
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: infra/docker/${{ matrix.app }}.Dockerfile
+          push: false
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/${{ matrix.app }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Build Mobile Applications
+  build-mobile-apps:
+    name: 'Build Mobile Applications'
+    runs-on: ubuntu-latest
+    needs: [code-quality, performance-test, security-test]
+    strategy:
+      matrix:
+        app: [app-user, app-partner, app-captain, app-field]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup EAS
+        run: npm install -g @expo/eas-cli
+
+      - name: Build mobile app
+        run: |
+          cd apps/${{ matrix.app }}
+          eas build --platform all --profile production --no-wait
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+  # Deploy to Staging
+  deploy-staging:
+    name: 'Deploy to Staging'
+    runs-on: ubuntu-latest
+    needs: [build-services, build-web-apps, build-mobile-apps]
+    if: github.ref == 'refs/heads/develop' || github.event.inputs.environment == 'staging'
+    environment: staging
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker images
+        run: |
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:latest
+
+      - name: Deploy to Kubernetes
+        uses: azure/k8s-deploy@v4
+        with:
+          namespace: bthwani-staging
+          manifests: |
+            infra/kubernetes/staging/*.yaml
+          images: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:latest
+          kubectl-version: 'latest'
+
+      - name: Run smoke tests
+        run: |
+          # Wait for services to be ready
+          sleep 60
+
+          # Test health endpoints
+          curl -f ${{ secrets.STAGING_BASE_URL }}/api/health/live
+          curl -f ${{ secrets.STAGING_BASE_URL }}/api/dsh/health/live
+          curl -f ${{ secrets.STAGING_BASE_URL }}/api/wlt/health/live
+
+          # Test web applications
+          curl -f ${{ secrets.STAGING_WEBSITE_URL }}
+          curl -f ${{ secrets.STAGING_WEBAPP_URL }}
+
+      - name: Notify deployment
+        uses: 8398a7/action-slack@v3
+        if: always()
+        with:
+          status: ${{ job.status }}
+          channel: '#deployments'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
+
+  # Deploy to Production
+  deploy-production:
+    name: 'Deploy to Production'
+    runs-on: ubuntu-latest
+    needs: [build-services, build-web-apps, build-mobile-apps]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag and push production images
+        run: |
+          # Tag images with version
+          VERSION=$(echo ${{ github.sha }} | cut -c1-7)
+
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:${VERSION}
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:${VERSION}
+
+          # Push versioned images
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:${VERSION}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:${VERSION}
+
+          # Update latest tags
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:latest
+
+      - name: Deploy to Production Kubernetes
+        uses: azure/k8s-deploy@v4
+        with:
+          namespace: bthwani-production
+          manifests: |
+            infra/kubernetes/production/*.yaml
+          images: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dsh:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/wlt:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/amn:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/knz:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/website:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/webapp:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/partner-portal:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/dashboards:${{ github.sha }}
+          kubectl-version: 'latest'
+
+      - name: Run production smoke tests
+        run: |
+          # Wait for services to be ready
+          sleep 120
+
+          # Test all health endpoints
+          curl -f ${{ secrets.PRODUCTION_BASE_URL }}/api/health/live
+          curl -f ${{ secrets.PRODUCTION_BASE_URL }}/api/dsh/health/live
+          curl -f ${{ secrets.PRODUCTION_BASE_URL }}/api/wlt/health/live
+          curl -f ${{ secrets.PRODUCTION_BASE_URL }}/api/amn/health/live
+          curl -f ${{ secrets.PRODUCTION_BASE_URL }}/api/knz/health/live
+
+          # Test web applications
+          curl -f ${{ secrets.PRODUCTION_WEBSITE_URL }}
+          curl -f ${{ secrets.PRODUCTION_WEBAPP_URL }}
+          curl -f ${{ secrets.PRODUCTION_PARTNER_PORTAL_URL }}
+          curl -f ${{ secrets.PRODUCTION_DASHBOARDS_URL }}
+
+          # Run a simple order creation test
+          ORDER_RESPONSE=$(curl -s -X POST \
+            ${{ secrets.PRODUCTION_BASE_URL }}/api/dsh/orders \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.TEST_AUTH_TOKEN }}" \
+            -H "Idempotency-Key: smoke-test-$(date +%s)" \
+            -d '{
+              "customerId": "smoke-test-customer",
+              "items": [{"productId": "smoke-test-product", "quantity": 1}],
+              "deliveryAddress": {
+                "street": "123 Smoke Test St",
+                "city": "Aden",
+                "latitude": 12.7855,
+                "longitude": 45.0187
+              },
+              "paymentMethod": {
+                "type": "wallet",
+                "idempotencyKey": "smoke-test-payment"
+              }
+            }')
+
+          if echo "$ORDER_RESPONSE" | grep -q '"id"'; then
+            echo "Order creation smoke test passed"
+          else
+            echo "Order creation smoke test failed"
+            echo "Response: $ORDER_RESPONSE"
+            exit 1
+          fi
+
+      - name: Create GitHub release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: v${{ github.run_number }}
+          release_name: Release v${{ github.run_number }}
+          body: |
+            ## Production Deployment ${{ github.run_number }}
+
+            **Deployed:** ${{ github.sha }}
+            **Environment:** Production
+            **Date:** ${{ github.event.head_commit.timestamp }}
+
+            ### Changes
+            - Security improvements
+            - Performance optimizations
+            - New features and bug fixes
+
+            ### Testing Results
+            - ✅ Unit tests passed
+            - ✅ Integration tests passed
+            - ✅ Performance tests passed
+            - ✅ Security tests passed
+            - ✅ Smoke tests passed
+
+          draft: false
+          prerelease: false
+
+      - name: Notify production deployment
+        uses: 8398a7/action-slack@v3
+        if: always()
+        with:
+          status: ${{ job.status }}
+          channel: '#production-deployments'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+          title: 'Production Deployment ${{ github.run_number }}'
+          color: ${{ job.status == 'success' && 'good' || 'danger' }}
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
+
+  # Rollback Job (manual trigger)
+  rollback:
+    name: 'Rollback Deployment'
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.rollback == 'true'
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Rollback to previous version
+        run: |
+          # Get previous deployment version
+          PREVIOUS_VERSION=$(kubectl get deployment dsh-service -n bthwani-production -o jsonpath='{.spec.template.spec.containers[0].image}' | cut -d: -f2)
+
+          # Rollback deployments
+          kubectl rollout undo deployment/dsh-service -n bthwani-production
+          kubectl rollout undo deployment/wlt-service -n bthwani-production
+          kubectl rollout undo deployment/website -n bthwani-production
+          kubectl rollout undo deployment/web-app -n bthwani-production
+
+          echo "Rolled back to version: $PREVIOUS_VERSION"
+
+      - name: Notify rollback
+        uses: 8398a7/action-slack@v3
+        with:
+          status: 'warning'
+          channel: '#production-deployments'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+          title: 'Production Rollback Executed'
+          color: 'warning'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}

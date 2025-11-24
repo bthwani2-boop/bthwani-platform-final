@@ -21,7 +21,8 @@ import { DshPartnerDetailsScreen } from '../screens/dsh/DshPartnerDetailsScreen'
 import { DshCartScreen } from '../screens/dsh/DshCartScreen';
 import { DshPaymentScreen } from '../screens/dsh/DshPaymentScreen';
 import { DshEtaScreen } from '../screens/dsh/DshEtaScreen';
-import { colors } from '../../../lib/tokens';
+import { DshStoresListScreen } from '../screens/dsh/DshStoresListScreen';
+import { DshQuickOrderScreen } from '../screens/dsh/DshQuickOrderScreen';
 
 
 const Stack = createNativeStackNavigator<DshStackParamList>();
@@ -38,6 +39,16 @@ export const DshNavigator: React.FC = () => {
         name="DshHome"
         component={DshOrdersScreen}
         options={{ title: 'التسوق والتوصيل' }}
+      />
+      <Stack.Screen
+        name="DshStoresList"
+        component={DshStoresListScreen}
+        options={{ title: 'المتاجر' }}
+      />
+      <Stack.Screen
+        name="DshQuickOrder"
+        component={DshQuickOrderScreen}
+        options={{ title: 'طلب سريع' }}
       />
       <Stack.Screen
         name="DshOrders"

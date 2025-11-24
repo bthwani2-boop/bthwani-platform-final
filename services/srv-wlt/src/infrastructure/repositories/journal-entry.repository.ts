@@ -99,4 +99,28 @@ export class JournalEntryRepository {
 
     return debitSum === creditSum;
   }
+
+  async verifyAccountBalanced(accountId: string): Promise<boolean> {
+    const [debits, credits] = await Promise.all([
+      this.repository.find({
+        account_id: accountId,
+        entry_type: EntryType.DEBIT,
+        status: EntryStatus.POSTED,
+      }),
+      this.repository.find({
+        account_id: accountId,
+        entry_type: EntryType.CREDIT,
+        status: EntryStatus.POSTED,
+      }),
+    ]);
+
+    const debitSum = debits.reduce((sum, entry) => sum + Number(entry.amount), 0);
+    const creditSum = credits.reduce((sum, entry) => sum + Number(entry.amount), 0);
+
+    // For liability accounts (like customer wallets), balance = credits - debits
+    // For asset accounts, balance = debits - credits
+    // But for internal consistency check, we just verify that the account is balanced
+    // in the sense that all transactions affecting it maintain the double-entry principle
+    return debitSum === creditSum;
+  }
 }

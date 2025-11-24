@@ -60,6 +60,13 @@ export default function Header() {
               {t('services')}
             </Link>
             <Link
+              href={`/${locale}/blog`}
+              className="text-text-secondary hover:text-primary-base transition-colors font-medium"
+              aria-label={t('blog')}
+            >
+              {t('blog')}
+            </Link>
+            <Link
               href={`/${locale}/about`}
               className="text-text-secondary hover:text-primary-base transition-colors font-medium"
               aria-label={t('about')}
@@ -142,6 +149,14 @@ export default function Header() {
                 aria-label={t('services')}
               >
                 {t('services')}
+              </Link>
+              <Link
+                href={`/${locale}/blog`}
+                className="text-text-secondary hover:text-primary-base transition-colors font-medium py-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label={t('blog')}
+              >
+                {t('blog')}
               </Link>
               <Link
                 href={`/${locale}/about`}

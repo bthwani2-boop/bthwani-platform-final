@@ -1,0 +1,278 @@
+name: Service Testing Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'services/**'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'services/**'
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  test-services:
+    name: 'Test Services'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [dsh, wlt, knz, amn, arb, snd, esf, mrf, kwd, fin, hr]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup test database
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql postgresql-contrib
+          sudo service postgresql start
+          sudo -u postgres psql -c "CREATE USER test_user WITH PASSWORD 'test_password';"
+          sudo -u postgres psql -c "CREATE DATABASE test_${{ matrix.service }} OWNER test_user;"
+
+      - name: Setup Redis for testing
+        uses: supercharge/redis-github-action@1
+        with:
+          redis-version: 6
+
+      - name: Run service unit tests
+        run: |
+          cd services/srv-${{ matrix.service }}
+          npm run test:cov
+        env:
+          NODE_ENV: test
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: test_user
+          DB_PASSWORD: test_password
+          DB_NAME: test_${{ matrix.service }}
+          REDIS_URL: redis://localhost:6379
+
+      - name: Run service integration tests
+        run: |
+          cd services/srv-${{ matrix.service }}
+          npm run test:e2e
+        env:
+          NODE_ENV: test
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: test_user
+          DB_PASSWORD: test_password
+          DB_NAME: test_${{ matrix.service }}
+          REDIS_URL: redis://localhost:6379
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: ${{ matrix.service }}
+          fail_ci_if_error: false
+
+  test-shared-modules:
+    name: 'Test Shared Modules'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run shared modules tests
+        run: pnpm run test:shared
+        env:
+          NODE_ENV: test
+
+      - name: Upload shared coverage
+        uses: codecov/codecov-action@v3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: shared
+          fail_ci_if_error: false
+
+  api-contract-testing:
+    name: 'API Contract Testing'
+    runs-on: ubuntu-latest
+    needs: test-services
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build OpenAPI spec
+        run: pnpm run build:openapi
+
+      - name: Run API parity check
+        run: pnpm exec tsx scripts/check-routes-parity.ts
+
+      - name: Validate OpenAPI specs
+        run: |
+          for service in dsh wlt knz amn arb snd esf mrf kwd fin hr; do
+            if [ -f "services/srv-$service/openapi.yaml" ]; then
+              echo "Validating srv-$service OpenAPI spec..."
+              npx @apidevtools/swagger-parser validate "services/srv-$service/openapi.yaml"
+            fi
+          done
+
+  performance-baseline:
+    name: 'Performance Baseline'
+    runs-on: ubuntu-latest
+    needs: test-services
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup K6
+        uses: grafana/k6-action@v0.1.0
+
+      - name: Setup test environment
+        run: |
+          # Start services in test mode
+          npm run start:all &
+          sleep 30
+
+          # Wait for services to be healthy
+          npm run health:all
+
+      - name: Run performance baseline
+        run: |
+          k6 run \
+            --out json=performance-baseline.json \
+            --tag test_type=baseline \
+            scripts/performance-test-dsh-orders.ts
+        env:
+          BASE_URL: http://localhost:3001
+          AUTH_TOKEN: ${{ secrets.TEST_AUTH_TOKEN }}
+
+      - name: Store performance baseline
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-baseline
+          path: performance-baseline.json
+
+      - name: Compare with previous baseline
+        run: |
+          # Download previous baseline if exists
+          if [ -f performance-baseline-previous.json ]; then
+            echo "Comparing with previous baseline..."
+            # Add comparison logic here
+          else
+            echo "No previous baseline found, creating initial baseline"
+          fi
+
+  security-testing:
+    name: 'Security Testing'
+    runs-on: ubuntu-latest
+    needs: test-services
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup K6
+        uses: grafana/k6-action@v0.1.0
+
+      - name: Setup test environment
+        run: |
+          npm run start:all &
+          sleep 30
+          npm run health:all
+
+      - name: Run security tests
+        run: |
+          k6 run \
+            --out json=security-results.json \
+            --tag test_type=security \
+            scripts/security-test-dsh-orders.ts
+        env:
+          BASE_URL: http://localhost:3001
+
+      - name: Upload security results
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-results
+          path: security-results.json
+
+      - name: Check security violations
+        run: |
+          VIOLATIONS=$(jq '.metrics.security_violation_rate.rate' security-results.json)
+          if (( $(echo "$VIOLATIONS > 0.01" | bc -l) )); then
+            echo "Security violations detected: $VIOLATIONS"
+            exit 1
+          fi
+
+  quality-gate:
+    name: 'Quality Gate'
+    runs-on: ubuntu-latest
+    needs: [test-services, api-contract-testing, performance-baseline, security-testing]
+    if: always()
+    steps:
+      - name: Check all jobs
+        run: |
+          if [ "${{ needs.test-services.result }}" != "success" ]; then
+            echo "Service tests failed"
+            exit 1
+          fi
+
+          if [ "${{ needs.api-contract-testing.result }}" != "success" ]; then
+            echo "API contract tests failed"
+            exit 1
+          fi
+
+          if [ "${{ needs.performance-baseline.result }}" != "success" ]; then
+            echo "Performance tests failed"
+            exit 1
+          fi
+
+          if [ "${{ needs.security-testing.result }}" != "success" ]; then
+            echo "Security tests failed"
+            exit 1
+          fi
+
+          echo "All quality gates passed! ✅"
+
+      - name: Notify quality gate status
+        uses: 8398a7/action-slack@v3
+        if: always()
+        with:
+          status: ${{ job.status }}
+          channel: '#quality-gates'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}

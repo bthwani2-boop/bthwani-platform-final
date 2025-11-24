@@ -10,6 +10,7 @@ import {
 } from '../entities/journal-entry.entity';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
+import { BalanceService } from './balance.service';
 
 export interface PostingRequest {
   transactionRef: string;
@@ -31,6 +32,7 @@ export class LedgerEngine {
     @InjectEntityManager('default')
     private readonly em: EntityManager,
     private readonly journalEntryRepository: JournalEntryRepository,
+    private readonly balanceService: BalanceService,
     private readonly logger: LoggerService,
     private readonly auditLogger: AuditLoggerService,
   ) {}
@@ -108,7 +110,48 @@ export class LedgerEngine {
   }
 
   async verifyWalletLedgerParity(accountId: string): Promise<boolean> {
-    const balance = await this.journalEntryRepository.computeBalance(accountId);
+    try {
+      // Step 1: Verify that the ledger entries are internally consistent (debits = credits)
+      const isLedgerBalanced = await this.journalEntryRepository.verifyAccountBalanced(accountId);
+      if (!isLedgerBalanced) {
+        this.logger.error('Ledger parity check failed: account entries not balanced', {
+          accountId,
+        });
+        return false;
+      }
+
+      // Step 2: Get balance computed from journal entries
+      const ledgerBalance = await this.journalEntryRepository.computeBalance(accountId);
+
+      // Step 3: Get balance from BalanceService (computed from same journal entries)
+      const balanceResponse = await this.balanceService.getBalance(accountId);
+      const balanceServiceBalance = balanceResponse.balance;
+
+      // Step 4: Compare the two balances (should be identical since they use same data)
+      const balancesMatch = Math.abs(ledgerBalance - balanceServiceBalance) < 0.01; // Allow for small rounding differences
+
+      if (!balancesMatch) {
+        this.logger.error('Ledger parity check failed: balance mismatch', {
+          accountId,
+          ledgerBalance,
+          balanceServiceBalance,
+          difference: Math.abs(ledgerBalance - balanceServiceBalance),
+        });
+        return false;
+      }
+
+      this.logger.log('Wallet ledger parity check passed', {
+        accountId,
+        ledgerBalance,
+        balanceServiceBalance,
+        isLedgerBalanced,
+        balancesMatch,
+      });
+
     return true;
+    } catch (error) {
+      this.logger.error('Error during wallet ledger parity verification', error, { accountId });
+      return false;
+    }
   }
 }

@@ -7,8 +7,10 @@ import { AllExceptionsFilter } from './filters/all-exceptions.filter';
 import { ClassSerializerInterceptor } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { LoggerService } from './services/logger.service';
+import { StepUpService } from './services/step-up.service';
 import { HealthController } from './controllers/health.controller';
 import { MetricsController } from './controllers/metrics.controller';
+import { StepUpController } from './controllers/step-up.controller';
 import { IdempotencyGuard } from './guards/idempotency.guard';
 import { RbacGuard } from './guards/rbac.guard';
 import { AbacGuard } from './guards/abac.guard';
@@ -19,6 +21,7 @@ import { LedgerInvariantsGuard } from './guards/ledger-invariants.guard';
 import { PrivacyExportGuard } from './guards/privacy-export.guard';
 import { AuditImmutableGuard } from './guards/audit-immutable.guard';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { OpaGuardService } from '../../../shared/src/services/opa-guard.service';
 import { LoggingInterceptor } from './interceptors/logging.interceptor';
 import { TransformInterceptor } from './interceptors/transform.interceptor';
 import { TraceInterceptor } from './interceptors/trace.interceptor';
@@ -55,7 +58,7 @@ import { PartnerModule } from '../modules/partner/partner.module';
       inject: [ConfigService],
     }),
   ],
-  controllers: [HealthController, MetricsController],
+  controllers: [HealthController, MetricsController, StepUpController],
   providers: [
     {
       provide: APP_FILTER,
@@ -118,6 +121,8 @@ import { PartnerModule } from '../modules/partner/partner.module';
     JwtStrategy,
     LoggerService,
     MetricsService,
+    StepUpService,
+    OpaGuardService,
   ],
   exports: [LoggerService, MetricsService, Reflector, JwtModule, PassportModule],
 })

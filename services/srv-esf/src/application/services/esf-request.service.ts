@@ -4,10 +4,10 @@ import {
   ConflictException,
   BadRequestException,
 } from '@nestjs/common';
-import { EsfRequestRepository } from '../repositories/esf-request.repository';
-import { EsfRequestEntity, EsfRequestStatus } from '../entities/esf-request.entity';
-import { CreateRequestDto } from '../dto/create-request.dto';
-import { LoggerService } from '@core/services/logger.service';
+import { EsfRequestRepository } from '../../infrastructure/repositories/esf-request.repository';
+import { EsfRequestEntity, EsfRequestStatus } from '../../infrastructure/entities/esf-request.entity';
+import { CreateRequestDto } from '../../interfaces/dto/create-request.dto';
+import { LoggerService } from '../../core/services/logger.service';
 import { EsfMatchingService } from './esf-matching.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { EsfAuditLogger } from './esf-audit-logger.service';
@@ -29,10 +29,7 @@ export class EsfRequestService {
   ): Promise<EsfRequestEntity> {
     const existing = await this.requestRepository.findByIdempotencyKey(idempotencyKey);
     if (existing) {
-      this.logger.log('Idempotent request creation', {
-        idempotencyKey,
-        requestId: existing.id,
-      });
+      this.logger.log(`Idempotent request creation: ${idempotencyKey}, requestId: ${existing.id}`);
       return existing;
     }
 

@@ -1,0 +1,255 @@
+groups:
+  # Service Health Alerts
+  - name: service_health_alerts
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "Service {{ $labels.job }} has been down for more than 1 minute"
+          runbook_url: "https://docs.bthwani.com/runbooks/service-down"
+
+      - alert: ServiceRestart
+        expr: increase(process_start_time_seconds[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          category: stability
+        annotations:
+          summary: "Service {{ $labels.job }} restarted"
+          description: "Service {{ $labels.job }} has restarted {{ $value }} times in the last 5 minutes"
+
+  # Performance Alerts
+  - name: performance_alerts
+    rules:
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "High response time for {{ $labels.job }}"
+          description: "95th percentile response time is {{ $value }}s for {{ $labels.job }}"
+
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          category: reliability
+        annotations:
+          summary: "High error rate for {{ $labels.job }}"
+          description: "Error rate is {{ $value | humanizePercentage }} for {{ $labels.job }}"
+
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_user_seconds_total[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "High CPU usage for {{ $labels.job }}"
+          description: "CPU usage is {{ $value | humanizePercentage }} for {{ $labels.job }}"
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes / process_virtual_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          category: performance
+        annotations:
+          summary: "High memory usage for {{ $labels.job }}"
+          description: "Memory usage is {{ $value | humanizePercentage }} for {{ $labels.job }}"
+
+  # Database Alerts
+  - name: database_alerts
+    rules:
+      - alert: DatabaseConnectionPoolExhausted
+        expr: pg_stat_activity_count{state="active"} / pg_settings_max_connections > 0.8
+        for: 2m
+        labels:
+          severity: critical
+          category: database
+        annotations:
+          summary: "Database connection pool exhausted"
+          description: "Database connection pool is {{ $value | humanizePercentage }} full"
+
+      - alert: DatabaseSlowQueries
+        expr: rate(pg_stat_statements_total_time_seconds[5m]) / rate(pg_stat_statements_calls[5m]) > 1
+        for: 5m
+        labels:
+          severity: warning
+          category: database
+        annotations:
+          summary: "Slow database queries detected"
+          description: "Average query time is {{ $value }}s"
+
+      - alert: DatabaseDiskSpaceLow
+        expr: (pg_database_size_bytes / pg_wal_size_bytes) > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          category: database
+        annotations:
+          summary: "Database disk space low"
+          description: "Database disk usage is {{ $value | humanizePercentage }}"
+
+  # Redis Alerts
+  - name: redis_alerts
+    rules:
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          category: cache
+        annotations:
+          summary: "Redis memory usage high"
+          description: "Redis memory usage is {{ $value | humanizePercentage }}"
+
+      - alert: RedisConnectionsHigh
+        expr: redis_connected_clients > 100
+        for: 5m
+        labels:
+          severity: warning
+          category: cache
+        annotations:
+          summary: "High Redis connections"
+          description: "Redis has {{ $value }} connected clients"
+
+  # Business Logic Alerts
+  - name: business_alerts
+    rules:
+      - alert: OrderCreationFailed
+        expr: rate(order_creation_failed_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+          category: business
+        annotations:
+          summary: "Order creation failures high"
+          description: "Order creation failure rate is {{ $value | humanizePercentage }}"
+
+      - alert: PaymentProcessingFailed
+        expr: rate(payment_processing_failed_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          category: business
+        annotations:
+          summary: "Payment processing failures high"
+          description: "Payment processing failure rate is {{ $value | humanizePercentage }}"
+
+      - alert: QueueBacklogHigh
+        expr: message_queue_length > 1000
+        for: 5m
+        labels:
+          severity: warning
+          category: business
+        annotations:
+          summary: "Message queue backlog high"
+          description: "Message queue has {{ $value }} pending messages"
+
+  # Security Alerts
+  - name: security_alerts
+    rules:
+      - alert: SuspiciousLoginAttempts
+        expr: rate(login_failed_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "Suspicious login attempts detected"
+          description: "Login failure rate is {{ $value }} per minute"
+
+      - alert: RateLimitExceeded
+        expr: rate(rate_limit_exceeded_total[5m]) > 5
+        for: 2m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "Rate limit exceeded frequently"
+          description: "Rate limit exceeded {{ $value }} times per minute"
+
+      - alert: SQLInjectionAttempt
+        expr: rate(sql_injection_attempts_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+          category: security
+        annotations:
+          summary: "SQL injection attempt detected"
+          description: "SQL injection attempt detected in the last minute"
+
+  # External Services Alerts
+  - name: external_services_alerts
+    rules:
+      - alert: PaymentGatewayDown
+        expr: payment_gateway_up == 0
+        for: 2m
+        labels:
+          severity: critical
+          category: external
+        annotations:
+          summary: "Payment gateway is down"
+          description: "Payment gateway has been unavailable for 2 minutes"
+
+      - alert: SMSServiceDown
+        expr: sms_service_up == 0
+        for: 5m
+        labels:
+          severity: warning
+          category: external
+        annotations:
+          summary: "SMS service is down"
+          description: "SMS service has been unavailable for 5 minutes"
+
+      - alert: EmailServiceDown
+        expr: email_service_up == 0
+        for: 10m
+        labels:
+          severity: warning
+          category: external
+        annotations:
+          summary: "Email service is down"
+          description: "Email service has been unavailable for 10 minutes"
+
+  # Kubernetes Alerts
+  - name: kubernetes_alerts
+    rules:
+      - alert: PodCrashLooping
+        expr: kube_pod_container_status_restarts_total > 5
+        for: 10m
+        labels:
+          severity: warning
+          category: kubernetes
+        annotations:
+          summary: "Pod {{ $labels.pod }} is crash looping"
+          description: "Pod {{ $labels.pod }} has restarted {{ $value }} times"
+
+      - alert: NodeNotReady
+        expr: kube_node_status_condition{condition="Ready", status="false"} == 1
+        for: 5m
+        labels:
+          severity: critical
+          category: kubernetes
+        annotations:
+          summary: "Node {{ $labels.node }} is not ready"
+          description: "Kubernetes node {{ $labels.node }} is not ready"
+
+      - alert: PodPending
+        expr: kube_pod_status_phase{phase="Pending"} > 0
+        for: 10m
+        labels:
+          severity: warning
+          category: kubernetes
+        annotations:
+          summary: "Pods are stuck in pending state"
+          description: "{{ $value }} pods are in pending state for more than 10 minutes"

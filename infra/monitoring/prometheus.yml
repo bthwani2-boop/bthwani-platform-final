@@ -1,0 +1,155 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+scrape_configs:
+  # BThwani Services
+  - job_name: 'dsh-service'
+    static_configs:
+      - targets: ['dsh-service:3001']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'wlt-service'
+    static_configs:
+      - targets: ['wlt-service:3005']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'amn-service'
+    static_configs:
+      - targets: ['amn-service:3003']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'knz-service'
+    static_configs:
+      - targets: ['knz-service:3008']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'esf-service'
+    static_configs:
+      - targets: ['esf-service:3002']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 15s
+
+  - job_name: 'snd-service'
+    static_configs:
+      - targets: ['snd-service:3007']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 15s
+
+  - job_name: 'mrf-service'
+    static_configs:
+      - targets: ['mrf-service:3009']
+    metrics_path: '/api/health/metrics'
+    scrape_interval: 15s
+
+  # Web Applications
+  - job_name: 'website'
+    static_configs:
+      - targets: ['website:3000']
+    metrics_path: '/api/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'webapp'
+    static_configs:
+      - targets: ['webapp:3000']
+    metrics_path: '/api/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'partner-portal'
+    static_configs:
+      - targets: ['partner-portal:3000']
+    metrics_path: '/api/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'dashboards'
+    static_configs:
+      - targets: ['dashboards:3003']
+    metrics_path: '/api/metrics'
+    scrape_interval: 30s
+
+  # Infrastructure
+  - job_name: 'postgresql'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+    scrape_interval: 30s
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+    scrape_interval: 15s
+
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx-exporter:9113']
+    scrape_interval: 15s
+
+  # Node Exporters (for each server)
+  - job_name: 'node-exporters'
+    static_configs:
+      - targets:
+          - 'node-exporter-1:9100'
+          - 'node-exporter-2:9100'
+          - 'node-exporter-3:9100'
+    scrape_interval: 30s
+
+  # Kubernetes metrics
+  - job_name: 'kubernetes-apiserver'
+    static_configs:
+      - targets: ['kubernetes.default.svc:443']
+    scheme: https
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+      insecure_skip_verify: true
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    scrape_interval: 30s
+
+  - job_name: 'kubernetes-nodes'
+    static_configs:
+      - targets: ['kubernetes.default.svc:443']
+    scheme: https
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+      insecure_skip_verify: true
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    metrics_path: '/api/v1/nodes'
+    scrape_interval: 60s
+
+  # Application-specific metrics
+  - job_name: 'business-metrics'
+    static_configs:
+      - targets: ['metrics-aggregator:8080']
+    scrape_interval: 60s
+    metrics_path: '/metrics/business'
+
+  # External services monitoring
+  - job_name: 'payment-gateway'
+    static_configs:
+      - targets: ['payment-gateway-monitor:8080']
+    scrape_interval: 30s
+
+  - job_name: 'sms-service'
+    static_configs:
+      - targets: ['sms-service-monitor:8080']
+    scrape_interval: 30s
+
+  - job_name: 'email-service'
+    static_configs:
+      - targets: ['email-service-monitor:8080']
+    scrape_interval: 30s

@@ -7,6 +7,9 @@ import {
 import { ProvidersService } from './providers.service';
 import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
+import { CoaMappingService } from './coa-mapping.service';
+// Import CoaAccountService from srv-fin (this will require proper module setup)
+import { CoaAccountService } from '@bthwani/srv-fin';
 import { EntryType, EntryCategory } from '../../infrastructure/entities/journal-entry.entity';
 import { AccountType } from '../../infrastructure/entities/account.entity';
 import { LoggerService } from '@core/services/logger.service';
@@ -39,6 +42,8 @@ export class PaymentIntentService {
     private readonly providersService: ProvidersService,
     private readonly accountService: AccountService,
     private readonly ledgerEngine: LedgerEngine,
+    private readonly coaMappingService: CoaMappingService,
+    private readonly coaAccountService: CoaAccountService,
     private readonly logger: LoggerService,
     private readonly auditLogger: AuditLoggerService,
   ) {}
@@ -188,29 +193,74 @@ export class PaymentIntentService {
       provider_payload: providerPayload,
     });
 
-    // If payment succeeded, create ledger entry
+    // If payment succeeded, create double-entry ledger entries
     if (intent.status === PaymentIntentStatus.SUCCEEDED && intent.customer_id) {
-      const account = await this.accountService.getOrCreateAccount({
+      const customerAccount = await this.accountService.getOrCreateAccount({
         ownerId: intent.customer_id,
         accountType: AccountType.USER,
       });
 
       const transactionRef = `payment_${intentId}_${Date.now()}`;
+
+      // Double-entry: Customer wallet (liability) decreases, Platform revenue increases
+      // Use proper COA account resolution from fin.ledger_accounts
+
+      const serviceRef = intent.order_reference.split('_')[0] || 'WLT';
+
+      // Get customer wallet account (liability account 2121)
+      const customerWalletAccount = await this.coaAccountService.getCustomerWalletAccount();
+
+      // Get appropriate revenue account based on service
+      let revenueAccount;
+      try {
+        if (serviceRef === 'DSH') {
+          revenueAccount = await this.coaAccountService.getDeliveryRevenueAccount();
+        } else if (serviceRef === 'KNZ') {
+          revenueAccount = await this.coaAccountService.getMarketplaceRevenueAccount();
+        } else {
+          revenueAccount = await this.coaAccountService.getPlatformRevenueAccount();
+        }
+      } catch (error) {
+        this.logger.warn(`Revenue account not found for service ${serviceRef}, using default`, error);
+        revenueAccount = await this.coaAccountService.getPlatformRevenueAccount();
+      }
+
       await this.ledgerEngine.post({
         transactionRef,
         entries: [
+          // Debit: Customer wallet liability (money coming out of customer account)
           {
-            accountId: account.id,
-            entryType: EntryType.CREDIT,
+            accountId: customerWalletAccount.id,
+            entryType: EntryType.DEBIT,
             category: EntryCategory.PAYMENT,
             amount: intent.amount,
             currency: intent.currency,
-            serviceRef: intent.order_reference.split('_')[0] || 'WLT',
-            description: `Payment for order ${intent.order_reference}`,
+            serviceRef,
+            description: `Payment debit for order ${intent.order_reference}`,
             metadata: {
               intent_id: intentId,
               order_reference: intent.order_reference,
               provider: intent.provider_code,
+              entry_type: 'customer_wallet_debit',
+              coa_code: customerWalletAccount.code,
+              customer_account_id: customerAccount.id
+            },
+          },
+          // Credit: Platform revenue (money going to platform)
+          {
+            accountId: revenueAccount.id,
+            entryType: EntryType.CREDIT,
+            category: EntryCategory.REVENUE,
+            amount: intent.amount,
+            currency: intent.currency,
+            serviceRef,
+            description: `Payment revenue for order ${intent.order_reference}`,
+            metadata: {
+              intent_id: intentId,
+              order_reference: intent.order_reference,
+              provider: intent.provider_code,
+              entry_type: 'platform_revenue_credit',
+              coa_code: revenueAccount.code
             },
           },
         ],

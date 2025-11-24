@@ -5,7 +5,7 @@ import { EsfMatchRepository } from '../../infrastructure/repositories/esf-match.
 import { EsfChatMessageEntity, EsfChatMessageDirection } from '../../infrastructure/entities/esf-chat-message.entity';
 import { CreateMessageDto } from '../../interfaces/dto/create-message.dto';
 import { ListMessagesDto } from '../../interfaces/dto/list-messages.dto';
-import { LoggerService } from '@core/services/logger.service';
+import { LoggerService } from '../../core/services/logger.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import * as crypto from 'crypto';
 
@@ -209,7 +209,7 @@ export class EsfChatService {
       decryptedMessage.body_encrypted = decrypted;
       return decryptedMessage;
     } catch (error) {
-      this.logger.error('Failed to decrypt message', { error, messageId: message.id });
+      this.logger.error(`Failed to decrypt message: ${message.id} - ${(error as Error).message}`);
       return message;
     }
   }
