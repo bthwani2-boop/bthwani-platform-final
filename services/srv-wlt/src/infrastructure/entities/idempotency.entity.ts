@@ -1,7 +1,7 @@
 import { Entity, PrimaryKey, Property, Index } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 
-@Entity({ tableName: 'wlt_idempotency' })
+@Entity({ tableName: 'wlt.idempotency_table' })
 @Index({ properties: ['idempotency_key'] })
 @Index({ properties: ['expires_at'] })
 export class IdempotencyEntity {

@@ -10,7 +10,7 @@ export enum PaymentIntentStatus {
   CANCELED = 'canceled',
 }
 
-@Entity({ tableName: 'wlt_payment_intents' })
+@Entity({ tableName: 'wlt.payment_intents' })
 @Index({ properties: ['status'] })
 @Index({ properties: ['order_reference'] })
 @Index({ properties: ['customer_id'] })

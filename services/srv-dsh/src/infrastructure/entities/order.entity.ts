@@ -28,7 +28,7 @@ export enum PaymentStatus {
   REFUNDED = 'refunded',
 }
 
-@Entity({ tableName: 'orders' })
+@Entity({ tableName: 'dsh.orders' })
 export class OrderEntity {
   @PrimaryKey({ type: 'uuid' })
   id: string = randomUUID();

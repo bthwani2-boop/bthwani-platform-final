@@ -9,7 +9,7 @@ import { Migration } from '@mikro-orm/migrations';
 export class Migration20250217000001_CreateWltSubscriptionsTable extends Migration {
   async up(): Promise<void> {
     this.addSql(`
-      CREATE TABLE wlt_subscriptions (
+      CREATE TABLE wlt.subscriptions (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         partner_id VARCHAR(255) NOT NULL,
         plan_code VARCHAR(64) NOT NULL,
@@ -42,6 +42,6 @@ export class Migration20250217000001_CreateWltSubscriptionsTable extends Migrati
   }
 
   async down(): Promise<void> {
-    this.addSql(`DROP TABLE IF EXISTS wlt_subscriptions CASCADE;`);
+    this.addSql(`DROP TABLE IF EXISTS wlt.subscriptions CASCADE;`);
   }
 }

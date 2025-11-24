@@ -14,7 +14,7 @@ export enum ConfigStatus {
   ROLLED_BACK = 'rolled_back',
 }
 
-@Entity({ tableName: 'wlt_runtime_config' })
+@Entity({ tableName: 'wlt.runtime_config' })
 @Index({ properties: ['key', 'scope', 'scope_value'] })
 @Index({ properties: ['status', 'updated_at'] })
 @Index({ properties: ['key', 'status', 'scope'] })

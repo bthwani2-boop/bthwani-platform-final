@@ -16,7 +16,7 @@ export enum InvoicePaymentMethod {
   BANK_TRANSFER = 'bank_transfer',
 }
 
-@Entity({ tableName: 'wlt_subscription_invoices' })
+@Entity({ tableName: 'wlt.subscription_invoices' })
 @Index({ properties: ['subscription_id', 'status'] })
 @Index({ properties: ['partner_id', 'status'] })
 @Index({ properties: ['invoice_number'] }, { unique: true })

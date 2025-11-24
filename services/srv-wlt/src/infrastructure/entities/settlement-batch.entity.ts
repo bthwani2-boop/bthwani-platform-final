@@ -9,7 +9,7 @@ export enum BatchStatus {
   RECONCILED = 'reconciled',
 }
 
-@Entity({ tableName: 'wlt_settlement_batches' })
+@Entity({ tableName: 'wlt.settlement_batches' })
 @Index({ properties: ['status', 'created_at'] })
 @Index({ properties: ['partner_id', 'status'] })
 @Index({ properties: ['period_start', 'period_end'] })

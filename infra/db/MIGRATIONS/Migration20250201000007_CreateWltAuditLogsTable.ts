@@ -3,7 +3,7 @@ import { Migration } from '@mikro-orm/migrations';
 export class Migration20250201000007_CreateWltAuditLogsTable extends Migration {
   async up(): Promise<void> {
     this.addSql(`
-      CREATE TABLE wlt_audit_logs (
+      CREATE TABLE wlt.audit_logs (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         entity_type VARCHAR(64) NOT NULL,
         entity_id UUID NOT NULL,
@@ -28,6 +28,6 @@ export class Migration20250201000007_CreateWltAuditLogsTable extends Migration {
   }
 
   async down(): Promise<void> {
-    this.addSql(`DROP TABLE IF EXISTS wlt_audit_logs CASCADE;`);
+    this.addSql(`DROP TABLE IF EXISTS wlt.audit_logs CASCADE;`);
   }
 }

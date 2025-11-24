@@ -2,13 +2,12 @@
 # Operations excluded from Traceability requirements
 # Single Source of Truth (SSoT) for exceptions per DEC-ROUTES-PARITY
 #
-# Updated: 2025-11-20
+# Updated: 2025-11-24
 # Applied: 100% Accuracy improvements
 
 exceptions:
   # Admin-only operations (not accessible to end users)
   admin:
-
 
 
 
@@ -19,14 +18,13 @@ exceptions:
       reason: "Admin-only endpoint"
 
 
+
+
     - operation_id: "dash_admin_metrics_get"
       method: "GET"
       path: "/admin/metrics"
       category: "admin"
       reason: "Admin-only endpoint"
-
-
-
 
     - operation_id: "admin_runtime_vars_list"
       method: "GET"
@@ -64,56 +62,15 @@ exceptions:
       category: "admin"
       reason: "Admin-only endpoint"
 
+    # CRM operations (DASH-CRM)
+
+
+
     - operation_id: "admin_user_role_assign"
       method: "POST"
       path: "/admin/users/{user_id}/roles"
       category: "admin"
       reason: "Admin-only endpoint"
-
-    # CRM operations (DASH-CRM)
-
-
-    - operation_id: "crm_tickets_list"
-      method: "GET"
-      path: "/api/crm/tickets"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
-
-    - operation_id: "crm_ticket_get"
-      method: "GET"
-      path: "/api/crm/tickets/{ticket_id}"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
-
-    - operation_id: "crm_ticket_assign"
-      method: "POST"
-      path: "/api/crm/tickets/{ticket_id}/assign"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
-
-    - operation_id: "crm_ticket_reply"
-      method: "POST"
-      path: "/api/crm/tickets/{ticket_id}/messages"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
-
-    - operation_id: "crm_ticket_read_ack"
-      method: "POST"
-      path: "/api/crm/tickets/{ticket_id}/read-ack"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
-
-    - operation_id: "crm_ticket_tags_update"
-      method: "PATCH"
-      path: "/api/crm/tickets/{ticket_id}/tags"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
-
-    - operation_id: "crm_customer_unmask_approve"
-      method: "POST"
-      path: "/api/crm/unmask/{request_id}/approve"
-      category: "admin"
-      reason: "CRM dashboard admin-only endpoint (DASH-CRM)"
 
     - operation_id: "arb_admin_config_get"
       method: "GET"
@@ -132,118 +89,6 @@ exceptions:
       path: "/arb/admin/kpis"
       category: "admin"
       reason: "Admin-only endpoint"
-
-    - operation_id: "esf_admin_requests_search"
-      method: "GET"
-      path: "/esf/admin/requests"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "esf_admin_config_get"
-      method: "GET"
-      path: "/esf/admin/config"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "esf_admin_config_update"
-      method: "PATCH"
-      path: "/esf/admin/config"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "esf_admin_metrics_get"
-      method: "GET"
-      path: "/esf/admin/metrics"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "esf_admin_alerts_get"
-      method: "GET"
-      path: "/esf/admin/alerts"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_reports_list"
-      method: "GET"
-      path: "/mrf/admin/reports"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_report_get"
-      method: "GET"
-      path: "/mrf/admin/reports/{id}"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_report_status_update"
-      method: "POST"
-      path: "/mrf/admin/reports/{id}/status"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_claims_list"
-      method: "GET"
-      path: "/mrf/admin/claims"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_claim_get"
-      method: "GET"
-      path: "/mrf/admin/claims/{id}"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_claim_approve"
-      method: "POST"
-      path: "/mrf/admin/claims/{id}/approve"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "mrf_admin_claim_reject"
-      method: "POST"
-      path: "/mrf/admin/claims/{id}/reject"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "snd_admin_config_get"
-      method: "GET"
-      path: "/api/snd/admin/config"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "snd_admin_config_update"
-      method: "PATCH"
-      path: "/api/snd/admin/config"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "snd_admin_pricing_update"
-      method: "PATCH"
-      path: "/api/snd/admin/pricing"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "snd_admin_kpis"
-      method: "GET"
-      path: "/api/snd/admin/kpis"
-      category: "admin"
-      reason: "Admin-only endpoint"
-
-    - operation_id: "knz_toggle_favorite"
-      method: "POST"
-      path: "/knz/listings/{listing_id}/favorite"
-      category: "admin"
-      reason: "internal-support"
-      owner: "KNZ_ENGINE"
-      note: "Internal metrics/event tracking; not surfaced to shopper apps"
-
-    - operation_id: "knz_fund_escrow"
-      method: "POST"
-      path: "/knz/orders/{id}/pay"
-      category: "admin"
-      reason: "internal-support"
-      owner: "KNZ_FINANCE"
-      note: "Internal finance/escrow processing via KNZ dashboard"
 
     - operation_id: "partner_portal_dashboard_get"
       method: "GET"
@@ -421,6 +266,8 @@ exceptions:
       owner: "WLT"
       note: "Internal finance reporting"
 
+  # Webhooks (external platform integrations)
+  webhook:
     - operation_id: "wlt_subscriptions_cancel"
       method: "POST"
       path: "/subscriptions/cancel"
@@ -429,21 +276,14 @@ exceptions:
       owner: "WLT"
       note: "Internal finance cancellation flow"
 
-  # Webhooks (external platform integrations)
-  webhook:
+  # Internal service-to-service operations
+  internal:
     - operation_id: "wlt_refunds_inbound"
       method: "POST"
       path: "/api/wlt/inbound/refunds"
       category: "webhook"
       reason: "Webhook endpoint"
 
-  # Internal service-to-service operations
-  internal:
-    - operation_id: "hr_payroll_status_webhook"
-      method: "POST"
-      path: "/api/hr/inbound/payroll-status"
-      category: "internal"
-      reason: "Internal service-to-service operation"
 
     - operation_id: "wallet_capture_adjust"
       method: "POST"
@@ -457,71 +297,19 @@ exceptions:
       category: "internal"
       reason: "Internal service-to-service operation"
 
-    - operation_id: "mrf_health"
-      method: "GET"
-      path: "/mrf/health"
-      category: "internal"
-      reason: "Internal service-to-service operation"
-
-  # Operations requiring review
-  needs_review:
-
-
-    - operation_id: "dls_partner_approve"
-      method: "POST"
-      path: "/api/dls/partners/{partner_id}/approve"
-      category: "admin"
-      reason: "Admin-only partner approval endpoint (DASH-OPS)"
-
-
-
-
-    - operation_id: "dls_partner_reject"
-      method: "POST"
-      path: "/api/dls/partners/{partner_id}/reject"
-      category: "admin"
-      reason: "Admin-only partner rejection endpoint (DASH-OPS)"
 
 
 
 
 
 
-    - operation_id: "dls_store_commission_set"
-      method: "PUT"
-      path: "/api/dls/stores/{store_id}/commission"
-      category: "admin"
-      reason: "Admin-only store commission setting endpoint (DASH-OPS)"
 
-    - operation_id: "dls_store_modes_set"
-      method: "PUT"
-      path: "/api/dls/stores/{store_id}/delivery-modes"
-      category: "admin"
-      reason: "Admin-only store delivery modes setting endpoint (DASH-OPS)"
 
-    - operation_id: "dls_store_zones_set"
-      method: "PUT"
-      path: "/api/dls/stores/{store_id}/zones"
-      category: "admin"
-      reason: "Admin-only store zones setting endpoint (DASH-OPS)"
 
-    - operation_id: "partner_payout_request"
-      method: "POST"
-      path: "/api/fin/settlements/requests"
-      category: "admin"
-      reason: "Admin management endpoint"
 
-    - operation_id: "partner_settlement_get"
-      method: "GET"
-      path: "/api/fin/settlements/{settlement_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
 
-    - operation_id: "fin_settlements_list"
-      method: "GET"
-      path: "/fin/settlements"
-      category: "admin"
-      reason: "Admin management endpoint"
+
+
 
     - operation_id: "fleet_captain_review_get"
       method: "GET"
@@ -589,15 +377,15 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
+
+
+
     - operation_id: "fleet_shifts_list"
       method: "GET"
       path: "/api/fleet/shifts"
       category: "admin"
       reason: "Admin management endpoint"
-
-
-
-
 
     - operation_id: "hr_contracts_list"
       method: "GET"
@@ -641,11 +429,6 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_employee_deactivate"
-      method: "POST"
-      path: "/api/dsh/hr/employees/{employee_id}/deactivate"
-      category: "admin"
-      reason: "Admin management endpoint"
 
     - operation_id: "hr_holidays_list"
       method: "GET"
@@ -659,12 +442,12 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
     - operation_id: "hr_incentives_configure"
       method: "POST"
       path: "/api/hr/incentives/configure"
       category: "admin"
       reason: "Admin management endpoint"
-
 
     - operation_id: "hr_leave_approve"
       method: "POST"
@@ -684,6 +467,7 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
     - operation_id: "hr_payroll_build"
       method: "POST"
       path: "/api/hr/payroll/build"
@@ -697,20 +481,19 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
-
     - operation_id: "hr_payroll_lock"
       method: "POST"
       path: "/api/hr/payroll/runs/{run_id}/lock"
       category: "admin"
       reason: "Admin management endpoint"
 
+
+
     - operation_id: "hr_payroll_payouts_queue"
       method: "POST"
       path: "/api/hr/payroll/runs/{run_id}/payouts/queue"
       category: "admin"
       reason: "Admin management endpoint"
-
-
 
     - operation_id: "hr_timesheets_list"
       method: "GET"
@@ -808,39 +591,10 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
     - operation_id: "partner_media_signed_url_create"
       method: "POST"
       path: "/api/partner/media/signed-url"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "partner_overview_get"
-      method: "GET"
-      path: "/api/partner/overview"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "partner_stores_list"
-      method: "GET"
-      path: "/api/partner/stores"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "partner_store_get"
-      method: "GET"
-      path: "/api/partner/stores/{store_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "partner_store_update"
-      method: "PATCH"
-      path: "/api/partner/stores/{store_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "partner_store_availability_toggle"
-      method: "POST"
-      path: "/api/partner/stores/{store_id}/availability"
       category: "admin"
       reason: "Admin management endpoint"
 
@@ -952,99 +706,10 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
     - operation_id: "partner_promotions_create"
       method: "POST"
       path: "/api/partner/stores/{store_id}/promotions"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_decisions_list"
-      method: "GET"
-      path: "/api/ssot/decisions"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_decisions_create"
-      method: "POST"
-      path: "/api/ssot/decisions"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_guards_report_get"
-      method: "GET"
-      path: "/api/ssot/guards/report"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_guards_run"
-      method: "POST"
-      path: "/api/ssot/guards/run"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_inbound_webhook"
-      method: "POST"
-      path: "/api/ssot/inbound"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_index_get"
-      method: "GET"
-      path: "/api/ssot/index"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_index_put"
-      method: "PUT"
-      path: "/api/ssot/index"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_registry_chats_list"
-      method: "GET"
-      path: "/api/ssot/registry/chats"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_registry_patch"
-      method: "POST"
-      path: "/api/ssot/registry/patch"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "ssot_snapshots_create"
-      method: "POST"
-      path: "/api/ssot/snapshots"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "crm_support_export_masked"
-      method: "POST"
-      path: "/crm/support/export/masked"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "crm_support_inbound_webhook"
-      method: "POST"
-      path: "/crm/support/inbound/events"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "crm_support_tickets_list"
-      method: "GET"
-      path: "/crm/support/tickets"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "crm_support_ticket_get"
-      method: "GET"
-      path: "/crm/support/tickets/{ticket_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "crm_support_ticket_assign"
-      method: "POST"
-      path: "/crm/support/tickets/{ticket_id}/assign"
       category: "admin"
       reason: "Admin management endpoint"
 
@@ -1072,63 +737,11 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
+
     - operation_id: "crm_support_ticket_status_update"
       method: "PATCH"
       path: "/crm/support/tickets/{ticket_id}/status"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_policies_update"
-      method: "PATCH"
-      path: "/dash/qa/policies"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_list"
-      method: "GET"
-      path: "/dash/qa/runs"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_create"
-      method: "POST"
-      path: "/dash/qa/runs"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_history"
-      method: "GET"
-      path: "/dash/qa/runs/history"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_get"
-      method: "GET"
-      path: "/dash/qa/runs/{run_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_approve"
-      method: "POST"
-      path: "/dash/qa/runs/{run_id}/approve"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_execute"
-      method: "POST"
-      path: "/dash/qa/runs/{run_id}/execute"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_reject"
-      method: "POST"
-      path: "/dash/qa/runs/{run_id}/reject"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "qa_runs_report_download"
-      method: "GET"
-      path: "/dash/qa/runs/{run_id}/report"
       category: "admin"
       reason: "Admin management endpoint"
 
@@ -1150,6 +763,9 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
+
+
     - operation_id: "fin_journal_post"
       method: "POST"
       path: "/fin/ledger/journal"
@@ -1157,14 +773,11 @@ exceptions:
       reason: "Admin management endpoint"
 
 
-
-
     - operation_id: "fin_reconcile_run"
       method: "POST"
       path: "/fin/reconcile/run"
       category: "admin"
       reason: "Admin management endpoint"
-
 
     - operation_id: "fin_settlement_create"
       method: "POST"
@@ -1178,18 +791,14 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
+
     - operation_id: "fin_settlement_approve"
       method: "POST"
       path: "/fin/settlements/{id}/approve"
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "wlt_intents_create"
-      method: "POST"
-      path: "/api/wlt/intents"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-USER"]
 
 
     - operation_id: "wlt_capture_adjust"
@@ -1197,14 +806,16 @@ exceptions:
       path: "/api/wlt/intents/{intent_id}/capture-adjust"
       category: "admin"
       reason: "Admin management endpoint"
-      surface_tags: ["SYSTEM"]
 
-    - operation_id: "wlt_accounts_balance"
-      method: "GET"
-      path: "/wallet/accounts/{account_id}/balance"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-USER"]
+
+
+
+
+
+
+
+
+
 
 
     - operation_id: "wlt_transfers_create"
@@ -1212,484 +823,118 @@ exceptions:
       path: "/wallet/transfers"
       category: "admin"
       reason: "Admin management endpoint"
-      surface_tags: ["SYSTEM"]
-
-    - operation_id: "wlt_holds_create"
-      method: "POST"
-      path: "/wallet/holds"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["SYSTEM"]
-
-    - operation_id: "wlt_holds_release"
-      method: "POST"
-      path: "/wallet/holds/{hold_id}/release"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["SYSTEM"]
-
-    - operation_id: "wlt_providers_charge"
-      method: "POST"
-      path: "/pay/providers/{provider_code}/charge"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["SYSTEM"]
-
-    - operation_id: "wlt_providers_webhook"
-      method: "POST"
-      path: "/pay/providers/{provider_code}/webhook"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["SYSTEM"]
-
-    - operation_id: "wlt_settlements_list"
-      method: "GET"
-      path: "/wallet/settlements"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-FINANCE"]
-
-    - operation_id: "wlt_settlements_create"
-      method: "POST"
-      path: "/wallet/settlements"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-FINANCE"]
-
-    - operation_id: "wlt_settlements_approve"
-      method: "POST"
-      path: "/wallet/settlements/{batch_id}/approve"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-FINANCE"]
-
-    - operation_id: "wlt_exports_statements"
-      method: "POST"
-      path: "/wallet/exports/statements"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-FINANCE"]
-
-    - operation_id: "wlt_partner_finance_overview"
-      method: "GET"
-      path: "/wallet/partner/finance/overview"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
 
 
-    - operation_id: "wlt_partner_settlements_list"
-      method: "GET"
-      path: "/wallet/partner/settlements"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
-
-    - operation_id: "wlt_partner_settlements_get"
-      method: "GET"
-      path: "/wallet/partner/settlements/{settlement_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
-
-    - operation_id: "wlt_partner_exports"
-      method: "POST"
-      path: "/wallet/partner/exports"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
-
-    - operation_id: "wlt_subscriptions_status"
-      method: "GET"
-      path: "/subscriptions/status"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
 
     - operation_id: "wlt_subscriptions_plans"
       method: "GET"
       path: "/subscriptions/plans"
       category: "admin"
       reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
 
-    - operation_id: "wlt_subscriptions_checkout"
-      method: "POST"
-      path: "/subscriptions/checkout"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-PARTNER"]
 
-    - operation_id: "wlt_cod_captains_limits"
-      method: "GET"
-      path: "/wallet/cod/captains/{captain_id}/limits"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["APP-CAPTAIN"]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     - operation_id: "wlt_config_get"
       method: "GET"
       path: "/wallet/admin/config"
       category: "admin"
       reason: "Admin management endpoint"
-      surface_tags: ["DASH-ADMIN"]
-
-    - operation_id: "wlt_config_update"
-      method: "PATCH"
-      path: "/wallet/admin/config"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-ADMIN"]
-
-    - operation_id: "wlt_config_publish"
-      method: "POST"
-      path: "/wallet/admin/config/publish"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-ADMIN"]
-
-    - operation_id: "wlt_config_rollback"
-      method: "POST"
-      path: "/wallet/admin/config/rollback"
-      category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-ADMIN"]
-
-    - operation_id: "wlt_support_account_snapshot"
       method: "GET"
-      path: "/wallet/support/accounts/{account_id}/snapshot"
       category: "admin"
-      reason: "Admin management endpoint"
-      surface_tags: ["DASH-SUPPORT"]
-
-
-
-
-    - operation_id: "esf_support_request_detail"
       method: "GET"
-      path: "/esf/support/requests/{request_id}"
       category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "esf_support_messages_list"
-      method: "GET"
-      path: "/esf/support/requests/{request_id}/messages"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "esf_support_action_apply"
-      method: "POST"
-      path: "/esf/support/actions"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "mrf_support_reports_list"
-      method: "GET"
-      path: "/mrf/support/reports"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "mrf_support_report_get"
-      method: "GET"
-      path: "/mrf/support/reports/{id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "mrf_support_match_get"
-      method: "GET"
-      path: "/mrf/support/matches/{id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "mrf_support_claim_get"
-      method: "GET"
-      path: "/mrf/support/claims/{id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "knz_admin_create_category"
-      method: "POST"
-      path: "/knz/admin/categories"
-      category: "admin"
-      reason: "Admin-only category management endpoint"
-
-    - operation_id: "knz_admin_list_categories"
-      method: "GET"
-      path: "/knz/admin/categories"
-      category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_get_category"
-      method: "GET"
-      path: "/knz/admin/categories/{category_id}"
-      category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_update_category"
       method: "PUT"
-      path: "/knz/admin/categories/{category_id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_enable_category"
       method: "POST"
-      path: "/knz/admin/categories/{category_id}/enable"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_disable_category"
       method: "POST"
-      path: "/knz/admin/categories/{category_id}/disable"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_create_fee_profile"
       method: "POST"
-      path: "/knz/admin/fees"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_list_fee_profiles"
       method: "GET"
-      path: "/knz/admin/fees"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_get_fee_profile"
       method: "GET"
-      path: "/knz/admin/fees/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_update_fee_profile"
       method: "PUT"
-      path: "/knz/admin/fees/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_find_fee_profiles_by_scope"
       method: "GET"
-      path: "/knz/admin/fees/scope/{scope}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_list_abuse_reports"
       method: "GET"
-      path: "/knz/admin/abuse/reports"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_get_abuse_report"
       method: "GET"
-      path: "/knz/admin/abuse/reports/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_resolve_abuse_report"
       method: "PUT"
-      path: "/knz/admin/abuse/reports/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_admin_moderate_listing"
       method: "POST"
-      path: "/knz/admin/abuse/listings/{id}/moderate"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_list_listings"
       method: "GET"
-      path: "/knz/reporting/listings"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_get_listing"
       method: "GET"
-      path: "/knz/reporting/listings/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_list_orders"
       method: "GET"
-      path: "/knz/reporting/orders"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_get_order"
       method: "GET"
-      path: "/knz/reporting/orders/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_list_abuse_reports"
       method: "GET"
-      path: "/knz/reporting/abuse-reports"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_get_abuse_report"
       method: "GET"
-      path: "/knz/reporting/abuse-reports/{id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_reporting_get_metrics"
       method: "GET"
-      path: "/knz/reporting/metrics"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_export_data"
       method: "POST"
-      path: "/knz/export"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_ssot_get_decisions"
       method: "GET"
-      path: "/knz/admin/ssot/decisions"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_ssot_get_parity"
       method: "GET"
-      path: "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_ssot_get_guard_statuses"
       method: "GET"
-      path: "/knz/admin/ssot/guards"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
-
-    - operation_id: "knz_ssot_approve_decision"
       method: "POST"
-      path: "/knz/admin/ssot/decisions/{id}/approve"
       category: "admin"
-      reason: "Admin-only KNZ management endpoint"
 
-
-
-    - operation_id: "snd_support_cases_list"
-      method: "GET"
-      path: "/api/snd/support/cases"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "snd_support_case_detail"
-      method: "GET"
-      path: "/api/snd/support/cases/{case_id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "snd_support_action_apply"
-      method: "POST"
-      path: "/api/snd/support/actions"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_admin_listings_review"
-      method: "GET"
-      path: "/api/kawader/admin/listings"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_admin_listing_decision"
-      method: "POST"
-      path: "/api/kawader/admin/listings/{id}/decision"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_admin_catalog"
-      method: "GET"
-      path: "/api/kawader/admin/catalog/skills"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_admin_catalog_update"
-      method: "PATCH"
-      path: "/api/kawader/admin/catalog/skills"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_admin_ranking_config"
-      method: "GET"
-      path: "/api/kawader/admin/ranking/config"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_admin_ranking_update"
-      method: "PATCH"
-      path: "/api/kawader/admin/ranking/config"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_support_reports_inbox"
-      method: "GET"
-      path: "/api/kawader/support/reports"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_support_listing_detail"
-      method: "GET"
-      path: "/api/kawader/support/listings/{id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "kwd_support_action_apply"
-      method: "POST"
-      path: "/api/kawader/support/actions"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-
-
-    - operation_id: "assets_get_asset"
-      method: "GET"
-      path: "/api/assets/assets/{id}"
-      category: "admin"
-      reason: "Admin management endpoint"
 
     - operation_id: "assets_calculate_depreciation"
       method: "POST"
       path: "/api/assets/depreciation/calculate"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_create_ledger_account"
-      method: "POST"
-      path: "/api/fin/ledger/accounts"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_list_ledger_accounts"
-      method: "GET"
-      path: "/api/fin/ledger/accounts"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_get_chart_of_accounts_tree"
-      method: "GET"
-      path: "/api/fin/ledger/accounts/tree"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_get_ledger_account"
-      method: "GET"
-      path: "/api/fin/ledger/accounts/{id}"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_create_journal_entry"
-      method: "POST"
-      path: "/api/fin/journal"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_get_journal_entry"
-      method: "GET"
-      path: "/api/fin/journal/{id}"
       category: "admin"
       reason: "Admin management endpoint"
 
@@ -1699,27 +944,10 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
+
     - operation_id: "fin_reverse_journal_entry"
       method: "POST"
       path: "/api/fin/journal/{id}/reverse"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_create_party"
-      method: "POST"
-      path: "/api/fin/parties"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_list_parties"
-      method: "GET"
-      path: "/api/fin/parties"
-      category: "admin"
-      reason: "Admin management endpoint"
-
-    - operation_id: "fin_get_party"
-      method: "GET"
-      path: "/api/fin/parties/{id}"
       category: "admin"
       reason: "Admin management endpoint"
 
@@ -1753,43 +981,35 @@ exceptions:
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_record_attendance"
       method: "POST"
       path: "/api/hr/attendance/record"
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_get_attendance_summary"
       method: "GET"
       path: "/api/hr/attendance/summary/{employeeId}"
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_create_leave_request"
       method: "POST"
       path: "/api/hr/leaves/request"
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_approve_leave_request"
       method: "POST"
       path: "/api/hr/leaves/request/{id}/approve"
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_calculate_payroll"
       method: "POST"
       path: "/api/hr/payroll/calculate"
       category: "admin"
       reason: "Admin management endpoint"
 
-    - operation_id: "hr_approve_payroll"
       method: "POST"
       path: "/api/hr/payroll/{id}/approve"
       category: "admin"
       reason: "Admin management endpoint"
-
-    - operation_id: "hr_lock_payroll"
       method: "POST"
       path: "/api/hr/payroll/{id}/lock"
       category: "admin"
@@ -1799,11 +1019,6 @@ exceptions:
       path: "/api/amn/driver/trips/{trip_id}/sos"
       category: "internal"
       reason: "Captain/driver SOS activation - emergency internal operation"
-    - operation_id: "amn_trip_offer_respond"
-      method: "POST"
-      path: "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
-      category: "internal"
-      reason: "Captain offer response - internal bidding workflow"
 
 # Notes:
 # - Categories:
@@ -1811,3 +1026,16 @@ exceptions:
 #   - webhook: Webhooks from external platforms
 #   - internal: Service-to-service operations
 #   - needs_review: Operations requiring product/backend decision
+
+# Notes:
+# - Categories:
+#   - admin: Admin-only operations (DASH-ADMIN, DASH-OPS, etc.)
+#   - webhook: Webhooks from external platforms
+#   - internal: Service-to-service operations
+#   - needs_review: Operations requiring product/backend decision
+
+    - operation_id: "amn_trip_offer_respond"
+      method: "POST"
+      path: "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
+      category: "internal"
+      reason: "Captain offer response - internal bidding workflow"

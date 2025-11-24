@@ -3,7 +3,7 @@ import { Migration } from '@mikro-orm/migrations';
 export class Migration20250201000008_CreateWltPaymentIntentsTable extends Migration {
   async up(): Promise<void> {
     this.addSql(`
-      CREATE TABLE wlt_payment_intents (
+      CREATE TABLE wlt.payment_intents (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         status VARCHAR(50) NOT NULL DEFAULT 'requires_payment_method',
         amount BIGINT NOT NULL,
@@ -29,6 +29,6 @@ export class Migration20250201000008_CreateWltPaymentIntentsTable extends Migrat
   }
 
   async down(): Promise<void> {
-    this.addSql(`DROP TABLE IF EXISTS wlt_payment_intents CASCADE;`);
+    this.addSql(`DROP TABLE IF EXISTS wlt.payment_intents CASCADE;`);
   }
 }

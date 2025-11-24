@@ -3,7 +3,7 @@ import { Migration } from '@mikro-orm/migrations';
 export class Migration20250201000006_CreateWltRuntimeConfigTable extends Migration {
   async up(): Promise<void> {
     this.addSql(`
-      CREATE TABLE wlt_runtime_config (
+      CREATE TABLE wlt.runtime_config (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         key VARCHAR(128) NOT NULL,
         scope VARCHAR(20) NOT NULL,
@@ -27,6 +27,6 @@ export class Migration20250201000006_CreateWltRuntimeConfigTable extends Migrati
   }
 
   async down(): Promise<void> {
-    this.addSql(`DROP TABLE IF EXISTS wlt_runtime_config CASCADE;`);
+    this.addSql(`DROP TABLE IF EXISTS wlt.runtime_config CASCADE;`);
   }
 }
