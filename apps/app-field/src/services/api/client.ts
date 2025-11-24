@@ -1,21 +1,22 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios';
+// apps/app-field/src/services/api/client.ts
+
+import { createHttpClient } from '@bthwani/api-clients';
 import { API_BASE_URL } from '../../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { colors } from '../../../lib/tokens';
-
 
 const TOKEN_KEY = '@bthwani:auth_token';
 
 export class ApiClient {
-  private client: AxiosInstance;
+  private client: any;
 
   constructor() {
-    this.client = axios.create({
+    this.client = createHttpClient({
       baseURL: API_BASE_URL,
       timeout: 30000,
       headers: {
         'Content-Type': 'application/json',
       },
+      appName: 'app-field',
     });
 
     this.setupInterceptors();

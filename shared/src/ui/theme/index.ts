@@ -8,11 +8,15 @@
 export * from './colors';
 export * from './typography';
 export * from './spacing';
+export * from './border-radius';
+export * from './shadows';
 
 // Re-export with convenient names
 export { colors } from './colors';
 export { typography } from './typography';
 export { designSpacing as spacing } from './spacing';
+export { designBorderRadius as borderRadius } from './border-radius';
+export { designShadows as shadows } from './shadows';
 
 // Default theme object
 export const theme = {

@@ -135,12 +135,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   orderCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
@@ -165,23 +165,23 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   orderImageText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
   },
   orderInfo: {
     flex: 1,
   },
   orderTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   orderNumber: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   orderFooter: {
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   orderPrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     fontWeight: '600',
   },
@@ -218,6 +218,11 @@ const styles = StyleSheet.create({
     color: colors.semantic.error,
   },
 });
+
+
+
+
+
 
 
 

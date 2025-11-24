@@ -5,7 +5,7 @@ export default defineConfig({
   port: parseInt(process.env.DB_PORT || '5432', 10),
   user: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD || 'postgres',
-  dbName: process.env.DB_NAME || 'bthwani_dsh',
+  dbName: process.env.DB_NAME || 'bthwani_dev',
   entities: ['dist/**/*.entity.js'],
   entitiesTs: ['src/**/*.entity.ts'],
   migrations: {

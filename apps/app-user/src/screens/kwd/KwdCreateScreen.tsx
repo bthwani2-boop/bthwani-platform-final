@@ -69,7 +69,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="أدخل عنوان الوظيفة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.titleAr}
           onChangeText={text => setFormData({ ...formData, titleAr: text })}
           textAlign="right"
@@ -79,7 +79,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={[styles.input, styles.textArea]}
           placeholder="أدخل وصف الوظيفة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.descriptionAr}
           onChangeText={text =>
             setFormData({ ...formData, descriptionAr: text })
@@ -94,7 +94,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.city || ''}
           onChangeText={text =>
             setFormData({
@@ -113,7 +113,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المنطقة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={formData.location?.region || ''}
           onChangeText={text =>
             setFormData({
@@ -132,7 +132,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={
             formData.salary?.min && formData.salary.min > 0
               ? formData.salary.min.toString()
@@ -157,7 +157,7 @@ export const KwdCreateScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="0"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={
             formData.salary?.max && formData.salary.max > 0
               ? formData.salary.max.toString()
@@ -205,21 +205,21 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   label: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     marginTop: 12,
     textAlign: 'right',
   },
@@ -227,8 +227,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 12,
-    fontSize: 14,
+    padding: padding: spacing[3],
+    ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
   },
@@ -237,12 +237,12 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   submitButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -251,10 +251,15 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

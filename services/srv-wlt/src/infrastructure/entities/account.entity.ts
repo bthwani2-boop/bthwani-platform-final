@@ -16,7 +16,7 @@ export enum AccountStatus {
   CLOSED = 'closed',
 }
 
-@Entity({ tableName: 'wlt_accounts' })
+@Entity({ tableName: 'wlt.wallet_accounts' })
 @Index({ properties: ['account_type', 'status'] })
 @Index({ properties: ['owner_id', 'account_type'] })
 @Index({ properties: ['created_at'] })

@@ -47,7 +47,7 @@ export const VerifyScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder={t('auth.verificationCode')}
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={code}
           onChangeText={setCode}
           keyboardType="number-pad"
@@ -82,34 +82,34 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: 'center',
-    padding: 24,
+    padding: padding: spacing[6],
   },
   title: {
     ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   subtitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.neutral.textSubtle,
-    marginBottom: 32,
+    marginBottom: spacing[8],
     textAlign: 'right',
   },
   input: {
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 16,
-    fontSize: 24,
-    marginBottom: 16,
+    padding: padding: spacing[4],
+    ...typography.textVariants.headingMd,
+    marginBottom: spacing[4],
     backgroundColor: colors.neutral.backgroundAlt,
     letterSpacing: 8,
   },
   button: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   resendButton: {
@@ -127,9 +127,14 @@ const styles = StyleSheet.create({
   },
   resendText: {
     color: colors.primary.main,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
   },
 });
+
+
+
+
+
 
 
 

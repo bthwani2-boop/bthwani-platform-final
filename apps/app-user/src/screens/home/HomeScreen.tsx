@@ -120,31 +120,31 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    padding: 24,
+    padding: padding: spacing[6],
     backgroundColor: '#fff',
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
   },
   welcomeText: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   subtitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   section: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   servicesGrid: {
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     margin: 6,
     alignItems: 'center',
     shadowColor: '#000',
@@ -168,21 +168,26 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     backgroundColor: colors.primary.main,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   serviceName: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'center',
   },
   serviceCode: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+
+
+
 
 
 

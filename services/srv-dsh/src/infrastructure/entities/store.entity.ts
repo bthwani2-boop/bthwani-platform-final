@@ -14,7 +14,7 @@ export enum StoreStatus {
  * Represents a partner store in the DSH service.
  * Each partner can have multiple stores/branches.
  */
-@Entity({ tableName: 'dsh_stores' })
+@Entity({ tableName: 'dsh.stores' })
 @Index({ properties: ['partner_id', 'status'] })
 @Index({ properties: ['partner_id', 'is_open'] })
 @Index({ properties: ['status', 'created_at'] })

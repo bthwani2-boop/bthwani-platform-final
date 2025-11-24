@@ -102,12 +102,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   sectionTitle: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: '600',
   },
   sectionDescription: {
     marginTop: 8,
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: '400',
   },
   highlight: {
@@ -116,6 +116,9 @@ const styles = StyleSheet.create({
 });
 
 export default App;
+
+
+
 
 
 

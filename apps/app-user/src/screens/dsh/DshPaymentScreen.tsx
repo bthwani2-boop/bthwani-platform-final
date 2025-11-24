@@ -127,7 +127,7 @@ export const DshPaymentScreen: React.FC = () => {
             <Text style={styles.paymentMethodName}>المحفظة</Text>
             <Text style={styles.paymentMethodDesc}>الدفع من رصيد المحفظة</Text>
           </View>
-          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
+          {processing && <ActivityIndicator size="small" color={colors.primary.main} />}
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -144,7 +144,7 @@ export const DshPaymentScreen: React.FC = () => {
               الدفع نقداً عند استلام الطلب
             </Text>
           </View>
-          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
+          {processing && <ActivityIndicator size="small" color={colors.primary.main} />}
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -161,13 +161,13 @@ export const DshPaymentScreen: React.FC = () => {
               الدفع بالبطاقة الائتمانية
             </Text>
           </View>
-          {processing && <ActivityIndicator size="small" color=colors.primary.main />}
+          {processing && <ActivityIndicator size="small" color={colors.primary.main} />}
         </TouchableOpacity>
       </View>
 
       {paymentStatus === 'processing' && (
         <View style={styles.processingSection}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
@@ -197,28 +197,28 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   summaryLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     fontWeight: '600',
     textAlign: 'right',
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -242,64 +242,69 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   paymentMethodName: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   paymentMethodDesc: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   processingSection: {
     backgroundColor: colors.primary.surface,
-    padding: 24,
+    padding: padding: spacing[6],
     alignItems: 'center',
-    margin: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   processingText: {
     marginTop: 12,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
     textAlign: 'center',
   },
   successSection: {
     backgroundColor: colors.semantic.successSurface,
-    padding: 24,
+    padding: padding: spacing[6],
     alignItems: 'center',
-    margin: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   successText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: colors.semantic.success,
     textAlign: 'center',
   },
   errorSection: {
     backgroundColor: colors.semantic.errorSurface,
-    padding: 24,
+    padding: padding: spacing[6],
     alignItems: 'center',
-    margin: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   errorText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: colors.semantic.error,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'center',
   },
   errorSubtext: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
     lineHeight: 20,
   },
 });
+
+
+
+
+
 
 
 

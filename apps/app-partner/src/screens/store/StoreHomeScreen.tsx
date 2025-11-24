@@ -34,19 +34,22 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.background,
-    padding: 16,
+    padding: padding: spacing[4],
   },
   menuItem: {
     backgroundColor: '#fff',
-    padding: 16,
-    marginBottom: 8,
+    padding: padding: spacing[4],
+    marginBottom: spacing[2],
     borderRadius: 8,
   },
   menuText: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
   },
 });
+
+
+
 
 
 

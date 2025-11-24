@@ -39,39 +39,42 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.background,
-    padding: 16,
+    padding: padding: spacing[4],
   },
   title: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   name: {
-    fontSize: 18,
-    marginBottom: 24,
+    ...typography.textVariants.subheadingMd,
+    marginBottom: spacing[6],
   },
   menuItem: {
     backgroundColor: '#fff',
-    padding: 16,
-    marginBottom: 8,
+    padding: padding: spacing[4],
+    marginBottom: spacing[2],
     borderRadius: 8,
   },
   menuText: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
   },
   logoutButton: {
     backgroundColor: colors.semantic.error,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     marginTop: 24,
     alignItems: 'center',
   },
   logoutText: {
     color: '#fff',
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
   },
 });
+
+
+
 
 
 

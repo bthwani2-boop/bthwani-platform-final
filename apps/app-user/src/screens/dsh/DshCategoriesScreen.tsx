@@ -210,13 +210,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   section: {
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 12,
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
   categoryCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   categoryIconText: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
     color: '#fff',
   },
@@ -262,14 +262,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   categoryName: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   categoryDescription: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
@@ -285,6 +285,11 @@ const styles = StyleSheet.create({
     color: '#000',
   },
 });
+
+
+
+
+
 
 
 

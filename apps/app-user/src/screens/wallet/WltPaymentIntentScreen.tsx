@@ -211,7 +211,7 @@ export const WltPaymentIntentScreen: React.FC = () => {
 
       {selectedPaymentIntent.status === 'processing' && (
         <View style={styles.processingSection}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.processingText}>جاري معالجة الدفع...</Text>
         </View>
       )}
@@ -226,18 +226,18 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   statusCard: {
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     backgroundColor: colors.neutral.surface,
     alignItems: 'center',
@@ -249,50 +249,50 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorSurface,
   },
   statusText: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   infoLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     fontWeight: '600',
     textAlign: 'right',
   },
   actionText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   actionButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   actionButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   confirmButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   },
   confirmButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   processingSection: {
@@ -310,11 +310,16 @@ const styles = StyleSheet.create({
   },
   processingText: {
     marginTop: 16,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+
+
+
 
 
 

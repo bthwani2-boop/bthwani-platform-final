@@ -21,7 +21,7 @@ export enum SubscriptionPaymentMethod {
   BANK_TRANSFER = 'bank_transfer',
 }
 
-@Entity({ tableName: 'wlt_subscriptions' })
+@Entity({ tableName: 'wlt.subscriptions' })
 @Index({ properties: ['partner_id', 'status'] })
 @Index({ properties: ['partner_id', 'plan_code'] })
 @Index({ properties: ['next_billing_date'] })

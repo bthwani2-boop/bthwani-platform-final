@@ -75,7 +75,7 @@ export const DshPodScreen: React.FC = () => {
           <TextInput
             style={styles.codeInput}
             placeholder="أدخل الرمز"
-            placeholderTextColor=colors.neutral.muted
+            placeholderTextColor={colors.neutral.muted}
             value={code}
             onChangeText={setCode}
             keyboardType="number-pad"
@@ -122,30 +122,30 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: 24,
+    padding: padding: spacing[6],
     justifyContent: 'center',
   },
   header: {
-    marginBottom: 32,
+    marginBottom: spacing[8],
   },
   title: {
     ...typography.textVariants.headingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'center',
   },
   subtitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
     lineHeight: 24,
   },
   inputSection: {
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   inputLabel: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 12,
@@ -155,40 +155,40 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.primary.main,
     borderRadius: 12,
-    padding: 20,
+    padding: padding: spacing[5],
     ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     backgroundColor: '#fff',
     letterSpacing: 12,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   hint: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     textAlign: 'center',
   },
   verifyButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
-    marginBottom: 32,
+    marginBottom: spacing[8],
   },
   verifyButtonDisabled: {
     opacity: 0.6,
   },
   verifyButtonText: {
     color: '#fff',
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: '600',
   },
   infoSection: {
     backgroundColor: colors.primary.surface,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   infoTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: 'bold',
     color: colors.primary.main,
     marginBottom: 12,
@@ -197,11 +197,16 @@ const styles = StyleSheet.create({
   infoText: {
     ...typography.textVariants.bodySm,
     color: colors.neutral.text,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
     lineHeight: 20,
   },
 });
+
+
+
+
+
 
 
 

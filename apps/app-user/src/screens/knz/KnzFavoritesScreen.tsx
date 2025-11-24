@@ -108,13 +108,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 8,
+    padding: padding: spacing[2],
   },
   listingCard: {
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    margin: 4,
+    padding: padding: spacing[1],
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -135,14 +135,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   listingImageText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   listingInfo: {
-    padding: 12,
+    padding: padding: spacing[3],
   },
   listingTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
@@ -150,18 +150,23 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   listingPrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
     marginBottom: 4,
     textAlign: 'right',
   },
   listingLocation: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
 });
+
+
+
+
+
 
 
 

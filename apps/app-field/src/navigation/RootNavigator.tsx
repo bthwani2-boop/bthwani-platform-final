@@ -24,7 +24,7 @@ export const RootNavigator: React.FC = () => {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color=colors.primary.main />
+        <ActivityIndicator size="large" color={colors.primary.main} />
       </View>
     );
   }
@@ -54,6 +54,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
 });
+
+
+
 
 
 

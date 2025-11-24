@@ -92,12 +92,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   matchCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -109,25 +109,30 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   matchTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   matchType: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   confidenceText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.primary.main,
     fontWeight: '600',
     textAlign: 'right',
   },
 });
+
+
+
+
+
 
 
 

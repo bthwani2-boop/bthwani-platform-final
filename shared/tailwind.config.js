@@ -60,7 +60,18 @@ module.exports = {
           "inverse": "#FFFFFF"
         }
       },
-      "fontFamily": {},
+      "fontFamily": {
+        "arabic": [
+          "Cairo",
+          "Segoe UI",
+          "sans-serif"
+        ],
+        "english": [
+          "Inter",
+          "Segoe UI",
+          "sans-serif"
+        ]
+      },
       "fontSize": {
         "xs": [
           "0.75rempx",

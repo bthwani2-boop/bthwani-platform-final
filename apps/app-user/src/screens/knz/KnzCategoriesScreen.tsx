@@ -99,13 +99,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   categoryCard: {
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     margin: 6,
     alignItems: 'center',
     shadowColor: '#000',
@@ -133,23 +133,28 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   categoryIconText: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
     color: '#fff',
   },
   categoryName: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'center',
   },
   categoryDescription: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
 });
+
+
+
+
+
 
 
 

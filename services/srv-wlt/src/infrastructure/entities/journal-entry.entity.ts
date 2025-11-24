@@ -29,7 +29,7 @@ export enum EntryStatus {
   REVERSED = 'reversed',
 }
 
-@Entity({ tableName: 'wlt_journal_entries' })
+@Entity({ tableName: 'wlt.journal_entries' })
 @Index({ properties: ['account_id', 'created_at'] })
 @Index({ properties: ['transaction_ref', 'entry_type'] })
 @Index({ properties: ['service_ref', 'category'] })

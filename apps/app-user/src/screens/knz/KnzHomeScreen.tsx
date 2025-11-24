@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
   },
   searchSection: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
   },
@@ -173,11 +173,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 12,
+    padding: padding: spacing[3],
     backgroundColor: colors.neutral.backgroundAlt,
   },
   searchPlaceholder: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   section: {
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -195,13 +195,13 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
     textAlign: 'right',
   },
   seeAllText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
     textAlign: 'right',
   },
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   listingCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    margin: 4,
+    padding: padding: spacing[1],
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -236,14 +236,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   listingImageText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   listingInfo: {
-    padding: 12,
+    padding: padding: spacing[3],
   },
   listingTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
@@ -251,18 +251,23 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   listingPrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
     marginBottom: 4,
     textAlign: 'right',
   },
   listingLocation: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
 });
+
+
+
+
+
 
 
 

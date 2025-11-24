@@ -259,55 +259,55 @@ const styles = StyleSheet.create({
   },
   imageIndicatorText: {
     color: '#fff',
-    fontSize: 12,
+    ...typography.textVariants.caption,
     fontWeight: '600',
   },
   content: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   titleSection: {
     flex: 1,
   },
   title: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   price: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
     color: colors.primary.main,
     textAlign: 'right',
   },
   favoriteButton: {
-    padding: 8,
+    padding: padding: spacing[2],
   },
   favoriteIcon: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 12,
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 12,
     textAlign: 'right',
   },
   description: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     lineHeight: 22,
     textAlign: 'right',
@@ -315,15 +315,15 @@ const styles = StyleSheet.create({
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   infoLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     fontWeight: '600',
     textAlign: 'right',
@@ -334,23 +334,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sellerName: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     textAlign: 'right',
   },
   sellerRating: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.semantic.warning,
     fontWeight: '600',
   },
   actions: {
     marginTop: 16,
-    marginBottom: 32,
+    marginBottom: spacing[8],
     gap: 12,
   },
   button: {
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   secondaryButton: {
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
   },
   secondaryButtonText: {
     color: '#000',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   reportButton: {
@@ -379,9 +379,14 @@ const styles = StyleSheet.create({
   },
   reportButtonText: {
     color: colors.semantic.error,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
   },
 });
+
+
+
+
+
 
 
 

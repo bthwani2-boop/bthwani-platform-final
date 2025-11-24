@@ -48,8 +48,8 @@ interface ThemeTokens {
   };
   typography: {
     fontFamilies: {
-      ar: string[];
-      en: string[];
+      arabic: string[];
+      english: string[];
     };
     fontSizes: Record<string, string>;
     fontWeights: Record<string, number>;
@@ -110,8 +110,8 @@ function generateTailwindConfig(tokens: ThemeTokens): string {
           text: tokens.colors.text,
         },
         fontFamily: {
-          arabic: tokens.typography.fontFamilies.ar,
-          english: tokens.typography.fontFamilies.en,
+          arabic: tokens.typography.fontFamilies.arabic,
+          english: tokens.typography.fontFamilies.english,
         },
         fontSize: Object.fromEntries(
           Object.entries(tokens.typography.fontSizes).map(([key, value]) => [

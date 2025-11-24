@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   },
   cartItem: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     marginHorizontal: 16,
     marginTop: 16,
@@ -229,30 +229,30 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   itemImageText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
   },
   itemInfo: {
     flex: 1,
   },
   itemName: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   partnerName: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   itemPrice: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
     fontWeight: '600',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   quantityControls: {
@@ -269,12 +269,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   quantityButtonText: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   quantityText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     minWidth: 30,
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   removeButtonText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.semantic.error,
   },
   itemTotal: {
@@ -294,28 +294,28 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   itemTotalText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: '#000',
   },
   summary: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderTopWidth: 1,
     borderTopColor: colors.neutral.surface,
   },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   summaryLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
   },
@@ -326,18 +326,18 @@ const styles = StyleSheet.create({
     borderTopColor: colors.primary.main,
   },
   totalLabel: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   totalValue: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
   checkoutButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 16,
@@ -347,22 +347,27 @@ const styles = StyleSheet.create({
   },
   checkoutButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   browseButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
-    margin: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   browseButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

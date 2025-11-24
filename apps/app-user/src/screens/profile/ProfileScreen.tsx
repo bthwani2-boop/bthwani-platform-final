@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   profileHeader: {
     backgroundColor: '#fff',
-    padding: 24,
+    padding: padding: spacing[6],
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
@@ -81,16 +81,16 @@ const styles = StyleSheet.create({
     height: 80,
     borderRadius: 40,
     backgroundColor: colors.primary.main,
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   userName: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 4,
   },
   userPhone: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   menuSection: {
@@ -104,31 +104,36 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
+    padding: padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.background,
   },
   menuText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: '#000',
   },
   menuArrow: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     color: colors.neutral.muted,
   },
   logoutButton: {
-    margin: 16,
-    padding: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     backgroundColor: colors.semantic.error,
     borderRadius: 8,
     alignItems: 'center',
   },
   logoutText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

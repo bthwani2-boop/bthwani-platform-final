@@ -119,10 +119,10 @@ const styles = StyleSheet.create({
     borderColor: colors.neutral.surface,
   },
   sectionTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: colors.neutral.textSubtle,
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 8,
     textAlign: 'right',
   },
@@ -130,12 +130,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
+    padding: padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.background,
   },
   settingLabel: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: '#000',
     textAlign: 'right',
   },
@@ -145,14 +145,19 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   settingValueText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   settingArrow: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     color: colors.neutral.muted,
   },
 });
+
+
+
+
+
 
 
 

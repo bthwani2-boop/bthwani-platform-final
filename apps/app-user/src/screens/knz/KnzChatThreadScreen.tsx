@@ -137,7 +137,7 @@ export const KnzChatThreadScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="اكتب رسالة..."
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={messageText}
           onChangeText={setMessageText}
           multiline
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   messagesList: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   messageContainer: {
     marginBottom: 12,
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   },
   messageBubble: {
     maxWidth: '75%',
-    padding: 12,
+    padding: padding: spacing[3],
     borderRadius: 16,
   },
   messageBubbleMe: {
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 4,
   },
   messageText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     lineHeight: 20,
   },
   messageTextMe: {
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     backgroundColor: '#fff',
-    padding: 12,
+    padding: padding: spacing[3],
     borderTopWidth: 1,
     borderTopColor: colors.neutral.surface,
     gap: 12,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     maxHeight: 100,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
   },
   sendButton: {
     backgroundColor: colors.primary.main,
@@ -238,10 +238,15 @@ const styles = StyleSheet.create({
   },
   sendButtonText: {
     color: '#fff',
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

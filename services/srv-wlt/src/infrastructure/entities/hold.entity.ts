@@ -9,7 +9,7 @@ export enum HoldStatus {
   FORFEITED = 'forfeited',
 }
 
-@Entity({ tableName: 'wlt_holds' })
+@Entity({ tableName: 'wlt.holds' })
 @Index({ properties: ['account_id', 'status'] })
 @Index({ properties: ['external_ref', 'service_ref'] })
 @Index({ properties: ['created_at'] })

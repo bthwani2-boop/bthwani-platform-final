@@ -133,15 +133,15 @@ const styles = StyleSheet.create({
   },
   balanceCard: {
     backgroundColor: colors.primary.main,
-    padding: 24,
-    margin: 16,
+    padding: padding: spacing[6],
+    padding: padding: spacing[4],
     borderRadius: 12,
   },
   balanceLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#fff',
     opacity: 0.9,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   balanceAmount: {
@@ -151,13 +151,13 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   section: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   emptyContainer: {
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.muted,
     textAlign: 'center',
   },
@@ -173,12 +173,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     paddingHorizontal: 16,
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   actionButton: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     shadowColor: '#000',
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   actionButtonText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: colors.primary.main,
   },
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   seeAllText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
   },
   transactionItem: {
@@ -207,27 +207,27 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   transactionInfo: {
     flex: 1,
   },
   transactionDescription: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   transactionDate: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   transactionAmount: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     marginLeft: 12,
   },
@@ -238,13 +238,18 @@ const styles = StyleSheet.create({
     color: colors.semantic.error,
   },
   availableBalance: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: '#fff',
     opacity: 0.8,
     marginTop: 4,
     textAlign: 'right',
   },
 });
+
+
+
+
+
 
 
 

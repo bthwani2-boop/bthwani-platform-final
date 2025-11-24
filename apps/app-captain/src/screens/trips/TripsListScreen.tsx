@@ -52,7 +52,7 @@ export const TripsListScreen: React.FC = () => {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color=colors.primary.main />
+        <ActivityIndicator size="large" color={colors.primary.main} />
       </View>
     );
   }
@@ -87,24 +87,24 @@ const styles = StyleSheet.create({
   },
   tripCard: {
     backgroundColor: '#fff',
-    padding: 16,
-    margin: 8,
+    padding: padding: spacing[4],
+    padding: padding: spacing[2],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,
   },
   tripNumber: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     marginBottom: 4,
   },
   tripStatus: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   tripFare: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
@@ -115,10 +115,13 @@ const styles = StyleSheet.create({
     padding: 32,
   },
   emptyText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.neutral.textSubtle,
   },
 });
+
+
+
 
 
 

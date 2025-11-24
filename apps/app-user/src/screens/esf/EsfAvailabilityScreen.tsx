@@ -136,23 +136,23 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   sectionDescription: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   label: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 12,
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   statusButton: {
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorSurface,
   },
   statusButtonText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   statusButtonTextSelected: {
@@ -182,12 +182,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   submitButton: {
     backgroundColor: colors.semantic.error,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -196,10 +196,15 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

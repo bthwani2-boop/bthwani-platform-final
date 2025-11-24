@@ -33,17 +33,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    padding: padding: spacing[6],
   },
   title: {
     ...typography.textVariants.headingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'center',
   },
   description: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
     marginBottom: 48,
@@ -56,10 +56,13 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
   },
 });
+
+
+
 
 
 

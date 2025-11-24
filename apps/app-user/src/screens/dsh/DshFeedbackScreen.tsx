@@ -118,7 +118,7 @@ export const DshFeedbackScreen: React.FC = () => {
           <TextInput
             style={styles.commentInput}
             placeholder="اكتب تعليقك هنا..."
-            placeholderTextColor=colors.neutral.muted
+            placeholderTextColor={colors.neutral.muted}
             value={comment}
             onChangeText={setComment}
             multiline
@@ -155,28 +155,28 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
-    margin: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 12,
   },
   sectionTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   orderNumber: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
-    marginBottom: 24,
+    marginBottom: spacing[6],
     textAlign: 'right',
   },
   ratingSection: {
-    marginBottom: 32,
+    marginBottom: spacing[8],
   },
   ratingLabel: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 12,
@@ -186,24 +186,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     gap: 8,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   starButton: {
-    padding: 4,
+    padding: padding: spacing[1],
   },
   star: {
     ...typography.textVariants.displayLg,
   },
   ratingText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   commentSection: {
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   commentLabel: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 12,
@@ -213,20 +213,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 16,
-    fontSize: 14,
+    padding: padding: spacing[4],
+    ...typography.textVariants.bodyMd,
     minHeight: 120,
     textAlign: 'right',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   charCount: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     textAlign: 'right',
   },
   submitButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -235,10 +235,15 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

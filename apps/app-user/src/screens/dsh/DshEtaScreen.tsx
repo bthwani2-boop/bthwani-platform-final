@@ -113,7 +113,7 @@ export const DshEtaScreen: React.FC = () => {
 
       {loading && !eta && (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color=colors.primary.main />
+          <ActivityIndicator size="large" color={colors.primary.main} />
           <Text style={styles.loadingText}>جاري حساب الوقت المتوقع...</Text>
         </View>
       )}
@@ -168,18 +168,18 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   orderNumber: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
@@ -189,19 +189,19 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 16,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'center',
   },
   etaSection: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   etaCard: {
     backgroundColor: colors.primary.main,
     padding: 32,
     borderRadius: 16,
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: spacing[6],
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
@@ -209,29 +209,29 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   etaLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#fff',
     opacity: 0.9,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   etaValue: {
-    fontSize: 48,
+    ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     color: '#fff',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   etaDateTime: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#fff',
     opacity: 0.9,
   },
   infoSection: {
     backgroundColor: colors.primary.surface,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
   },
   infoTitle: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: 'bold',
     color: colors.primary.main,
     marginBottom: 12,
@@ -240,41 +240,46 @@ const styles = StyleSheet.create({
   infoText: {
     ...typography.textVariants.bodySm,
     color: colors.neutral.text,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
     lineHeight: 20,
   },
   trackingSection: {
     backgroundColor: colors.semantic.warningSurface,
-    padding: 16,
-    margin: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   trackingText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: colors.semantic.warning,
     textAlign: 'center',
   },
   deliveredSection: {
     backgroundColor: colors.semantic.successSurface,
-    padding: 24,
-    margin: 16,
+    padding: padding: spacing[6],
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   deliveredText: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: colors.semantic.success,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   deliveredTime: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
 });
+
+
+
+
+
 
 
 

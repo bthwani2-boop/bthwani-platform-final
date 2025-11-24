@@ -91,12 +91,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   rideCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -108,16 +108,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   rideNumber: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   rideLocation: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   rideFooter: {
@@ -126,16 +126,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   ridePrice: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
   rideRating: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.semantic.warning,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

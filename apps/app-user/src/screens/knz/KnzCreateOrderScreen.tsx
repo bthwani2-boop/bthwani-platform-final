@@ -129,7 +129,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="العنوان"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={shippingAddress}
           onChangeText={setShippingAddress}
           textAlign="right"
@@ -137,7 +137,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="المدينة"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={shippingCity}
           onChangeText={setShippingCity}
           textAlign="right"
@@ -145,7 +145,7 @@ export const KnzCreateOrderScreen: React.FC = () => {
         <TextInput
           style={styles.input}
           placeholder="رقم الهاتف"
-          placeholderTextColor=colors.neutral.muted
+          placeholderTextColor={colors.neutral.muted}
           value={phoneNumber}
           onChangeText={setPhoneNumber}
           keyboardType="phone-pad"
@@ -199,25 +199,25 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   listingTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   listingPrice: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: colors.primary.main,
     textAlign: 'right',
@@ -237,12 +237,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   quantityButtonText: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
   },
   quantityText: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
     minWidth: 40,
@@ -252,8 +252,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 12,
-    fontSize: 14,
+    padding: padding: spacing[3],
+    ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     marginBottom: 12,
     textAlign: 'right',
@@ -261,15 +261,15 @@ const styles = StyleSheet.create({
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   summaryLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   summaryValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
   },
@@ -280,22 +280,22 @@ const styles = StyleSheet.create({
     borderTopColor: colors.primary.main,
   },
   totalLabel: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   totalValue: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   submitButton: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -304,10 +304,15 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
 });
+
+
+
+
+
 
 
 

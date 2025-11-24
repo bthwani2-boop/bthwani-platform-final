@@ -1,7 +1,7 @@
 import { Entity, PrimaryKey, Property, Index } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 
-@Entity({ tableName: 'wlt_audit_logs' })
+@Entity({ tableName: 'wlt.audit_logs' })
 @Index({ properties: ['entity_type', 'entity_id'] })
 @Index({ properties: ['user_id', 'created_at'] })
 @Index({ properties: ['action'] })

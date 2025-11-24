@@ -23,18 +23,23 @@ const styles = StyleSheet.create({
     padding: 32,
   },
   emptyText: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: '600',
     color: colors.neutral.textSubtle,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'center',
   },
   emptySubtext: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.muted,
     textAlign: 'center',
   },
 });
+
+
+
+
+
 
 
 

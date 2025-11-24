@@ -143,65 +143,65 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   jobTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textAlign: 'right',
   },
   jobEmployer: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   sectionTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: '#000',
     marginBottom: 12,
     textAlign: 'right',
   },
   description: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     lineHeight: 22,
     textAlign: 'right',
   },
   locationText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
   },
   salaryText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
     color: colors.primary.main,
     textAlign: 'right',
   },
   requirementText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
     lineHeight: 20,
   },
   benefitText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
     lineHeight: 20,
   },
   actions: {
-    padding: 16,
+    padding: padding: spacing[4],
     paddingBottom: 32,
   },
   button: {
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -212,9 +212,14 @@ const styles = StyleSheet.create({
   },
   reportButtonText: {
     color: colors.semantic.error,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
   },
 });
+
+
+
+
+
 
 
 

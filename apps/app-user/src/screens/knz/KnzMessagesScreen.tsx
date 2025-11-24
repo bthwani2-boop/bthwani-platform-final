@@ -145,12 +145,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   threadCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
     flexDirection: 'row',
     shadowColor: '#000',
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   threadImageText: {
-    fontSize: 24,
+    ...typography.textVariants.headingMd,
     fontWeight: 'bold',
     color: '#fff',
   },
@@ -189,25 +189,25 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   threadName: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     flex: 1,
     textAlign: 'right',
   },
   threadTime: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginLeft: 8,
   },
   threadListing: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
     textAlign: 'right',
   },
   threadLastMessage: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
@@ -221,11 +221,16 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   unreadText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     fontWeight: 'bold',
     color: '#fff',
   },
 });
+
+
+
+
+
 
 
 

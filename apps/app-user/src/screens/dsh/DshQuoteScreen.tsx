@@ -100,7 +100,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
         {slotsLoading && (
           <ActivityIndicator
             size="small"
-            color=colors.primary.main
+            color={colors.primary.main}
             style={styles.loader}
           />
         )}
@@ -196,7 +196,7 @@ export const DshQuoteScreen: React.FC<DshQuoteScreenProps> = ({ route }) => {
                 onPress={handleRequestQuote}
                 disabled={quoteLoading}>
                 {quoteLoading ? (
-                  <ActivityIndicator color=colors.primary.main />
+                  <ActivityIndicator color={colors.primary.main} />
                 ) : (
                   <Text style={[styles.buttonText, styles.refreshButtonText]}>
                     تحديث التسعير
@@ -223,25 +223,25 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
-    margin: 16,
+    padding: padding: spacing[4],
+    padding: padding: spacing[4],
     borderRadius: 12,
   },
   sectionTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   loader: {
     marginVertical: 16,
   },
   slotsSection: {
-    marginBottom: 24,
+    marginBottom: spacing[6],
   },
   slotsTitle: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
     color: '#000',
     marginBottom: 12,
@@ -251,8 +251,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
-    marginBottom: 8,
+    padding: padding: spacing[4],
+    marginBottom: spacing[2],
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
@@ -269,40 +269,40 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   slotTime: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     fontWeight: '600',
     color: '#000',
     marginBottom: 4,
     textAlign: 'right',
   },
   slotCapacity: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   slotUnavailable: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.semantic.error,
     fontWeight: '600',
   },
   quoteSection: {
-    marginBottom: 24,
-    padding: 16,
+    marginBottom: spacing[6],
+    padding: padding: spacing[4],
     backgroundColor: colors.neutral.backgroundAlt,
     borderRadius: 8,
   },
   quoteRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   quoteLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   quoteValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     fontWeight: '600',
     textAlign: 'right',
@@ -314,12 +314,12 @@ const styles = StyleSheet.create({
     borderTopColor: colors.neutral.border,
   },
   totalLabel: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   totalValue: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
@@ -332,16 +332,16 @@ const styles = StyleSheet.create({
     borderTopColor: colors.neutral.border,
   },
   deliveryLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
   deliveryValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.primary.main,
     fontWeight: '600',
   },
   expiresText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.muted,
     marginTop: 8,
     textAlign: 'right',
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   button: {
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -367,13 +367,18 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: '600',
   },
   refreshButtonText: {
     color: colors.primary.main,
   },
 });
+
+
+
+
+
 
 
 

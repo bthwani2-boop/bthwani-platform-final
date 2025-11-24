@@ -102,18 +102,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   section: {
-    padding: 16,
+    padding: padding: spacing[4],
   },
   sectionTitle: {
-    fontSize: 20,
+    ...typography.textVariants.subheadingLg,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   statCard: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 12,
     marginBottom: 12,
     flexDirection: 'row',
@@ -121,16 +121,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   statValue: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: colors.primary.main,
   },
 });
+
+
+
+
+
 
 
 

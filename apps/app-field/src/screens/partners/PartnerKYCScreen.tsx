@@ -69,20 +69,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.background,
-    padding: 16,
+    padding: padding: spacing[4],
   },
   input: {
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: 16,
-    fontSize: 16,
-    marginBottom: 16,
+    padding: padding: spacing[4],
+    ...typography.textVariants.bodyLg,
+    marginBottom: spacing[4],
     backgroundColor: '#fff',
   },
   button: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 8,
@@ -92,10 +92,13 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
   },
 });
+
+
+
 
 
 

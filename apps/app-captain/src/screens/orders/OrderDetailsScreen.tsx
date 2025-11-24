@@ -49,7 +49,7 @@ export const OrderDetailsScreen: React.FC = () => {
   if (loading || !order) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color=colors.primary.main />
+        <ActivityIndicator size="large" color={colors.primary.main} />
       </View>
     );
   }
@@ -95,45 +95,48 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
-    margin: 8,
+    padding: padding: spacing[4],
+    padding: padding: spacing[2],
     borderRadius: 8,
   },
   label: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     marginBottom: 4,
   },
   value: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
   },
   actions: {
     flexDirection: 'row',
-    padding: 16,
+    padding: padding: spacing[4],
     gap: 8,
   },
   acceptButton: {
     flex: 1,
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   trackingButton: {
     flex: 1,
     backgroundColor: colors.semantic.success,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     fontWeight: 'bold',
   },
 });
+
+
+
 
 
 

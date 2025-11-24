@@ -115,7 +115,7 @@ export const DshTrackingScreen: React.FC = () => {
 
       {trackingLoading && (
         <View style={styles.loadingIndicator}>
-          <ActivityIndicator size="small" color=colors.primary.main />
+          <ActivityIndicator size="small" color={colors.primary.main} />
           <Text style={styles.loadingText}>جاري التحديث...</Text>
         </View>
       )}
@@ -130,25 +130,25 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: 16,
+    padding: padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
     color: '#000',
-    marginBottom: 16,
+    marginBottom: spacing[4],
     textAlign: 'right',
   },
   statusCard: {
     backgroundColor: colors.primary.main,
-    padding: 16,
+    padding: padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   statusText: {
     color: '#fff',
-    fontSize: 18,
+    ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
   },
   infoRow: {
@@ -157,30 +157,30 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   infoLabel: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
   },
   infoValue: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     fontWeight: '600',
     textAlign: 'right',
   },
   addressText: {
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: '#000',
     textAlign: 'right',
     lineHeight: 20,
   },
   coordinatesText: {
-    fontSize: 12,
+    ...typography.textVariants.caption,
     color: colors.neutral.textSubtle,
     textAlign: 'right',
     fontFamily: 'monospace',
   },
   etaText: {
-    fontSize: 16,
+    ...typography.textVariants.bodyLg,
     color: colors.primary.main,
     fontWeight: '600',
     textAlign: 'right',
@@ -189,14 +189,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 16,
+    padding: padding: spacing[4],
   },
   loadingText: {
     marginLeft: 8,
-    fontSize: 14,
+    ...typography.textVariants.bodyMd,
     color: colors.neutral.textSubtle,
   },
 });
+
+
+
+
+
 
 
 
