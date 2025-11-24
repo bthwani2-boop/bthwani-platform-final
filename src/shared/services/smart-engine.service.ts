@@ -99,8 +99,17 @@ export class SmartEngineService {
     // 4. Tags (NEW, TRENDING, SEASONAL)
     // 5. Featured status
 
-    const ranked = await this.rankItems(categories, options);
-    return ranked;
+    const ranked = await this.rankItems(
+      categories.map((cat) => ({
+        id: cat.code,
+        tags: cat.tags,
+      })),
+      options,
+    );
+    return ranked.map((item) => ({
+      code: item.id,
+      tags: item.tags,
+    }));
   }
 
   /**

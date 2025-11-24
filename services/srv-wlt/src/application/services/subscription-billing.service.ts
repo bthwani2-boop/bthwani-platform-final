@@ -36,10 +36,13 @@ export class SubscriptionBillingService {
         failed: result.failed,
       });
     } catch (error) {
-      this.logger.error('Failed to process subscription renewals', {
-        error: error.message,
-        stack: error.stack,
-      });
+      this.logger.error(
+        'Failed to process subscription renewals ' +
+          JSON.stringify({
+            error: error.message,
+            stack: error.stack,
+          }),
+      );
     }
   }
 
@@ -56,10 +59,13 @@ export class SubscriptionBillingService {
       // For now, just log
       this.logger.log('Expired subscriptions marking completed');
     } catch (error) {
-      this.logger.error('Failed to mark expired subscriptions', {
-        error: error.message,
-        stack: error.stack,
-      });
+      this.logger.error(
+        'Failed to mark expired subscriptions ' +
+          JSON.stringify({
+            error: error.message,
+            stack: error.stack,
+          }),
+      );
     }
   }
 
@@ -76,10 +82,13 @@ export class SubscriptionBillingService {
       // For now, just log
       this.logger.log('Overdue invoices processing completed');
     } catch (error) {
-      this.logger.error('Failed to process overdue invoices', {
-        error: error.message,
-        stack: error.stack,
-      });
+      this.logger.error(
+        'Failed to process overdue invoices ' +
+          JSON.stringify({
+            error: error.message,
+            stack: error.stack,
+          }),
+      );
     }
   }
 }

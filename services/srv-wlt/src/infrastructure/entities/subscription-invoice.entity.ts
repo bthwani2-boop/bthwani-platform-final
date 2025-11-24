@@ -19,7 +19,11 @@ export enum InvoicePaymentMethod {
 @Entity({ tableName: 'wlt.subscription_invoices' })
 @Index({ properties: ['subscription_id', 'status'] })
 @Index({ properties: ['partner_id', 'status'] })
-@Index({ properties: ['invoice_number'] }, { unique: true })
+@Index({
+  name: 'subscription_invoice_invoice_number_unique',
+  properties: ['invoice_number'],
+  unique: true,
+})
 @Index({ properties: ['period_start', 'period_end'] })
 @Index({ properties: ['due_date'] })
 @Index({ properties: ['created_at'] })
@@ -54,7 +58,7 @@ export class SubscriptionInvoiceEntity {
   @Enum(() => InvoiceStatus)
   status: InvoiceStatus = InvoiceStatus.DRAFT;
 
-  @Enum(() => InvoicePaymentMethod, { nullable: true })
+  @Enum({ items: () => InvoicePaymentMethod, nullable: true })
   payment_method?: InvoicePaymentMethod;
 
   @Property({ type: 'date', nullable: true })

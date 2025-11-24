@@ -1,10 +1,10 @@
 import { Injectable, ForbiddenException } from '@nestjs/common';
-import { LoggerService } from '../../../core/services/logger.service';
+import { LoggerService } from '@core/services/logger.service';
 import { UpdateAvailabilityDto } from '../dto/availability/availability.dto';
-import { DshCaptainsService } from '../../dsh/services/dsh-captains.service';
+import { DshCaptainsService } from '@services/srv-dsh/src/application/services/dsh-captains.service';
 import { CaptainCommandService } from '../../../../services/srv-amn/src/application/services/captain-command.service';
 import { CaptainIdentityAdapter } from '../adapters/captain-identity.adapter';
-import { IdempotencyService } from '../../wlt/services/idempotency.service';
+import { IdempotencyService } from '@services/srv-wlt/src/application/services/idempotency.service';
 
 @Injectable()
 export class CaptainAvailabilityService {

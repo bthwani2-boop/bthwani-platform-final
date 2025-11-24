@@ -15,12 +15,12 @@ import { SndRequestQueryService } from '../services/request-query.service';
 import { SndChatService } from '../services/chat.service';
 import { ListSupportCasesDto } from '../dto/support/list-cases.dto';
 import { ApplySupportActionDto } from '../dto/support/apply-action.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { RbacGuard } from '../../../core/guards/rbac.guard';
-import { StepUpGuard } from '../../../core/guards/step-up.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { RbacGuard } from '@core/guards/rbac.guard';
+import { StepUpGuard } from '@core/guards/step-up.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
 
 @ApiTags('DASH-SUPPORT')
 @Controller('api/snd/support')

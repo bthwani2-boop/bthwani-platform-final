@@ -9,17 +9,17 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
-import { TransferService } from '../services/transfer.service';
-import { HoldService } from '../services/hold.service';
-import { ProvidersService } from '../services/providers.service';
+import { TransferService } from '../../application/services/transfer.service';
+import { HoldService } from '../../application/services/hold.service';
+import { ProvidersService } from '../../application/services/providers.service';
 import { InternalTransferDto } from '../dto/internal-transfer.dto';
 import { CreateHoldDto } from '../dto/create-hold.dto';
 import { ReleaseHoldDto } from '../dto/release-hold.dto';
 import { ProviderChargeDto } from '../dto/provider-charge.dto';
 import { ProviderWebhookDto } from '../dto/webhook.dto';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
 
 @ApiTags('Transfers', 'Holds', 'Payments')
 @Controller()

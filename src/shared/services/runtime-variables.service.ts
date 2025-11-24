@@ -49,16 +49,16 @@ export class RuntimeVariablesService {
     let value: string | number | boolean | null = null;
 
     if (options?.region) {
-      value = this.configService.get<string>(`${key}_REGION_${options.region}`);
+      value = this.configService.get<string>(`${key}_REGION_${options.region}`) ?? null;
     }
     if (!value && options?.city) {
-      value = this.configService.get<string>(`${key}_CITY_${options.city}`);
+      value = this.configService.get<string>(`${key}_CITY_${options.city}`) ?? null;
     }
     if (!value && options?.userSegment) {
-      value = this.configService.get<string>(`${key}_SEGMENT_${options.userSegment}`);
+      value = this.configService.get<string>(`${key}_SEGMENT_${options.userSegment}`) ?? null;
     }
     if (!value) {
-      value = this.configService.get<string>(key);
+      value = this.configService.get<string>(key) ?? null;
     }
 
     // Use default if provided

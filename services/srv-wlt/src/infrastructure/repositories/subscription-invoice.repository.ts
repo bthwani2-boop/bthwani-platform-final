@@ -29,9 +29,10 @@ export class SubscriptionInvoiceRepository extends EntityRepository<Subscription
       items.pop();
     }
 
+    const lastItem = items.length > 0 ? items[items.length - 1] : undefined;
     return {
       items,
-      next_cursor: hasMore ? items[items.length - 1].id : undefined,
+      next_cursor: hasMore && lastItem ? lastItem.id : undefined,
     };
   }
 

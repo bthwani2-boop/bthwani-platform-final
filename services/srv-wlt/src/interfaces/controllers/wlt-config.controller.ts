@@ -11,12 +11,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
-import { ConfigService } from '../services/config.service';
-import { ConfigScope } from '../entities/runtime-config.entity';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { StepUpGuard } from '../../../core/guards/step-up.guard';
+import { ConfigService } from '../../application/services/config.service';
+import { ConfigScope } from '../../domain/entities/runtime-config.entity';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { StepUpGuard } from '@core/guards/step-up.guard';
 
 @ApiTags('Config')
 @Controller('wallet/admin/config')

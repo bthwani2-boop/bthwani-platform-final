@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { SndRequestRepository } from '../../infrastructure/repositories/request.repository';
 import { SndRequestEntity, SndRequestStatus } from '../../infrastructure/entities/request.entity';
-import { SndNotificationAdapter } from '../../infrastructure/adapters/notification.adapter';
+import { SndNotificationAdapter } from '../adapters/notification.adapter';
 import { SndAuditLogger } from './audit-logger.service';
 import { LoggerService } from '@core/services/logger.service';
 

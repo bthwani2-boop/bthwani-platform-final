@@ -5,7 +5,7 @@ import { Entity, PrimaryKey, Property, Index } from '@mikro-orm/core';
  * Stores configuration values that can be updated without code deployment
  */
 @Entity({ tableName: 'runtime_config' })
-@Index({ properties: ['key'], unique: true })
+@Index({ properties: ['key'] })
 export class RuntimeConfigEntity {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string;

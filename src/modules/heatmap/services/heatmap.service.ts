@@ -51,7 +51,16 @@ export class HeatmapService {
     let bounds: { north: number; south: number; east: number; west: number } | undefined;
     if (query.bounds) {
       const [north, south, east, west] = query.bounds.split(',').map(Number);
-      bounds = { north, south, east, west };
+      if (
+        north !== undefined &&
+        south !== undefined &&
+        east !== undefined &&
+        west !== undefined
+      ) {
+        bounds = { north, south, east, west };
+      } else {
+        bounds = undefined;
+      }
     }
 
     // Calculate time range from time bucket

@@ -11,22 +11,21 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiHeader, ApiBearerAuth } from '@nestjs/swagger';
-import { BalanceService } from '../services/balance.service';
-import { SettlementService } from '../services/settlement.service';
-import { ExportService } from '../services/export.service';
-import { AccountService } from '../services/account.service';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { IdempotencyGuard } from '../../../core/guards/idempotency.guard';
-import { Roles } from '../../../core/guards/rbac.guard';
-import { AccountType } from '../entities/account.entity';
+import { BalanceService } from '../../application/services/balance.service';
+import { SettlementService } from '../../application/services/settlement.service';
+import { ExportService } from '../../application/services/export.service';
+import { AccountService } from '../../application/services/account.service';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { IdempotencyGuard } from '@core/guards/idempotency.guard';
+import { Roles } from '@core/guards/rbac.guard';
+import { AccountType } from '../../domain/entities/account.entity';
 
 @ApiTags('PartnerFinance')
 @Controller('wallet/partner')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
-@Roles('partner')
 export class WltPartnersController {
   constructor(
     private readonly balanceService: BalanceService,

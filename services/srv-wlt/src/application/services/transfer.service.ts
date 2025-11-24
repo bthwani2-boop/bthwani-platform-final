@@ -1,9 +1,10 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { AccountRepository } from '../repositories/account.repository';
+import { JournalEntryRepository } from '../repositories/journal-entry.repository';
 import { AccountService } from './account.service';
 import { LedgerEngine } from './ledger-engine.service';
-import { AccountEntity, AccountType } from '../entities/account.entity';
-import { EntryType, EntryCategory } from '../entities/journal-entry.entity';
+import { AccountEntity, AccountType } from '../../domain/entities/account.entity';
+import { EntryType, EntryCategory } from '../../domain/entities/journal-entry.entity';
 import { LoggerService } from '@core/services/logger.service';
 import { AuditLoggerService } from './audit-logger.service';
 

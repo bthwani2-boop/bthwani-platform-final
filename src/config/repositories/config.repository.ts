@@ -59,6 +59,7 @@ export class ConfigRepository {
       return existing;
     }
 
+    const now = new Date();
     const newConfig = this.repository.create({
       key,
       value: serializedValue,
@@ -66,6 +67,9 @@ export class ConfigRepository {
       description: options?.description || null,
       isPlaceholder: options?.isPlaceholder ?? false,
       isSensitive: options?.isSensitive ?? false,
+      isActive: true,
+      createdAt: now,
+      updatedAt: now,
       updatedBy: options?.updatedBy || null,
     });
 

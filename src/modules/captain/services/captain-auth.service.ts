@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/
 import { LoggerService } from '../../../core/services/logger.service';
 import { LoginDto, VerifyOtpDto } from '../dto/auth/login.dto';
 import { CaptainIdentityAdapter } from '../adapters/captain-identity.adapter';
-import { IdempotencyService } from '../../wlt/services/idempotency.service';
+import { IdempotencyService } from '@services/srv-wlt/src/application/services/idempotency.service';
 
 @Injectable()
 export class CaptainAuthService {
@@ -18,10 +18,13 @@ export class CaptainAuthService {
     try {
       return await this.identityAdapter.requestOtp(phone);
     } catch (error) {
-      this.logger.error('OTP request failed', {
-        phone,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'OTP request failed ' +
+          JSON.stringify({
+            phone,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -113,10 +116,13 @@ export class CaptainAuthService {
       if (error instanceof UnauthorizedException) {
         throw error;
       }
-      this.logger.error('OTP verification failed', {
-        phone: verifyDto.phone,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'OTP verification failed ' +
+          JSON.stringify({
+            phone: verifyDto.phone,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -159,9 +165,12 @@ export class CaptainAuthService {
 
       return result;
     } catch (error) {
-      this.logger.error('Token refresh failed', {
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Token refresh failed ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }
@@ -197,10 +206,13 @@ export class CaptainAuthService {
 
       return response;
     } catch (error) {
-      this.logger.error('Logout failed', {
-        captainId,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+      this.logger.error(
+        'Logout failed ' +
+          JSON.stringify({
+            captainId,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          }),
+      );
       throw error;
     }
   }

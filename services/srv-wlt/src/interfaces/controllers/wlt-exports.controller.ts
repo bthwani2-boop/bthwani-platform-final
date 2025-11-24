@@ -1,11 +1,11 @@
 import { Controller, Post, Body, Headers, HttpCode, HttpStatus, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
-import { ExportService } from '../services/export.service';
-import { AccountType } from '../entities/account.entity';
-import { CurrentUser } from '../../../core/decorators/current-user.decorator';
-import { JwtPayload } from '../../../core/strategies/jwt.strategy';
-import { JwtAuthGuard } from '../../../core/guards/jwt-auth.guard';
-import { StepUpGuard } from '../../../core/guards/step-up.guard';
+import { ExportService } from '../../application/services/export.service';
+import { AccountType } from '../../domain/entities/account.entity';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { JwtPayload } from '@core/strategies/jwt.strategy';
+import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
+import { StepUpGuard } from '@core/guards/step-up.guard';
 
 @ApiTags('Exports')
 @Controller('wallet/exports')

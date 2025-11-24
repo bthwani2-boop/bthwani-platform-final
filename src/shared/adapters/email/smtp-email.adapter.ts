@@ -45,10 +45,13 @@ export class SmtpEmailAdapter extends BaseEmailAdapter {
         status: 'sent',
       };
     } catch (error) {
-      this.logger.error('Failed to send email via SMTP', {
-        error: error instanceof Error ? error.message : String(error),
-        to: message.to,
-      });
+      this.logger.error(
+        'Failed to send email via SMTP ' +
+          JSON.stringify({
+            error: error instanceof Error ? error.message : String(error),
+            to: message.to,
+          }),
+      );
       throw error;
     }
   }
