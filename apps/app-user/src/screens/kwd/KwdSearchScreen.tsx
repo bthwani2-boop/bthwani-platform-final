@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   searchSection: {
     flexDirection: 'row',
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
     gap: 12,
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[3],
+    padding: spacing[3],
     ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
@@ -150,12 +150,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   listContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   jobCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

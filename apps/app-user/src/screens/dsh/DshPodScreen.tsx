@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     justifyContent: 'center',
   },
   header: {
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.primary.main,
     borderRadius: 12,
-    padding: padding: spacing[5],
+    padding: spacing[5],
     ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     backgroundColor: '#fff',
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   },
   verifyButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginBottom: spacing[8],
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   },
   infoSection: {
     backgroundColor: colors.primary.surface,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
   },
   infoTitle: {

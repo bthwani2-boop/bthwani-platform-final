@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     justifyContent: 'center',
   },
   header: {
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.semantic.success,
     borderRadius: 12,
-    padding: padding: spacing[5],
+    padding: spacing[5],
     ...typography.textVariants.displayLg,
     fontWeight: 'bold',
     backgroundColor: '#fff',
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     backgroundColor: colors.semantic.success,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginBottom: spacing[8],
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   infoSection: {
     backgroundColor: colors.semantic.successSurface,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
   },
   infoTitle: {

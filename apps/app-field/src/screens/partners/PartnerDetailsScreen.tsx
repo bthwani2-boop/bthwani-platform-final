@@ -100,8 +100,8 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[2],
+    padding: spacing[4],
+    padding: spacing[2],
     borderRadius: 8,
   },
   label: {
@@ -115,12 +115,12 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     gap: 8,
   },
   actionButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

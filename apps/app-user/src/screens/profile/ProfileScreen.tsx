@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   profileHeader: {
     backgroundColor: '#fff',
-    padding: padding: spacing[6],
+    padding: spacing[6],
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.background,
   },
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
     color: colors.neutral.muted,
   },
   logoutButton: {
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     backgroundColor: colors.semantic.error,
     borderRadius: 8,
     alignItems: 'center',

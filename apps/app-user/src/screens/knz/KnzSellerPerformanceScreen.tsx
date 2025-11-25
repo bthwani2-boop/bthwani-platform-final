@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   section: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   sectionTitle: {
     ...typography.textVariants.subheadingLg,
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 12,
     marginBottom: 12,
     flexDirection: 'row',

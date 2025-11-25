@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -255,9 +255,9 @@ const styles = StyleSheet.create({
   },
   processingSection: {
     backgroundColor: colors.primary.surface,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
   },
   processingText: {
@@ -268,9 +268,9 @@ const styles = StyleSheet.create({
   },
   successSection: {
     backgroundColor: colors.semantic.successSurface,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
   },
   successText: {
@@ -281,9 +281,9 @@ const styles = StyleSheet.create({
   },
   errorSection: {
     backgroundColor: colors.semantic.errorSurface,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
   },
   errorText: {

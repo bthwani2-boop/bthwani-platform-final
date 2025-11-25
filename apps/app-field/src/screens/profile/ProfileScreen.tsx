@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.background,
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   title: {
     ...typography.textVariants.headingMd,
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   menuItem: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: spacing[2],
     borderRadius: 8,
   },
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     backgroundColor: colors.semantic.error,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     marginTop: 24,
     alignItems: 'center',

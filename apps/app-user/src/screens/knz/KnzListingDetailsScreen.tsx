@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   content: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   header: {
     flexDirection: 'row',
@@ -288,14 +288,14 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   favoriteButton: {
-    padding: padding: spacing[2],
+    padding: spacing[2],
   },
   favoriteIcon: {
     ...typography.textVariants.headingMd,
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 12,
     marginBottom: 12,
   },
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   button: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   },
   cartItem: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
     marginHorizontal: 16,
     marginTop: 16,
@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
   },
   summary: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderTopWidth: 1,
     borderTopColor: colors.neutral.surface,
   },
@@ -337,7 +337,7 @@ const styles = StyleSheet.create({
   },
   checkoutButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 16,
@@ -352,8 +352,8 @@ const styles = StyleSheet.create({
   },
   browseButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

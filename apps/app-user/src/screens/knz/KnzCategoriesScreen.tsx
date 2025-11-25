@@ -99,13 +99,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   categoryCard: {
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     margin: 6,
     alignItems: 'center',
     shadowColor: '#000',

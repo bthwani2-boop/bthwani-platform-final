@@ -125,10 +125,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   messagesList: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   messageContainer: {
-    padding: padding: spacing[3],
+    padding: spacing[3],
     borderRadius: 12,
     marginBottom: spacing[2],
     maxWidth: '80%',
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     flexDirection: 'row',
-    padding: padding: spacing[3],
+    padding: spacing[3],
     backgroundColor: '#fff',
     borderTopWidth: 1,
     borderTopColor: colors.neutral.surface,

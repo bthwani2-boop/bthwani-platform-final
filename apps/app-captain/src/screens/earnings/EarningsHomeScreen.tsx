@@ -80,8 +80,8 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
   },
   sectionTitle: {

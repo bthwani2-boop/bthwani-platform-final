@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   timelineContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   timelineItem: {
     flexDirection: 'row',
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
   timelineContent: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

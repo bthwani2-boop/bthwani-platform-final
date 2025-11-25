@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
   bloodTypeButton: {
     width: '22%',
-    padding: padding: spacing[3],
+    padding: spacing[3],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[3],
+    padding: spacing[3],
     ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   urgencyButton: {
     flex: 1,
     minWidth: '45%',
-    padding: padding: spacing[3],
+    padding: spacing[3],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -295,12 +295,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     paddingBottom: 32,
   },
   submitButton: {
     backgroundColor: colors.semantic.error,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

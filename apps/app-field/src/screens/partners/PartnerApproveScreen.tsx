@@ -91,13 +91,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.background,
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   input: {
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     ...typography.textVariants.bodyLg,
     marginBottom: spacing[4],
     backgroundColor: '#fff',
@@ -105,14 +105,14 @@ const styles = StyleSheet.create({
   },
   approveButton: {
     backgroundColor: colors.semantic.success,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginBottom: spacing[2],
   },
   rejectButton: {
     backgroundColor: colors.semantic.error,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

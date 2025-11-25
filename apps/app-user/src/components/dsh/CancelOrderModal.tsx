@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     maxHeight: '80%',
   },
   title: {
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing[4],
   },
   reasonCard: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: spacing[2],
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[3],
+    padding: spacing[3],
     ...typography.textVariants.bodyMd,
     minHeight: 80,
     textAlign: 'right',
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

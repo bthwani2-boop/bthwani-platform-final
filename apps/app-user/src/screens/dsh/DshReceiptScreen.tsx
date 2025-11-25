@@ -187,8 +187,8 @@ const styles = StyleSheet.create({
   },
   receipt: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[6],
+    padding: spacing[4],
+    padding: spacing[6],
     borderRadius: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -326,12 +326,12 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     paddingBottom: 32,
   },
   shareButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

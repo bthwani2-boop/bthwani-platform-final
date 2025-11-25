@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
   },
   addButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -98,8 +98,8 @@ const styles = StyleSheet.create({
   },
   partnerCard: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[2],
+    padding: spacing[4],
+    padding: spacing[2],
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.neutral.border,

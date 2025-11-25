@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[2],
+    padding: spacing[4],
+    padding: spacing[2],
     borderRadius: 8,
   },
   label: {
@@ -111,20 +111,20 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: 'row',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     gap: 8,
   },
   acceptButton: {
     flex: 1,
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
   sosButton: {
     flex: 1,
     backgroundColor: colors.semantic.error,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

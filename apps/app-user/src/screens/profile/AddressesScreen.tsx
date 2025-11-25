@@ -138,12 +138,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   addressCard: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -211,8 +211,8 @@ const styles = StyleSheet.create({
   },
   addButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

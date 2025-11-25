@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   searchSection: {
     flexDirection: 'row',
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
     gap: 12,
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[3],
+    padding: spacing[3],
     ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
     textAlign: 'right',
@@ -160,13 +160,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   listContainer: {
-    padding: padding: spacing[2],
+    padding: spacing[2],
   },
   listingCard: {
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: padding: spacing[1],
+    padding: spacing[1],
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
   listingInfo: {
-    padding: padding: spacing[3],
+    padding: spacing[3],
   },
   listingTitle: {
     ...typography.textVariants.bodyMd,
