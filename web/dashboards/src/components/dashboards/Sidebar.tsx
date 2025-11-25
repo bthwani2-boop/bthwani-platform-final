@@ -33,191 +33,6 @@ interface DashboardHub {
   }>;
 }
 
-interface DashboardHubCardProps {
-  hub: DashboardHub;
-  isPinned: boolean;
-  isRecent: boolean;
-  hasAccess: boolean;
-  accessWarning?: string;
-  onPinToggle: (hubId: string) => void;
-  onClick: (hubId: string) => void;
-  locale: string;
-}
-
-const DashboardHubCard: React.FC<DashboardHubCardProps> = ({
-  hub,
-  isPinned,
-  isRecent,
-  hasAccess,
-  accessWarning,
-  onPinToggle,
-  onClick,
-  locale,
-}) => {
-  const { t } = useTranslation();
-  const isRTL = locale === 'ar';
-  const name = isRTL ? hub.name_ar : hub.name_en;
-  const description = isRTL ? hub.description_ar : hub.description_en;
-
-  const handleClick = () => {
-    if (hasAccess) {
-      onClick(hub.hub_id);
-    }
-  };
-
-  const handlePinClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onPinToggle(hub.hub_id);
-  };
-
-  return (
-    <div
-      className={`
-        relative group
-        bg-white rounded-lg shadow-md
-        border-2 transition-all duration-200
-        hover:shadow-xl hover:border-primary/50
-        ${hasAccess ? 'cursor-pointer hover:-translate-y-1' : 'cursor-not-allowed opacity-60'}
-        ${isPinned ? 'border-primary' : 'border-gray-200'}
-      `}
-      onClick={handleClick}
-      role="button"
-      tabIndex={hasAccess ? 0 : -1}
-      aria-label={name}
-      aria-disabled={!hasAccess}
-    >
-      {/* Pin Button */}
-      <button
-        onClick={handlePinClick}
-        className={`
-          absolute top-2 right-2 z-10
-          p-1.5 rounded-full
-          transition-colors duration-200
-          ${isPinned ? 'text-primary bg-primary/10' : 'text-gray-400 hover:text-primary hover:bg-gray-100'}
-        `}
-        aria-label={isPinned ? t('sidebar.unpin', 'إلغاء التثبيت') : t('sidebar.pin', 'تثبيت')}
-        title={isPinned ? t('sidebar.unpin', 'إلغاء التثبيت') : t('sidebar.pin', 'تثبيت')}
-      >
-        <svg
-          className="w-4 h-4"
-          fill={isPinned ? 'currentColor' : 'none'}
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
-          />
-        </svg>
-      </button>
-
-      {/* Badges */}
-      <div className="absolute top-2 left-2 flex gap-1 z-10">
-        {isPinned && (
-          <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-            {t('sidebar.pinned', 'مثبت')}
-          </span>
-        )}
-        {isRecent && !isPinned && (
-          <span className="px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-700 rounded-full">
-            {t('sidebar.recent', 'حديث')}
-          </span>
-        )}
-      </div>
-
-      {/* Access Warning */}
-      {!hasAccess && accessWarning && (
-        <div className="absolute inset-0 bg-yellow-50/90 border-2 border-yellow-300 rounded-lg flex items-center justify-center p-4">
-          <div className="text-center">
-            <svg
-              className="w-8 h-8 text-yellow-600 mx-auto mb-2"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-              />
-            </svg>
-            <p className="text-sm font-medium text-yellow-800">{accessWarning}</p>
-          </div>
-        </div>
-      )}
-
-      {/* Card Content */}
-      <div className="p-6 pt-12">
-        {/* Icon */}
-        <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full">
-          <span className="text-3xl">{getIconEmoji(hub.icon)}</span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-lg font-bold text-gray-900 mb-2 text-center">{name}</h3>
-
-        {/* Description */}
-        {description && (
-          <p className="text-sm text-gray-600 text-center mb-4 line-clamp-2">{description}</p>
-        )}
-
-        {/* Services Badge */}
-        {hub.services && hub.services.length > 0 && (
-          <div className="flex flex-wrap gap-1 justify-center mb-4">
-            {hub.services.slice(0, 3).map((service) => (
-              <span
-                key={service}
-                className="px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded"
-              >
-                {service}
-              </span>
-            ))}
-            {hub.services.length > 3 && (
-              <span className="px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-700 rounded">
-                +{hub.services.length - 3}
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* Access Indicator */}
-        <div className="flex items-center justify-center gap-2 mt-4">
-          {hasAccess ? (
-            <>
-              <svg className="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span className="text-xs text-green-600 font-medium">
-                {t('sidebar.hasAccess', 'لديك وصول')}
-              </span>
-            </>
-          ) : (
-            <>
-              <svg className="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span className="text-xs text-red-600 font-medium">
-                {t('sidebar.noAccess', 'لا يوجد وصول')}
-              </span>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 function getIconEmoji(icon: string): string {
   const iconMap: Record<string, string> = {
     shield: '🛡️',
@@ -290,7 +105,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const filteredDashboards = useMemo(() => {
     const dashboards = (iaMap.structure.dashboards || []) as DashboardHub[];
 
+    // Hide merged dashboards (they are now part of Platform Management Dashboard)
+    const mergedDashboards = [
+      'HUB_DASH_ADMIN',
+      'HUB_DASH_SECURITY',
+      'HUB_DASH_OBSERVABILITY',
+      'HUB_DASH_DEVELOPER',
+      'HUB_DASH_SSOT',
+    ];
+
     let filtered = dashboards.filter((hub) => {
+      // Hide merged dashboards
+      if (mergedDashboards.includes(hub.hub_id)) {
+        return false;
+      }
+
       // Search filter
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
@@ -336,15 +165,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
     return filtered;
   }, [searchQuery, filterByAccess, pinnedDashboards, recentDashboards, userRoles, locale, isRTL]);
-
-  // Group dashboards
-  const pinnedHubs = filteredDashboards.filter((hub) => pinnedDashboards.includes(hub.hub_id));
-  const recentHubs = filteredDashboards.filter(
-    (hub) => recentDashboards.includes(hub.hub_id) && !pinnedDashboards.includes(hub.hub_id),
-  );
-  const otherHubs = filteredDashboards.filter(
-    (hub) => !pinnedDashboards.includes(hub.hub_id) && !recentDashboards.includes(hub.hub_id),
-  );
 
   const handlePinToggle = (hubId: string) => {
     setPinnedDashboards((prev) => {
@@ -417,102 +237,52 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-y-auto p-4">
-        {/* Pinned Section */}
-        {pinnedHubs.length > 0 && (
-          <div className="mb-8">
-            <h3 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-              </svg>
-              {t('sidebar.pinnedDashboards', 'لوحات مثبتة')}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {pinnedHubs.map((hub) => {
+      {/* Content - List View (Simplified) */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="space-y-1 p-2">
+          {filteredDashboards.map((hub) => {
                 const { hasAccess, warning } = checkAccess(hub);
-                return (
-                  <DashboardHubCard
-                    key={hub.hub_id}
-                    hub={hub}
-                    isPinned={true}
-                    isRecent={false}
-                    hasAccess={hasAccess}
-                    accessWarning={warning}
-                    onPinToggle={handlePinToggle}
-                    onClick={handleDashboardClick}
-                    locale={locale}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        )}
+            const isPinned = pinnedDashboards.includes(hub.hub_id);
+            const isRecent = recentDashboards.includes(hub.hub_id) && !isPinned;
+            const name = isRTL ? hub.name_ar : hub.name_en;
+            const isActive = currentHubId === hub.hub_id;
 
-        {/* Recent Section */}
-        {recentHubs.length > 0 && (
-          <div className="mb-8">
-            <h3 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              {t('sidebar.recentDashboards', 'لوحات حديثة')}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {recentHubs.map((hub) => {
-                const { hasAccess, warning } = checkAccess(hub);
                 return (
-                  <DashboardHubCard
+              <button
                     key={hub.hub_id}
-                    hub={hub}
-                    isPinned={false}
-                    isRecent={true}
-                    hasAccess={hasAccess}
-                    accessWarning={warning}
-                    onPinToggle={handlePinToggle}
-                    onClick={handleDashboardClick}
-                    locale={locale}
-                  />
+                onClick={() => hasAccess && handleDashboardClick(hub.hub_id)}
+                disabled={!hasAccess}
+                className={`
+                  w-full text-right px-4 py-3 rounded-lg
+                  transition-colors duration-200
+                  flex items-center justify-between gap-3
+                  ${isActive ? 'bg-primary text-white' : 'hover:bg-gray-100'}
+                  ${!hasAccess ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
+                `}
+                {...(!hasAccess && { 'aria-disabled': true })}
+              >
+                <div className="flex items-center gap-3 flex-1 min-w-0">
+                  <span className="text-xl flex-shrink-0">{getIconEmoji(hub.icon)}</span>
+                  <span className="font-medium truncate">{name}</span>
+            </div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  {isPinned && (
+                    <span className="text-xs">📌</span>
+                  )}
+                  {hasAccess ? (
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  ) : (
+                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                  )}
+            </div>
+              </button>
                 );
               })}
             </div>
-          </div>
-        )}
-
-        {/* All Dashboards Section */}
-        {otherHubs.length > 0 && (
-          <div>
-            <h3 className="text-sm font-semibold text-gray-700 mb-4">
-              {t('sidebar.allDashboards', 'جميع اللوحات')}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {otherHubs.map((hub) => {
-                const { hasAccess, warning } = checkAccess(hub);
-                return (
-                  <DashboardHubCard
-                    key={hub.hub_id}
-                    hub={hub}
-                    isPinned={false}
-                    isRecent={false}
-                    hasAccess={hasAccess}
-                    accessWarning={warning}
-                    onPinToggle={handlePinToggle}
-                    onClick={handleDashboardClick}
-                    locale={locale}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {/* Empty State */}
         {filteredDashboards.length === 0 && (
-          <div className="text-center py-12">
+          <div className="text-center py-12 px-4">
             <svg
               className="w-16 h-16 text-gray-400 mx-auto mb-4"
               fill="none"

@@ -81,10 +81,10 @@ export const Shell: React.FC<ShellProps> = ({
             lg:translate-x-0
             ${sidebarCollapsed ? 'lg:w-20' : 'lg:w-80'}
             fixed lg:static
-            inset-y-0 left-0 lg:left-auto
+            inset-y-0 ${isRTL ? 'right-0 lg:right-auto' : 'left-0 lg:left-auto'}
             z-30
             transition-transform duration-300 ease-in-out
-            bg-white border-r border-gray-200
+            bg-white ${isRTL ? 'border-l' : 'border-r'} border-gray-200
             shadow-lg lg:shadow-none
           `}
         >

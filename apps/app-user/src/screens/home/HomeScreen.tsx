@@ -15,6 +15,7 @@ import { useDshStore } from '../../store/dshStore';
 import { useQuickReorderStore } from '../../store/quickReorderStore';
 import { useSmartDefaultsStore } from '../../store/smartDefaultsStore';
 import { ServiceCode } from '../../types';
+import { colors } from '../../../shared/src/ui/theme';
 
 // Components
 import { QuickReorderCard } from '../../components/home/QuickReorderCard';
@@ -98,10 +99,10 @@ export const HomeScreen: React.FC = () => {
 
   // خدمات 80% (الأساسية)
   const primaryServices = useMemo(() => [
-    { code: 'DSH' as ServiceCode, icon: '🍕', label: 'مطاعم', color: '#FF6B35' },
-    { code: 'DSH' as ServiceCode, icon: '🛒', label: 'سوبرماركت', color: '#10B981', variant: 'grocery' },
-    { code: 'KNZ' as ServiceCode, icon: '🏪', label: 'السوق', color: '#3B82F6' },
-    { code: 'WLT' as ServiceCode, icon: '💳', label: 'المحفظة', color: '#8B5CF6' },
+    { code: 'DSH' as ServiceCode, icon: '🍕', label: 'مطاعم', color: colors.secondary.main },
+    { code: 'DSH' as ServiceCode, icon: '🛒', label: 'سوبرماركت', color: colors.semantic.success, variant: 'grocery' },
+    { code: 'KNZ' as ServiceCode, icon: '🏪', label: 'السوق', color: colors.semantic.info },
+    { code: 'WLT' as ServiceCode, icon: '💳', label: 'المحفظة', color: colors.accent.purple },
   ], []);
 
   // خدمات 15% (الإضافية)

@@ -42265,90 +42265,13 @@ components:
         offers:
           type: array
           items:
-            $ref: "#/components/schemas/OfferResponse"
+            $ref: "#/components/schemas/CouponResponse"
         next_cursor:
           type: string
           nullable: true
         prev_cursor:
           type: string
           nullable: true
-    OfferResponse:
-      type: object
-      additionalProperties: false
-      required:
-        - id
-        - code
-        - type
-        - status
-        - discount
-      properties:
-        id:
-          type: string
-          description: Offer ID
-        code:
-          type: string
-          description: Coupon code
-        name:
-          type: string
-          description: Offer name
-        description:
-          type: string
-          nullable: true
-          description: Offer description
-        type:
-          type: string
-          enum: [percentage, fixed, free_shipping]
-          description: Discount type
-        discount:
-          type: number
-          format: float
-          description: Discount value
-        min_purchase:
-          type: object
-          nullable: true
-          properties:
-            amount:
-              type: string
-            currency:
-              type: string
-          description: Minimum purchase amount
-        max_discount:
-          type: object
-          nullable: true
-          properties:
-            amount:
-              type: string
-            currency:
-              type: string
-          description: Maximum discount amount
-        status:
-          type: string
-          enum: [active, scheduled, expired, draft]
-          description: Offer status
-        service:
-          type: string
-          enum: [DSH, KNZ, GLOBAL]
-          description: Associated service
-        valid_from:
-          type: string
-          format: date-time
-          description: Validity start date
-        valid_to:
-          type: string
-          format: date-time
-          description: Validity end date
-        usage_limit:
-          type: integer
-          nullable: true
-          description: Maximum usage limit
-        usage_count:
-          type: integer
-          default: 0
-          description: Current usage count
-        created_at:
-          type: string
-          format: date-time
-          description: Creation timestamp
     OfferCreateRequest:
       type: object
       additionalProperties: false
@@ -42722,6 +42645,83 @@ components:
           format: float
           nullable: true
           description: Performance score (0-100)
+    CouponResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - code
+        - type
+        - status
+        - discount
+      properties:
+        id:
+          type: string
+          description: Offer ID
+        code:
+          type: string
+          description: Coupon code
+        name:
+          type: string
+          description: Offer name
+        description:
+          type: string
+          nullable: true
+          description: Offer description
+        type:
+          type: string
+          enum: [percentage, fixed, free_shipping]
+          description: Discount type
+        discount:
+          type: number
+          format: float
+          description: Discount value
+        min_purchase:
+          type: object
+          nullable: true
+          properties:
+            amount:
+              type: string
+            currency:
+              type: string
+          description: Minimum purchase amount
+        max_discount:
+          type: object
+          nullable: true
+          properties:
+            amount:
+              type: string
+            currency:
+              type: string
+          description: Maximum discount amount
+        status:
+          type: string
+          enum: [active, scheduled, expired, draft]
+          description: Offer status
+        service:
+          type: string
+          enum: [DSH, KNZ, GLOBAL]
+          description: Associated service
+        valid_from:
+          type: string
+          format: date-time
+          description: Validity start date
+        valid_to:
+          type: string
+          format: date-time
+          description: Validity end date
+        usage_limit:
+          type: integer
+          nullable: true
+          description: Maximum usage limit
+        usage_count:
+          type: integer
+          default: 0
+          description: Current usage count
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
   responses:
     BadRequest:
       description: Invalid request
