@@ -11,6 +11,25 @@ import { useRouter } from 'next/navigation';
 import { checkDashboardAccess } from '../utils/rbac';
 import iaMapData from '@/IA_MAP.json';
 
+// Import Dashboard Components
+import { AdminDashboard } from '../hubs/admin/AdminDashboard';
+import { OpsDashboard } from '../hubs/ops/OpsDashboard';
+import { FinanceDashboard } from '../hubs/finance/FinanceDashboard';
+import { SupportDashboard } from '../hubs/support/SupportDashboard';
+import { MarketingDashboard } from '../hubs/marketing/MarketingDashboard';
+import { HRDashboard } from '../hubs/hr/HRDashboard';
+import { ObservabilityDashboard } from '../hubs/observability/ObservabilityDashboard';
+import { SecurityDashboard } from '../hubs/security/SecurityDashboard';
+import { DataDashboard } from '../hubs/data/DataDashboard';
+import { DeveloperDashboard } from '../hubs/developer/DeveloperDashboard';
+import { FleetDashboard } from '../hubs/fleet/FleetDashboard';
+import { PartnerDashboard } from '../hubs/partner/PartnerDashboard';
+import { SSOTDashboard } from '../hubs/ssot/SSOTDashboard';
+import { ServicesDashboard } from '../hubs/services/ServicesDashboard';
+import { PlatformDashboard } from '../hubs/platform/PlatformDashboard';
+import { RepositoryDashboard } from '../hubs/repository/RepositoryDashboard';
+import { ProductsDashboard } from '../hubs/products/ProductsDashboard';
+
 const iaMap = iaMapData as {
   structure: {
     dashboards: Array<{
@@ -195,85 +214,38 @@ export default function DashboardPage({
 
         {/* Content */}
         <div className="bg-white rounded-lg shadow p-6">
-          {activeTab ? (
-            <TabContent tabId={activeTab} dashboard={dashboard} locale={locale} isRTL={isRTL} />
-          ) : (
-            <div className="text-center py-12 text-gray-500">
-              {isRTL ? 'اختر تبويباً لعرض المحتوى' : 'Select a tab to view content'}
-            </div>
-          )}
+          {renderDashboardContent(hubId, locale, activeTab || '')}
         </div>
       </div>
     </div>
   );
 }
 
-function TabContent({
-  tabId,
-  dashboard,
-  locale,
-  isRTL,
-}: {
-  tabId: string;
-  dashboard: any;
-  locale: string;
-  isRTL: boolean;
-}) {
-  const tab = dashboard.tabs?.find((t: any) => t.tab_id === tabId);
+  // Render the appropriate dashboard component based on hubId
+  function renderDashboardContent(hubId: string, locale: string, activeTab: string) {
+    const dashboardComponents: Record<string, React.ReactNode> = {
+      'HUB_DASH_ADMIN': <AdminDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_OPS': <OpsDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_FINANCE': <FinanceDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_SUPPORT': <SupportDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_MARKETING': <MarketingDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_HR': <HRDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_OBSERVABILITY': <ObservabilityDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_SECURITY': <SecurityDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_DATA': <DataDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_DEVELOPER': <DeveloperDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_FLEET': <FleetDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_PARTNER': <PartnerDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_SSOT': <SSOTDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_SERVICES': <ServicesDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_PLATFORM': <PlatformDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_REPOSITORY': <RepositoryDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_PRODUCTS': <ProductsDashboard locale={locale} activeTab={activeTab} />,
+    };
 
-  if (!tab) {
-    return (
+    return dashboardComponents[hubId] || (
       <div className="text-center py-12 text-gray-500">
-        {isRTL ? 'التبويب غير موجود' : 'Tab not found'}
-      </div>
-    );
-  }
-
-  const tabName = isRTL ? tab.name_ar : tab.name_en;
-
-  return (
-    <div>
-      <h2 className="text-2xl font-bold mb-4">{tabName}</h2>
-
-      {/* Placeholder Content */}
-      <div className="space-y-4">
-        <div className="bg-gray-50 rounded-lg p-6">
-          <h3 className="font-semibold mb-2">{isRTL ? 'محتوى التبويب' : 'Tab Content'}</h3>
-          <p className="text-gray-600 text-sm">
-            {isRTL
-              ? 'هذا محتوى تجريبي. استبدله بمحتوى حقيقي للتبويب.'
-              : 'This is placeholder content. Replace with actual tab content.'}
-          </p>
-        </div>
-
-        {/* Screens Info */}
-        {tab.screens && tab.screens.length > 0 && (
-          <div className="bg-blue-50 rounded-lg p-4">
-            <h4 className="font-semibold text-blue-900 mb-2">
-              {isRTL ? 'الشاشات المرتبطة:' : 'Associated Screens:'}
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {tab.screens.map((screen: string, index: number) => (
-                <span
-                  key={index}
-                  className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded"
-                >
-                  {screen}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Service Info */}
-        {tab.service && (
-          <div className="bg-green-50 rounded-lg p-4">
-            <p className="text-sm">
-              <strong>{isRTL ? 'الخدمة:' : 'Service:'}</strong> {tab.service}
-            </p>
-          </div>
-        )}
-      </div>
+        {locale === 'ar' ? 'محتوى اللوحة قيد التطوير' : 'Dashboard content under development'}
     </div>
   );
 }
@@ -295,6 +267,7 @@ function getIconEmoji(icon: string): string {
     database: '🗄️',
     grid: '🔲',
     settings: '⚙️',
+    'shopping-bag': '🛍️',
   };
   return iconMap[icon] || '📋';
 }

@@ -1,0 +1,19 @@
+{
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "src",
+  "testEnvironment": "node",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "moduleNameMapping": {
+    "^src/(.*)$": "<rootDir>/$1"
+  },
+  "testMatch": [
+    "**/*.e2e-spec.ts",
+    "**/*.e2e.spec.ts"
+  ]
+}

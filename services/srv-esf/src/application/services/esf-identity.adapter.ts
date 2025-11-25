@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from '@core/services/logger.service';
+import { LoggerService } from '../../core/services/logger.service';
 import { ConfigService } from '@nestjs/config';
 import { BloodType, RhFactor } from '../entities/esf-request.entity';
 
@@ -20,7 +20,7 @@ export class EsfIdentityAdapter {
   async getProfile(userId: string): Promise<IdentityProfile | null> {
     const identityUrl = this.configService.get<string>('IDENTITY_SERVICE_URL');
     if (!identityUrl) {
-      this.logger.warn('Identity service URL not configured', { userId });
+      this.logger.warn(`Identity service URL not configured for user: ${userId}`);
       return null;
     }
 
@@ -37,11 +37,7 @@ export class EsfIdentityAdapter {
         if (response.status === 404) {
           return null;
         }
-        this.logger.error('Failed to fetch identity profile', {
-          userId,
-          status: response.status,
-          statusText: response.statusText,
-        });
+        this.logger.error(`Failed to fetch identity profile for user: ${userId} - ${response.status} ${response.statusText}`);
         return null;
       }
 
@@ -52,7 +48,7 @@ export class EsfIdentityAdapter {
         rh_factor: data.rh_factor as RhFactor | undefined,
       };
     } catch (error) {
-      this.logger.error('Error fetching identity profile', { error, userId });
+      this.logger.error(`Error fetching identity profile for user: ${userId} - ${(error as Error).message}`);
       return null;
     }
   }

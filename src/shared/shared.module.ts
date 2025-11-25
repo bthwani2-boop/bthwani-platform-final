@@ -1,9 +1,16 @@
 import { Module, Global } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { HttpModule } from '@nestjs/axios';
+import Redis from 'ioredis';
 import { UnifiedSearchService } from './services/unified-search.service';
 import { RuntimeVariablesService } from './services/runtime-variables.service';
 import { SmartEngineService } from './services/smart-engine.service';
 import { BannerService } from './services/banner.service';
+import { WltService } from './services/wlt.service';
+import { CatalogService } from './services/catalog.service';
+import { PricingService } from './services/pricing.service';
+import { CacheService } from './services/cache.service';
+import { SecurityService } from './services/security.service';
 import { DshSearchAdapter } from './adapters/search/dsh-search.adapter';
 import { KnzSearchAdapter } from './adapters/search/knz-search.adapter';
 import { ArbSearchAdapter } from './adapters/search/arb-search.adapter';
@@ -33,11 +40,22 @@ import { BannersAdminController } from './controllers/banners-admin.controller';
 @Module({
   imports: [
     ConfigModule,
+    HttpModule,
     MikroOrmModule.forFeature([BannerEntity]),
     forwardRef(() => DshModule),
     forwardRef(() => KnzModule),
     forwardRef(() => ArbModule),
   ],
+  providers: [
+    // Redis client provider
+    {
+      provide: 'REDIS_CLIENT',
+      useFactory: (configService: any) => {
+        const redisUrl = configService.get<string>('REDIS_URL', 'redis://localhost:6379');
+        return new Redis(redisUrl);
+      },
+      inject: ['ConfigService'],
+    },
   controllers: [UnifiedSearchController, BannersController, BannersAdminController],
   providers: [
     UnifiedSearchService,
@@ -45,6 +63,11 @@ import { BannersAdminController } from './controllers/banners-admin.controller';
     SmartEngineService,
     BannerService,
     BannerRepository,
+    WltService,
+    CatalogService,
+    PricingService,
+    CacheService,
+    SecurityService,
     // Search Adapters
     DshSearchAdapter,
     KnzSearchAdapter,
@@ -63,6 +86,11 @@ import { BannersAdminController } from './controllers/banners-admin.controller';
     RuntimeVariablesService,
     SmartEngineService,
     BannerService,
+    WltService,
+    CatalogService,
+    PricingService,
+    CacheService,
+    SecurityService,
     // Search Adapters
     DshSearchAdapter,
     KnzSearchAdapter,

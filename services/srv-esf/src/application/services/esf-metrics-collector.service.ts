@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from '@core/services/logger.service';
+import { LoggerService } from '../../core/services/logger.service';
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfMatchRepository } from '../repositories/esf-match.repository';
 import { EsfRequestStatus } from '../entities/esf-request.entity';
@@ -14,7 +14,7 @@ export class EsfMetricsCollector {
   ) {}
 
   async recordMatchTime(requestId: string, minutes: number): Promise<void> {
-    this.logger.log('Match time recorded', {
+    this.logger.log(`Match time recorded for request: ${requestId}`,
       requestId,
       matchTimeMinutes: minutes,
       metric: 'esf_match_time_minutes',

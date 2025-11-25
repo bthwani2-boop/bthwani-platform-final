@@ -26,7 +26,7 @@ This repository follows a **mono-repo architecture** where **everything** relate
 | Marketplace         | KNZ  | 🟢 **READY** | 1.1     | **Runtime implementation complete** - Listings management, categories, orders, chat, fees, abuse reporting, moderation, 10 test files (100%) |
 | Safe Taxi           | AMN  | DRAFT        | 1.0     | Under development                                                                                                   |
 | Jobs Platform       | KWD  | DRAFT        | 1.0     | Under development                                                                                                   |
-| On-demand Services  | SND  | 🟢 **READY** | 1.0     | **Runtime implementation complete** - Instant help + specialized services, pricing engine, routing, chat, proof-of-close, wallet integration |
+| On-demand Services  | SND  | 🟢 **READY** | 1.0     | **Runtime implementation complete** - Specialized services only (instant help migrated to DSH Thwani), pricing engine, routing, chat, external payments |
 | Lost & Found        | MRF  | 🟢 **READY** | 2.0     | **Runtime implementation complete** - Report creation, item matching, encrypted chat, claim management, recovery coordination, 8 test files (100%) |
 | Blood Donation      | ESF  | DRAFT        | 1.2     | Under development                                                                                                   |
 

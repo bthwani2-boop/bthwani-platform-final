@@ -86,7 +86,21 @@
     "migrate:typography": "powershell -ExecutionPolicy Bypass scripts/replace-typography-fontsizes.ps1",
     "validate:pre-deployment": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1",
     "validate:pre-deployment:quick": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --quick",
-    "validate:pre-deployment:strict": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --strict"
+    "validate:pre-deployment:strict": "powershell -ExecutionPolicy Bypass -File scripts/pre-deployment-validation.ps1 --strict",
+    "start:all": "concurrently \"npm run start:service -- dsh\" \"npm run start:service -- wlt\" \"npm run start:service -- knz\" \"npm run start:service -- amn\" \"npm run start:service -- arb\" \"npm run start:service -- snd\" \"npm run start:service -- esf\" \"npm run start:service -- mrf\" \"npm run start:service -- kwd\" \"npm run start:service -- fin\" \"npm run start:service -- hr\"",
+    "start:service": "node scripts/start-service.js",
+    "health:all": "node scripts/health-check.js",
+    "stop:all": "node scripts/stop-services.js",
+    "logs:all": "tail -f logs/*.log",
+    "test:all": "npm run test:services && npm run test:integration && npm run test:e2e",
+    "test:services": "nx run-many --target=test --all --parallel=3",
+    "observability:setup": "node scripts/setup-observability.js",
+    "observability:start": "docker-compose -f docker/observability.yml up -d",
+    "observability:stop": "docker-compose -f docker/observability.yml down",
+    "test:performance": "k6 run scripts/performance-test-dsh-orders.ts",
+    "test:security": "k6 run scripts/security-test-dsh-orders.ts",
+    "test:load": "k6 run --vus 100 --duration 5m scripts/performance-test-dsh-orders.ts",
+    "test:stress": "k6 run --vus 200 --duration 10m scripts/performance-test-dsh-orders.ts"
   },
   "repository": {
     "type": "git",

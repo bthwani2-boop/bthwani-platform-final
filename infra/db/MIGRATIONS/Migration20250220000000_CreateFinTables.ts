@@ -8,7 +8,7 @@ export class Migration20250220000000_CreateFinTables extends Migration {
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         code VARCHAR(20) UNIQUE NOT NULL,
         name_ar VARCHAR(255) NOT NULL,
-        name_en VARCHAR(255) NOT NULL,
+        name_en VARCHAR(255) NOT NULL,SH
         type VARCHAR(50) NOT NULL CHECK (type IN ('asset', 'liability', 'equity', 'revenue', 'expense', 'contra_asset', 'off_balance')),
         parent_id UUID REFERENCES fin.ledger_accounts(id) ON DELETE SET NULL,
         is_postable BOOLEAN NOT NULL DEFAULT true,

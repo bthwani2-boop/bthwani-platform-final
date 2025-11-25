@@ -1,15 +1,15 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
-import { EsfRequestRepository } from '../repositories/esf-request.repository';
-import { EsfDonorProfileRepository } from '../repositories/esf-donor-profile.repository';
-import { EsfMatchRepository } from '../repositories/esf-match.repository';
+import { EsfRequestRepository } from '../../infrastructure/repositories/esf-request.repository';
+import { EsfDonorProfileRepository } from '../../infrastructure/repositories/esf-donor-profile.repository';
+import { EsfMatchRepository } from '../../infrastructure/repositories/esf-match.repository';
 import {
   EsfRequestEntity,
   EsfRequestStatus,
   BloodType,
   RhFactor,
-} from '../entities/esf-request.entity';
-import { EsfMatchEntity, EsfMatchStatus } from '../entities/esf-match.entity';
-import { LoggerService } from '@core/services/logger.service';
+} from '../../infrastructure/entities/esf-request.entity';
+import { EsfMatchEntity, EsfMatchStatus } from '../../infrastructure/entities/esf-match.entity';
+import { LoggerService } from '../../core/services/logger.service';
 import { EsfNotificationAdapter } from './esf-notification.adapter';
 import { EsfMetricsCollector } from './esf-metrics-collector.service';
 
@@ -82,7 +82,7 @@ export class EsfMatchingService {
     }
 
     if (donors.length === 0) {
-      this.logger.warn('No matching donors found', { requestId });
+      this.logger.warn(`No matching donors found for request: ${requestId}`);
       return;
     }
 

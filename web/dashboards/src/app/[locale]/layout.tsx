@@ -7,6 +7,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { locales, defaultLocale, isValidLocale } from '../../i18n/config';
+import { I18nProvider } from '../../components/i18n/I18nProvider';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -30,7 +31,9 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'}>
-      <body>{children}</body>
+      <body>
+        <I18nProvider locale={locale}>{children}</I18nProvider>
+      </body>
     </html>
   );
 }

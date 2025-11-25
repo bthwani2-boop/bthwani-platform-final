@@ -121,6 +121,9 @@ export type NotificationsStackParamList = {
 
 export type DshStackParamList = {
   DshHome: undefined;
+  DshStoresList: undefined;
+  DshStoreDetails: { storeId: string };
+  DshQuickOrder: undefined;
   DshOrders: undefined;
   DshOrderDetails: { orderId: string };
   DshCheckout: undefined;
@@ -216,3 +219,6 @@ export type SndStackParamList = {
   SndRequest: undefined;
   SndTracking: { requestId: string };
 };
+
+// Re-export home types
+export * from './home';

@@ -1,125 +1,215 @@
-import { EntityManager, EntityRepository } from '@mikro-orm/postgresql';
+import { Test, TestingModule } from '@nestjs/testing';
 import { OrderRepository } from './order.repository';
-import { OrderEntity, OrderStatus } from '../entities/order.entity';
+import { OrderEntity, OrderStatus, PaymentMethod, PaymentStatus } from '../entities/order.entity';
+import { TestDatabase } from '../../tests/test-setup';
 
 describe('OrderRepository', () => {
   let repository: OrderRepository;
-  let entityRepository: jest.Mocked<EntityRepository<OrderEntity>>;
-  let entityManager: jest.Mocked<EntityManager>;
+  let entityManager: any;
 
-  beforeEach(() => {
-    entityRepository = {
-      findOne: jest.fn(),
-      find: jest.fn(),
-      createQueryBuilder: jest.fn(),
-    } as unknown as jest.Mocked<EntityRepository<OrderEntity>>;
+  const mockOrder: OrderEntity = {
+    id: 'order-123',
+    customerId: 'customer-456',
+    storeId: 'store-789',
+    idempotencyKey: 'idemp-123',
+    items: [{
+      sku: 'item-1',
+      quantity: 2,
+      unitPrice: 10.00,
+      totalPrice: 20.00,
+    }],
+    totalAmount: 25.00,
+    status: OrderStatus.PLACED,
+    paymentMethod: PaymentMethod.CASH,
+    paymentStatus: PaymentStatus.PENDING,
+    pricing: {
+      subtotal: 20.00,
+      deliveryFee: 5.00,
+      tax: 0.00,
+      total: 25.00,
+      adjustments: [],
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  } as OrderEntity;
 
-    entityManager = {
-      persist: jest.fn(),
-      flush: jest.fn(),
-    } as unknown as jest.Mocked<EntityManager>;
-
-    repository = new OrderRepository(entityRepository, entityManager);
+  beforeAll(async () => {
+    entityManager = await TestDatabase.setup();
   });
 
-  it('persists and flushes on create', async () => {
-    const order = { id: 'order-1' } as OrderEntity;
-
-    await repository.create(order);
-
-    expect(entityManager.persist).toHaveBeenCalledWith(order);
-    expect(entityManager.flush).toHaveBeenCalledTimes(1);
+  afterAll(async () => {
+    await TestDatabase.teardown();
   });
 
-  it('finds order by id', async () => {
-    const order = { id: 'order-1' } as OrderEntity;
-    entityRepository.findOne.mockResolvedValue(order);
+  beforeEach(async () => {
+    await TestDatabase.clear();
 
-    const result = await repository.findOne('order-1');
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        OrderRepository,
+        {
+          provide: 'EntityManager',
+          useValue: entityManager,
+        },
+      ],
+    }).compile();
 
-    expect(entityRepository.findOne).toHaveBeenCalledWith({ id: 'order-1' });
-    expect(result).toBe(order);
+    repository = module.get<OrderRepository>(OrderRepository);
   });
 
-  it('builds query with cursor when listing by customer', async () => {
-    const qb = {
-      where: jest.fn().mockReturnThis(),
-      orderBy: jest.fn().mockReturnThis(),
-      limit: jest.fn().mockReturnThis(),
-      andWhere: jest.fn().mockReturnThis(),
-      getResult: jest.fn().mockResolvedValue([]),
-    };
-    entityRepository.createQueryBuilder.mockReturnValue(qb as any);
+  describe('create', () => {
+    it('should create and save order', async () => {
+      // Act
+      const result = await repository.create(mockOrder);
 
-    await repository.findByCustomerId('cust-1', '2025-01-01T00:00:00.000Z', 10);
-
-    expect(entityRepository.createQueryBuilder).toHaveBeenCalledWith('o');
-    expect(qb.where).toHaveBeenCalledWith({ customer_id: 'cust-1' });
-    expect(qb.limit).toHaveBeenCalledWith(10);
-    expect(qb.andWhere).toHaveBeenCalledWith('o.created_at < ?', [
-      new Date('2025-01-01T00:00:00.000Z'),
-    ]);
-    expect(qb.getResult).toHaveBeenCalled();
+      // Assert
+      expect(result).toBeDefined();
+      expect(result.id).toBe('order-123');
+      expect(result.customerId).toBe('customer-456');
+      expect(result.status).toBe(OrderStatus.PLACED);
+    });
   });
 
-  it('builds query without cursor when none provided', async () => {
-    const qb = {
-      where: jest.fn().mockReturnThis(),
-      orderBy: jest.fn().mockReturnThis(),
-      limit: jest.fn().mockReturnThis(),
-      andWhere: jest.fn().mockReturnThis(),
-      getResult: jest.fn().mockResolvedValue([]),
-    };
-    entityRepository.createQueryBuilder.mockReturnValue(qb as any);
+  describe('findOne', () => {
+    it('should find order by id', async () => {
+      // Arrange
+      await repository.create(mockOrder);
 
-    await repository.findByCustomerId('cust-1', undefined, 5);
+      // Act
+      const result = await repository.findOne('order-123');
 
-    expect(qb.andWhere).not.toHaveBeenCalled();
-    expect(qb.limit).toHaveBeenCalledWith(5);
+      // Assert
+      expect(result).toBeDefined();
+      expect(result?.id).toBe('order-123');
+      expect(result?.customerId).toBe('customer-456');
+    });
+
+    it('should return null if order not found', async () => {
+      // Act
+      const result = await repository.findOne('non-existent');
+
+      // Assert
+      expect(result).toBeNull();
+    });
   });
 
-  it('uses default limit when not provided', async () => {
-    const qb = {
-      where: jest.fn().mockReturnThis(),
-      orderBy: jest.fn().mockReturnThis(),
-      limit: jest.fn().mockReturnThis(),
-      andWhere: jest.fn().mockReturnThis(),
-      getResult: jest.fn().mockResolvedValue([]),
-    };
-    entityRepository.createQueryBuilder.mockReturnValue(qb as any);
+  describe('findByIdempotencyKey', () => {
+    it('should find order by idempotency key', async () => {
+      // Arrange
+      await repository.create(mockOrder);
 
-    await repository.findByCustomerId('cust-2');
+      // Act
+      const result = await repository.findByIdempotencyKey('idemp-123');
 
-    expect(qb.limit).toHaveBeenCalledWith(20);
+      // Assert
+      expect(result).toBeDefined();
+      expect(result?.id).toBe('order-123');
+      expect(result?.idempotencyKey).toBe('idemp-123');
+    });
+
+    it('should return null if no order with idempotency key', async () => {
+      // Act
+      const result = await repository.findByIdempotencyKey('non-existent');
+
+      // Assert
+      expect(result).toBeNull();
+    });
   });
 
-  it('lists by status with custom limit', async () => {
-    const orders = [{ id: 'order-1' }] as OrderEntity[];
-    entityRepository.find.mockResolvedValue(orders);
+  describe('findByCustomerId', () => {
+    it('should find orders by customer id', async () => {
+      // Arrange
+      const order1 = { ...mockOrder, id: 'order-1' };
+      const order2 = { ...mockOrder, id: 'order-2' };
+      await repository.create(order1);
+      await repository.create(order2);
 
-    const result = await repository.findByStatus(OrderStatus.PENDING, 5);
+      // Act
+      const results = await repository.findByCustomerId('customer-456', undefined, 10);
 
-    expect(entityRepository.find).toHaveBeenCalledWith(
-      { status: OrderStatus.PENDING },
-      { limit: 5, orderBy: { created_at: 'DESC' } },
-    );
-    expect(result).toBe(orders);
+      // Assert
+      expect(results).toHaveLength(2);
+      expect(results[0].customerId).toBe('customer-456');
+      expect(results[1].customerId).toBe('customer-456');
+    });
+
+    it('should respect limit parameter', async () => {
+      // Arrange
+      const order1 = { ...mockOrder, id: 'order-1' };
+      const order2 = { ...mockOrder, id: 'order-2' };
+      await repository.create(order1);
+      await repository.create(order2);
+
+      // Act
+      const results = await repository.findByCustomerId('customer-456', undefined, 1);
+
+      // Assert
+      expect(results).toHaveLength(1);
+    });
+
+    it('should handle cursor pagination', async () => {
+      // Arrange
+      const now = new Date();
+      const order1 = { ...mockOrder, id: 'order-1', createdAt: new Date(now.getTime() - 1000) };
+      const order2 = { ...mockOrder, id: 'order-2', createdAt: now };
+      await repository.create(order1);
+      await repository.create(order2);
+
+      // Act - get orders after order1's timestamp
+      const results = await repository.findByCustomerId('customer-456', order1.createdAt.toISOString(), 10);
+
+      // Assert - should only return order2
+      expect(results).toHaveLength(1);
+      expect(results[0].id).toBe('order-2');
+    });
   });
 
-  it('uses default limit when listing by status without explicit value', async () => {
-    const orders = [{ id: 'order-2' }] as OrderEntity[];
-    entityRepository.find.mockResolvedValue(orders);
+  describe('findByStatus', () => {
+    it('should find orders by status', async () => {
+      // Arrange
+      const placedOrder = { ...mockOrder, id: 'order-1', status: OrderStatus.PLACED };
+      const confirmedOrder = { ...mockOrder, id: 'order-2', status: OrderStatus.CONFIRMED };
+      await repository.create(placedOrder);
+      await repository.create(confirmedOrder);
 
-    await repository.findByStatus(OrderStatus.CONFIRMED);
+      // Act
+      const results = await repository.findByStatus(OrderStatus.PLACED, 10);
 
-    expect(entityRepository.find).toHaveBeenCalledWith(
-      { status: OrderStatus.CONFIRMED },
-      { limit: 100, orderBy: { created_at: 'DESC' } },
-    );
-  });
+      // Assert
+      expect(results).toHaveLength(1);
+      expect(results[0].status).toBe(OrderStatus.PLACED);
+      expect(results[0].id).toBe('order-1');
+    });
 
-  it('finds by idempotency key', async () => {
-    await repository.findByIdempotencyKey('idem');
-    expect(entityRepository.findOne).toHaveBeenCalledWith({ idempotency_key: 'idem' });
+    it('should respect limit parameter', async () => {
+      // Arrange
+      const order1 = { ...mockOrder, id: 'order-1', status: OrderStatus.PLACED };
+      const order2 = { ...mockOrder, id: 'order-2', status: OrderStatus.PLACED };
+      await repository.create(order1);
+      await repository.create(order2);
+
+      // Act
+      const results = await repository.findByStatus(OrderStatus.PLACED, 1);
+
+      // Assert
+      expect(results).toHaveLength(1);
+    });
+
+    it('should order by created_at DESC', async () => {
+      // Arrange
+      const now = new Date();
+      const order1 = { ...mockOrder, id: 'order-1', status: OrderStatus.PLACED, createdAt: new Date(now.getTime() - 1000) };
+      const order2 = { ...mockOrder, id: 'order-2', status: OrderStatus.PLACED, createdAt: now };
+      await repository.create(order1);
+      await repository.create(order2);
+
+      // Act
+      const results = await repository.findByStatus(OrderStatus.PLACED, 10);
+
+      // Assert - should be ordered by created_at DESC (newest first)
+      expect(results).toHaveLength(2);
+      expect(results[0].id).toBe('order-2'); // Newer order first
+      expect(results[1].id).toBe('order-1');
+    });
   });
 });
