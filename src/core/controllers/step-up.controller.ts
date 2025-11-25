@@ -1,4 +1,4 @@
-import { Controller, Post, Body, UseGuards, Req, HttpCode, HttpStatus } from '@nestjs/common';
+﻿import { Controller, Post, Body, UseGuards, Req, HttpCode, HttpStatus } from '@nestjs/common';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { StepUpService, StepUpRequest, StepUpToken } from '../services/step-up.service';
 import { safeLogger } from '../../../shared/src/logging/safeLogger';
@@ -14,7 +14,7 @@ export class StepUpController {
     @Body() body: { method: 'totp' | 'sms' | 'email' | 'webauthn' },
     @Req() req: any,
   ) {
-    const correlationId = require('crypto').randomUUID();
+    const correlationId = randomUUID();
 
     safeLogger.logOperation('Step-up initiation requested', {
       correlation_id: correlationId,
@@ -66,7 +66,7 @@ export class StepUpController {
     @Body() body: StepUpRequest & { original_token: string },
     @Req() req: any,
   ) {
-    const correlationId = require('crypto').randomUUID();
+    const correlationId = randomUUID();
 
     safeLogger.logOperation('Step-up verification requested', {
       correlation_id: correlationId,
@@ -119,7 +119,7 @@ export class StepUpController {
     @Body() body: { operation: string; context?: any },
     @Req() req: any,
   ) {
-    const correlationId = require('crypto').randomUUID();
+    const correlationId = randomUUID();
 
     try {
       const requiresStepUp = await this.stepUpService.requiresStepUp(
@@ -152,3 +152,4 @@ export class StepUpController {
     }
   }
 }
+
