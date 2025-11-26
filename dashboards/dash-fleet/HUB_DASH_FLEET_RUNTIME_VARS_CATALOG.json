@@ -1,0 +1,236 @@
+[
+    {
+        "var_key": "VAR_FLEET_MAX_CAPTAINS_PER_ZONE",
+        "scope": "AMN",
+        "default_value": "50",
+        "service_ref": "AMN",
+        "description": "الحد الأقصى لعدد الكباتن في المنطقة الواحدة",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Maximum captains per operational zone"
+    },
+    {
+        "var_key": "VAR_FLEET_CAPTAIN_ONLINE_TIMEOUT_MINUTES",
+        "scope": "AMN",
+        "default_value": "30",
+        "service_ref": "AMN",
+        "description": "مهلة عدم النشاط قبل اعتبار الكابتن غير متصل (بالدقائق)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Captain online status timeout"
+    },
+    {
+        "var_key": "VAR_FLEET_HEATMAP_REFRESH_INTERVAL_SECONDS",
+        "scope": "AMN",
+        "default_value": "300",
+        "service_ref": "AMN",
+        "description": "فترة تحديث الخريطة الحرارية (بالثواني)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Fleet heatmap refresh interval"
+    },
+    {
+        "var_key": "VAR_FLEET_ALERT_AUTO_RESOLVE_HOURS",
+        "scope": "AMN",
+        "default_value": "24",
+        "service_ref": "AMN",
+        "description": "ساعات قبل حل التنبيه تلقائياً",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Auto-resolve alerts after hours"
+    },
+    {
+        "var_key": "VAR_FLEET_VEHICLE_MAINTENANCE_REMINDER_DAYS",
+        "scope": "AMN",
+        "default_value": "7",
+        "service_ref": "AMN",
+        "description": "أيام قبل الصيانة المجدولة لإرسال تذكير",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Days before maintenance to send reminder"
+    },
+    {
+        "var_key": "VAR_FLEET_PERFORMANCE_LOW_THRESHOLD",
+        "scope": "AMN",
+        "default_value": "70",
+        "service_ref": "AMN",
+        "description": "عتبة الأداء المنخفض (بالنسبة المئوية)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Low performance threshold for alerts"
+    },
+    {
+        "var_key": "VAR_FLEET_ZONE_UNDERCOVERAGE_THRESHOLD",
+        "scope": "AMN",
+        "default_value": "0.8",
+        "service_ref": "AMN",
+        "description": "عتبة نقص التغطية في المنطقة (نسبة الكباتن المتاحين)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Zone undercoverage alert threshold"
+    },
+    {
+        "var_key": "VAR_FLEET_TRIP_ASSIGNMENT_TIMEOUT_SECONDS",
+        "scope": "AMN",
+        "default_value": "30",
+        "service_ref": "AMN",
+        "description": "مهلة انتظار قبول الرحلة (بالثواني)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Trip assignment timeout"
+    },
+    {
+        "var_key": "VAR_FLEET_CAPTAIN_RATING_MINIMUM",
+        "scope": "AMN",
+        "default_value": "3.0",
+        "service_ref": "AMN",
+        "description": "الحد الأدنى لتقييم الكابتن للبقاء نشطاً",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Minimum captain rating to stay active"
+    },
+    {
+        "var_key": "VAR_FLEET_VEHICLE_INSURANCE_REMINDER_DAYS",
+        "scope": "AMN",
+        "default_value": "30",
+        "service_ref": "AMN",
+        "description": "أيام قبل انتهاء تأمين المركبة لإرسال تذكير",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Days before vehicle insurance expires"
+    },
+    {
+        "var_key": "VAR_FLEET_ANALYTICS_RETENTION_DAYS",
+        "scope": "AMN",
+        "default_value": "90",
+        "service_ref": "AMN",
+        "description": "عدد أيام الاحتفاظ ببيانات التحليلات",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Analytics data retention period"
+    },
+    {
+        "var_key": "VAR_FLEET_CAPTAIN_DOCUMENT_EXPIRY_WARNING_DAYS",
+        "scope": "AMN",
+        "default_value": "14",
+        "service_ref": "AMN",
+        "description": "أيام قبل انتهاء وثائق الكابتن لإرسال تحذير",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Days before captain documents expire"
+    },
+    {
+        "var_key": "VAR_FLEET_ZONE_OPTIMAL_CAPTAIN_DENSITY",
+        "scope": "AMN",
+        "default_value": "2.5",
+        "service_ref": "AMN",
+        "description": "الكثافة المثالية للكباتن لكل كيلومتر مربع",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Optimal captain density per square km"
+    },
+    {
+        "var_key": "VAR_FLEET_PERFORMANCE_REVIEW_CYCLE_MONTHS",
+        "scope": "AMN",
+        "default_value": "3",
+        "service_ref": "AMN",
+        "description": "دورة مراجعة أداء الكباتن (بالأشهر)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Captain performance review cycle"
+    },
+    {
+        "var_key": "VAR_FLEET_ALERT_ESCALATION_TIME_MINUTES",
+        "scope": "AMN",
+        "default_value": "60",
+        "service_ref": "AMN",
+        "description": "وقت تصعيد التنبيه غير المعالج (بالدقائق)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Alert escalation time for unhandled alerts"
+    },
+    {
+        "var_key": "VAR_FLEET_VEHICLE_FUEL_LOW_THRESHOLD",
+        "scope": "AMN",
+        "default_value": "20",
+        "service_ref": "AMN",
+        "description": "عتبة وقود المركبة المنخفض (بالنسبة المئوية)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Low fuel threshold for vehicles"
+    },
+    {
+        "var_key": "VAR_FLEET_CAPTAIN_MAX_CONCURRENT_TRIPS",
+        "scope": "AMN",
+        "default_value": "1",
+        "service_ref": "AMN",
+        "description": "الحد الأقصى للرحلات المتزامنة للكابتن",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Maximum concurrent trips per captain"
+    },
+    {
+        "var_key": "VAR_FLEET_HEATMAP_INTENSITY_SCALING",
+        "scope": "AMN",
+        "default_value": "1.5",
+        "service_ref": "AMN",
+        "description": "معامل قياس شدة الخريطة الحرارية",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Heatmap intensity scaling factor"
+    },
+    {
+        "var_key": "VAR_FLEET_OPERATIONS_STATUS_REFRESH_SECONDS",
+        "scope": "AMN",
+        "default_value": "30",
+        "service_ref": "AMN",
+        "description": "فترة تحديث حالة العمليات (بالثواني)",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Operations status dashboard refresh interval"
+    },
+    {
+        "var_key": "VAR_FLEET_RATING_REMINDER_HOURS",
+        "scope": "AMN",
+        "default_value": "2",
+        "service_ref": "AMN",
+        "description": "ساعات بعد انتهاء الرحلة لتذكير العميل بالتقييم",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Hours after trip completion to remind customer for rating"
+    },
+    {
+        "var_key": "VAR_FLEET_LOW_RATING_THRESHOLD",
+        "scope": "AMN",
+        "default_value": "3.0",
+        "service_ref": "AMN",
+        "description": "عتبة التقييم المنخفض التي تثير تنبيه",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Low rating threshold that triggers alerts"
+    },
+    {
+        "var_key": "VAR_FLEET_CUSTOMER_FEEDBACK_RETENTION_MONTHS",
+        "scope": "AMN",
+        "default_value": "24",
+        "service_ref": "AMN",
+        "description": "أشهر الاحتفاظ بملاحظات العملاء",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Customer feedback retention period in months"
+    },
+    {
+        "var_key": "VAR_FLEET_SATISFACTION_SURVEY_FREQUENCY",
+        "scope": "AMN",
+        "default_value": "10",
+        "service_ref": "AMN",
+        "description": "عدد الرحلات بين كل استطلاع رضا",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Number of trips between satisfaction surveys"
+    },
+    {
+        "var_key": "VAR_FLEET_TRIP_STATS_UPDATE_FREQUENCY_MINUTES",
+        "scope": "AMN",
+        "default_value": "15",
+        "service_ref": "AMN",
+        "description": "دقائق تحديث إحصائيات الرحلات",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Trip statistics update frequency"
+    },
+    {
+        "var_key": "VAR_FLEET_CUSTOMER_COMPLAINT_ESCALATION_HOURS",
+        "scope": "AMN",
+        "default_value": "4",
+        "service_ref": "AMN",
+        "description": "ساعات قبل تصعيد شكوى العميل غير المحلولة",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Hours before escalating unresolved customer complaints"
+    },
+    {
+        "var_key": "VAR_FLEET_RATING_IMPROVEMENT_TARGET_DAYS",
+        "scope": "AMN",
+        "default_value": "30",
+        "service_ref": "AMN",
+        "description": "أيام هدية لتحسين التقييمات المنخفضة",
+        "status": "DRAFT",
+        "notes": "Scope: AMN; Target days for captains to improve low ratings"
+    }
+]

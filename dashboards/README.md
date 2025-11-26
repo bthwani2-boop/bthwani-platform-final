@@ -1,5 +1,31 @@
 # Dashboards Directory
 
+## 🎯 اللوحات الرئيسية المدمجة
+
+تم دمج جميع اللوحات في **لوحتين رئيسيتين** لتبسيط الهيكل والحوكمة:
+
+### 1. **HUB_DASH_GOV_PLATFORM** - لوحة الحوكمة والمنصة
+تدمج: إدارة المنصة + SSoT + الصلاحيات + الأمان + التدقيق + إعدادات عامة
+
+**الملفات:**
+- `HUB_DASH_GOV_PLATFORM_OpenAPI.yaml` (58 مسار، 62 عملية)
+- `HUB_DASH_GOV_PLATFORM_SCREENS_CATALOG.csv` (22 شاشة)
+- `HUB_DASH_GOV_PLATFORM_TRACEABILITY.csv` (62 تتبع)
+- `HUB_DASH_GOV_PLATFORM_RUNTIME_VARS_CATALOG.json` (35 متغير)
+- `HUB_DASH_GOV_PLATFORM_README.md`
+
+### 2. **HUB_DASH_TECH_XP** - لوحة التقنية والتجربة
+تدمج: إدارة الصفحة + المطورين + التقنية + تجارب المستخدم
+
+**الملفات:**
+- `HUB_DASH_TECH_XP_OpenAPI.yaml` (52 مسار، 56 عملية)
+- `HUB_DASH_TECH_XP_SCREENS_CATALOG.csv` (18 شاشة)
+- `HUB_DASH_TECH_XP_TRACEABILITY.csv` (56 تتبع)
+- `HUB_DASH_TECH_XP_RUNTIME_VARS_CATALOG.json` (28 متغير)
+- `HUB_DASH_TECH_XP_README.md`
+
+---
+
 Each subfolder (`admin/`, `bi/`, `finance/`, etc.) contains a `SCREENS_CATALOG.csv` describing widgets, tabs, and flows for that board. The `guards/` folder stores YAML guard definitions enforced by CI.
 
 ## 📚 Documentation

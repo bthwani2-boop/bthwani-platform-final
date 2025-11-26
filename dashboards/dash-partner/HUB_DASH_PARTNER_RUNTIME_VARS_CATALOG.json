@@ -1,0 +1,308 @@
+[
+  {
+    "var_key": "VAR_PARTNER_DASHBOARD_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "DSH",
+    "description": "تفعيل لوحة تحكم الشركاء",
+    "status": "READY",
+    "notes": "Scope: Global; Controls partner dashboard access"
+  },
+  {
+    "var_key": "VAR_PARTNER_MAX_STORES_PER_PARTNER",
+    "scope": "PARTNER",
+    "default_value": "5",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لعدد المتاجر لكل شريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Limits store creation"
+  },
+  {
+    "var_key": "VAR_PARTNER_ORDER_AUTO_ACCEPT_TIMEOUT",
+    "scope": "STORE",
+    "default_value": "300",
+    "service_ref": "DSH",
+    "description": "مهلة قبول الطلب تلقائياً بالثواني",
+    "status": "READY",
+    "notes": "Scope: Per Store; Auto-accept timeout in seconds"
+  },
+  {
+    "var_key": "VAR_PARTNER_PAYMENT_METHODS_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "cash,card,wallet",
+    "service_ref": "DSH",
+    "description": "طرق الدفع المفعلة للشركاء",
+    "status": "READY",
+    "notes": "Scope: Global; Comma-separated payment methods"
+  },
+  {
+    "var_key": "VAR_PARTNER_DELIVERY_RADIUS_MAX",
+    "scope": "STORE",
+    "default_value": "15",
+    "service_ref": "DSH",
+    "description": "نصف قطر التوصيل الأقصى بالكيلومترات",
+    "status": "READY",
+    "notes": "Scope: Per Store; Maximum delivery radius"
+  },
+  {
+    "var_key": "VAR_PARTNER_CHAT_AUTO_RESPONSE",
+    "scope": "STORE",
+    "default_value": "true",
+    "service_ref": "DSH",
+    "description": "تفعيل الرد التلقائي على الدردشة",
+    "status": "READY",
+    "notes": "Scope: Per Store; Auto-response for chat"
+  },
+  {
+    "var_key": "VAR_PARTNER_INVENTORY_LOW_THRESHOLD",
+    "scope": "ITEM",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "حد التنبيه المنخفض للمخزون",
+    "status": "READY",
+    "notes": "Scope: Per Item; Low inventory alert threshold"
+  },
+  {
+    "var_key": "VAR_PARTNER_PROMOTION_MAX_DISCOUNT",
+    "scope": "STORE",
+    "default_value": "50",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للخصم المئوي في العروض",
+    "status": "READY",
+    "notes": "Scope: Per Store; Maximum discount percentage"
+  },
+  {
+    "var_key": "VAR_PARTNER_SETTLEMENT_AUTO_PROCESS",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "FIN",
+    "description": "معالجة التسويات تلقائياً",
+    "status": "READY",
+    "notes": "Scope: Global; Auto-process settlements"
+  },
+  {
+    "var_key": "VAR_PARTNER_MEDIA_MAX_SIZE_MB",
+    "scope": "GLOBAL",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لحجم ملف الوسائط بالميجابايت",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum media file size"
+  },
+  {
+    "var_key": "VAR_PARTNER_REPORTING_FREQUENCY",
+    "scope": "STORE",
+    "default_value": "daily",
+    "service_ref": "DSH",
+    "description": "تكرار إرسال التقارير",
+    "status": "READY",
+    "notes": "Scope: Per Store; Reporting frequency (daily/weekly/monthly)"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24/7",
+    "service_ref": "DSH",
+    "description": "ساعات دعم الشركاء",
+    "status": "READY",
+    "notes": "Scope: Global; Partner support hours"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_TICKET_SLA_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "SND",
+    "description": "وقت الاستجابة المطلوب لتذاكر الدعم بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Support ticket SLA hours"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_MAX_TICKETS_PER_DAY",
+    "scope": "PARTNER",
+    "default_value": "10",
+    "service_ref": "SND",
+    "description": "الحد الأقصى لتذاكر الدعم لكل شريك يومياً",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Maximum support tickets per day"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_ATTACHMENT_MAX_SIZE_MB",
+    "scope": "GLOBAL",
+    "default_value": "5",
+    "service_ref": "SND",
+    "description": "الحد الأقصى لحجم المرفقات في تذاكر الدعم",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum attachment size for support tickets"
+  },
+  {
+    "var_key": "VAR_PARTNER_ONBOARDING_DATA_RETENTION_DAYS",
+    "scope": "GLOBAL",
+    "default_value": "365",
+    "service_ref": "DSH",
+    "description": "مدة حفظ بيانات التطبيق الميداني بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Field application data retention period"
+  },
+  {
+    "var_key": "VAR_PARTNER_ONBOARDING_DOCUMENTS_REQUIRED",
+    "scope": "GLOBAL",
+    "default_value": "kyc,permit,contract",
+    "service_ref": "DSH",
+    "description": "المستندات المطلوبة للانضمام",
+    "status": "READY",
+    "notes": "Scope: Global; Comma-separated required documents for onboarding"
+  },
+  {
+    "var_key": "VAR_PARTNER_ONBOARDING_APPROVAL_TIMEOUT_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "72",
+    "service_ref": "DSH",
+    "description": "مهلة اعتماد طلب الانضمام بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Onboarding approval timeout"
+  },
+  {
+    "var_key": "VAR_PARTNER_DASHBOARD_CACHE_TTL_SECONDS",
+    "scope": "GLOBAL",
+    "default_value": "300",
+    "service_ref": "DSH",
+    "description": "مدة حفظ cache للوحة التحكم بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; Dashboard cache TTL"
+  },
+  {
+    "var_key": "VAR_PARTNER_API_RATE_LIMIT_REQUESTS_PER_MINUTE",
+    "scope": "PARTNER",
+    "default_value": "60",
+    "service_ref": "GLOBAL",
+    "description": "حد معدل الطلبات لكل شريك بالدقيقة",
+    "status": "READY",
+    "notes": "Scope: Per Partner; API rate limit requests per minute"
+  },
+  {
+    "var_key": "VAR_PARTNER_NOTIFICATION_EMAIL_ENABLED",
+    "scope": "PARTNER",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إشعارات البريد الإلكتروني للشريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Partner email notifications enabled"
+  },
+  {
+    "var_key": "VAR_PARTNER_NOTIFICATION_SMS_ENABLED",
+    "scope": "PARTNER",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إشعارات SMS للشريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Partner SMS notifications enabled"
+  },
+  {
+    "var_key": "VAR_PARTNER_NOTIFICATION_PUSH_ENABLED",
+    "scope": "PARTNER",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إشعارات Push للشريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Partner push notifications enabled"
+  },
+  {
+    "var_key": "VAR_PARTNER_SESSION_TIMEOUT_MINUTES",
+    "scope": "GLOBAL",
+    "default_value": "480",
+    "service_ref": "GLOBAL",
+    "description": "مهلة انتهاء الجلسة بالدقائق",
+    "status": "READY",
+    "notes": "Scope: Global; Partner session timeout"
+  },
+  {
+    "var_key": "VAR_PARTNER_PASSWORD_MIN_LENGTH",
+    "scope": "GLOBAL",
+    "default_value": "8",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأدنى لطول كلمة المرور",
+    "status": "READY",
+    "notes": "Scope: Global; Minimum password length"
+  },
+  {
+    "var_key": "VAR_PARTNER_2FA_REQUIRED",
+    "scope": "PARTNER",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل المصادقة الثنائية المطلوبة",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Two-factor authentication required"
+  },
+  {
+    "var_key": "VAR_PARTNER_LANGUAGE_DEFAULT",
+    "scope": "GLOBAL",
+    "default_value": "ar",
+    "service_ref": "GLOBAL",
+    "description": "اللغة الافتراضية للواجهة",
+    "status": "READY",
+    "notes": "Scope: Global; Default interface language (ar/en)"
+  },
+  {
+    "var_key": "VAR_PARTNER_TIMEZONE_DEFAULT",
+    "scope": "GLOBAL",
+    "default_value": "Asia/Aden",
+    "service_ref": "GLOBAL",
+    "description": "المنطقة الزمنية الافتراضية",
+    "status": "READY",
+    "notes": "Scope: Global; Default timezone"
+  },
+  {
+    "var_key": "VAR_PARTNER_CURRENCY_DEFAULT",
+    "scope": "GLOBAL",
+    "default_value": "YER",
+    "service_ref": "GLOBAL",
+    "description": "العملة الافتراضية",
+    "status": "READY",
+    "notes": "Scope: Global; Default currency (YER/USD/SAR)"
+  },
+  {
+    "var_key": "VAR_PARTNER_THEME_DEFAULT",
+    "scope": "PARTNER",
+    "default_value": "light",
+    "service_ref": "GLOBAL",
+    "description": "المظهر الافتراضي للواجهة",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Default theme (light/dark/auto)"
+  },
+  {
+    "var_key": "VAR_PARTNER_EXPORT_MAX_ROWS",
+    "scope": "GLOBAL",
+    "default_value": "10000",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لعدد الصفوف في التصدير",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum rows in export"
+  },
+  {
+    "var_key": "VAR_PARTNER_BACKUP_FREQUENCY_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "GLOBAL",
+    "description": "تكرار النسخ الاحتياطي بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Backup frequency in hours"
+  },
+  {
+    "var_key": "VAR_PARTNER_MAINTENANCE_MODE_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل وضع الصيانة",
+    "status": "READY",
+    "notes": "Scope: Global; Maintenance mode enabled"
+  },
+  {
+    "var_key": "VAR_PARTNER_MAINTENANCE_MESSAGE",
+    "scope": "GLOBAL",
+    "default_value": "النظام تحت الصيانة، يرجى المحاولة لاحقاً",
+    "service_ref": "GLOBAL",
+    "description": "رسالة وضع الصيانة",
+    "status": "READY",
+    "notes": "Scope: Global; Maintenance mode message"
+  }
+]

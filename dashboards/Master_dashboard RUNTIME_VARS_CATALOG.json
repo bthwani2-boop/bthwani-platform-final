@@ -1,0 +1,1211 @@
+[
+    {
+        "var_key":  "VAR_AMN_ALLOWED_REGIONS",
+        "scope":  "AMN",
+        "default_value":  "[\"sanaa\",\"aden\",\"taiz\"]",
+        "service_ref":  "AMN",
+        "description":  "قائمة المناطق المفعلة لخدمة النقل الآمن",
+        "status":  "DRAFT",
+        "notes":  "قيم افتراضية آمنة - قابلة للتعديل من لوحة التحكم"
+    },
+    {
+        "var_key":  "VAR_AMN_BASE_FARE_YER",
+        "scope":  "AMN",
+        "default_value":  "300",
+        "service_ref":  "AMN",
+        "description":  "الأجرة الأساسية لخدمة أماني (YER) - حسب SSOT لصنعاء",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 300 YER for Sanaa"
+    },
+    {
+        "var_key":  "VAR_AMN_CANCEL_FEE_YER",
+        "scope":  "AMN",
+        "default_value":  "200",
+        "service_ref":  "AMN",
+        "description":  "رسوم الإلغاء بعد نافذة الإلغاء المجاني (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 200 YER"
+    },
+    {
+        "var_key":  "VAR_AMN_CANCEL_FREE_WINDOW_MINUTES",
+        "scope":  "AMN",
+        "default_value":  "3",
+        "service_ref":  "AMN",
+        "description":  "نافذة الإلغاء المجاني بالدقائق من وقت إنشاء الرحلة",
+        "status":  "DRAFT",
+        "notes":  "Default: 3 minutes"
+    },
+    {
+        "var_key":  "VAR_AMN_MATCH_BATCH_SIZE",
+        "scope":  "AMN",
+        "default_value":  "10",
+        "service_ref":  "AMN",
+        "description":  "عدد الكباتن المرسل لهم عرض في كل دفعة",
+        "status":  "DRAFT",
+        "notes":  "Default: 10 captains per batch"
+    },
+    {
+        "var_key":  "VAR_AMN_MAX_MALE_AGE_WITHOUT_MAHRAM",
+        "scope":  "AMN",
+        "default_value":  "14",
+        "service_ref":  "AMN",
+        "description":  "الحد الأقصى لعمر الذكور بدون محرم (بالسنوات)",
+        "status":  "DRAFT",
+        "notes":  "SSOT requirement: max 14 years for males without mahram"
+    },
+    {
+        "var_key":  "VAR_AMN_MAX_MATCH_RADIUS_KM",
+        "scope":  "AMN",
+        "default_value":  "10",
+        "service_ref":  "AMN",
+        "description":  "أقصى نصف قطر بالكيلومترات للبحث عن كباتن متاحين",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 10 km"
+    },
+    {
+        "var_key":  "VAR_AMN_MAX_TRIP_DURATION_HOURS",
+        "scope":  "AMN",
+        "default_value":  "24",
+        "service_ref":  "AMN",
+        "description":  "الحد الأقصى لمدة الرحلة بالساعات",
+        "status":  "DRAFT",
+        "notes":  "Default: 24 hours"
+    },
+    {
+        "var_key":  "VAR_AMN_MIN_FARE_YER",
+        "scope":  "AMN",
+        "default_value":  "600",
+        "service_ref":  "AMN",
+        "description":  "الحد الأدنى للأجرة لخدمة أماني (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 600 YER"
+    },
+    {
+        "var_key":  "VAR_AMN_NEGOTIATION_ENABLED",
+        "scope":  "AMN",
+        "default_value":  "true",
+        "service_ref":  "AMN",
+        "description":  "تفعيل التفاوض على الأجرة (80-120%) في خدمة أمانة",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-PARITY\u003e=0.90; Scope: City\u003eRegion\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_AMN_NEGOTIATION_MAX_PCT",
+        "scope":  "AMN",
+        "default_value":  "120",
+        "service_ref":  "AMN",
+        "description":  "الحد الأعلى لنسبة التفاوض من السعر المحسوب (٪)",
+        "status":  "DRAFT",
+        "notes":  "Default: 120%"
+    },
+    {
+        "var_key":  "VAR_AMN_NEGOTIATION_MAX_ROUNDS",
+        "scope":  "AMN",
+        "default_value":  "2",
+        "service_ref":  "AMN",
+        "description":  "الحد الأقصى لعدد جولات التفاوض",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-AMN-NEGOTIATION; Default: 2 rounds"
+    },
+    {
+        "var_key":  "VAR_AMN_NEGOTIATION_MIN_PCT",
+        "scope":  "AMN",
+        "default_value":  "80",
+        "service_ref":  "AMN",
+        "description":  "الحد الأدنى لنسبة التفاوض من السعر المحسوب (٪)",
+        "status":  "DRAFT",
+        "notes":  "Default: 80%"
+    },
+    {
+        "var_key":  "VAR_AMN_NEGOTIATION_ROUND_TIMEOUT_SECONDS",
+        "scope":  "AMN",
+        "default_value":  "90",
+        "service_ref":  "AMN",
+        "description":  "الوقت الأقصى بالثواني لكل جولة تفاوض",
+        "status":  "DRAFT",
+        "notes":  "Default: 90 seconds per round"
+    },
+    {
+        "var_key":  "VAR_AMN_NIGHT_END_HOUR",
+        "scope":  "AMN",
+        "default_value":  "6",
+        "service_ref":  "AMN",
+        "description":  "ساعة نهاية الأجرة الليلية (24-hour format)",
+        "status":  "DRAFT",
+        "notes":  "Default: 6 (6 AM)"
+    },
+    {
+        "var_key":  "VAR_AMN_NIGHT_START_HOUR",
+        "scope":  "AMN",
+        "default_value":  "20",
+        "service_ref":  "AMN",
+        "description":  "ساعة بداية الأجرة الليلية (24-hour format)",
+        "status":  "DRAFT",
+        "notes":  "Default: 20 (8 PM)"
+    },
+    {
+        "var_key":  "VAR_AMN_NIGHT_SURCHARGE_PCT",
+        "scope":  "AMN",
+        "default_value":  "10",
+        "service_ref":  "AMN",
+        "description":  "نسبة إضافية للأجرة الليلية (٪) من 20:00-06:00",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 10%"
+    },
+    {
+        "var_key":  "VAR_AMN_OPS_ADMIN_IDS",
+        "scope":  "GLOBAL",
+        "default_value":  "",
+        "service_ref":  "GLOBAL",
+        "description":  "قائمة معرفات المستخدمين للمدراء/العمليات الذين يجب إشعارهم عند SOS (مفصولة بفواصل)",
+        "status":  "DRAFT",
+        "notes":  "Format: comma-separated user IDs; Scope: City\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_AMN_PER_MIN_RATE_YER",
+        "scope":  "AMN",
+        "default_value":  "20",
+        "service_ref":  "AMN",
+        "description":  "سعر الدقيقة الواحدة لخدمة أماني (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 20 YER/min"
+    },
+    {
+        "var_key":  "VAR_AMN_QUOTE_EXPIRY_MINUTES",
+        "scope":  "AMN",
+        "default_value":  "5",
+        "service_ref":  "AMN",
+        "description":  "مدة صلاحية عرض السعر بالدقائق",
+        "status":  "DRAFT",
+        "notes":  "Default: 5 minutes"
+    },
+    {
+        "var_key":  "VAR_AMN_SLAB_0_5_KM_RATE_YER",
+        "scope":  "AMN",
+        "default_value":  "80",
+        "service_ref":  "AMN",
+        "description":  "سعر الكيلومتر للشريحة 0-5 كم (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 80 YER/km"
+    },
+    {
+        "var_key":  "VAR_AMN_SLAB_10_15_KM_RATE_YER",
+        "scope":  "AMN",
+        "default_value":  "60",
+        "service_ref":  "AMN",
+        "description":  "سعر الكيلومتر للشريحة 10-15 كم (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 60 YER/km"
+    },
+    {
+        "var_key":  "VAR_AMN_SLAB_15_PLUS_KM_RATE_YER",
+        "scope":  "AMN",
+        "default_value":  "55",
+        "service_ref":  "AMN",
+        "description":  "سعر الكيلومتر للشريحة أكثر من 15 كم (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 55 YER/km"
+    },
+    {
+        "var_key":  "VAR_AMN_SLAB_5_10_KM_RATE_YER",
+        "scope":  "AMN",
+        "default_value":  "70",
+        "service_ref":  "AMN",
+        "description":  "سعر الكيلومتر للشريحة 5-10 كم (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 70 YER/km"
+    },
+    {
+        "var_key":  "VAR_AMN_SOS_EMERGENCY_CONTACTS_ADEN",
+        "scope":  "AMN",
+        "default_value":  "[]",
+        "service_ref":  "AMN",
+        "description":  "قائمة جهات اتصال الطوارئ لعدن",
+        "status":  "DRAFT",
+        "notes":  "Format: JSON array of contacts"
+    },
+    {
+        "var_key":  "VAR_AMN_SOS_EMERGENCY_CONTACTS_DEFAULT",
+        "scope":  "GLOBAL",
+        "default_value":  "[]",
+        "service_ref":  "AMN",
+        "description":  "قائمة جهات اتصال الطوارئ الافتراضية (JSON array)",
+        "status":  "DRAFT",
+        "notes":  "Format: [{\\type\\\":\\\"phone\\\"|\\\"whatsapp\\\"|\\\"email\\\"",
+        "null":  [
+                     "\\\"value\\\":\\\"...\\\"}]\""
+                 ]
+    },
+    {
+        "var_key":  "VAR_AMN_SOS_EMERGENCY_CONTACTS_SANA",
+        "scope":  "AMN",
+        "default_value":  "[]",
+        "service_ref":  "AMN",
+        "description":  "قائمة جهات اتصال الطوارئ لصنعاء",
+        "status":  "DRAFT",
+        "notes":  "Format: JSON array of contacts"
+    },
+    {
+        "var_key":  "VAR_AMN_SOS_EMERGENCY_CONTACTS_TAIZ",
+        "scope":  "AMN",
+        "default_value":  "[]",
+        "service_ref":  "AMN",
+        "description":  "قائمة جهات اتصال الطوارئ لتعز",
+        "status":  "DRAFT",
+        "notes":  "Format: JSON array of contacts"
+    },
+    {
+        "var_key":  "VAR_AMN_SOS_RESPONSE_TIMEOUT_SECONDS",
+        "scope":  "AMN",
+        "default_value":  "300",
+        "service_ref":  "AMN",
+        "description":  "الوقت الأقصى بالثواني لاستجابة SOS",
+        "status":  "DRAFT",
+        "notes":  "Default: 300 seconds (5 minutes)"
+    },
+    {
+        "var_key":  "VAR_AMN_WAITING_FEE_PER_MIN_YER",
+        "scope":  "AMN",
+        "default_value":  "25",
+        "service_ref":  "AMN",
+        "description":  "رسوم الانتظار لكل دقيقة بعد الفترة المجانية (YER)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eRegion\u003eGlobal; Default: 25 YER/min"
+    },
+    {
+        "var_key":  "VAR_AMN_WAITING_FREE_MINUTES",
+        "scope":  "AMN",
+        "default_value":  "3",
+        "service_ref":  "AMN",
+        "description":  "عدد الدقائق المجانية قبل تطبيق رسوم الانتظار",
+        "status":  "DRAFT",
+        "notes":  "Default: 3 minutes"
+    },
+    {
+        "var_key":  "VAR_API_CLIENT_BASE_URL",
+        "scope":  "GLOBAL",
+        "default_value":  "https://api.bthwani.com",
+        "service_ref":  "GLOBAL",
+        "description":  "Base URL consumed by @bthwani/api-clients",
+        "status":  "LOCKED",
+        "notes":  "Changes require decision and oas:all"
+    },
+    {
+        "var_key":  "VAR_ARB_BOOKING_EXPIRY_HOURS",
+        "scope":  "ARB",
+        "default_value":  "24",
+        "service_ref":  "ARB",
+        "description":  "مدة انتهاء صلاحية الحجز بالساعات قبل الإلغاء التلقائي",
+        "status":  "DRAFT",
+        "notes":  "Default: 24 hours; يُستخدم لإلغاء الحجوزات المعلقة"
+    },
+    {
+        "var_key":  "VAR_ARB_CHAT_ENCRYPTION_KEY",
+        "scope":  "ARB",
+        "default_value":  "",
+        "service_ref":  "ARB",
+        "description":  "مفتاح التشفير AES-256-GCM لرسائل الدردشة (hex format)",
+        "status":  "DRAFT",
+        "notes":  "مطلوب لتشفير وفك تشفير رسائل الدردشة; يجب أن يكون 64 حرف hex"
+    },
+    {
+        "var_key":  "VAR_ARB_CHAT_RETENTION_DAYS",
+        "scope":  "ARB",
+        "default_value":  "30",
+        "service_ref":  "ARB",
+        "description":  "عدد الأيام لحفظ رسائل الدردشة قبل الحذف التلقائي",
+        "status":  "DRAFT",
+        "notes":  "Default: 30 days; يتم حذف الرسائل الأقدم تلقائياً"
+    },
+    {
+        "var_key":  "VAR_ARB_DISPUTE_RESPONSE_TIMEOUT_HOURS",
+        "scope":  "ARB",
+        "default_value":  "48",
+        "service_ref":  "ARB",
+        "description":  "الحد الأقصى للساعات للرد على النزاع قبل التصعيد",
+        "status":  "DRAFT",
+        "notes":  "Default: 48 hours; يُستخدم في workflow النزاعات"
+    },
+    {
+        "var_key":  "VAR_ARB_ESCROW_HOLD_DURATION_DAYS",
+        "scope":  "ARB",
+        "default_value":  "7",
+        "service_ref":  "ARB",
+        "description":  "مدة الاحتفاظ بالعربون باليوم قبل الإفراج التلقائي",
+        "status":  "DRAFT",
+        "notes":  "Default: 7 days; يُستخدم في سياسات الإفراج"
+    },
+    {
+        "var_key":  "VAR_ARB_ESCROW_RELEASE_TIMEOUT_HOURS",
+        "scope":  "ARB",
+        "default_value":  "24",
+        "service_ref":  "ARB",
+        "description":  "الحد الأقصى للساعات قبل إفراج العربون تلقائياً",
+        "status":  "DRAFT",
+        "notes":  "Default: 24 hours; يُستخدم كـ timeout للإفراج"
+    },
+    {
+        "var_key":  "VAR_ARB_ESCROW_TIMEOUT_MINUTES",
+        "scope":  "ARB",
+        "default_value":  "1440",
+        "service_ref":  "ARB",
+        "description":  "مدة صلاحية العربون قبل الإلغاء التلقائي (بالدقائق)",
+        "status":  "DRAFT",
+        "notes":  "يتطلب تأكيد من الحوكمة"
+    },
+    {
+        "var_key":  "VAR_ARB_MAX_AMENDMENTS",
+        "scope":  "ARB",
+        "default_value":  "3",
+        "service_ref":  "ARB",
+        "description":  "الحد الأقصى لعدد طلبات التعديل المسموحة لكل حجز",
+        "status":  "DRAFT",
+        "notes":  "Default: 3 amendments; يمنع إساءة الاستخدام"
+    },
+    {
+        "var_key":  "VAR_ARB_NO_SHOW_CAP_YER",
+        "scope":  "ARB",
+        "default_value":  "3000",
+        "service_ref":  "ARB",
+        "description":  "الحد الأقصى لمبلغ no-show (YER) الذي يمكن الاحتفاظ به من العربون",
+        "status":  "DRAFT",
+        "notes":  "min(٪ من العربون, cap_yer); Guard: G-LEDGER-INVARIANTS"
+    },
+    {
+        "var_key":  "VAR_ARB_NO_SHOW_KEEP_PCT",
+        "scope":  "ARB",
+        "default_value":  "20",
+        "service_ref":  "ARB",
+        "description":  "النسبة المئوية من العربون التي يمكن الاحتفاظ بها في حالة no-show",
+        "status":  "DRAFT",
+        "notes":  "تُقص من escrow وفق سياسة no-show; Guard: G-LEDGER-INVARIANTS"
+    },
+    {
+        "var_key":  "VAR_ARB_QUIET_HOURS",
+        "scope":  "ARB",
+        "default_value":  "22:00-08:00",
+        "service_ref":  "ARB",
+        "description":  "ساعات الهدوء لإرسال الإشعارات (تنسيق: HH:MM-HH:MM)",
+        "status":  "DRAFT",
+        "notes":  "Default: 22:00-08:00 (Asia/Aden); يتم تجاوزها للإشعارات العاجلة"
+    },
+    {
+        "var_key":  "VAR_ARB_RELEASE_DAYS",
+        "scope":  "ARB",
+        "default_value":  "3",
+        "service_ref":  "ARB",
+        "description":  "عدد الأيام الافتراضية قبل إتاحة تحرير العربون (Escrow Release) بعد إكمال الطلب",
+        "status":  "DRAFT",
+        "notes":  "تُستخدم في سياسات ARB/KNZ للنزاعات والتسوية"
+    },
+    {
+        "var_key":  "VAR_AUC_ENABLED",
+        "scope":  "KNZ",
+        "default_value":  "true",
+        "service_ref":  "KNZ",
+        "description":  "تفعيل وحدة المزاد في KNZ على مستوى السياسة",
+        "status":  "DRAFT",
+        "notes":  "Baseline v1.1: المزاد مفعّل (مع حوكمة ARB/WLT)"
+    },
+    {
+        "var_key":  "VAR_CHAT_RETENTION_DAYS",
+        "scope":  "GLOBAL",
+        "default_value":  "30",
+        "service_ref":  "GLOBAL",
+        "description":  "عدد أيام الاحتفاظ بسجلات الدردشة",
+        "status":  "DRAFT",
+        "notes":  "Requires privacy approval"
+    },
+    {
+        "var_key":  "VAR_COD_COVERAGE_RATIO",
+        "scope":  "WLT",
+        "default_value":  "0.5",
+        "service_ref":  "WLT",
+        "description":  "نسبة التغطية المستهدفة لطلبات COD من float الكباتن",
+        "status":  "DRAFT",
+        "notes":  "تُستخدم في سياسات COD exposure"
+    },
+    {
+        "var_key":  "VAR_COD_FLOAT_MIN",
+        "scope":  "WLT",
+        "default_value":  "50000",
+        "service_ref":  "WLT",
+        "description":  "الحد الأدنى للـfloat المطلوب للكابتن لقبول طلبات COD",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-LEDGER-INVARIANTS; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_CHAT_ENCRYPTION_KEY",
+        "scope":  "ESF",
+        "default_value":  "PLACEHOLDER_ESF_CHAT_KEY",
+        "service_ref":  "ESF",
+        "description":  "مفتاح التشفير للدردشة (64 hex characters = 32 bytes)",
+        "status":  "DRAFT",
+        "notes":  "Vault reference - encrypted; يجب أن يكون 64 hex chars"
+    },
+    {
+        "var_key":  "VAR_ESF_DEDUP_HOURS",
+        "scope":  "ESF",
+        "default_value":  "24",
+        "service_ref":  "ESF",
+        "description":  "نافذة منع التكرار لإشعارات المتبرعين (بالساعات)",
+        "status":  "DRAFT",
+        "notes":  "Default: 24 hours; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_DONOR_COOLDOWN_DAYS",
+        "scope":  "ESF",
+        "default_value":  "90",
+        "service_ref":  "ESF",
+        "description":  "مدة الانتظار بالأيام بعد التبرع قبل السماح بالتبرع مرة أخرى",
+        "status":  "DRAFT",
+        "notes":  "Default: 90 days; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_EMERGENCY_NOTIFICATION_TIMEOUT_SECONDS",
+        "scope":  "ESF",
+        "default_value":  "60",
+        "service_ref":  "ESF",
+        "description":  "الوقت الأقصى بالثواني لإرسال إشعار طوارئ",
+        "status":  "DRAFT",
+        "notes":  "Default: 60 seconds; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_MATCH_BATCH_SIZE",
+        "scope":  "ESF",
+        "default_value":  "10",
+        "service_ref":  "ESF",
+        "description":  "عدد المطابقات المرسلة لكل طلب تبرع",
+        "status":  "DRAFT",
+        "notes":  "Default: 10 matches per request; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_MATCH_EXPIRY_HOURS",
+        "scope":  "ESF",
+        "default_value":  "24",
+        "service_ref":  "ESF",
+        "description":  "مدة صلاحية المطابقة بالساعات قبل انتهاء صلاحيتها تلقائياً",
+        "status":  "DRAFT",
+        "notes":  "Default: 24 hours; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_MAX_RADIUS_KM",
+        "scope":  "ESF",
+        "default_value":  "50",
+        "service_ref":  "ESF",
+        "description":  "أقصى نصف قطر بالكيلومترات للبحث عن متبرعين متوافقين",
+        "status":  "DRAFT",
+        "notes":  "Default: 50 km; Scope: Zone\u003eCity\u003eService\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_NOTIFICATION_WINDOW",
+        "scope":  "ESF",
+        "default_value":  "08:00-22:00",
+        "service_ref":  "ESF",
+        "description":  "نطاق إرسال التنبيهات لخدمة اسعِفني",
+        "status":  "DRAFT",
+        "notes":  "خصوصية عالية"
+    },
+    {
+        "var_key":  "VAR_ESF_QUIET_HOURS",
+        "scope":  "ESF",
+        "default_value":  "22:00-08:00",
+        "service_ref":  "ESF",
+        "description":  "ساعات الهدوء لتجنب إزعاج المتبرعين (تنسيق: HH:MM-HH:MM)",
+        "status":  "DRAFT",
+        "notes":  "Default: 22:00-08:00; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_REMATCH_MAX_ATTEMPTS",
+        "scope":  "ESF",
+        "default_value":  "3",
+        "service_ref":  "ESF",
+        "description":  "الحد الأقصى لعدد محاولات إعادة المطابقة لكل طلب",
+        "status":  "DRAFT",
+        "notes":  "Default: 3 attempts; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_REQUEST_EXPIRY_HOURS",
+        "scope":  "ESF",
+        "default_value":  "24",
+        "service_ref":  "ESF",
+        "description":  "مدة صلاحية الطلب بالساعات قبل الإغلاق التلقائي",
+        "status":  "DRAFT",
+        "notes":  "Default: 24 hours; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_ESF_SLA_MATCH_MINUTES",
+        "scope":  "ESF",
+        "default_value":  "30",
+        "service_ref":  "ESF",
+        "description":  "الهدف الزمني بالدقائق لإتمام المطابقة",
+        "status":  "DRAFT",
+        "notes":  "Default: 30 minutes; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_CACHE_TTL_SEC",
+        "scope":  "GLOBAL",
+        "default_value":  "30",
+        "service_ref":  "GLOBAL",
+        "description":  "مدة تخزين الكاش بالثواني لبيانات الخريطة الحرارية",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "GLOBAL",
+        "description":  "تفعيل/تعطيل الخريطة الحرارية عالمياً",
+        "status":  "DRAFT",
+        "notes":  "Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_MATERIALIZED_VIEW_REFRESH_MIN",
+        "scope":  "GLOBAL",
+        "default_value":  "5",
+        "service_ref":  "GLOBAL",
+        "description":  "فترة تحديث Materialized View بالدقائق للخريطة الحرارية",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_MAX_TILES",
+        "scope":  "GLOBAL",
+        "default_value":  "1000",
+        "service_ref":  "GLOBAL",
+        "description":  "الحد الأقصى لعدد المربعات في استعلام الخريطة الحرارية",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_PRIVACY_MASK_RADIUS_M",
+        "scope":  "GLOBAL",
+        "default_value":  "100",
+        "service_ref":  "GLOBAL",
+        "description":  "نصف قطر الإخفاء بالأمتار (لا تظهر مواقع ضمن X متر من موقع دقيق)",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-PRIVACY-EXPORT; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_PRIVACY_MIN_POINTS",
+        "scope":  "GLOBAL",
+        "default_value":  "5",
+        "service_ref":  "GLOBAL",
+        "description":  "الحد الأدنى لعدد النقاط (طلبات/كباتن) لإظهار المربع في الخريطة الحرارية",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-PRIVACY-EXPORT; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_REFRESH_SEC",
+        "scope":  "GLOBAL",
+        "default_value":  "60",
+        "service_ref":  "GLOBAL",
+        "description":  "فترة التحديث بالثواني للخريطة الحرارية (DASH-OPS/FLEET/CAPTAIN)",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_REFRESH_SEC_PRO",
+        "scope":  "GLOBAL",
+        "default_value":  "300",
+        "service_ref":  "GLOBAL",
+        "description":  "فترة التحديث بالثواني للخريطة الحرارية للشريك برو",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_HEATMAP_TILE_SIZE_M",
+        "scope":  "GLOBAL",
+        "default_value":  "500",
+        "service_ref":  "GLOBAL",
+        "description":  "حجم المربع بالأمتار للخريطة الحرارية (500m × 500m)",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_IDEMPOTENCY_TTL_HOURS",
+        "scope":  "GLOBAL",
+        "default_value":  "24",
+        "service_ref":  "GLOBAL",
+        "description":  "مدة صلاحية مفاتيح Idempotency قبل السماح بإعادة الاستخدام (بالساعات)",
+        "status":  "DRAFT",
+        "notes":  "يُستخدم من حارس G-IDEMPOTENCY؛ التخزين في مخزن مركزي (مثلاً Redis)"
+    },
+    {
+        "var_key":  "VAR_INFRA_API_BASE_URL_RENDER",
+        "scope":  "GLOBAL",
+        "default_value":  "PLACEHOLDER_RENDER_API_URL",
+        "service_ref":  "GLOBAL",
+        "description":  "Base URL لـ Render API",
+        "status":  "DRAFT",
+        "notes":  "Vault reference - لا تخزن في الكود"
+    },
+    {
+        "var_key":  "VAR_INFRA_CDN_PROVIDER",
+        "scope":  "GLOBAL",
+        "default_value":  "bunny",
+        "service_ref":  "GLOBAL",
+        "description":  "مزوّد CDN",
+        "status":  "DRAFT",
+        "notes":  "قابل للتغيير من لوحة التحكم"
+    },
+    {
+        "var_key":  "VAR_INFRA_DB_CLUSTER_URI",
+        "scope":  "GLOBAL",
+        "default_value":  "PLACEHOLDER_DB_CLUSTER_URI",
+        "service_ref":  "GLOBAL",
+        "description":  "Database cluster URI",
+        "status":  "DRAFT",
+        "notes":  "Vault reference - encrypted"
+    },
+    {
+        "var_key":  "VAR_INFRA_MONITORING_PROVIDER",
+        "scope":  "GLOBAL",
+        "default_value":  "grafana",
+        "service_ref":  "GLOBAL",
+        "description":  "مزوّد Monitoring",
+        "status":  "DRAFT",
+        "notes":  "Grafana/Prometheus/OpenTelemetry"
+    },
+    {
+        "var_key":  "VAR_KNZ_FEE_FLAT_YER",
+        "scope":  "KNZ",
+        "default_value":  "0",
+        "service_ref":  "KNZ",
+        "description":  "مبلغ ثابت لرسم المنصة في KNZ (YER وحدات صغرى)",
+        "status":  "DRAFT",
+        "notes":  "Baseline v1.1؛ عادة 0 مع استخدام نسبة مئوية فقط"
+    },
+    {
+        "var_key":  "VAR_KNZ_FEE_PCT",
+        "scope":  "KNZ",
+        "default_value":  "3",
+        "service_ref":  "KNZ",
+        "description":  "نسبة رسم المنصة الافتراضية في KNZ (٪ من إجمالي الطلب)",
+        "status":  "DRAFT",
+        "notes":  "Baseline v1.1؛ يمكن تعديلها من لوحة التحكم"
+    },
+    {
+        "var_key":  "VAR_KNZ_FEE_TYPE",
+        "scope":  "KNZ",
+        "default_value":  "percent",
+        "service_ref":  "KNZ",
+        "description":  "نوع رسم المنصة في KNZ (percent/flat/mixed)",
+        "status":  "DRAFT",
+        "notes":  "Baseline: percent; overrides عبر fee profiles"
+    },
+    {
+        "var_key":  "VAR_KNZ_IMAGE_MAX_COUNT",
+        "scope":  "KNZ",
+        "default_value":  "10",
+        "service_ref":  "KNZ",
+        "description":  "الحد الأقصى لعدد الصور لكل إعلان KNZ",
+        "status":  "DRAFT",
+        "notes":  "يُستخدم مع KNZ_CONFIG.MAX_LISTING_IMAGES لتقييد الإسراف في الوسائط"
+    },
+    {
+        "var_key":  "VAR_KNZ_IMAGE_MAX_SIZE_MB",
+        "scope":  "KNZ",
+        "default_value":  "5",
+        "service_ref":  "KNZ",
+        "description":  "الحد الأقصى لحجم كل صورة (ميجابايت) في KNZ",
+        "status":  "DRAFT",
+        "notes":  "يجب تطبيقه في طبقة رفع الوسائط/الـ CDN"
+    },
+    {
+        "var_key":  "VAR_LEDGER_STEPUP_REQUIRED",
+        "scope":  "GLOBAL",
+        "default_value":  "ENABLED",
+        "service_ref":  "WLT",
+        "description":  "تفعيل خطوة التحقق الإضافية للعمليات المالية الحساسة",
+        "status":  "DRAFT",
+        "notes":  "[TBD] confirmation from finance"
+    },
+    {
+        "var_key":  "VAR_LISTING_LIMITS_BY_LEVEL",
+        "scope":  "KNZ",
+        "default_value":  "{\"new\":3,\"trusted\":10,\"pro\":30}",
+        "service_ref":  "KNZ",
+        "description":  "حد أقصى لعدد الإعلانات المفتوحة لكل مستوى بائع في KNZ",
+        "status":  "DRAFT",
+        "notes":  "يتطلب وجود seller_level في نموذج البائع لتطبيقه كـ gate"
+    },
+    {
+        "var_key":  "VAR_MASTER_OAS_VERSION",
+        "scope":  "GLOBAL",
+        "default_value":  "2.0.0",
+        "service_ref":  "MASTER-OAS",
+        "description":  "Head version of oas/Master_OpenAPI.yaml",
+        "status":  "LOCKED",
+        "notes":  "Governed by DEC-OAS-BRIDGE-2025-11-20"
+    },
+    {
+        "var_key":  "VAR_MRF_CHAT_ENCRYPTION_KEY",
+        "scope":  "MRF",
+        "default_value":  "PLACEHOLDER_MRF_CHAT_KEY",
+        "service_ref":  "MRF",
+        "description":  "مفتاح التشفير للدردشة (64 hex characters = 32 bytes)",
+        "status":  "DRAFT",
+        "notes":  "Vault reference - encrypted; يجب أن يكون 64 hex chars"
+    },
+    {
+        "var_key":  "VAR_MRF_CHAT_RETENTION_DAYS",
+        "scope":  "MRF",
+        "default_value":  "30",
+        "service_ref":  "MRF",
+        "description":  "عدد أيام الاحتفاظ برسائل الدردشة قبل الحذف",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-PRIVACY-EXPORT; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_MRF_MATCH_THRESHOLD",
+        "scope":  "MRF",
+        "default_value":  "0.6",
+        "service_ref":  "MRF",
+        "description":  "عتبة التشابه المطلوبة للمطابقة بين التقارير (0.0-1.0)",
+        "status":  "DRAFT",
+        "notes":  "Default: 0.6; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_MRF_MAX_MATCH_AGE_DAYS",
+        "scope":  "MRF",
+        "default_value":  "90",
+        "service_ref":  "MRF",
+        "description":  "الحد الأقصى لعمر التقارير للمطابقة (بالأيام)",
+        "status":  "DRAFT",
+        "notes":  "Default: 90 days; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_MRF_MAX_MATCH_CANDIDATES",
+        "scope":  "MRF",
+        "default_value":  "50",
+        "service_ref":  "MRF",
+        "description":  "الحد الأقصى لعدد المرشحين للمطابقة لكل تقرير",
+        "status":  "DRAFT",
+        "notes":  "Default: 50; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_MRF_RATE_LIMIT_MESSAGES_PER_HOUR",
+        "scope":  "MRF",
+        "default_value":  "50",
+        "service_ref":  "MRF",
+        "description":  "الحد الأقصى لعدد الرسائل التي يمكن إرسالها لكل مستخدم في الساعة",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-RATE-LIMIT; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_MRF_RATE_LIMIT_REPORTS_PER_DAY",
+        "scope":  "MRF",
+        "default_value":  "10",
+        "service_ref":  "MRF",
+        "description":  "الحد الأقصى لعدد التقارير التي يمكن إنشاؤها لكل مستخدم في اليوم",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-RATE-LIMIT; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_MRF_REPORT_EXPIRY_DAYS",
+        "scope":  "MRF",
+        "default_value":  "90",
+        "service_ref":  "MRF",
+        "description":  "عدد أيام انتهاء صلاحية التقرير قبل الإغلاق التلقائي",
+        "status":  "DRAFT",
+        "notes":  "Default: 90 days; Scope: Service\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_OAS_OPENAPI_PURITY_THRESHOLD",
+        "scope":  "GLOBAL",
+        "default_value":  "0.98",
+        "service_ref":  "GLOBAL",
+        "description":  "Target parity ratio for SSoT services (KWD/MRF/KNZ/ESF/AMN)",
+        "status":  "LOCKED",
+        "notes":  "G-PARITY-OPENAPI guard fail mode threshold"
+    },
+    {
+        "var_key":  "VAR_PARTNER_CHAT_AUTO_RESPONSE",
+        "scope":  "STORE",
+        "default_value":  "true",
+        "service_ref":  "DSH",
+        "description":  "تفعيل الرد التلقائي على الدردشة",
+        "status":  "READY",
+        "notes":  "Scope: Per Store; Auto-response for chat"
+    },
+    {
+        "var_key":  "VAR_PARTNER_DASHBOARD_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "DSH",
+        "description":  "تفعيل لوحة تحكم الشركاء",
+        "status":  "READY",
+        "notes":  "Scope: Global; Controls partner dashboard access"
+    },
+    {
+        "var_key":  "VAR_PARTNER_DELIVERY_RADIUS_MAX",
+        "scope":  "STORE",
+        "default_value":  "15",
+        "service_ref":  "DSH",
+        "description":  "نصف قطر التوصيل الأقصى بالكيلومترات",
+        "status":  "READY",
+        "notes":  "Scope: Per Store; Maximum delivery radius"
+    },
+    {
+        "var_key":  "VAR_PARTNER_INVENTORY_LOW_THRESHOLD",
+        "scope":  "ITEM",
+        "default_value":  "10",
+        "service_ref":  "DSH",
+        "description":  "حد التنبيه المنخفض للمخزون",
+        "status":  "READY",
+        "notes":  "Scope: Per Item; Low inventory alert threshold"
+    },
+    {
+        "var_key":  "VAR_PARTNER_MAX_STORES_PER_PARTNER",
+        "scope":  "PARTNER",
+        "default_value":  "5",
+        "service_ref":  "DSH",
+        "description":  "الحد الأقصى لعدد المتاجر لكل شريك",
+        "status":  "READY",
+        "notes":  "Scope: Per Partner; Limits store creation"
+    },
+    {
+        "var_key":  "VAR_PARTNER_MEDIA_MAX_SIZE_MB",
+        "scope":  "GLOBAL",
+        "default_value":  "10",
+        "service_ref":  "DSH",
+        "description":  "الحد الأقصى لحجم ملف الوسائط بالميجابايت",
+        "status":  "READY",
+        "notes":  "Scope: Global; Maximum media file size"
+    },
+    {
+        "var_key":  "VAR_PARTNER_ORDER_AUTO_ACCEPT_TIMEOUT",
+        "scope":  "STORE",
+        "default_value":  "300",
+        "service_ref":  "DSH",
+        "description":  "مهلة قبول الطلب تلقائياً بالثواني",
+        "status":  "READY",
+        "notes":  "Scope: Per Store; Auto-accept timeout in seconds"
+    },
+    {
+        "var_key":  "VAR_PARTNER_PAYMENT_METHODS_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "cash,card,wallet",
+        "service_ref":  "DSH",
+        "description":  "طرق الدفع المفعلة للشركاء",
+        "status":  "READY",
+        "notes":  "Scope: Global; Comma-separated payment methods"
+    },
+    {
+        "var_key":  "VAR_PARTNER_PROMOTION_MAX_DISCOUNT",
+        "scope":  "STORE",
+        "default_value":  "50",
+        "service_ref":  "DSH",
+        "description":  "الحد الأقصى للخصم المئوي في العروض",
+        "status":  "READY",
+        "notes":  "Scope: Per Store; Maximum discount percentage"
+    },
+    {
+        "var_key":  "VAR_PARTNER_REPORTING_FREQUENCY",
+        "scope":  "STORE",
+        "default_value":  "daily",
+        "service_ref":  "DSH",
+        "description":  "تكرار إرسال التقارير",
+        "status":  "READY",
+        "notes":  "Scope: Per Store; Reporting frequency (daily/weekly/monthly)"
+    },
+    {
+        "var_key":  "VAR_PARTNER_SETTLEMENT_AUTO_PROCESS",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "FIN",
+        "description":  "معالجة التسويات تلقائياً",
+        "status":  "READY",
+        "notes":  "Scope: Global; Auto-process settlements"
+    },
+    {
+        "var_key":  "VAR_PARTNER_SUPPORT_HOURS",
+        "scope":  "GLOBAL",
+        "default_value":  "24/7",
+        "service_ref":  "DSH",
+        "description":  "ساعات دعم الشركاء",
+        "status":  "READY",
+        "notes":  "Scope: Global; Partner support hours"
+    },
+    {
+        "var_key":  "VAR_RIDER_COD_CAP",
+        "scope":  "WLT",
+        "default_value":  "200000",
+        "service_ref":  "WLT",
+        "description":  "الحد الأقصى لمبلغ COD الذي يمكن أن يحمله الكابتن",
+        "status":  "DRAFT",
+        "notes":  "يتوافق مع سياسات المخاطر في WLT"
+    },
+    {
+        "var_key":  "VAR_RIDER_MAX_WALLET_CHANGE_PER_DAY_YER",
+        "scope":  "WLT",
+        "default_value":  "5000",
+        "service_ref":  "WLT",
+        "description":  "أقصى إجمالي فكة إلكترونية يمكن أن ينفذها الكابتن في اليوم",
+        "status":  "DRAFT",
+        "notes":  "يحد من سوء الاستخدام؛ يرتبط بتقارير Wallet Change by Captain"
+    },
+    {
+        "var_key":  "VAR_RUNTIME_TIMEZONE",
+        "scope":  "GLOBAL",
+        "default_value":  "Asia/Aden",
+        "service_ref":  "GLOBAL",
+        "description":  "المنطقة الزمنية الافتراضية لجميع الخدمات",
+        "status":  "LOCKED",
+        "notes":  "مذكور في AI GUIDE"
+    },
+    {
+        "var_key":  "VAR_SEARCH_AUTOSUGGEST_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "GLOBAL",
+        "description":  "تفعيل ميزة الاقتراحات الفورية في البحث (Typeahead)",
+        "status":  "DRAFT",
+        "notes":  "Scope: Global; يمكن تخصيص السلوك عبر محرك البحث الموحد"
+    },
+    {
+        "var_key":  "VAR_SEARCH_AUTOSUGGEST_MIN_CHARS",
+        "scope":  "GLOBAL",
+        "default_value":  "2",
+        "service_ref":  "GLOBAL",
+        "description":  "أدنى عدد حروف لتفعيل الاقتراحات الفورية",
+        "status":  "DRAFT",
+        "notes":  "Default: 2; يجب موازنته مع الأداء وتجربة المستخدم"
+    },
+    {
+        "var_key":  "VAR_SEARCH_IMAGE_PROVIDER",
+        "scope":  "GLOBAL",
+        "default_value":  "google",
+        "service_ref":  "GLOBAL",
+        "description":  "مزوّد Image Search",
+        "status":  "DRAFT",
+        "notes":  "google/azure/aws - Default: DISABLED"
+    },
+    {
+        "var_key":  "VAR_SEARCH_VOICE_ENABLED_GLOBAL",
+        "scope":  "GLOBAL",
+        "default_value":  "false",
+        "service_ref":  "GLOBAL",
+        "description":  "تفعيل Voice Search عالمياً",
+        "status":  "DRAFT",
+        "notes":  "يتطلب قرار تفعيل - حالياً معطل"
+    },
+    {
+        "var_key":  "VAR_SEARCH_VOICE_PROVIDER",
+        "scope":  "GLOBAL",
+        "default_value":  "google",
+        "service_ref":  "GLOBAL",
+        "description":  "مزوّد Voice Search",
+        "status":  "DRAFT",
+        "notes":  "google/azure/aws - Default: DISABLED"
+    },
+    {
+        "var_key":  "VAR_SENSITIVE_CATEGORIES_VIEW_ONLY",
+        "scope":  "KNZ",
+        "default_value":  "[\"cars\",\"gold\",\"motorcycles\",\"high_value_real_estate\"]",
+        "service_ref":  "KNZ",
+        "description":  "قائمة الفئات الحساسة التي تعتبر browse-only (view-only) في KNZ",
+        "status":  "DRAFT",
+        "notes":  "يتم إجبار is_sensitive=true لها ومنع إكمال الطلبات عليها"
+    },
+    {
+        "var_key":  "VAR_SEO_INDEXABLE_CATEGORIES",
+        "scope":  "KNZ",
+        "default_value":  "[\"electronics\",\"appliances\",\"furniture\",\"tools\",\"books\"]",
+        "service_ref":  "KNZ",
+        "description":  "قائمة الفئات القابلة للفهرسة من محركات البحث في KNZ",
+        "status":  "DRAFT",
+        "notes":  "تُستخدم في طبقة الويب لتحديد index,follow للتصنيفات"
+    },
+    {
+        "var_key":  "VAR_SITE_CANONICAL_HOST",
+        "scope":  "GLOBAL",
+        "default_value":  "bthwani.com",
+        "service_ref":  "GLOBAL",
+        "description":  "الموقع الأساسي للموقع التسويقي",
+        "status":  "DRAFT",
+        "notes":  "Default: bthwani.com; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_STEPUP_SESSION_EXPIRY_MIN",
+        "scope":  "GLOBAL",
+        "default_value":  "5",
+        "service_ref":  "GLOBAL",
+        "description":  "مدة صلاحية جلسة Step-Up (بالدقائق)",
+        "status":  "DRAFT",
+        "notes":  "بعدها يلزم إعادة التحقق قبل أي فعل حساس جديد"
+    },
+    {
+        "var_key":  "VAR_SVC_ESF_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "ESF",
+        "description":  "تفعيل/تعطيل خدمة اسعِفني (ESF) عالمياً",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eService\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_SVC_MRF_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "MRF",
+        "description":  "تفعيل/تعطيل خدمة معروف (MRF) عالمياً",
+        "status":  "DRAFT",
+        "notes":  "Scope: Zone\u003eCity\u003eService\u003eGlobal"
+    },
+    {
+        "var_key":  "VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN",
+        "scope":  "GLOBAL",
+        "default_value":  "10000",
+        "service_ref":  "WLT",
+        "description":  "عتبة المبالغ الصغيرة التي يمكن تسويتها في أي وقت مع تحمل الشريك لرسوم الإيداع",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-LEDGER-INVARIANTS; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_DEEPLINKS_ENABLED",
+        "scope":  "GLOBAL",
+        "default_value":  "true",
+        "service_ref":  "GLOBAL",
+        "description":  "تفعيل Deep Links في الويب-آب",
+        "status":  "DRAFT",
+        "notes":  "Default: true; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_AMN_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "info_only",
+        "service_ref":  "AMN",
+        "description":  "وضع خدمة AMN في الويب (full/info_only/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: info_only; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_ARB_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "full",
+        "service_ref":  "ARB",
+        "description":  "وضع خدمة ARB في الويب (full/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: full; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_ESF_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "full",
+        "service_ref":  "ESF",
+        "description":  "وضع خدمة ESF في الويب (full/browse_only/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: full; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_KNZ_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "browse_only",
+        "service_ref":  "KNZ",
+        "description":  "وضع خدمة KNZ في الويب (full/browse_only/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: browse_only; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_KWD_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "search_details_only",
+        "service_ref":  "KWD",
+        "description":  "وضع خدمة KWD في الويب (full/search_details_only/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: search_details_only; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_MRF_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "full",
+        "service_ref":  "MRF",
+        "description":  "وضع خدمة MRF في الويب (full/browse_only/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: full; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_SND_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "full",
+        "service_ref":  "SND",
+        "description":  "وضع خدمة SND في الويب (full/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: full; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_FEATURE_WLT_MODE",
+        "scope":  "GLOBAL",
+        "default_value":  "embedded_only",
+        "service_ref":  "WLT",
+        "description":  "وضع خدمة WLT في الويب (embedded_only/hidden)",
+        "status":  "DRAFT",
+        "notes":  "Default: embedded_only; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBAPP_ROBOTS_INDEX",
+        "scope":  "GLOBAL",
+        "default_value":  "noindex",
+        "service_ref":  "GLOBAL",
+        "description":  "سياسة فهرسة محركات البحث للويب-آب (noindex/index)",
+        "status":  "DRAFT",
+        "notes":  "Default: noindex; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WEBHOOK_REPLAY_WINDOW_SEC",
+        "scope":  "GLOBAL",
+        "default_value":  "300",
+        "service_ref":  "GLOBAL",
+        "description":  "نافذة منع إعادة تشغيل Webhook (بالثواني)",
+        "status":  "DRAFT",
+        "notes":  "يُستخدم مع حارس G-WEBHOOK-HMAC≤300s; يتطلب تخزين nonces/معرفات الطلبات"
+    },
+    {
+        "var_key":  "VAR_WLT_P2P_MAX_PER_DAY_YER",
+        "scope":  "WLT",
+        "default_value":  "500000",
+        "service_ref":  "WLT",
+        "description":  "الحد الأقصى لإجمالي التحويلات الداخلية لكل حساب في اليوم (YER)",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-RATE-LIMIT; يساعد في تقليل مخاطر الاحتيال"
+    },
+    {
+        "var_key":  "VAR_WLT_P2P_MAX_PER_TX_YER",
+        "scope":  "WLT",
+        "default_value":  "100000",
+        "service_ref":  "WLT",
+        "description":  "الحد الأقصى لمبلغ التحويل الداخلي الواحد (YER)",
+        "status":  "DRAFT",
+        "notes":  "ينطبق على User→User/User→Captain/Partner→User; يضبط من لوحة التحكم"
+    },
+    {
+        "var_key":  "VAR_WLT_P2P_TRANSFERS_ENABLED",
+        "scope":  "WLT",
+        "default_value":  "false",
+        "service_ref":  "WLT",
+        "description":  "تفعيل التحويلات الداخلية بين الأطراف داخل محفظة بثواني (P2P/Internal)",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-LEDGER-INVARIANTS, G-RATE-LIMIT, G-STEPUP-GUARD; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WLT_PROVIDER_PRIMARY",
+        "scope":  "GLOBAL",
+        "default_value":  "kuraimi_epay",
+        "service_ref":  "WLT",
+        "description":  "مزوّد المحفظة/الدفع الأساسي",
+        "status":  "DRAFT",
+        "notes":  "Guard: G-LEDGER-INVARIANTS; Scope: Global"
+    },
+    {
+        "var_key":  "VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX",
+        "scope":  "GLOBAL",
+        "default_value":  "500",
+        "service_ref":  "WLT",
+        "description":  "أقصى عدد قيود لكل دفعة تسوية في WLT",
+        "status":  "DRAFT",
+        "notes":  "للتحكم في حجم دفعات التسوية والأداء"
+    }
+]

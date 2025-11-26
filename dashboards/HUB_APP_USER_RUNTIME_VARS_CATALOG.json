@@ -1,0 +1,290 @@
+[
+  {
+    "var_key": "VAR_APP_USER_SESSION_TIMEOUT_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "60",
+    "service_ref": "USER",
+    "description": "مهلة انتهاء الجلسة في تطبيق المستخدم (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SESSION-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_APP_USER_LOCATION_UPDATE_INTERVAL_SECONDS",
+    "scope": "APP-USER",
+    "default_value": "30",
+    "service_ref": "USER",
+    "description": "فترة تحديث الموقع الجغرافي للمستخدمين (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LOCATION-UPDATE"
+  },
+  {
+    "var_key": "VAR_APP_USER_CART_EXPIRY_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "30",
+    "service_ref": "USER",
+    "description": "مهلة انتهاء صلاحية سلة التسوق (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CART-EXPIRY"
+  },
+  {
+    "var_key": "VAR_APP_USER_ORDER_CANCELLATION_WINDOW_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "15",
+    "service_ref": "USER",
+    "description": "نافذة إلغاء الطلب بعد الإنشاء (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ORDER-CANCELLATION"
+  },
+  {
+    "var_key": "VAR_APP_USER_PAYMENT_TIMEOUT_SECONDS",
+    "scope": "APP-USER",
+    "default_value": "900",
+    "service_ref": "USER",
+    "description": "مهلة إكمال عملية الدفع (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PAYMENT-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_APP_USER_MAX_FAVORITE_STORES",
+    "scope": "APP-USER",
+    "default_value": "50",
+    "service_ref": "USER",
+    "description": "الحد الأقصى للمتاجر المفضلة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-FAVORITES"
+  },
+  {
+    "var_key": "VAR_APP_USER_MAX_ADDRESSES",
+    "scope": "APP-USER",
+    "default_value": "10",
+    "service_ref": "USER",
+    "description": "الحد الأقصى للعناوين المحفوظة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-ADDRESSES"
+  },
+  {
+    "var_key": "VAR_APP_USER_MINIMUM_WALLET_BALANCE",
+    "scope": "APP-USER",
+    "default_value": "10",
+    "service_ref": "USER",
+    "description": "الحد الأدنى لرصيد المحفظة المطلوب (بالريال)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MINIMUM-BALANCE"
+  },
+  {
+    "var_key": "VAR_APP_USER_ORDER_FEEDBACK_TIMEOUT_HOURS",
+    "scope": "APP-USER",
+    "default_value": "72",
+    "service_ref": "USER",
+    "description": "مهلة تقديم التقييم بعد إكمال الطلب (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-FEEDBACK-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_APP_USER_QUOTE_EXPIRY_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "30",
+    "service_ref": "USER",
+    "description": "مهلة صلاحية عروض أسعار الأمانة (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-QUOTE-EXPIRY"
+  },
+  {
+    "var_key": "VAR_APP_USER_LISTING_EXPIRY_DAYS",
+    "scope": "APP-USER",
+    "default_value": "30",
+    "service_ref": "USER",
+    "description": "مدة صلاحية القوائم في السوق (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LISTING-EXPIRY"
+  },
+  {
+    "var_key": "VAR_APP_USER_JOB_APPLICATION_DEADLINE_DAYS",
+    "scope": "APP-USER",
+    "default_value": "7",
+    "service_ref": "USER",
+    "description": "مهلة التقدم لوظائف كوادر (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-JOB-APPLICATION-DEADLINE"
+  },
+  {
+    "var_key": "VAR_APP_USER_REPORT_EXPIRY_DAYS",
+    "scope": "APP-USER",
+    "default_value": "90",
+    "service_ref": "USER",
+    "description": "مدة صلاحية بلاغات الضياع والعثور (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-REPORT-EXPIRY"
+  },
+  {
+    "var_key": "VAR_APP_USER_DONATION_REQUEST_EXPIRY_HOURS",
+    "scope": "APP-USER",
+    "default_value": "24",
+    "service_ref": "USER",
+    "description": "مهلة صلاحية طلبات التبرع بالدم (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-DONATION-REQUEST-EXPIRY"
+  },
+  {
+    "var_key": "VAR_APP_USER_ESCROW_DISPUTE_WINDOW_HOURS",
+    "scope": "APP-USER",
+    "default_value": "48",
+    "service_ref": "USER",
+    "description": "نافذة تقديم النزاع على العربون (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ESCROW-DISPUTE"
+  },
+  {
+    "var_key": "VAR_APP_USER_MAX_IMAGES_PER_LISTING",
+    "scope": "APP-USER",
+    "default_value": "10",
+    "service_ref": "USER",
+    "description": "الحد الأقصى للصور في قائمة السوق",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-LISTING-IMAGES"
+  },
+  {
+    "var_key": "VAR_APP_USER_CHAT_MESSAGE_LIMIT",
+    "scope": "APP-USER",
+    "default_value": "1000",
+    "service_ref": "USER",
+    "description": "الحد الأقصى لطول رسالة المحادثة (بالحروف)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CHAT-MESSAGE-LIMIT"
+  },
+  {
+    "var_key": "VAR_APP_USER_NOTIFICATION_RETENTION_DAYS",
+    "scope": "APP-USER",
+    "default_value": "30",
+    "service_ref": "USER",
+    "description": "مدة الاحتفاظ بالإشعارات (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-NOTIFICATION-RETENTION"
+  },
+  {
+    "var_key": "VAR_APP_USER_OFFLINE_DATA_RETENTION_HOURS",
+    "scope": "APP-USER",
+    "default_value": "24",
+    "service_ref": "USER",
+    "description": "مدة الاحتفاظ بالبيانات المحلية (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-OFFLINE-DATA-RETENTION"
+  },
+  {
+    "var_key": "VAR_APP_USER_SEARCH_CACHE_TIMEOUT_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "5",
+    "service_ref": "USER",
+    "description": "مهلة ذاكرة التخزين المؤقت للبحث (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SEARCH-CACHE"
+  },
+  {
+    "var_key": "VAR_APP_USER_MAX_CONCURRENT_REQUESTS",
+    "scope": "APP-USER",
+    "default_value": "5",
+    "service_ref": "USER",
+    "description": "الحد الأقصى للطلبات المتزامنة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-CONCURRENT-REQUESTS"
+  },
+  {
+    "var_key": "VAR_APP_USER_IMAGE_COMPRESSION_QUALITY",
+    "scope": "APP-USER",
+    "default_value": "0.8",
+    "service_ref": "USER",
+    "description": "جودة ضغط الصور (0-1)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-IMAGE-COMPRESSION"
+  },
+  {
+    "var_key": "VAR_APP_USER_LOCATION_ACCURACY_METERS",
+    "scope": "APP-USER",
+    "default_value": "50",
+    "service_ref": "USER",
+    "description": "دقة تحديد الموقع المطلوبة (بالأمتار)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LOCATION-ACCURACY"
+  },
+  {
+    "var_key": "VAR_APP_USER_NETWORK_RETRY_ATTEMPTS",
+    "scope": "APP-USER",
+    "default_value": "3",
+    "service_ref": "USER",
+    "description": "عدد محاولات إعادة الاتصال بالشبكة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-NETWORK-RETRY"
+  },
+  {
+    "var_key": "VAR_APP_USER_BACKGROUND_REFRESH_INTERVAL_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "15",
+    "service_ref": "USER",
+    "description": "فترة تحديث البيانات في الخلفية (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-BACKGROUND-REFRESH"
+  },
+  {
+    "var_key": "VAR_APP_USER_ANALYTICS_TRACKING_ENABLED",
+    "scope": "APP-USER",
+    "default_value": "true",
+    "service_ref": "USER",
+    "description": "تفعيل تتبع التحليلات",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ANALYTICS-TRACKING"
+  },
+  {
+    "var_key": "VAR_APP_USER_CRASH_REPORTING_ENABLED",
+    "scope": "APP-USER",
+    "default_value": "true",
+    "service_ref": "USER",
+    "description": "تفعيل الإبلاغ عن الأعطال",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CRASH-REPORTING"
+  },
+  {
+    "var_key": "VAR_APP_USER_DATA_SHARING_CONSENT",
+    "scope": "APP-USER",
+    "default_value": "false",
+    "service_ref": "USER",
+    "description": "موافقة مشاركة البيانات",
+    "status": "ACTIVE",
+    "notes": "Guard: G-DATA-SHARING"
+  },
+  {
+    "var_key": "VAR_APP_USER_PERSONALIZATION_ENABLED",
+    "scope": "APP-USER",
+    "default_value": "true",
+    "service_ref": "USER",
+    "description": "تفعيل التخصيص الشخصي",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PERSONALIZATION"
+  },
+  {
+    "var_key": "VAR_APP_USER_AD_PERSONALIZATION_ENABLED",
+    "scope": "APP-USER",
+    "default_value": "false",
+    "service_ref": "USER",
+    "description": "تفعيل تخصيص الإعلانات",
+    "status": "ACTIVE",
+    "notes": "Guard: G-AD-PERSONALIZATION"
+  },
+  {
+    "var_key": "VAR_APP_USER_MAX_LOGIN_ATTEMPTS",
+    "scope": "APP-USER",
+    "default_value": "5",
+    "service_ref": "USER",
+    "description": "الحد الأقصى لمحاولات تسجيل الدخول",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-LOGIN-ATTEMPTS"
+  },
+  {
+    "var_key": "VAR_APP_USER_ACCOUNT_LOCKOUT_DURATION_MINUTES",
+    "scope": "APP-USER",
+    "default_value": "30",
+    "service_ref": "USER",
+    "description": "مدة قفل الحساب بعد فشل تسجيل الدخول (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ACCOUNT-LOCKOUT"
+  }
+]

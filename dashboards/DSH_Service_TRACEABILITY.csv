@@ -1,0 +1,6 @@
+﻿surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
+DASH-HR,HR_EMPLOYEES_LIST,list_employees,hr_employees_list,GET,/api/dsh/hr/employees,dash_user,TRUE,عرض قائمة الموظفين
+DASH-HR,HR_EMPLOYEE_CREATE,create_employee,hr_employee_create,POST,/api/dsh/hr/employees,dash_user,TRUE,إنشاء موظف
+DASH-HR,HR_EMPLOYEE_GET,get_employee,hr_employee_get,GET,/api/dsh/hr/employees/{employee_id},dash_user,TRUE,عرض بيانات الموظف
+DASH-HR,HR_EMPLOYEE_UPDATE,update_employee,hr_employee_update,PATCH,/api/dsh/hr/employees/{employee_id},dash_user,TRUE,تحديث بيانات الموظف
+DASH-HR,HR_EMPLOYEE_DEACTIVATE,deactivate_employee,hr_employee_deactivate,POST,/api/dsh/hr/employees/{employee_id}/deactivate,dash_user,TRUE,إلغاء تفعيل الموظف

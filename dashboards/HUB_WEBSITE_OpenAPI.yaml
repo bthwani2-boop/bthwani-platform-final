@@ -1,0 +1,3160 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Website API
+  description: Complete Website Public API for BThwani Platform - Landing Page & Public Content
+  version: 1.0.0
+  contact:
+    name: BThwani Platform Support
+    email: support@bthwani.com
+servers:
+- url: https://bthwani.com/api
+  description: Production Server
+- url: https://staging.bthwani.com/api
+  description: Staging Server
+security:
+- bearerAuth: []
+paths:
+  /website/hero:
+    get:
+      operationId: websiteHeroView
+      description: Get hero section content with video and main message
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HeroResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: hero_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services:
+    get:
+      operationId: websiteServicesView
+      description: Get overview of all six services
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServicesOverviewResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: services_overview
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/dsh:
+    get:
+      operationId: websiteDshServicePage
+      description: Get detailed DSH service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: dsh_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/amn:
+    get:
+      operationId: websiteAmnServicePage
+      description: Get detailed AMN service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: amn_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/knz:
+    get:
+      operationId: websiteKnzServicePage
+      description: Get detailed KNZ service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: knz_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/kwd:
+    get:
+      operationId: websiteKwdServicePage
+      description: Get detailed KWD service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: kwd_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/mrf:
+    get:
+      operationId: websiteMrfServicePage
+      description: Get detailed MRF service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: mrf_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/esf:
+    get:
+      operationId: websiteEsfServicePage
+      description: Get detailed ESF service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: esf_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/services/snd:
+    get:
+      operationId: websiteSndServicePage
+      description: Get detailed SND service page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: snd_service_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/stats:
+    get:
+      operationId: websiteStatsView
+      description: Get website statistics and key numbers
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: stats_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/testimonials:
+    get:
+      operationId: websiteTestimonialsView
+      description: Get customer testimonials and reviews
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestimonialsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: testimonials
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/news:
+    get:
+      operationId: websiteNewsView
+      description: Get latest news and updates
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: news_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/contact:
+    get:
+      operationId: websiteContactView
+      description: Get contact information and map
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: contact_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+    post:
+      operationId: websiteContactForm
+      description: Submit contact form
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactFormResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: contact_form
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactFormRequest'
+  /website/navigation:
+    get:
+      operationId: websiteNavHeader
+      description: Get header navigation content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NavigationResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: header_navigation
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/footer:
+    get:
+      operationId: websiteNavFooter
+      description: Get footer navigation content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FooterResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: footer_navigation
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/join:
+    get:
+      operationId: websiteJoinPage
+      description: Get join page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinPageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: join_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/join/captain:
+    get:
+      operationId: websiteJoinCaptain
+      description: Get captain join page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinCaptainResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: join_captain
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+    post:
+      operationId: websiteCaptainForm
+      description: Submit captain registration form
+      responses:
+        '201':
+          description: Registration submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinFormResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: captain_form
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainJoinRequest'
+  /website/join/partner:
+    get:
+      operationId: websiteJoinPartner
+      description: Get partner join page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinPartnerResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: join_partner
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+    post:
+      operationId: websitePartnerForm
+      description: Submit partner registration form
+      responses:
+        '201':
+          description: Registration submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinFormResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: partner_form
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerJoinRequest'
+  /website/join/employee:
+    get:
+      operationId: websiteJoinEmployee
+      description: Get employee join page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinEmployeeResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: join_employee
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+    post:
+      operationId: websiteEmployeeForm
+      description: Submit employee application form
+      responses:
+        '201':
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinFormResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: employee_form
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeJoinRequest'
+  /website/about:
+    get:
+      operationId: websiteAboutPage
+      description: Get about page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AboutPageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: about_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/about/mission:
+    get:
+      operationId: websiteMissionView
+      description: Get mission and vision section
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MissionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: mission_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/about/team:
+    get:
+      operationId: websiteTeamView
+      description: Get team section content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: team_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/about/values:
+    get:
+      operationId: websiteValuesView
+      description: Get values and principles section
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValuesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: values_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/about/impact:
+    get:
+      operationId: websiteImpactView
+      description: Get impact and achievements section
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImpactResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: impact_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/about/awards:
+    get:
+      operationId: websiteAwardsView
+      description: Get awards and recognition section
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AwardsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: awards_section
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/blog:
+    get:
+      operationId: websiteBlogPage
+      description: Get blog homepage content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogHomeResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: blog_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 12
+  /website/blog/{post_id}:
+    get:
+      operationId: websiteBlogPost
+      description: Get individual blog post
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogPostResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: blog_post
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+      parameters:
+      - name: post_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /website/blog/category/{category}:
+    get:
+      operationId: websiteBlogCategory
+      description: Get blog posts by category
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogCategoryResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: blog_category
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+      parameters:
+      - name: category
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+  /website/blog/search:
+    get:
+      operationId: websiteBlogSearch
+      description: Search blog posts
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogSearchResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: blog_search
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+  /website/blog/tags:
+    get:
+      operationId: websiteBlogTags
+      description: Get blog tags
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogTagsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: blog_tags
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/legal/privacy:
+    get:
+      operationId: websitePrivacyPolicy
+      description: Get privacy policy content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalDocumentResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: privacy_policy
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/legal/terms:
+    get:
+      operationId: websiteTermsConditions
+      description: Get terms and conditions content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalDocumentResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: terms_conditions
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/legal/cookies:
+    get:
+      operationId: websiteCookiesPolicy
+      description: Get cookies policy content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalDocumentResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: cookies_policy
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/contact/locations:
+    get:
+      operationId: websiteContactLocations
+      description: Get office locations
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactLocationsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: contact_locations
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/support:
+    get:
+      operationId: websiteSupportCenter
+      description: Get support center content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportCenterResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: support_center
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/newsletter/subscribe:
+    post:
+      operationId: websiteNewsletterSubscribe
+      description: Subscribe to newsletter
+      responses:
+        '201':
+          description: Successfully subscribed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsletterResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: newsletter_subscribe
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsletterSubscribeRequest'
+  /website/newsletter/unsubscribe:
+    post:
+      operationId: websiteNewsletterUnsubscribe
+      description: Unsubscribe from newsletter
+      responses:
+        '200':
+          description: Successfully unsubscribed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: newsletter_unsubscribe
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsletterUnsubscribeRequest'
+  /website/search:
+    get:
+      operationId: websiteGlobalSearch
+      description: Global website search
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlobalSearchResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: global_search
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+      - name: type
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - all
+          - pages
+          - blog
+          - services
+  /website/search/results:
+    get:
+      operationId: websiteSearchResults
+      description: Get detailed search results
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResultsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: search_results
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 100
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+  /website/language:
+    patch:
+      operationId: websiteLanguageSwitcher
+      description: Switch website language
+      responses:
+        '200':
+          description: Language switched
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LanguageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: language_switcher
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LanguageSwitchRequest'
+  /website/currency:
+    patch:
+      operationId: websiteCurrencySwitcher
+      description: Switch display currency
+      responses:
+        '200':
+          description: Currency switched
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: currency_switcher
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CurrencySwitchRequest'
+  /website/theme:
+    patch:
+      operationId: websiteThemeSwitcher
+      description: Switch between light and dark theme
+      responses:
+        '200':
+          description: Theme switched
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThemeResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: theme_switcher
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ThemeSwitchRequest'
+  /website/social:
+    get:
+      operationId: websiteSocialLinks
+      description: Get social media links
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SocialLinksResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: social_links
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/share:
+    post:
+      operationId: websiteShareButtons
+      description: Handle social media sharing
+      responses:
+        '200':
+          description: Share tracked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: share_buttons
+      x-entity-code: WEBSITE
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: public
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareRequest'
+  /website/analytics/track:
+    post:
+      operationId: websiteAnalyticsTracking
+      description: Track website analytics events
+      responses:
+        '200':
+          description: Event tracked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: analytics_tracking
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalyticsEventRequest'
+  /website/seo/meta:
+    get:
+      operationId: websiteSeoMetaTags
+      description: Get SEO meta tags for current page
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeoMetaResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: seo_meta_tags
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+      parameters:
+      - name: url
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uri
+  /website/sitemap.xml:
+    get:
+      operationId: websiteSitemapXml
+      description: Get XML sitemap
+      responses:
+        '200':
+          description: Success
+          content:
+            application/xml:
+              schema:
+                type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: sitemap_xml
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/robots.txt:
+    get:
+      operationId: websiteRobotsTxt
+      description: Get robots.txt file
+      responses:
+        '200':
+          description: Success
+          content:
+            text/plain:
+              schema:
+                type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: robots_txt
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/error/404:
+    get:
+      operationId: websiteError404Page
+      description: Get 404 error page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorPageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: error_404_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/error/500:
+    get:
+      operationId: websiteError500Page
+      description: Get 500 error page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorPageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: error_500_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/maintenance:
+    get:
+      operationId: websiteMaintenancePage
+      description: Get maintenance page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaintenancePageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: maintenance_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/coming-soon:
+    get:
+      operationId: websiteComingSoonPage
+      description: Get coming soon page content
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComingSoonPageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: coming_soon_page
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/redirects:
+    get:
+      operationId: websiteRedirectManager
+      description: Get redirect mappings (admin)
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedirectsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WEBSITE_ADMIN
+      x-action-id: redirect_manager
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: admin
+  /website/performance:
+    get:
+      operationId: websitePerformanceMetrics
+      description: Get performance metrics
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceMetricsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: performance_metrics
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/accessibility:
+    get:
+      operationId: websiteAccessibilityCheck
+      description: Get accessibility check results
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessibilityResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: accessibility_check
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+  /website/security:
+    get:
+      operationId: websiteSecurityHeaders
+      description: Get security headers info
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityHeadersResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - WEBSITE_PUBLIC
+      x-action-id: security_headers
+      x-entity-code: WEBSITE
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: public
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        status:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+    GenericSuccessResponse:
+      type: object
+      required:
+      - success
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+    HeroResponse:
+      type: object
+      required:
+      - title
+      - subtitle
+      - video_url
+      properties:
+        title:
+          type: string
+        subtitle:
+          type: string
+        video_url:
+          type: string
+          format: uri
+        cta_buttons:
+          type: array
+          items:
+            type: object
+            properties:
+              text:
+                type: string
+              url:
+                type: string
+                format: uri
+              style:
+                type: string
+                enum:
+                - primary
+                - secondary
+    ServicesOverviewResponse:
+      type: object
+      required:
+      - services
+      properties:
+        services:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+              icon_url:
+                type: string
+                format: uri
+              features:
+                type: array
+                items:
+                  type: string
+              url:
+                type: string
+                format: uri
+    ServiceDetailResponse:
+      type: object
+      required:
+      - service
+      properties:
+        service:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            full_description:
+              type: string
+            benefits:
+              type: array
+              items:
+                type: string
+            use_cases:
+              type: array
+              items:
+                type: string
+            pricing:
+              type: object
+              properties:
+                model:
+                  type: string
+                starting_price:
+                  type: number
+                  format: decimal
+            testimonials:
+              type: array
+              items:
+                type: object
+                properties:
+                  quote:
+                    type: string
+                  author:
+                    type: string
+                  role:
+                    type: string
+            cta:
+              type: object
+              properties:
+                text:
+                  type: string
+                url:
+                  type: string
+                  format: uri
+    StatsResponse:
+      type: object
+      required:
+      - stats
+      properties:
+        stats:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              value:
+                type: string
+              suffix:
+                type: string
+              description:
+                type: string
+    TestimonialsResponse:
+      type: object
+      required:
+      - testimonials
+      properties:
+        testimonials:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              quote:
+                type: string
+              author:
+                type: string
+              role:
+                type: string
+              company:
+                type: string
+              avatar_url:
+                type: string
+                format: uri
+              rating:
+                type: integer
+                minimum: 1
+                maximum: 5
+    NewsResponse:
+      type: object
+      required:
+      - news
+      properties:
+        news:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              title:
+                type: string
+              excerpt:
+                type: string
+              image_url:
+                type: string
+                format: uri
+              published_at:
+                type: string
+                format: date-time
+              author:
+                type: string
+              read_time:
+                type: integer
+              url:
+                type: string
+                format: uri
+    ContactResponse:
+      type: object
+      required:
+      - contact_info
+      properties:
+        contact_info:
+          type: object
+          properties:
+            phone:
+              type: string
+            email:
+              type: string
+            address:
+              type: string
+            working_hours:
+              type: string
+        social_links:
+          type: object
+          properties:
+            facebook:
+              type: string
+              format: uri
+            twitter:
+              type: string
+              format: uri
+            linkedin:
+              type: string
+              format: uri
+            instagram:
+              type: string
+              format: uri
+        map_embed_url:
+          type: string
+          format: uri
+    NavigationResponse:
+      type: object
+      required:
+      - menu_items
+      properties:
+        menu_items:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              url:
+                type: string
+                format: uri
+              children:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    label:
+                      type: string
+                    url:
+                      type: string
+                      format: uri
+    FooterResponse:
+      type: object
+      required:
+      - links
+      properties:
+        links:
+          type: object
+          properties:
+            company:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+            services:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+            support:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+            legal:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+        newsletter_signup:
+          type: object
+          properties:
+            title:
+              type: string
+            description:
+              type: string
+            placeholder:
+              type: string
+        copyright:
+          type: string
+        social_links:
+          type: array
+          items:
+            type: object
+            properties:
+              platform:
+                type: string
+              url:
+                type: string
+                format: uri
+              icon:
+                type: string
+    JoinPageResponse:
+      type: object
+      required:
+      - options
+      properties:
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+                - captain
+                - partner
+                - employee
+              title:
+                type: string
+              description:
+                type: string
+              benefits:
+                type: array
+                items:
+                  type: string
+              requirements:
+                type: array
+                items:
+                  type: string
+              url:
+                type: string
+                format: uri
+    JoinCaptainResponse:
+      type: object
+      required:
+      - form_fields
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: string
+        benefits:
+          type: array
+          items:
+            type: string
+        form_fields:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              type:
+                type: string
+              label:
+                type: string
+              required:
+                type: boolean
+              validation:
+                type: object
+    JoinPartnerResponse:
+      type: object
+      required:
+      - form_fields
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: string
+        benefits:
+          type: array
+          items:
+            type: string
+        form_fields:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              type:
+                type: string
+              label:
+                type: string
+              required:
+                type: boolean
+              validation:
+                type: object
+    JoinEmployeeResponse:
+      type: object
+      required:
+      - form_fields
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: string
+        benefits:
+          type: array
+          items:
+            type: string
+        form_fields:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              type:
+                type: string
+              label:
+                type: string
+              required:
+                type: boolean
+              validation:
+                type: object
+    CaptainJoinRequest:
+      type: object
+      required:
+      - full_name
+      - phone_number
+      - email
+      - vehicle_type
+      properties:
+        full_name:
+          type: string
+          maxLength: 100
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        email:
+          type: string
+          format: email
+        vehicle_type:
+          type: string
+          enum:
+          - car
+          - motorcycle
+          - bicycle
+        license_number:
+          type: string
+          maxLength: 50
+        experience_years:
+          type: integer
+          minimum: 0
+        city:
+          type: string
+          maxLength: 50
+        availability:
+          type: string
+          enum:
+          - full_time
+          - part_time
+          - weekends_only
+    PartnerJoinRequest:
+      type: object
+      required:
+      - business_name
+      - owner_name
+      - phone_number
+      - email
+      - business_type
+      properties:
+        business_name:
+          type: string
+          maxLength: 100
+        owner_name:
+          type: string
+          maxLength: 100
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        email:
+          type: string
+          format: email
+        business_type:
+          type: string
+          enum:
+          - restaurant
+          - store
+          - pharmacy
+          - other
+        address:
+          type: string
+          maxLength: 200
+        city:
+          type: string
+          maxLength: 50
+        license_number:
+          type: string
+          maxLength: 50
+        employee_count:
+          type: integer
+          minimum: 1
+    EmployeeJoinRequest:
+      type: object
+      required:
+      - full_name
+      - phone_number
+      - email
+      - position
+      properties:
+        full_name:
+          type: string
+          maxLength: 100
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        email:
+          type: string
+          format: email
+        position:
+          type: string
+          enum:
+          - developer
+          - designer
+          - manager
+          - analyst
+          - other
+        experience_years:
+          type: integer
+          minimum: 0
+        resume_url:
+          type: string
+          format: uri
+        cover_letter:
+          type: string
+          maxLength: 1000
+    JoinFormResponse:
+      type: object
+      required:
+      - application_id
+      - status
+      properties:
+        application_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - submitted
+          - under_review
+          - approved
+          - rejected
+        message:
+          type: string
+        next_steps:
+          type: array
+          items:
+            type: string
+        estimated_response_time:
+          type: string
+    AboutPageResponse:
+      type: object
+      required:
+      - company_overview
+      properties:
+        company_overview:
+          type: object
+          properties:
+            mission:
+              type: string
+            vision:
+              type: string
+            founded_year:
+              type: integer
+            headquarters:
+              type: string
+            team_size:
+              type: integer
+        stats:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              value:
+                type: string
+    MissionResponse:
+      type: object
+      required:
+      - mission_statement
+      properties:
+        mission_statement:
+          type: string
+        vision_statement:
+          type: string
+        core_values:
+          type: array
+          items:
+            type: string
+    TeamResponse:
+      type: object
+      required:
+      - team_members
+      properties:
+        team_members:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              role:
+                type: string
+              bio:
+                type: string
+              image_url:
+                type: string
+                format: uri
+              linkedin_url:
+                type: string
+                format: uri
+    ValuesResponse:
+      type: object
+      required:
+      - values
+      properties:
+        values:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              description:
+                type: string
+              icon:
+                type: string
+    ImpactResponse:
+      type: object
+      required:
+      - impact_stats
+      properties:
+        impact_stats:
+          type: array
+          items:
+            type: object
+            properties:
+              metric:
+                type: string
+              value:
+                type: string
+              description:
+                type: string
+        case_studies:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              description:
+                type: string
+              results:
+                type: array
+                items:
+                  type: string
+    AwardsResponse:
+      type: object
+      required:
+      - awards
+      properties:
+        awards:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              issuer:
+                type: string
+              year:
+                type: integer
+              description:
+                type: string
+              image_url:
+                type: string
+                format: uri
+    BlogHomeResponse:
+      type: object
+      required:
+      - posts
+      - categories
+      properties:
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlogPostSummary'
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              slug:
+                type: string
+              post_count:
+                type: integer
+        featured_post:
+          $ref: '#/components/schemas/BlogPostSummary'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    BlogPostSummary:
+      type: object
+      required:
+      - id
+      - title
+      - excerpt
+      - published_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        excerpt:
+          type: string
+        image_url:
+          type: string
+          format: uri
+        published_at:
+          type: string
+          format: date-time
+        author:
+          type: string
+        read_time:
+          type: integer
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        url:
+          type: string
+          format: uri
+    BlogPostResponse:
+      type: object
+      required:
+      - post
+      properties:
+        post:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            content:
+              type: string
+            excerpt:
+              type: string
+            image_url:
+              type: string
+              format: uri
+            published_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+            author:
+              type: object
+              properties:
+                name:
+                  type: string
+                bio:
+                  type: string
+                avatar_url:
+                  type: string
+                  format: uri
+            category:
+              type: string
+            tags:
+              type: array
+              items:
+                type: string
+            read_time:
+              type: integer
+            related_posts:
+              type: array
+              items:
+                $ref: '#/components/schemas/BlogPostSummary'
+    BlogCategoryResponse:
+      type: object
+      required:
+      - posts
+      - category
+      properties:
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlogPostSummary'
+        category:
+          type: object
+          properties:
+            name:
+              type: string
+            description:
+              type: string
+            post_count:
+              type: integer
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    BlogSearchResponse:
+      type: object
+      required:
+      - posts
+      - search_meta
+      properties:
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlogPostSummary'
+        search_meta:
+          type: object
+          properties:
+            query:
+              type: string
+            total_results:
+              type: integer
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    BlogTagsResponse:
+      type: object
+      required:
+      - tags
+      properties:
+        tags:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              slug:
+                type: string
+              post_count:
+                type: integer
+    LegalDocumentResponse:
+      type: object
+      required:
+      - title
+      - content
+      - last_updated
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        last_updated:
+          type: string
+          format: date-time
+        version:
+          type: string
+    ContactFormRequest:
+      type: object
+      required:
+      - name
+      - email
+      - subject
+      - message
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        subject:
+          type: string
+          maxLength: 200
+        message:
+          type: string
+          maxLength: 2000
+        inquiry_type:
+          type: string
+          enum:
+          - general
+          - support
+          - partnership
+          - press
+          - careers
+    ContactFormResponse:
+      type: object
+      required:
+      - inquiry_id
+      - status
+      properties:
+        inquiry_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - received
+          - processing
+          - responded
+        message:
+          type: string
+        estimated_response_time:
+          type: string
+    ContactLocationsResponse:
+      type: object
+      required:
+      - locations
+      properties:
+        locations:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              address:
+                type: string
+              phone:
+                type: string
+              email:
+                type: string
+              coordinates:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    format: double
+                  lng:
+                    type: number
+                    format: double
+              working_hours:
+                type: string
+    SupportCenterResponse:
+      type: object
+      required:
+      - faq_categories
+      - contact_options
+      properties:
+        faq_categories:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              questions:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    question:
+                      type: string
+                    answer:
+                      type: string
+        contact_options:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+                - phone
+                - email
+                - chat
+                - ticket
+              title:
+                type: string
+              description:
+                type: string
+              contact_info:
+                type: string
+    NewsletterSubscribeRequest:
+      type: object
+      required:
+      - email
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+          maxLength: 100
+        interests:
+          type: array
+          items:
+            type: string
+            enum:
+            - dsh
+            - amn
+            - knz
+            - kwd
+            - mrf
+            - esf
+            - company_news
+    NewsletterResponse:
+      type: object
+      required:
+      - subscription_id
+      - status
+      properties:
+        subscription_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - subscribed
+          - pending_confirmation
+          - already_subscribed
+        message:
+          type: string
+    NewsletterUnsubscribeRequest:
+      type: object
+      required:
+      - email
+      - token
+      properties:
+        email:
+          type: string
+          format: email
+        token:
+          type: string
+    GlobalSearchResponse:
+      type: object
+      required:
+      - results
+      properties:
+        results:
+          type: object
+          properties:
+            pages:
+              type: array
+              items:
+                type: object
+                properties:
+                  title:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+                  excerpt:
+                    type: string
+            blog_posts:
+              type: array
+              items:
+                type: object
+                properties:
+                  title:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+                  excerpt:
+                    type: string
+                  published_at:
+                    type: string
+                    format: date-time
+            services:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+                  description:
+                    type: string
+        total_results:
+          type: integer
+        search_time_ms:
+          type: integer
+    SearchResultsResponse:
+      type: object
+      required:
+      - results
+      - pagination
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+                - page
+                - blog_post
+                - service
+              title:
+                type: string
+              url:
+                type: string
+                format: uri
+              excerpt:
+                type: string
+              relevance_score:
+                type: number
+                format: float
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+        search_meta:
+          type: object
+          properties:
+            query:
+              type: string
+            total_results:
+              type: integer
+            filters_applied:
+              type: object
+    LanguageSwitchRequest:
+      type: object
+      required:
+      - language
+      properties:
+        language:
+          type: string
+          enum:
+          - ar
+          - en
+    LanguageResponse:
+      type: object
+      required:
+      - language
+      - message
+      properties:
+        language:
+          type: string
+        message:
+          type: string
+        redirect_url:
+          type: string
+          format: uri
+    CurrencySwitchRequest:
+      type: object
+      required:
+      - currency
+      properties:
+        currency:
+          type: string
+          enum:
+          - SAR
+          - USD
+          - EUR
+    CurrencyResponse:
+      type: object
+      required:
+      - currency
+      - message
+      properties:
+        currency:
+          type: string
+        message:
+          type: string
+        exchange_rate:
+          type: number
+          format: float
+    ThemeSwitchRequest:
+      type: object
+      required:
+      - theme
+      properties:
+        theme:
+          type: string
+          enum:
+          - light
+          - dark
+          - auto
+    ThemeResponse:
+      type: object
+      required:
+      - theme
+      - message
+      properties:
+        theme:
+          type: string
+        message:
+          type: string
+    SocialLinksResponse:
+      type: object
+      required:
+      - social_links
+      properties:
+        social_links:
+          type: array
+          items:
+            type: object
+            properties:
+              platform:
+                type: string
+                enum:
+                - facebook
+                - twitter
+                - linkedin
+                - instagram
+                - youtube
+              url:
+                type: string
+                format: uri
+              followers_count:
+                type: integer
+    ShareRequest:
+      type: object
+      required:
+      - platform
+      - url
+      properties:
+        platform:
+          type: string
+          enum:
+          - facebook
+          - twitter
+          - linkedin
+          - whatsapp
+          - telegram
+        url:
+          type: string
+          format: uri
+        title:
+          type: string
+        description:
+          type: string
+    ShareResponse:
+      type: object
+      required:
+      - share_url
+      properties:
+        share_url:
+          type: string
+          format: uri
+        platform:
+          type: string
+    AnalyticsEventRequest:
+      type: object
+      required:
+      - event_type
+      properties:
+        event_type:
+          type: string
+          enum:
+          - page_view
+          - button_click
+          - form_submit
+          - search
+          - share
+        event_data:
+          type: object
+        user_agent:
+          type: string
+        ip_address:
+          type: string
+        referrer:
+          type: string
+          format: uri
+    SeoMetaResponse:
+      type: object
+      required:
+      - title
+      - description
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        keywords:
+          type: array
+          items:
+            type: string
+        og_image:
+          type: string
+          format: uri
+        canonical_url:
+          type: string
+          format: uri
+        structured_data:
+          type: object
+    ErrorPageResponse:
+      type: object
+      required:
+      - title
+      - message
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+        search_enabled:
+          type: boolean
+        contact_support:
+          type: boolean
+    MaintenancePageResponse:
+      type: object
+      required:
+      - title
+      - message
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+        estimated_completion:
+          type: string
+        contact_email:
+          type: string
+          format: email
+        status_updates_url:
+          type: string
+          format: uri
+    ComingSoonPageResponse:
+      type: object
+      required:
+      - title
+      - message
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+        launch_date:
+          type: string
+          format: date
+        newsletter_signup:
+          type: boolean
+        social_links:
+          type: array
+          items:
+            type: string
+            format: uri
+    RedirectsResponse:
+      type: object
+      required:
+      - redirects
+      properties:
+        redirects:
+          type: array
+          items:
+            type: object
+            properties:
+              from_url:
+                type: string
+                format: uri
+              to_url:
+                type: string
+                format: uri
+              redirect_type:
+                type: integer
+                enum:
+                - 301
+                - 302
+              created_at:
+                type: string
+                format: date-time
+    PerformanceMetricsResponse:
+      type: object
+      required:
+      - metrics
+      properties:
+        metrics:
+          type: object
+          properties:
+            page_load_time:
+              type: number
+              format: float
+            first_contentful_paint:
+              type: number
+              format: float
+            largest_contentful_paint:
+              type: number
+              format: float
+            cumulative_layout_shift:
+              type: number
+              format: float
+            first_input_delay:
+              type: number
+              format: float
+            time_to_interactive:
+              type: number
+              format: float
+    AccessibilityResponse:
+      type: object
+      required:
+      - score
+      - issues
+      properties:
+        score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+        issues:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+                - error
+                - warning
+                - info
+              message:
+                type: string
+              element:
+                type: string
+              fix_suggestion:
+                type: string
+        last_audit:
+          type: string
+          format: date-time
+    SecurityHeadersResponse:
+      type: object
+      required:
+      - headers
+      properties:
+        headers:
+          type: object
+          properties:
+            content_security_policy:
+              type: string
+            strict_transport_security:
+              type: string
+            x_frame_options:
+              type: string
+            x_content_type_options:
+              type: string
+            referrer_policy:
+              type: string
+        security_score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+    PaginationMeta:
+      type: object
+      required:
+      - page
+      - limit
+      - total
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean

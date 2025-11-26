@@ -1,0 +1,263 @@
+[
+    {
+        "var_key": "VAR_PRODUCTS_DEFAULT_PAGE_SIZE",
+        "scope": "DSH",
+        "default_value": "20",
+        "service_ref": "DSH",
+        "description": "الحجم الافتراضي لصفحة قائمة المنتجات",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Default pagination size for products list"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_PAGE_SIZE",
+        "scope": "DSH",
+        "default_value": "200",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لحجم صفحة المنتجات",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum allowed pagination size"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_LOW_STOCK_THRESHOLD",
+        "scope": "DSH",
+        "default_value": "10",
+        "service_ref": "DSH",
+        "description": "عتبة المخزون المنخفض الافتراضية",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Default low stock threshold for alerts"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_OUT_OF_STOCK_THRESHOLD",
+        "scope": "DSH",
+        "default_value": "0",
+        "service_ref": "DSH",
+        "description": "عتبة نفاد المخزون",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Out of stock threshold"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_VARIANTS_PER_PRODUCT",
+        "scope": "DSH",
+        "default_value": "100",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى للمتغيرات لكل منتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum variants allowed per product"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_MEDIA_FILES_PER_PRODUCT",
+        "scope": "DSH",
+        "default_value": "20",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لملفات الوسائط لكل منتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum media files per product"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_FILE_SIZE_MB",
+        "scope": "DSH",
+        "default_value": "10",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لحجم ملف الوسائط (بالميجابايت)",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum file size for media uploads"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_ALLOWED_MEDIA_TYPES",
+        "scope": "DSH",
+        "default_value": "image/jpeg,image/png,image/webp,video/mp4",
+        "service_ref": "DSH",
+        "description": "أنواع ملفات الوسائط المسموحة",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Comma-separated list of allowed MIME types"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_AUTO_SAVE_DRAFT_INTERVAL_SECONDS",
+        "scope": "DSH",
+        "default_value": "30",
+        "service_ref": "DSH",
+        "description": "فترة الحفظ التلقائي للمسودات (بالثواني)",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Auto-save interval for draft products"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_BULK_OPERATIONS",
+        "scope": "DSH",
+        "default_value": "100",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى للعمليات الجماعية في المرة الواحدة",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum items for bulk operations"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_DEFAULT_CURRENCY",
+        "scope": "DSH",
+        "default_value": "SAR",
+        "service_ref": "DSH",
+        "description": "العملة الافتراضية للأسعار",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Default currency code"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_PRICE_DECIMAL_PLACES",
+        "scope": "DSH",
+        "default_value": "2",
+        "service_ref": "DSH",
+        "description": "عدد الأرقام العشرية للأسعار",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Decimal places for prices"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_CATEGORIES_PER_PRODUCT",
+        "scope": "DSH",
+        "default_value": "5",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى للفئات لكل منتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum categories per product"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_TAGS_PER_PRODUCT",
+        "scope": "DSH",
+        "default_value": "10",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى للعلامات لكل منتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum tags per product"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_SEO_TITLE_MAX_LENGTH",
+        "scope": "DSH",
+        "default_value": "60",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لطول عنوان SEO",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum SEO title length"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_SEO_DESCRIPTION_MAX_LENGTH",
+        "scope": "DSH",
+        "default_value": "160",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لطول وصف SEO",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum SEO description length"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_INVENTORY_UPDATE_NOTIFICATION_DELAY",
+        "scope": "DSH",
+        "default_value": "5",
+        "service_ref": "DSH",
+        "description": "تأخير إشعار تحديث المخزون (بالدقائق)",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Delay before sending inventory update notifications"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_BULK_IMPORT_BATCH_SIZE",
+        "scope": "DSH",
+        "default_value": "50",
+        "service_ref": "DSH",
+        "description": "حجم دفعة الاستيراد الجماعي",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Batch size for bulk import operations"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_CACHE_TTL_SECONDS",
+        "scope": "DSH",
+        "default_value": "300",
+        "service_ref": "DSH",
+        "description": "وقت حياة الذاكرة المؤقتة (بالثواني)",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Cache TTL for product data"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_SEARCH_RESULTS",
+        "scope": "DSH",
+        "default_value": "1000",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لنتائج البحث",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum search results to return"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_ANALYTICS_RETENTION_DAYS",
+        "scope": "DSH",
+        "default_value": "365",
+        "service_ref": "DSH",
+        "description": "أيام الاحتفاظ ببيانات التحليلات",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Analytics data retention period"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_BACKUP_FREQUENCY_HOURS",
+        "scope": "DSH",
+        "default_value": "24",
+        "service_ref": "DSH",
+        "description": "تكرار النسخ الاحتياطي (بالساعات)",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Backup frequency for product data"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_PRODUCT_NAME_LENGTH",
+        "scope": "DSH",
+        "default_value": "200",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لطول اسم المنتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum product name length"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_DESCRIPTION_LENGTH",
+        "scope": "DSH",
+        "default_value": "5000",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لطول وصف المنتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum product description length"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_DEFAULT_SORT_FIELD",
+        "scope": "DSH",
+        "default_value": "created_at",
+        "service_ref": "DSH",
+        "description": "حقل الترتيب الافتراضي",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Default sort field for product lists"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_DEFAULT_SORT_ORDER",
+        "scope": "DSH",
+        "default_value": "desc",
+        "service_ref": "DSH",
+        "description": "اتجاه الترتيب الافتراضي",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Default sort order (asc/desc)"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_LOW_STOCK_ALERT_EMAIL_RECIPIENTS",
+        "scope": "DSH",
+        "default_value": "inventory@bthwani.com,manager@bthwani.com",
+        "service_ref": "DSH",
+        "description": "مستلمي إشعارات المخزون المنخفض",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Email recipients for low stock alerts"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_AUTO_ARCHIVE_INACTIVE_DAYS",
+        "scope": "DSH",
+        "default_value": "365",
+        "service_ref": "DSH",
+        "description": "أيام قبل أرشفة المنتجات غير النشطة تلقائياً",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Days before auto-archiving inactive products"
+    },
+    {
+        "var_key": "VAR_PRODUCTS_MAX_ATTRIBUTES_PER_PRODUCT",
+        "scope": "DSH",
+        "default_value": "20",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى للخصائص لكل منتج",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Maximum attributes per product"
+    }
+]

@@ -1,0 +1,344 @@
+[
+  {
+    "var_key": "VAR_WEBAPP_SESSION_TIMEOUT_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "480",
+    "service_ref": "WEBAPP",
+    "description": "مهلة انتهاء الجلسة في تطبيق الويب (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SESSION-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_CACHE_DURATION_SECONDS",
+    "scope": "WEBAPP",
+    "default_value": "1800",
+    "service_ref": "WEBAPP",
+    "description": "مدة التخزين المؤقت للبيانات (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CACHE-DURATION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_LOCATION_UPDATE_INTERVAL_SECONDS",
+    "scope": "WEBAPP",
+    "default_value": "60",
+    "service_ref": "WEBAPP",
+    "description": "فترة تحديث الموقع الجغرافي (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LOCATION-UPDATE"
+  },
+  {
+    "var_key": "VAR_WEBAPP_CART_EXPIRY_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "60",
+    "service_ref": "WEBAPP",
+    "description": "مهلة انتهاء صلاحية سلة التسوق (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CART-EXPIRY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_ORDER_CANCELLATION_WINDOW_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "30",
+    "service_ref": "WEBAPP",
+    "description": "نافذة إلغاء الطلب بعد الإنشاء (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ORDER-CANCELLATION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_PAYMENT_TIMEOUT_SECONDS",
+    "scope": "WEBAPP",
+    "default_value": "1800",
+    "service_ref": "WEBAPP",
+    "description": "مهلة إكمال عملية الدفع (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PAYMENT-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MAX_FAVORITE_STORES",
+    "scope": "WEBAPP",
+    "default_value": "100",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى للمتاجر المفضلة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-FAVORITES"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MAX_ADDRESSES",
+    "scope": "WEBAPP",
+    "default_value": "20",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى للعناوين المحفوظة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-ADDRESSES"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MINIMUM_WALLET_BALANCE",
+    "scope": "WEBAPP",
+    "default_value": "25",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأدنى لرصيد المحفظة المطلوب (بالريال)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MINIMUM-BALANCE"
+  },
+  {
+    "var_key": "VAR_WEBAPP_ORDER_FEEDBACK_TIMEOUT_HOURS",
+    "scope": "WEBAPP",
+    "default_value": "168",
+    "service_ref": "WEBAPP",
+    "description": "مهلة تقديم التقييم بعد إكمال الطلب (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-FEEDBACK-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_QUOTE_EXPIRY_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "60",
+    "service_ref": "WEBAPP",
+    "description": "مهلة صلاحية عروض الأسعار (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-QUOTE-EXPIRY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_LISTING_EXPIRY_DAYS",
+    "scope": "WEBAPP",
+    "default_value": "60",
+    "service_ref": "WEBAPP",
+    "description": "مدة صلاحية القوائم في السوق (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LISTING-EXPIRY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_JOB_APPLICATION_DEADLINE_DAYS",
+    "scope": "WEBAPP",
+    "default_value": "14",
+    "service_ref": "WEBAPP",
+    "description": "مهلة التقدم لوظائف كوادر (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-JOB-APPLICATION-DEADLINE"
+  },
+  {
+    "var_key": "VAR_WEBAPP_REPORT_EXPIRY_DAYS",
+    "scope": "WEBAPP",
+    "default_value": "180",
+    "service_ref": "WEBAPP",
+    "description": "مدة صلاحية بلاغات الضياع والعثور (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-REPORT-EXPIRY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_DONATION_REQUEST_EXPIRY_HOURS",
+    "scope": "WEBAPP",
+    "default_value": "48",
+    "service_ref": "WEBAPP",
+    "description": "مهلة صلاحية طلبات التبرع بالدم (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-DONATION-REQUEST-EXPIRY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_ESCROW_DISPUTE_WINDOW_HOURS",
+    "scope": "WEBAPP",
+    "default_value": "72",
+    "service_ref": "WEBAPP",
+    "description": "نافذة تقديم النزاع على العربون (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ESCROW-DISPUTE"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MAX_IMAGES_PER_LISTING",
+    "scope": "WEBAPP",
+    "default_value": "15",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى للصور في قائمة السوق",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-LISTING-IMAGES"
+  },
+  {
+    "var_key": "VAR_WEBAPP_CHAT_MESSAGE_LIMIT",
+    "scope": "WEBAPP",
+    "default_value": "2000",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى لطول رسالة المحادثة (بالحروف)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CHAT-MESSAGE-LIMIT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_NOTIFICATION_RETENTION_DAYS",
+    "scope": "WEBAPP",
+    "default_value": "60",
+    "service_ref": "WEBAPP",
+    "description": "مدة الاحتفاظ بالإشعارات (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-NOTIFICATION-RETENTION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_OFFLINE_DATA_RETENTION_HOURS",
+    "scope": "WEBAPP",
+    "default_value": "48",
+    "service_ref": "WEBAPP",
+    "description": "مدة الاحتفاظ بالبيانات المحلية (بالساعات)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-OFFLINE-DATA-RETENTION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_SEARCH_CACHE_TIMEOUT_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "15",
+    "service_ref": "WEBAPP",
+    "description": "مهلة ذاكرة التخزين المؤقت للبحث (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SEARCH-CACHE"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MAX_CONCURRENT_REQUESTS",
+    "scope": "WEBAPP",
+    "default_value": "10",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى للطلبات المتزامنة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-CONCURRENT-REQUESTS"
+  },
+  {
+    "var_key": "VAR_WEBAPP_IMAGE_COMPRESSION_QUALITY",
+    "scope": "WEBAPP",
+    "default_value": "0.9",
+    "service_ref": "WEBAPP",
+    "description": "جودة ضغط الصور (0-1)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-IMAGE-COMPRESSION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_LOCATION_ACCURACY_METERS",
+    "scope": "WEBAPP",
+    "default_value": "100",
+    "service_ref": "WEBAPP",
+    "description": "دقة تحديد الموقع المطلوبة (بالأمتار)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LOCATION-ACCURACY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_NETWORK_RETRY_ATTEMPTS",
+    "scope": "WEBAPP",
+    "default_value": "5",
+    "service_ref": "WEBAPP",
+    "description": "عدد محاولات إعادة الاتصال بالشبكة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-NETWORK-RETRY"
+  },
+  {
+    "var_key": "VAR_WEBAPP_BACKGROUND_REFRESH_INTERVAL_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "30",
+    "service_ref": "WEBAPP",
+    "description": "فترة تحديث البيانات في الخلفية (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-BACKGROUND-REFRESH"
+  },
+  {
+    "var_key": "VAR_WEBAPP_ANALYTICS_TRACKING_ENABLED",
+    "scope": "WEBAPP",
+    "default_value": "true",
+    "service_ref": "WEBAPP",
+    "description": "تفعيل تتبع التحليلات",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ANALYTICS-TRACKING"
+  },
+  {
+    "var_key": "VAR_WEBAPP_CRASH_REPORTING_ENABLED",
+    "scope": "WEBAPP",
+    "default_value": "true",
+    "service_ref": "WEBAPP",
+    "description": "تفعيل الإبلاغ عن الأعطال",
+    "status": "ACTIVE",
+    "notes": "Guard: G-CRASH-REPORTING"
+  },
+  {
+    "var_key": "VAR_WEBAPP_DATA_SHARING_CONSENT",
+    "scope": "WEBAPP",
+    "default_value": "true",
+    "service_ref": "WEBAPP",
+    "description": "موافقة مشاركة البيانات",
+    "status": "ACTIVE",
+    "notes": "Guard: G-DATA-SHARING"
+  },
+  {
+    "var_key": "VAR_WEBAPP_PERSONALIZATION_ENABLED",
+    "scope": "WEBAPP",
+    "default_value": "true",
+    "service_ref": "WEBAPP",
+    "description": "تفعيل التخصيص الشخصي",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PERSONALIZATION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_AD_PERSONALIZATION_ENABLED",
+    "scope": "WEBAPP",
+    "default_value": "true",
+    "service_ref": "WEBAPP",
+    "description": "تفعيل تخصيص الإعلانات",
+    "status": "ACTIVE",
+    "notes": "Guard: G-AD-PERSONALIZATION"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MAX_LOGIN_ATTEMPTS",
+    "scope": "WEBAPP",
+    "default_value": "10",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى لمحاولات تسجيل الدخول",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-LOGIN-ATTEMPTS"
+  },
+  {
+    "var_key": "VAR_WEBAPP_ACCOUNT_LOCKOUT_DURATION_MINUTES",
+    "scope": "WEBAPP",
+    "default_value": "60",
+    "service_ref": "WEBAPP",
+    "description": "مدة قفل الحساب بعد فشل تسجيل الدخول (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-ACCOUNT-LOCKOUT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_PAGE_LOAD_TIMEOUT_SECONDS",
+    "scope": "WEBAPP",
+    "default_value": "30",
+    "service_ref": "WEBAPP",
+    "description": "مهلة تحميل الصفحات (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PAGE-LOAD-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_API_TIMEOUT_SECONDS",
+    "scope": "WEBAPP",
+    "default_value": "45",
+    "service_ref": "WEBAPP",
+    "description": "مهلة استجابة API (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-API-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_WEBAPP_MAX_UPLOAD_SIZE_MB",
+    "scope": "WEBAPP",
+    "default_value": "50",
+    "service_ref": "WEBAPP",
+    "description": "الحد الأقصى لحجم الملفات المرفوعة (بالميجابايت)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MAX-UPLOAD-SIZE"
+  },
+  {
+    "var_key": "VAR_WEBAPP_SUPPORTED_IMAGE_FORMATS",
+    "scope": "WEBAPP",
+    "default_value": "jpg,jpeg,png,webp,gif",
+    "service_ref": "WEBAPP",
+    "description": "صيغ الصور المدعومة",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SUPPORTED-IMAGE-FORMATS"
+  },
+  {
+    "var_key": "VAR_WEBAPP_BROWSER_STORAGE_QUOTA_MB",
+    "scope": "WEBAPP",
+    "default_value": "100",
+    "service_ref": "WEBAPP",
+    "description": "حصة تخزين المتصفح (بالميجابايت)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-BROWSER-STORAGE-QUOTA"
+  }
+]

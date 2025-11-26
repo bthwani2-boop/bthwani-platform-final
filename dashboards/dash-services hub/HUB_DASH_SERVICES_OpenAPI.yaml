@@ -1,0 +1,3875 @@
+openapi: 3.0.3
+info:
+  title: DASH-SERVICES - Service Consoles API
+  description: |
+    لوحات تحكم موحّدة لجميع خدمات المنصة (DSH, KNZ, AMN, KWD, SND, MRF, ESF, ARB, WLT).
+
+    Service consoles for all platform services (DSH, KNZ, AMN, KWD, SND, MRF, ESF, ARB, WLT).
+  version: 1.0.0
+  contact:
+    name: BThwani Platform Team
+    email: platform@bthwani.com
+servers:
+- url: https://api.bthwani.com
+  description: Production API
+- url: https://staging-api.bthwani.com
+  description: Staging API
+- url: https://dev-api.bthwani.com
+  description: Development API
+security:
+- bearerAuth: []
+tags:
+- name: DASH-AMN
+  description: DASH-AMN endpoints for Service Consoles
+- name: DASH-ARB
+  description: DASH-ARB endpoints for Service Consoles
+- name: DASH-ESF
+  description: DASH-ESF endpoints for Service Consoles
+- name: DASH-KNZ
+  description: DASH-KNZ endpoints for Service Consoles
+- name: DASH-KWD
+  description: DASH-KWD endpoints for Service Consoles
+- name: DASH-MRF
+  description: DASH-MRF endpoints for Service Consoles
+- name: DASH-SND
+  description: DASH-SND endpoints for Service Consoles
+- name: DASH-WLT
+  description: DASH-WLT endpoints for Service Consoles
+paths:
+  /api/services/dsh/overview:
+    get:
+      operationId: services_dsh_overview_get
+      responses:
+        '200':
+          description: DSH service overview with KPIs and status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceOverview'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service overview
+      description: DSH service overview endpoint
+      x-action-id: load_dsh_overview
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+  /api/services/dsh/config:
+    get:
+      operationId: services_dsh_config_get
+      responses:
+        '200':
+          description: DSH service configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceConfig'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service configuration
+      description: DSH service configuration endpoint
+      x-action-id: load_dsh_config
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+    patch:
+      operationId: services_dsh_config_patch
+      responses:
+        '200':
+          description: Update DSH service configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceConfig'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Update DSH service configuration
+      description: Update DSH service configuration endpoint
+      x-action-id: update_dsh_config
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: service_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceConfigUpdate'
+  /api/services/dsh/catalog:
+    get:
+      operationId: services_dsh_catalog_get
+      responses:
+        '200':
+          description: DSH service catalog (categories and items)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service catalog
+      description: Get DSH service catalog endpoint
+      x-action-id: load_dsh_catalog
+      x-guards: PASS(Allowlist,Problem,Pagination,Security)
+      x-rbac-role: service_admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+components:
+  schemas:
+    ServiceOverview:
+      type: object
+      properties:
+        service_code:
+          type: string
+          description: كود الخدمة (DSH, KNZ, AMN, etc.)
+        service_name:
+          type: string
+          description: اسم الخدمة
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - maintenance
+          description: حالة الخدمة
+        kpis:
+          type: object
+          description: مؤشرات الأداء الرئيسية
+          additionalProperties: true
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              error_code:
+                type: string
+              message:
+                type: string
+              severity:
+                type: string
+                enum:
+                - low
+                - medium
+                - high
+                - critical
+        last_updated:
+          type: string
+          format: date-time
+    ServiceConfig:
+      type: object
+      properties:
+        service_code:
+          type: string
+        config:
+          type: object
+          description: إعدادات الخدمة
+          additionalProperties: true
+        policies:
+          type: object
+          description: سياسات الخدمة
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          description: متغيرات وقت التشغيل
+          additionalProperties: true
+    ServiceConfigUpdate:
+      type: object
+      properties:
+        config:
+          type: object
+          additionalProperties: true
+        policies:
+          type: object
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          additionalProperties: true
+    CategoryList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    Category:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CategoryCreate:
+      type: object
+      required:
+      - name
+      - name_ar
+      properties:
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+          default: true
+    CatalogList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServicePolicies:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    ServicePoliciesUpdate:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    RuntimeVarsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+    RuntimeVarsUpdate:
+      type: object
+      properties:
+        vars:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+    MerchantList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServiceOps:
+      type: object
+      properties:
+        queues:
+          type: object
+          additionalProperties: true
+        statuses:
+          type: object
+          additionalProperties: true
+        exceptions:
+          type: array
+          items:
+            type: object
+    ServiceFinance:
+      type: object
+      properties:
+        settlements:
+          type: object
+          additionalProperties: true
+        fees:
+          type: object
+          additionalProperties: true
+    FeeProfileList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeProfile'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    FeeProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+        created_at:
+          type: string
+          format: date-time
+    FeeProfileCreate:
+      type: object
+      required:
+      - scope
+      - fee_type
+      - fee_value
+      properties:
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    FeeProfileUpdate:
+      type: object
+      properties:
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    AbuseReportList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ZoneList:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+              scope:
+                type: string
+    ZoneUpdate:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+    PricingConfig:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    PricingConfigUpdate:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    SafetyProfiles:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    SafetyProfilesUpdate:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    EntityTypeList:
+      type: object
+      properties:
+        entity_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              fields:
+                type: array
+                items:
+                  type: string
+    RankingConfig:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    RankingConfigUpdate:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    ApprovalWorkflow:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        approval_steps:
+          type: array
+          items:
+            type: object
+    RequestTypeList:
+      type: object
+      properties:
+        request_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              enabled:
+                type: boolean
+    PricingModes:
+      type: object
+      properties:
+        modes:
+          type: array
+          items:
+            type: object
+        review_flow:
+          type: object
+    AssignmentConsole:
+      type: object
+      properties:
+        assignments:
+          type: array
+          items:
+            type: object
+        providers:
+          type: array
+          items:
+            type: object
+    ClaimList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    MatchingConfig:
+      type: object
+      properties:
+        radius:
+          type: number
+        matching_rules:
+          type: object
+          additionalProperties: true
+    EvidenceManagement:
+      type: object
+      properties:
+        pod_settings:
+          type: object
+          additionalProperties: true
+        evidence_types:
+          type: array
+          items:
+            type: string
+    StrictMatchingConfig:
+      type: object
+      properties:
+        abo_strict:
+          type: boolean
+        rh_strict:
+          type: boolean
+        matching_rules:
+          type: object
+          additionalProperties: true
+    DonorManagement:
+      type: object
+      properties:
+        availability:
+          type: object
+          additionalProperties: true
+        cooldown_days:
+          type: integer
+        radius_by_city:
+          type: object
+          additionalProperties: true
+    NotificationsConfig:
+      type: object
+      properties:
+        push_only:
+          type: boolean
+        quiet_hours:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+    EscrowConfig:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    EscrowConfigUpdate:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    DepositsPolicy:
+      type: object
+      properties:
+        deposit_rules:
+          type: object
+          additionalProperties: true
+        no_show_policy:
+          type: object
+          additionalProperties: true
+    SchedulingConfig:
+      type: object
+      properties:
+        scheduling_rules:
+          type: object
+          additionalProperties: true
+        reschedule_policy:
+          type: object
+          additionalProperties: true
+    ProviderList:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              name:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    ProviderUpdate:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    WebhookConfig:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    WebhookConfigUpdate:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    LimitsConfig:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    LimitsConfigUpdate:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    SettlementSchedules:
+      type: object
+      properties:
+        schedules:
+          type: array
+          items:
+            type: object
+            properties:
+              frequency:
+                type: string
+              day_of_week:
+                type: integer
+              time:
+                type: string
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        status:
+          type: integer
+        instance:
+          type: string
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Idempotency key for mutating operations
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  /api/services/dsh/policies:
+    get:
+      operationId: services_dsh_policies_get
+      responses:
+        '200':
+          description: DSH service policies (pricing, fees, restrictions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServicePolicies'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service policies
+      description: Get DSH service policies endpoint
+      x-action-id: load_dsh_policies
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+    patch:
+      operationId: services_dsh_policies_patch
+      responses:
+        '200':
+          description: Update DSH service policies
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServicePolicies'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Update DSH service policies
+      description: Update DSH service policies endpoint
+      x-action-id: update_dsh_policies
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: service_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServicePoliciesUpdate'
+  /api/services/dsh/runtime-vars:
+    get:
+      operationId: services_dsh_runtime_vars_get
+      responses:
+        '200':
+          description: DSH service runtime variables
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVarsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service runtime variables
+      description: Get DSH service runtime variables endpoint
+      x-action-id: load_dsh_runtime_vars
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+    patch:
+      operationId: services_dsh_runtime_vars_patch
+      responses:
+        '200':
+          description: Update DSH service runtime variables
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVarsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Update DSH service runtime variables
+      description: Update DSH service runtime variables endpoint
+      x-action-id: update_dsh_runtime_vars
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: service_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuntimeVarsUpdate'
+  /api/services/dsh/merchants:
+    get:
+      operationId: services_dsh_merchants_get
+      responses:
+        '200':
+          description: List DSH merchants and stores
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: List DSH merchants and stores
+      description: List DSH merchants and stores endpoint
+      x-action-id: list_dsh_merchants
+      x-guards: PASS(Allowlist,Problem,Pagination,Security)
+      x-rbac-role: service_admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+components:
+  schemas:
+    ServiceOverview:
+      type: object
+      properties:
+        service_code:
+          type: string
+          description: كود الخدمة (DSH, KNZ, AMN, etc.)
+        service_name:
+          type: string
+          description: اسم الخدمة
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - maintenance
+          description: حالة الخدمة
+        kpis:
+          type: object
+          description: مؤشرات الأداء الرئيسية
+          additionalProperties: true
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              error_code:
+                type: string
+              message:
+                type: string
+              severity:
+                type: string
+                enum:
+                - low
+                - medium
+                - high
+                - critical
+        last_updated:
+          type: string
+          format: date-time
+    ServiceConfig:
+      type: object
+      properties:
+        service_code:
+          type: string
+        config:
+          type: object
+          description: إعدادات الخدمة
+          additionalProperties: true
+        policies:
+          type: object
+          description: سياسات الخدمة
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          description: متغيرات وقت التشغيل
+          additionalProperties: true
+    ServiceConfigUpdate:
+      type: object
+      properties:
+        config:
+          type: object
+          additionalProperties: true
+        policies:
+          type: object
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          additionalProperties: true
+    CategoryList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    Category:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CategoryCreate:
+      type: object
+      required:
+      - name
+      - name_ar
+      properties:
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+          default: true
+    CatalogList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServicePolicies:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    ServicePoliciesUpdate:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    RuntimeVarsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+    RuntimeVarsUpdate:
+      type: object
+      properties:
+        vars:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+    MerchantList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServiceOps:
+      type: object
+      properties:
+        queues:
+          type: object
+          additionalProperties: true
+        statuses:
+          type: object
+          additionalProperties: true
+        exceptions:
+          type: array
+          items:
+            type: object
+    ServiceFinance:
+      type: object
+      properties:
+        settlements:
+          type: object
+          additionalProperties: true
+        fees:
+          type: object
+          additionalProperties: true
+    FeeProfileList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeProfile'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    FeeProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+        created_at:
+          type: string
+          format: date-time
+    FeeProfileCreate:
+      type: object
+      required:
+      - scope
+      - fee_type
+      - fee_value
+      properties:
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    FeeProfileUpdate:
+      type: object
+      properties:
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    AbuseReportList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ZoneList:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+              scope:
+                type: string
+    ZoneUpdate:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+    PricingConfig:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    PricingConfigUpdate:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    SafetyProfiles:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    SafetyProfilesUpdate:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    EntityTypeList:
+      type: object
+      properties:
+        entity_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              fields:
+                type: array
+                items:
+                  type: string
+    RankingConfig:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    RankingConfigUpdate:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    ApprovalWorkflow:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        approval_steps:
+          type: array
+          items:
+            type: object
+    RequestTypeList:
+      type: object
+      properties:
+        request_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              enabled:
+                type: boolean
+    PricingModes:
+      type: object
+      properties:
+        modes:
+          type: array
+          items:
+            type: object
+        review_flow:
+          type: object
+    AssignmentConsole:
+      type: object
+      properties:
+        assignments:
+          type: array
+          items:
+            type: object
+        providers:
+          type: array
+          items:
+            type: object
+    ClaimList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    MatchingConfig:
+      type: object
+      properties:
+        radius:
+          type: number
+        matching_rules:
+          type: object
+          additionalProperties: true
+    EvidenceManagement:
+      type: object
+      properties:
+        pod_settings:
+          type: object
+          additionalProperties: true
+        evidence_types:
+          type: array
+          items:
+            type: string
+    StrictMatchingConfig:
+      type: object
+      properties:
+        abo_strict:
+          type: boolean
+        rh_strict:
+          type: boolean
+        matching_rules:
+          type: object
+          additionalProperties: true
+    DonorManagement:
+      type: object
+      properties:
+        availability:
+          type: object
+          additionalProperties: true
+        cooldown_days:
+          type: integer
+        radius_by_city:
+          type: object
+          additionalProperties: true
+    NotificationsConfig:
+      type: object
+      properties:
+        push_only:
+          type: boolean
+        quiet_hours:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+    EscrowConfig:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    EscrowConfigUpdate:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    DepositsPolicy:
+      type: object
+      properties:
+        deposit_rules:
+          type: object
+          additionalProperties: true
+        no_show_policy:
+          type: object
+          additionalProperties: true
+    SchedulingConfig:
+      type: object
+      properties:
+        scheduling_rules:
+          type: object
+          additionalProperties: true
+        reschedule_policy:
+          type: object
+          additionalProperties: true
+    ProviderList:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              name:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    ProviderUpdate:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    WebhookConfig:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    WebhookConfigUpdate:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    LimitsConfig:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    LimitsConfigUpdate:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    SettlementSchedules:
+      type: object
+      properties:
+        schedules:
+          type: array
+          items:
+            type: object
+            properties:
+              frequency:
+                type: string
+              day_of_week:
+                type: integer
+              time:
+                type: string
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        status:
+          type: integer
+        instance:
+          type: string
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Idempotency key for mutating operations
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  /api/services/dsh/ops:
+    get:
+      operationId: services_dsh_ops_get
+      responses:
+        '200':
+          description: DSH service operations (queues, statuses, exceptions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceOps'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service operations
+      description: Get DSH service operations endpoint
+      x-action-id: load_dsh_ops
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+  /api/services/dsh/finance:
+    get:
+      operationId: services_dsh_finance_get
+      responses:
+        '200':
+          description: DSH service finance (settlements and fees)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceFinance'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-AMN
+      summary: Get DSH service finance
+      description: Get DSH service finance endpoint
+      x-action-id: load_dsh_finance
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+  /api/services/knz/overview:
+    get:
+      operationId: services_knz_overview_get
+      responses:
+        '200':
+          description: KNZ service overview with KPIs and status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceOverview'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: Get KNZ service overview
+      description: Get KNZ service overview endpoint
+      x-action-id: load_knz_overview
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: service_admin
+  /api/services/knz/categories:
+    get:
+      operationId: services_knz_categories_get
+      responses:
+        '200':
+          description: List KNZ categories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: List KNZ categories
+      description: List KNZ categories endpoint
+      x-action-id: list_knz_categories
+      x-guards: PASS(Allowlist,Problem,Pagination,Security)
+      x-rbac-role: service_admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+components:
+  schemas:
+    ServiceOverview:
+      type: object
+      properties:
+        service_code:
+          type: string
+          description: كود الخدمة (DSH, KNZ, AMN, etc.)
+        service_name:
+          type: string
+          description: اسم الخدمة
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - maintenance
+          description: حالة الخدمة
+        kpis:
+          type: object
+          description: مؤشرات الأداء الرئيسية
+          additionalProperties: true
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              error_code:
+                type: string
+              message:
+                type: string
+              severity:
+                type: string
+                enum:
+                - low
+                - medium
+                - high
+                - critical
+        last_updated:
+          type: string
+          format: date-time
+    ServiceConfig:
+      type: object
+      properties:
+        service_code:
+          type: string
+        config:
+          type: object
+          description: إعدادات الخدمة
+          additionalProperties: true
+        policies:
+          type: object
+          description: سياسات الخدمة
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          description: متغيرات وقت التشغيل
+          additionalProperties: true
+    ServiceConfigUpdate:
+      type: object
+      properties:
+        config:
+          type: object
+          additionalProperties: true
+        policies:
+          type: object
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          additionalProperties: true
+    CategoryList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    Category:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CategoryCreate:
+      type: object
+      required:
+      - name
+      - name_ar
+      properties:
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+          default: true
+    CatalogList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServicePolicies:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    ServicePoliciesUpdate:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    RuntimeVarsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+    RuntimeVarsUpdate:
+      type: object
+      properties:
+        vars:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+    MerchantList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServiceOps:
+      type: object
+      properties:
+        queues:
+          type: object
+          additionalProperties: true
+        statuses:
+          type: object
+          additionalProperties: true
+        exceptions:
+          type: array
+          items:
+            type: object
+    ServiceFinance:
+      type: object
+      properties:
+        settlements:
+          type: object
+          additionalProperties: true
+        fees:
+          type: object
+          additionalProperties: true
+    FeeProfileList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeProfile'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    FeeProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+        created_at:
+          type: string
+          format: date-time
+    FeeProfileCreate:
+      type: object
+      required:
+      - scope
+      - fee_type
+      - fee_value
+      properties:
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    FeeProfileUpdate:
+      type: object
+      properties:
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    AbuseReportList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ZoneList:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+              scope:
+                type: string
+    ZoneUpdate:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+    PricingConfig:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    PricingConfigUpdate:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    SafetyProfiles:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    SafetyProfilesUpdate:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    EntityTypeList:
+      type: object
+      properties:
+        entity_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              fields:
+                type: array
+                items:
+                  type: string
+    RankingConfig:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    RankingConfigUpdate:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    ApprovalWorkflow:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        approval_steps:
+          type: array
+          items:
+            type: object
+    RequestTypeList:
+      type: object
+      properties:
+        request_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              enabled:
+                type: boolean
+    PricingModes:
+      type: object
+      properties:
+        modes:
+          type: array
+          items:
+            type: object
+        review_flow:
+          type: object
+    AssignmentConsole:
+      type: object
+      properties:
+        assignments:
+          type: array
+          items:
+            type: object
+        providers:
+          type: array
+          items:
+            type: object
+    ClaimList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    MatchingConfig:
+      type: object
+      properties:
+        radius:
+          type: number
+        matching_rules:
+          type: object
+          additionalProperties: true
+    EvidenceManagement:
+      type: object
+      properties:
+        pod_settings:
+          type: object
+          additionalProperties: true
+        evidence_types:
+          type: array
+          items:
+            type: string
+    StrictMatchingConfig:
+      type: object
+      properties:
+        abo_strict:
+          type: boolean
+        rh_strict:
+          type: boolean
+        matching_rules:
+          type: object
+          additionalProperties: true
+    DonorManagement:
+      type: object
+      properties:
+        availability:
+          type: object
+          additionalProperties: true
+        cooldown_days:
+          type: integer
+        radius_by_city:
+          type: object
+          additionalProperties: true
+    NotificationsConfig:
+      type: object
+      properties:
+        push_only:
+          type: boolean
+        quiet_hours:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+    EscrowConfig:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    EscrowConfigUpdate:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    DepositsPolicy:
+      type: object
+      properties:
+        deposit_rules:
+          type: object
+          additionalProperties: true
+        no_show_policy:
+          type: object
+          additionalProperties: true
+    SchedulingConfig:
+      type: object
+      properties:
+        scheduling_rules:
+          type: object
+          additionalProperties: true
+        reschedule_policy:
+          type: object
+          additionalProperties: true
+    ProviderList:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              name:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    ProviderUpdate:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    WebhookConfig:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    WebhookConfigUpdate:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    LimitsConfig:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    LimitsConfigUpdate:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    SettlementSchedules:
+      type: object
+      properties:
+        schedules:
+          type: array
+          items:
+            type: object
+            properties:
+              frequency:
+                type: string
+              day_of_week:
+                type: integer
+              time:
+                type: string
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        status:
+          type: integer
+        instance:
+          type: string
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Idempotency key for mutating operations
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    post:
+      operationId: services_knz_categories_post
+      responses:
+        '201':
+          description: Create KNZ category
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: Create KNZ category
+      description: Create KNZ category endpoint
+      x-action-id: create_knz_category
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: service_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryCreate'
+  /api/services/knz/fees:
+    get:
+      operationId: services_knz_fees_get
+      responses:
+        '200':
+          description: List KNZ fee profiles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfileList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: List KNZ fee profiles
+      description: List KNZ fee profiles endpoint
+      x-action-id: list_knz_fees
+      x-guards: PASS(Allowlist,Problem,Pagination,Security)
+      x-rbac-role: service_admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+components:
+  schemas:
+    ServiceOverview:
+      type: object
+      properties:
+        service_code:
+          type: string
+          description: كود الخدمة (DSH, KNZ, AMN, etc.)
+        service_name:
+          type: string
+          description: اسم الخدمة
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - maintenance
+          description: حالة الخدمة
+        kpis:
+          type: object
+          description: مؤشرات الأداء الرئيسية
+          additionalProperties: true
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              error_code:
+                type: string
+              message:
+                type: string
+              severity:
+                type: string
+                enum:
+                - low
+                - medium
+                - high
+                - critical
+        last_updated:
+          type: string
+          format: date-time
+    ServiceConfig:
+      type: object
+      properties:
+        service_code:
+          type: string
+        config:
+          type: object
+          description: إعدادات الخدمة
+          additionalProperties: true
+        policies:
+          type: object
+          description: سياسات الخدمة
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          description: متغيرات وقت التشغيل
+          additionalProperties: true
+    ServiceConfigUpdate:
+      type: object
+      properties:
+        config:
+          type: object
+          additionalProperties: true
+        policies:
+          type: object
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          additionalProperties: true
+    CategoryList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    Category:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CategoryCreate:
+      type: object
+      required:
+      - name
+      - name_ar
+      properties:
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+          default: true
+    CatalogList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServicePolicies:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    ServicePoliciesUpdate:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    RuntimeVarsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+    RuntimeVarsUpdate:
+      type: object
+      properties:
+        vars:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+    MerchantList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServiceOps:
+      type: object
+      properties:
+        queues:
+          type: object
+          additionalProperties: true
+        statuses:
+          type: object
+          additionalProperties: true
+        exceptions:
+          type: array
+          items:
+            type: object
+    ServiceFinance:
+      type: object
+      properties:
+        settlements:
+          type: object
+          additionalProperties: true
+        fees:
+          type: object
+          additionalProperties: true
+    FeeProfileList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeProfile'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    FeeProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+        created_at:
+          type: string
+          format: date-time
+    FeeProfileCreate:
+      type: object
+      required:
+      - scope
+      - fee_type
+      - fee_value
+      properties:
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    FeeProfileUpdate:
+      type: object
+      properties:
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    AbuseReportList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ZoneList:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+              scope:
+                type: string
+    ZoneUpdate:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+    PricingConfig:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    PricingConfigUpdate:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    SafetyProfiles:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    SafetyProfilesUpdate:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    EntityTypeList:
+      type: object
+      properties:
+        entity_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              fields:
+                type: array
+                items:
+                  type: string
+    RankingConfig:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    RankingConfigUpdate:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    ApprovalWorkflow:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        approval_steps:
+          type: array
+          items:
+            type: object
+    RequestTypeList:
+      type: object
+      properties:
+        request_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              enabled:
+                type: boolean
+    PricingModes:
+      type: object
+      properties:
+        modes:
+          type: array
+          items:
+            type: object
+        review_flow:
+          type: object
+    AssignmentConsole:
+      type: object
+      properties:
+        assignments:
+          type: array
+          items:
+            type: object
+        providers:
+          type: array
+          items:
+            type: object
+    ClaimList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    MatchingConfig:
+      type: object
+      properties:
+        radius:
+          type: number
+        matching_rules:
+          type: object
+          additionalProperties: true
+    EvidenceManagement:
+      type: object
+      properties:
+        pod_settings:
+          type: object
+          additionalProperties: true
+        evidence_types:
+          type: array
+          items:
+            type: string
+    StrictMatchingConfig:
+      type: object
+      properties:
+        abo_strict:
+          type: boolean
+        rh_strict:
+          type: boolean
+        matching_rules:
+          type: object
+          additionalProperties: true
+    DonorManagement:
+      type: object
+      properties:
+        availability:
+          type: object
+          additionalProperties: true
+        cooldown_days:
+          type: integer
+        radius_by_city:
+          type: object
+          additionalProperties: true
+    NotificationsConfig:
+      type: object
+      properties:
+        push_only:
+          type: boolean
+        quiet_hours:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+    EscrowConfig:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    EscrowConfigUpdate:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    DepositsPolicy:
+      type: object
+      properties:
+        deposit_rules:
+          type: object
+          additionalProperties: true
+        no_show_policy:
+          type: object
+          additionalProperties: true
+    SchedulingConfig:
+      type: object
+      properties:
+        scheduling_rules:
+          type: object
+          additionalProperties: true
+        reschedule_policy:
+          type: object
+          additionalProperties: true
+    ProviderList:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              name:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    ProviderUpdate:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    WebhookConfig:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    WebhookConfigUpdate:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    LimitsConfig:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    LimitsConfigUpdate:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    SettlementSchedules:
+      type: object
+      properties:
+        schedules:
+          type: array
+          items:
+            type: object
+            properties:
+              frequency:
+                type: string
+              day_of_week:
+                type: integer
+              time:
+                type: string
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        status:
+          type: integer
+        instance:
+          type: string
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Idempotency key for mutating operations
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    post:
+      operationId: services_knz_fees_post
+      responses:
+        '201':
+          description: Create KNZ fee profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: Create KNZ fee profile
+      description: Create KNZ fee profile endpoint
+      x-action-id: create_knz_fee
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: service_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeProfileCreate'
+    patch:
+      operationId: services_knz_fees_patch
+      responses:
+        '200':
+          description: Update KNZ fee profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: Update KNZ fee profile
+      description: Update KNZ fee profile endpoint
+      x-action-id: update_knz_fee
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: service_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeeProfileUpdate'
+  /api/services/knz/moderation:
+    get:
+      operationId: services_knz_moderation_get
+      responses:
+        '200':
+          description: List KNZ abuse reports
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReportList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-KNZ
+      summary: List KNZ abuse reports
+      description: List KNZ abuse reports endpoint
+      x-action-id: list_knz_abuse_reports
+      x-guards: PASS(Allowlist,Problem,Pagination,Security)
+      x-rbac-role: service_admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+components:
+  schemas:
+    ServiceOverview:
+      type: object
+      properties:
+        service_code:
+          type: string
+          description: كود الخدمة (DSH, KNZ, AMN, etc.)
+        service_name:
+          type: string
+          description: اسم الخدمة
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - maintenance
+          description: حالة الخدمة
+        kpis:
+          type: object
+          description: مؤشرات الأداء الرئيسية
+          additionalProperties: true
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              error_code:
+                type: string
+              message:
+                type: string
+              severity:
+                type: string
+                enum:
+                - low
+                - medium
+                - high
+                - critical
+        last_updated:
+          type: string
+          format: date-time
+    ServiceConfig:
+      type: object
+      properties:
+        service_code:
+          type: string
+        config:
+          type: object
+          description: إعدادات الخدمة
+          additionalProperties: true
+        policies:
+          type: object
+          description: سياسات الخدمة
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          description: متغيرات وقت التشغيل
+          additionalProperties: true
+    ServiceConfigUpdate:
+      type: object
+      properties:
+        config:
+          type: object
+          additionalProperties: true
+        policies:
+          type: object
+          additionalProperties: true
+        runtime_vars:
+          type: object
+          additionalProperties: true
+    CategoryList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    Category:
+      type: object
+      properties:
+        category_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CategoryCreate:
+      type: object
+      required:
+      - name
+      - name_ar
+      properties:
+        name:
+          type: string
+        name_ar:
+          type: string
+        enabled:
+          type: boolean
+          default: true
+    CatalogList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServicePolicies:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    ServicePoliciesUpdate:
+      type: object
+      properties:
+        pricing_rules:
+          type: object
+          additionalProperties: true
+        fee_rules:
+          type: object
+          additionalProperties: true
+        restrictions:
+          type: object
+          additionalProperties: true
+    RuntimeVarsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+    RuntimeVarsUpdate:
+      type: object
+      properties:
+        vars:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              value:
+                type: string
+              scope:
+                type: string
+    MerchantList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ServiceOps:
+      type: object
+      properties:
+        queues:
+          type: object
+          additionalProperties: true
+        statuses:
+          type: object
+          additionalProperties: true
+        exceptions:
+          type: array
+          items:
+            type: object
+    ServiceFinance:
+      type: object
+      properties:
+        settlements:
+          type: object
+          additionalProperties: true
+        fees:
+          type: object
+          additionalProperties: true
+    FeeProfileList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeeProfile'
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    FeeProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+        created_at:
+          type: string
+          format: date-time
+    FeeProfileCreate:
+      type: object
+      required:
+      - scope
+      - fee_type
+      - fee_value
+      properties:
+        scope:
+          type: string
+        scope_value:
+          type: string
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    FeeProfileUpdate:
+      type: object
+      properties:
+        fee_type:
+          type: string
+          enum:
+          - percent
+          - flat
+        fee_value:
+          type: number
+    AbuseReportList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    ZoneList:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+              scope:
+                type: string
+    ZoneUpdate:
+      type: object
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              priority:
+                type: integer
+    PricingConfig:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    PricingConfigUpdate:
+      type: object
+      properties:
+        defaults:
+          type: object
+          additionalProperties: true
+        night_uplift:
+          type: number
+        negotiation_window:
+          type: integer
+    SafetyProfiles:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    SafetyProfilesUpdate:
+      type: object
+      properties:
+        female_captains:
+          type: boolean
+        mahram_option:
+          type: boolean
+        sos_contacts:
+          type: array
+          items:
+            type: string
+    EntityTypeList:
+      type: object
+      properties:
+        entity_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              fields:
+                type: array
+                items:
+                  type: string
+    RankingConfig:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    RankingConfigUpdate:
+      type: object
+      properties:
+        weights:
+          type: object
+          properties:
+            sponsored:
+              type: number
+            freshness:
+              type: number
+            proximity:
+              type: number
+            text_score:
+              type: number
+    ApprovalWorkflow:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        approval_steps:
+          type: array
+          items:
+            type: object
+    RequestTypeList:
+      type: object
+      properties:
+        request_types:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              enabled:
+                type: boolean
+    PricingModes:
+      type: object
+      properties:
+        modes:
+          type: array
+          items:
+            type: object
+        review_flow:
+          type: object
+    AssignmentConsole:
+      type: object
+      properties:
+        assignments:
+          type: array
+          items:
+            type: object
+        providers:
+          type: array
+          items:
+            type: object
+    ClaimList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        cursor:
+          type: string
+        has_more:
+          type: boolean
+        total:
+          type: integer
+    MatchingConfig:
+      type: object
+      properties:
+        radius:
+          type: number
+        matching_rules:
+          type: object
+          additionalProperties: true
+    EvidenceManagement:
+      type: object
+      properties:
+        pod_settings:
+          type: object
+          additionalProperties: true
+        evidence_types:
+          type: array
+          items:
+            type: string
+    StrictMatchingConfig:
+      type: object
+      properties:
+        abo_strict:
+          type: boolean
+        rh_strict:
+          type: boolean
+        matching_rules:
+          type: object
+          additionalProperties: true
+    DonorManagement:
+      type: object
+      properties:
+        availability:
+          type: object
+          additionalProperties: true
+        cooldown_days:
+          type: integer
+        radius_by_city:
+          type: object
+          additionalProperties: true
+    NotificationsConfig:
+      type: object
+      properties:
+        push_only:
+          type: boolean
+        quiet_hours:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+    EscrowConfig:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    EscrowConfigUpdate:
+      type: object
+      properties:
+        escrow_windows:
+          type: object
+          additionalProperties: true
+        release_days:
+          type: integer
+    DepositsPolicy:
+      type: object
+      properties:
+        deposit_rules:
+          type: object
+          additionalProperties: true
+        no_show_policy:
+          type: object
+          additionalProperties: true
+    SchedulingConfig:
+      type: object
+      properties:
+        scheduling_rules:
+          type: object
+          additionalProperties: true
+        reschedule_policy:
+          type: object
+          additionalProperties: true
+    ProviderList:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              name:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    ProviderUpdate:
+      type: object
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              provider_id:
+                type: string
+              enabled:
+                type: boolean
+              primary:
+                type: boolean
+    WebhookConfig:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    WebhookConfigUpdate:
+      type: object
+      properties:
+        hmac_enabled:
+          type: boolean
+        replay_window_seconds:
+          type: integer
+        webhook_urls:
+          type: array
+          items:
+            type: string
+    LimitsConfig:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    LimitsConfigUpdate:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties: true
+        kyc_thresholds:
+          type: object
+          additionalProperties: true
+    SettlementSchedules:
+      type: object
+      properties:
+        schedules:
+          type: array
+          items:
+            type: object
+            properties:
+              frequency:
+                type: string
+              day_of_week:
+                type: integer
+              time:
+                type: string
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        status:
+          type: integer
+        instance:
+          type: string
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Idempotency key for mutating operations
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -145,6 +145,13 @@ if ($Mode -eq "Guards" -or $Mode -eq "All") {
 
     Write-Host ""
 }
+if ($Mode -eq 'Struct' -or $Mode -eq 'All') {
+  Write-Host "------------------------------------------------------------"
+  Write-Host "[STRUCT] Run surfaces struct catalog"
+  Write-Host "------------------------------------------------------------"
+  & "$PSScriptRoot\vv01-struct-surfaces.ps1" -RepoRoot $RepoRoot
+}
+
 
 Write-Host "============================================================"
 Write-Host "  vv01 Orchestrator finished. Mode: $Mode"
