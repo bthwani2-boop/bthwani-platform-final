@@ -8,35 +8,35 @@
 
 ### Part I: Services (SRV-\*)
 
-1. [SRV-DSH - Delivery & Shopping](#srv-dsh)
-2. [SRV-WLT - Wallet & Ledger](#srv-wlt)
-3. [SRV-ARB - Escrow & Bookings](#srv-arb)
-4. [SRV-KNZ - Marketplace](#srv-knz)
-5. [SRV-AMN - Safe Taxi](#srv-amn)
-6. [SRV-KWD - Jobs Platform](#srv-kwd)
-7. [SRV-SND - On-demand Services](#srv-snd)
-8. [SRV-MRF - Lost & Found](#srv-mrf)
-9. [SRV-ESF - Blood Donation](#srv-esf)
+1. [SRV-DSH - Delivery & Shopping (READY)](#srv-dsh)
+2. [SRV-WLT - Wallet & Ledger (READY)](#srv-wlt)
+3. [SRV-ARB - Escrow & Bookings (READY)](#srv-arb)
+4. [SRV-KNZ - Marketplace (READY)](#srv-knz)
+5. [SRV-AMN - Safe Taxi (READY)](#srv-amn)
+6. [SRV-KWD - Jobs Platform (READY)](#srv-kwd)
+7. [SRV-SND - On-demand Services (READY)](#srv-snd)
+8. [SRV-MRF - Lost & Found (READY)](#srv-mrf)
+9. [SRV-ESF - Blood Donation (READY)](#srv-esf)
 
 ### Part II: Applications (APP-\*)
 
-1. [APP-USER - User Mobile Application](#app-user)
-2. [APP-PARTNER - Partner Mobile Application](#app-partner)
-3. [APP-CAPTAIN - Captain Mobile Application](#app-captain)
-4. [APP-FIELD - Field Operations Application](#app-field)
+1. [APP-USER - User Mobile Application (READY)](#app-user)
+2. [APP-PARTNER - Partner Mobile Application (DRAFT)](#app-partner)
+3. [APP-CAPTAIN - Captain Mobile Application (DRAFT)](#app-captain)
+4. [APP-FIELD - Field Operations Application (DRAFT)](#app-field)
 
 ### Part III: Dashboards (DASH-\*)
 
-1. [DASH-ADMIN - Admin Dashboard](#dash-admin)
-2. [DASH-OPS - Operations Dashboard](#dash-ops)
-3. [DASH-FINANCE - Finance Dashboard](#dash-finance)
-4. [DASH-SUPPORT - Support Dashboard](#dash-support)
-5. [DASH-MARKETING - Marketing Dashboard](#dash-marketing)
-6. [DASH-FLEET - Fleet Dashboard](#dash-fleet)
-7. [DASH-PARTNER - Partner Dashboard](#dash-partner)
-8. [DASH-BI - Business Intelligence Dashboard](#dash-bi)
-9. [DASH-SSOT - SSOT Control Dashboard](#dash-ssot)
-10. [DASH-SECURITY - Security Dashboard](#dash-security)
+1. [DASH-ADMIN - Admin Dashboard (DRAFT)](#dash-admin)
+2. [DASH-OPS - Operations Dashboard (DRAFT)](#dash-ops)
+3. [DASH-FINANCE - Finance Dashboard (DRAFT)](#dash-finance)
+4. [DASH-SUPPORT - Support Dashboard (DRAFT)](#dash-support)
+5. [DASH-MARKETING - Marketing Dashboard (DRAFT)](#dash-marketing)
+6. [DASH-FLEET - Fleet Dashboard (DRAFT)](#dash-fleet)
+7. [DASH-PARTNER - Partner Dashboard (DRAFT)](#dash-partner)
+8. [DASH-BI - Business Intelligence Dashboard (DRAFT)](#dash-bi)
+9. [DASH-SSOT - SSOT Control Dashboard (DRAFT)](#dash-ssot)
+10. [DASH-SECURITY - Security Dashboard (DRAFT)](#dash-security)
 
 ### Part IV: Web Surfaces (WEB-\*)
 
@@ -475,9 +475,9 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 ## 3. Service Classification & Smart Engine
 
 - **Service Classification**: Three-tier system (Primary/Secondary/Rare)
-  - **Primary Services**: DSH, WLT, ARB, KNZ, AMN (full integration)
-  - **Secondary Services**: KWD, SND, ESF (full integration)
-  - **Rare Services**: MRF (full integration)
+  - **Primary Services**: DSH, WLT, KNZ, AMN (core, high-frequency services prominently displayed)
+  - **Secondary Services**: ARB, KWD, SND, ESF (important services displayed in service tabs)
+  - **Rare Services**: MRF (specialized services accessible via search or direct navigation)
 - **Smart Engine Integration**: Service ranking, category ranking, item ranking with personalization
 - **Unified Search**: Cross-service search with text, voice, and image support
 
@@ -967,13 +967,23 @@ All documentation follows a consistent structure with:
 
 ---
 
-**Last Updated**: 2025-02-15
+**Last Updated**: 2025-11-26
 **Source**: `docs/explainar/` directory
-**Version**: 2.1.0
+**Version**: 2.1.1
 
-## Recent Updates (v2.1.0)
+## Recent Updates (v2.1.1)
 
-This version includes major architectural updates and service migrations:
+This version includes comprehensive documentation updates and status synchronization:
+
+- **Status Synchronization**: Updated all services to READY status (9/9 services completed)
+- **Application Status**: APP-USER marked READY, other apps (APP-PARTNER, APP-CAPTAIN, APP-FIELD) marked DRAFT
+- **Dashboard Status**: All 10 dashboards marked DRAFT (design phase)
+- **Service Classification**: Confirmed Primary (DSH, WLT, KNZ, AMN), Secondary (ARB, KWD, SND, ESF), Rare (MRF)
+- **Version Standardization**: Added version numbers and status headers to all service documentation files
+- **Date Updates**: Documentation updated to reflect current date (2025-11-26)
+- **Parity Validation**: Maintained 97.3% API parity with zero backend-only operations
+
+### Previous Updates (v2.1.0)
 
 - **DSH Service Enhancement**: Added Thwani (ثواني) instant help submodule (SRV-DSH-02) migrated from SND
 - **Shein Integration**: Added Shein external shopping requests capability to DSH service

@@ -1,5 +1,8 @@
 ﻿# SRV-KWD - Jobs Platform (KoWADER)
 
+**Version**: 1.0.0
+**Status**: READY
+
 ## 1. Overview
 
 The **KWD** service (KoWADER) is a free job board platform for Yemen, connecting job seekers with employers. It provides free job listings (no payments, no booking), full CRUD via APP-USER mobile app, read-only search via public web, admin approval workflow with moderation, support moderation for abuse/fraud reporting, skills catalog with synonyms, and configurable ranking (Sponsored > Freshness > Proximity > TextScore).

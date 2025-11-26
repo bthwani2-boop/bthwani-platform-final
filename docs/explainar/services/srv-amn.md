@@ -1,5 +1,8 @@
 ﻿# SRV-AMN - Safe Taxi
 
+**Version**: 1.0.0
+**Status**: READY
+
 ## 1. Overview
 
 The **AMN** service provides Safe Taxi functionality for passengers and captains. It handles trip management, quotes, offers, SOS handling, and payment processing.

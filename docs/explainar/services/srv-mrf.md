@@ -1,5 +1,8 @@
 ﻿# SRV-MRF - Lost & Found
 
+**Version**: 2.0.0
+**Status**: READY
+
 ## 1. Overview
 
 The **MRF** service (معروف) handles lost and found items management for the BThwani platform. It provides report creation, item matching using similarity algorithms, encrypted chat between finders and reporters, claim management with verification, and recovery coordination.

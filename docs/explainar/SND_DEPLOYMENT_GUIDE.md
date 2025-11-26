@@ -291,6 +291,6 @@ psql -h localhost -U your_user -d your_database -f migrations/sql/snd_providers_
 
 ---
 
-**آخر تحديث**: 2025-01-15  
+**آخر تحديث**: 2025-11-26  
 **الحالة**: ✅ **جاهز للنشر**
 

@@ -1,5 +1,8 @@
 ﻿# SRV-ESF - Blood Donation (Ø§Ø³Ø¹ÙÙÙ†ÙŠ)
 
+**Version**: 1.2.0
+**Status**: READY
+
 ## 1. Overview
 
 The **ESF** service (Ø§Ø³Ø¹ÙÙÙ†ÙŠ) connects blood donation requesters with compatible donors in real-time. It handles ABO/Rh compatibility matching, donor availability management, secure encrypted chat between requesters and donors, real-time notifications, admin monitoring and configuration, and support moderation tools.
