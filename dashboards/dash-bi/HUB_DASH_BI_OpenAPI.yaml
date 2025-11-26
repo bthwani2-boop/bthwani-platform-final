@@ -2106,20 +2106,14 @@ paths:
     get:
       operationId: bi_widget_chart_get
       summary: Get widget chart data
-      description: Get chart data for a specific BI widget
-
+      description: |
+        Get chart data for a specific BI widget.
 
         Service Scope: BI
-
         Finance Impact: none
-
         Privacy Impact: low
-
         Surface: app-dashbi:widget-chart
-
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
-
-        '
       tags:
       - DASH-BI
       security:

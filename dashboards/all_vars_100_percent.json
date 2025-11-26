@@ -1,0 +1,942 @@
+[
+  {
+    "var_key": "VAR_PARTNER_DASHBOARD_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "DSH",
+    "description": "تفعيل لوحة تحكم الشركاء",
+    "status": "READY",
+    "notes": "Scope: Global; Controls partner dashboard access",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_MAX_STORES_PER_PARTNER",
+    "scope": "PARTNER",
+    "default_value": "5",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لعدد المتاجر لكل شريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Limits store creation",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_ORDER_AUTO_ACCEPT_TIMEOUT",
+    "scope": "STORE",
+    "default_value": "300",
+    "service_ref": "DSH",
+    "description": "مهلة قبول الطلب تلقائياً بالثواني",
+    "status": "READY",
+    "notes": "Scope: Per Store; Auto-accept timeout in seconds",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_PAYMENT_METHODS_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "cash,card,wallet",
+    "service_ref": "DSH",
+    "description": "طرق الدفع المفعلة للشركاء",
+    "status": "READY",
+    "notes": "Scope: Global; Comma-separated payment methods",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_DELIVERY_RADIUS_MAX",
+    "scope": "STORE",
+    "default_value": "15",
+    "service_ref": "DSH",
+    "description": "نصف قطر التوصيل الأقصى بالكيلومترات",
+    "status": "READY",
+    "notes": "Scope: Per Store; Maximum delivery radius",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_CHAT_AUTO_RESPONSE",
+    "scope": "STORE",
+    "default_value": "true",
+    "service_ref": "DSH",
+    "description": "تفعيل الرد التلقائي على الدردشة",
+    "status": "READY",
+    "notes": "Scope: Per Store; Auto-response for chat",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_INVENTORY_LOW_THRESHOLD",
+    "scope": "ITEM",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "حد التنبيه المنخفض للمخزون",
+    "status": "READY",
+    "notes": "Scope: Per Item; Low inventory alert threshold",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_PROMOTION_MAX_DISCOUNT",
+    "scope": "STORE",
+    "default_value": "50",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للخصم المئوي في العروض",
+    "status": "READY",
+    "notes": "Scope: Per Store; Maximum discount percentage",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_SETTLEMENT_AUTO_PROCESS",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "FIN",
+    "description": "معالجة التسويات تلقائياً",
+    "status": "READY",
+    "notes": "Scope: Global; Auto-process settlements",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_MEDIA_MAX_SIZE_MB",
+    "scope": "GLOBAL",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لحجم ملف الوسائط بالميجابايت",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum media file size",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_REPORTING_FREQUENCY",
+    "scope": "STORE",
+    "default_value": "daily",
+    "service_ref": "DSH",
+    "description": "تكرار إرسال التقارير",
+    "status": "READY",
+    "notes": "Scope: Per Store; Reporting frequency (daily/weekly/monthly)",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24/7",
+    "service_ref": "DSH",
+    "description": "ساعات دعم الشركاء",
+    "status": "READY",
+    "notes": "Scope: Global; Partner support hours",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_TICKET_SLA_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "SND",
+    "description": "وقت الاستجابة المطلوب لتذاكر الدعم بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Support ticket SLA hours",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_MAX_TICKETS_PER_DAY",
+    "scope": "PARTNER",
+    "default_value": "10",
+    "service_ref": "SND",
+    "description": "الحد الأقصى لتذاكر الدعم لكل شريك يومياً",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Maximum support tickets per day",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_SUPPORT_ATTACHMENT_MAX_SIZE_MB",
+    "scope": "GLOBAL",
+    "default_value": "5",
+    "service_ref": "SND",
+    "description": "الحد الأقصى لحجم المرفقات في تذاكر الدعم",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum attachment size for support tickets",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_ONBOARDING_DATA_RETENTION_DAYS",
+    "scope": "GLOBAL",
+    "default_value": "365",
+    "service_ref": "DSH",
+    "description": "مدة حفظ بيانات التطبيق الميداني بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Field application data retention period",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_ONBOARDING_DOCUMENTS_REQUIRED",
+    "scope": "GLOBAL",
+    "default_value": "kyc,permit,contract",
+    "service_ref": "DSH",
+    "description": "المستندات المطلوبة للانضمام",
+    "status": "READY",
+    "notes": "Scope: Global; Comma-separated required documents for onboarding",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_ONBOARDING_APPROVAL_TIMEOUT_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "72",
+    "service_ref": "DSH",
+    "description": "مهلة اعتماد طلب الانضمام بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Onboarding approval timeout",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_DASHBOARD_CACHE_TTL_SECONDS",
+    "scope": "GLOBAL",
+    "default_value": "300",
+    "service_ref": "DSH",
+    "description": "مدة حفظ cache للوحة التحكم بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; Dashboard cache TTL",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_API_RATE_LIMIT_REQUESTS_PER_MINUTE",
+    "scope": "PARTNER",
+    "default_value": "60",
+    "service_ref": "GLOBAL",
+    "description": "حد معدل الطلبات لكل شريك بالدقيقة",
+    "status": "READY",
+    "notes": "Scope: Per Partner; API rate limit requests per minute",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_NOTIFICATION_EMAIL_ENABLED",
+    "scope": "PARTNER",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إشعارات البريد الإلكتروني للشريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Partner email notifications enabled",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_NOTIFICATION_SMS_ENABLED",
+    "scope": "PARTNER",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إشعارات SMS للشريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Partner SMS notifications enabled",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_NOTIFICATION_PUSH_ENABLED",
+    "scope": "PARTNER",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إشعارات Push للشريك",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Partner push notifications enabled",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_SESSION_TIMEOUT_MINUTES",
+    "scope": "GLOBAL",
+    "default_value": "480",
+    "service_ref": "GLOBAL",
+    "description": "مهلة انتهاء الجلسة بالدقائق",
+    "status": "READY",
+    "notes": "Scope: Global; Partner session timeout",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_PASSWORD_MIN_LENGTH",
+    "scope": "GLOBAL",
+    "default_value": "8",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأدنى لطول كلمة المرور",
+    "status": "READY",
+    "notes": "Scope: Global; Minimum password length",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_2FA_REQUIRED",
+    "scope": "PARTNER",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل المصادقة الثنائية المطلوبة",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Two-factor authentication required",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_LANGUAGE_DEFAULT",
+    "scope": "GLOBAL",
+    "default_value": "ar",
+    "service_ref": "GLOBAL",
+    "description": "اللغة الافتراضية للواجهة",
+    "status": "READY",
+    "notes": "Scope: Global; Default interface language (ar/en)",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_TIMEZONE_DEFAULT",
+    "scope": "GLOBAL",
+    "default_value": "Asia/Aden",
+    "service_ref": "GLOBAL",
+    "description": "المنطقة الزمنية الافتراضية",
+    "status": "READY",
+    "notes": "Scope: Global; Default timezone",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_CURRENCY_DEFAULT",
+    "scope": "GLOBAL",
+    "default_value": "YER",
+    "service_ref": "GLOBAL",
+    "description": "العملة الافتراضية",
+    "status": "READY",
+    "notes": "Scope: Global; Default currency (YER/USD/SAR)",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_THEME_DEFAULT",
+    "scope": "PARTNER",
+    "default_value": "light",
+    "service_ref": "GLOBAL",
+    "description": "المظهر الافتراضي للواجهة",
+    "status": "READY",
+    "notes": "Scope: Per Partner; Default theme (light/dark/auto)",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_EXPORT_MAX_ROWS",
+    "scope": "GLOBAL",
+    "default_value": "10000",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لعدد الصفوف في التصدير",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum rows in export",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_BACKUP_FREQUENCY_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "GLOBAL",
+    "description": "تكرار النسخ الاحتياطي بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Backup frequency in hours",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_MAINTENANCE_MODE_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل وضع الصيانة",
+    "status": "READY",
+    "notes": "Scope: Global; Maintenance mode enabled",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PARTNER_MAINTENANCE_MESSAGE",
+    "scope": "GLOBAL",
+    "default_value": "النظام تحت الصيانة، يرجى المحاولة لاحقاً",
+    "service_ref": "GLOBAL",
+    "description": "رسالة وضع الصيانة",
+    "status": "READY",
+    "notes": "Scope: Global; Maintenance mode message",
+    "source_file": "HUB_DASH_PARTNER_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_DEFAULT_PAGE_SIZE",
+    "scope": "DSH",
+    "default_value": "20",
+    "service_ref": "DSH",
+    "description": "الحجم الافتراضي لصفحة قائمة المنتجات",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Default pagination size for products list",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_PAGE_SIZE",
+    "scope": "DSH",
+    "default_value": "200",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لحجم صفحة المنتجات",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum allowed pagination size",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_LOW_STOCK_THRESHOLD",
+    "scope": "DSH",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "عتبة المخزون المنخفض الافتراضية",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Default low stock threshold for alerts",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_OUT_OF_STOCK_THRESHOLD",
+    "scope": "DSH",
+    "default_value": "0",
+    "service_ref": "DSH",
+    "description": "عتبة نفاد المخزون",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Out of stock threshold",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_VARIANTS_PER_PRODUCT",
+    "scope": "DSH",
+    "default_value": "100",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للمتغيرات لكل منتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum variants allowed per product",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_MEDIA_FILES_PER_PRODUCT",
+    "scope": "DSH",
+    "default_value": "20",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لملفات الوسائط لكل منتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum media files per product",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_FILE_SIZE_MB",
+    "scope": "DSH",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لحجم ملف الوسائط (بالميجابايت)",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum file size for media uploads",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_ALLOWED_MEDIA_TYPES",
+    "scope": "DSH",
+    "default_value": "image/jpeg,image/png,image/webp,video/mp4",
+    "service_ref": "DSH",
+    "description": "أنواع ملفات الوسائط المسموحة",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Comma-separated list of allowed MIME types",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_AUTO_SAVE_DRAFT_INTERVAL_SECONDS",
+    "scope": "DSH",
+    "default_value": "30",
+    "service_ref": "DSH",
+    "description": "فترة الحفظ التلقائي للمسودات (بالثواني)",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Auto-save interval for draft products",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_BULK_OPERATIONS",
+    "scope": "DSH",
+    "default_value": "100",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للعمليات الجماعية في المرة الواحدة",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum items for bulk operations",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_DEFAULT_CURRENCY",
+    "scope": "DSH",
+    "default_value": "SAR",
+    "service_ref": "DSH",
+    "description": "العملة الافتراضية للأسعار",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Default currency code",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_PRICE_DECIMAL_PLACES",
+    "scope": "DSH",
+    "default_value": "2",
+    "service_ref": "DSH",
+    "description": "عدد الأرقام العشرية للأسعار",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Decimal places for prices",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_CATEGORIES_PER_PRODUCT",
+    "scope": "DSH",
+    "default_value": "5",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للفئات لكل منتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum categories per product",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_TAGS_PER_PRODUCT",
+    "scope": "DSH",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للعلامات لكل منتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum tags per product",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_SEO_TITLE_MAX_LENGTH",
+    "scope": "DSH",
+    "default_value": "60",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لطول عنوان SEO",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum SEO title length",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_SEO_DESCRIPTION_MAX_LENGTH",
+    "scope": "DSH",
+    "default_value": "160",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لطول وصف SEO",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum SEO description length",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_INVENTORY_UPDATE_NOTIFICATION_DELAY",
+    "scope": "DSH",
+    "default_value": "5",
+    "service_ref": "DSH",
+    "description": "تأخير إشعار تحديث المخزون (بالدقائق)",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Delay before sending inventory update notifications",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_BULK_IMPORT_BATCH_SIZE",
+    "scope": "DSH",
+    "default_value": "50",
+    "service_ref": "DSH",
+    "description": "حجم دفعة الاستيراد الجماعي",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Batch size for bulk import operations",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_CACHE_TTL_SECONDS",
+    "scope": "DSH",
+    "default_value": "300",
+    "service_ref": "DSH",
+    "description": "وقت حياة الذاكرة المؤقتة (بالثواني)",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Cache TTL for product data",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_SEARCH_RESULTS",
+    "scope": "DSH",
+    "default_value": "1000",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لنتائج البحث",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum search results to return",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_ANALYTICS_RETENTION_DAYS",
+    "scope": "DSH",
+    "default_value": "365",
+    "service_ref": "DSH",
+    "description": "أيام الاحتفاظ ببيانات التحليلات",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Analytics data retention period",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_BACKUP_FREQUENCY_HOURS",
+    "scope": "DSH",
+    "default_value": "24",
+    "service_ref": "DSH",
+    "description": "تكرار النسخ الاحتياطي (بالساعات)",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Backup frequency for product data",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_PRODUCT_NAME_LENGTH",
+    "scope": "DSH",
+    "default_value": "200",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لطول اسم المنتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum product name length",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_DESCRIPTION_LENGTH",
+    "scope": "DSH",
+    "default_value": "5000",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لطول وصف المنتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum product description length",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_DEFAULT_SORT_FIELD",
+    "scope": "DSH",
+    "default_value": "created_at",
+    "service_ref": "DSH",
+    "description": "حقل الترتيب الافتراضي",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Default sort field for product lists",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_DEFAULT_SORT_ORDER",
+    "scope": "DSH",
+    "default_value": "desc",
+    "service_ref": "DSH",
+    "description": "اتجاه الترتيب الافتراضي",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Default sort order (asc/desc)",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_LOW_STOCK_ALERT_EMAIL_RECIPIENTS",
+    "scope": "DSH",
+    "default_value": "inventory@bthwani.com,manager@bthwani.com",
+    "service_ref": "DSH",
+    "description": "مستلمي إشعارات المخزون المنخفض",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Email recipients for low stock alerts",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_AUTO_ARCHIVE_INACTIVE_DAYS",
+    "scope": "DSH",
+    "default_value": "365",
+    "service_ref": "DSH",
+    "description": "أيام قبل أرشفة المنتجات غير النشطة تلقائياً",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Days before auto-archiving inactive products",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_PRODUCTS_MAX_ATTRIBUTES_PER_PRODUCT",
+    "scope": "DSH",
+    "default_value": "20",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى للخصائص لكل منتج",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Maximum attributes per product",
+    "source_file": "HUB_DASH_PRODUCTS_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_DSH_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "DSH",
+    "description": "تفعيل/تعطيل خدمة DSH",
+    "status": "READY",
+    "notes": "Scope: Global; Controls DSH service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_KNZ_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "KNZ",
+    "description": "تفعيل/تعطيل خدمة KNZ",
+    "status": "READY",
+    "notes": "Scope: Global; Controls KNZ service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_AMN_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "AMN",
+    "description": "تفعيل/تعطيل خدمة AMN",
+    "status": "READY",
+    "notes": "Scope: Global; Controls AMN service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_KWD_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "KWD",
+    "description": "تفعيل/تعطيل خدمة KWD",
+    "status": "READY",
+    "notes": "Scope: Global; Controls KWD service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_SND_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "SND",
+    "description": "تفعيل/تعطيل خدمة SND",
+    "status": "READY",
+    "notes": "Scope: Global; Controls SND service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_MRF_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "MRF",
+    "description": "تفعيل/تعطيل خدمة MRF",
+    "status": "READY",
+    "notes": "Scope: Global; Controls MRF service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_ESF_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "ESF",
+    "description": "تفعيل/تعطيل خدمة ESF",
+    "status": "READY",
+    "notes": "Scope: Global; Controls ESF service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_ARB_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "ARB",
+    "description": "تفعيل/تعطيل خدمة ARB",
+    "status": "READY",
+    "notes": "Scope: Global; Controls ARB service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SVC_WLT_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "WLT",
+    "description": "تفعيل/تعطيل خدمة WLT",
+    "status": "READY",
+    "notes": "Scope: Global; Controls WLT service availability",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SERVICES_CONSOLE_REFRESH_INTERVAL",
+    "scope": "GLOBAL",
+    "default_value": "30",
+    "service_ref": "GLOBAL",
+    "description": "فترة تحديث لوحة الخدمات بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; Refresh interval for service console dashboard",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SERVICES_ADMIN_STEP_UP_REQUIRED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل Step-Up للمهام الحرجة في لوحة الخدمات",
+    "status": "READY",
+    "notes": "Scope: Global; Step-Up authentication required for critical operations",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SERVICES_AUDIT_RETENTION_DAYS",
+    "scope": "GLOBAL",
+    "default_value": "365",
+    "service_ref": "GLOBAL",
+    "description": "مدة الاحتفاظ بسجلات التدقيق بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Audit log retention period in days",
+    "source_file": "HUB_DASH_SERVICES_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_CHAT_RETENTION_DAYS",
+    "scope": "GLOBAL",
+    "default_value": "30",
+    "service_ref": "GLOBAL",
+    "description": "عدد أيام الاحتفاظ بسجلات الدردشة",
+    "status": "DRAFT",
+    "notes": "Requires privacy approval",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_TICKET_AUTO_ASSIGN",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل التعيين التلقائي للتذاكر",
+    "status": "DRAFT",
+    "notes": "Scope: Global; Auto-assign tickets to available agents",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_TICKET_SLA_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى للساعات للرد على التذكرة (SLA)",
+    "status": "DRAFT",
+    "notes": "Default: 24 hours; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_TICKET_PRIORITY_ESCALATION",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل التصعيد التلقائي للتذاكر عالية الأولوية",
+    "status": "DRAFT",
+    "notes": "Scope: Global; Auto-escalate high priority tickets",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_CHAT_ENCRYPTION_KEY",
+    "scope": "GLOBAL",
+    "default_value": "PLACEHOLDER_SUPPORT_CHAT_KEY",
+    "service_ref": "GLOBAL",
+    "description": "مفتاح التشفير للدردشة (64 hex characters = 32 bytes)",
+    "status": "DRAFT",
+    "notes": "Vault reference - encrypted; يجب أن يكون 64 hex chars",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_EXPORT_MASKING_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إخفاء PII في عمليات التصدير",
+    "status": "DRAFT",
+    "notes": "Guard: G-PRIVACY-EXPORT; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_WALLET_SNAPSHOT_MASKING",
+    "scope": "WLT",
+    "default_value": "true",
+    "service_ref": "WLT",
+    "description": "تفعيل إخفاء PII في لقطات الحساب",
+    "status": "DRAFT",
+    "notes": "Guard: G-PRIVACY-EXPORT; Scope: WLT",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_ATTACHMENT_MAX_SIZE_MB",
+    "scope": "GLOBAL",
+    "default_value": "10",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لحجم المرفق بالميجابايت",
+    "status": "DRAFT",
+    "notes": "Scope: Global; Maximum attachment file size",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_ATTACHMENT_ALLOWED_TYPES",
+    "scope": "GLOBAL",
+    "default_value": "pdf,doc,docx,jpg,jpeg,png",
+    "service_ref": "GLOBAL",
+    "description": "أنواع الملفات المسموحة للمرفقات (مفصولة بفواصل)",
+    "status": "DRAFT",
+    "notes": "Scope: Global; Comma-separated file types",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_AV_SCAN_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل فحص مضاد للفيروسات للمرفقات",
+    "status": "DRAFT",
+    "notes": "Guard: G-SCAN-AV; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_NOTE_ENCRYPTION_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل تشفير الملاحظات الداخلية",
+    "status": "DRAFT",
+    "notes": "Guard: G-PRIVACY-EXPORT; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_REDACT_AUTO_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل التصحيح التلقائي لـ PII في نصوص الدردشة",
+    "status": "DRAFT",
+    "notes": "Scope: Global; Auto-redact PII from chat transcripts",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_WEBHOOK_HMAC_SECRET",
+    "scope": "GLOBAL",
+    "default_value": "PLACEHOLDER_WEBHOOK_HMAC_SECRET",
+    "service_ref": "GLOBAL",
+    "description": "مفتاح HMAC للتحقق من webhooks الواردة",
+    "status": "DRAFT",
+    "notes": "Vault reference - encrypted; Guard: G-WEBHOOK-HMAC≤300s",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_WEBHOOK_REPLAY_WINDOW_SEC",
+    "scope": "GLOBAL",
+    "default_value": "300",
+    "service_ref": "GLOBAL",
+    "description": "نافذة منع إعادة تشغيل Webhook (بالثواني)",
+    "status": "DRAFT",
+    "notes": "Guard: G-WEBHOOK-HMAC≤300s; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_UNMASK_APPROVAL_REQUIRED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "يتطلب اعتماد مزدوج لإلغاء التمويه",
+    "status": "DRAFT",
+    "notes": "Guard: G-STEPUP-GUARD; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_SUPPORT_EXPORT_JOB_TTL_HOURS",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "GLOBAL",
+    "description": "مدة صلاحية وظيفة التصدير قبل الحذف التلقائي (بالساعات)",
+    "status": "DRAFT",
+    "notes": "Default: 24 hours; Scope: Global",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_DSH_SUPPORT_DISPUTE_AUTO_ASSIGN",
+    "scope": "DSH",
+    "default_value": "true",
+    "service_ref": "DSH",
+    "description": "تفعيل التعيين التلقائي لنزاعات DSH",
+    "status": "DRAFT",
+    "notes": "Scope: DSH; Auto-assign DSH disputes to support agents",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_KNZ_SUPPORT_ABUSE_AUTO_ESCALATE",
+    "scope": "KNZ",
+    "default_value": "true",
+    "service_ref": "KNZ",
+    "description": "تفعيل التصعيد التلقائي لتقارير إساءة KNZ",
+    "status": "DRAFT",
+    "notes": "Scope: KNZ; Auto-escalate KNZ abuse reports",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  },
+  {
+    "var_key": "VAR_WLT_SUPPORT_SNAPSHOT_RETENTION_DAYS",
+    "scope": "WLT",
+    "default_value": "7",
+    "service_ref": "WLT",
+    "description": "عدد أيام الاحتفاظ بلقطات الحساب",
+    "status": "DRAFT",
+    "notes": "Scope: WLT; Snapshot retention period",
+    "source_file": "HUB_DASH_SUPPORT_AND_CRM_RUNTIME_VARS_CATALOG.json"
+  }
+]
