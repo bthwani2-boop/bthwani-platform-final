@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet("summary","extract")]
     [string]$Mode = "summary",
 
@@ -109,8 +109,8 @@ switch ($Mode) {
         Write-Host ("Written work file ({0} rows): {1}" -f $count, $outPath)
 
         if (Test-Path $outPath) {
-            Write-Host "Opening work file in notepad..."
-            notepad $outPath
+# [AUTO-DISABLED-NOTEPAD]             Write-Host "Opening work file in notepad..."
+# [AUTO-DISABLED-NOTEPAD]             notepad $outPath
         }
     }
 }

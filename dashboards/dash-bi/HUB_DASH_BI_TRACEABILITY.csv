@@ -1,76 +1,75 @@
-surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
-DASH-BI,DASH_BI_EXEC_SUMMARY,DASH_BI_EXEC_SUMMARY_VIEW,bi_executive_summary_get,GET,/api/bi/executive/summary,bi,true,عرض الملخص التنفيذي مع KPIs عالية المستوى
-DASH-BI,DASH_BI_EXEC_SUMMARY,DASH_BI_EXEC_SUMMARY_EXPORT,bi_executive_summary_export_post,POST,/api/bi/executive/summary/export,bi,true,تصدير الملخص التنفيذي (يتطلب Step-Up)
-DASH-BI,DASH_BI_SERVICE_METRICS,DASH_BI_SERVICE_METRICS_VIEW,bi_services_metrics_get,GET,/api/bi/services/metrics,bi,true,عرض مؤشرات الأداء لجميع الخدمات
-DASH-BI,DASH_BI_SERVICE_METRICS,DASH_BI_SERVICE_METRICS_FILTER,bi_services_metrics_get,GET,/api/bi/services/metrics,bi,true,تصفية مؤشرات الخدمات حسب الخدمة والفترة
-DASH-BI,DASH_BI_SERVICE_ANALYTICS,DASH_BI_SERVICE_ANALYTICS_VIEW,bi_services_service_code_analytics_get,GET,/api/bi/services/{service_code}/analytics,bi,true,عرض تحليلات تفصيلية لخدمة محددة
-DASH-BI,DASH_BI_SERVICE_ANALYTICS,DASH_BI_SERVICE_ANALYTICS_EXPORT,bi_services_service_code_analytics_export_post,POST,/api/bi/services/{service_code}/analytics/export,bi,true,تصدير تحليلات الخدمة (يتطلب Step-Up)
-DASH-BI,DASH_BI_FINANCIAL_OVERVIEW,DASH_BI_FINANCIAL_OVERVIEW_VIEW,bi_financial_overview_get,GET,/api/bi/financial/overview,bi,true,عرض النظرة المالية العامة
-DASH-BI,DASH_BI_FINANCIAL_OVERVIEW,DASH_BI_FINANCIAL_OVERVIEW_EXPORT,bi_financial_overview_export_post,POST,/api/bi/financial/overview/export,bi,true,تصدير النظرة المالية (يتطلب Step-Up)
-DASH-BI,DASH_BI_FINANCIAL_REVENUE,DASH_BI_FINANCIAL_REVENUE_VIEW,bi_financial_revenue_get,GET,/api/bi/financial/revenue,bi,true,عرض تحليل الإيرادات حسب الخدمة
-DASH-BI,DASH_BI_FINANCIAL_REVENUE,DASH_BI_FINANCIAL_REVENUE_TRENDS,bi_financial_revenue_trends_get,GET,/api/bi/financial/revenue/trends,bi,true,عرض اتجاهات الإيرادات والتنبؤات
-DASH-BI,DASH_BI_FINANCIAL_SETTLEMENTS,DASH_BI_FINANCIAL_SETTLEMENTS_VIEW,bi_financial_settlements_get,GET,/api/bi/financial/settlements,bi,true,عرض تحليلات التسويات والمدفوعات
-DASH-BI,DASH_BI_FINANCIAL_SETTLEMENTS,DASH_BI_FINANCIAL_SETTLEMENTS_EXPORT,bi_financial_settlements_export_post,POST,/api/bi/financial/settlements/export,bi,true,تصدير تحليلات التسويات (يتطلب Step-Up)
-DASH-BI,DASH_BI_CROSS_SERVICE,DASH_BI_CROSS_SERVICE_VIEW,bi_cross_service_analytics_get,GET,/api/bi/cross-service/analytics,bi,true,عرض تحليلات عبر جميع الخدمات
-DASH-BI,DASH_BI_CROSS_SERVICE,DASH_BI_CROSS_SERVICE_COMPARE,bi_cross_service_compare_get,GET,/api/bi/cross-service/compare,bi,true,مقارنة الأداء بين الخدمات
-DASH-BI,DASH_BI_USER_JOURNEY,DASH_BI_USER_JOURNEY_VIEW,bi_cross_service_user_journey_get,GET,/api/bi/cross-service/user-journey,bi,true,عرض تحليل رحلة المستخدم عبر الخدمات
-DASH-BI,DASH_BI_USER_JOURNEY,DASH_BI_USER_JOURNEY_EXPORT,bi_cross_service_user_journey_export_post,POST,/api/bi/cross-service/user-journey/export,bi,true,تصدير تحليل رحلة المستخدم (يتطلب Step-Up وPrivacy)
-DASH-BI,DASH_BI_REPORTS_EXPORT,DASH_BI_REPORTS_EXPORT_CREATE,bi_reports_export_post,POST,/api/bi/reports/export,bi,true,إنشاء وتصدير تقرير مخصص (يتطلب Step-Up)
-DASH-BI,DASH_BI_EXPANSION_GROWTH,DASH_BI_EXPANSION_GROWTH_VIEW,bi_expansion_growth_get,GET,/api/bi/expansion/growth,bi,true,عرض تحليلات التوسع والنمو - معدلات النمو واتجاهات السوق
-DASH-BI,DASH_BI_EXPANSION_GROWTH,DASH_BI_EXPANSION_GROWTH_EXPORT,bi_expansion_growth_export_post,POST,/api/bi/expansion/growth/export,bi,true,تصدير تحليلات التوسع والنمو (يتطلب Step-Up)
-DASH-BI,DASH_BI_EXPANSION_GEOGRAPHIC,DASH_BI_EXPANSION_GEOGRAPHIC_VIEW,bi_expansion_geographic_get,GET,/api/bi/expansion/geographic,bi,true,عرض تحليلات التوسع الجغرافي - أداء المناطق وفرص التوسع
-DASH-BI,DASH_BI_EXPANSION_GEOGRAPHIC,DASH_BI_EXPANSION_GEOGRAPHIC_HEATMAP,bi_expansion_geographic_heatmap_get,GET,/api/bi/expansion/geographic/heatmap,bi,true,عرض خريطة حرارية للتوسع الجغرافي
-DASH-BI,DASH_BI_MARKET_OPPORTUNITY,DASH_BI_MARKET_OPPORTUNITY_VIEW,bi_expansion_market_opportunity_get,GET,/api/bi/expansion/market-opportunity,bi,true,عرض تحليل فرص السوق - الأسواق الجديدة والقطاعات الواعدة
-DASH-BI,DASH_BI_MARKET_OPPORTUNITY,DASH_BI_MARKET_OPPORTUNITY_EXPORT,bi_expansion_market_opportunity_export_post,POST,/api/bi/expansion/market-opportunity/export,bi,true,تصدير تحليل فرص السوق (يتطلب Step-Up)
-DASH-BI,DASH_BI_MARKET_COMPETITION,DASH_BI_MARKET_COMPETITION_VIEW,bi_market_competition_get,GET,/api/bi/market/competition,bi,true,عرض تحليل المنافسة - حصة السوق ومقارنة الأداء
-DASH-BI,DASH_BI_MARKET_COMPETITION,DASH_BI_MARKET_COMPETITION_EXPORT,bi_market_competition_export_post,POST,/api/bi/market/competition/export,bi,true,تصدير تحليل المنافسة (يتطلب Step-Up)
-DASH-BI,DASH_BI_MARKET_SEGMENTATION,DASH_BI_MARKET_SEGMENTATION_VIEW,bi_market_segmentation_get,GET,/api/bi/market/segmentation,bi,true,عرض تقسيم السوق - شرائح العملاء والسلوك الشرائي
-DASH-BI,DASH_BI_PROFITABILITY_ANALYSIS,DASH_BI_PROFITABILITY_ANALYSIS_VIEW,bi_profitability_analysis_get,GET,/api/bi/profitability/analysis,bi,true,عرض تحليل الربحية - هامش الربح والربحية حسب الخدمة
-DASH-BI,DASH_BI_PROFITABILITY_ANALYSIS,DASH_BI_PROFITABILITY_ANALYSIS_EXPORT,bi_profitability_analysis_export_post,POST,/api/bi/profitability/analysis/export,bi,true,تصدير تحليل الربحية (يتطلب Step-Up)
-DASH-BI,DASH_BI_COST_ANALYSIS,DASH_BI_COST_ANALYSIS_VIEW,bi_profitability_cost_analysis_get,GET,/api/bi/profitability/cost-analysis,bi,true,عرض تحليل التكاليف - التكاليف التشغيلية وتكلفة كل معاملة
-DASH-BI,DASH_BI_COST_ANALYSIS,DASH_BI_COST_ANALYSIS_EXPORT,bi_profitability_cost_analysis_export_post,POST,/api/bi/profitability/cost-analysis/export,bi,true,تصدير تحليل التكاليف (يتطلب Step-Up)
-DASH-BI,DASH_BI_ROI_ANALYSIS,DASH_BI_ROI_ANALYSIS_VIEW,bi_profitability_roi_get,GET,/api/bi/profitability/roi,bi,true,عرض تحليل ROI - العائد على الاستثمار للمشاريع والخدمات
-DASH-BI,DASH_BI_ROI_ANALYSIS,DASH_BI_ROI_ANALYSIS_EXPORT,bi_profitability_roi_export_post,POST,/api/bi/profitability/roi/export,bi,true,تصدير تحليل ROI (يتطلب Step-Up)
-DASH-BI,DASH_BI_CUSTOMER_ANALYTICS,DASH_BI_CUSTOMER_ANALYTICS_VIEW,bi_customers_analytics_get,GET,/api/bi/customers/analytics,bi,true,عرض تحليلات العملاء - سلوك العملاء وأنماط الاستخدام
-DASH-BI,DASH_BI_CUSTOMER_ANALYTICS,DASH_BI_CUSTOMER_ANALYTICS_EXPORT,bi_customers_analytics_export_post,POST,/api/bi/customers/analytics/export,bi,true,تصدير تحليلات العملاء (يتطلب Step-Up وPrivacy)
-DASH-BI,DASH_BI_CUSTOMER_SEGMENTATION,DASH_BI_CUSTOMER_SEGMENTATION_VIEW,bi_customers_segmentation_get,GET,/api/bi/customers/segmentation,bi,true,عرض تقسيم العملاء - شرائح العملاء والقيمة حسب الشريحة
-DASH-BI,DASH_BI_CUSTOMER_LTV,DASH_BI_CUSTOMER_LTV_VIEW,bi_customers_lifetime_value_get,GET,/api/bi/customers/lifetime-value,bi,true,عرض القيمة الدائمة للعميل (LTV) - حساب LTV واتجاهات LTV
-DASH-BI,DASH_BI_CUSTOMER_LTV,DASH_BI_CUSTOMER_LTV_EXPORT,bi_customers_lifetime_value_export_post,POST,/api/bi/customers/lifetime-value/export,bi,true,تصدير تحليل LTV (يتطلب Step-Up وPrivacy)
-DASH-BI,DASH_BI_CUSTOMER_CHURN,DASH_BI_CUSTOMER_CHURN_VIEW,bi_customers_churn_get,GET,/api/bi/customers/churn,bi,true,عرض تحليل التسرب - معدل التسرب وأسباب التسرب
-DASH-BI,DASH_BI_CUSTOMER_CHURN,DASH_BI_CUSTOMER_CHURN_EXPORT,bi_customers_churn_export_post,POST,/api/bi/customers/churn/export,bi,true,تصدير تحليل التسرب (يتطلب Step-Up وPrivacy)
-DASH-BI,DASH_BI_RISK_ANALYSIS,DASH_BI_RISK_ANALYSIS_VIEW,bi_risk_analysis_get,GET,/api/bi/risk/analysis,bi,true,عرض تحليل المخاطر الشامل - المخاطر المالية والتشغيلية
-DASH-BI,DASH_BI_RISK_ANALYSIS,DASH_BI_RISK_ANALYSIS_EXPORT,bi_risk_analysis_export_post,POST,/api/bi/risk/analysis/export,bi,true,تصدير تحليل المخاطر (يتطلب Step-Up)
-DASH-BI,DASH_BI_FINANCIAL_RISK,DASH_BI_FINANCIAL_RISK_VIEW,bi_risk_financial_risk_get,GET,/api/bi/risk/financial-risk,bi,true,عرض المخاطر المالية - مخاطر الائتمان والسيولة والتسوية
-DASH-BI,DASH_BI_OPERATIONAL_RISK,DASH_BI_OPERATIONAL_RISK_VIEW,bi_risk_operational_risk_get,GET,/api/bi/risk/operational-risk,bi,true,عرض المخاطر التشغيلية - مخاطر SLA والخدمة والعمليات
-DASH-BI,DASH_BI_OPERATIONAL_EFFICIENCY,DASH_BI_OPERATIONAL_EFFICIENCY_VIEW,bi_operational_efficiency_get,GET,/api/bi/operational/efficiency,bi,true,عرض الكفاءة التشغيلية - كفاءة العمليات واستخدام الموارد
-DASH-BI,DASH_BI_OPERATIONAL_EFFICIENCY,DASH_BI_OPERATIONAL_EFFICIENCY_EXPORT,bi_operational_efficiency_export_post,POST,/api/bi/operational/efficiency/export,bi,true,تصدير تحليل الكفاءة التشغيلية (يتطلب Step-Up)
-DASH-BI,DASH_BI_SLA_COMPLIANCE,DASH_BI_SLA_COMPLIANCE_VIEW,bi_operational_sla_compliance_get,GET,/api/bi/operational/sla-compliance,bi,true,عرض الامتثال لـ SLA - معدلات الامتثال وانتهاكات SLA
-DASH-BI,DASH_BI_SLA_COMPLIANCE,DASH_BI_SLA_COMPLIANCE_EXPORT,bi_operational_sla_compliance_export_post,POST,/api/bi/operational/sla-compliance/export,bi,true,تصدير تحليل الامتثال لـ SLA (يتطلب Step-Up)
-DASH-BI,DASH_BI_RESOURCE_UTILIZATION,DASH_BI_RESOURCE_UTILIZATION_VIEW,bi_operational_resource_utilization_get,GET,/api/bi/operational/resource-utilization,bi,true,عرض استخدام الموارد - استخدام البنية التحتية وتحميل الخوادم
-DASH-BI,DASH_BI_RESOURCE_UTILIZATION,DASH_BI_RESOURCE_UTILIZATION_EXPORT,bi_operational_resource_utilization_export_post,POST,/api/bi/operational/resource-utilization/export,bi,true,تصدير تحليل استخدام الموارد (يتطلب Step-Up)
-DASH-BI,DASH_BI_FORECAST_REVENUE,DASH_BI_FORECAST_REVENUE_VIEW,bi_forecasting_revenue_get,GET,/api/bi/forecasting/revenue,bi,true,عرض تنبؤات الإيرادات - توقعات الإيرادات وسيناريوهات الإيرادات
-DASH-BI,DASH_BI_FORECAST_REVENUE,DASH_BI_FORECAST_REVENUE_EXPORT,bi_forecasting_revenue_export_post,POST,/api/bi/forecasting/revenue/export,bi,true,تصدير تنبؤات الإيرادات (يتطلب Step-Up)
-DASH-BI,DASH_BI_FORECAST_GROWTH,DASH_BI_FORECAST_GROWTH_VIEW,bi_forecasting_growth_get,GET,/api/bi/forecasting/growth,bi,true,عرض تنبؤات النمو - توقعات النمو ومعدلات النمو المتوقعة
-DASH-BI,DASH_BI_FORECAST_GROWTH,DASH_BI_FORECAST_GROWTH_EXPORT,bi_forecasting_growth_export_post,POST,/api/bi/forecasting/growth/export,bi,true,تصدير تنبؤات النمو (يتطلب Step-Up)
-DASH-BI,DASH_BI_FORECAST_DEMAND,DASH_BI_FORECAST_DEMAND_VIEW,bi_forecasting_demand_get,GET,/api/bi/forecasting/demand,bi,true,عرض تنبؤات الطلب - توقعات الطلب وأنماط الطلب
-DASH-BI,DASH_BI_FORECAST_DEMAND,DASH_BI_FORECAST_DEMAND_EXPORT,bi_forecasting_demand_export_post,POST,/api/bi/forecasting/demand/export,bi,true,تصدير تنبؤات الطلب (يتطلب Step-Up)
-DASH-BI,DASH_BI_STRATEGIC_PLANNING,DASH_BI_STRATEGIC_PLANNING_VIEW,bi_strategic_planning_get,GET,/api/bi/strategic/planning,bi,true,عرض التخطيط الاستراتيجي - الأهداف الاستراتيجية ومؤشرات الأداء
-DASH-BI,DASH_BI_STRATEGIC_PLANNING,DASH_BI_STRATEGIC_PLANNING_EXPORT,bi_strategic_planning_export_post,POST,/api/bi/strategic/planning/export,bi,true,تصدير التخطيط الاستراتيجي (يتطلب Step-Up)
-DASH-BI,DASH_BI_STRATEGIC_SCENARIOS,DASH_BI_STRATEGIC_SCENARIOS_VIEW,bi_strategic_scenarios_get,GET,/api/bi/strategic/scenarios,bi,true,عرض السيناريوهات الاستراتيجية - سيناريوهات "ماذا لو" وتحليل الحساسية
-DASH-BI,DASH_BI_STRATEGIC_SCENARIOS,DASH_BI_STRATEGIC_SCENARIOS_CREATE,bi_strategic_scenarios_post,POST,/api/bi/strategic/scenarios,bi,true,إنشاء سيناريو استراتيجي جديد (يتطلب Step-Up)
-DASH-BI,DASH_BI_STRATEGIC_SCENARIOS,DASH_BI_STRATEGIC_SCENARIOS_EXPORT,bi_strategic_scenarios_export_post,POST,/api/bi/strategic/scenarios/export,bi,true,تصدير السيناريوهات الاستراتيجية (يتطلب Step-Up)
-DASH-BI,DASH_BI_WIDGET_CHART,DASH_BI_WIDGET_CHART_VIEW,bi_widget_chart_get,GET,/api/bi/widgets/{widget_id}/chart,bi,true,عرض بيانات الرسم البياني لويدجت BI
-DASH-BI,DASH_BI_ALERTS,DASH_BI_ALERTS_VIEW,bi_alerts_list_get,GET,/api/bi/alerts,bi,true,عرض قائمة تنبيهات BI
-DASH-BI,DASH_BI_ALERTS,DASH_BI_ALERTS_CREATE,bi_alerts_create_post,POST,/api/bi/alerts,bi,true,إنشاء تنبيه BI جديد (يتطلب Idempotency-Key)
-DASH-BI,DASH_BI_ALERTS,DASH_BI_ALERTS_UPDATE,bi_alerts_update_patch,PATCH,/api/bi/alerts/{id},bi,true,تحديث تنبيه BI (يتطلب Idempotency-Key)
-DASH-BI,DASH_BI_DASHBOARDS,DASH_BI_DASHBOARDS_VIEW,bi_dashboards_list_get,GET,/api/bi/dashboards,bi,true,عرض قائمة لوحات BI
-DASH-BI,DASH_BI_DASHBOARDS,DASH_BI_DASHBOARDS_DETAIL,bi_dashboards_get_get,GET,/api/bi/dashboards/{id},bi,true,عرض تفاصيل لوحة BI محددة
-DASH-BI,DASH_BI_EXPORTS,DASH_BI_EXPORTS_CREATE,bi_exports_create_post,POST,/api/bi/exports,bi,true,إنشاء وظيفة تصدير بيانات (يتطلب Idempotency-Key وPrivacy-Export)
-DASH-BI,DASH_BI_EXPORTS,DASH_BI_EXPORTS_STATUS,bi_exports_get_get,GET,/api/bi/exports/{job_id},bi,true,عرض حالة وظيفة التصدير
-DASH-BI,DASH_BI_METRICS,DASH_BI_METRICS_VIEW,bi_metrics_list_get,GET,/api/bi/metrics,bi,true,عرض قائمة مقاييس BI
-DASH-BI,DASH_BI_QUERIES,DASH_BI_QUERIES_VIEW,bi_queries_list_get,GET,/api/bi/queries,bi,true,عرض قائمة استعلامات BI المحفوظة
-DASH-BI,DASH_BI_QUERIES,DASH_BI_QUERIES_RUN,bi_query_run_post,POST,/api/bi/queries/run,bi,true,تشغيل استعلام BI (يتطلب Idempotency-Key)
-DASH-BI,DASH_BI_REPORTS_MANAGE,DASH_BI_REPORTS_VIEW,bi_reports_list_get,GET,/api/bi/reports,bi,true,عرض قائمة تقارير BI المجدولة
-DASH-BI,DASH_BI_REPORTS_MANAGE,DASH_BI_REPORTS_CREATE,bi_reports_create_post,POST,/api/bi/reports,bi,true,إنشاء تقرير BI مجدول جديد (يتطلب Idempotency-Key)
-DASH-BI,DASH_BI_DLS_KPIS,DASH_BI_DLS_KPIS_VIEW,dls_bi_kpis_get,GET,/api/dls/bi/kpis,bi,true,عرض مؤشرات DLS - الطلبات اليومية، معدل الإلغاء، متوسط ETA
-
+﻿"surface_id","screen_id","action_id","operation_id","method","path","rbac_role","trace_link_ok","notes"
+"DASH-BI","DASH_BI_EXEC_SUMMARY","DASH_BI_EXEC_SUMMARY_VIEW","bi_executive_summary_get","GET","/api/bi/executive/summary","bi","true","عرض الملخص التنفيذي مع KPIs عالية المستوى"
+"DASH-BI","DASH_BI_EXEC_SUMMARY","DASH_BI_EXEC_SUMMARY_EXPORT","bi_executive_summary_export_post","POST","/api/bi/executive/summary/export","bi","true","تصدير الملخص التنفيذي (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_SERVICE_METRICS","DASH_BI_SERVICE_METRICS_VIEW","bi_services_metrics_get","GET","/api/bi/services/metrics","bi","true","عرض مؤشرات الأداء لجميع الخدمات"
+"DASH-BI","DASH_BI_SERVICE_METRICS","DASH_BI_SERVICE_METRICS_FILTER","bi_services_metrics_get","GET","/api/bi/services/metrics","bi","true","تصفية مؤشرات الخدمات حسب الخدمة والفترة"
+"DASH-BI","DASH_BI_SERVICE_ANALYTICS","DASH_BI_SERVICE_ANALYTICS_VIEW","bi_services_service_code_analytics_get","GET","/api/bi/services/{service_code}/analytics","bi","true","عرض تحليلات تفصيلية لخدمة محددة"
+"DASH-BI","DASH_BI_SERVICE_ANALYTICS","DASH_BI_SERVICE_ANALYTICS_EXPORT","bi_services_service_code_analytics_export_post","POST","/api/bi/services/{service_code}/analytics/export","bi","true","تصدير تحليلات الخدمة (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_FINANCIAL_OVERVIEW","DASH_BI_FINANCIAL_OVERVIEW_VIEW","bi_financial_overview_get","GET","/api/bi/financial/overview","bi","true","عرض النظرة المالية العامة"
+"DASH-BI","DASH_BI_FINANCIAL_OVERVIEW","DASH_BI_FINANCIAL_OVERVIEW_EXPORT","bi_financial_overview_export_post","POST","/api/bi/financial/overview/export","bi","true","تصدير النظرة المالية (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_FINANCIAL_REVENUE","DASH_BI_FINANCIAL_REVENUE_VIEW","bi_financial_revenue_get","GET","/api/bi/financial/revenue","bi","true","عرض تحليل الإيرادات حسب الخدمة"
+"DASH-BI","DASH_BI_FINANCIAL_REVENUE","DASH_BI_FINANCIAL_REVENUE_TRENDS","bi_financial_revenue_trends_get","GET","/api/bi/financial/revenue/trends","bi","true","عرض اتجاهات الإيرادات والتنبؤات"
+"DASH-BI","DASH_BI_FINANCIAL_SETTLEMENTS","DASH_BI_FINANCIAL_SETTLEMENTS_VIEW","bi_financial_settlements_get","GET","/api/bi/financial/settlements","bi","true","عرض تحليلات التسويات والمدفوعات"
+"DASH-BI","DASH_BI_FINANCIAL_SETTLEMENTS","DASH_BI_FINANCIAL_SETTLEMENTS_EXPORT","bi_financial_settlements_export_post","POST","/api/bi/financial/settlements/export","bi","true","تصدير تحليلات التسويات (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_CROSS_SERVICE","DASH_BI_CROSS_SERVICE_VIEW","bi_cross_service_analytics_get","GET","/api/bi/cross-service/analytics","bi","true","عرض تحليلات عبر جميع الخدمات"
+"DASH-BI","DASH_BI_CROSS_SERVICE","DASH_BI_CROSS_SERVICE_COMPARE","bi_cross_service_compare_get","GET","/api/bi/cross-service/compare","bi","true","مقارنة الأداء بين الخدمات"
+"DASH-BI","DASH_BI_USER_JOURNEY","DASH_BI_USER_JOURNEY_VIEW","bi_cross_service_user_journey_get","GET","/api/bi/cross-service/user-journey","bi","true","عرض تحليل رحلة المستخدم عبر الخدمات"
+"DASH-BI","DASH_BI_USER_JOURNEY","DASH_BI_USER_JOURNEY_EXPORT","bi_cross_service_user_journey_export_post","POST","/api/bi/cross-service/user-journey/export","bi","true","تصدير تحليل رحلة المستخدم (يتطلب Step-Up وPrivacy)"
+"DASH-BI","DASH_BI_REPORTS_EXPORT","DASH_BI_REPORTS_EXPORT_CREATE","bi_reports_export_post","POST","/api/bi/reports/export","bi","true","إنشاء وتصدير تقرير مخصص (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_EXPANSION_GROWTH","DASH_BI_EXPANSION_GROWTH_VIEW","bi_expansion_growth_get","GET","/api/bi/expansion/growth","bi","true","عرض تحليلات التوسع والنمو - معدلات النمو واتجاهات السوق"
+"DASH-BI","DASH_BI_EXPANSION_GROWTH","DASH_BI_EXPANSION_GROWTH_EXPORT","bi_expansion_growth_export_post","POST","/api/bi/expansion/growth/export","bi","true","تصدير تحليلات التوسع والنمو (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_EXPANSION_GEOGRAPHIC","DASH_BI_EXPANSION_GEOGRAPHIC_VIEW","bi_expansion_geographic_get","GET","/api/bi/expansion/geographic","bi","true","عرض تحليلات التوسع الجغرافي - أداء المناطق وفرص التوسع"
+"DASH-BI","DASH_BI_EXPANSION_GEOGRAPHIC","DASH_BI_EXPANSION_GEOGRAPHIC_HEATMAP","bi_expansion_geographic_heatmap_get","GET","/api/bi/expansion/geographic/heatmap","bi","true","عرض خريطة حرارية للتوسع الجغرافي"
+"DASH-BI","DASH_BI_MARKET_OPPORTUNITY","DASH_BI_MARKET_OPPORTUNITY_VIEW","bi_expansion_market_opportunity_get","GET","/api/bi/expansion/market-opportunity","bi","true","عرض تحليل فرص السوق - الأسواق الجديدة والقطاعات الواعدة"
+"DASH-BI","DASH_BI_MARKET_OPPORTUNITY","DASH_BI_MARKET_OPPORTUNITY_EXPORT","bi_expansion_market_opportunity_export_post","POST","/api/bi/expansion/market-opportunity/export","bi","true","تصدير تحليل فرص السوق (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_MARKET_COMPETITION","DASH_BI_MARKET_COMPETITION_VIEW","bi_market_competition_get","GET","/api/bi/market/competition","bi","true","عرض تحليل المنافسة - حصة السوق ومقارنة الأداء"
+"DASH-BI","DASH_BI_MARKET_COMPETITION","DASH_BI_MARKET_COMPETITION_EXPORT","bi_market_competition_export_post","POST","/api/bi/market/competition/export","bi","true","تصدير تحليل المنافسة (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_MARKET_SEGMENTATION","DASH_BI_MARKET_SEGMENTATION_VIEW","bi_market_segmentation_get","GET","/api/bi/market/segmentation","bi","true","عرض تقسيم السوق - شرائح العملاء والسلوك الشرائي"
+"DASH-BI","DASH_BI_PROFITABILITY_ANALYSIS","DASH_BI_PROFITABILITY_ANALYSIS_VIEW","bi_profitability_analysis_get","GET","/api/bi/profitability/analysis","bi","true","عرض تحليل الربحية - هامش الربح والربحية حسب الخدمة"
+"DASH-BI","DASH_BI_PROFITABILITY_ANALYSIS","DASH_BI_PROFITABILITY_ANALYSIS_EXPORT","bi_profitability_analysis_export_post","POST","/api/bi/profitability/analysis/export","bi","true","تصدير تحليل الربحية (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_COST_ANALYSIS","DASH_BI_COST_ANALYSIS_VIEW","bi_profitability_cost_analysis_get","GET","/api/bi/profitability/cost-analysis","bi","true","عرض تحليل التكاليف - التكاليف التشغيلية وتكلفة كل معاملة"
+"DASH-BI","DASH_BI_COST_ANALYSIS","DASH_BI_COST_ANALYSIS_EXPORT","bi_profitability_cost_analysis_export_post","POST","/api/bi/profitability/cost-analysis/export","bi","true","تصدير تحليل التكاليف (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_ROI_ANALYSIS","DASH_BI_ROI_ANALYSIS_VIEW","bi_profitability_roi_get","GET","/api/bi/profitability/roi","bi","true","عرض تحليل ROI - العائد على الاستثمار للمشاريع والخدمات"
+"DASH-BI","DASH_BI_ROI_ANALYSIS","DASH_BI_ROI_ANALYSIS_EXPORT","bi_profitability_roi_export_post","POST","/api/bi/profitability/roi/export","bi","true","تصدير تحليل ROI (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_CUSTOMER_ANALYTICS","DASH_BI_CUSTOMER_ANALYTICS_VIEW","bi_customers_analytics_get","GET","/api/bi/customers/analytics","bi","true","عرض تحليلات العملاء - سلوك العملاء وأنماط الاستخدام"
+"DASH-BI","DASH_BI_CUSTOMER_ANALYTICS","DASH_BI_CUSTOMER_ANALYTICS_EXPORT","bi_customers_analytics_export_post","POST","/api/bi/customers/analytics/export","bi","true","تصدير تحليلات العملاء (يتطلب Step-Up وPrivacy)"
+"DASH-BI","DASH_BI_CUSTOMER_SEGMENTATION","DASH_BI_CUSTOMER_SEGMENTATION_VIEW","bi_customers_segmentation_get","GET","/api/bi/customers/segmentation","bi","true","عرض تقسيم العملاء - شرائح العملاء والقيمة حسب الشريحة"
+"DASH-BI","DASH_BI_CUSTOMER_LTV","DASH_BI_CUSTOMER_LTV_VIEW","bi_customers_lifetime_value_get","GET","/api/bi/customers/lifetime-value","bi","true","عرض القيمة الدائمة للعميل (LTV) - حساب LTV واتجاهات LTV"
+"DASH-BI","DASH_BI_CUSTOMER_LTV","DASH_BI_CUSTOMER_LTV_EXPORT","bi_customers_lifetime_value_export_post","POST","/api/bi/customers/lifetime-value/export","bi","true","تصدير تحليل LTV (يتطلب Step-Up وPrivacy)"
+"DASH-BI","DASH_BI_CUSTOMER_CHURN","DASH_BI_CUSTOMER_CHURN_VIEW","bi_customers_churn_get","GET","/api/bi/customers/churn","bi","true","عرض تحليل التسرب - معدل التسرب وأسباب التسرب"
+"DASH-BI","DASH_BI_CUSTOMER_CHURN","DASH_BI_CUSTOMER_CHURN_EXPORT","bi_customers_churn_export_post","POST","/api/bi/customers/churn/export","bi","true","تصدير تحليل التسرب (يتطلب Step-Up وPrivacy)"
+"DASH-BI","DASH_BI_RISK_ANALYSIS","DASH_BI_RISK_ANALYSIS_VIEW","bi_risk_analysis_get","GET","/api/bi/risk/analysis","bi","true","عرض تحليل المخاطر الشامل - المخاطر المالية والتشغيلية"
+"DASH-BI","DASH_BI_RISK_ANALYSIS","DASH_BI_RISK_ANALYSIS_EXPORT","bi_risk_analysis_export_post","POST","/api/bi/risk/analysis/export","bi","true","تصدير تحليل المخاطر (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_FINANCIAL_RISK","DASH_BI_FINANCIAL_RISK_VIEW","bi_risk_financial_risk_get","GET","/api/bi/risk/financial-risk","bi","true","عرض المخاطر المالية - مخاطر الائتمان والسيولة والتسوية"
+"DASH-BI","DASH_BI_OPERATIONAL_RISK","DASH_BI_OPERATIONAL_RISK_VIEW","bi_risk_operational_risk_get","GET","/api/bi/risk/operational-risk","bi","true","عرض المخاطر التشغيلية - مخاطر SLA والخدمة والعمليات"
+"DASH-BI","DASH_BI_OPERATIONAL_EFFICIENCY","DASH_BI_OPERATIONAL_EFFICIENCY_VIEW","bi_operational_efficiency_get","GET","/api/bi/operational/efficiency","bi","true","عرض الكفاءة التشغيلية - كفاءة العمليات واستخدام الموارد"
+"DASH-BI","DASH_BI_OPERATIONAL_EFFICIENCY","DASH_BI_OPERATIONAL_EFFICIENCY_EXPORT","bi_operational_efficiency_export_post","POST","/api/bi/operational/efficiency/export","bi","true","تصدير تحليل الكفاءة التشغيلية (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_SLA_COMPLIANCE","DASH_BI_SLA_COMPLIANCE_VIEW","bi_operational_sla_compliance_get","GET","/api/bi/operational/sla-compliance","bi","true","عرض الامتثال لـ SLA - معدلات الامتثال وانتهاكات SLA"
+"DASH-BI","DASH_BI_SLA_COMPLIANCE","DASH_BI_SLA_COMPLIANCE_EXPORT","bi_operational_sla_compliance_export_post","POST","/api/bi/operational/sla-compliance/export","bi","true","تصدير تحليل الامتثال لـ SLA (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_RESOURCE_UTILIZATION","DASH_BI_RESOURCE_UTILIZATION_VIEW","bi_operational_resource_utilization_get","GET","/api/bi/operational/resource-utilization","bi","true","عرض استخدام الموارد - استخدام البنية التحتية وتحميل الخوادم"
+"DASH-BI","DASH_BI_RESOURCE_UTILIZATION","DASH_BI_RESOURCE_UTILIZATION_EXPORT","bi_operational_resource_utilization_export_post","POST","/api/bi/operational/resource-utilization/export","bi","true","تصدير تحليل استخدام الموارد (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_FORECAST_REVENUE","DASH_BI_FORECAST_REVENUE_VIEW","bi_forecasting_revenue_get","GET","/api/bi/forecasting/revenue","bi","true","عرض تنبؤات الإيرادات - توقعات الإيرادات وسيناريوهات الإيرادات"
+"DASH-BI","DASH_BI_FORECAST_REVENUE","DASH_BI_FORECAST_REVENUE_EXPORT","bi_forecasting_revenue_export_post","POST","/api/bi/forecasting/revenue/export","bi","true","تصدير تنبؤات الإيرادات (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_FORECAST_GROWTH","DASH_BI_FORECAST_GROWTH_VIEW","bi_forecasting_growth_get","GET","/api/bi/forecasting/growth","bi","true","عرض تنبؤات النمو - توقعات النمو ومعدلات النمو المتوقعة"
+"DASH-BI","DASH_BI_FORECAST_GROWTH","DASH_BI_FORECAST_GROWTH_EXPORT","bi_forecasting_growth_export_post","POST","/api/bi/forecasting/growth/export","bi","true","تصدير تنبؤات النمو (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_FORECAST_DEMAND","DASH_BI_FORECAST_DEMAND_VIEW","bi_forecasting_demand_get","GET","/api/bi/forecasting/demand","bi","true","عرض تنبؤات الطلب - توقعات الطلب وأنماط الطلب"
+"DASH-BI","DASH_BI_FORECAST_DEMAND","DASH_BI_FORECAST_DEMAND_EXPORT","bi_forecasting_demand_export_post","POST","/api/bi/forecasting/demand/export","bi","true","تصدير تنبؤات الطلب (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_STRATEGIC_PLANNING","DASH_BI_STRATEGIC_PLANNING_VIEW","bi_strategic_planning_get","GET","/api/bi/strategic/planning","bi","true","عرض التخطيط الاستراتيجي - الأهداف الاستراتيجية ومؤشرات الأداء"
+"DASH-BI","DASH_BI_STRATEGIC_PLANNING","DASH_BI_STRATEGIC_PLANNING_EXPORT","bi_strategic_planning_export_post","POST","/api/bi/strategic/planning/export","bi","true","تصدير التخطيط الاستراتيجي (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_STRATEGIC_SCENARIOS","DASH_BI_STRATEGIC_SCENARIOS_VIEW","bi_strategic_scenarios_get","GET","/api/bi/strategic/scenarios","bi","true","عرض السيناريوهات الاستراتيجية - سيناريوهات ""ماذا لو"" وتحليل الحساسية"
+"DASH-BI","DASH_BI_STRATEGIC_SCENARIOS","DASH_BI_STRATEGIC_SCENARIOS_CREATE","bi_strategic_scenarios_post","POST","/api/bi/strategic/scenarios","bi","true","إنشاء سيناريو استراتيجي جديد (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_STRATEGIC_SCENARIOS","DASH_BI_STRATEGIC_SCENARIOS_EXPORT","bi_strategic_scenarios_export_post","POST","/api/bi/strategic/scenarios/export","bi","true","تصدير السيناريوهات الاستراتيجية (يتطلب Step-Up)"
+"DASH-BI","DASH_BI_WIDGET_CHART","DASH_BI_WIDGET_CHART_VIEW","bi_widget_chart_get","GET","/api/bi/widgets/{widget_id}/chart","bi","true","عرض بيانات الرسم البياني لويدجت BI"
+"DASH-BI","DASH_BI_ALERTS","DASH_BI_ALERTS_VIEW","bi_alerts_list_get","GET","/api/bi/alerts","bi","true","عرض قائمة تنبيهات BI"
+"DASH-BI","DASH_BI_ALERTS","DASH_BI_ALERTS_CREATE","bi_alerts_create_post","POST","/api/bi/alerts","bi","true","إنشاء تنبيه BI جديد (يتطلب Idempotency-Key)"
+"DASH-BI","DASH_BI_ALERTS","DASH_BI_ALERTS_UPDATE","bi_alerts_update_patch","PATCH","/api/bi/alerts/{id}","bi","true","تحديث تنبيه BI (يتطلب Idempotency-Key)"
+"DASH-BI","DASH_BI_DASHBOARDS","DASH_BI_DASHBOARDS_VIEW","bi_dashboards_list_get","GET","/api/bi/dashboards","bi","true","عرض قائمة لوحات BI"
+"DASH-BI","DASH_BI_DASHBOARDS","DASH_BI_DASHBOARDS_DETAIL","bi_dashboards_get_get","GET","/api/bi/dashboards/{id}","bi","true","عرض تفاصيل لوحة BI محددة"
+"DASH-BI","DASH_BI_EXPORTS","DASH_BI_EXPORTS_CREATE","bi_exports_create_post","POST","/api/bi/exports","bi","true","إنشاء وظيفة تصدير بيانات (يتطلب Idempotency-Key وPrivacy-Export)"
+"DASH-BI","DASH_BI_EXPORTS","DASH_BI_EXPORTS_STATUS","bi_exports_get_get","GET","/api/bi/exports/{job_id}","bi","true","عرض حالة وظيفة التصدير"
+"DASH-BI","DASH_BI_METRICS","DASH_BI_METRICS_VIEW","bi_metrics_list_get","GET","/api/bi/metrics","bi","true","عرض قائمة مقاييس BI"
+"DASH-BI","DASH_BI_QUERIES","DASH_BI_QUERIES_VIEW","bi_queries_list_get","GET","/api/bi/queries","bi","true","عرض قائمة استعلامات BI المحفوظة"
+"DASH-BI","DASH_BI_QUERIES","DASH_BI_QUERIES_RUN","bi_query_run_post","POST","/api/bi/queries/run","bi","true","تشغيل استعلام BI (يتطلب Idempotency-Key)"
+"DASH-BI","DASH_BI_REPORTS_MANAGE","DASH_BI_REPORTS_VIEW","bi_reports_list_get","GET","/api/bi/reports","bi","true","عرض قائمة تقارير BI المجدولة"
+"DASH-BI","DASH_BI_REPORTS_MANAGE","DASH_BI_REPORTS_CREATE","bi_reports_create_post","POST","/api/bi/reports","bi","true","إنشاء تقرير BI مجدول جديد (يتطلب Idempotency-Key)"
+"DASH-BI","DASH_BI_DLS_KPIS","DASH_BI_DLS_KPIS_VIEW","dls_bi_kpis_get","GET","/api/dls/bi/kpis","bi","true","عرض مؤشرات DLS - الطلبات اليومية، معدل الإلغاء، متوسط ETA"

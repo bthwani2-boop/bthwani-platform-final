@@ -1,165 +1,298 @@
-param(
-    [ValidateSet("Wave0","Wave1","Wave2","Wave3","Wave4","Wave5","All")]
-    [string]$Wave = "Wave1"
+﻿Param(
+    [string]$Wave = "Wave1"  # Wave1, Wave2, Wave3, Wave4, Wave5, All
 )
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot   = (Resolve-Path "$PSScriptRoot\..").Path
-$ReportsDir = Join-Path $RepoRoot "reports\ops-full"
-$Workbench  = Join-Path $RepoRoot "scripts\run-ops-gap-workbench.ps1"
+# تحديد جذر المستودع
+$repoRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $repoRoot
 
 Write-Host "============================================================"
-Write-Host "  BThwani - OPS Gaps Batch Runner (MN-01)"
-Write-Host "  RepoRoot : $RepoRoot"
-Write-Host "  Wave     : $Wave"
-Write-Host "  Time     : $(Get-Date)"
+Write-Host "  BThwani - Ops Gaps Batches Runner"
+Write-Host "  RepoRoot : $repoRoot"
+Write-Host ("  Time     : {0}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"))
+Write-Host ("  Wave     : {0}" -f $Wave)
+Write-Host "  Guards   : " -NoNewline
+if ($Env:BTHWANI_GUARDS_MODE) {
+    Write-Host $Env:BTHWANI_GUARDS_MODE
+} else {
+    Write-Host "(default)"
+}
 Write-Host "============================================================"
+Write-Host ""
 
-if (-not (Test-Path $Workbench)) {
-    throw "run-ops-gap-workbench.ps1 not found at: $Workbench"
+# مسار سكربت الـ Workbench
+$workbenchPath = Join-Path $repoRoot "scripts\run-ops-gap-workbench.ps1"
+if (-not (Test-Path $workbenchPath)) {
+    Write-Host "[ERROR] scripts\\run-ops-gap-workbench.ps1 غير موجود." -ForegroundColor Red
+    Write-Host "        تأكد من وجوده ثم أعد تشغيل هذا السكربت."
+    exit 1
 }
 
-function Invoke-GapExtract {
-    param(
-        [string]$ServiceCode,
-        [string]$Bucket
+# خريطة (System -> ServiceCode)
+$serviceCodeMap = @{
+    # Wave1  Core Apps + DSH + Ops Dash (كلها على خدمة DSH)
+    "BThwani Platform - User App API"          = "DSH"
+    "BThwani Platform - Web App API"           = "DSH"
+    "BThwani Platform - Website API"           = "DSH"
+    "BThwani Platform - Captain App API"       = "DSH"
+    "BThwani Platform - Field Agent App API"   = "DSH"
+    "DSH"                                      = "DSH"
+    "HUB_DASH_OPS_TRACEABILITY"                = "DSH"
+
+    # Wave2  Partner Domain (شريك على DSH أيضًا في هذه المرحلة)
+    "BThwani Platform - Partner App API"       = "DSH"
+    "BThwani Platform - Partner Portal API"    = "DSH"
+    "BThwani Platform - Partner Portal APIs"   = "DSH"
+    "DASH-SERVICES - Service Consoles API"     = "DSH"
+    "PARTNER"                                  = "DSH"
+    "HUB_DASH_SERVICES_TRACEABILITY"           = "DSH"
+
+    # Wave3  Dashboards / Governance / Analytics
+    "HUB_DASH_ADMIN_TRACEABILITY"              = "PLATFORM"
+    "HUB_DASH_FINANCE_TRACEABILITY"            = "FIN"
+    "HUB_DASH_GOV_PLATFORM_TRACEABILITY"       = "PLATFORM"
+    "HUB_DASH_HR_TRACEABILITY"                 = "HR"
+    "HUB_DASH_BI_TRACEABILITY"                 = "BI"
+
+    # Wave4  Backend Services
+    "DSH"      = "DSH"
+    "FIN"      = "FIN"
+    "WLT"      = "WLT"
+    "AMN"      = "AMN"
+    "ARB"      = "ARB"
+    "ESF"      = "ESF"
+    "MRF"      = "MRF"
+    "KWD"      = "KWD"
+    "KNZ"      = "KNZ"
+    "SND"      = "SND"
+    "SUPPORT"  = "SUPPORT"
+    "ASSETS"   = "ASSETS"
+    "BI"       = "BI"
+    "NOTIF"    = "NOTIF"
+    "PRIVACY"  = "PRIVACY"
+
+    # Wave5  UNKNOWN_SERVICE
+    "UNKNOWN_SERVICE" = "UNKNOWN_SERVICE"
+}
+
+# تعريف موجات العمل (Wave  Systems + Buckets)
+$waves = [ordered]@{
+
+    # --------------------------------------------------------
+    # Wave1  Core Apps + DSH + Ops Dash
+    # --------------------------------------------------------
+    "Wave1" = @(
+        @{
+            System  = "BThwani Platform - User App API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BThwani Platform - Web App API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BThwani Platform - Website API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BThwani Platform - Captain App API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BThwani Platform - Field Agent App API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "DSH"
+            Buckets = @("B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "HUB_DASH_OPS_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","B_UI_ONLY_NO_OAS")
+        }
     )
 
-    if ([string]::IsNullOrWhiteSpace($ServiceCode) -or [string]::IsNullOrWhiteSpace($Bucket)) {
-        return
-    }
+    # --------------------------------------------------------
+    # Wave2  Partner Domain (App + Portal + Service Consoles)
+    # --------------------------------------------------------
+    "Wave2" = @(
+        @{
+            System  = "BThwani Platform - Partner App API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BThwani Platform - Partner Portal API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BThwani Platform - Partner Portal APIs"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "DASH-SERVICES - Service Consoles API"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "PARTNER"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "HUB_DASH_SERVICES_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        }
+    )
 
-    Write-Host "------------------------------------------------------------"
-    Write-Host ("[EXTRACT] Service='{0}' Bucket='{1}'" -f $ServiceCode, $Bucket)
-    Write-Host "------------------------------------------------------------"
+    # --------------------------------------------------------
+    # Wave3  Dashboards / Analytics / Governance
+    # --------------------------------------------------------
+    "Wave3" = @(
+        @{
+            System  = "HUB_DASH_ADMIN_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "HUB_DASH_FINANCE_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "HUB_DASH_GOV_PLATFORM_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "HUB_DASH_HR_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "HUB_DASH_BI_TRACEABILITY"
+            Buckets = @("E_MISSING_RUNTIME_VARS","A_OAS_ONLY_NO_UI","B_UI_ONLY_NO_OAS")
+        }
+    )
 
-    try {
-        & $Workbench -Mode extract -ServiceCode $ServiceCode -Bucket $Bucket
-    }
-    catch {
-        Write-Warning ("[SKIP] Service='{0}' Bucket='{1}' error: {2}" -f $ServiceCode, $Bucket, $_.Exception.Message)
-    }
+    # --------------------------------------------------------
+    # Wave4  Backend Services (DSH, FIN, WLT, AMN, ARB...)
+    # --------------------------------------------------------
+    "Wave4" = @(
+        @{
+            System  = "DSH"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "FIN"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "WLT"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "AMN"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "ARB"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "ESF"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "MRF"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS","E_MISSING_RUNTIME_VARS")
+        },
+        @{
+            System  = "KWD"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "KNZ"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "SND"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "SUPPORT"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "ASSETS"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "BI"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "NOTIF"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        },
+        @{
+            System  = "PRIVACY"
+            Buckets = @("A_OAS_ONLY_NO_UI","D_MISSING_SCREEN","B_UI_ONLY_NO_OAS")
+        }
+    )
+
+    # --------------------------------------------------------
+    # Wave5  UNKNOWN_SERVICE (المكنسة النهائية)
+    # --------------------------------------------------------
+    "Wave5" = @(
+        @{
+            System  = "UNKNOWN_SERVICE"
+            Buckets = @("B_UI_ONLY_NO_OAS","A_OAS_ONLY_NO_UI","D_MISSING_SCREEN")
+        }
+    )
 }
 
-$items = @()
-
-switch ($Wave) {
-
-    "Wave0" {
-        Write-Host "[Wave0] Baseline only. Use run-ops-full-suite.ps1 + run-ops-coverage-review.ps1 + run-ops-gap-workbench.ps1 -Mode summary."
+# تحديد الموجات المستهدفة
+if ($Wave -eq "All") {
+    $targetWaves = $waves.Keys
+} else {
+    if (-not $waves.Contains($Wave)) {
+        Write-Host "[ERROR] Wave غير معروفة: $Wave" -ForegroundColor Red
+        Write-Host "        استخدم: Wave1, Wave2, Wave3, Wave4, Wave5, All"
+        exit 1
     }
-
-    "Wave1" {
-        # Core Apps + DSH + Ops Hub
-        $items = @(
-            @{ Service = "BThwani Platform - User App API";          Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Web App API";           Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Website API";           Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Captain App API";       Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Field Agent App API";   Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "DSH";                                      Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "HUB_DASH_OPS_TRACEABILITY";                Bucket = "B_UI_ONLY_NO_OAS" }
-        )
-    }
-
-    "Wave2" {
-        # Partner Domain
-        $items = @(
-            @{ Service = "BThwani Platform - Partner App API";       Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Partner Portal API";    Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Partner Portal APIs";   Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "BThwani Platform - Partner Portal APIs";   Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "DASH-SERVICES - Service Consoles API";     Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "PARTNER";                                  Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "HUB_DASH_SERVICES_TRACEABILITY";           Bucket = "B_UI_ONLY_NO_OAS" }
-        )
-    }
-
-    "Wave3" {
-        # Dashboards & Analytics & Governance
-        $items = @(
-            @{ Service = "BThwani Platform - Business Intelligence Dashboard APIs"; Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Data & Analytics Dashboard APIs";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "BThwani Platform - Data & Analytics Dashboard APIs";      Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Fleet Dashboard APIs";                 Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - HR Dashboard APIs";                    Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Marketing Dashboard API";              Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Support and CRM Dashboard APIs";       Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Technology & Experience APIs";         Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Governance & Platform Management APIs"; Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Operations Dashboard APIs";            Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Products & Catalog Dashboard APIs";    Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "BThwani Platform - Products & Catalog Dashboard APIs";    Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform - Complete Master Dashboard APIs";       Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "BThwani Platform - Complete Master Dashboard APIs";       Bucket = "E_MISSING_RUNTIME_VARS" },
-            @{ Service = "BThwani Platform APIs";                                   Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "HUB_DASH_ADMIN_TRACEABILITY";                             Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "HUB_DASH_FINANCE_TRACEABILITY";                           Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "HUB_DASH_GOV_PLATFORM_TRACEABILITY";                      Bucket = "B_UI_ONLY_NO_OAS" }
-        )
-    }
-
-    "Wave4" {
-        # Backend Services
-        $items = @(
-            @{ Service = "FIN";      Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "WLT";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "AMN";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "AMN";      Bucket = "D_MISSING_SCREEN" },
-            @{ Service = "ARB";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "ARB";      Bucket = "D_MISSING_SCREEN" },
-            @{ Service = "ESF";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "MRF";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "KWD";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "KWD";      Bucket = "D_MISSING_SCREEN" },
-            @{ Service = "KNZ";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "SND";      Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "SUPPORT";  Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "ASSETS";   Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "BI";       Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "NOTIF";    Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "PRIVACY";  Bucket = "A_OAS_ONLY_NO_UI" }
-        )
-    }
-
-    "Wave5" {
-        # UNKNOWN / Sweep
-        $items = @(
-            @{ Service = "UNKNOWN_SERVICE"; Bucket = "B_UI_ONLY_NO_OAS" },
-            @{ Service = "UNKNOWN_SERVICE"; Bucket = "A_OAS_ONLY_NO_UI" },
-            @{ Service = "UNKNOWN_SERVICE"; Bucket = "D_MISSING_SCREEN" }
-        )
-    }
-
-    "All" {
-        # Extract for all service_code + bucket pairs from latest summary
-        $summaryPath = Get-ChildItem -LiteralPath $ReportsDir -Filter "OPS_EXCEPTIONS_SUMMARY_OPS_FULL_*.csv" |
-            Sort-Object LastWriteTime -Descending |
-            Select-Object -First 1
-
-        if (-not $summaryPath) {
-            throw "No OPS_EXCEPTIONS_SUMMARY_OPS_FULL_*.csv found in $ReportsDir"
-        }
-
-        Write-Host ("[All] Using summary file: {0}" -f $summaryPath.FullName)
-        $rows = Import-Csv $summaryPath.FullName
-
-        $items = @()
-        foreach ($row in $rows) {
-            $svc    = $row.service_code
-            $bucket = $row.bucket
-            if ([string]::IsNullOrWhiteSpace($svc) -or [string]::IsNullOrWhiteSpace($bucket)) { continue }
-            $items += @{ Service = $svc; Bucket = $bucket }
-        }
-    }
+    $targetWaves = @($Wave)
 }
 
-if ($items -and $items.Count -gt 0) {
+foreach ($w in $targetWaves) {
+    Write-Host ""
+    Write-Host "------------------ Running Wave: $w -----------------------"
+    $items = $waves[$w]
+
     foreach ($item in $items) {
-        Invoke-GapExtract -ServiceCode $item.Service -Bucket $item.Bucket
+        $system = $item.System
+        $buckets = $item.Buckets
+
+        if (-not $serviceCodeMap.ContainsKey($system)) {
+            Write-Host ("[WARN] لا يوجد ServiceCode معرف للنظام: {0} - سيتم تخطيه" -f $system) -ForegroundColor Yellow
+            continue
+        }
+
+        $serviceCode = $serviceCodeMap[$system]
+
+        foreach ($bucket in $buckets) {
+            Write-Host ""
+            Write-Host ("[STEP] Extracting OPS GAPS for System='{0}', ServiceCode='{1}', Bucket='{2}'" -f $system, $serviceCode, $bucket)
+
+            $args = @(
+                "-Mode","extract",
+                "-System",$system,
+                "-Bucket",$bucket,
+                "-ServiceCode",$serviceCode
+            )
+
+            powershell -ExecutionPolicy Bypass -File $workbenchPath @args
+        }
     }
 }
-else {
-    Write-Host ("No items configured for wave '{0}'." -f $Wave)
-}
+
+Write-Host ""
+Write-Host "============================================================"
+Write-Host "[INFO] تم تنفيذ جميع أوامر Wave المحددة. تفقد ملفات OPS_GAPS_*"
+Write-Host "      داخل reports\\ops-full أو المسار الذي يكتبه workbench."
+Write-Host "============================================================"

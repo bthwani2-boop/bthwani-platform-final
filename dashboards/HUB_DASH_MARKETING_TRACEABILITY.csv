@@ -1,26 +1,26 @@
-surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
-marketing,DASH_MARKETING_DSHPARTNERS,list_pending,dls_partner_pending_list,GET,/api/dls/partners/pending,field_agent,TRUE,عرض قائمة الشركاء المعلقين
-DASH-MKT,MKT_CAMPAIGNS_LIST,list_campaigns,mktCampaignsList,GET,/api/mkt/campaigns,dash_user,TRUE,عرض قائمة الحملات
-DASH-MKT,MKT_CAMPAIGNS_CREATE,create_campaign,mktCampaignsCreate,POST,/api/mkt/campaigns,dash_user,TRUE,إنشاء حملة جديدة
-DASH-MKT,MKT_CAMPAIGNS_GET,get_campaign,mktCampaignsGet,GET,/api/mkt/campaigns/{campaign_id},dash_user,TRUE,عرض تفاصيل حملة
-DASH-MKT,MKT_CAMPAIGNS_UPDATE,update_campaign,mktCampaignsUpdate,PATCH,/api/mkt/campaigns/{campaign_id},dash_user,TRUE,تحديث حملة
-DASH-MKT,MKT_CAMPAIGNS_SEND,send_campaign,mktCampaignsSend,POST,/api/mkt/campaigns/{campaign_id}/send,dash_user,TRUE,إرسال حملة
-DASH-MKT,MKT_SUBSCRIBERS_LIST,list_subscribers,mktSubscribersList,GET,/api/mkt/subscribers,dash_user,TRUE,عرض قائمة المشتركين
-DASH-MKT,MKT_SUBSCRIBERS_IMPORT,import_subscribers,mktSubscribersImport,POST,/api/mkt/subscribers/import,dash_user,TRUE,استيراد مشتركين
-DASH-MKT,MKT_CONSENT_OPT_IN,opt_in_consent,mktConsentOptIn,POST,/api/mkt/consent/opt-in,dash_user,TRUE,الموافقة على الاشتراك
-DASH-MKT,MKT_CONSENT_OPT_OUT,opt_out_consent,mktConsentOptOut,POST,/api/mkt/consent/opt-out,dash_user,TRUE,إلغاء الاشتراك
-DASH-MKT,MKT_CHANNELS_SMS_TEST,test_sms,mktChannelsSmsTest,POST,/api/mkt/channels/sms/test,dash_user,TRUE,اختبار إرسال SMS
-DASH-MKT,MKT_CHANNELS_WA_TEST,test_whatsapp,mktChannelsWaTest,POST,/api/mkt/channels/whatsapp/test,dash_user,TRUE,اختبار إرسال WhatsApp
-DASH-MKT,MKT_INBOUND_SMS_WEBHOOK,sms_webhook,mktInboundSmsWebhook,POST,/api/mkt/webhooks/inbound/sms,dash_user,TRUE,webhook الرسائل النصية الواردة
-DASH-MKT,MKT_INBOUND_WA_WEBHOOK,whatsapp_webhook,mktInboundWaWebhook,POST,/api/mkt/webhooks/inbound/whatsapp,dash_user,TRUE,webhook WhatsApp الواردة
-DASH-MKT,DASH_MARKETING_ANALYTICS,DASH_MARKETING_ANALYTICS_ACTION,admin_dash_marketing_analytics_get,GET,/api/admin/dash_marketing_analytics,dash_user,TRUE,لوحة تحليلات التسويق
-DASH-MKT,DASH_MARKETING_CAMPAIGNS,DASH_MARKETING_CAMPAIGNS_ACTION,admin_dash_marketing_campaigns_manage,POST,/api/admin/dash_marketing_campaigns,dash_user,TRUE,إدارة الحملات المتقدمة
-DASH-MKT,MKT_APP_CONTENT_OFFERS_PRICING,offers_pricing_management,mktAppContentOffersPricingManage,POST,/api/mkt/app-content/offers/pricing,dash_user,TRUE,إدارة أسعار وصور العروض في التطبيق
-DASH-MKT,MKT_APP_CONTENT_PRODUCTS_IMAGES,products_images_management,mktAppContentProductsImagesManage,POST,/api/mkt/app-content/products/images,dash_user,TRUE,إدارة صور المنتجات في التطبيق
-DASH-MKT,MKT_APP_CONTENT_COLORS_THEMES,colors_themes_management,mktAppContentColorsThemesManage,POST,/api/mkt/app-content/colors,dash_user,TRUE,إدارة الألوان والثيمات في التطبيق
-DASH-MKT,MKT_APP_CONTENT_GENERAL,app_content_general,mktAppContentGeneralManage,POST,/api/mkt/app-content/general,dash_user,TRUE,إدارة المحتوى العام للتطبيق
-DASH-MKT,MKT_LANDING_PAGE_MANAGEMENT,landing_page_management,mktLandingPageManage,POST,/api/mkt/landing-page,dash_user,TRUE,إدارة صفحة الهبوط
-DASH-MKT,MKT_FACEBOOK_INTEGRATION,facebook_integration,mktFacebookIntegrationManage,POST,/api/mkt/facebook,dash_user,TRUE,إدارة التكامل مع فيسبوك والإعلانات
-DASH-MKT,MKT_APP_CONTENT_ANALYTICS,app_content_analytics,mktAppContentAnalyticsView,GET,/api/mkt/app-content/analytics,dash_user,TRUE,تحليلات أداء محتوى التطبيق
-DASH-MKT,MKT_APP_PROMOTIONS_MANAGEMENT,app_promotions_management,mktAppPromotionsManage,POST,/api/mkt/promotions,dash_user,TRUE,إدارة الترقيات والعروض الخاصة
-DASH-MKT,MKT_USER_ENGAGEMENT_CAMPAIGNS,user_engagement_campaigns,mktUserEngagementCampaignsManage,POST,/api/mkt/engagement,dash_user,TRUE,بناء حملات التفاعل مع المستخدمين
+﻿"surface_id","screen_id","action_id","operation_id","method","path","rbac_role","trace_link_ok","notes"
+"marketing","DASH_MARKETING_DSHPARTNERS","list_pending","dls_partner_pending_list","GET","/api/dls/partners/pending","field_agent","TRUE","عرض قائمة الشركاء المعلقين"
+"DASH-MKT","MKT_CAMPAIGNS_LIST","list_campaigns","mktCampaignsList","GET","/api/mkt/campaigns","dash_user","TRUE","عرض قائمة الحملات"
+"DASH-MKT","MKT_CAMPAIGNS_CREATE","create_campaign","mktCampaignsCreate","POST","/api/mkt/campaigns","dash_user","TRUE","إنشاء حملة جديدة"
+"DASH-MKT","MKT_CAMPAIGNS_GET","get_campaign","mktCampaignsGet","GET","/api/mkt/campaigns/{campaign_id}","dash_user","TRUE","عرض تفاصيل حملة"
+"DASH-MKT","MKT_CAMPAIGNS_UPDATE","update_campaign","mktCampaignsUpdate","PATCH","/api/mkt/campaigns/{campaign_id}","dash_user","TRUE","تحديث حملة"
+"DASH-MKT","MKT_CAMPAIGNS_SEND","send_campaign","mktCampaignsSend","POST","/api/mkt/campaigns/{campaign_id}/send","dash_user","TRUE","إرسال حملة"
+"DASH-MKT","MKT_SUBSCRIBERS_LIST","list_subscribers","mktSubscribersList","GET","/api/mkt/subscribers","dash_user","TRUE","عرض قائمة المشتركين"
+"DASH-MKT","MKT_SUBSCRIBERS_IMPORT","import_subscribers","mktSubscribersImport","POST","/api/mkt/subscribers/import","dash_user","TRUE","استيراد مشتركين"
+"DASH-MKT","MKT_CONSENT_OPT_IN","opt_in_consent","mktConsentOptIn","POST","/api/mkt/consent/opt-in","dash_user","TRUE","الموافقة على الاشتراك"
+"DASH-MKT","MKT_CONSENT_OPT_OUT","opt_out_consent","mktConsentOptOut","POST","/api/mkt/consent/opt-out","dash_user","TRUE","إلغاء الاشتراك"
+"DASH-MKT","MKT_CHANNELS_SMS_TEST","test_sms","mktChannelsSmsTest","POST","/api/mkt/channels/sms/test","dash_user","TRUE","اختبار إرسال SMS"
+"DASH-MKT","MKT_CHANNELS_WA_TEST","test_whatsapp","mktChannelsWaTest","POST","/api/mkt/channels/whatsapp/test","dash_user","TRUE","اختبار إرسال WhatsApp"
+"DASH-MKT","MKT_INBOUND_SMS_WEBHOOK","sms_webhook","mktInboundSmsWebhook","POST","/api/mkt/webhooks/inbound/sms","dash_user","TRUE","webhook الرسائل النصية الواردة"
+"DASH-MKT","MKT_INBOUND_WA_WEBHOOK","whatsapp_webhook","mktInboundWaWebhook","POST","/api/mkt/webhooks/inbound/whatsapp","dash_user","TRUE","webhook WhatsApp الواردة"
+"DASH-MKT","DASH_MARKETING_ANALYTICS","DASH_MARKETING_ANALYTICS_ACTION","admin_dash_marketing_analytics_get","GET","/api/admin/dash_marketing_analytics","dash_user","TRUE","لوحة تحليلات التسويق"
+"DASH-MKT","DASH_MARKETING_CAMPAIGNS","DASH_MARKETING_CAMPAIGNS_ACTION","admin_dash_marketing_campaigns_manage","POST","/api/admin/dash_marketing_campaigns","dash_user","TRUE","إدارة الحملات المتقدمة"
+"DASH-MKT","MKT_APP_CONTENT_OFFERS_PRICING","offers_pricing_management","mktAppContentOffersPricingManage","POST","/api/mkt/app-content/offers/pricing","dash_user","TRUE","إدارة أسعار وصور العروض في التطبيق"
+"DASH-MKT","MKT_APP_CONTENT_PRODUCTS_IMAGES","products_images_management","mktAppContentProductsImagesManage","POST","/api/mkt/app-content/products/images","dash_user","TRUE","إدارة صور المنتجات في التطبيق"
+"DASH-MKT","MKT_APP_CONTENT_COLORS_THEMES","colors_themes_management","mktAppContentColorsThemesManage","POST","/api/mkt/app-content/colors","dash_user","TRUE","إدارة الألوان والثيمات في التطبيق"
+"DASH-MKT","MKT_APP_CONTENT_GENERAL","app_content_general","mktAppContentGeneralManage","POST","/api/mkt/app-content/general","dash_user","TRUE","إدارة المحتوى العام للتطبيق"
+"DASH-MKT","MKT_LANDING_PAGE_MANAGEMENT","landing_page_management","mktLandingPageManage","POST","/api/mkt/landing-page","dash_user","TRUE","إدارة صفحة الهبوط"
+"DASH-MKT","MKT_FACEBOOK_INTEGRATION","facebook_integration","mktFacebookIntegrationManage","POST","/api/mkt/facebook","dash_user","TRUE","إدارة التكامل مع فيسبوك والإعلانات"
+"DASH-MKT","MKT_APP_CONTENT_ANALYTICS","app_content_analytics","mktAppContentAnalyticsView","GET","/api/mkt/app-content/analytics","dash_user","TRUE","تحليلات أداء محتوى التطبيق"
+"DASH-MKT","MKT_APP_PROMOTIONS_MANAGEMENT","app_promotions_management","mktAppPromotionsManage","POST","/api/mkt/promotions","dash_user","TRUE","إدارة الترقيات والعروض الخاصة"
+"DASH-MKT","MKT_USER_ENGAGEMENT_CAMPAIGNS","user_engagement_campaigns","mktUserEngagementCampaignsManage","POST","/api/mkt/engagement","dash_user","TRUE","بناء حملات التفاعل مع المستخدمين"
