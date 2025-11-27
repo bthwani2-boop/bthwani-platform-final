@@ -25,7 +25,7 @@ Write-Host ""
 # مسار سكربت الـ Workbench
 $workbenchPath = Join-Path $repoRoot "scripts\run-ops-gap-workbench.ps1"
 if (-not (Test-Path $workbenchPath)) {
-    Write-Host "[ERROR] scripts\\run-ops-gap-workbench.ps1 غير موجود." -ForegroundColor Red
+    Write-Host "[ERROR] scripts\run-ops-gap-workbench.ps1 غير موجود." -ForegroundColor Red
     Write-Host "        تأكد من وجوده ثم أعد تشغيل هذا السكربت."
     exit 1
 }
@@ -33,31 +33,30 @@ if (-not (Test-Path $workbenchPath)) {
 # خريطة (System -> ServiceCode)
 $serviceCodeMap = @{
     # Wave1  Core Apps + DSH + Ops Dash (كلها على خدمة DSH)
-    "BThwani Platform - User App API"          = "DSH"
-    "BThwani Platform - Web App API"           = "DSH"
-    "BThwani Platform - Website API"           = "DSH"
-    "BThwani Platform - Captain App API"       = "DSH"
-    "BThwani Platform - Field Agent App API"   = "DSH"
-    "DSH"                                      = "DSH"
-    "HUB_DASH_OPS_TRACEABILITY"                = "DSH"
+    "BThwani Platform - User App API"        = "DSH"
+    "BThwani Platform - Web App API"         = "DSH"
+    "BThwani Platform - Website API"         = "DSH"
+    "BThwani Platform - Captain App API"     = "DSH"
+    "BThwani Platform - Field Agent App API" = "DSH"
+    "DSH"                                    = "DSH"
+    "HUB_DASH_OPS_TRACEABILITY"              = "DSH"
 
     # Wave2  Partner Domain (شريك على DSH أيضًا في هذه المرحلة)
-    "BThwani Platform - Partner App API"       = "DSH"
-    "BThwani Platform - Partner Portal API"    = "DSH"
-    "BThwani Platform - Partner Portal APIs"   = "DSH"
-    "DASH-SERVICES - Service Consoles API"     = "DSH"
-    "PARTNER"                                  = "DSH"
-    "HUB_DASH_SERVICES_TRACEABILITY"           = "DSH"
+    "BThwani Platform - Partner App API"     = "DSH"
+    "BThwani Platform - Partner Portal API"  = "DSH"
+    "BThwani Platform - Partner Portal APIs" = "DSH"
+    "DASH-SERVICES - Service Consoles API"   = "DSH"
+    "PARTNER"                                = "DSH"
+    "HUB_DASH_SERVICES_TRACEABILITY"         = "DSH"
 
     # Wave3  Dashboards / Governance / Analytics
-    "HUB_DASH_ADMIN_TRACEABILITY"              = "PLATFORM"
-    "HUB_DASH_FINANCE_TRACEABILITY"            = "FIN"
-    "HUB_DASH_GOV_PLATFORM_TRACEABILITY"       = "PLATFORM"
-    "HUB_DASH_HR_TRACEABILITY"                 = "HR"
-    "HUB_DASH_BI_TRACEABILITY"                 = "BI"
+    "HUB_DASH_ADMIN_TRACEABILITY"            = "PLATFORM"
+    "HUB_DASH_FINANCE_TRACEABILITY"          = "FIN"
+    "HUB_DASH_GOV_PLATFORM_TRACEABILITY"     = "PLATFORM"
+    "HUB_DASH_HR_TRACEABILITY"               = "HR"
+    "HUB_DASH_BI_TRACEABILITY"               = "BI"
 
     # Wave4  Backend Services
-    "DSH"      = "DSH"
     "FIN"      = "FIN"
     "WLT"      = "WLT"
     "AMN"      = "AMN"
@@ -265,7 +264,7 @@ foreach ($w in $targetWaves) {
     $items = $waves[$w]
 
     foreach ($item in $items) {
-        $system = $item.System
+        $system  = $item.System
         $buckets = $item.Buckets
 
         if (-not $serviceCodeMap.ContainsKey($system)) {
@@ -294,5 +293,5 @@ foreach ($w in $targetWaves) {
 Write-Host ""
 Write-Host "============================================================"
 Write-Host "[INFO] تم تنفيذ جميع أوامر Wave المحددة. تفقد ملفات OPS_GAPS_*"
-Write-Host "      داخل reports\\ops-full أو المسار الذي يكتبه workbench."
+Write-Host "      داخل reports\ops-full أو المسار الذي يكتبه workbench."
 Write-Host "============================================================"
