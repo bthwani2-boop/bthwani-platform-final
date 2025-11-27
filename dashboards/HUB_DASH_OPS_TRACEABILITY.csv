@@ -1,56 +1,56 @@
-surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
-DASH-OPS,DASH_OPS_DLS_AUDIT_LOGS,list_audit_logs,ops_dls_audit_logs_list,GET,/api/ops/dls/audit/logs,ops_audit,TRUE,عرض سجلات تدقيق العمليات
-DASH-OPS,DASH_OPS_DLS_AUDIT_LOGS,filter_audit_logs,ops_dls_audit_logs_list,GET,/api/ops/dls/audit/logs,ops_audit,TRUE,فلترة سجلات التدقيق حسب التاريخ والنوع
-DASH-OPS,DASH_OPS_DLS_AUDIT_LOGS,export_audit_logs,ops_dls_audit_logs_list,GET,/api/ops/dls/audit/logs,ops_audit,TRUE,تصدير سجلات التدقيق إلى CSV
-DASH-OPS,DASH_OPS_DLS_DISPUTES,list_disputes,ops_dls_disputes_list,GET,/api/ops/dls/disputes,ops_support,TRUE,عرض قائمة النزاعات النشطة
-DASH-OPS,DASH_OPS_DLS_DISPUTES,resolve_dispute,ops_dls_disputes_list,GET,/api/ops/dls/disputes,ops_support,TRUE,حل نزاع محدد
-DASH-OPS,DASH_OPS_DLS_DISPUTES,escalate_dispute,ops_dls_disputes_list,GET,/api/ops/dls/disputes,ops_support,TRUE,تصعيد نزاع للمستوى الأعلى
-DASH-OPS,DASH_OPS_DLS_INBOUND_MESSAGES,process_inbound_message,ops_dls_inbound_messages_webhook,POST,/api/ops/dls/inbound/messages,system,TRUE,معالجة رسائل واردة من الشركاء
-DASH-OPS,DASH_OPS_DLS_ORDERS,list_live_orders,ops_dls_orders_list,GET,/api/ops/dls/orders,ops_dispatch,TRUE,عرض الطلبات المباشرة
-DASH-OPS,DASH_OPS_DLS_ORDERS,load_order_details,ops_dls_orders_get,GET,/api/ops/dls/orders/{order_id},ops_dispatch,TRUE,تحميل تفاصيل طلب محدد
-DASH-OPS,DASH_OPS_DLS_ORDERS,assign_captain,ops_dls_dispatch_assign,POST,/api/ops/dls/orders/{order_id}/dispatch/assign,ops_dispatch,TRUE,تعيين كابتن للطلب
-DASH-OPS,DASH_OPS_DLS_ORDERS,reassign_captain,ops_dls_dispatch_assign,POST,/api/ops/dls/orders/{order_id}/dispatch/assign,ops_dispatch,TRUE,إعادة تعيين كابتن للطلب
-DASH-OPS,DASH_OPS_DLS_ORDERS,cancel_order,ops_dls_orders_list,GET,/api/ops/dls/orders,ops_dispatch,TRUE,إلغاء طلب
-DASH-OPS,DASH_OPS_DLS_ORDERS,track_order,ops_dls_orders_get,GET,/api/ops/dls/orders/{order_id},ops_dispatch,TRUE,تتبع حالة الطلب
-DASH-OPS,DASH_OPS_DLS_PARTNERS_ONBOARDING,list_partner_onboarding,ops_dls_partners_onboarding_list,GET,/api/ops/dls/partners/onboarding,ops_partner_ops,TRUE,عرض حالة تسجيل الشركاء
-DASH-OPS,DASH_OPS_DLS_PARTNERS_ONBOARDING,approve_partner,ops_dls_partners_onboarding_list,GET,/api/ops/dls/partners/onboarding,ops_partner_ops,TRUE,اعتماد شريك جديد
-DASH-OPS,DASH_OPS_DLS_PARTNERS_ONBOARDING,reject_partner,ops_dls_partners_onboarding_list,GET,/api/ops/dls/partners/onboarding,ops_partner_ops,TRUE,رفض طلب شريك
-DASH-OPS,DASH_OPS_DLS_PARTNERS_ONBOARDING,send_partner_notification,ops_dls_partner_notifications_dispatch,POST,/api/ops/dls/partners/{partner_id}/notifications,ops_partner_ops,TRUE,إرسال إشعار للشريك
-DASH-OPS,DASH_OPS_DLS_PARTNERS_ONBOARDING,update_partner_status,ops_dls_partners_onboarding_list,GET,/api/ops/dls/partners/onboarding,ops_partner_ops,TRUE,تحديث حالة الشريك
-DASH-OPS,DASH_OPS_DLS_SLA_BREACHES,list_sla_breaches,ops_dls_sla_breaches_list,GET,/api/ops/dls/sla/breaches,ops_dispatch,TRUE,عرض انتهاكات SLA
-DASH-OPS,DASH_OPS_DLS_SLA_BREACHES,investigate_breach,ops_dls_sla_breaches_list,GET,/api/ops/dls/sla/breaches,ops_dispatch,TRUE,التحقيق في انتهاك SLA
-DASH-OPS,DASH_OPS_DLS_SLA_BREACHES,resolve_breach,ops_dls_sla_breaches_list,GET,/api/ops/dls/sla/breaches,ops_dispatch,TRUE,حل انتهاك SLA
-DASH-OPS,DASH_OPS_DLS_SLOTS,update_slot,ops_dls_slots_update,GET,/api/ops/dls/slots/{slot_id},ops_darkstore,TRUE,تحديث معلومات الفتحة
-DASH-OPS,DASH_OPS_AMN_RIDES,list_amn_rides,generic_api_call,GET,/api/amn/rides,ops,TRUE,عرض رحلات AMN
-DASH-OPS,DASH_OPS_AMN_RIDES,track_amn_ride,generic_api_call,GET,/api/amn/rides,ops,TRUE,تتبع رحلة AMN
-DASH-OPS,DASH_OPS_AMN_RIDES,update_amn_pricing,generic_api_call,GET,/api/amn/rides,ops,TRUE,تحديث تسعير AMN
-DASH-OPS,DASH_OPS_SND_REQUESTS,list_snd_requests,generic_api_call,GET,/api/snd/requests,ops,TRUE,عرض طلبات SND
-DASH-OPS,DASH_OPS_SND_REQUESTS,process_snd_request,generic_api_call,GET,/api/snd/requests,ops,TRUE,معالجة طلب SND
-DASH-OPS,DASH_OPS_SND_REQUESTS,assign_snd_provider,generic_api_call,GET,/api/snd/requests,ops,TRUE,تعيين مزود SND
-DASH-OPS,DASH_OPS_HEATMAP,load_heatmap_data,generic_api_call,GET,/api/ops/heatmap,ops,TRUE,تحميل بيانات الخريطة الحرارية
-DASH-OPS,DASH_OPS_HEATMAP,filter_heatmap,generic_api_call,GET,/api/ops/heatmap,ops,TRUE,فلترة الخريطة الحرارية
-DASH-OPS,DASH_OPS_HEATMAP,export_heatmap,generic_api_call,GET,/api/ops/heatmap,ops,TRUE,تصدير الخريطة الحرارية
-DASH-OPS,DASH_OPS_OVERVIEW,dashboard_overview,generic_api_call,GET,/api/health,ops,TRUE,نظرة عامة على لوحة العمليات
-DASH-OPS,DASH_OPS_OVERVIEW,load_stats,generic_api_call,GET,/api/health,ops,TRUE,تحميل الإحصائيات العامة
-DASH-OPS,DASH_OPS_OVERVIEW,refresh_data,generic_api_call,GET,/api/health,ops,TRUE,تحديث البيانات
-DASH-OPS,DASH_OPS_SETTINGS,load_ops_settings,generic_api_call,GET,/runtime/RUNTIME_VARS_CATALOG.csv,ops,TRUE,تحميل إعدادات العمليات
-DASH-OPS,DASH_OPS_SETTINGS,update_ops_var,generic_api_call,PATCH,/admin/runtime/vars,ops,TRUE,تحديث متغير عمليات
-DASH-OPS,DASH_OPS_SETTINGS,reset_ops_var,generic_api_call,PATCH,/admin/runtime/vars,ops,TRUE,إعادة تعيين متغير عمليات
-DASH-OPS,DASH_OPS_REPORTS,generate_ops_report,generic_api_call,GET,/api/bi/reports,ops,TRUE,إنشاء تقرير عمليات
-DASH-OPS,DASH_OPS_REPORTS,export_ops_report,generic_api_call,GET,/api/bi/reports,ops,TRUE,تصدير تقرير عمليات
-DASH-OPS,DASH_OPS_REPORTS,schedule_ops_report,generic_api_call,POST,/api/bi/reports,ops,TRUE,جدولة تقرير عمليات
-DASH-OPS,DASH_OPS_ALERTS,list_ops_alerts,generic_api_call,GET,/api/bi/alerts,ops,TRUE,عرض تنبيهات العمليات
-DASH-OPS,DASH_OPS_ALERTS,acknowledge_alert,generic_api_call,PATCH,/api/bi/alerts,ops,TRUE,تأكيد تنبيه
-DASH-OPS,DASH_OPS_ALERTS,resolve_alert,generic_api_call,PATCH,/api/bi/alerts,ops,TRUE,حل تنبيه
-DASH-OPS,DASH_OPS_MONITORING,view_system_health,generic_api_call,GET,/api/health,ops,TRUE,عرض صحة النظام
-DASH-OPS,DASH_OPS_MONITORING,monitor_queues,generic_api_call,GET,/api/health,ops,TRUE,مراقبة الطوابير
-DASH-OPS,DASH_OPS_MONITORING,check_service_status,generic_api_call,GET,/api/health,ops,TRUE,فحص حالة الخدمات
-DASH-OPS,DASH_OPS_PERFORMANCE,view_performance_metrics,generic_api_call,GET,/api/bi/metrics,ops,TRUE,عرض مقاييس الأداء
-DASH-OPS,DASH_OPS_PERFORMANCE,analyze_bottlenecks,generic_api_call,GET,/api/bi/metrics,ops,TRUE,تحليل الاختناقات
-DASH-OPS,DASH_OPS_PERFORMANCE,optimize_performance,generic_api_call,PATCH,/admin/runtime/vars,ops,TRUE,تحسين الأداء
-DASH-OPS,DASH_OPS_BACKUP,create_backup,generic_api_call,POST,/api/ops/backup,ops,TRUE,إنشاء نسخة احتياطية
-DASH-OPS,DASH_OPS_BACKUP,restore_backup,generic_api_call,POST,/api/ops/backup,ops,TRUE,استعادة نسخة احتياطية
-DASH-OPS,DASH_OPS_BACKUP,list_backups,generic_api_call,GET,/api/ops/backup,ops,TRUE,عرض النسخ الاحتياطية
-DASH-OPS,DASH_OPS_LOGS,view_application_logs,generic_api_call,GET,/api/ops/logs,ops,TRUE,عرض سجلات التطبيق
-DASH-OPS,DASH_OPS_LOGS,search_logs,generic_api_call,GET,/api/ops/logs,ops,TRUE,البحث في السجلات
-DASH-OPS,DASH_OPS_LOGS,export_logs,generic_api_call,GET,/api/ops/logs,ops,TRUE,تصدير السجلات
+﻿"surface_id","screen_id","action_id","operation_id","method","path","rbac_role","trace_link_ok","notes"
+"DASH-OPS","DASH_OPS_DLS_AUDIT_LOGS","list_audit_logs","ops_dls_audit_logs_list","GET","/api/ops/dls/audit/logs","ops_audit","TRUE","عرض سجلات تدقيق العمليات"
+"DASH-OPS","DASH_OPS_DLS_AUDIT_LOGS","filter_audit_logs","ops_dls_audit_logs_list","GET","/api/ops/dls/audit/logs","ops_audit","TRUE","فلترة سجلات التدقيق حسب التاريخ والنوع"
+"DASH-OPS","DASH_OPS_DLS_AUDIT_LOGS","export_audit_logs","ops_dls_audit_logs_list","GET","/api/ops/dls/audit/logs","ops_audit","TRUE","تصدير سجلات التدقيق إلى CSV"
+"DASH-OPS","DASH_OPS_DLS_DISPUTES","list_disputes","ops_dls_disputes_list","GET","/api/ops/dls/disputes","ops_support","TRUE","عرض قائمة النزاعات النشطة"
+"DASH-OPS","DASH_OPS_DLS_DISPUTES","resolve_dispute","ops_dls_disputes_list","GET","/api/ops/dls/disputes","ops_support","TRUE","حل نزاع محدد"
+"DASH-OPS","DASH_OPS_DLS_DISPUTES","escalate_dispute","ops_dls_disputes_list","GET","/api/ops/dls/disputes","ops_support","TRUE","تصعيد نزاع للمستوى الأعلى"
+"DASH-OPS","DASH_OPS_DLS_INBOUND_MESSAGES","process_inbound_message","ops_dls_inbound_messages_webhook","POST","/api/ops/dls/inbound/messages","system","TRUE","معالجة رسائل واردة من الشركاء"
+"DASH-OPS","DASH_OPS_DLS_ORDERS","list_live_orders","ops_dls_orders_list","GET","/api/ops/dls/orders","ops_dispatch","TRUE","عرض الطلبات المباشرة"
+"DASH-OPS","DASH_OPS_DLS_ORDERS","load_order_details","ops_dls_orders_get","GET","/api/ops/dls/orders/{order_id}","ops_dispatch","TRUE","تحميل تفاصيل طلب محدد"
+"DASH-OPS","DASH_OPS_DLS_ORDERS","assign_captain","ops_dls_dispatch_assign","POST","/api/ops/dls/orders/{order_id}/dispatch/assign","ops_dispatch","TRUE","تعيين كابتن للطلب"
+"DASH-OPS","DASH_OPS_DLS_ORDERS","reassign_captain","ops_dls_dispatch_assign","POST","/api/ops/dls/orders/{order_id}/dispatch/assign","ops_dispatch","TRUE","إعادة تعيين كابتن للطلب"
+"DASH-OPS","DASH_OPS_DLS_ORDERS","cancel_order","ops_dls_orders_list","GET","/api/ops/dls/orders","ops_dispatch","TRUE","إلغاء طلب"
+"DASH-OPS","DASH_OPS_DLS_ORDERS","track_order","ops_dls_orders_get","GET","/api/ops/dls/orders/{order_id}","ops_dispatch","TRUE","تتبع حالة الطلب"
+"DASH-OPS","DASH_OPS_DLS_PARTNERS_ONBOARDING","list_partner_onboarding","ops_dls_partners_onboarding_list","GET","/api/ops/dls/partners/onboarding","ops_partner_ops","TRUE","عرض حالة تسجيل الشركاء"
+"DASH-OPS","DASH_OPS_DLS_PARTNERS_ONBOARDING","approve_partner","ops_dls_partners_onboarding_list","GET","/api/ops/dls/partners/onboarding","ops_partner_ops","TRUE","اعتماد شريك جديد"
+"DASH-OPS","DASH_OPS_DLS_PARTNERS_ONBOARDING","reject_partner","ops_dls_partners_onboarding_list","GET","/api/ops/dls/partners/onboarding","ops_partner_ops","TRUE","رفض طلب شريك"
+"DASH-OPS","DASH_OPS_DLS_PARTNERS_ONBOARDING","send_partner_notification","ops_dls_partner_notifications_dispatch","POST","/api/ops/dls/partners/{partner_id}/notifications","ops_partner_ops","TRUE","إرسال إشعار للشريك"
+"DASH-OPS","DASH_OPS_DLS_PARTNERS_ONBOARDING","update_partner_status","ops_dls_partners_onboarding_list","GET","/api/ops/dls/partners/onboarding","ops_partner_ops","TRUE","تحديث حالة الشريك"
+"DASH-OPS","DASH_OPS_DLS_SLA_BREACHES","list_sla_breaches","ops_dls_sla_breaches_list","GET","/api/ops/dls/sla/breaches","ops_dispatch","TRUE","عرض انتهاكات SLA"
+"DASH-OPS","DASH_OPS_DLS_SLA_BREACHES","investigate_breach","ops_dls_sla_breaches_list","GET","/api/ops/dls/sla/breaches","ops_dispatch","TRUE","التحقيق في انتهاك SLA"
+"DASH-OPS","DASH_OPS_DLS_SLA_BREACHES","resolve_breach","ops_dls_sla_breaches_list","GET","/api/ops/dls/sla/breaches","ops_dispatch","TRUE","حل انتهاك SLA"
+"DASH-OPS","DASH_OPS_DLS_SLOTS","update_slot","ops_dls_slots_update","GET","/api/ops/dls/slots/{slot_id}","ops_darkstore","TRUE","تحديث معلومات الفتحة"
+"DASH-OPS","DASH_OPS_AMN_RIDES","list_amn_rides","amn_rides_list","GET","/api/amn/rides","ops","TRUE","عرض رحلات AMN"
+"DASH-OPS","DASH_OPS_AMN_RIDES","track_amn_ride","amn_rides_list","GET","/api/amn/rides","ops","TRUE","تتبع رحلة AMN"
+"DASH-OPS","DASH_OPS_AMN_RIDES","update_amn_pricing","amn_rides_list","GET","/api/amn/rides","ops","TRUE","تحديث تسعير AMN"
+"DASH-OPS","DASH_OPS_SND_REQUESTS","list_snd_requests","snd_requests_list","GET","/api/snd/requests","ops","TRUE","عرض طلبات SND"
+"DASH-OPS","DASH_OPS_SND_REQUESTS","process_snd_request","snd_requests_list","GET","/api/snd/requests","ops","TRUE","معالجة طلب SND"
+"DASH-OPS","DASH_OPS_SND_REQUESTS","assign_snd_provider","snd_requests_list","GET","/api/snd/requests","ops","TRUE","تعيين مزود SND"
+"DASH-OPS","DASH_OPS_HEATMAP","load_heatmap_data","ops_heatmap_view","GET","/api/ops/heatmap","ops","TRUE","تحميل بيانات الخريطة الحرارية"
+"DASH-OPS","DASH_OPS_HEATMAP","filter_heatmap","ops_heatmap_view","GET","/api/ops/heatmap","ops","TRUE","فلترة الخريطة الحرارية"
+"DASH-OPS","DASH_OPS_HEATMAP","export_heatmap","ops_heatmap_view","GET","/api/ops/heatmap","ops","TRUE","تصدير الخريطة الحرارية"
+"DASH-OPS","DASH_OPS_OVERVIEW","dashboard_overview","platform_health_check","GET","/api/health","ops","TRUE","نظرة عامة على لوحة العمليات"
+"DASH-OPS","DASH_OPS_OVERVIEW","load_stats","platform_health_check","GET","/api/health","ops","TRUE","تحميل الإحصائيات العامة"
+"DASH-OPS","DASH_OPS_OVERVIEW","refresh_data","platform_health_check","GET","/api/health","ops","TRUE","تحديث البيانات"
+"DASH-OPS","DASH_OPS_SETTINGS","load_ops_settings","generic_api_call","GET","/runtime/RUNTIME_VARS_CATALOG.csv","ops","TRUE","تحميل إعدادات العمليات"
+"DASH-OPS","DASH_OPS_SETTINGS","update_ops_var","dash_admin_runtime_vars_update","PATCH","/admin/runtime/vars","ops","TRUE","تحديث متغير عمليات"
+"DASH-OPS","DASH_OPS_SETTINGS","reset_ops_var","dash_admin_runtime_vars_update","PATCH","/admin/runtime/vars","ops","TRUE","إعادة تعيين متغير عمليات"
+"DASH-OPS","DASH_OPS_REPORTS","generate_ops_report","bi_reports_list","GET","/api/bi/reports","ops","TRUE","إنشاء تقرير عمليات"
+"DASH-OPS","DASH_OPS_REPORTS","export_ops_report","bi_reports_list","GET","/api/bi/reports","ops","TRUE","تصدير تقرير عمليات"
+"DASH-OPS","DASH_OPS_REPORTS","schedule_ops_report","bi_reports_create","POST","/api/bi/reports","ops","TRUE","جدولة تقرير عمليات"
+"DASH-OPS","DASH_OPS_ALERTS","list_ops_alerts","bi_alerts_list","GET","/api/bi/alerts","ops","TRUE","عرض تنبيهات العمليات"
+"DASH-OPS","DASH_OPS_ALERTS","acknowledge_alert","generic_api_call","PATCH","/api/bi/alerts","ops","TRUE","تأكيد تنبيه"
+"DASH-OPS","DASH_OPS_ALERTS","resolve_alert","generic_api_call","PATCH","/api/bi/alerts","ops","TRUE","حل تنبيه"
+"DASH-OPS","DASH_OPS_MONITORING","view_system_health","platform_health_check","GET","/api/health","ops","TRUE","عرض صحة النظام"
+"DASH-OPS","DASH_OPS_MONITORING","monitor_queues","platform_health_check","GET","/api/health","ops","TRUE","مراقبة الطوابير"
+"DASH-OPS","DASH_OPS_MONITORING","check_service_status","platform_health_check","GET","/api/health","ops","TRUE","فحص حالة الخدمات"
+"DASH-OPS","DASH_OPS_PERFORMANCE","view_performance_metrics","bi_metrics_list","GET","/api/bi/metrics","ops","TRUE","عرض مقاييس الأداء"
+"DASH-OPS","DASH_OPS_PERFORMANCE","analyze_bottlenecks","bi_metrics_list","GET","/api/bi/metrics","ops","TRUE","تحليل الاختناقات"
+"DASH-OPS","DASH_OPS_PERFORMANCE","optimize_performance","dash_admin_runtime_vars_update","PATCH","/admin/runtime/vars","ops","TRUE","تحسين الأداء"
+"DASH-OPS","DASH_OPS_BACKUP","create_backup","ops_backup_run","POST","/api/ops/backup","ops","TRUE","إنشاء نسخة احتياطية"
+"DASH-OPS","DASH_OPS_BACKUP","restore_backup","ops_backup_run","POST","/api/ops/backup","ops","TRUE","استعادة نسخة احتياطية"
+"DASH-OPS","DASH_OPS_BACKUP","list_backups","ops_backup_list","GET","/api/ops/backup","ops","TRUE","عرض النسخ الاحتياطية"
+"DASH-OPS","DASH_OPS_LOGS","view_application_logs","ops_logs_list","GET","/api/ops/logs","ops","TRUE","عرض سجلات التطبيق"
+"DASH-OPS","DASH_OPS_LOGS","search_logs","ops_logs_list","GET","/api/ops/logs","ops","TRUE","البحث في السجلات"
+"DASH-OPS","DASH_OPS_LOGS","export_logs","ops_logs_list","GET","/api/ops/logs","ops","TRUE","تصدير السجلات"

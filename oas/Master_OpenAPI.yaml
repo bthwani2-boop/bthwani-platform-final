@@ -1,4 +1,4 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
   title: BThwani Platform APIs
   version: 2.0.0
@@ -128,8 +128,6 @@ paths:
         Surface: app-user:amn/quote, web-app:amn/quote
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -171,8 +169,6 @@ paths:
         Surface: app-user:amn/trip-create, web-app:amn/trip-create
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -215,8 +211,6 @@ paths:
         Surface: app-user:amn/trips, web-app:amn/trips
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -249,8 +243,6 @@ paths:
         Surface: app-user:amn/trip-details, web-app:amn/trip-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -290,8 +282,6 @@ paths:
         Surface: app-user:amn/trip-details, web-app:amn/trip-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -345,8 +335,6 @@ paths:
         Surface: app-user:amn/trip-rating, web-app:amn/trip-rating
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -397,8 +385,6 @@ paths:
         Surface: app-user:amn/trip-sos, web-app:amn/trip-sos
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -447,8 +433,6 @@ paths:
         Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -499,8 +483,6 @@ paths:
         Surface: app-user:amn/trip-offers, web-app:amn/trip-offers
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -546,8 +528,6 @@ paths:
         Surface: app-user:amn/places, web-app:amn/places
 
         Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -594,8 +574,6 @@ paths:
         Surface: app-captain:amn/trip-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -635,8 +613,6 @@ paths:
         Surface: app-captain:amn/trip-accept
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -689,8 +665,6 @@ paths:
         Surface: app-captain:amn/trip-status
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -741,8 +715,6 @@ paths:
         Surface: app-captain:amn/payment-confirm
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -793,8 +765,6 @@ paths:
         Surface: app-captain:amn/trip-sos
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -843,8 +813,6 @@ paths:
         Surface: app-captain:amn/trip-offers
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -898,8 +866,6 @@ paths:
         Surface: app-captain:amn/offers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -937,8 +903,6 @@ paths:
         Surface: app-captain:amn/offers
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -985,8 +949,6 @@ paths:
         Surface: app-captain:amn/trips
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1042,8 +1004,6 @@ paths:
         Surface: app-captain:amn/trip-status
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1094,8 +1054,6 @@ paths:
         Surface: app-captain:amn/trip-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1135,8 +1093,6 @@ paths:
         Surface: app-captain:amn/trip-accept
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1187,8 +1143,6 @@ paths:
         Surface: app-captain:amn/payment-confirm
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1239,8 +1193,6 @@ paths:
         Surface: app-captain:amn/trip-sos
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1289,8 +1241,6 @@ paths:
         Surface: app-captain:amn/trip-offers
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1348,8 +1298,6 @@ paths:
         Surface: app-user:amn/negotiation, web-app:amn/negotiation
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -1393,9 +1341,6 @@ paths:
         Surface: app-user:amn/negotiation, app-captain:amn/negotiation
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Passenger
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1435,8 +1380,6 @@ paths:
         Surface: app-user:amn/negotiation, web-app:amn/negotiation
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Passenger
       security:
         - bearerAuth: []
       parameters:
@@ -1484,8 +1427,6 @@ paths:
         Surface: app-captain:amn/negotiation
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1536,8 +1477,6 @@ paths:
         Surface: app-captain:amn/negotiations
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Captain
       security:
         - bearerAuth: []
       parameters:
@@ -1585,8 +1524,6 @@ paths:
         Surface: app-user:arb/offers, web-app:arb/offers
 
         Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms\n"
-      tags:
-        - APP-USER
       parameters:
         - $ref: "#/components/parameters/Query"
         - $ref: "#/components/parameters/CategoryId"
@@ -1631,8 +1568,6 @@ paths:
         Surface: app-partner:arb/offer-create, web-partner:arb/offer-create
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       x-action-id: create_offer
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -1672,8 +1607,6 @@ paths:
         Surface: app-user:arb/offer-details, web-app:arb/offer-details
 
         Guard Tags: G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       parameters:
         - $ref: "#/components/parameters/OfferId"
       responses:
@@ -1703,8 +1636,6 @@ paths:
         Surface: app-partner:arb/offer-edit, web-partner:arb/offer-edit
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       x-action-id: update_offer
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -1747,8 +1678,6 @@ paths:
         Surface: app-user:arb/bookings, web-app:arb/bookings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       x-rbac-role: customer
       parameters:
         - $ref: "#/components/parameters/Status"
@@ -1788,8 +1717,6 @@ paths:
         Surface: app-user:arb/booking-create, web-app:arb/booking-create
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       x-action-id: create_booking
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -1829,9 +1756,6 @@ paths:
         Surface: app-user:arb/booking-details, app-partner:arb/booking-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       parameters:
         - $ref: "#/components/parameters/BookingId"
       responses:
@@ -1862,9 +1786,6 @@ paths:
         Surface: app-user:arb/booking-details, app-partner:arb/booking-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: update_booking_status
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -1906,9 +1827,6 @@ paths:
         Surface: app-user:arb/booking-details, app-partner:arb/booking-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: update_booking_status
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -1950,9 +1868,6 @@ paths:
         Surface: app-user:arb/booking-details, app-partner:arb/booking-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: confirm_booking
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -1997,9 +1912,6 @@ paths:
         Surface: app-user:arb/booking-details, app-partner:arb/booking-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: reject_booking
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2052,9 +1964,6 @@ paths:
         Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       parameters:
         - $ref: "#/components/parameters/BookingId"
         - $ref: "#/components/parameters/Cursor"
@@ -2093,9 +2002,6 @@ paths:
         Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: create_chat_message
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2135,9 +2041,6 @@ paths:
         Surface: app-user:arb/booking-chat, app-partner:arb/booking-chat
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: escalate_chat
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2179,9 +2082,6 @@ paths:
         Surface: dash-support:arb/chat-audit, dash-admin:arb/chat-audit
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
-        - DASH-ADMIN
       x-rbac-role: support,admin
       parameters:
         - $ref: "#/components/parameters/BookingId"
@@ -2216,9 +2116,6 @@ paths:
         Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       parameters:
         - $ref: "#/components/parameters/BookingId"
         - $ref: "#/components/parameters/Status"
@@ -2258,9 +2155,6 @@ paths:
         Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: create_amendment
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2300,9 +2194,6 @@ paths:
         Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: accept_amendment
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2339,9 +2230,6 @@ paths:
         Surface: app-user:arb/booking-amendments, app-partner:arb/booking-amendments
 
         Guard Tags: G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
-        - APP-PARTNER
       x-action-id: reject_amendment
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2378,8 +2266,6 @@ paths:
         Surface: app-partner:arb/bookings, web-partner:arb/bookings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       x-rbac-role: partner
       parameters:
         - $ref: "#/components/parameters/Status"
@@ -2420,8 +2306,6 @@ paths:
         Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       x-rbac-role: partner
       parameters:
         - $ref: "#/components/parameters/BookingId"
@@ -2454,8 +2338,6 @@ paths:
         Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       x-action-id: confirm_booking
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2501,8 +2383,6 @@ paths:
         Surface: app-partner:arb/booking-details, web-partner:arb/booking-details
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       x-action-id: reject_booking
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -2556,8 +2436,6 @@ paths:
         Surface: dash-admin:arb/config
 
         Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC\n"
-      tags:
-        - DASH-ADMIN
       x-rbac-role: admin
       parameters:
         - $ref: "#/components/parameters/ConfigScope"
@@ -2588,8 +2466,6 @@ paths:
         Surface: dash-admin:arb/config
 
         Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: update_config
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,StepUp,Problem)
@@ -2629,8 +2505,6 @@ paths:
         Surface: dash-admin:arb/kpis
 
         Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms\n"
-      tags:
-        - DASH-ADMIN
       x-rbac-role: admin
       responses:
         "200":
@@ -2659,8 +2533,6 @@ paths:
         Surface: dash-support:arb/disputes
 
         Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-rbac-role: support
       parameters:
         - $ref: "#/components/parameters/Cursor"
@@ -2700,8 +2572,6 @@ paths:
         Surface: dash-support:arb/booking-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-rbac-role: support
       parameters:
         - $ref: "#/components/parameters/BookingId"
@@ -2741,8 +2611,6 @@ paths:
         Surface: dash-support:arb/resolutions
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: apply_resolution
       x-entity-code: SRV-ARB-01
       x-guards: PASS(Idem,Auth,StepUp,Problem)
@@ -2784,8 +2652,6 @@ paths:
         Surface: app-user:arb/dispute-chat
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -2833,8 +2699,6 @@ paths:
         Surface: app-user:arb/dispute-chat
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -2883,8 +2747,6 @@ paths:
         Surface: app-user:arb/dispute-escalate
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -2935,8 +2797,6 @@ paths:
         Surface: app-user:arb/vouchers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -2976,8 +2836,6 @@ paths:
         Surface: app-user:arb/personal-offers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -3017,8 +2875,6 @@ paths:
         Surface: app-user:arb/personal-offers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -3069,8 +2925,6 @@ paths:
         Surface: app-partner:arb/personal-offers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -3110,8 +2964,6 @@ paths:
         Surface: app-partner:arb/finance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       responses:
@@ -3141,8 +2993,6 @@ paths:
         Surface: app-partner:arb/finance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -3194,8 +3044,6 @@ paths:
         Surface: app-partner:arb/booking-chat
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -3243,8 +3091,6 @@ paths:
         Surface: app-partner:arb/booking-chat
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -3282,8 +3128,6 @@ paths:
       operationId: assets_create_asset
       summary: Create asset
       description: Create a new fixed asset
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -3313,8 +3157,6 @@ paths:
       operationId: assets_list_assets
       summary: List assets
       description: List all fixed assets
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -3353,8 +3195,6 @@ paths:
       operationId: assets_get_asset
       summary: Get asset by ID
       description: Get asset details by ID
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -3391,8 +3231,6 @@ paths:
       operationId: assets_calculate_depreciation
       summary: Calculate depreciation
       description: Calculate depreciation for assets
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -3440,8 +3278,6 @@ paths:
         Surface: app-dashbi:widget-chart
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-DASHBI
       security:
         - bearerAuth: []
       parameters:
@@ -3506,8 +3342,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Search audit logs by entity/action/date
       x-action-id: search_audit
       x-entity-code: DASH-ADMIN
@@ -3553,8 +3387,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.decisions
       summary: List governance decisions and statuses.
       x-action-id: list_decisions
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -3590,8 +3422,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: List platform orders with filters
       x-action-id: list_orders
       x-entity-code: DASH-ADMIN
@@ -3628,8 +3458,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Get order details with audit trail
       x-action-id: get_order
       x-entity-code: DASH-ADMIN
@@ -3659,8 +3487,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.feature_flags
       summary: List feature flags with environment and scope.
       x-action-id: list_feature_flags
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -3696,8 +3522,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.feature_flags
       summary: Toggle a feature flag on/off for a scope.
       x-action-id: toggle_feature_flag
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -3733,8 +3557,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Create vendor settlement batch (dual-sign required)
       x-action-id: create_batch
       x-entity-code: DASH-ADMIN
@@ -3766,8 +3588,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Approve settlement batch (dual-sign)
       x-action-id: approve_batch
       x-entity-code: DASH-ADMIN
@@ -3804,8 +3624,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Admin overview metrics
       x-action-id: load_metrics
       x-entity-code: DASH-ADMIN
@@ -3829,8 +3647,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: List partners with filters
       x-action-id: list_partners
       x-entity-code: DASH-ADMIN
@@ -3875,8 +3691,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Create partner account
       x-action-id: create_partner
       x-entity-code: DASH-ADMIN
@@ -3908,8 +3722,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.partners
       summary: Load partner details including policies/zones.
       x-action-id: load_partner
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -3937,8 +3749,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Update partner profile and policies
       x-action-id: update_partner
       x-entity-code: DASH-ADMIN
@@ -3975,8 +3785,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.partners
       summary: Approve partner after KYC review.
       x-action-id: approve_partner
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -4012,8 +3820,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.partners
       summary: Reject partner application with reason.
       x-action-id: reject_partner
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -4049,8 +3855,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.runtime_vars
       summary: List runtime variables with scope precedence.
       x-action-id: list_runtime_vars
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -4085,8 +3889,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Update runtime VAR_* with audit and previews
       x-action-id: update_vars
       x-entity-code: DASH-ADMIN
@@ -4118,8 +3920,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.runtime_vars
       summary: Create or update a runtime variable.
       x-action-id: upsert_runtime_var
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -4150,8 +3950,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.runtime_vars
       summary: Delete a runtime variable.
       x-action-id: delete_runtime_var
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -4181,8 +3979,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-ADMIN
       summary: Rotate keys; enforce vault storage; record audit
       x-action-id: rotate_keys
       x-entity-code: DASH-ADMIN
@@ -4214,8 +4010,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.users
       summary: List users with roles and status.
       x-action-id: list_users
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -4251,8 +4045,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - admin.users
       summary: Assign or update user roles with step-up.
       x-action-id: assign_role
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
@@ -4325,8 +4117,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-BI
       x-action-id: create_alert
       x-guards: PASS(Idem,Allowlist,Problem,Security)
       x-rbac-role: analyst
@@ -4665,8 +4455,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-BI
       x-action-id: create_report
       x-guards: PASS(Idem,Allowlist,Problem,Security)
       x-rbac-role: analyst
@@ -4932,8 +4720,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-CRM
       summary: Generate a report; background job id returned.
       x-action-id: generate
       x-entity-code: DASH-CRM
@@ -5633,8 +5419,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-CAPTAIN
       summary: Send chat message with phone/links masking.
       x-action-id: send_message
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking)
@@ -6737,8 +6521,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Create order according to channel and payment.
       x-action-id: dls_orders_create
       x-entity-code: SRV-DSH-01
@@ -6811,8 +6593,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Confirm Dark-Store slot or update order minor fields.
       x-action-id: dls_orders_update
       x-entity-code: SRV-DSH-01
@@ -6931,8 +6711,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Send chat message with masking and field encryption..
       x-action-id: dls_chat_send
       x-entity-code: SRV-DSH-01
@@ -7118,8 +6896,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Add short encrypted note to order timeline..
       x-action-id: dls_order_notes_create
       x-entity-code: SRV-DSH-01
@@ -7424,8 +7200,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Update current partner store profile.
       x-action-id: update_store_profile
       x-entity-code: SRV-DSH-01
@@ -7576,8 +7350,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Create new menu item.
       x-action-id: create_menu_item
       x-entity-code: SRV-DSH-01
@@ -7619,8 +7391,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Update menu item.
       x-action-id: update_menu_item
       x-entity-code: SRV-DSH-01
@@ -7976,8 +7746,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Send chat message with masking and AES-GCM field encryption..
       x-action-id: send_message
       x-entity-code: SRV-DSH-01
@@ -8128,8 +7896,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Create encrypted short note visible to staff and user as policy allows.
       x-action-id: create_note
       x-entity-code: SRV-DSH-01
@@ -9225,8 +8991,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Update partner policy toggles subject to admin approval gates..
       x-action-id: update_partner_policies
       x-entity-code: SRV-DSH-01
@@ -9299,8 +9063,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Create or update a time slot definition..
       x-action-id: upsert_slot
       x-entity-code: SRV-DSH-01
@@ -9390,8 +9152,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-PARTNER
       summary: Update coverage zones subject to review/approval if flagged..
       x-action-id: update_partner_zones
       x-entity-code: SRV-DSH-01
@@ -10029,8 +9789,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-FIELD
       summary: Update store profile, hours, contacts..
       x-action-id: update_store
       x-entity-code: SRV-DSH-01
@@ -10263,8 +10021,6 @@ paths:
       operationId: fin_settlement_create
       summary: Create settlement batch
       description: Builds a new settlement batch awaiting finance approval
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -10622,8 +10378,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FLEET
       summary: List incidents with filters
       x-action-id: list_incidents
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -10955,8 +10709,6 @@ paths:
       operationId: hr_contract_create
       summary: Create contract
       description: Create a new employment contract
-      tags:
-        - DASH-HR
       security:
         - bearerAuth: []
       requestBody:
@@ -11075,8 +10827,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-HR
       summary: Create employee..
       x-action-id: create_employee
       x-entity-code: DASH-HR
@@ -11138,8 +10888,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-HR
       summary: Update employee..
       x-action-id: update_employee
       x-entity-code: DASH-HR
@@ -11226,8 +10974,6 @@ paths:
       operationId: hr_holiday_create
       summary: Create holiday
       description: Create a new holiday
-      tags:
-        - DASH-HR
       security:
         - bearerAuth: []
       requestBody:
@@ -11367,8 +11113,6 @@ paths:
         Surface: app-user:hr-leaves
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -11932,8 +11676,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-MKT
       x-action-id: create_campaign
       x-entity-code: DASH-MKT
       x-guards: PASS(Idem,Allowlist,Problem,Security)
@@ -11995,8 +11737,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-MKT
       x-action-id: update_campaign
       x-entity-code: DASH-MKT
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
@@ -12819,8 +12559,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-PARTNER
       summary: Update store profile and settings
       x-action-id: update_store
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
@@ -13018,8 +12756,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-PARTNER
       summary: Create coupon
       x-action-id: create_coupon
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
@@ -13207,8 +12943,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-PARTNER
       summary: Create menu
       x-action-id: create_menu
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
@@ -13619,8 +13353,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-PARTNER
       summary: Create promotion
       x-action-id: create_promotion
       x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
@@ -13693,8 +13425,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SSOT
       summary: Create a new decision record, immutable with audit trail..
       x-action-id: create_decision
       x-entity-code: SRV-SSOT-01
@@ -13834,8 +13564,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SSOT
       summary: Update SSOT index fields (locked services/apps, guards)..
       x-action-id: update_index
       x-entity-code: SRV-SSOT-01
@@ -13971,8 +13699,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Export masked dataset only
       x-action-id: export_masked
       x-entity-code: DASH-SUPPORT
@@ -13999,8 +13725,6 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       security: []
-      tags:
-        - DASH-SUPPORT
       summary: Inbound provider webhook events
       x-action-id: inbound_events
       x-entity-code: DASH-SUPPORT
@@ -14030,8 +13754,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: List tickets with filters and pagination
       x-action-id: search_tickets
       x-entity-code: DASH-SUPPORT
@@ -14068,8 +13790,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Get ticket details and timeline
       x-action-id: load_ticket
       x-entity-code: DASH-SUPPORT
@@ -14099,8 +13819,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Assign or reassign ticket owner
       x-action-id: assign_owner
       x-entity-code: DASH-SUPPORT
@@ -14137,8 +13855,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Upload attachment with antivirus scan
       x-action-id: upload_attachment
       x-entity-code: DASH-SUPPORT
@@ -14175,8 +13891,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Redact PII from chat transcript
       x-action-id: redact_chat
       x-entity-code: DASH-SUPPORT
@@ -14213,8 +13927,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: List ticket notes with cursor
       x-action-id: list_notes
       x-entity-code: DASH-SUPPORT
@@ -14255,8 +13967,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Add encrypted internal note
       x-action-id: add_note
       x-entity-code: DASH-SUPPORT
@@ -14293,8 +14003,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-SUPPORT
       summary: Update ticket status with Step-Up
       x-action-id: update_status
       x-entity-code: DASH-SUPPORT
@@ -14332,8 +14040,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_policies_update
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14365,8 +14071,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_list
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem,Pagination)
@@ -14402,8 +14106,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_create
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14435,8 +14137,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_history
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem,Pagination)
@@ -14473,8 +14173,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_get
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14504,8 +14202,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_approve
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14542,8 +14238,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_execute
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14580,8 +14274,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_reject
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14614,8 +14306,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_runs_report_download
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14645,8 +14335,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-QA
       x-action-id: qa_ci_webhook_receive
       x-entity-code: DASH-QA
       x-guards: PASS(Allowlist,Problem,Security,Idem)
@@ -14677,8 +14365,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Update COD settlement controls..
       x-action-id: update_cod_controls
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up)
@@ -14709,8 +14395,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Create finance export job..
       x-action-id: create_export
       x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export)
@@ -14741,8 +14425,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Fetch finance export details..
       x-action-id: get_export
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -14771,8 +14453,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: List general ledger entries..
       x-action-id: list_ledger
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -14808,8 +14488,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Post manual journal entry..
       x-action-id: post_journal_entry
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,Audit-Immutable)
@@ -14840,8 +14518,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: List payout runs..
       x-action-id: list_payouts
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -14876,8 +14552,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Create payout run..
       x-action-id: create_payout
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,DualSign,Audit-Immutable)
@@ -14908,8 +14582,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Fetch payout run details..
       x-action-id: load_payout
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -14938,8 +14610,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Trigger reconciliation run..
       x-action-id: run_reconcile
       x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
@@ -14970,8 +14640,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Retrieve finance KPI report..
       x-action-id: load_fin_kpis
       x-guards: PASS(Allowlist,Problem)
@@ -14994,8 +14662,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: List settlement batches..
       x-action-id: list_settlements
       x-guards: PASS(Allowlist,Problem,Pagination)
@@ -15030,8 +14696,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Create settlement batch..
       x-action-id: create_settlement_batch
       x-guards: PASS(Idem,Allowlist,Problem,Step-Up,Audit-Immutable)
@@ -15062,8 +14726,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Fetch settlement batch details..
       x-action-id: load_settlement
       x-guards: PASS(Allowlist,Problem,PathParam)
@@ -15092,8 +14754,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - DASH-FIN
       summary: Approve settlement batch..
       x-action-id: approve_settlement
       x-guards: PASS(Idem,PathParam,Step-Up,DualSign,Audit-Immutable)
@@ -15129,8 +14789,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Confirm payment after provider callback..
       x-action-id: pay_confirm
       x-entity-code: SRV-DSH-01
@@ -15161,8 +14819,6 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
       security: []
-      tags:
-        - SYSTEM
       summary: Adjust capture amount for substitutions/returns (server-side)
       x-action-id: dsh_capture_adjust
       x-entity-code: SRV-DSH-01
@@ -15194,8 +14850,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Create payment intent for goods amount..
       x-action-id: wallet_intents_create
       x-entity-code: SRV-DSH-01
@@ -15227,8 +14881,6 @@ paths:
                 $ref: "#/components/schemas/Problem"
       security:
         - bearerAuth: []
-      tags:
-        - APP-USER
       summary: Poll payment intent status..
       x-action-id: wallet_intents_get
       x-entity-code: SRV-DSH-01
@@ -15305,8 +14957,6 @@ paths:
           $ref: "#/components/responses/Conflict"
     get:
       operationId: dsh_thwani_request_list
-      tags:
-        - APP-USER
       summary: List user Thwani requests
       description: List all instant help requests for the current user
       security:
@@ -15471,8 +15121,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     post:
       operationId: dsh_thwani_request_message_create
-      tags:
-        - APP-USER
       summary: Send chat message
       description: Send a chat message in an instant help request
       security:
@@ -15591,8 +15239,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     post:
       operationId: dsh_thwani_captain_request_accept
-      tags:
-        - APP-CAPTAIN
       summary: Accept instant request
       description: Accept an instant help request
       security:
@@ -15816,8 +15462,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     post:
       operationId: dsh_thwani_captain_request_message_create
-      tags:
-        - APP-CAPTAIN
       summary: Send chat message
       description: Send a chat message in an instant help request (captain side)
       security:
@@ -15947,8 +15591,6 @@ paths:
           $ref: "#/components/responses/Conflict"
     get:
       operationId: dsh_shein_request_list
-      tags:
-        - APP-USER
       summary: List user Shein requests
       description: List all Shein product requests for the current user
       security:
@@ -16066,8 +15708,6 @@ paths:
   /dls/partner/profile:
     get:
       operationId: dsh_partner_profile_get
-      tags:
-        - APP-PARTNER
       summary: Get current partner profile
       description: Get the profile of the current partner
       security:
@@ -16086,8 +15726,6 @@ paths:
   /dls/partner/orders:
     get:
       operationId: dsh_partner_orders_list
-      tags:
-        - APP-PARTNER
       summary: List partner orders
       description: List all orders for the current partner
       security:
@@ -16122,8 +15760,6 @@ paths:
   /dls/partner/orders/{order_id}:
     get:
       operationId: dsh_partner_order_get
-      tags:
-        - APP-PARTNER
       summary: Get order details
       description: Get details of a specific order
       security:
@@ -16150,8 +15786,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     post:
       operationId: dsh_partner_order_accept
-      tags:
-        - APP-PARTNER
       summary: Accept order for fulfillment
       description: Accept an order for fulfillment
       security:
@@ -16189,8 +15823,6 @@ paths:
   /dls/partner/orders/{order_id}/reject:
     post:
       operationId: dsh_partner_order_reject
-      tags:
-        - APP-PARTNER
       summary: Reject order with reason
       description: Reject an order with a reason
       security:
@@ -16238,8 +15870,6 @@ paths:
   /dls/partner/orders/{order_id}/prepare:
     post:
       operationId: dsh_partner_order_prepare
-      tags:
-        - APP-PARTNER
       summary: Mark order as preparing
       description: Mark an order as being prepared
       security:
@@ -16275,8 +15905,6 @@ paths:
   /dls/partner/orders/{order_id}/ready:
     post:
       operationId: dsh_partner_order_ready
-      tags:
-        - APP-PARTNER
       summary: Mark order as ready for pickup
       description: Mark an order as ready for pickup
       security:
@@ -16312,8 +15940,6 @@ paths:
   /dls/partner/orders/{order_id}/handoff:
     post:
       operationId: dsh_partner_order_handoff
-      tags:
-        - APP-PARTNER
       summary: Handoff order to platform captain
       description: Handoff an order to a platform captain for delivery
       security:
@@ -16349,8 +15975,6 @@ paths:
   /dls/partner/orders/{order_id}/notes:
     get:
       operationId: dsh_partner_order_notes_list
-      tags:
-        - APP-PARTNER
       summary: List order notes
       description: List all notes for an order
       security:
@@ -16396,8 +16020,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     post:
       operationId: dsh_partner_order_note_create
-      tags:
-        - APP-PARTNER
       summary: Create order note
       description: Create a new note for an order
       security:
@@ -16445,8 +16067,6 @@ paths:
   /dls/partner/orders/{order_id}/chat/messages:
     get:
       operationId: dsh_partner_order_chat_messages_list
-      tags:
-        - APP-PARTNER
       summary: List chat messages
       description: List all chat messages for an order
       security:
@@ -16492,8 +16112,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     post:
       operationId: dsh_partner_order_chat_message_create
-      tags:
-        - APP-PARTNER
       summary: Send chat message
       description: Send a chat message in an order
       security:
@@ -16541,8 +16159,6 @@ paths:
   /dls/partner/orders/{order_id}/chat/read-ack:
     post:
       operationId: dsh_partner_order_chat_read_ack
-      tags:
-        - APP-PARTNER
       summary: Mark messages as read
       description: Mark chat messages as read
       security:
@@ -16693,8 +16309,6 @@ paths:
   /dls/customers/me:
     get:
       operationId: dsh_customer_profile_get
-      tags:
-        - APP-USER
       summary: Get current customer profile
       description: Get the profile of the current customer
       security:
@@ -16710,8 +16324,6 @@ paths:
           $ref: "#/components/responses/Unauthorized"
     patch:
       operationId: dsh_customer_profile_update
-      tags:
-        - APP-USER
       summary: Update customer profile
       description: Update the profile of the current customer
       security:
@@ -16745,8 +16357,6 @@ paths:
   /dls/customers/addresses:
     get:
       operationId: dsh_customer_addresses_list
-      tags:
-        - APP-USER
       summary: List customer addresses
       description: List all addresses for the current customer
       security:
@@ -16763,8 +16373,6 @@ paths:
   /dls/customers/preferences:
     get:
       operationId: dsh_customer_preferences_get
-      tags:
-        - APP-USER
       summary: Get customer preferences
       description: Get preferences for the current customer
       security:
@@ -16781,8 +16389,6 @@ paths:
   /dls/captains/me:
     get:
       operationId: dsh_captain_profile_get
-      tags:
-        - APP-CAPTAIN
       summary: Get current captain profile
       description: Get the profile of the current captain
       security:
@@ -16801,8 +16407,6 @@ paths:
   /dls/captains/orders:
     get:
       operationId: dsh_captain_orders_list
-      tags:
-        - APP-CAPTAIN
       summary: List assigned orders
       description: List all orders assigned to the current captain
       security:
@@ -16837,8 +16441,6 @@ paths:
   /dls/captains/orders/{order_id}:
     get:
       operationId: dsh_captain_order_get
-      tags:
-        - APP-CAPTAIN
       summary: Get order details
       description: Get details of a specific order assigned to the captain
       security:
@@ -16865,8 +16467,6 @@ paths:
           $ref: "#/components/responses/NotFound"
     patch:
       operationId: dsh_captain_order_accept
-      tags:
-        - APP-CAPTAIN
       summary: Accept order assignment
       description: Accept an order assignment
       security:
@@ -16898,8 +16498,6 @@ paths:
   /dls/captains/orders/{order_id}/pickup:
     patch:
       operationId: dsh_captain_order_pickup
-      tags:
-        - APP-CAPTAIN
       summary: Mark order as picked up
       description: Mark an order as picked up from the store
       security:
@@ -16929,8 +16527,6 @@ paths:
   /dls/captains/orders/{order_id}/deliver:
     patch:
       operationId: dsh_captain_order_deliver
-      tags:
-        - APP-CAPTAIN
       summary: Mark order as delivered
       description: Mark an order as delivered to the customer
       security:
@@ -16972,8 +16568,6 @@ paths:
   /dls/captains/orders/{order_id}/change-wallet:
     patch:
       operationId: dsh_captain_order_change_wallet
-      tags:
-        - APP-CAPTAIN
       summary: Apply COD change via wallet
       description: Used when the customer pays more cash than the invoice total and agrees to receive the difference as wallet balance instead of physical change. Only allowed for delivered COD orders.
       security:
@@ -17020,8 +16614,6 @@ paths:
   /dls/orders:
     post:
       operationId: dsh_orders_create
-      tags:
-        - APP-USER
       summary: Create order
       description: Create a new order
       security:
@@ -17054,8 +16646,6 @@ paths:
           $ref: "#/components/responses/Conflict"
     get:
       operationId: dsh_orders_list
-      tags:
-        - APP-USER
       summary: List orders
       description: List all orders for the current user
       security:
@@ -17088,8 +16678,6 @@ paths:
   /dls/orders/{order_id}:
     get:
       operationId: dsh_order_get
-      tags:
-        - APP-USER
       summary: Get order details
       description: Get details of a specific order
       security:
@@ -17115,8 +16703,6 @@ paths:
   /dls/partner/orders/{order_id}/accept:
     post:
       operationId: dsh_partner_order_accept_alt
-      tags:
-        - APP-PARTNER
       summary: Accept order for fulfillment (alternative path)
       description: Accept an order for fulfillment (alternative path without /api prefix)
       security:
@@ -17154,8 +16740,6 @@ paths:
   /dls/captains/orders/{order_id}/accept:
     patch:
       operationId: dsh_captain_order_accept_alt
-      tags:
-        - APP-CAPTAIN
       summary: Accept order assignment (alternative path)
       description: Accept an order assignment (alternative path without /api prefix, PATCH method)
       security:
@@ -17248,8 +16832,6 @@ paths:
         Surface: app-partner:dls/analytics-heatmap
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -17285,8 +16867,6 @@ paths:
       operationId: esf_health
       summary: Service health probe
       description: Liveness/readiness probe for infrastructure monitoring
-      tags:
-        - SYSTEM
       responses:
         "200":
           description: Service is healthy
@@ -17317,8 +16897,6 @@ paths:
         Surface: app-user:esf/request-create
 
         Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       x-action-id: create_request
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -17361,8 +16939,6 @@ paths:
         Surface: app-user:esf/requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n"
-      tags:
-        - APP-USER
       x-action-id: list_requests
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Pagination)
@@ -17413,8 +16989,6 @@ paths:
         Surface: app-user:esf/request-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n"
-      tags:
-        - APP-USER
       x-action-id: get_request
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -17463,8 +17037,6 @@ paths:
         Surface: app-user:esf/matches
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n"
-      tags:
-        - APP-USER
       x-action-id: list_matches
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Pagination)
@@ -17503,8 +17075,6 @@ paths:
         Surface: app-user:esf/me/availability
 
         Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY\n"
-      tags:
-        - APP-USER
       x-action-id: update_availability
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -17548,8 +17118,6 @@ paths:
         Surface: app-user:esf/me/profile
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n"
-      tags:
-        - APP-USER
       x-action-id: get_profile
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem)
@@ -17585,8 +17153,6 @@ paths:
         Surface: app-user:esf/requests/{request_id}/messages
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION\n"
-      tags:
-        - APP-USER
       x-action-id: list_messages
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Pagination)
@@ -17630,8 +17196,6 @@ paths:
         Surface: app-user:esf/requests/{request_id}/messages
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY\n"
-      tags:
-        - APP-USER
       x-action-id: create_message
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam)
@@ -17681,8 +17245,6 @@ paths:
         Surface: app-user:esf/matches/{match_id}/accept
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n"
-      tags:
-        - APP-USER
       x-action-id: accept_match
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -17725,8 +17287,6 @@ paths:
         Surface: app-user:esf/matches/{match_id}/decline
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT\n"
-      tags:
-        - APP-USER
       x-action-id: decline_match
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -17769,8 +17329,6 @@ paths:
         Surface: dash-admin:esf/requests
 
         Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: search_requests
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Pagination,Step-Up)
@@ -17861,8 +17419,6 @@ paths:
         Surface: dash-admin:esf/config
 
         Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: get_config
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Step-Up)
@@ -17905,8 +17461,6 @@ paths:
         Surface: dash-admin:esf/config
 
         Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: update_config
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Idem,Auth,Problem,Step-Up)
@@ -17950,8 +17504,6 @@ paths:
         Surface: dash-admin:esf/metrics
 
         Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: get_metrics
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Step-Up)
@@ -17987,8 +17539,6 @@ paths:
         Surface: dash-admin:esf/alerts
 
         Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: get_alerts
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Step-Up)
@@ -18024,8 +17574,6 @@ paths:
         Surface: dash-support:esf/requests/{request_id}
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: get_request_support
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -18068,8 +17616,6 @@ paths:
         Surface: dash-support:esf/requests/{request_id}/messages
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: list_messages_support
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Auth,Problem,Pagination,PathParam)
@@ -18114,8 +17660,6 @@ paths:
         Surface: dash-support:esf/actions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: apply_action
       x-entity-code: SRV-ESF-01
       x-guards: PASS(Idem,Auth,Problem,Step-Up)
@@ -18148,8 +17692,6 @@ paths:
       operationId: fin_create_ledger_account
       summary: Create ledger account
       description: Create a new ledger account in chart of accounts
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -18179,8 +17721,6 @@ paths:
       operationId: fin_list_ledger_accounts
       summary: List all ledger accounts
       description: List all ledger accounts
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18219,8 +17759,6 @@ paths:
       operationId: fin_get_chart_of_accounts_tree
       summary: Get chart of accounts tree
       description: Get hierarchical chart of accounts tree
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       responses:
@@ -18245,8 +17783,6 @@ paths:
       operationId: fin_get_ledger_account
       summary: Get ledger account by ID
       description: Get ledger account details by ID
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18283,8 +17819,6 @@ paths:
       operationId: fin_create_journal_entry
       summary: Create journal entry
       description: Create a new journal entry
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -18315,8 +17849,6 @@ paths:
       operationId: fin_get_journal_entry
       summary: Get journal entry by ID
       description: Get journal entry details by ID
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18352,8 +17884,6 @@ paths:
       operationId: fin_post_journal_entry
       summary: Post journal entry
       description: Post a journal entry to ledger
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18384,8 +17914,6 @@ paths:
       operationId: fin_reverse_journal_entry
       summary: Reverse journal entry
       description: Reverse a posted journal entry
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18416,8 +17944,6 @@ paths:
       operationId: fin_create_party
       summary: Create party
       description: Create a new financial party
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -18447,8 +17973,6 @@ paths:
       operationId: fin_list_parties
       summary: List parties
       description: List all financial parties
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18487,8 +18011,6 @@ paths:
       operationId: fin_get_party
       summary: Get party by ID
       description: Get party details by ID
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -18525,8 +18047,6 @@ paths:
       operationId: fin_export_payroll
       summary: Export payroll data
       description: Export payroll data for processing
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -18560,8 +18080,6 @@ paths:
       operationId: fin_export_settlement
       summary: Export settlement data
       description: Export settlement data for processing
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       requestBody:
@@ -18860,8 +18378,6 @@ paths:
       operationId: fin_payout_create
       summary: Create payout run
       description: Initiates a new payout batch for suppliers with dual approval controls
-      tags:
-        - DASH-FIN
       security:
         - bearerAuth: []
       parameters:
@@ -19080,8 +18596,6 @@ paths:
         Surface: app-user:finance-reports
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19142,8 +18656,6 @@ paths:
         Surface: app-user:finance-reports
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19183,8 +18695,6 @@ paths:
         Surface: app-user:finance-reports
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19224,8 +18734,6 @@ paths:
         Surface: app-user:finance-settlements
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19276,8 +18784,6 @@ paths:
         Surface: app-user:finance-settlements
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19328,8 +18834,6 @@ paths:
         Surface: app-user:finance-settlements
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19380,8 +18884,6 @@ paths:
         Surface: app-user:finance-budget
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -19410,8 +18912,6 @@ paths:
         Surface: app-user:finance-budget
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19451,8 +18951,6 @@ paths:
         Surface: app-user:finance-payments
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19514,8 +19012,6 @@ paths:
         Surface: app-user:finance-payments
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19557,8 +19053,6 @@ paths:
         Surface: app-user:finance-payments
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19598,8 +19092,6 @@ paths:
         Surface: app-user:finance-payments
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19650,8 +19142,6 @@ paths:
         Surface: app-user:finance-refunds
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19701,8 +19191,6 @@ paths:
         Surface: app-user:finance-refunds
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19744,8 +19232,6 @@ paths:
         Surface: app-user:finance-refunds
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19785,8 +19271,6 @@ paths:
         Surface: app-user:finance-refunds
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19837,8 +19321,6 @@ paths:
         Surface: app-user:finance-statements
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19892,8 +19374,6 @@ paths:
         Surface: app-user:finance-statements
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19933,8 +19413,6 @@ paths:
         Surface: app-user:finance-payment-methods
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -19975,8 +19453,6 @@ paths:
         Surface: app-user:finance-payment-methods
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20006,8 +19482,66 @@ paths:
     get:
       operationId: fin_subscription_status
       summary: Get subscription status
-      description: "Get status of a specific subscription.
+      description: Get status of a specific subscription.
 
+
+  /api/amn/rides:
+    get:
+      operationId: amn_rides_list
+      tags: [AMN]
+      summary: List rides
+      description: Returns a paginated list of AMN rides for monitoring in Ops dashboard.
+      responses:
+        '200':
+          description: Successful response
+  /api/health:
+    get:
+      operationId: platform_health_check
+      tags: [Platform]
+      summary: Platform health check
+      description: Returns aggregated health status for platform services.
+      responses:
+        '200':
+          description: Successful response
+
+  /api/ops/backup:
+    get:
+      operationId: ops_backup_list
+      tags: [Ops]
+      summary: List backup jobs
+      description: List existing backup jobs/status for operations.
+      responses:
+        '200':
+          description: Successful response
+
+    post:
+      operationId: ops_backup_run
+      tags: [Ops]
+      summary: Run backup job
+      description: Trigger a new backup job from Ops dashboard.
+      responses:
+        '202':
+          description: Backup job accepted
+
+  /api/ops/heatmap:
+    get:
+      operationId: ops_heatmap_view
+      tags: [Ops]
+      summary: Zones heatmap
+      description: Returns operational heatmap data (zones, load, demand).
+      responses:
+        '200':
+          description: Successful response
+
+  /api/ops/logs:
+    get:
+      operationId: ops_logs_list
+      tags: [Ops]
+      summary: List operational logs
+      description: Returns filtered operational logs for monitoring.
+      responses:
+        '200':
+          description: Successful response
 
         Service Scope: FIN+WLT
 
@@ -20018,8 +19552,6 @@ paths:
         Surface: app-user:finance-subscriptions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20059,8 +19591,6 @@ paths:
         Surface: app-user:finance-payouts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20122,8 +19652,6 @@ paths:
         Surface: app-user:finance-payouts
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20165,8 +19693,6 @@ paths:
         Surface: app-user:finance-payouts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20226,8 +19752,6 @@ paths:
       operationId: hr_list_employees
       summary: List employees
       description: List all employees
-      tags:
-        - DASH-HR
       security:
         - bearerAuth: []
       parameters:
@@ -20559,8 +20083,6 @@ paths:
         Surface: app-user:hr-leaves
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20609,8 +20131,6 @@ paths:
         Surface: app-user:hr-leaves
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20652,8 +20172,6 @@ paths:
         Surface: app-user:hr-leaves
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20693,8 +20211,6 @@ paths:
         Surface: app-user:hr-attendance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20751,8 +20267,6 @@ paths:
         Surface: app-user:hr-performance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -20782,8 +20296,6 @@ paths:
         Surface: app-user:hr-performance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -20818,8 +20330,6 @@ paths:
         Surface: app-user:hr-performance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20859,8 +20369,6 @@ paths:
         Surface: app-user:hr-health
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -20889,8 +20397,6 @@ paths:
         Surface: app-user:hr-health
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20930,8 +20436,6 @@ paths:
         Surface: app-user:hr-jobs
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -20981,8 +20485,6 @@ paths:
         Surface: app-user:hr-jobs
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21033,8 +20535,6 @@ paths:
         Surface: app-user:hr-jobs
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21074,8 +20574,6 @@ paths:
         Surface: app-user:hr-payroll
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21123,8 +20621,6 @@ paths:
         Surface: app-user:hr-leaves
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21166,8 +20662,6 @@ paths:
         Surface: app-user:hr-leaves
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21218,8 +20712,6 @@ paths:
         Surface: app-user:hr-attendance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21261,8 +20753,6 @@ paths:
         Surface: app-user:hr-attendance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -21291,8 +20781,6 @@ paths:
   /knz/home-feed:
     get:
       operationId: knz_get_home_feed
-      tags:
-        - KNZ Public Browse
       summary: Get home feed (categories and featured listings)
       description: "Returns categories and featured/recent listings for marketplace home page.
 
@@ -21335,8 +20823,6 @@ paths:
   /knz/search:
     get:
       operationId: knz_search_listings
-      tags:
-        - KNZ Public Browse
       summary: Search listings
       description: "Search and filter marketplace listings.
 
@@ -21408,8 +20894,6 @@ paths:
   /knz/categories:
     get:
       operationId: knz_get_categories
-      tags:
-        - KNZ Public Browse
       summary: List categories
       description: "Get list of active categories.
 
@@ -21444,8 +20928,6 @@ paths:
   /knz/listings/{listing_id}:
     post:
       operationId: knz_toggle_favorite
-      tags:
-        - KNZ Public Listings
       summary: Toggle favorite (alternative path)
       description: "Add or remove a listing from user favorites (alternative path).
 
@@ -21477,8 +20959,6 @@ paths:
                 $ref: "#/components/schemas/FavoriteToggleResponse"
     get:
       operationId: knz_get_listing
-      tags:
-        - KNZ Public Listings
       summary: Get listing by ID
       description: "Retrieve a single listing by ID.
 
@@ -21513,8 +20993,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     patch:
       operationId: knz_listing_update
-      tags:
-        - KNZ Public Listings
       summary: Update listing
       description: "Update a marketplace listing.
 
@@ -21563,8 +21041,6 @@ paths:
           $ref: "#/components/responses/InternalServerError"
     delete:
       operationId: knz_listing_delete
-      tags:
-        - KNZ Public Listings
       summary: Delete listing
       description: "Delete a marketplace listing.
 
@@ -21601,8 +21077,6 @@ paths:
   /knz/listings/{listing_id}/favorite:
     post:
       operationId: knz_toggle_favorite
-      tags:
-        - KNZ Public Listings
       summary: Toggle favorite for a listing
       description: "Add or remove a listing from user favorites.
 
@@ -21641,8 +21115,6 @@ paths:
   /knz/listings/favorites:
     get:
       operationId: knz_get_favorites
-      tags:
-        - KNZ Public Listings
       summary: List user favorites
       description: "Get list of user's favorite listings.
 
@@ -21684,8 +21156,6 @@ paths:
   /knz/orders:
     post:
       operationId: knz_create_order
-      tags:
-        - KNZ Public Orders
       summary: Create a new KNZ order
       description: "Create a new order for a marketplace listing. Requires Idempotency-Key header.
 
@@ -21726,8 +21196,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     get:
       operationId: knz_list_orders
-      tags:
-        - KNZ Public Orders
       summary: List orders
       description: "Get list of user orders (as buyer or seller).
 
@@ -21781,8 +21249,6 @@ paths:
   /knz/orders/{id}:
     post:
       operationId: knz_fund_escrow
-      tags:
-        - KNZ Public Orders
       summary: Fund escrow (alternative path)
       description: "Fund escrow for marketplace order (alternative path).
 
@@ -21824,8 +21290,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     get:
       operationId: knz_get_order
-      tags:
-        - KNZ Public Orders
       summary: Get order by ID
       description: "Retrieve a single order by ID.
 
@@ -21864,8 +21328,6 @@ paths:
   /knz/orders/{id}/pay:
     post:
       operationId: knz_fund_escrow
-      tags:
-        - KNZ Public Orders
       summary: Fund escrow for an order
       description: "Create escrow hold for order payment. Requires Idempotency-Key header.
 
@@ -21907,8 +21369,6 @@ paths:
   /knz/orders/{id}/dispatch-dls:
     post:
       operationId: knz_dispatch_dls
-      tags:
-        - KNZ Public Orders
       summary: Dispatch order to DLS for delivery
       description: "Create DLS delivery job for order. Requires Idempotency-Key header.
 
@@ -21952,8 +21412,6 @@ paths:
   /knz/orders/{id}/cancel:
     post:
       operationId: knz_cancel_order
-      tags:
-        - KNZ Public Orders
       summary: Cancel an order
       description: "Cancel an order (buyer only).
 
@@ -21994,8 +21452,6 @@ paths:
   /knz/listings/{listing_id}/chat/messages:
     get:
       operationId: knz_list_chat_messages
-      tags:
-        - KNZ Public Chat
       summary: List chat messages for a listing
       description: "Get chat messages between buyer and seller for a listing.
 
@@ -22044,8 +21500,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     post:
       operationId: knz_send_chat_message
-      tags:
-        - KNZ Public Chat
       summary: Send a chat message
       description: "Send a message in listing chat thread.
 
@@ -22090,8 +21544,6 @@ paths:
   /knz/listings/{listing_id}/chat/messages/read:
     put:
       operationId: knz_mark_messages_read
-      tags:
-        - KNZ Public Chat
       summary: Mark messages as read
       description: "Mark chat messages as read.
 
@@ -22143,8 +21595,6 @@ paths:
   /knz/reports:
     post:
       operationId: knz_create_abuse_report
-      tags:
-        - KNZ Public Reporting
       summary: Report abuse for a listing
       description: "Create an abuse report for a listing.
 
@@ -22179,8 +21629,6 @@ paths:
   /knz/admin/categories:
     post:
       operationId: knz_admin_create_category
-      tags:
-        - KNZ Categories Admin
       summary: Create a new category
       description: "Create a new marketplace category. Requires Step-Up authentication.
 
@@ -22221,8 +21669,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     get:
       operationId: knz_admin_list_categories
-      tags:
-        - KNZ Categories Admin
       summary: List categories
       description: "Get list of categories with filtering.
 
@@ -22281,8 +21727,6 @@ paths:
   /knz/admin/categories/{category_id}:
     get:
       operationId: knz_admin_get_category
-      tags:
-        - KNZ Categories Admin
       summary: Get category by ID
       description: "Retrieve a single category by ID.
 
@@ -22322,8 +21766,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     put:
       operationId: knz_admin_update_category
-      tags:
-        - KNZ Categories Admin
       summary: Update a category
       description: "Update an existing category. Requires Step-Up authentication.
 
@@ -22371,8 +21813,6 @@ paths:
   /knz/admin/categories/{category_id}/enable:
     post:
       operationId: knz_admin_enable_category
-      tags:
-        - KNZ Categories Admin
       summary: Enable a category
       description: "Enable a category. Requires Step-Up authentication.
 
@@ -22414,8 +21854,6 @@ paths:
   /knz/admin/categories/{category_id}/disable:
     post:
       operationId: knz_admin_disable_category
-      tags:
-        - KNZ Categories Admin
       summary: Disable a category
       description: "Disable a category. Requires Step-Up authentication.
 
@@ -22457,8 +21895,6 @@ paths:
   /knz/admin/fees:
     post:
       operationId: knz_admin_create_fee_profile
-      tags:
-        - KNZ Fees Admin
       summary: Create a new fee profile
       description: "Create a new fee profile. Requires Step-Up authentication.
 
@@ -22499,8 +21935,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     get:
       operationId: knz_admin_list_fee_profiles
-      tags:
-        - KNZ Fees Admin
       summary: List fee profiles
       description: "Get list of fee profiles with filtering.
 
@@ -22554,8 +21988,6 @@ paths:
   /knz/admin/fees/{id}:
     get:
       operationId: knz_admin_get_fee_profile
-      tags:
-        - KNZ Fees Admin
       summary: Get fee profile by ID
       description: "Retrieve a single fee profile by ID.
 
@@ -22595,8 +22027,6 @@ paths:
           $ref: "#/components/schemas/Problem"
     put:
       operationId: knz_admin_update_fee_profile
-      tags:
-        - KNZ Fees Admin
       summary: Update a fee profile
       description: "Update an existing fee profile. Requires Step-Up authentication.
 
@@ -22644,8 +22074,6 @@ paths:
   /knz/admin/fees/scope/{scope}:
     get:
       operationId: knz_admin_find_fee_profiles_by_scope
-      tags:
-        - KNZ Fees Admin
       summary: Find fee profiles by scope
       description: "Find fee profiles matching a specific scope.
 
@@ -22703,8 +22131,6 @@ paths:
   /knz/admin/abuse/reports:
     get:
       operationId: knz_admin_list_abuse_reports
-      tags:
-        - KNZ Abuse Moderation
       summary: List abuse reports
       description: "Get list of abuse reports with filtering.
 
@@ -22757,8 +22183,6 @@ paths:
   /knz/admin/abuse/reports/{id}:
     get:
       operationId: knz_admin_get_abuse_report
-      tags:
-        - KNZ Abuse Moderation
       summary: Get abuse report by ID
       description: "Retrieve a single abuse report by ID.
 
@@ -22799,8 +22223,6 @@ paths:
   /knz/admin/abuse/reports/{id}/resolve:
     put:
       operationId: knz_admin_resolve_abuse_report
-      tags:
-        - KNZ Abuse Moderation
       summary: Resolve an abuse report
       description: "Resolve an abuse report with action (dismiss, resolve, escalate).
 
@@ -22848,8 +22270,6 @@ paths:
   /knz/admin/abuse/listings/{id}/moderate:
     post:
       operationId: knz_admin_moderate_listing
-      tags:
-        - KNZ Abuse Moderation
       summary: Moderate a listing
       description: "Apply moderation action to a listing (warn, hide, soft_block, hard_block, escalate).
 
@@ -22897,8 +22317,6 @@ paths:
   /knz/reporting/listings:
     get:
       operationId: knz_reporting_list_listings
-      tags:
-        - KNZ Reporting
       summary: List listings with filtering
       description: "Get list of listings for reporting/analytics.
 
@@ -22956,8 +22374,6 @@ paths:
   /knz/reporting/listings/{id}:
     get:
       operationId: knz_reporting_get_listing
-      tags:
-        - KNZ Reporting
       summary: Get listing by ID
       description: "Retrieve a single listing by ID for reporting.
 
@@ -22998,8 +22414,6 @@ paths:
   /knz/reporting/orders:
     get:
       operationId: knz_reporting_list_orders
-      tags:
-        - KNZ Reporting
       summary: List orders with filtering
       description: "Get list of orders for reporting/analytics.
 
@@ -23062,8 +22476,6 @@ paths:
   /knz/reporting/orders/{id}:
     get:
       operationId: knz_reporting_get_order
-      tags:
-        - KNZ Reporting
       summary: Get order by ID
       description: "Retrieve a single order by ID for reporting.
 
@@ -23104,8 +22516,6 @@ paths:
   /knz/reporting/abuse-reports:
     get:
       operationId: knz_reporting_list_abuse_reports
-      tags:
-        - KNZ Reporting
       summary: List abuse reports with filtering
       description: "Get list of abuse reports for reporting/analytics.
 
@@ -23158,8 +22568,6 @@ paths:
   /knz/reporting/abuse-reports/{id}:
     get:
       operationId: knz_reporting_get_abuse_report
-      tags:
-        - KNZ Reporting
       summary: Get abuse report by ID
       description: "Retrieve a single abuse report by ID for reporting.
 
@@ -23200,8 +22608,6 @@ paths:
   /knz/reporting/metrics:
     get:
       operationId: knz_reporting_get_metrics
-      tags:
-        - KNZ Reporting
       summary: Get KNZ metrics and KPIs
       description: "Get marketplace metrics and KPIs.
 
@@ -23244,8 +22650,6 @@ paths:
   /knz/export:
     post:
       operationId: knz_export_data
-      tags:
-        - KNZ Export
       summary: Export KNZ data (masked)
       description: "Export listings, orders, abuse reports, or metrics. All exports are masked (G-PRIVACY-EXPORT guard enforced).
 
@@ -23287,8 +22691,6 @@ paths:
   /knz/admin/ssot/decisions:
     get:
       operationId: knz_ssot_get_decisions
-      tags:
-        - KNZ SSOT Bridge
       summary: Get KNZ-related SSOT decisions
       description: "Get SSOT decisions related to KNZ service.
 
@@ -23337,8 +22739,6 @@ paths:
   /knz/admin/ssot/parity/{artifact_type}/{artifact_id}:
     get:
       operationId: knz_ssot_get_parity
-      tags:
-        - KNZ SSOT Bridge
       summary: Get parity/trace/gaps for KNZ artifacts
       description: "Get parity, traceability, and gap information for KNZ artifacts.
 
@@ -23381,8 +22781,6 @@ paths:
   /knz/admin/ssot/guards:
     get:
       operationId: knz_ssot_get_guard_statuses
-      tags:
-        - KNZ SSOT Bridge
       summary: Get guard statuses for KNZ
       description: "Get status of all guards for KNZ service.
 
@@ -23414,8 +22812,6 @@ paths:
   /knz/admin/ssot/decisions/{id}/approve:
     post:
       operationId: knz_ssot_approve_decision
-      tags:
-        - KNZ SSOT Bridge
       summary: Approve an SSOT decision
       description: "Approve an SSOT decision. Requires Step-Up authentication.
 
@@ -23469,8 +22865,6 @@ paths:
   /knz/listings:
     post:
       operationId: knz_listing_create
-      tags:
-        - KNZ Public Listings
       summary: Create listing
       description: "Create a new marketplace listing.
 
@@ -23510,8 +22904,6 @@ paths:
   /knz/listings/{listing_id}/reviews:
     get:
       operationId: knz_listing_reviews_list
-      tags:
-        - KNZ Public Listings
       summary: List listing reviews
       description: "Get reviews for a marketplace listing.
 
@@ -23553,8 +22945,6 @@ paths:
           $ref: "#/components/responses/InternalServerError"
     post:
       operationId: knz_listing_review_create
-      tags:
-        - KNZ Public Listings
       summary: Create listing review
       description: "Create a review for a marketplace listing.
 
@@ -23602,8 +22992,6 @@ paths:
   /knz/orders/{id}/payment:
     get:
       operationId: knz_order_payment_status
-      tags:
-        - KNZ Public Orders
       summary: Get order payment status
       description: "Get payment status for an order.
 
@@ -23642,8 +23030,6 @@ paths:
   /knz/orders/{id}/receipt:
     get:
       operationId: knz_order_receipt_get
-      tags:
-        - KNZ Public Orders
       summary: Get order receipt
       description: "Get receipt for an order.
 
@@ -23857,8 +23243,6 @@ paths:
           $ref: "#/components/responses/InternalServerError"
     patch:
       operationId: kwd_listing_update
-      tags:
-        - KWD Public
       summary: Update listing
       description: "Update an existing job listing. Owner or Admin only.
 
@@ -23913,8 +23297,6 @@ paths:
           $ref: "#/components/responses/InternalServerError"
     delete:
       operationId: kwd_listing_delete
-      tags:
-        - KWD Public
       summary: Delete/close listing
       description: "Delete or close a job listing. Owner or Admin only.
 
@@ -24267,8 +23649,6 @@ paths:
           $ref: "#/components/responses/InternalServerError"
     patch:
       operationId: kwd_admin_catalog_update
-      tags:
-        - KWD Admin
       summary: Update skills catalog
       description: "Update skills catalog (add/remove/update skills or synonyms).
 
@@ -24355,8 +23735,6 @@ paths:
           $ref: "#/components/responses/InternalServerError"
     patch:
       operationId: kwd_admin_ranking_update
-      tags:
-        - KWD Admin
       summary: Update ranking weights
       description: "Update ranking weights (preview then publish).
 
@@ -24612,8 +23990,6 @@ paths:
         Surface: app-user:kwd/applications-list
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -24662,8 +24038,6 @@ paths:
         Surface: app-user:kwd/create-application
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -24705,8 +24079,6 @@ paths:
         Surface: app-user:kwd/application-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -24746,8 +24118,6 @@ paths:
         Surface: app-user:kwd/favorites-list
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -24787,8 +24157,6 @@ paths:
         Surface: app-user:kwd/toggle-favorite
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -24849,8 +24217,6 @@ paths:
         Surface: system:health
 
         Guard Tags: G-TRACE=1.0\n"
-      tags:
-        - SYSTEM
       responses:
         "200":
           description: Service is healthy
@@ -24881,8 +24247,6 @@ paths:
         Surface: app-user:mrf/report-create, web-app:mrf/report-create
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: create_report
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem)
@@ -24925,8 +24289,6 @@ paths:
         Surface: app-user:mrf/reports, web-app:mrf/reports
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: list_reports
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,Pagination)
@@ -24985,8 +24347,6 @@ paths:
         Surface: app-user:mrf/report-details, web-app:mrf/report-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: get_report
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -25031,8 +24391,6 @@ paths:
         Surface: app-user:mrf/report-matches, web-app:mrf/report-matches
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: list_matches
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -25075,8 +24433,6 @@ paths:
         Surface: app-user:mrf/match-respond, web-app:mrf/match-respond
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: respond_match
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam)
@@ -25126,8 +24482,6 @@ paths:
         Surface: app-user:mrf/claim-create, web-app:mrf/claim-create
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: create_claim
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam)
@@ -25177,8 +24531,6 @@ paths:
         Surface: app-user:mrf/chat, web-app:mrf/chat
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: create_message
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam)
@@ -25227,8 +24579,6 @@ paths:
         Surface: app-user:mrf/chat, web-app:mrf/chat
 
         Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0\n"
-      tags:
-        - APP-USER
       x-action-id: list_messages
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam,Pagination)
@@ -25273,8 +24623,6 @@ paths:
         Surface: dash-admin:mrf/reports
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_list_reports
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,Pagination,Step-Up)
@@ -25333,8 +24681,6 @@ paths:
         Surface: dash-admin:mrf/report-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_get_report
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam,Step-Up)
@@ -25377,8 +24723,6 @@ paths:
         Surface: dash-admin:mrf/report-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_update_report_status
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam,Step-Up)
@@ -25440,8 +24784,6 @@ paths:
         Surface: dash-admin:mrf/claims
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_list_claims
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,Step-Up)
@@ -25495,8 +24837,6 @@ paths:
         Surface: dash-admin:mrf/claim-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_get_claim
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam,Step-Up)
@@ -25539,8 +24879,6 @@ paths:
         Surface: dash-admin:mrf/claim-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_approve_claim
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam,Step-Up)
@@ -25584,8 +24922,6 @@ paths:
         Surface: dash-admin:mrf/claim-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-ADMIN
       x-action-id: admin_reject_claim
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Idem,Auth,Problem,PathParam,Step-Up)
@@ -25641,8 +24977,6 @@ paths:
         Surface: dash-support:mrf/reports
 
         Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: support_list_reports
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,Pagination)
@@ -25701,8 +25035,6 @@ paths:
         Surface: dash-support:mrf/report-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: support_get_report
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -25745,8 +25077,6 @@ paths:
         Surface: dash-support:mrf/match-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: support_get_match
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -25789,8 +25119,6 @@ paths:
         Surface: dash-support:mrf/claim-details
 
         Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0\n"
-      tags:
-        - DASH-SUPPORT
       x-action-id: support_get_claim
       x-entity-code: SRV-MRF-01
       x-guards: PASS(Auth,Problem,PathParam)
@@ -25833,8 +25161,6 @@ paths:
         Surface: app-user:notif-preferences
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -25863,8 +25189,6 @@ paths:
         Surface: app-user:notif-preferences
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -25904,8 +25228,6 @@ paths:
         Surface: app-user:notif-settings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -25934,8 +25256,6 @@ paths:
         Surface: app-user:notif-settings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -25964,8 +25284,6 @@ paths:
       operationId: partner_auth_login
       summary: Partner login
       description: Authenticate partner and receive JWT token
-      tags:
-        - Authentication
       requestBody:
         required: true
         content:
@@ -25987,8 +25305,6 @@ paths:
       operationId: partner_auth_refresh
       summary: Refresh JWT token
       description: Refresh expired JWT token
-      tags:
-        - Authentication
       requestBody:
         required: true
         content:
@@ -26010,8 +25326,6 @@ paths:
       operationId: partner_profile_get
       summary: Get partner profile
       description: Get current partner profile and store information
-      tags:
-        - Authentication
       x-rbac-role: partner
       responses:
         "200":
@@ -26027,8 +25341,6 @@ paths:
       operationId: partner_orders_list
       summary: List partner orders
       description: List orders for authenticated partner with filters and cursor pagination
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.orders_list
@@ -26069,8 +25381,6 @@ paths:
       operationId: partner_orders_get
       summary: Get order details
       description: Get order details by ID
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.order_detail
@@ -26092,8 +25402,6 @@ paths:
       operationId: partner_orders_accept
       summary: Accept order
       description: Accept order for fulfillment (partner or pickup modes)
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: accept_order
       x-entity-code: SRV-DSH-01
@@ -26117,8 +25425,6 @@ paths:
       operationId: partner_orders_reject
       summary: Reject order
       description: Reject order with reason
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: reject_order
       x-entity-code: SRV-DSH-01
@@ -26148,8 +25454,6 @@ paths:
       operationId: partner_orders_ready
       summary: Mark order as ready
       description: Mark order as ready for pickup/delivery
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: mark_order_ready
       x-entity-code: SRV-DSH-01
@@ -26173,8 +25477,6 @@ paths:
       operationId: partner_orders_handoff
       summary: Handoff order to platform
       description: Handoff order to platform captain for delivery
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: handoff_order
       x-entity-code: SRV-DSH-01
@@ -26198,8 +25500,6 @@ paths:
       operationId: partner_chat_messages_list
       summary: List chat messages
       description: List chat messages for an order (phone numbers masked)
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.order_chat
@@ -26228,8 +25528,6 @@ paths:
       operationId: partner_chat_messages_create
       summary: Send chat message
       description: Send a chat message (phone numbers and links masked)
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: send_chat_message
       x-entity-code: SRV-DSH-01
@@ -26259,8 +25557,6 @@ paths:
       operationId: partner_bookings_list
       summary: List partner bookings
       description: List bookings for authenticated partner with filters and cursor pagination
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.bookings_list
@@ -26293,8 +25589,6 @@ paths:
       operationId: partner_bookings_get
       summary: Get booking details
       description: Get booking details by ID
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.booking_detail
@@ -26316,8 +25610,6 @@ paths:
       operationId: partner_bookings_confirm
       summary: Confirm booking
       description: Confirm booking (partner only)
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-action-id: confirm_booking
       x-entity-code: SRV-ARB-01
@@ -26341,8 +25633,6 @@ paths:
       operationId: partner_bookings_reject
       summary: Reject booking
       description: Reject booking with reason
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-action-id: reject_booking
       x-entity-code: SRV-ARB-01
@@ -26372,8 +25662,6 @@ paths:
       operationId: partner_booking_chat_messages_list
       summary: List booking chat messages
       description: List chat messages for a booking (phone numbers masked)
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.booking_chat
@@ -26402,8 +25690,6 @@ paths:
       operationId: partner_booking_chat_messages_create
       summary: Send booking chat message
       description: Send a chat message for a booking (phone numbers and links masked)
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-action-id: send_booking_chat_message
       x-entity-code: SRV-ARB-01
@@ -26451,8 +25737,6 @@ paths:
 
 
         Filters by service (DSH/ARB), transaction type, and settlement status.\n"
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.finance_transactions
@@ -26547,8 +25831,6 @@ paths:
 
 
         Partner cannot create or modify settlements; only view status.\n"
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.finance_settlements
@@ -26592,8 +25874,6 @@ paths:
       operationId: partner_wallet_settlement_get
       summary: Get settlement details
       description: Get settlement batch details with transaction breakdown
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.finance_settlements
@@ -26634,8 +25914,6 @@ paths:
 
 
         Reports are ready for accountant use and include CoA mapping for internal accounting systems.\n"
-      tags:
-        - Finance
       x-rbac-role: partner
       x-action-id: request_finance_export
       x-entity-code: SRV-WLT-01
@@ -26680,8 +25958,6 @@ paths:
 
 
         Based on WLT ledger with partner-friendly simplification.\n"
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.finance_overview
@@ -26699,8 +25975,6 @@ paths:
       operationId: partner_subscriptions_status
       summary: Get subscription status
       description: Get current Partner Pro subscription status and effects
-      tags:
-        - Subscriptions
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.subscription_status
@@ -26718,8 +25992,6 @@ paths:
       operationId: partner_subscriptions_plans
       summary: Get subscription plans
       description: Get available Partner Pro subscription plans
-      tags:
-        - Subscriptions
       x-rbac-role: partner
       x-surface: APP-PARTNER
       x-screen: screen.subscription_plans
@@ -26752,8 +26024,6 @@ paths:
 
 
         Subscription fees appear as ledger entries in finance views.\n"
-      tags:
-        - Subscriptions
       x-rbac-role: partner
       x-action-id: confirm_subscription_payment
       x-entity-code: SRV-WLT-01
@@ -26782,8 +26052,6 @@ paths:
       operationId: partner_store_toggle
       summary: Toggle store open/close
       description: Toggle store open/close status
-      tags:
-        - Store
       x-rbac-role: partner
       x-action-id: toggle_store_status
       x-entity-code: SRV-DSH-01
@@ -26812,8 +26080,6 @@ paths:
       operationId: partner_branches_list
       summary: List partner branches
       description: List partner branches/stores
-      tags:
-        - Store
       x-rbac-role: partner
       x-surface: APP-PARTNER
       responses:
@@ -26835,8 +26101,6 @@ paths:
       operationId: partner_portal_dashboard_get
       summary: Get partner dashboard overview
       description: Get partner dashboard overview with today's stats, revenue, and alerts
-      tags:
-        - Store
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       responses:
@@ -26871,8 +26135,6 @@ paths:
       operationId: partner_portal_orders_list
       summary: List partner orders
       description: List orders for authenticated partner with filters and cursor pagination
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       parameters:
@@ -26901,8 +26163,6 @@ paths:
       operationId: partner_portal_orders_get
       summary: Get order details
       description: Get order details by ID
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       parameters:
@@ -26923,8 +26183,6 @@ paths:
       operationId: partner_portal_orders_accept
       summary: Accept order
       description: Accept order for fulfillment
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: accept_order
       x-entity-code: SRV-DSH-01
@@ -26947,8 +26205,6 @@ paths:
       operationId: partner_portal_orders_reject
       summary: Reject order
       description: Reject order with reason
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: reject_order
       x-entity-code: SRV-DSH-01
@@ -26977,8 +26233,6 @@ paths:
       operationId: partner_portal_orders_ready
       summary: Mark order as ready
       description: Mark order as ready for pickup/delivery
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: mark_order_ready
       x-entity-code: SRV-DSH-01
@@ -27001,8 +26255,6 @@ paths:
       operationId: partner_portal_orders_handoff
       summary: Handoff order to platform
       description: Handoff order to platform captain for delivery
-      tags:
-        - DSH Orders
       x-rbac-role: partner
       x-action-id: handoff_order
       x-entity-code: SRV-DSH-01
@@ -27025,8 +26277,6 @@ paths:
       operationId: partner_portal_bookings_list
       summary: List partner bookings
       description: List bookings for authenticated partner with filters and cursor pagination
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       parameters:
@@ -27055,8 +26305,6 @@ paths:
       operationId: partner_portal_bookings_get
       summary: Get booking details
       description: Get booking details by ID
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       parameters:
@@ -27077,8 +26325,6 @@ paths:
       operationId: partner_portal_bookings_confirm
       summary: Confirm booking
       description: Confirm booking (partner only)
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-action-id: confirm_booking
       x-entity-code: SRV-ARB-01
@@ -27101,8 +26347,6 @@ paths:
       operationId: partner_portal_bookings_reject
       summary: Reject booking
       description: Reject booking with reason
-      tags:
-        - ARB Bookings
       x-rbac-role: partner
       x-action-id: reject_booking
       x-entity-code: SRV-ARB-01
@@ -27131,8 +26375,6 @@ paths:
       operationId: partner_portal_finance_overview_get
       summary: Get finance overview
       description: Get finance overview with simplified numbers for partner
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       responses:
@@ -27149,8 +26391,6 @@ paths:
       operationId: partner_portal_finance_ledger_get
       summary: Get partner ledger view
       description: Get partner ledger transactions (read-only view from WLT)
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       parameters:
@@ -27199,8 +26439,6 @@ paths:
       operationId: partner_portal_finance_settlements_list
       summary: List partner settlements
       description: List settlement batches for authenticated partner (read-only)
-      tags:
-        - Finance
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       parameters:
@@ -27240,8 +26478,6 @@ paths:
       operationId: partner_portal_finance_exports_post
       summary: Export finance report
       description: Export finance report as CSV or PDF
-      tags:
-        - Finance
       x-rbac-role: partner
       x-action-id: request_finance_export
       x-entity-code: SRV-WLT-01
@@ -27269,8 +26505,6 @@ paths:
       operationId: partner_portal_subscriptions_status_get
       summary: Get subscription status
       description: Get current Partner Pro subscription status and effects
-      tags:
-        - Subscriptions
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       responses:
@@ -27287,8 +26521,6 @@ paths:
       operationId: partner_portal_subscriptions_plans_get
       summary: Get subscription plans
       description: Get available Partner Pro subscription plans
-      tags:
-        - Subscriptions
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       responses:
@@ -27310,8 +26542,6 @@ paths:
       operationId: partner_portal_subscriptions_checkout_post
       summary: Checkout subscription
       description: Request subscription upgrade/downgrade
-      tags:
-        - Subscriptions
       x-rbac-role: partner
       x-action-id: confirm_subscription_payment
       x-entity-code: SRV-WLT-01
@@ -27339,8 +26569,6 @@ paths:
       operationId: partner_portal_store_toggle_post
       summary: Toggle store open/close
       description: Toggle store open/close status
-      tags:
-        - Store
       x-rbac-role: partner
       x-action-id: toggle_store_status
       x-entity-code: SRV-DSH-01
@@ -27368,8 +26596,6 @@ paths:
       operationId: partner_portal_branches_list
       summary: List partner branches
       description: List partner branches/stores
-      tags:
-        - Store
       x-rbac-role: partner
       x-surface: WEB-PARTNER
       responses:
@@ -27402,8 +26628,6 @@ paths:
         Surface: app-partner:kyc-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Authentication
       security:
         - bearerAuth: []
       responses:
@@ -27432,8 +26656,6 @@ paths:
         Surface: app-partner:kyc-update
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Authentication
       security:
         - bearerAuth: []
       parameters:
@@ -27473,8 +26695,6 @@ paths:
         Surface: app-partner:drivers-list
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Store
       security:
         - bearerAuth: []
       parameters:
@@ -27523,8 +26743,6 @@ paths:
         Surface: app-partner:finance-balance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Finance
       security:
         - bearerAuth: []
       responses:
@@ -27554,8 +26772,6 @@ paths:
         Surface: app-partner:finance-reports
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Finance
       security:
         - bearerAuth: []
       parameters:
@@ -27613,8 +26829,6 @@ paths:
         Surface: app-partner:finance-payment
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Finance
       security:
         - bearerAuth: []
       parameters:
@@ -27656,8 +26870,6 @@ paths:
         Surface: app-partner:ops-alerts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Store
       security:
         - bearerAuth: []
       parameters:
@@ -27706,8 +26918,6 @@ paths:
         Surface: app-partner:ops-create-alert
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Store
       security:
         - bearerAuth: []
       parameters:
@@ -27747,8 +26957,6 @@ paths:
         Surface: app-partner:ops-acknowledge
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - Store
       security:
         - bearerAuth: []
       parameters:
@@ -27791,8 +26999,6 @@ paths:
         Surface: app-user:privacy-consent
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -27821,8 +27027,6 @@ paths:
         Surface: app-user:privacy-consent
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -27862,8 +27066,6 @@ paths:
         Surface: app-user:privacy-sessions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -27903,8 +27105,6 @@ paths:
         Surface: app-user:privacy-sessions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -27949,8 +27149,6 @@ paths:
         Surface: app-user:privacy-settings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -27979,8 +27177,6 @@ paths:
         Surface: app-user:privacy-settings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28020,8 +27216,6 @@ paths:
         Surface: app-user:snd-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28072,8 +27266,6 @@ paths:
         Surface: app-user:snd-provider-dashboard
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -28103,8 +27295,6 @@ paths:
         Surface: app-user:snd-provider-earnings
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28145,8 +27335,6 @@ paths:
         Surface: app-user:snd-provider-payouts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28188,8 +27376,6 @@ paths:
         Surface: app-user:snd-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28234,8 +27420,6 @@ paths:
         Surface: app-user:snd-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28286,8 +27470,6 @@ paths:
         Surface: app-user:snd-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28338,8 +27520,6 @@ paths:
         Surface: app-user:snd-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28389,8 +27569,6 @@ paths:
         Surface: app-user:snd-create-request
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28430,8 +27608,6 @@ paths:
         Surface: app-user:snd-request-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28470,8 +27646,6 @@ paths:
         Surface: app-user:snd-request-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28522,8 +27696,6 @@ paths:
         Surface: app-user:snd-chat
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28571,8 +27743,6 @@ paths:
         Surface: app-user:snd-chat-send
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -28621,8 +27791,6 @@ paths:
         Surface: app-captain:snd-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28671,8 +27839,6 @@ paths:
         Surface: app-captain:snd-request-details
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28712,8 +27878,6 @@ paths:
         Surface: app-captain:snd-request-accept
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28758,8 +27922,6 @@ paths:
         Surface: app-captain:snd-request-close-code
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28809,8 +27971,6 @@ paths:
         Surface: app-captain:snd-request-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28861,8 +28021,6 @@ paths:
         Surface: app-captain:snd-chat-list
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28910,8 +28068,6 @@ paths:
         Surface: app-captain:snd-chat-send
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-CAPTAIN
       security:
         - bearerAuth: []
       parameters:
@@ -28960,8 +28116,6 @@ paths:
         Surface: app-partner:snd-provider-requests
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29016,8 +28170,6 @@ paths:
         Surface: app-partner:snd-provider-request
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29057,8 +28209,6 @@ paths:
         Surface: app-partner:snd-provider-accept
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29103,8 +28253,6 @@ paths:
         Surface: app-partner:snd-provider-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29155,8 +28303,6 @@ paths:
         Surface: app-partner:snd-provider-messages
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29204,8 +28350,6 @@ paths:
         Surface: app-partner:snd-provider-message-send
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29254,8 +28398,6 @@ paths:
         Surface: app-partner:snd-provider-complete
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-PARTNER
       security:
         - bearerAuth: []
       parameters:
@@ -29306,8 +28448,6 @@ paths:
         Surface: app-user:support-faqs
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29357,8 +28497,6 @@ paths:
         Surface: app-user:support-chat-init
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29398,8 +28536,6 @@ paths:
         Surface: app-user:support-chat-messages
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29447,8 +28583,6 @@ paths:
         Surface: app-user:support-chat-reply
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29497,8 +28631,6 @@ paths:
         Surface: app-user:support-calls
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29547,8 +28679,6 @@ paths:
         Surface: app-user:support-call-detail
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29588,8 +28718,6 @@ paths:
         Surface: app-user:support-ticket-open
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29629,8 +28757,6 @@ paths:
         Surface: app-user:support-ticket-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -29846,8 +28972,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/accounts/{account_id}/balance:
     get:
-      tags:
-        - Accounts
       operationId: wlt_accounts_balance
       summary: استعلام رصيد حساب محفظة محدد.
       description: "Retrieves the current balance for a specific wallet account.
@@ -29883,8 +29007,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/accounts/{account_id}/transactions:
     get:
-      tags:
-        - Accounts
       operationId: wlt_accounts_transactions
       summary: قائمة المعاملات المالية للحساب.
       description: "Lists ledger transactions for a wallet account with cursor pagination.
@@ -29957,8 +29079,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/transfers:
     post:
-      tags:
-        - Transfers
       operationId: wlt_transfers_create
       summary: تحويل داخلي بين حسابات المحفظة.
       description: "Executes an internal transfer between two wallet accounts.
@@ -29997,8 +29117,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/holds:
     post:
-      tags:
-        - Holds
       operationId: wlt_holds_create
       summary: إنشاء حجز (escrow/hold) على حساب.
       description: "Creates an escrow hold on a customer account for an order/booking/trip.
@@ -30037,8 +29155,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /subscriptions/status:
     get:
-      tags:
-        - Subscriptions
       operationId: wlt_subscriptions_status
       summary: حالة الاشتراك الحالية للشريك
       description: "Gets current subscription status for partner.
@@ -30085,8 +29201,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /subscriptions/plans:
     get:
-      tags:
-        - Subscriptions
       operationId: wlt_subscriptions_plans
       summary: قائمة خطط الاشتراك المتاحة
       description: "Gets available subscription plans (Free, Pro, Pro+).
@@ -30149,8 +29263,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /subscriptions/checkout:
     post:
-      tags:
-        - Subscriptions
       operationId: wlt_subscriptions_checkout
       summary: إتمام شراء اشتراك
       description: "Checks out subscription with payment via wallet balance or settlement deduction.
@@ -30222,8 +29334,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /subscriptions/invoices:
     get:
-      tags:
-        - Subscriptions
       operationId: wlt_subscriptions_invoices_list
       summary: قائمة فواتير الاشتراك
       description: "List partner subscription invoices.
@@ -30265,8 +29375,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /subscriptions/invoices/{invoice_id}:
     get:
-      tags:
-        - Subscriptions
       operationId: wlt_subscriptions_invoice_get
       summary: تفاصيل فاتورة الاشتراك
       description: "Get subscription invoice details.
@@ -30306,8 +29414,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /subscriptions/cancel:
     post:
-      tags:
-        - Subscriptions
       operationId: wlt_subscriptions_cancel
       summary: إلغاء الاشتراك
       description: "Cancel subscription.
@@ -30371,8 +29477,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/holds/{hold_id}/release:
     post:
-      tags:
-        - Holds
       operationId: wlt_holds_release
       summary: إطلاق حجز إلى الرصيد أو حساب مستهدف.
       description: "Releases a hold to balance or target accounts.
@@ -30412,8 +29516,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /pay/providers/{provider_code}/charge:
     post:
-      tags:
-        - Payments
       operationId: wlt_providers_charge
       summary: شحن عبر مقدم خدمة الدفع الخارجي.
       description: "Charges via external payment provider and maps to wallet.
@@ -30453,8 +29555,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /pay/providers/{provider_code}/webhook:
     post:
-      tags:
-        - Payments
       operationId: wlt_providers_webhook
       summary: Webhook لإشعارات مقدم الخدمة.
       description: "Webhook endpoint for payment provider notifications with HMAC verification.
@@ -30489,8 +29589,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/settlements:
     get:
-      tags:
-        - Settlements
       operationId: wlt_settlements_list
       summary: قائمة دفعات التسوية.
       description: "Lists settlement batches with cursor pagination.
@@ -30541,8 +29639,6 @@ paths:
         default:
           $ref: "#/components/responses/StandardError"
     post:
-      tags:
-        - Settlements
       operationId: wlt_settlements_create
       summary: إنشاء دفعة تسوية جديدة.
       description: "Creates a new settlement batch per criteria with Step-Up authentication required.
@@ -30581,8 +29677,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/settlements/{batch_id}/approve:
     post:
-      tags:
-        - Settlements
       operationId: wlt_settlements_approve
       summary: الموافقة على دفعة تسوية (dual-sign).
       description: "Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
@@ -30622,8 +29716,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/exports/statements:
     post:
-      tags:
-        - Exports
       operationId: wlt_exports_statements
       summary: تصدير بيانات مالية.
       description: "Generates finance/HR statement export with privacy levels. Step-Up authentication required.
@@ -30662,8 +29754,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/partner/finance/overview:
     get:
-      tags:
-        - PartnerFinance
       operationId: wlt_partner_finance_overview
       summary: نظرة عامة على الوضع المالي للشريك.
       description: "Gets partner finance overview including total sales, commissions, net payable, and pending balance.
@@ -30694,8 +29784,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/partner/ledger:
     get:
-      tags:
-        - PartnerFinance
       operationId: wlt_partner_ledger
       summary: دفتر الأستاذ للشريك.
       description: "Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
@@ -30755,8 +29843,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/partner/settlements:
     get:
-      tags:
-        - PartnerFinance
       operationId: wlt_partner_settlements_list
       summary: قائمة تسويات الشريك.
       description: "Lists partner settlements. Read-only, masked.
@@ -30796,8 +29882,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/partner/settlements/{settlement_id}:
     get:
-      tags:
-        - PartnerFinance
       operationId: wlt_partner_settlements_get
       summary: تفاصيل تسوية شريك محدد.
       description: "Gets settlement details for a partner. Read-only, masked.
@@ -30835,8 +29919,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/partner/exports:
     post:
-      tags:
-        - PartnerFinance
       operationId: wlt_partner_exports
       summary: تصدير تقرير مالي للشريك.
       description: "Exports finance report for partner. Always masked.
@@ -30875,8 +29957,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/cod/captains/{captain_id}/limits:
     get:
-      tags:
-        - COD
       operationId: wlt_cod_captains_limits
       summary: حدود COD للكابتن.
       description: "Gets COD float/exposure limits for a captain.
@@ -30921,8 +30001,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/admin/config:
     get:
-      tags:
-        - Config
       operationId: wlt_config_get
       summary: استرجاع إعدادات WLT.
       description: "Gets WLT runtime config (scoped VARs).
@@ -30976,8 +30054,6 @@ paths:
         default:
           $ref: "#/components/responses/StandardError"
     patch:
-      tags:
-        - Config
       operationId: wlt_config_update
       summary: تحديث إعدادات WLT.
       description: "Updates WLT runtime config via preview/publish. Step-Up authentication required.
@@ -31016,8 +30092,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/admin/config/publish:
     post:
-      tags:
-        - Config
       operationId: wlt_config_publish
       summary: نشر إعدادات مسودة.
       description: "Publishes draft config. Step-Up authentication required.
@@ -31056,8 +30130,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/admin/config/rollback:
     post:
-      tags:
-        - Config
       operationId: wlt_config_rollback
       summary: التراجع عن إعدادات منشورة.
       description: "Rollbacks published config. Step-Up authentication required.
@@ -31096,8 +30168,6 @@ paths:
           $ref: "#/components/responses/StandardError"
   /wallet/support/accounts/{account_id}/snapshot:
     get:
-      tags:
-        - Support
       operationId: wlt_support_account_snapshot
       summary: لقطة محجوبة للحساب للتشخيص.
       description: "Gets masked snapshot for support diagnostics.
@@ -31147,8 +30217,6 @@ paths:
         Surface: app-user:wallet-accounts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31196,8 +30264,6 @@ paths:
         Surface: app-user:wallet-accounts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31239,8 +30305,6 @@ paths:
         Surface: app-user:wallet-balance
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31280,8 +30344,6 @@ paths:
         Surface: app-user:wallet-status
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31321,8 +30383,6 @@ paths:
         Surface: app-user:wallet-limits
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31362,8 +30422,6 @@ paths:
         Surface: app-user:wallet-statements
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31422,8 +30480,6 @@ paths:
         Surface: app-user:wallet-transactions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31496,8 +30552,6 @@ paths:
         Surface: app-user:wallet-transactions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31567,8 +30621,6 @@ paths:
         Surface: app-user:wallet-transactions
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31608,8 +30660,6 @@ paths:
         Surface: app-user:wallet-transfers
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31651,8 +30701,6 @@ paths:
         Surface: app-user:wallet-transfers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31692,8 +30740,6 @@ paths:
         Surface: app-user:wallet-transfer-fees
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -31723,8 +30769,6 @@ paths:
         Surface: app-user:wallet-kyc
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -31754,8 +30798,6 @@ paths:
         Surface: app-user:wallet-vouchers
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31804,8 +30846,6 @@ paths:
         Surface: app-user:wallet-vouchers
 
         Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       parameters:
@@ -31856,8 +30896,6 @@ paths:
         Surface: app-user:wallet-shortcuts
 
         Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS\n"
-      tags:
-        - APP-USER
       security:
         - bearerAuth: []
       responses:
@@ -40622,3 +39660,12 @@ x-built-from:
   - ./services/support/openapi.yaml
   - ./services/wlt/openapi.yaml
 x-generated-at: 2025-11-26T21:33:09.908Z
+
+
+
+
+
+
+
+
+
