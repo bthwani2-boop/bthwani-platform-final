@@ -1,6 +1,6 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
-  title: BThwani — FIN Service API
+  title: BThwani â€” FIN Service API
   version: '2025-01-XX'
   description: 'Financial Engine Service API.
 
@@ -2104,6 +2104,137 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+paths:
+  '/fin/export/payroll':
+  post:
+    summary: ""
+    operationId: "fin_fin_export_payroll_post"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/export/settlement':
+  post:
+    summary: ""
+    operationId: "fin_fin_export_settlement_post"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/journal/:id':
+  get:
+    summary: ""
+    operationId: "fin_fin_journal_id_get"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/journal/:id':
+  post:
+    summary: ""
+    operationId: "fin_fin_journal_id_post"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/journal/:id/reverse':
+  post:
+    summary: ""
+    operationId: "fin_fin_journal_id_reverse_post"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/ledger/accounts':
+  get:
+    summary: ""
+    operationId: "fin_fin_ledger_accounts_get"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/ledger/accounts/tree':
+  get:
+    summary: ""
+    operationId: "fin_fin_ledger_accounts_tree_get"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/ledger/accounts/:id':
+  get:
+    summary: ""
+    operationId: "fin_fin_ledger_accounts_id_get"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/ledger/accounts':
+  post:
+    summary: ""
+    operationId: "fin_fin_ledger_accounts_post"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/fin/parties/:id':
+  get:
+    summary: ""
+    operationId: "fin_fin_parties_id_get"
+    tags:
+      - "FIN"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
 components:
   schemas:
     CreateLedgerAccountRequest:
@@ -2479,4 +2610,5 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+
 

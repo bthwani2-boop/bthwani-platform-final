@@ -1,9 +1,9 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
-  title: BThwani — Escrow/Booking (ARB) API (عربون)
+  title: BThwani â€” Escrow/Booking (ARB) API (Ø¹Ø±Ø¨ÙˆÙ†)
   version: '2025-01-15'
   description: |
-    Escrow and booking service (ARB - عربون) for the BThwani platform.
+    Escrow and booking service (ARB - Ø¹Ø±Ø¨ÙˆÙ†) for the BThwani platform.
     
     This service handles deposits and bookings for service offers with escrow management.
     
@@ -1610,6 +1610,476 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+paths:
+  '/api/arb/admin/config':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_admin_config_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/admin/kpis':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_admin_kpis_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/admin/config':
+  patch:
+    summary: ""
+    operationId: "arb_api_arb_admin_config_patch"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/amendments/:amendment_id/accept':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_amendments_amendment_id_accept_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/amendments/:amendment_id/reject':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_amendments_amendment_id_reject_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/status':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_status_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/confirm':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_confirm_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/reject':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_reject_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/messages':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_messages_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/audit':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_audit_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/messages':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_messages_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/escalate':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_escalate_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/offers/:offer_id':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_offers_offer_id_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/offers/:offer_id':
+  patch:
+    summary: ""
+    operationId: "arb_api_arb_offers_offer_id_patch"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/support/disputes':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_support_disputes_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/support/bookings/:booking_id':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_support_bookings_booking_id_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/support/resolutions':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_support_resolutions_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+paths:
+  '/api/arb/admin/config':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_admin_config_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/admin/kpis':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_admin_kpis_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/admin/config':
+  patch:
+    summary: ""
+    operationId: "arb_api_arb_admin_config_patch"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/amendments/:amendment_id/accept':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_amendments_amendment_id_accept_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/amendments/:amendment_id/reject':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_amendments_amendment_id_reject_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/status':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_status_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/confirm':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_confirm_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/reject':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_reject_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/messages':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_messages_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/audit':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_audit_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/messages':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_messages_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/bookings/:booking_id/chat/escalate':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_bookings_booking_id_chat_escalate_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/offers/:offer_id':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_offers_offer_id_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/offers/:offer_id':
+  patch:
+    summary: ""
+    operationId: "arb_api_arb_offers_offer_id_patch"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/support/disputes':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_support_disputes_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/support/bookings/:booking_id':
+  get:
+    summary: ""
+    operationId: "arb_api_arb_support_bookings_booking_id_get"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/arb/support/resolutions':
+  post:
+    summary: ""
+    operationId: "arb_api_arb_support_resolutions_post"
+    tags:
+      - "ARB"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
 components:
   schemas:
     MoneyValue:
@@ -2510,3 +2980,4 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+

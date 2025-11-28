@@ -1,8 +1,8 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
-  title: 'BThwani — KoWADER Jobs (KWD) API'
+  title: 'BThwani â€” KoWADER Jobs (KWD) API'
   description: |
-    Core endpoints for KoWADER (KWD) — Free job board service.
+    Core endpoints for KoWADER (KWD) â€” Free job board service.
     
     **Service Code:** SRV-KWD-01  
     **Scope:** Free job listings; no payments; no booking.  
@@ -1092,6 +1092,372 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+paths:
+  '/api/kawader/admin/listings':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_listings_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/catalog/skills':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_catalog_skills_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/ranking/config':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_ranking_config_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/listings/:id/decision':
+  post:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_listings_id_decision_post"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/catalog/skills':
+  patch:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_catalog_skills_patch"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/ranking/config':
+  patch:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_ranking_config_patch"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/search':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_search_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_id_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id/report':
+  post:
+    summary: ""
+    operationId: "kwd_api_kawader_id_report_post"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id':
+  patch:
+    summary: ""
+    operationId: "kwd_api_kawader_id_patch"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id':
+  delete:
+    summary: ""
+    operationId: "kwd_api_kawader_id_delete"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/support/reports':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_support_reports_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/support/listings/:id':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_support_listings_id_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/support/actions':
+  post:
+    summary: ""
+    operationId: "kwd_api_kawader_support_actions_post"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+paths:
+  '/api/kawader/admin/listings':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_listings_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/catalog/skills':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_catalog_skills_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/ranking/config':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_ranking_config_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/listings/:id/decision':
+  post:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_listings_id_decision_post"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/catalog/skills':
+  patch:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_catalog_skills_patch"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/admin/ranking/config':
+  patch:
+    summary: ""
+    operationId: "kwd_api_kawader_admin_ranking_config_patch"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/search':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_search_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_id_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id/report':
+  post:
+    summary: ""
+    operationId: "kwd_api_kawader_id_report_post"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id':
+  patch:
+    summary: ""
+    operationId: "kwd_api_kawader_id_patch"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/:id':
+  delete:
+    summary: ""
+    operationId: "kwd_api_kawader_id_delete"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/support/reports':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_support_reports_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/support/listings/:id':
+  get:
+    summary: ""
+    operationId: "kwd_api_kawader_support_listings_id_get"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/kawader/support/actions':
+  post:
+    summary: ""
+    operationId: "kwd_api_kawader_support_actions_post"
+    tags:
+      - "KWD"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
 components:
   securitySchemes:
     bearerAuth:
@@ -1827,3 +2193,5 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Problem'
+
+

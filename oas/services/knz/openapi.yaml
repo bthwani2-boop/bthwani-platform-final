@@ -1,6 +1,6 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
-  title: 'BThwani â€” Marketplace (KNZ) API'
+  title: 'BThwani Ã¢â‚¬â€ Marketplace (KNZ) API'
   description: |
     Core endpoints for the marketplace service (KNZ). Handles listings, categories, orders, chat, fees, and moderation.
     
@@ -2272,6 +2272,918 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+paths:
+  '/knz/admin/abuse/reports':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_reports_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/abuse/reports/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_reports_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/abuse/listings/:id/moderate':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_listings_id_moderate_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/abuse/reports/:id/resolve':
+  put:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_reports_id_resolve_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id/enable':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_enable_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id/disable':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_disable_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id':
+  put:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/fees/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_fees_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/fees/scope/:scope':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_fees_scope_scope_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/fees/:id':
+  put:
+    summary: ""
+    operationId: "knz_knz_admin_fees_id_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/home-feed':
+  get:
+    summary: ""
+    operationId: "knz_knz_home-feed_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/search':
+  get:
+    summary: ""
+    operationId: "knz_knz_search_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/categories':
+  get:
+    summary: ""
+    operationId: "knz_knz_categories_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/chat/messages':
+  get:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_chat_messages_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/chat/messages':
+  post:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_chat_messages_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/chat/messages/read':
+  put:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_chat_messages_read_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id':
+  get:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/favorites':
+  get:
+    summary: ""
+    operationId: "knz_knz_listings_favorites_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/favorite':
+  post:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_favorite_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_orders_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id/pay':
+  post:
+    summary: ""
+    operationId: "knz_knz_orders_id_pay_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id/dispatch-dls':
+  post:
+    summary: ""
+    operationId: "knz_knz_orders_id_dispatch-dls_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id/cancel':
+  post:
+    summary: ""
+    operationId: "knz_knz_orders_id_cancel_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/listings':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_listings_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/listings/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_listings_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/orders':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_orders_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/orders/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_orders_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/abuse-reports':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_abuse-reports_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/abuse-reports/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_abuse-reports_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/metrics':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_metrics_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/decisions':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_decisions_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/parity/:artifact_type/:artifact_id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_parity_artifact_type_artifact_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/guards':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_guards_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/decisions/:id/approve':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_decisions_id_approve_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+paths:
+  '/knz/admin/abuse/reports':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_reports_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/abuse/reports/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_reports_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/abuse/listings/:id/moderate':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_listings_id_moderate_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/abuse/reports/:id/resolve':
+  put:
+    summary: ""
+    operationId: "knz_knz_admin_abuse_reports_id_resolve_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id/enable':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_enable_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id/disable':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_disable_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/categories/:category_id':
+  put:
+    summary: ""
+    operationId: "knz_knz_admin_categories_category_id_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/fees/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_fees_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/fees/scope/:scope':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_fees_scope_scope_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/fees/:id':
+  put:
+    summary: ""
+    operationId: "knz_knz_admin_fees_id_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/home-feed':
+  get:
+    summary: ""
+    operationId: "knz_knz_home-feed_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/search':
+  get:
+    summary: ""
+    operationId: "knz_knz_search_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/categories':
+  get:
+    summary: ""
+    operationId: "knz_knz_categories_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/chat/messages':
+  get:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_chat_messages_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/chat/messages':
+  post:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_chat_messages_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/chat/messages/read':
+  put:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_chat_messages_read_put"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id':
+  get:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/favorites':
+  get:
+    summary: ""
+    operationId: "knz_knz_listings_favorites_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/listings/:listing_id/favorite':
+  post:
+    summary: ""
+    operationId: "knz_knz_listings_listing_id_favorite_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_orders_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id/pay':
+  post:
+    summary: ""
+    operationId: "knz_knz_orders_id_pay_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id/dispatch-dls':
+  post:
+    summary: ""
+    operationId: "knz_knz_orders_id_dispatch-dls_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/orders/:id/cancel':
+  post:
+    summary: ""
+    operationId: "knz_knz_orders_id_cancel_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/listings':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_listings_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/listings/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_listings_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/orders':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_orders_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/orders/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_orders_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/abuse-reports':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_abuse-reports_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/abuse-reports/:id':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_abuse-reports_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/reporting/metrics':
+  get:
+    summary: ""
+    operationId: "knz_knz_reporting_metrics_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/decisions':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_decisions_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/parity/:artifact_type/:artifact_id':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_parity_artifact_type_artifact_id_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/guards':
+  get:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_guards_get"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/knz/admin/ssot/decisions/:id/approve':
+  post:
+    summary: ""
+    operationId: "knz_knz_admin_ssot_decisions_id_approve_post"
+    tags:
+      - "KNZ"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
 components:
   securitySchemes:
     bearerAuth:
@@ -3201,3 +4113,5 @@ components:
         expires_at:
           type: string
           format: date-time
+
+

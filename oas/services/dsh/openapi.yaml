@@ -13616,6 +13616,86 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+paths:
+  '/api/dsh/hr/employees/:employee_id':
+  get:
+    summary: ""
+    operationId: "dsh_api_dsh_hr_employees_employee_id_get"
+    tags:
+      - "DSH"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/dsh/hr/employees/:employee_id/deactivate':
+  post:
+    summary: ""
+    operationId: "dsh_api_dsh_hr_employees_employee_id_deactivate_post"
+    tags:
+      - "DSH"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/dsh/hr/employees/:employee_id':
+  patch:
+    summary: ""
+    operationId: "dsh_api_dsh_hr_employees_employee_id_patch"
+    tags:
+      - "DSH"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+paths:
+  '/api/dsh/hr/employees/:employee_id':
+  get:
+    summary: ""
+    operationId: "dsh_api_dsh_hr_employees_employee_id_get"
+    tags:
+      - "DSH"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/dsh/hr/employees/:employee_id/deactivate':
+  post:
+    summary: ""
+    operationId: "dsh_api_dsh_hr_employees_employee_id_deactivate_post"
+    tags:
+      - "DSH"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/dsh/hr/employees/:employee_id':
+  patch:
+    summary: ""
+    operationId: "dsh_api_dsh_hr_employees_employee_id_patch"
+    tags:
+      - "DSH"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
 components:
   securitySchemes:
     bearerAuth:
@@ -15679,3 +15759,5 @@ components:
                 type: number
               minItems: 2
               maxItems: 2
+
+
