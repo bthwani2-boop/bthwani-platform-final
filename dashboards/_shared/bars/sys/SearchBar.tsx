@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
@@ -74,10 +76,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       setIsSearching(true);
       try {
         // TODO: Replace with actual API call
-        const response = await fetch(
-          `/api/search?q=${encodeURIComponent(searchQuery)}&limit=${maxResults}`,
+        const data = await fetchClient<{ results?: any[] }>(
+          `/api/search?q=${encodeURIComponent(searchQuery)}&limit=${maxResults}`
         );
-        const data = await response.json();
         setResults(data.results || []);
         setIsOpen(true);
       } catch (error) {

@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -33,8 +35,7 @@ export const JobsQueueBar: React.FC<JobsQueueBarProps> = ({
     const fetchJobCounts = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/jobs/counts');
-        const data = await response.json();
+        const data = await fetchClient('/api/jobs/counts');
         setActiveCount(data.active || 0);
         setFailedCount(data.failed || 0);
       } catch (error) {

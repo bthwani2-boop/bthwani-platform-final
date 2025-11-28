@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 /**
  * Step-Up Authentication Service
  *
@@ -36,14 +38,12 @@ export class StepUpService {
    */
   async requestStepUp(request: StepUpRequest): Promise<StepUpResponse> {
     try {
-      const response = await fetch('/api/auth/stepup/request', {
+      const data = await fetchClient('/api/auth/stepup/request', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(request),
       });
 
-      if (!response.ok) {
-        const error = await response.json();
+      if (!data.success) {
         return {
           success: false,
           error: error.detail || 'Step-up request failed',
@@ -70,9 +70,8 @@ export class StepUpService {
    */
   async verifyStepUp(token: string, request: StepUpRequest): Promise<boolean> {
     try {
-      const response = await fetch('/api/auth/stepup/verify', {
+      const data = await fetchClient('/api/auth/stepup/verify', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           token,
           action: request.action,
@@ -80,7 +79,7 @@ export class StepUpService {
         }),
       });
 
-      if (!response.ok) {
+      if (!data.valid) {
         return false;
       }
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fetchClient } from '@bthwani/http-core';
 
 interface SettlementBarProps {
   showPending?: boolean;
@@ -26,8 +27,7 @@ export const SettlementBar: React.FC<SettlementBarProps> = ({
     const fetchPendingSettlements = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/settlements?status=pending');
-        const data = await response.json();
+        const data = await fetchClient<{ count?: number }>('/api/settlements?status=pending');
         setPendingCount(data.count || 0);
       } catch (error) {
         console.error('Failed to fetch settlements:', error);

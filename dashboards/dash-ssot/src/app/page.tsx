@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -38,11 +40,9 @@ export default function RuntimeVariablesPage() {
       if (filters.scope) queryParams.append('scope', filters.scope);
       if (filters.status) queryParams.append('status', filters.status);
 
-      const response = await fetch(`/api/control-plane/runtime-vars?${queryParams}`);
-      if (response.ok) {
-        const data = await response.json();
-        setVariables(data);
-      }
+      const data = await fetchClient('/api/control-plane/runtime-vars?${queryParams}');
+setVariables(data);
+      
     } catch (error) {
       console.error('Failed to fetch variables:', error);
     } finally {
@@ -52,11 +52,8 @@ export default function RuntimeVariablesPage() {
 
   const handleUpdateVariable = async (id: string, updates: Partial<RuntimeVariable>) => {
     try {
-      const response = await fetch(`/api/control-plane/runtime-vars/${id}`, {
+      const data = await fetchClient(`/api/control-plane/runtime-vars/${id}`, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
           ...updates,
           reason: 'Updated via Dash-SSOT',

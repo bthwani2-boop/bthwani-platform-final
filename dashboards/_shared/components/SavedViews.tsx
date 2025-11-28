@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -40,8 +42,7 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
     const fetchViews = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch(`/api/saved-views?role=${currentRole}&scope=${currentScope}`);
-        const data = await response.json();
+        const data = await fetchClient('/api/saved-views?role=${currentRole}&scope=${currentScope}');
         setViews(data.views || []);
       } catch (error) {
         console.error('Failed to fetch saved views:', error);
@@ -79,7 +80,7 @@ export const SavedViews: React.FC<SavedViewsProps> = ({
   const handleSetDefault = async (viewId: string) => {
     try {
       // TODO: Replace with actual API call
-      await fetch(`/api/saved-views/${viewId}/set-default`, { method: 'POST' });
+      await fetchClient(`/api/saved-views/${viewId}/set-default`, { method: 'POST' });
       setViews((prev) => prev.map((v) => ({ ...v, isDefault: v.id === viewId })));
     } catch (error) {
       console.error('Failed to set default view:', error);

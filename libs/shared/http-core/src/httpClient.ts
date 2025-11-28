@@ -267,6 +267,118 @@ export const httpClientMutator = async <T = unknown>(
 };
 
 /**
+ * Fetch-based HTTP client for dashboards and environments that prefer fetch over axios
+ */
+export interface FetchRequestConfig {
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
+  headers?: Record<string, string>;
+  body?: string;
+  signal?: AbortSignal;
+}
+
+/**
+ * Fetch-based HTTP client function
+ */
+export async function fetchClient<T = unknown>(
+  url: string,
+  config: FetchRequestConfig = {}
+): Promise<T> {
+  // Get token and trace ID
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...config.headers,
+  };
+
+  // Add Authorization token
+  if (tokenProvider) {
+    const token = await tokenProvider.getToken();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  }
+
+  // Add Idempotency-Key for unsafe methods
+  const method = config.method || 'GET';
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+    if (!headers['Idempotency-Key']) {
+      headers['Idempotency-Key'] = generateIdempotencyKey();
+    }
+  }
+
+  // Add X-Trace-Id if available
+  if (tokenProvider?.getTraceId) {
+    const traceId = await tokenProvider.getTraceId();
+    if (traceId) {
+      headers['X-Trace-Id'] = traceId;
+    }
+  }
+
+  const baseURL = getBaseURL();
+  const fullUrl = url.startsWith('http') ? url : `${baseURL}${url}`;
+
+  try {
+    const response = await fetch(fullUrl, {
+      method,
+      headers,
+      body: config.body,
+      signal: config.signal,
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+
+      try {
+        const errorData = JSON.parse(errorText);
+        if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch {
+        // Use plain text error
+        if (errorText) {
+          errorMessage = errorText;
+        }
+      }
+
+      const error = new Error(errorMessage) as any;
+      error.status = response.status;
+      error.statusText = response.statusText;
+
+      // Handle specific error codes
+      if (response.status === 401) {
+        error.action = 'CLEAR_SESSION_AND_REDIRECT_TO_LOGIN';
+        error.code = 'UNAUTHORIZED';
+      } else if (response.status === 403) {
+        error.code = 'FORBIDDEN';
+      } else if (response.status === 429) {
+        error.code = 'RATE_LIMIT_EXCEEDED';
+        error.retryAfter = response.headers.get('retry-after');
+      } else if (response.status >= 500) {
+        error.code = 'SERVER_ERROR';
+        error.message = 'An error occurred on the server. Please try again later.';
+      } else if (!response.ok) {
+        error.code = 'NETWORK_ERROR';
+        error.message = 'Network error. Please check your connection.';
+      }
+
+      throw error;
+    }
+
+    const contentType = response.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      return await response.json();
+    } else {
+      return await response.text() as unknown as T;
+    }
+  } catch (error) {
+    if (error instanceof Error) {
+      throw error;
+    }
+    throw new Error('Network error occurred');
+  }
+}
+
+/**
  * Export the axios types for use in generated clients
  */
 export type {

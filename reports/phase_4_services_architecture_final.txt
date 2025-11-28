@@ -1,0 +1,73 @@
+﻿# BThwani Platform Services Architecture - Final Definition
+
+## ðŸ—ï¸ VERTICAL SERVICES (Core Business Domains)
+### These are the primary business services that define BThwani's value proposition:
+
+1. **SRV-DSH (Delivery & Shopping)**
+   - Core service for delivery and shopping operations
+   - Includes: DSH, Shopping, Delivery operations
+   - Surface: USER, PARTNER, CAPTAIN, FIELD
+
+2. **SRV-AMN (Safe Ride-Hailing & Transportation)**
+   - Transportation and ride-hailing services
+   - Includes: AMN, Transportation operations
+   - Surface: USER, CAPTAIN
+
+3. **SRV-KNZ (Marketplace & Listings)**
+   - Marketplace for buying/selling/listings
+   - Includes: KNZ, Marketplace operations
+   - Surface: USER, PARTNER
+
+4. **SRV-ARB (Escrow Offers & Booking)**
+   - Booking and escrow services
+   - Includes: ARB, Booking operations
+   - Surface: USER, PARTNER
+
+5. **SRV-WLT (Wallet & Ledger)**
+   - Financial wallet and ledger operations
+   - Includes: WLT, Financial transactions
+   - Surface: USER, PARTNER, CAPTAIN, FIELD
+
+6. **SRV-KWD (KoWADER Jobs Board)**
+   - Job board and employment services
+   - Includes: KWD, Job listings
+   - Surface: USER, EMPLOYEE
+
+7. **SRV-SND (Specialized Services & Programs)**
+   - Specialized services and programs
+   - Includes: SND, Special programs
+   - Surface: USER, PARTNER, ADMIN
+
+8. **SRV-MRF (Lost & Found)**
+   - Lost and found services
+   - Includes: MRF, Lost items tracking
+   - Surface: USER, ADMIN
+
+9. **SRV-ESF (Emergency Blood & Donation)**
+   - Emergency and donation services
+   - Includes: ESF, Emergency services
+   - Surface: USER, ADMIN
+
+## ðŸ”„ HORIZONTAL SERVICES (Cross-Cutting Systems)
+### These support all vertical services:
+
+10. **FIN (Finance & Accounting Operations)**
+    - Financial operations and accounting
+    - Supports: All vertical services
+    - Surface: ADMIN, PARTNER
+
+11. **HR (Human Resources & Payroll)**
+    - HR and payroll operations
+    - Supports: All vertical services
+    - Surface: ADMIN, EMPLOYEE
+
+## ðŸ› ï¸ SUPPORTING ENTITIES (Infrastructure)
+### These are not services but supporting infrastructure:
+
+12. **ASSETS (Assets Management)**
+    - File storage and asset management
+    - Supports: All services
+
+13. **CONTROLPLANE (Control Plane)**
+    - Administrative and control operations
+    - Surface: ADMIN

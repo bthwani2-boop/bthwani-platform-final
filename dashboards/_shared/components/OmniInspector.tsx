@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState } from 'react';
@@ -54,17 +56,17 @@ export const OmniInspector: React.FC<OmniInspectorProps> = ({ entityId, entityTy
       setIsLoading(true);
       try {
         // TODO: Replace with actual API calls
-        const [relationsRes, auditRes, varsRes, evidenceRes] = await Promise.all([
-          fetch(`/api/entities/${entityId}/relations`),
-          fetch(`/api/entities/${entityId}/audit`),
-          fetch(`/api/entities/${entityId}/variables`),
-          fetch(`/api/entities/${entityId}/evidence`),
+        const [relationsData, auditData, varsData, evidenceData] = await Promise.all([
+          fetchClient<{ relations?: any[] }>(`/api/entities/${entityId}/relations`),
+          fetchClient<{ entries?: any[] }>(`/api/entities/${entityId}/audit`),
+          fetchClient<{ variables?: any[] }>(`/api/entities/${entityId}/variables`),
+          fetchClient<{ evidence?: any[] }>(`/api/entities/${entityId}/evidence`),
         ]);
 
-        setRelations((await relationsRes.json()).relations || []);
-        setAuditTrail((await auditRes.json()).entries || []);
-        setVariables((await varsRes.json()).variables || []);
-        setEvidence((await evidenceRes.json()).evidence || []);
+        setRelations(relationsData.relations || []);
+        setAuditTrail(auditData.entries || []);
+        setVariables(varsData.variables || []);
+        setEvidence(evidenceData.evidence || []);
       } catch (error) {
         console.error('Failed to fetch inspector data:', error);
       } finally {

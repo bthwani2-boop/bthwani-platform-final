@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -44,8 +46,7 @@ export const GatesBar: React.FC<GatesBarProps> = ({
       setIsLoading(true);
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/guards/status');
-        const data = await response.json();
+        const data = await fetchClient('/api/guards/status');
         setGateStatuses(data.gates || []);
       } catch (error) {
         console.error('Failed to fetch gate statuses:', error);

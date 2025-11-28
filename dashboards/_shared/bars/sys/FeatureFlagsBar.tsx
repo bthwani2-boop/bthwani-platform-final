@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -33,8 +35,7 @@ export const FeatureFlagsBar: React.FC<FeatureFlagsBarProps> = ({
       setIsLoading(true);
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/feature-flags');
-        const data = await response.json();
+        const data = await fetchClient('/api/feature-flags');
         setFlags(data.flags || []);
       } catch (error) {
         console.error('Failed to fetch feature flags:', error);
@@ -54,13 +55,15 @@ export const FeatureFlagsBar: React.FC<FeatureFlagsBarProps> = ({
         await onToggle(flag.id, !flag.enabled);
       } else {
         // Default API call
-        const response = await fetch(`/api/feature-flags/${flag.id}/toggle`, {
+        const data = await fetchClient(
+          `/api/feature-flags/${flag.id}/toggle`,
+          {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ enabled: !flag.enabled }),
-        });
+          }
+        );
 
-        if (!response.ok) {
+        if (!data.success) {
           throw new Error('Toggle failed');
         }
       }
