@@ -223,8 +223,22 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run routes parity guard (fail for SSoT)
+      - name: Run routes parity guard (STRICT mode for SSoT)
         run: GUARDS_MODE=fail node scripts/guard_routes_parity.mjs --services=kwd,mrf,knz,esf,amn
+
+  guard_parity_strict:
+    name: 'guards / G-PARITY-STRICT'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run complete parity check (STRICT mode)
+        run: GUARDS_MODE=fail tsx scripts/check-routes-parity.ts
 
   guard_http_shared:
     name: 'guards / G-HTTP-SHARED'
@@ -445,6 +459,7 @@ jobs:
       - guard_trace
       - guard_parity
       - guard_routes_parity_ssot
+      - guard_parity_strict
       - guard_http_shared
       - oas_validation
       - guard_snapshot_stale_block
