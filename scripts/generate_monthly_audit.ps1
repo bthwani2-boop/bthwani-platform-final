@@ -23,8 +23,8 @@ Write-Host "`n📋 Collecting metrics..." -ForegroundColor Blue
 
 # 1. Load core data
 try {
-    $oasData = Import-Csv "registry/master/Master_OAS_OPERATIONS.csv"
-    $traceData = Import-Csv "registry/master/Master_TRACEABILITY.csv"
+    $oasData = Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv"
+    $traceData = Import-Csv "contracts/trace/Master_TRACEABILITY.csv"
     $metrics.OASOperations = $oasData.Count
     $metrics.TRACEOperations = $traceData.Count
 
@@ -97,10 +97,22 @@ $reportLines = @(
     "| Metric | Value | Status |",
     "|--------|-------|--------|",
     "| OAS Operations | $($metrics.OASOperations) | Active |",
-    "| TRACE Records | $($metrics.TRACEOperations) | Active |",
-    "| Coverage (OAS ↔ TRACE) | $($metrics.CoveragePercent)% | $(if ($metrics.CoveragePercent -ge 65) { "Good" } else { "Needs Attention" }) |",
-    "| Services | $($metrics.ServiceCount) | Classified |",
-    "| Data Quality Issues | $($metrics.IssuesFound) | $(if ($metrics.IssuesFound -eq 0) { "None" } else { "Found" }) |",
+    "| TRACE Records | $($metrics.TRACEOperations) | Active |"
+)
+
+# Add coverage line with proper formatting
+$coverageStatus = if ($metrics.CoveragePercent -ge 65) { "Good" } else { "Needs Attention" }
+$reportLines += "| Coverage (OAS ↔ TRACE) | $($metrics.CoveragePercent)% | $coverageStatus |"
+
+# Add services line
+$reportLines += "| Services | $($metrics.ServiceCount) | Classified |"
+
+# Add issues line with proper formatting
+$issuesStatus = if ($metrics.IssuesFound -eq 0) { "None" } else { "Found" }
+$reportLines += "| Data Quality Issues | $($metrics.IssuesFound) | $issuesStatus |"
+
+$reportLines += @(
+    "",
     "",
     "## Coverage Analysis",
     "",

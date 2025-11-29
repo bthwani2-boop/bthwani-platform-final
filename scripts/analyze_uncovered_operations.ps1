@@ -2,8 +2,8 @@
 Write-Host "Analyzing uncovered OAS operations..." -ForegroundColor Green
 
 # Load data
-$oasData = Import-Csv "registry/master/Master_OAS_OPERATIONS.csv"
-$traceData = Import-Csv "registry/master/Master_TRACEABILITY.csv"
+$oasData = Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv"
+$traceData = Import-Csv "contracts/trace/Master_TRACEABILITY.csv"
 
 Write-Host "Loaded $($oasData.Count) OAS operations and $($traceData.Count) TRACE records" -ForegroundColor Cyan
 

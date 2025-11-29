@@ -203,7 +203,7 @@ def prepare_oas_additions():
 
     # Check for duplicates that might already exist
     print("\nChecking for potential duplicates...")
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
     existing_oas_keys = set()
 
     with open(oas_file, 'r', encoding='utf-8-sig') as f:

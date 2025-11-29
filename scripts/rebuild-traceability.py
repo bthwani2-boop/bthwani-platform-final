@@ -33,7 +33,7 @@ def write_csv_report(file_path, operations):
 
 def load_existing_traceability():
     """Load existing traceability data to preserve any manual entries"""
-    file_path = "registry/master-ops/Master_TRACEABILITY.csv"
+    file_path = "contracts/trace/Master_TRACEABILITY.csv"
     if os.path.exists(file_path):
         try:
             return load_csv_with_fallback(file_path)

@@ -56,13 +56,14 @@ Write-Host "------------------------------------------------------------"
 Write-Host "[STEP 1] Locate Master files" -ForegroundColor Yellow
 Write-Host "------------------------------------------------------------"
 
-# استخدام ملفات registry/master/ فقط كمصدر رسمي لـ SSoT
+# استخدام ملفات contracts/ كمصدر رسمي لـ SSoT (Phase 3 migration)
+$contractsDir = Join-Path $RepoRoot "contracts"
 $registryMasterDir = Join-Path $RepoRoot "registry/master"
 
 $masterOperationsUniverseFile = Get-Item (Join-Path $registryMasterDir "Master_OPERATIONS_UNIVERSE_normalized.csv") -ErrorAction SilentlyContinue
 $masterOperationsSurfacesFile = Get-Item (Join-Path $registryMasterDir "Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv") -ErrorAction SilentlyContinue
-$masterOASFile                 = Get-Item (Join-Path $registryMasterDir "Master_OAS_OPERATIONS.csv") -ErrorAction SilentlyContinue
-$masterTraceFile               = Get-Item (Join-Path $registryMasterDir "Master_TRACEABILITY.csv") -ErrorAction SilentlyContinue
+$masterOASFile                 = Get-Item (Join-Path $contractsDir "master/Master_OAS_OPERATIONS.csv") -ErrorAction SilentlyContinue
+$masterTraceFile               = Get-Item (Join-Path $contractsDir "trace/Master_TRACEABILITY.csv") -ErrorAction SilentlyContinue
 $iaMapFiles                    = Find-SingleFile -Root $RepoRoot -Pattern "IA_MAP.json" -AllowMultiple
 
 Write-Host ""

@@ -143,7 +143,7 @@ def main():
     print("Starting Operations to Screens linking...")
 
     # Load data
-    screens_file = "registry/master/Master_SCREENS_CATALOG.csv"
+    screens_file = "contracts/ui/Master_SCREENS_CATALOG.csv"
     operations_file = "registry/master/Master_OPERATIONS_UNIVERSE.csv"
 
     if not os.path.exists(screens_file):

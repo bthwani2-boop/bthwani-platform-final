@@ -8,9 +8,9 @@
 
 ### **1. Master_Files_SSoT.md**
 **الغرض:** القواعد الأساسية ومصادر البيانات الرسمية
-- ✅ **ما هو SSoT** (registry/master/ فقط)
+- ✅ **ما هو SSoT** (contracts/ فقط - Phase 3 Migration)
 - ✅ **ما هو أرشيف** (legacy/ فقط)
-- ✅ **ما هو تقارير** (registry/master-ops/ فقط)
+- ✅ **ما هو تقارير** (reports/ و artifacts/ فقط - Phase 4)
 - ✅ **قواعد الاستخدام والتحديث**
 
 ### **2. DEVELOPER_GUIDE.md**

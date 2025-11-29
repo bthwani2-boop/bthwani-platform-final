@@ -106,7 +106,7 @@ def generate_oas_classification():
     print("=" * 70)
 
     # File paths
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
 
     # Output file
     output_file = "reports/parity/OAS_surface_classification.csv"

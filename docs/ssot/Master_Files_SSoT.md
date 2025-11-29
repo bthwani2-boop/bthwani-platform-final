@@ -2,7 +2,7 @@
 
 ## 📋 **القاعدة الأساسية:**
 
-**جميع ملفات Master يجب أن تكون في `registry/master/` فقط كمصدر رسمي وحيد للحقيقة.**
+**جميع ملفات Master الرسمية يجب أن تكون في `contracts/` فقط كمصدر رسمي وحيد للحقيقة (Phase 3 Migration).**
 
 ## 📈 **الحالة الحالية - محدثة نوفمبر 2025:**
 
@@ -28,9 +28,10 @@
 | **Master_OPERATIONS_UNIVERSE_normalized.csv** | `registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv` | الكون المطبوع والمنظم (صراعات محلولة 100%) | ✅ نشط |
 | **Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv** | `registry/master/Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv` | الكون للأسطح والواجهات (تداخل 100%) | ✅ نشط |
 | **Master_OpenAPI.yaml** | `registry/master/Master_OpenAPI.yaml` | مواصفات OpenAPI الرسمية (2,009 عملية فريدة) | ✅ نشط |
-| **Master_OAS_OPERATIONS.csv** | `registry/master/Master_OAS_OPERATIONS.csv` | عمليات OpenAPI المستخرجة (2,367 عملية) | ✅ نشط |
-| **Master_TRACEABILITY.csv** | `registry/master/Master_TRACEABILITY.csv` | جدول التتبع الرسمي (أعمدة موحدة) | ✅ نشط |
-| **IA_MAP.json** | `registry/ia/IA_MAP.json` | معمارية المعلومات الرسمية | ✅ نشط |
+| **Master_OAS_OPERATIONS.csv** | `contracts/master/Master_OAS_OPERATIONS.csv` | عمليات OpenAPI المستخرجة (2,367 عملية) | ✅ PRIMARY_SSOT |
+| **Master_TRACEABILITY.csv** | `contracts/trace/Master_TRACEABILITY.csv` | جدول التتبع الرسمي (أعمدة موحدة) | ✅ PRIMARY_SSOT |
+| **Master_SCREENS_CATALOG.csv** | `contracts/ui/Master_SCREENS_CATALOG.csv` | كتالوج الشاشات الرسمي | ✅ PRIMARY_SSOT |
+| **IA_MAP.json** | `contracts/ia/IA_MAP.json` | معمارية المعلومات الرسمية | ✅ PRIMARY_SSOT |
 
 ## 🔄 **التحديثات الأخيرة (نوفمبر 2025):**
 
@@ -50,7 +51,7 @@
 - ✅ **W2-T2:** حل جميع الصراعات (conflict_resolved = 100%)
 
 ### **Wave 1 - تثبيت SSoT:**
-- ✅ **W1-T1:** اعتبار registry/master/ المصدر الوحيد للحقيقة
+- ✅ **W1-T1:** اعتبار registry/master/ المصدر الوحيد للحقيقة (Phase 3: انتقل إلى contracts/)
 - ✅ **W1-T2:** توحيد IA_MAP.json
 
 ## 📊 **جودة البيانات والتغطية الحالية:**
@@ -101,15 +102,17 @@ reports/
 
 ## 🔒 **قواعد الاستخدام:**
 
-### ✅ **المسموح:**
-- **قراءة من `registry/master/`** فقط للحصول على البيانات الرسمية
-- **الكتابة إلى `registry/master/`** فقط للتحديثات الرسمية
-- **استخدام ملفات `registry/master-ops/`** للتقارير والتشخيص فقط
+### ✅ **المسموح (Phase 3 Update):**
+- **قراءة من `contracts/`** فقط للحصول على البيانات الرسمية (PRIMARY_SSOT)
+- **قراءة من `registry/master/`** فقط للملفات غير المنقولة (LEGACY_MIRROR)
+- **الكتابة إلى `contracts/`** فقط للتحديثات الرسمية
+- **استخدام ملفات `reports/`** للتقارير والتشخيص فقط
+- **استخدام ملفات `artifacts/`** للمنتجات المبنية
 
 ### ❌ **الممنوع:**
 - استخدام أي ملف من `legacy/` كمصدر للحقيقة
-- الكتابة إلى أي ملف خارج `registry/master/`
-- الاعتماد على ملفات `registry/master-ops/` في عمليات SSoT
+- الكتابة إلى أي ملف خارج `contracts/`
+- الاعتماد على ملفات `registry/master/` المنقولة (استخدم contracts/)
 
 ## 🔧 **السكريبتات والأدوات المحدثة:**
 
@@ -134,13 +137,15 @@ reports/
 
 ### **فحص الملفات المستخدمة:**
 ```bash
-# يجب أن تظهر فقط ملفات registry/master/
-find . -name "*Master_*.csv" -o -name "*Master_*.yaml" | grep -v legacy
+# يجب أن تظهر ملفات contracts/ كـ PRIMARY_SSOT و registry/master/ كـ LEGACY_MIRROR
+find contracts/ -name "*Master_*.csv" -o -name "*Master_*.json"
+find registry/master/ -name "*Master_*.csv" -o -name "*Master_*.yaml" -o -name "*Master_*.json"
 ```
 
 ### **فحص السكريبتات:**
 ```bash
-# يجب أن تستخدم registry/master/ فقط
+# يجب أن تستخدم contracts/ للملفات المنقولة و registry/master/ للبقية
+grep -r "contracts/" scripts/
 grep -r "registry/master" scripts/
 ```
 
@@ -153,14 +158,14 @@ grep -r "registry/master" scripts/
 ### **فحص جودة البيانات:**
 ```bash
 # عد العمليات في كل ملف رئيسي
-Import-Csv "registry/master/Master_OAS_OPERATIONS.csv" | Measure-Object | Select-Object Count
-Import-Csv "registry/master/Master_TRACEABILITY.csv" | Where-Object { $_.Method -and $_.Path } | Measure-Object | Select-Object Count
+Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv" | Measure-Object | Select-Object Count
+Import-Csv "contracts/trace/Master_TRACEABILITY.csv" | Where-Object { $_.Method -and $_.Path } | Measure-Object | Select-Object Count
 ```
 
 ## 🎯 **الغرض والضمانات:**
 
 ### **ما يوفره هذا الملف:**
-- ✅ **SSoT واضح:** registry/master/ هو المصدر الوحيد للحقيقة
+- ✅ **SSoT واضح:** contracts/ هو المصدر الرسمي (PRIMARY_SSOT)، registry/master/ هو مرآة أرشيفية (LEGACY_MIRROR)
 - ✅ **أرشيف محمي:** legacy/ محمي من التعديلات العرضية
 - ✅ **تقارير مفصولة:** registry/master-ops/ للتشخيص فقط
 - ✅ **جودة مضمونة:** إحصائيات محدثة ودقيقة

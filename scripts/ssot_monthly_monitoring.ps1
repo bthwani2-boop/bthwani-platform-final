@@ -12,7 +12,7 @@ $traceCount = 0
 
 # 1. Check Master Files Existence
 Write-Host "`n📁 Phase 1: Master Files Check" -ForegroundColor Green
-$masterFiles = @("registry/master/Master_OAS_OPERATIONS.csv", "registry/master/Master_TRACEABILITY.csv", "registry/master/Master_OpenAPI.yaml")
+$masterFiles = @("contracts/master/Master_OAS_OPERATIONS.csv", "contracts/trace/Master_TRACEABILITY.csv", "registry/master/Master_OpenAPI.yaml")
 foreach ($file in $masterFiles) {
     if (Test-Path $file) {
         Write-Host "✅ Found: $file" -ForegroundColor Green
@@ -24,13 +24,13 @@ foreach ($file in $masterFiles) {
 
 # 2. Check Record Counts
 Write-Host "`n📊 Phase 2: Data Volume Check" -ForegroundColor Green
-if (Test-Path "registry/master/Master_OAS_OPERATIONS.csv") {
-    $oasCount = (Import-Csv "registry/master/Master_OAS_OPERATIONS.csv").Count
+if (Test-Path "contracts/master/Master_OAS_OPERATIONS.csv") {
+    $oasCount = (Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv").Count
     Write-Host "📋 OAS Operations: $oasCount" -ForegroundColor Cyan
     if ($oasCount -lt 2300) { $warnings++ }
 }
-if (Test-Path "registry/master/Master_TRACEABILITY.csv") {
-    $traceCount = (Import-Csv "registry/master/Master_TRACEABILITY.csv").Count
+if (Test-Path "contracts/trace/Master_TRACEABILITY.csv") {
+    $traceCount = (Import-Csv "contracts/trace/Master_TRACEABILITY.csv").Count
     Write-Host "🔗 Traceability Records: $traceCount" -ForegroundColor Cyan
     if ($traceCount -lt 55000) { $warnings++ }
 }
@@ -47,8 +47,8 @@ if ($oasCount -gt 0) {
 
 # 4. Data Quality
 Write-Host "`n🔍 Phase 4: Data Quality" -ForegroundColor Green
-if (Test-Path "registry/master/Master_OAS_OPERATIONS.csv") {
-    $oasData = Import-Csv "registry/master/Master_OAS_OPERATIONS.csv"
+if (Test-Path "contracts/master/Master_OAS_OPERATIONS.csv") {
+    $oasData = Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv"
     $duplicates = $oasData | Group-Object operationId | Where-Object { $_.Count -gt 1 }
     if ($duplicates.Count -gt 0) {
         Write-Host "❌ Found $($duplicates.Count) duplicate operationIds" -ForegroundColor Red

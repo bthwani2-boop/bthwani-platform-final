@@ -18,7 +18,7 @@ def add_operations_to_oas():
 
     # Files
     prepared_file = "reports/trace/prepared_oas_additions.csv"
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
 
     print(f"Reading prepared operations: {prepared_file}")
     prepared_operations = []
@@ -168,7 +168,7 @@ def verify_addition():
 
     print("\nVerifying additions...")
 
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
     prepared_file = "reports/trace/prepared_oas_additions.csv"
 
     # Read final OAS

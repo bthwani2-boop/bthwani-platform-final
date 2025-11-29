@@ -19,7 +19,7 @@ def generate_oas_surfaces_parity():
     print("=" * 70)
 
     # File paths
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
     surfaces_file = "registry/master/Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv"
 
     # Output directory

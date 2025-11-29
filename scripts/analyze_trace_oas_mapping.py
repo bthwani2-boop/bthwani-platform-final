@@ -18,8 +18,8 @@ def analyze_trace_oas_mapping():
     print("=" * 70)
 
     # File paths
-    trace_file = "registry/master/Master_TRACEABILITY.csv"
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
+    trace_file = "contracts/trace/Master_TRACEABILITY.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
 
     print(f"Reading TRACE file: {trace_file}")
     trace_rows = []

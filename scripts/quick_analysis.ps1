@@ -15,7 +15,7 @@ Write-Host "   Duplicate op_uid: $($duplicates.Count)" -ForegroundColor $(if ($d
 
 # 2. OAS ↔ Surfaces
 Write-Host "`n2. OAS ↔ Surfaces" -ForegroundColor Cyan
-$oas = Import-Csv "registry/master/Master_OAS_OPERATIONS.csv"
+$oas = Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv"
 $surfaces = Import-Csv "registry/master/Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv"
 
 $oasKeys = $oas | ForEach-Object { "$($_.method) $($_.path)" } | Sort-Object | Get-Unique
@@ -32,7 +32,7 @@ Write-Host "   Surfaces without OAS: $($surfacesKeys.Count - $intersection.Count
 
 # 3. OAS ↔ TRACEABILITY
 Write-Host "`n3. OAS ↔ TRACEABILITY" -ForegroundColor Cyan
-$trace = Import-Csv "registry/master/Master_TRACEABILITY.csv"
+$trace = Import-Csv "contracts/trace/Master_TRACEABILITY.csv"
 
 $traceKeys = $trace | Where-Object { $_.Method -and $_.Path } | ForEach-Object { "$($_.Method) $($_.Path)" } | Sort-Object | Get-Unique
 

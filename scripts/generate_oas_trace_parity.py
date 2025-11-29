@@ -18,8 +18,8 @@ def generate_oas_trace_parity():
     print("=" * 70)
 
     # File paths
-    oas_file = "registry/master/Master_OAS_OPERATIONS.csv"
-    trace_file = "registry/master/Master_TRACEABILITY.csv"
+    oas_file = "contracts/master/Master_OAS_OPERATIONS.csv"
+    trace_file = "contracts/trace/Master_TRACEABILITY.csv"
 
     # Output directory
     output_dir = "reports/trace"

@@ -26,10 +26,10 @@ registry/
 
 ## ✅ القواعد الأساسية
 
-### 1. استخدم فقط `registry/master/`
+### 1. استخدم فقط `contracts/` للملفات الرسمية
 ```bash
-# ✅ صحيح
-Import-Csv "registry/master/Master_OAS_OPERATIONS.csv"
+# ✅ صحيح - PHASE 3 MIGRATION
+Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv"
 
 # ❌ خطأ - لا تستخدم
 Import-Csv "legacy/operations/Master_OAS_OPERATIONS.csv"
@@ -38,7 +38,7 @@ Import-Csv "legacy/operations/Master_OAS_OPERATIONS.csv"
 ### 2. لا تقم بتعديل الملفات مباشرة
 ```bash
 # ❌ خطأ
-# لا تقم بتحرير ملفات registry/master/ مباشرة
+# لا تقم بتحرير ملفات contracts/ مباشرة
 
 # ✅ صحيح
 # استخدم السكريبتات الرسمية للتحديثات
@@ -47,7 +47,7 @@ Import-Csv "legacy/operations/Master_OAS_OPERATIONS.csv"
 ### 3. راجع التغييرات قبل التطبيق
 ```bash
 # ⚠️  تحقق من التغييرات قبل دمجها
-git diff registry/master/
+git diff contracts/
 ```
 
 ## 🔧 الاستخدام العملي
@@ -56,7 +56,7 @@ git diff registry/master/
 
 ```powershell
 # تحميل جميع عمليات OAS
-$oasOperations = Import-Csv "registry/master/Master_OAS_OPERATIONS.csv"
+$oasOperations = Import-Csv "contracts/master/Master_OAS_OPERATIONS.csv"
 
 # البحث عن عملية محددة
 $specificOp = $oasOperations | Where-Object { $_.operationId -eq "getUserProfile" }
@@ -69,7 +69,7 @@ $specificOp | Format-List
 
 ```powershell
 # تحميل بيانات التتبع
-$traceData = Import-Csv "registry/master/Master_TRACEABILITY.csv"
+$traceData = Import-Csv "contracts/trace/Master_TRACEABILITY.csv"
 
 # البحث عن شاشة محددة
 $screenTrace = $traceData | Where-Object { $_.screen_id -eq "user-profile" }
@@ -171,7 +171,7 @@ $postOperations = $oasOperations | Where-Object { $_.method -eq "POST" }
 ### مشكلة: ملف مفقود
 
 ```
-❌ MISSING: registry/master/Master_OAS_OPERATIONS.csv
+❌ MISSING: contracts/master/Master_OAS_OPERATIONS.csv
 ```
 
 **الحل:**
@@ -205,12 +205,12 @@ $postOperations = $oasOperations | Where-Object { $_.method -eq "POST" }
 
 ### قبل البدء في التطوير
 - [ ] قرأت `docs/ssot/Master_Files_SSoT.md`
-- [ ] فهمت أن `registry/master/` هو المصدر الوحيد
+- [ ] فهمت أن `contracts/` هو المصدر الوحيد للملفات الرسمية (Phase 3)
 - [ ] راجعت `docs/ssot/SSOT_CURRENT_STATUS.md` للإحصائيات الحالية
 
 ### أثناء التطوير
-- [ ] استخدمت البيانات من `registry/master/` فقط
-- [ ] لم أعدل أي ملف في `registry/master/` مباشرة
+- [ ] استخدمت البيانات من `contracts/` فقط
+- [ ] لم أعدل أي ملف في `contracts/` مباشرة
 - [ ] تحققت من اتساق البيانات
 
 ### قبل دمج الكود

@@ -106,7 +106,7 @@ def validate_service_code_consistency():
 
     files_to_check = [
         ("registry/master/Master_ROUTES_BACKEND.csv", "service_code"),
-        ("registry/master/Master_OAS_OPERATIONS.csv", "service_code"),
+        ("contracts/master/Master_OAS_OPERATIONS.csv", "service_code"),
         ("registry/master/Master_DASH_ACTIONS.csv", "related_service"),
         ("registry/master/Master_ROUTES_FRONTEND.csv", "surface_id")
     ]
@@ -134,7 +134,7 @@ def validate_datetime_formats():
 
     files_to_check = [
         "registry/master/Master_ROUTES_BACKEND.csv",
-        "registry/master/Master_OAS_OPERATIONS.csv",
+        "contracts/master/Master_OAS_OPERATIONS.csv",
         "registry/master/Master_DASH_ACTIONS.csv",
         "registry/master/Master_ROUTES_FRONTEND.csv"
     ]
@@ -165,7 +165,7 @@ def validate_boolean_fields():
 
     files_to_check = [
         "registry/master/Master_ROUTES_BACKEND.csv",
-        "registry/master/Master_OAS_OPERATIONS.csv",
+        "contracts/master/Master_OAS_OPERATIONS.csv",
         "registry/master/Master_DASH_ACTIONS.csv",
         "registry/master/Master_ROUTES_FRONTEND.csv"
     ]
@@ -193,7 +193,7 @@ def validate_file_paths():
 
     files_to_check = [
         ("registry/master/Master_ROUTES_BACKEND.csv", "source_file"),
-        ("registry/master/Master_OAS_OPERATIONS.csv", "source_file"),
+        ("contracts/master/Master_OAS_OPERATIONS.csv", "source_file"),
         ("registry/master/Master_DASH_ACTIONS.csv", "source_file"),
         ("registry/master/Master_ROUTES_FRONTEND.csv", "source_file")
     ]
