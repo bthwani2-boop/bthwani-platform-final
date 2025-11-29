@@ -1,7 +1,7 @@
-{
+﻿{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BThwani Repository Structure Target (SSoT)",
-  "description": "الشجرة المستهدفة الرسمية للمستودع - أي انحراف يُعتبر مخالفة",
+  "description": "Ø§Ù„Ø´Ø¬Ø±Ø© Ø§Ù„Ù…Ø³ØªÙ‡Ø¯ÙØ© Ø§Ù„Ø±Ø³Ù…ÙŠØ© Ù„Ù„Ù…Ø³ØªÙˆØ¯Ø¹ - Ø£ÙŠ Ø§Ù†Ø­Ø±Ø§Ù ÙŠÙØ¹ØªØ¨Ø± Ù…Ø®Ø§Ù„ÙØ©",
   "version": "2.1.0-phase2",
   "lastUpdated": "2025-11-29T17:30:00.000Z",
   "phase2_status": "COMPLETED - Target directories created",
@@ -344,18 +344,18 @@
       {
         "id": "G-LEDGER-INVARIANTS",
         "name": "Ledger Invariants Guard",
-        "description": "ثوابت المحفظة المالية"
+        "description": "Ø«ÙˆØ§Ø¨Øª Ø§Ù„Ù…Ø­ÙØ¸Ø© Ø§Ù„Ù…Ø§Ù„ÙŠØ©"
       },
       {
         "id": "G-IDEMPOTENCY",
         "name": "Idempotency Guard",
-        "description": "Idempotency-Key على POSTs",
+        "description": "Idempotency-Key Ø¹Ù„Ù‰ POSTs",
         "script": "scripts/guard-idempotency.ts"
       },
       {
         "id": "G-WEBHOOK-HMAC",
         "name": "Webhook HMAC Guard",
-        "description": "HMAC ≤300s replay window",
+        "description": "HMAC â‰¤300s replay window",
         "script": "scripts/guard-webhook-hmac.ts"
       },
       {
@@ -371,26 +371,26 @@
       {
         "id": "G-TRACE",
         "name": "Trace Coverage Guard",
-        "description": "كل route له trace = 1.0",
+        "description": "ÙƒÙ„ route Ù„Ù‡ trace = 1.0",
         "threshold": 1.0
       },
       {
         "id": "G-PARITY",
         "name": "Parity Ratio Guard",
-        "description": "OpenAPI ↔ Backend parity",
+        "description": "OpenAPI â†” Backend parity",
         "threshold": 0.9,
         "script": "scripts/check-routes-parity.ts"
       },
       {
         "id": "G-NO-SECRETS",
         "name": "No Secrets Guard",
-        "description": "لا secrets في الكود",
+        "description": "Ù„Ø§ secrets ÙÙŠ Ø§Ù„ÙƒÙˆØ¯",
         "script": "scripts/guard_secrets.mjs"
       },
       {
         "id": "G-REPO-STRUCT",
         "name": "Repo Structure Guard",
-        "description": "بنية المستودع تطابق Target"
+        "description": "Ø¨Ù†ÙŠØ© Ø§Ù„Ù…Ø³ØªÙˆØ¯Ø¹ ØªØ·Ø§Ø¨Ù‚ Target"
       }
     ]
   },
@@ -488,9 +488,9 @@
       }
     },
     "migrationPlan": {
-      "phase2_completed": "✅ Target directory structure created (contracts/, artifacts/, config/)",
-      "phase3_pending": "🔄 Migrate SSoT files from registry/ to contracts/",
-      "phase4_pending": "🔄 Update all scripts and references to use contracts/",
+      "phase2_completed": "âœ… Target directory structure created (contracts/, artifacts/, config/)",
+      "phase3_pending": "ðŸ”„ Migrate SSoT files from registry/ to contracts/",
+      "phase4_pending": "ðŸ”„ Update all scripts and references to use contracts/",
       "registry_status": "TEMPORARY - Will be migrated to contracts/ in Phase 3"
     }
   },
@@ -498,14 +498,15 @@
   "phase2_completion": {
     "timestamp": "2025-11-29T17:30:00.000Z",
     "actions_completed": [
-      "✅ Created contracts/ with subdirectories (master, ui, trace, runtime, ia)",
-      "✅ Created artifacts/ with subdirectories (final-build)",
-      "✅ Created config/ directory",
-      "✅ Updated STRUCT_REPO_TREE_TARGET.json with directory categories",
-      "✅ Added migration plan and status tracking"
+      "âœ… Created contracts/ with subdirectories (master, ui, trace, runtime, ia)",
+      "âœ… Created artifacts/ with subdirectories (final-build)",
+      "âœ… Created config/ directory",
+      "âœ… Updated STRUCT_REPO_TREE_TARGET.json with directory categories",
+      "âœ… Added migration plan and status tracking"
     ],
     "next_phase": "Phase 3 - Migrate SSoT files to contracts/",
     "status": "COMPLETED"
   }
 }
+
 

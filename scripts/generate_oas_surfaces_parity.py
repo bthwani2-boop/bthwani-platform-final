@@ -29,9 +29,15 @@ def generate_oas_surfaces_parity():
     print(f"Reading OAS file: {oas_file}")
     oas_data = []
     with open(oas_file, 'r', encoding='utf-8-sig') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            oas_data.append(row)
+        lines = f.readlines()
+
+    # Skip comment lines (starting with #)
+    data_lines = [line for line in lines if not line.strip().startswith('#')]
+
+    from io import StringIO
+    reader = csv.DictReader(data_lines)
+    for row in reader:
+        oas_data.append(row)
 
     print(f"Reading Surfaces file: {surfaces_file}")
     surfaces_data = []

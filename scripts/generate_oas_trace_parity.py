@@ -29,9 +29,15 @@ def generate_oas_trace_parity():
     print(f"Reading OAS file: {oas_file}")
     oas_rows = []
     with open(oas_file, 'r', encoding='utf-8-sig') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            oas_rows.append(row)
+        lines = f.readlines()
+
+    # Skip comment lines (starting with #)
+    data_lines = [line for line in lines if not line.strip().startswith('#')]
+
+    from io import StringIO
+    reader = csv.DictReader(data_lines)
+    for row in reader:
+        oas_rows.append(row)
 
     print(f"Reading TRACE file: {trace_file}")
     trace_rows = []

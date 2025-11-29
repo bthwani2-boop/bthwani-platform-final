@@ -1,0 +1,206 @@
+CONTRACTS INTEGRITY GUARD REPORT
+==================================
+
+Execution Time: 2025-11-29T21:27:02.787Z
+Contracts Directory: contracts
+Total Issues: 62
+
+ISSUES FOUND:
+=============
+
+1. MISSING_SUBDIRECTORY: contracts\services
+   Message: Required subdirectory services does not exist
+
+2. MISSING_FILE: contracts\master\Master_OpenAPI.yaml
+   Message: Required SSoT file Master_OpenAPI.yaml does not exist in master/
+
+3. INVALID_FILE: contracts\ia\IA_MAP.json
+   Message: File IA_MAP.json is corrupted or invalid: Expected property name or '}' in JSON at position 4
+
+4. UNEXPECTED_FILE: contracts\README.md
+   Message: Unexpected file in contracts root: README.md
+
+5. MASTER_FILE_OUTSIDE_CONTRACTS: docs\ssot\Master_Files_SSoT.md
+   Message: Master_* file found outside contracts/ directory
+
+6. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\dashboards\Master_SCREENS_CATALOG.csv
+   Message: Master_* file found outside contracts/ directory
+
+7. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\dashboards\Master_SCREENS_CATALOG_raw.csv
+   Message: Master_* file found outside contracts/ directory
+
+8. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\mirrors\Master_OAS_OPERATIONS.csv
+   Message: Master_* file found outside contracts/ directory
+
+9. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\mirrors\Master_RUNTIME_VARS_CATALOG.csv
+   Message: Master_* file found outside contracts/ directory
+
+10. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\mirrors\Master_SCREENS_CATALOG.csv
+   Message: Master_* file found outside contracts/ directory
+
+11. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\mirrors\Master_TRACEABILITY.csv
+   Message: Master_* file found outside contracts/ directory
+
+12. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\operations\Master_OAS_OPERATIONS.csv
+   Message: Master_* file found outside contracts/ directory
+
+13. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\operations\Master_OAS_OPERATIONS.csv.backup.20251129_033458
+   Message: Master_* file found outside contracts/ directory
+
+14. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\operations\Master_TRACEABILITY.csv
+   Message: Master_* file found outside contracts/ directory
+
+15. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\contracts\old_reports\operations\Master_TRACEABILITY_raw.csv
+   Message: Master_* file found outside contracts/ directory
+
+16. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard RUNTIME_VARS_CATALOG.json
+   Message: Master_* file found outside contracts/ directory
+
+17. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard SCREENS_CATALOG.csv
+   Message: Master_* file found outside contracts/ directory
+
+18. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard SCREENS_CATALOG_fixed.csv
+   Message: Master_* file found outside contracts/ directory
+
+19. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard TRACEABILITY.csv
+   Message: Master_* file found outside contracts/ directory
+
+20. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard TRACEABILITY_original.csv
+   Message: Master_* file found outside contracts/ directory
+
+21. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard_OpenAPI.yaml
+   Message: Master_* file found outside contracts/ directory
+
+22. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\dashboards\Master_dashboard_OpenAPI_final.yaml
+   Message: Master_* file found outside contracts/ directory
+
+23. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\master-dashboard\Master_dashboard SCREENS_CATALOG.csv.bak_20251127_210655
+   Message: Master_* file found outside contracts/ directory
+
+24. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\master-dashboard\Master_dashboard TRACEABILITY.csv.bak_20251127_210655
+   Message: Master_* file found outside contracts/ directory
+
+25. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml
+   Message: Master_* file found outside contracts/ directory
+
+26. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-164927
+   Message: Master_* file found outside contracts/ directory
+
+27. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-165823
+   Message: Master_* file found outside contracts/ directory
+
+28. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-165848
+   Message: Master_* file found outside contracts/ directory
+
+29. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-170255
+   Message: Master_* file found outside contracts/ directory
+
+30. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-170859
+   Message: Master_* file found outside contracts/ directory
+
+31. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-175034
+   Message: Master_* file found outside contracts/ directory
+
+32. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-175522
+   Message: Master_* file found outside contracts/ directory
+
+33. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-175916
+   Message: Master_* file found outside contracts/ directory
+
+34. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-180330
+   Message: Master_* file found outside contracts/ directory
+
+35. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI.yaml.bak_20251127-180351
+   Message: Master_* file found outside contracts/ directory
+
+36. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI_before_merge.yaml
+   Message: Master_* file found outside contracts/ directory
+
+37. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI_candidates.txt
+   Message: Master_* file found outside contracts/ directory
+
+38. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI_Comprehensive.yaml
+   Message: Master_* file found outside contracts/ directory
+
+39. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI_Comprehensive_All.yaml
+   Message: Master_* file found outside contracts/ directory
+
+40. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\openapi\Master_OpenAPI_original.yaml
+   Message: Master_* file found outside contracts/ directory
+
+41. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OpenAPI.yaml.backup.20251129_025323
+   Message: Master_* file found outside contracts/ directory
+
+42. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OpenAPI.yaml.backup.20251129_025919
+   Message: Master_* file found outside contracts/ directory
+
+43. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE.csv.backup.20251128_035448
+   Message: Master_* file found outside contracts/ directory
+
+44. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE_20251128-231250.csv
+   Message: Master_* file found outside contracts/ directory
+
+45. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE_conflicts_archive.csv
+   Message: Master_* file found outside contracts/ directory
+
+46. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE_normalized.csv.backup.20251129_025012
+   Message: Master_* file found outside contracts/ directory
+
+47. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE_normalized.csv.backup.20251129_025037
+   Message: Master_* file found outside contracts/ directory
+
+48. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE_normalized.csv.backup.20251129_033144
+   Message: Master_* file found outside contracts/ directory
+
+49. MASTER_FILE_OUTSIDE_CONTRACTS: legacy\operations\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv.backup.20251129_033458
+   Message: Master_* file found outside contracts/ directory
+
+50. MASTER_FILE_OUTSIDE_CONTRACTS: oas\Master_OpenAPI.yaml
+   Message: Master_* file found outside contracts/ directory
+
+51. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_DASH_ACTIONS.csv
+   Message: Master_* file found outside contracts/ directory
+
+52. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OpenAPI.yaml
+   Message: Master_* file found outside contracts/ directory
+
+53. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE.csv
+   Message: Master_* file found outside contracts/ directory
+
+54. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_normalized.csv
+   Message: Master_* file found outside contracts/ directory
+
+55. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv
+   Message: Master_* file found outside contracts/ directory
+
+56. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv
+   Message: Master_* file found outside contracts/ directory
+
+57. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_with_traces.csv
+   Message: Master_* file found outside contracts/ directory
+
+58. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_ROUTES_BACKEND.csv
+   Message: Master_* file found outside contracts/ directory
+
+59. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_ROUTES_FRONTEND.csv
+   Message: Master_* file found outside contracts/ directory
+
+60. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master-ops\Master_RUNTIME_VARS_CATALOG.csv
+   Message: Master_* file found outside contracts/ directory
+
+61. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master-ops\Master_SCREENS_CATALOG.csv
+   Message: Master_* file found outside contracts/ directory
+
+62. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master-ops\Master_TRACEABILITY.csv
+   Message: Master_* file found outside contracts/ directory
+
+REQUIRED STRUCTURE:
+==================
+Directories: master, ui, trace, runtime, ia, services
+
+Required Files by Directory:
+- master/: Master_OpenAPI.yaml
+- ui/: Master_SCREENS_CATALOG.csv
+- trace/: Master_TRACEABILITY.csv
+- runtime/: Master_RUNTIME_VARS_CATALOG.csv
+- ia/: IA_MAP.json

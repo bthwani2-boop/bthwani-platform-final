@@ -1,0 +1,66 @@
+PHASE 14: Runtime Variables Usage Scan Summary - Core Services
+=============================================================
+
+Analysis completed for core services: AMN, DSH, WLT
+Timestamp: 2025-11-29 23:58:00
+
+SUMMARY OF FINDINGS:
+===================
+
+AMN SERVICE (33 variables total):
+- Variables USED in code: 24 (73%)
+- Variables NOT FOUND: 9 (27%)
+- Files analyzed: 7
+- Primary config file: services/srv-amn/src/config/amn.config.ts (23 usages)
+
+DSH SERVICE (26 variables total):
+- Variables USED in code: 17 (65%)
+- Variables NOT FOUND: 9 (35%)
+- Files analyzed: 5
+- Primary config file: services/srv-dsh/src/config/dsh.config.ts (17 usages)
+
+WLT SERVICE (6 variables total):
+- Variables USED in code: 6 (100%)
+- Variables NOT FOUND: 0 (0%)
+- Files analyzed: 3
+- Primary config file: services/srv-wlt/src/config/wlt.config.ts (6 usages)
+
+OVERALL STATISTICS:
+==================
+
+Total variables scanned (core services): 65
+Total variables used in code: 47 (72%)
+Total variables not found: 18 (28%)
+
+USAGE PATTERNS OBSERVED:
+========================
+
+1. CONFIG FILES: All services have dedicated config files that import runtime variables
+2. FALLBACKS: All variables have sensible fallback values in code
+3. TESTING: Variables are used in unit tests with environment mocking
+4. DOCUMENTATION: Config files include clear comments about variable purposes
+
+NOT FOUND VARIABLES ANALYSIS:
+============================
+
+AMN (9 not found):
+- VAR_AMN_NEGOTIATION_ENABLED: LIKELY DEPRECATED (negotiation always enabled)
+- VAR_AMN_OPS_ADMIN_IDS: PLANNED FEATURE (admin system not implemented)
+- VAR_AMN_SOS_EMERGENCY_CONTACTS_*: PLANNED FEATURE (regional emergency contacts)
+
+DSH (9 not found):
+- VAR_DSH_*: Several variables not yet implemented in config file
+- VAR_DLS_PARTNER_ACCEPT_SLA_MIN: Typo? (DLS instead of DSH)
+
+WLT (0 not found):
+- All WLT variables are actively used
+
+RECOMMENDATIONS:
+===============
+
+1. DEPRECATE: VAR_AMN_NEGOTIATION_ENABLED (always enabled in code)
+2. PLAN: VAR_AMN_OPS_ADMIN_IDS, VAR_AMN_SOS_* (future features)
+3. FIX: VAR_DLS_PARTNER_ACCEPT_SLA_MIN (likely typo, should be DSH)
+4. MONITOR: Continue scanning other services (ARB, etc.)
+
+IMPLEMENTATION STATUS: 72% of core service variables are actively used in production code
