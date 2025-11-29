@@ -1,39 +1,74 @@
 ﻿{
-    "version":  "0.0.6-phase1",
-    "updated_at":  "2025-11-29T12:00:00.000Z",
+    "version":  "0.0.7-phase3",
+    "updated_at":  "2025-11-29T18:00:00.000Z",
     "ssot_current_locations": {
-        "description": "Current Single Source of Truth locations (Phase 1 - Pre-reorganization)",
-        "open_api": {
-            "primary_file": "registry/master/Master_OAS_OPERATIONS.csv",
-            "secondary_file": "registry/master/Master_OpenAPI.yaml",
-            "operations_count": 2367,
-            "status": "ACTIVE",
-            "notes": "Master_OAS_OPERATIONS.csv contains all operations, Master_OpenAPI.yaml contains the compiled spec"
+        "description": "Current Single Source of Truth locations (Phase 3 - Post-migration)",
+        "contracts_ssot": {
+            "description": "Primary SSoT locations in contracts/ directory",
+            "open_api": {
+                "primary_file": "contracts/master/Master_OAS_OPERATIONS.csv",
+                "status": "PRIMARY_SSOT",
+                "operations_count": 2367,
+                "notes": "PRIMARY SSoT: Master contract definitions for all HTTP operations"
+            },
+            "screens": {
+                "primary_file": "contracts/ui/Master_SCREENS_CATALOG.csv",
+                "status": "PRIMARY_SSOT",
+                "screens_count": 1450,
+                "notes": "PRIMARY SSoT: Master contract definitions for all UI screens and dashboards"
+            },
+            "traceability": {
+                "primary_file": "contracts/trace/Master_TRACEABILITY.csv",
+                "status": "PRIMARY_SSOT",
+                "records_count": 55814,
+                "notes": "PRIMARY SSoT: Master contract definitions for operation traceability"
+            },
+            "runtime_vars": {
+                "primary_file": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+                "status": "PRIMARY_SSOT",
+                "notes": "PRIMARY SSoT: Master contract definitions for runtime variables and configurations"
+            },
+            "information_architecture": {
+                "primary_file": "contracts/ia/IA_MAP.json",
+                "status": "PRIMARY_SSOT",
+                "notes": "PRIMARY SSoT: Master contract definitions for information architecture and navigation"
+            }
         },
-        "screens": {
-            "primary_file": "registry/master/Master_SCREENS_CATALOG.csv",
-            "status": "ACTIVE",
-            "screens_count": 1450,
-            "notes": "Contains all user-facing screens and dashboards"
+        "legacy_registry_mirror": {
+            "description": "Legacy mirror locations in registry/ (read-only, will be cleaned up)",
+            "open_api": {
+                "mirror_file": "registry/master/Master_OAS_OPERATIONS.csv",
+                "status": "LEGACY_MIRROR",
+                "notes": "LEGACY MIRROR: Read-only copy, do not modify - will be removed after verification"
+            },
+            "screens": {
+                "mirror_file": "registry/master/Master_SCREENS_CATALOG.csv",
+                "status": "LEGACY_MIRROR",
+                "notes": "LEGACY MIRROR: Read-only copy, do not modify - will be removed after verification"
+            },
+            "traceability": {
+                "mirror_file": "registry/master/Master_TRACEABILITY.csv",
+                "status": "LEGACY_MIRROR",
+                "notes": "LEGACY MIRROR: Read-only copy, do not modify - will be removed after verification"
+            },
+            "runtime_vars": {
+                "mirror_file": "registry/master/Master_RUNTIME_VARS_CATALOG.csv",
+                "status": "LEGACY_MIRROR",
+                "notes": "LEGACY MIRROR: Read-only copy, do not modify - will be removed after verification"
+            },
+            "information_architecture": {
+                "mirror_file": "registry/ia/IA_MAP.json",
+                "status": "LEGACY_MIRROR",
+                "notes": "LEGACY MIRROR: Read-only copy, do not modify - will be removed after verification"
+            },
+            "universe": {
+                "mirror_file": "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+                "status": "LEGACY_MIRROR",
+                "operations_count": 2734,
+                "notes": "LEGACY MIRROR: Universe operations - will remain in registry for analysis"
+            }
         },
-        "traceability": {
-            "primary_file": "registry/master/Master_TRACEABILITY.csv",
-            "status": "ACTIVE",
-            "records_count": 55814,
-            "notes": "Contains Method and Path mappings for all operations"
-        },
-        "information_architecture": {
-            "primary_file": "registry/ia/IA_MAP.json",
-            "status": "ACTIVE",
-            "notes": "Contains information architecture and navigation structure"
-        },
-        "universe": {
-            "primary_file": "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
-            "operations_count": 2734,
-            "status": "ACTIVE",
-            "notes": "Normalized operations universe with conflict resolution"
-        },
-        "phase_notes": "This section documents current SSoT locations BEFORE reorganization to contracts/ directory. All files marked as ACTIVE are current sources of truth."
+        "phase_notes": "Phase 3 Migration Complete: contracts/ is now PRIMARY_SSOT, registry/ is LEGACY_MIRROR. All development must use contracts/ paths. Registry files are read-only and will be cleaned up in Phase 4."
     },
     "services":  [
                      {

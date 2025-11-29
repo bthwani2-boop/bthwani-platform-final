@@ -1,4 +1,36 @@
 ﻿
+## PHASE-3-SSOT-MIGRATION-20251129
+
+- **Entity:** PLATFORM SSoT Contracts
+- **Action:** MIGRATE_SSOT_TO_CONTRACTS_DIRECTORY
+- **Status:** ✅ COMPLETED
+- **Date:** 2025-11-29T18:00:00Z
+- **Approver:** Platform Governance
+- **Scope:** Migrate SSoT files to contracts/ directory while preserving legacy copies
+- **Description:**
+  - Copied all Master_* files from registry/master/ to contracts/ subdirectories
+  - Migrated runtime variables catalog to contracts/runtime/
+  - Migrated IA_MAP.json to contracts/ia/
+  - Updated SSoT_INDEX.json to reflect new PRIMARY_SSOT locations
+  - Marked registry/ files as LEGACY_MIRROR (read-only)
+  - Preserved all original files for safety and verification
+- **Files Migrated:**
+  - `contracts/master/Master_OAS_OPERATIONS.csv` ← `registry/master/Master_OAS_OPERATIONS.csv`
+  - `contracts/ui/Master_SCREENS_CATALOG.csv` ← `registry/master/Master_SCREENS_CATALOG.csv`
+  - `contracts/trace/Master_TRACEABILITY.csv` ← `registry/master/Master_TRACEABILITY.csv`
+  - `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv` ← `registry/master/Master_RUNTIME_VARS_CATALOG.csv`
+  - `contracts/ia/IA_MAP.json` ← `registry/ia/IA_MAP.json`
+- **Files Modified:**
+  - `registry/SSOT_INDEX.json` - Updated ssot_current_locations with contracts/ as PRIMARY_SSOT and registry/ as LEGACY_MIRROR
+- **Safety Measures:**
+  - All original files preserved in registry/ (read-only)
+  - Copy operation used instead of move
+  - No deletions performed
+  - Legacy mirrors available for verification
+- **Next Phase:** Phase 4 - Update scripts and references to use contracts/
+
+---
+
 ## PHASE-2-TARGET-STRUCTURE-20251129
 
 - **Entity:** PLATFORM Repository Structure
