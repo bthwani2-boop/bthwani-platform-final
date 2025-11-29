@@ -151,14 +151,18 @@ function validateFileConsistency() {
             issues.push({
                 type: 'unexpected_file',
                 path: itemPath,
-                message: `Unexpected file in contracts root: ${item}`
+                message: `⚠️ LOW: Unexpected file '${item}' found in contracts/ root. Only SSoT subdirectories should be here.`,
+                severity: 'LOW',
+                solution: `Move ${itemPath} to the appropriate location or remove if not needed. Contracts root should only contain SSoT subdirectories.`
             });
         } else if (stats.isDirectory()) {
             if (!REQUIRED_SUBDIRS.includes(item)) {
                 issues.push({
                     type: 'unexpected_directory',
                     path: itemPath,
-                    message: `Unexpected directory in contracts root: ${item}`
+                    message: `⚠️ LOW: Unexpected directory '${item}' found in contracts/ root. Not a recognized SSoT category.`,
+                    severity: 'LOW',
+                    solution: `Move contents of ${itemPath} to appropriate SSoT subdirectory or remove if obsolete.`
                 });
             }
         }
@@ -198,7 +202,9 @@ function validateFileConsistency() {
                 issues.push({
                     type: 'master_file_outside_contracts',
                     path: file,
-                    message: `Master_* file found outside contracts/ directory`
+                    message: `❌ CRITICAL: Master_* file '${file}' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.`,
+                    severity: 'CRITICAL',
+                    solution: `Move this file to the appropriate contracts/ subdirectory (master/, ui/, trace/, runtime/, or ia/). Update any references to the new location.`
                 });
             });
         }
@@ -210,7 +216,9 @@ function validateFileConsistency() {
         issues.push({
             type: 'scan_error',
             path: '.',
-            message: `Error scanning for Master_* files: ${error.message}`
+            message: `💥 ERROR: Failed to scan for Master_* files. Error: ${error.message}. This prevents proper SSoT validation.`,
+            severity: 'ERROR',
+            solution: `Check file system permissions and repository structure. The error occurred during Master_* file discovery.`
         });
     }
 
@@ -282,9 +290,12 @@ function main() {
 
         if (issueCount > 0) {
             console.log(`❌ Contracts integrity check FAILED: ${issueCount} issues found`);
+            console.log(`📋 Check the detailed report above for solutions.`);
+            console.log(`🔧 Most issues can be resolved by following the provided solutions.`);
             process.exit(1);
         } else {
             console.log(`✅ Contracts integrity check PASSED`);
+            console.log(`🎉 All SSoT contracts are properly structured and validated.`);
             process.exit(0);
         }
 

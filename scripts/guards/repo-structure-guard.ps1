@@ -34,10 +34,10 @@ $rootItems = Get-ChildItem -Path "." -Directory | Where-Object { $_.Name -notmat
 foreach ($item in $rootItems) {
     if ($config.allowedRootFolders -notcontains $item.Name) {
         $issues += @{
-            type = "disallowed_directory"
-            path = $item.FullName
-            name = $item.Name
-            message = "Directory not in allowedRootFolders list"
+            type = "disallowed_directory";
+            path = $item.FullName;
+            name = $item.Name;
+            message = "Directory not in allowedRootFolders list";
         }
     }
 }
