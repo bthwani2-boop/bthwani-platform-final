@@ -35,11 +35,11 @@ foreach ($file in $iaMapFiles) {
     } else {
         $nonAllowedIaMapFiles += $file
         $issues += @{
-            type = "ia_map_outside_allowed"
-            path = $file.FullName
-            name = $file.Name
-            directory = Split-Path $file.FullName -Parent
-            message = "IA_MAP file found outside allowed locations"
+            type = "ia_map_outside_allowed";
+            path = $file.FullName;
+            name = $file.Name;
+            directory = (Split-Path $file.FullName -Parent);
+            message = "IA_MAP file found outside allowed locations";
         }
     }
 }
@@ -63,13 +63,14 @@ foreach ($file in $iaMapJsonFiles) {
         $alreadyReported = $issues | Where-Object { $_.path -eq $file.FullName }
         if (-not $alreadyReported) {
             $nonAllowedIaMapFiles += $file
-            $issues += @{
-                type = "ia_map_json_outside_allowed"
-                path = $file.FullName
-                name = $file.Name
-                directory = Split-Path $file.FullName -Parent
-                message = "IA_MAP.json file found outside contracts/ia/"
+            $issue = @{
+                type = "ia_map_json_outside_allowed";
+                path = $file.FullName;
+                name = $file.Name;
+                directory = Split-Path $file.FullName -Parent;
+                message = "IA_MAP.json file found outside contracts/ia/";
             }
+            $issues.Add($issue) | Out-Null
         }
     }
 }

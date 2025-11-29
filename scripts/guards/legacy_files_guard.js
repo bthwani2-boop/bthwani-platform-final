@@ -112,11 +112,13 @@ function main() {
     if (legacyItems.length === 0) {
         console.log('✅ SUCCESS: No legacy files found outside legacy/ directory');
         console.log('📁 Repository is clean - all legacy items are properly archived');
+        console.log('🎯 All backup, temp, and deprecated files are properly contained.');
         process.exit(0);
     }
 
     console.log('❌ FAILURE: Found legacy files outside legacy/ directory');
-    console.log(`📊 Total legacy items found: ${legacyItems.length}\n`);
+    console.log(`📊 Total legacy items found: ${legacyItems.length}`);
+    console.log('⚠️  These files indicate potential cleanup issues or misplaced legacy content.\n');
 
     // Group by type
     const files = legacyItems.filter(item => item.type === 'file');

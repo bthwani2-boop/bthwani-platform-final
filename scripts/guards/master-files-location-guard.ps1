@@ -44,11 +44,11 @@ foreach ($file in $masterFiles) {
         if (-not $isInLegacy) {
             $nonContractsMasterFiles += $file
             $issues += @{
-                type = "master_file_outside_contracts"
-                path = $file.FullName
-                name = $file.Name
-                directory = Split-Path $file.FullName -Parent
-                message = "Master_* file found outside contracts/ and not in legacy/"
+                type = "master_file_outside_contracts";
+                path = $file.FullName;
+                name = $file.Name;
+                directory = (Split-Path $file.FullName -Parent);
+                message = "Master_* file found outside contracts/ and not in legacy/";
             }
         }
     }

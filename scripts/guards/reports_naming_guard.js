@@ -166,11 +166,13 @@ function main() {
     if (issues.length === 0) {
         console.log('✅ SUCCESS: All report files follow naming convention');
         console.log('📁 Reports directory is compliant with naming standards');
+        console.log('🎯 Report naming is consistent and well-organized.');
         process.exit(0);
     }
 
     console.log('❌ FAILURE: Found reports with invalid naming');
-    console.log(`📊 Total naming issues: ${issues.length}\n`);
+    console.log(`📊 Total naming issues: ${issues.length}`);
+    console.log('🔍 Reports must follow consistent naming for proper organization.\n');
 
     // Group by category
     const categories = {};
@@ -193,15 +195,17 @@ function main() {
     });
 
     console.log('🚨 ACTION REQUIRED:');
-    console.log('1. Rename files to follow naming convention');
-    console.log('2. Check reports/README.md for naming rules');
-    console.log('3. Re-run guard after renaming');
+    console.log('1. 🔄 Rename files to follow naming convention (see examples above)');
+    console.log('2. 📖 Check reports/README.md for detailed naming rules');
+    console.log('3. ✅ Re-run guard after renaming to verify');
+    console.log('4. 🏷️  Use consistent naming for future reports');
     console.log('');
     console.log('💡 NAMING CONVENTION RULES:');
-    console.log('  - Use lowercase with underscores');
-    console.log('  - Include timestamps for uniqueness');
-    console.log('  - Follow category-specific patterns');
-    console.log('  - Check reports/README.md for details');
+    console.log('  • Use lowercase with underscores (snake_case)');
+    console.log('  • Include timestamps for uniqueness (YYYYMMDD)');
+    console.log('  • Follow category-specific patterns');
+    console.log('  • No hyphens (-), only underscores (_)');
+    console.log('  • Check reports/README.md for complete examples');
 
     process.exit(1);
 }
