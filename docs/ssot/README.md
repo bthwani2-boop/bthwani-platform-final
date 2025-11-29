@@ -13,6 +13,13 @@
 - ✅ **ما هو تقارير** (registry/master-ops/ فقط)
 - ✅ **قواعد الاستخدام والتحديث**
 
+### **2. DEVELOPER_GUIDE.md**
+**الغرض:** دليل عملي للمطورين لاستخدام SSoT
+- 🛠️ **أمثلة عملية** لاستخدام البيانات
+- 📋 **قوائم مرجعية** للتطوير
+- 🔍 **استكشاف الأخطاء** وحلولها
+- 🚀 **نصائح للنجاح** في استخدام SSoT
+
 ### **2. SSOT_CURRENT_STATUS.md**
 **الغرض:** الإحصائيات والمقاييس الحالية
 - 📊 **أعداد العمليات الحالية**
@@ -32,6 +39,7 @@
 ```
 docs/ssot/
 ├── README.md                    # هذا الملف - الفهرس
+├── DEVELOPER_GUIDE.md           # دليل المطور العملي
 ├── Master_Files_SSoT.md         # القواعد الأساسية
 ├── SSOT_CURRENT_STATUS.md       # الإحصائيات الحالية
 └── SSOT_ADOPTION_REPORT.md      # اعتماد SSoT
@@ -46,9 +54,10 @@ docs/ssot/
 ## 📞 **الاستخدام:**
 
 ### **للمطورين الجدد:**
-1. اقرأ `Master_Files_SSoT.md` أولاً
-2. راجع `SSOT_CURRENT_STATUS.md` للإحصائيات
-3. تأكد من `SSOT_ADOPTION_REPORT.md` للضمانات
+1. اقرأ `DEVELOPER_GUIDE.md` للبدء العملي
+2. راجع `Master_Files_SSoT.md` للقواعد الأساسية
+3. تحقق من `SSOT_CURRENT_STATUS.md` للإحصائيات الحالية
+4. تأكد من `SSOT_ADOPTION_REPORT.md` للضمانات
 
 ### **للصيانة:**
 1. حدث `SSOT_CURRENT_STATUS.md` شهرياً

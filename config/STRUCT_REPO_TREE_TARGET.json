@@ -2,8 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BThwani Repository Structure Target (SSoT)",
   "description": "الشجرة المستهدفة الرسمية للمستودع - أي انحراف يُعتبر مخالفة",
-  "version": "2.0.0",
-  "lastUpdated": "2024-11-26",
+  "version": "2.1.0-phase2",
+  "lastUpdated": "2025-11-29T17:30:00.000Z",
+  "phase2_status": "COMPLETED - Target directories created",
   
   "allowedRootFolders": [
     "apps",
@@ -394,7 +395,7 @@
     ]
   },
   
-  "n8nIntegration": {
+    "n8nIntegration": {
     "openapi": {
       "location": "contracts/services/integrations-n8n.openapi.yaml",
       "tag": "n8n-integration",
@@ -411,6 +412,100 @@
       "services/srv-dsh/src/integrations/n8n/",
       "libs/shared/integrations/n8n-client.ts"
     ]
+  },
+
+  "directoryCategories": {
+    "description": "Classification of root directories by purpose and lifecycle (Phase 2)",
+    "categories": {
+      "live": {
+        "description": "Active, living code that is continuously developed and deployed",
+        "directories": [
+          "apps",
+          "services",
+          "web",
+          "libs",
+          "shared"
+        ],
+        "characteristics": "Read-write, version controlled, CI/CD active"
+      },
+      "ssot": {
+        "description": "Single Source of Truth for contracts and specifications",
+        "directories": [
+          "contracts"
+        ],
+        "substructure": {
+          "contracts/master": "OpenAPI specs and operations",
+          "contracts/ui": "Screen catalogs and UI contracts",
+          "contracts/trace": "Traceability mappings",
+          "contracts/runtime": "Runtime variables and configs",
+          "contracts/ia": "Information architecture"
+        },
+        "characteristics": "Controlled writes, version controlled, source of truth"
+      },
+      "derived": {
+        "description": "Generated artifacts and derived content",
+        "directories": [
+          "artifacts"
+        ],
+        "substructure": {
+          "artifacts/final-build": "CI/CD build artifacts"
+        },
+        "characteristics": "Generated content, can be regenerated, not version controlled"
+      },
+      "control": {
+        "description": "Repository control files, configurations, and automation",
+        "directories": [
+          "config",
+          "scripts",
+          "docs",
+          "tools",
+          "ci",
+          "security",
+          "guards",
+          ".github",
+          ".cursor"
+        ],
+        "characteristics": "Configuration files, automation scripts, documentation"
+      },
+      "archive": {
+        "description": "Archived content and historical data",
+        "directories": [
+          "legacy",
+          "registry"
+        ],
+        "substructure": {
+          "legacy": "Archived code and data (read-only)",
+          "registry": "Current SSoT location (temporary, will migrate to contracts/)"
+        },
+        "characteristics": "Read-only archives, controlled access"
+      },
+      "reports": {
+        "description": "Generated reports and analysis outputs",
+        "directories": [
+          "reports"
+        ],
+        "characteristics": "Generated content, analysis outputs, can be regenerated"
+      }
+    },
+    "migrationPlan": {
+      "phase2_completed": "✅ Target directory structure created (contracts/, artifacts/, config/)",
+      "phase3_pending": "🔄 Migrate SSoT files from registry/ to contracts/",
+      "phase4_pending": "🔄 Update all scripts and references to use contracts/",
+      "registry_status": "TEMPORARY - Will be migrated to contracts/ in Phase 3"
+    }
+  },
+
+  "phase2_completion": {
+    "timestamp": "2025-11-29T17:30:00.000Z",
+    "actions_completed": [
+      "✅ Created contracts/ with subdirectories (master, ui, trace, runtime, ia)",
+      "✅ Created artifacts/ with subdirectories (final-build)",
+      "✅ Created config/ directory",
+      "✅ Updated STRUCT_REPO_TREE_TARGET.json with directory categories",
+      "✅ Added migration plan and status tracking"
+    ],
+    "next_phase": "Phase 3 - Migrate SSoT files to contracts/",
+    "status": "COMPLETED"
   }
 }
 
