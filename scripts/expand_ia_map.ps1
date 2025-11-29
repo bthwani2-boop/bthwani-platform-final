@@ -1,6 +1,6 @@
 # سكريبت توسيع IA_MAP.json بإضافة hubs و tabs مفقودة
 
-$iaMapPath = "IA_MAP.json"
+$iaMapPath = "registry/ia/IA_MAP.json"
 $tracesPath = "reports/traces_surface_distribution.csv"
 
 # قراءة IA_MAP الحالي

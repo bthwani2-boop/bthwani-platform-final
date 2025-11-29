@@ -831,11 +831,41 @@
         "name_ar": "لوحة إدارة المنصة",
         "name_en": "Platform Management Dashboard",
         "icon": "settings",
-        "description_ar": "إدارة الويب والاتصالات والتكاملات والبنية والجودة",
-        "description_en": "Web, communications, integrations, infrastructure, and quality management",
+        "description_ar": "إدارة الويب والاتصالات والتكاملات والبنية والجودة والأمن والمراقبة والمطورين",
+        "description_en": "Web, communications, integrations, infrastructure, quality, security, observability, and developer management",
         "rbac_required": ["platform_admin", "admin"],
         "services": ["*"],
         "tabs": [
+          {
+            "tab_id": "TAB_PLATFORM_ADMIN",
+            "name_ar": "الإدارة",
+            "name_en": "Administration",
+            "screens": ["DASH_ADMIN_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_SECURITY",
+            "name_ar": "الأمن",
+            "name_en": "Security",
+            "screens": ["DASH_SEC_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_OBSERVABILITY",
+            "name_ar": "المراقبة",
+            "name_en": "Observability",
+            "screens": ["DASH_OBS_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_DEVELOPER",
+            "name_ar": "المطورين",
+            "name_en": "Developers",
+            "screens": ["DASH_DEV_*"]
+          },
+          {
+            "tab_id": "TAB_PLATFORM_SSOT",
+            "name_ar": "SSoT Viewer",
+            "name_en": "SSoT Viewer",
+            "screens": ["DASH_SSOT_*"]
+          },
           {
             "tab_id": "TAB_PLATFORM_WEB",
             "name_ar": "الويب والمحتوى",
@@ -889,6 +919,96 @@
             "name_ar": "القوائم المرجعية",
             "name_en": "Reference Catalogs",
             "screens": ["DASH_PLATFORM_CATALOGS_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_REPOSITORY",
+        "name_ar": "مستودع اللوحات",
+        "name_en": "Dashboards Repository",
+        "icon": "database",
+        "description_ar": "مخزن للوحات التحكم التي يمكن إضافتها لاحقاً",
+        "description_en": "Repository for dashboards that can be added later",
+        "rbac_required": ["admin", "platform_admin"],
+        "services": ["*"],
+        "tabs": [
+          {
+            "tab_id": "TAB_REPO_AVAILABLE",
+            "name_ar": "اللوحات المتاحة",
+            "name_en": "Available Dashboards",
+            "screens": ["DASH_REPO_AVAILABLE_*"]
+          },
+          {
+            "tab_id": "TAB_REPO_PENDING",
+            "name_ar": "قيد التطوير",
+            "name_en": "In Development",
+            "screens": ["DASH_REPO_PENDING_*"]
+          },
+          {
+            "tab_id": "TAB_REPO_ARCHIVED",
+            "name_ar": "المؤرشة",
+            "name_en": "Archived",
+            "screens": ["DASH_REPO_ARCHIVED_*"]
+          }
+        ]
+      },
+      {
+        "hub_id": "HUB_DASH_PRODUCTS",
+        "name_ar": "لوحة إدارة المنتجات والكتالوج",
+        "name_en": "Products & Catalog Management Dashboard",
+        "icon": "shopping-bag",
+        "description_ar": "إدارة المنتجات والكتالوج والفئات والخصائص والجرد",
+        "description_en": "Products, catalog, categories, attributes, and inventory management",
+        "rbac_required": ["product_manager", "catalog_admin", "admin"],
+        "services": ["DSH", "KNZ"],
+        "tabs": [
+          {
+            "tab_id": "TAB_PRODUCTS_OVERVIEW",
+            "name_ar": "نظرة عامة",
+            "name_en": "Overview",
+            "screens": ["DASH_PRODUCTS_OVERVIEW_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_CATALOG",
+            "name_ar": "الكتالوج الرئيسي",
+            "name_en": "Master Catalog",
+            "screens": ["DASH_PRODUCTS_CATALOG_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_CATEGORIES",
+            "name_ar": "الفئات",
+            "name_en": "Categories",
+            "screens": ["DASH_PRODUCTS_CATEGORIES_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_ATTRIBUTES",
+            "name_ar": "الخصائص",
+            "name_en": "Attributes",
+            "screens": ["DASH_PRODUCTS_ATTRIBUTES_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_INVENTORY",
+            "name_ar": "الجرد",
+            "name_en": "Inventory",
+            "screens": ["DASH_PRODUCTS_INVENTORY_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_PRICING",
+            "name_ar": "التسعير",
+            "name_en": "Pricing",
+            "screens": ["DASH_PRODUCTS_PRICING_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_PROMOTIONS",
+            "name_ar": "العروض والترويج",
+            "name_en": "Promotions",
+            "screens": ["DASH_PRODUCTS_PROMOTIONS_*"]
+          },
+          {
+            "tab_id": "TAB_PRODUCTS_IMPORT",
+            "name_ar": "الاستيراد والتصدير",
+            "name_en": "Import & Export",
+            "screens": ["DASH_PRODUCTS_IMPORT_*"]
           }
         ]
       }

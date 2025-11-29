@@ -15,6 +15,7 @@ Write-Host "============================================================"
 # إعداد المسارات والتجهيز
 # -------------------------------------------------------------
 $registryMasterDir = Join-Path $RepoRoot "registry\\master"
+$registryIaDir     = Join-Path $RepoRoot "registry\\ia"
 $reportsDir        = Join-Path $RepoRoot "reports\\gaps"
 
 if (-not (Test-Path $reportsDir)) {
@@ -34,11 +35,8 @@ if (-not (Test-Path $tracesJsonPath)) {
     $tracesJsonPath = Join-Path $RepoRoot "traces\\final_traces.json"
 }
 
-# IA_MAP.json (محاولة في الجذر ثم في مجلد لوحات التحكم)
-$iaMapPath = Join-Path $RepoRoot "IA_MAP.json"
-if (-not (Test-Path $iaMapPath)) {
-    $iaMapPath = Join-Path $RepoRoot "web\\dashboards\\config\\IA_MAP.json"
-}
+# IA_MAP.json (SSoT في registry/ia/)
+$iaMapPath = Join-Path $registryIaDir "IA_MAP.json"
 
 # -------------------------------------------------------------
 # تحميل البيانات (مع حراسة على الملفات المفقودة)

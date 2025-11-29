@@ -1,6 +1,6 @@
 ﻿Param(
     # المسار المنطقي لـ Master_OpenAPI (عدّل عند الحاجة)
-    [string]$MasterOpenApiPath = "registry\master-ops\Master_OpenAPI.yaml"
+    [string]$MasterOpenApiPath = "registry\master\Master_OpenAPI.yaml"
 )
 
 $ErrorActionPreference = "Stop"
