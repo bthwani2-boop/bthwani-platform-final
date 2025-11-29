@@ -1,10 +1,10 @@
-# PRIMARY_SSOT - Single Source of Truth for Traceability (Phase 3 - Post-migration)
-# Location: contracts/trace/Master_TRACEABILITY.csv
-# Status: PRIMARY_SSOT - Official source of truth for operation traceability
-# Contains: 55,814 traceability records
-# Last Updated: November 2025 - Migrated from registry/master/
-# Coverage: 66.3% of OAS operations have Method+Path mapping
-# Migration: Phase 3 - Copied from registry/master/ (preserved as LEGACY_MIRROR)
+"﻿""SourceFile",SourceType,Surface,ScreenId,OperationId,Method,Path,Interaction,surfaceId
+,CSV,app-captain:amn/trip-details,AMN_CAPTAIN_TRIP_DETAILS,amn_trip_get_assigned,,,,
+,CSV,app-captain:amn/trip-accept,AMN_CAPTAIN_TRIP_ACCEPT,amn_trip_accept,,,,
+,CSV,medium,AMN_CAPTAIN_TRIP_STATUS_UPDATE,amn_trip_update_status,,,,
+,CSV,app-captain:amn/payment-confirm,AMN_CAPTAIN_PAYMENT_CONFIRM,amn_trip_confirm_payment,,,,
+,CSV,app-captain:amn/trip-sos,AMN_CAPTAIN_SOS_DRIVER,amn_trip_sos_driver,,,,
+,CSV,app-captain:amn/offers,AMN_CAPTAIN_OFFERS_LIST,amn_captain_offers_list,,,,
 "﻿""SourceFile",SourceType,Surface,ScreenId,OperationId,Method,Path,Interaction,surfaceId
 ,CSV,app-captain:amn/trip-details,AMN_CAPTAIN_TRIP_DETAILS,amn_trip_get_assigned,,,,
 ,CSV,app-captain:amn/trip-accept,AMN_CAPTAIN_TRIP_ACCEPT,amn_trip_accept,,,,
@@ -54857,14 +54857,12 @@ generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_accounts_balance,GET,/wlt/accounts/balance,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_accounts_transactions,GET,/wlt/accounts/transactions,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_transfers_create,GET,/wlt/transfers/create,api_call,app-user:wlt/wallet
-generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_holds_create,GET,/wlt/holds/create,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_subscriptions_status,GET,/wlt/subscriptions/status,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_subscriptions_plans,GET,/wlt/subscriptions/plans,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_subscriptions_checkout,GET,/wlt/subscriptions/checkout,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_subscriptions_invoices_list,GET,/wlt/subscriptions/invoices/list,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_subscriptions_invoice_get,GET,/wlt/subscriptions/invoice/get,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_subscriptions_cancel,GET,/wlt/subscriptions/cancel,api_call,app-user:wlt/wallet
-generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_holds_release,GET,/wlt/holds/release,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_providers_charge,GET,/wlt/providers/charge,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_providers_webhook,GET,/wlt/providers/webhook,api_call,app-user:wlt/wallet
 generated_from_report,REPORT_MAPPING,app-user:wlt/wallet,app-user:wlt/wallet,wlt_settlements_create,GET,/wlt/settlements/create,api_call,app-user:wlt/wallet
