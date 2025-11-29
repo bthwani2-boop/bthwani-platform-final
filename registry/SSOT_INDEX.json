@@ -1,6 +1,40 @@
 ﻿{
-    "version":  "0.0.5-final",
-    "updated_at":  "2025-11-20T05:00:00.000Z",
+    "version":  "0.0.6-phase1",
+    "updated_at":  "2025-11-29T12:00:00.000Z",
+    "ssot_current_locations": {
+        "description": "Current Single Source of Truth locations (Phase 1 - Pre-reorganization)",
+        "open_api": {
+            "primary_file": "registry/master/Master_OAS_OPERATIONS.csv",
+            "secondary_file": "registry/master/Master_OpenAPI.yaml",
+            "operations_count": 2367,
+            "status": "ACTIVE",
+            "notes": "Master_OAS_OPERATIONS.csv contains all operations, Master_OpenAPI.yaml contains the compiled spec"
+        },
+        "screens": {
+            "primary_file": "registry/master/Master_SCREENS_CATALOG.csv",
+            "status": "ACTIVE",
+            "screens_count": 1450,
+            "notes": "Contains all user-facing screens and dashboards"
+        },
+        "traceability": {
+            "primary_file": "registry/master/Master_TRACEABILITY.csv",
+            "status": "ACTIVE",
+            "records_count": 55814,
+            "notes": "Contains Method and Path mappings for all operations"
+        },
+        "information_architecture": {
+            "primary_file": "registry/ia/IA_MAP.json",
+            "status": "ACTIVE",
+            "notes": "Contains information architecture and navigation structure"
+        },
+        "universe": {
+            "primary_file": "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv",
+            "operations_count": 2734,
+            "status": "ACTIVE",
+            "notes": "Normalized operations universe with conflict resolution"
+        },
+        "phase_notes": "This section documents current SSoT locations BEFORE reorganization to contracts/ directory. All files marked as ACTIVE are current sources of truth."
+    },
     "services":  [
                      {
                          "code":  "MASTER-OAS",

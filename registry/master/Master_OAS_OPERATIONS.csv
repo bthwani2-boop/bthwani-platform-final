@@ -1,4 +1,10 @@
-﻿operation_id,method,path,service_code
+﻿# SSoT - Single Source of Truth for OpenAPI Operations (Phase 1 - Pre-reorganization)
+# Location: registry/master/Master_OAS_OPERATIONS.csv
+# Status: ACTIVE - Current source of truth until moved to contracts/
+# Contains: 2,367 operations across all services
+# Last Updated: November 2025
+# Note: service_code column needs correction (many marked as 'GENERAL' incorrectly)
+operation_id,method,path,service_code
 AMN:GET:/api/amn/captain/offers,GET,/api/amn/captain/offers,GENERAL
 AMN:POST:/api/amn/captain/offers/:id/accept,POST,/api/amn/captain/offers/:id/accept,GENERAL
 AMN:GET:/api/amn/captain/trips,GET,/api/amn/captain/trips,GENERAL

@@ -1,4 +1,34 @@
 ﻿
+## PHASE-1-SSOT-DEFINITION-20251129
+
+- **Entity:** PLATFORM SSoT
+- **Action:** SSOT_CURRENT_LOCATIONS_DEFINITION
+- **Status:** ✅ COMPLETED
+- **Date:** 2025-11-29T12:00:00Z
+- **Approver:** Platform Governance
+- **Scope:** Define and document current SSoT locations before reorganization
+- **Description:**
+  - Added `ssot_current_locations` section to `registry/SSOT_INDEX.json`
+  - Documented current SSoT files and their locations
+  - Added header comments to all SSoT files marking them as ACTIVE
+  - Established baseline before moving to contracts/ directory structure
+- **Current SSoT Locations:**
+  - **OpenAPI:** `registry/master/Master_OAS_OPERATIONS.csv` + `registry/master/Master_OpenAPI.yaml`
+  - **Screens:** `registry/master/Master_SCREENS_CATALOG.csv`
+  - **Traceability:** `registry/master/Master_TRACEABILITY.csv`
+  - **IA:** `registry/ia/IA_MAP.json`
+  - **Universe:** `registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv`
+- **Files Modified:**
+  - `registry/SSOT_INDEX.json` - Added ssot_current_locations section
+  - `registry/master/Master_OAS_OPERATIONS.csv` - Added SSoT header comment
+  - `registry/master/Master_TRACEABILITY.csv` - Added SSoT header comment
+  - `registry/master/Master_SCREENS_CATALOG.csv` - Added SSoT header comment
+  - `registry/master/Master_OpenAPI.yaml` - Added SSoT header comment
+  - `registry/ia/IA_MAP.json` - Added SSoT header comment
+- **Next Phase:** Phase 2 - Close OAS ↔ Surfaces gaps
+
+---
+
 ## FINAL-BUILD-20251119-045656
 
 - **Entity:** PLATFORM
