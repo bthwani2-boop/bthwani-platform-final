@@ -63,8 +63,52 @@ if (Test-Path "contracts/master/Master_OAS_OPERATIONS.csv") {
     }
 }
 
-# 5. Documentation Check
-Write-Host "`n📚 Phase 5: Documentation Check" -ForegroundColor Green
+# 5. TRACE Gap Analysis (Phase 9)
+Write-Host "`n🔍 Phase 9: TRACE Gap Analysis" -ForegroundColor Green
+
+$traceWithoutOasFile = "reports/parity/TRACE_without_OAS_vv01_11.csv"
+$traceGapIssues = 0
+
+if (Test-Path $traceWithoutOasFile) {
+    $traceData = Import-Csv $traceWithoutOasFile
+    Write-Host "  TRACE entries without OAS: $($traceData.Count)" -ForegroundColor White
+
+    # Count by trace_type (Phase 9 classification)
+    $traceTypes = $traceData | Group-Object trace_type
+    Write-Host "  TRACE classification breakdown:" -ForegroundColor White
+    $traceTypes | ForEach-Object {
+        $color = switch ($_.Name) {
+            "frontend_flow_only" { "Blue" }
+            "external_integration" { "Cyan" }
+            "legacy" { "Yellow" }
+            "typo" { "Red" }
+            "needs_mapping" { "Magenta" }
+            default { "White" }
+        }
+        Write-Host "    - $($_.Name): $($_.Count)" -ForegroundColor $color
+    }
+
+    # Check for high-priority gaps (needs_mapping with high volume)
+    $needsMapping = $traceData | Where-Object { $_.trace_type -eq "needs_mapping" }
+    if ($needsMapping.Count -gt 1000) {
+        Write-Host "  ⚠️  High volume of unmapped TRACE entries ($($needsMapping.Count))" -ForegroundColor Yellow
+        $warnings++
+    }
+
+    # Check for typos (should be minimal)
+    $typos = $traceData | Where-Object { $_.trace_type -eq "typo" }
+    if ($typos.Count -gt 100) {
+        Write-Host "  ⚠️  High volume of potential typos ($($typos.Count))" -ForegroundColor Yellow
+        $warnings++
+    }
+
+} else {
+    Write-Host "  ❌ TRACE gap report not found: $traceWithoutOasFile" -ForegroundColor Red
+    $warnings++
+}
+
+# 6. Documentation Check
+Write-Host "`n📚 Phase 6: Documentation Check" -ForegroundColor Green
 $docFiles = @("docs/ssot/README.md", "docs/ssot/Master_Files_SSoT.md", "docs/ssot/SSOT_CURRENT_STATUS.md")
 foreach ($doc in $docFiles) {
     if (Test-Path $doc) {
