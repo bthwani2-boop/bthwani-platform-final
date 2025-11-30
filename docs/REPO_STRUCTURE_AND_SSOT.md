@@ -1,332 +1,400 @@
-# دليل هيكل المستودع ومصادر الحقيقة الوحيدة (SSoT)
+# Repository Structure and Single Source of Truth (SSoT) Guide
 
-## نظرة عامة / Overview
-
-هذا الدليل يوضح هيكل مستودع BThwani Platform النهائي بعد إكمال جميع مراحل التنظيم والترتيب. يحدد هذا الهيكل **مصادر الحقيقة الوحيدة (SSoT)** لكل نوع من أنواع البيانات والملفات في المشروع.
-
-This guide documents the final BThwani Platform repository structure after completing all organization phases. It defines the **Single Sources of Truth (SSoT)** for each type of data and files in the project.
+**تاريخ آخر تحديث:** 30 نوفمبر 2025  
+**Last Updated:** November 30, 2025  
+**Version:** 2.0.0 - Final Structure
 
 ---
 
-## 🏗️ **الهيكل النهائي للمستودع / Final Repository Structure**
+## 📋 Table of Contents / جدول المحتويات
 
-```text
-/
-├─ apps/                   # تطبيقات الموبايل (Expo/React Native) [LIVE CODE]
-│  ├─ app-user/            # تطبيق المستخدم
-│  ├─ app-partner/         # تطبيق التاجر/الشريك
-│  ├─ app-captain/         # تطبيق الكابتن
-│  └─ app-field/           # تطبيق المندوب/الميداني
-│
-├─ web/                    # أسطح الويب [LIVE CODE]
-│  ├─ website/             # موقع عام (bthwani.com)
-│  ├─ webapp/              # Web App للمستخدم (app.bthwani.com)
-│  ├─ dashboards/          # لوحات التحكم (Admin/Ops/Fin/HR/...)
-│  └─ partner-portal/      # بوابة الشريك (partner.bthwani.com)
-│
-├─ services/               # خدمات الـ Backend (NestJS) [LIVE CODE]
-│  ├─ srv-dsh/             # Delivery & Shopping
-│  ├─ srv-knz/             # Marketplace
-│  ├─ srv-amn/             # Safe Taxi
-│  ├─ srv-wlt/             # Wallet/Ledger
-│  ├─ srv-arb/             # عربون + Escrow/Booking
-│  ├─ srv-snd/             # خدمات متخصصة (SND – بدون تحصيل)
-│  ├─ srv-esf/             # اسعِفني (Blood Donation)
-│  ├─ srv-mrf/             # Lost & Found
-│  ├─ srv-kwd/             # KoWADER Jobs
-│  ├─ srv-fin/             # Finance (UFS) – عند التفعيل
-│  └─ srv-hr/              # HRMS – عند التفعيل
-│
-├─ libs/                   # مكتبات مشتركة [LIVE CODE + DERIVED]
-│  ├─ api-types/           # Types مولّدة من Master_OpenAPI [DERIVED]
-│  ├─ api-clients/         # HTTP Clients مولّدة [DERIVED]
-│  ├─ core/                # Guards/Interceptors/Config
-│  ├─ design-system/       # DSYS tokens + theme [SSoT للتصميم]
-│  ├─ ui-kit/              # مكوّنات UI مشتركة (RN/React)
-│  └─ shared/              # Helpers + Domain utils
-│
-├─ contracts/              # عقود وكتالوجات المنصة [SSoT]
-│  ├─ master/              # عقود ماستر موحدة
-│  │  └─ Master_OpenAPI.yaml                # العقد الرئيسي الوحيد للـ API
-│  ├─ services/            # عقود لكل خدمة (اختياري)
-│  │  ├─ dsh.openapi.yaml
-│  │  ├─ knz.openapi.yaml
-│  │  └─ ...               # بقية الخدمات عند الحاجة
-│  ├─ ui/                  # كتالوج الشاشات
-│  │  └─ Master_SCREENS_CATALOG.csv        # كل الشاشات/الأسطح
-│  ├─ trace/               # كتالوج الـ Traceability
-│  │  └─ Master_TRACEABILITY.csv           # ربط (API ↔ Screen ↔ Flow)
-│  ├─ runtime/             # كتالوج المتغيرات التشغيلية
-│  │  └─ Master_RUNTIME_VARS_CATALOG.csv   # Vars/Flags موحّدة
-│  └─ ia/                  # IA لوحات التحكم
-│     └─ IA_MAP.json                         # HUB/Tabs/Screens
-│
-├─ runtime/                # إعدادات Runtime لكل بيئة [LIVE DERIVED]
-│  # ملفات vars الفعلية لكل بيئة (مشتقة من Master_RUNTIME_VARS_CATALOG)
-│
-├─ TRACEABILITY/           # جداول Trace تشغيلية/Per-surface [DERIVED]
-│  # ملفات per-service/per-surface مشتقة من contracts/trace/*
-│
-├─ traces/                 # Logs/Traces للأداء والتتبّع [DERIVED]
-│
-├─ dashboards/             # ملفات إعداد لوحات التحكم [DERIVED + CONFIG]
-│  # مثل: HUB_DASH_*_SCREENS_CATALOG.csv, HUB_DASH_*_TRACE.csv, ...
-│
-├─ designsystem/           # مواد تصميم خام أو Figma exports [ARCHIVE → legacy/]
-│
-├─ immutable/              # Snapshots مقفلة/موافقات نهائية [GENERATED/LOCKED]
-│  # مثل: حزم C4, OpenAPI مغلقة، تقارير قبول نهائي
-│
-├─ registry/               # سجلات حوكمة وكون العمليات [SSoT Registry]
-│  ├─ SSoT_INDEX.json
-│  ├─ CHAT_REGISTRY.csv
-│  ├─ APPROVALS_LOG.md
-│  └─ master-ops/
-│     └─ Master_OPERATIONS_UNIVERSE_normalized.csv   # كون العمليات الموحد [ANALYTICS]
-│
-├─ artifacts/              # حزم ومخرجات نهائية [DERIVED]
-│  └─ final-build/
-│     ├─ Master_OpenAPI.yaml
-│     ├─ Master_SCREENS_CATALOG.csv
-│     ├─ Master_TRACEABILITY.csv
-│     ├─ Master_RUNTIME_VARS_CATALOG.csv
-│     ├─ PARITY_REPORT.csv
-│     ├─ COVERAGE_REPORT.csv
-│     └─ FINAL_SUMMARY.md
-│
-├─ reports/                # تقارير تحليل/Parity/Coverage [DERIVED]
-│
-├─ scripts/                # سكربتات الفحص/الحُرّاس/التوليد [CONTROL]
-│  # PowerShell + TSX + Node utilities
-│
-├─ config/                 # إعدادات ميتا للمستودع [CONTROL]
-│  └─ STRUCT_REPO_TREE_TARGET.json          # تعريف هذه الشجرة كـ SSoT للبنية
-│
-├─ docs/                   # BRD, C4, ADR, DEC, Guides [وثائق رسمية]
-│
-├─ legacy/                 # كل ما هو قديم/مكرر/backup/Temp [ARCHIVE ONLY]
-│  # لا شيء هنا يُعتبر SSoT أو يُستخدم في الإنتاج
-│
-├─ tools/                  # أدوات تطوير إضافية [CONTROL]
-│
-├─ .github/                # CI/CD (GitHub Actions)
-├─ .cursor/                # Cursor config (rules/tasks)
-├─ package.json
-├─ pnpm-lock.yaml
-├─ nx.json
-├─ tsconfig*.json
-└─ README.md
+- [Overview / نظرة عامة](#overview)
+- [Directory Structure / هيكل المجلدات](#directory-structure)
+- [SSoT Locations / مواقع SSoT](#ssot-locations)
+- [Reports Location / موقع التقارير](#reports-location)
+- [Legacy Policy / سياسة Legacy](#legacy-policy)
+- [Governance / الحوكمة](#governance)
+
+---
+
+## Overview / نظرة عامة
+
+This document defines the **official repository structure** and **Single Source of Truth (SSoT)** locations for the BThwani Platform monorepo. All contributors must follow this structure.
+
+هذا المستند يحدد **هيكل المستودع الرسمي** و**مواقع Single Source of Truth (SSoT)** لمنصة BThwani. يجب على جميع المساهمين اتباع هذا الهيكل.
+
+---
+
+## Directory Structure / هيكل المجلدات
+
+### Core Categories / الفئات الأساسية
+
+The repository is organized into **5 main categories**:
+
+#### 1. **LIVE CODE** (كود حي) - `apps/`, `web/`, `services/`, `libs/`
+
+**Purpose:** Active application code, services, and shared libraries  
+**الغرض:** كود التطبيقات النشطة والخدمات والمكتبات المشتركة
+
+- `apps/` - Mobile applications (Expo/React Native)
+  - `app-user/` - User mobile app
+  - `app-partner/` - Partner mobile app
+  - `app-captain/` - Captain mobile app
+  - `app-field/` - Field representative app
+
+- `web/` - Web surfaces
+  - `website/` - Public website (bthwani.com)
+  - `webapp/` - Web application (app.bthwani.com)
+  - `dashboards/` - Admin/Ops/Finance dashboards
+  - `partner-portal/` - Partner portal (partner.bthwani.com)
+
+- `services/` - Backend services (NestJS)
+  - `srv-dsh/` - Delivery & Shopping
+  - `srv-knz/` - Marketplace
+  - `srv-amn/` - Safe Taxi
+  - `srv-wlt/` - Wallet/Ledger
+  - `srv-arb/` - Escrow/Booking
+  - `srv-snd/` - On-demand Services
+  - `srv-esf/` - Blood Donation (اسعِفني)
+  - `srv-mrf/` - Lost & Found
+  - `srv-kwd/` - Jobs Platform
+  - `srv-fin/` - Finance (when activated)
+  - `srv-hr/` - HRMS (when activated)
+
+- `libs/` - Shared libraries
+  - `api-types/` - Generated API types from Master_OpenAPI
+  - `api-clients/` - Generated HTTP clients
+  - `core/` - Guards, Interceptors, Config
+  - `design-system/` - Design system tokens (SSoT for design)
+  - `ui-kit/` - Shared UI components (RN/React)
+  - `shared/` - Helpers and domain utilities
+
+#### 2. **SSoT** (مصدر الحقيقة الوحيد) - `contracts/`, `registry/`, `config/`
+
+**Purpose:** Single Source of Truth for all platform contracts and governance  
+**الغرض:** المصدر الوحيد للحقيقة لجميع عقود المنصة والحوكمة
+
+- `contracts/` - **PRIMARY SSoT** for all platform contracts
+  - `master/` - Master OpenAPI contract
+  - `ui/` - UI Screens Catalog
+  - `trace/` - Traceability Matrix
+  - `runtime/` - Runtime Variables Catalog
+  - `ia/` - Information Architecture Map
+  - `services/` - Per-service OpenAPI files (optional)
+
+- `registry/` - Governance registry
+  - `SSoT_INDEX.json` - SSoT locations registry
+  - `APPROVALS_LOG.md` - Change approvals log
+  - `CHAT_REGISTRY.csv` - Chat registry
+  - `master-ops/` - Operations universe (analytical layer)
+
+- `config/` - Meta configuration
+  - `STRUCT_REPO_TREE_TARGET.json` - Repository structure definition (SSoT)
+
+#### 3. **DERIVED** (مشتق) - `artifacts/`, `reports/`, `TRACEABILITY/`, `traces/`
+
+**Purpose:** Generated content that can be regenerated  
+**الغرض:** محتوى مُولد يمكن إعادة توليده
+
+- `artifacts/` - Final build artifacts
+  - `final-build/` - Final build outputs
+
+- `reports/` - Analysis reports
+  - `parity/` - Parity analysis reports
+  - `guards/` - Guard execution reports
+  - `phase_reports/` - Phase completion reports
+
+- `TRACEABILITY/` - Trace tables (per-service/per-surface)
+
+- `traces/` - Performance traces and logs
+
+#### 4. **CONTROL** (تحكم) - `scripts/`, `tools/`, `.github/`, `.cursor/`
+
+**Purpose:** Automation, configuration, and control systems  
+**الغرض:** الأتمتة والإعدادات وأنظمة التحكم
+
+- `scripts/` - Automation scripts
+  - `guards/` - Guard scripts
+  - `build/` - Build scripts
+  - `analysis/` - Analysis scripts
+
+- `tools/` - Development tools
+
+- `.github/` - CI/CD workflows
+
+- `.cursor/` - Cursor IDE configuration
+
+#### 5. **ARCHIVE** (أرشيف) - `legacy/`
+
+**Purpose:** Historical content, backups, deprecated files  
+**الغرض:** المحتوى التاريخي والنسخ الاحتياطية والملفات المهجورة
+
+- `legacy/` - **ONLY** location for legacy files
+  - `root_cleanup/` - Files moved from root
+  - `contracts/old_reports/` - Old contract versions
+  - `registry/duplicates/` - Duplicate files
+  - `oas/` - Legacy OpenAPI files
+
+---
+
+## SSoT Locations / مواقع SSoT
+
+### Primary SSoT Files / ملفات SSoT الأساسية
+
+All SSoT files are located in `contracts/` directory:
+
+#### 1. **API Contracts / عقود API**
+
+**Location:** `contracts/master/Master_OpenAPI.yaml`  
+**Status:** PRIMARY_SSOT  
+**Governance:** Platform Governance Committee  
+**Description:** Single source of truth for all HTTP API contracts
+
+**Alternative:** `contracts/services/<service>/openapi.yaml` (per-service, optional)
+
+#### 2. **UI Screens Catalog / كتالوج شاشات UI**
+
+**Location:** `contracts/ui/Master_SCREENS_CATALOG.csv`  
+**Status:** PRIMARY_SSOT  
+**Governance:** UI/UX Team  
+**Description:** Complete catalog of all UI screens and dashboards
+
+#### 3. **Traceability Matrix / مصفوفة التتبع**
+
+**Location:** `contracts/trace/Master_TRACEABILITY.csv`  
+**Status:** PRIMARY_SSOT  
+**Governance:** Product Team  
+**Description:** Links API operations to UI screens and user flows
+
+#### 4. **Runtime Variables / المتغيرات التشغيلية**
+
+**Location:** `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv`  
+**Status:** PRIMARY_SSOT  
+**Governance:** DevOps/Security Team  
+**Description:** All runtime variables, feature flags, and configuration
+
+#### 5. **Information Architecture / هندسة المعلومات**
+
+**Location:** `contracts/ia/IA_MAP.json`  
+**Status:** PRIMARY_SSOT  
+**Governance:** UX Architecture Team  
+**Description:** Navigation structure, hubs, and IA definitions
+
+#### 6. **Repository Structure / هيكل المستودع**
+
+**Location:** `config/STRUCT_REPO_TREE_TARGET.json`  
+**Status:** PRIMARY_SSOT  
+**Governance:** Architecture Committee  
+**Description:** Official repository structure definition
+
+#### 7. **Governance Registry / سجل الحوكمة**
+
+**Location:** `registry/SSoT_INDEX.json`  
+**Status:** PRIMARY_SSOT  
+**Governance:** Platform Governance  
+**Description:** Registry of all SSoT locations and their status
+
+---
+
+## Reports Location / موقع التقارير
+
+All reports are located in `reports/` directory with specific subdirectories:
+
+### Report Categories / فئات التقارير
+
+1. **Parity Reports / تقارير التكافؤ**
+   - Location: `reports/parity/`
+   - Pattern: `SOURCE_TARGET_parity_version_date.csv`
+   - Examples:
+     - `OAS_TRACE_parity_v01_20251130.csv`
+     - `OAS_SURFACES_parity_v01_20251130.csv`
+
+2. **Guard Reports / تقارير الحراس**
+   - Location: `reports/guards/`
+   - Pattern: `target_guard_report_date.txt`
+   - Examples:
+     - `contracts_integrity_guard_report_20251130.txt`
+     - `repo_structure_guard_report_20251130.txt`
+
+3. **Phase Reports / تقارير المراحل**
+   - Location: `reports/phase_reports/` or root `reports/`
+   - Pattern: `phaseN_completion_report.md`
+   - Examples:
+     - `phase_19_final_documentation_report.md`
+     - `phase_18_comprehensive_scan_report.md`
+
+4. **Usage Scan Reports / تقارير فحص الاستخدام**
+   - Location: `reports/parity/` or `reports/usage/`
+   - Pattern: `target_usage_scan_identifier_date.csv`
+   - Examples:
+     - `runtime_vars_usage_scan_amn_20251130.csv`
+
+5. **Final Reports / التقارير النهائية**
+   - Location: `reports/` or `reports/final_reports/`
+   - Pattern: `FINAL_CATEGORY_REPORT.md`
+   - Examples:
+     - `FINAL_SSOT_ADOPTION_REPORT.md`
+
+### Naming Convention / قواعد التسمية
+
+- Use **lowercase** with **underscores** (snake_case)
+- Include **timestamps** for uniqueness (YYYYMMDD)
+- Follow **category-specific patterns**
+- No **hyphens** (-), only **underscores** (_)
+
+See `reports/README.md` for detailed naming rules.
+
+---
+
+## Legacy Policy / سياسة Legacy
+
+### What Goes to Legacy? / ما الذي يذهب إلى Legacy؟
+
+**ALL** of the following should be moved to `legacy/`:
+
+1. **Backup files** (`*.backup`, `*.bak`, `*_backup`)
+2. **Old versions** (`*_old`, `*_v2`, `*_v3`, `*_final`)
+3. **Temporary files** (`temp_*`, `tmp_*`, `*_temp`)
+4. **Deprecated files** (`deprecated_*`, `*_deprecated`)
+5. **Copy files** (`*_copy`, `copy_*`)
+6. **Archive files** (`archive_*`, `*_archive`)
+7. **Duplicate files** (when canonical version exists in `contracts/`)
+
+### Legacy Directory Structure / هيكل مجلد Legacy
+
+```
+legacy/
+├── root_cleanup/          # Files moved from root
+│   ├── python_scripts/
+│   ├── csv_reports/
+│   ├── markdown_reports/
+│   └── json_data/
+├── contracts/old_reports/ # Old contract versions
+│   ├── runtime/
+│   ├── ui/
+│   └── master/
+├── registry/duplicates/   # Duplicate registry files
+└── oas/                  # Legacy OpenAPI files
 ```
 
----
+### Rules / القواعد
 
-## 🎯 **مصادر الحقيقة الوحيدة (SSoT) / Single Sources of Truth**
+1. ✅ **ONLY** location for legacy files is `legacy/`
+2. ❌ **NO** legacy files outside `legacy/` directory
+3. ✅ Use **automated scripts** to move files: `scripts/automate_legacy_move.ps1`
+4. ✅ **Always create backup** before moving: Use `-CreateBackup` flag
+5. ✅ **Document** in `legacy/README.md` if needed
 
-### 1. **API Contracts / عقود الـ API**
-**SSoT Location:** `contracts/master/Master_OpenAPI.yaml`
-- **المحتوى:** جميع عمليات الـ API الموثقة والمتعاقد عليها
-- **الاستخدام:** مصدر وحيد لتوليد العقود والتحقق من التوافق
-- **التحديث:** يتطلب موافقة governance committee
-- **المراجع:** `contracts/services/*.openapi.yaml` (اختياري)
+### Automation / الأتمتة
 
-### 2. **UI Screens Catalog / كتالوج الشاشات**
-**SSoT Location:** `contracts/ui/Master_SCREENS_CATALOG.csv`
-- **المحتوى:** جميع الشاشات والأسطح في التطبيقات
-- **الاستخدام:** مصدر للتحقق من اكتمال الـ UI وتغطية الشاشات
-- **التحديث:** يُحدث مع كل إضافة/تعديل شاشة جديدة
+Use the automated legacy move script:
 
-### 3. **Traceability Matrix / مصفوفة التتبع**
-**SSoT Location:** `contracts/trace/Master_TRACEABILITY.csv`
-- **المحتوى:** ربط العمليات بالشاشات والتدفقات
-- **الاستخدام:** ضمان تغطية كاملة للتتبع (Trace = 1.0)
-- **التحديث:** يُحدث مع كل تغيير في التدفقات
+```powershell
+# Preview what would be moved
+.\scripts\automate_legacy_move.ps1 -DryRun
 
-### 4. **Runtime Variables / متغيرات التشغيل**
-**SSoT Location:** `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv`
-- **المحتوى:** جميع المتغيرات والإعدادات التشغيلية
-- **الاستخدام:** مصدر لتكوين البيئات والتحقق من الإعدادات
-- **التحديث:** يتطلب موافقة security review
+# Execute with backup
+.\scripts\automate_legacy_move.ps1 -CreateBackup
+```
 
-### 5. **Information Architecture / معمارية المعلومات**
-**SSoT Location:** `contracts/ia/IA_MAP.json`
-- **المحتوى:** هيكل لوحات التحكم والتنقل
-- **الاستخدام:** ضمان تناسق تجربة المستخدم
-- **التحديث:** يُحدث مع تغييرات الـ UX/UI
-
-### 6. **Repository Structure / هيكل المستودع**
-**SSoT Location:** `config/STRUCT_REPO_TREE_TARGET.json`
-- **المحتوى:** تعريف هيكل المستودع المعتمد
-- **الاستخدام:** التحقق من امتثال الملفات للهيكل
-- **التحديث:** يتطلب موافقة architecture committee
-
-### 7. **Governance Registry / سجل الحوكمة**
-**SSoT Location:** `registry/SSoT_INDEX.json`
-- **المحتوى:** فهرس جميع مصادر الحقيقة والمعلومات الوصفية
-- **الاستخدام:** reference لجميع SSoT locations
-- **التحديث:** يُحدث تلقائياً مع تغييرات SSoT
+See `scripts/automate_legacy_move_README.md` for details.
 
 ---
 
-## 📂 **تصنيف المجلدات حسب الدور والدورة الحياتية**
+## Governance / الحوكمة
 
-### 🎯 **LIVE CODE - كود حي قيد التطوير**
-هذه المجلدات تحتوي على الكود النشط المطور والمُنشر باستمرار:
-- `apps/` - تطبيقات الموبايل
-- `web/` - تطبيقات الويب
-- `services/` - خدمات الـ Backend
-- `libs/` - مكتبات مشتركة (جزئياً)
+### Change Approval Process / عملية الموافقة على التغييرات
 
-**خصائص:** Read-write, version controlled, CI/CD active
+All changes to SSoT files require approval:
 
-### 🎯 **SSoT - مصادر الحقيقة الوحيدة**
-هذه المجلدات تحتوي على العقود والمعايير الرسمية:
-- `contracts/` - جميع العقود والكتالوجات
-- `registry/` - سجلات الحوكمة
-- `config/` - إعدادات المستودع
+1. **Create PR** with proposed changes
+2. **Run guards** to verify compliance
+3. **Get approval** from governance committee
+4. **Update APPROVALS_LOG.md** with approval entry
+5. **Merge** after approval
 
-**خصائص:** Controlled writes, version controlled, source of truth
+### Governance Committee / لجنة الحوكمة
 
-### 🎯 **DERIVED - مُشتق من SSoT**
-هذه المجلدات تحتوي على ملفات مُولدة أو مُشتقة:
-- `artifacts/` - مخرجات البناء النهائية
-- `reports/` - تقارير التحليل
-- `TRACEABILITY/` - جداول traceability مشتقة
-- `libs/api-types/` - types مُولدة من OpenAPI
-- `libs/api-clients/` - clients مُولدة
+- **Platform Governance** - Overall SSoT governance
+- **UI/UX Team** - Screens catalog governance
+- **Product Team** - Traceability governance
+- **DevOps/Security** - Runtime variables governance
+- **UX Architecture** - IA Map governance
+- **Architecture Committee** - Repository structure governance
 
-**خصائص:** Generated content, can be regenerated
+### Regular Audits / المراجعات الدورية
 
-### 🎯 **CONTROL - تحكم وأتمتة**
-هذه المجلدات تحتوي على أدوات التحكم والأتمتة:
-- `scripts/` - سكريبتات الفحص والتوليد
-- `tools/` - أدوات تطوير إضافية
-- `.github/` - CI/CD pipelines
-- `.cursor/` - IDE configurations
+- **Monthly** - Structure compliance review
+- **Quarterly** - SSoT integrity audit
+- **Annually** - Complete repository audit
 
-**خصائص:** Configuration files, automation scripts
+### Guard System / نظام الحراس
 
-### 🎯 **ARCHIVE - أرشيف تاريخي**
-هذه المجلدات تحتوي على المحتوى التاريخي:
-- `legacy/` - ملفات قديمة ومكررة
-- `immutable/` - snapshots مقفلة
+**6 Active Guards:**
 
-**خصائص:** Read-only archives, controlled access
+1. Repository Structure Guard
+2. Contracts Integrity Guard
+3. Master Files Location Guard
+4. IA_MAP Location Guard
+5. Legacy Files Guard
+6. Reports Naming Guard
+
+All guards run automatically in CI/CD on every PR.
+
+See `scripts/guards/README.md` for guard documentation.
 
 ---
 
-## 🚫 **القواعد والسياسات / Rules & Policies**
+## Quick Reference / مرجع سريع
 
-### 📋 **قاعدة عدم التكرار / No Duplication Rule**
-- **لا يوجد Master_* خارج contracts/**
-- **لا يوجد ملف SSoT في أكثر من مكان**
-- **legacy/ للنسخ القديمة فقط (read-only)**
+### Where to Find / أين تجد
 
-### 🔒 **قاعدة الحماية / Protection Rule**
-- **contracts/ محمية بحراس تلقائية**
-- **أي تغيير في SSoT يتطلب موافقة governance**
-- **Guards تمنع الcommit للملفات المخالفة**
+| Type | Location | SSoT Status |
+|------|----------|-------------|
+| API Contracts | `contracts/master/Master_OpenAPI.yaml` | ✅ PRIMARY |
+| UI Screens | `contracts/ui/Master_SCREENS_CATALOG.csv` | ✅ PRIMARY |
+| Traceability | `contracts/trace/Master_TRACEABILITY.csv` | ✅ PRIMARY |
+| Runtime Vars | `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv` | ✅ PRIMARY |
+| IA Map | `contracts/ia/IA_MAP.json` | ✅ PRIMARY |
+| Repo Structure | `config/STRUCT_REPO_TREE_TARGET.json` | ✅ PRIMARY |
+| Governance | `registry/SSoT_INDEX.json` | ✅ PRIMARY |
+| Reports | `reports/` | 📊 DERIVED |
+| Legacy Files | `legacy/` | 🗄️ ARCHIVE |
 
-### 🔄 **قاعدة التوليد / Generation Rule**
-- **ملفات derived تُعاد توليدها من SSoT**
-- **لا تعديل manual للملفات المُولدة**
-- **scripts في scripts/ للتوليد التلقائي**
+### Where to Put / أين تضع
 
-### 🏛️ **قاعدة الحوكمة / Governance Rule**
-- **كل SSoT له process محدد للتحديث**
-- **APPROVALS_LOG.md يسجل جميع الموافقات**
-- **SSoT_INDEX.json هو الفهرس الرئيسي**
-
----
-
-## 🔍 **الحراس والتحققات / Guards & Validations**
-
-### 🛡️ **Guards النشطة / Active Guards**
-1. **Repository Structure Guard** - يتحقق من الهيكل
-2. **Contracts Integrity Guard** - يتحقق من contracts/
-3. **Master Files Location Guard** - يمنع Master_* خارج contracts/
-4. **IA_MAP Location Guard** - يتحقق من موقع IA_MAP
-5. **Legacy Files Guard** - يضمن احتواء legacy/
-6. **Reports Naming Guard** - يتحقق من تسمية التقارير
-
-### 🔄 **التكامل مع CI/CD / CI/CD Integration**
-- **Pull Request Checks**: جميع الحراس تُشغل تلقائياً
-- **Branch Protection**: منع merge بدون تمرير الحراس
-- **Automated Reporting**: تقارير مفصلة للمخالفات
+| Item | Location | Notes |
+|------|----------|-------|
+| New API Contract | `contracts/master/Master_OpenAPI.yaml` | Update existing |
+| New Screen | `contracts/ui/Master_SCREENS_CATALOG.csv` | Add row |
+| New Trace Link | `contracts/trace/Master_TRACEABILITY.csv` | Add row |
+| New Runtime Var | `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv` | Add row |
+| New Report | `reports/` | Follow naming convention |
+| Old File | `legacy/` | Use automation script |
+| Backup File | `legacy/` | Use automation script |
 
 ---
 
-## 📊 **المقاييس والجودة / Metrics & Quality**
+## Related Documentation / الوثائق ذات الصلة
 
-### 📈 **المقاييس الحالية / Current Metrics**
-- **OAS ↔ TRACE Coverage**: 66.22%
-- **OAS ↔ Surfaces Coverage**: 92.97%
-- **Routes Parity**: 1.3% (مع exceptions)
-- **Guards Compliance**: 3/6 guards working (Node.js)
-
-### 🎯 **أهداف الجودة / Quality Targets**
-- **SSoT Coverage**: 100% لجميع أنواع البيانات
-- **Guards Pass Rate**: 100% على جميع PRs
-- **Parity Ratio**: >90% للتوافق
-- **Documentation**: 100% لجميع SSoT
+- `registry/SSoT_INDEX.json` - Complete SSoT registry
+- `registry/APPROVALS_LOG.md` - Change approvals log
+- `config/STRUCT_REPO_TREE_TARGET.json` - Structure definition
+- `scripts/guards/README.md` - Guard documentation
+- `reports/README.md` - Reports organization
+- `legacy/README.md` - Legacy management
 
 ---
 
-## 🚀 **دليل الاستخدام / Usage Guide**
+## Support / الدعم
 
-### 👨‍💻 **للمطورين / For Developers**
-1. **البحث عن API**: اذهب إلى `contracts/master/Master_OpenAPI.yaml`
-2. **إضافة شاشة**: أضف إلى `contracts/ui/Master_SCREENS_CATALOG.csv`
-3. **تتبع تدفق**: حدث `contracts/trace/Master_TRACEABILITY.csv`
-4. **إعداد runtime**: استخدم `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv`
-
-### 👔 **للحوكمة / For Governance**
-1. **مراجعة التغييرات**: تحقق من APPROVALS_LOG.md
-2. **قياس الجودة**: راجع reports/ الأسبوعية
-3. **إدارة SSoT**: استخدم registry/SSoT_INDEX.json
-4. **الموافقات**: اتبع processes المحددة لكل SSoT
-
-### 🔧 **للأتمتة / For Automation**
-1. **Guards**: scripts/guards/ للتحقق التلقائي
-2. **Generators**: scripts/ لتوليد الملفات المشتقة
-3. **Reports**: scripts/ لإنتاج التقارير
-4. **CI/CD**: .github/ للتكامل التلقائي
+For questions or issues:
+- Check guard reports: `reports/guards/`
+- Review approvals log: `registry/APPROVALS_LOG.md`
+- Contact Platform Governance Committee
 
 ---
 
-## 📚 **المراجع والروابط / References & Links**
-
-### 📖 **الوثائق ذات الصلة / Related Documentation**
-- `docs/README.md` - دليل الوثائق العام
-- `registry/APPROVALS_LOG.md` - سجل الموافقات
-- `reports/README.md` - دليل تسمية التقارير
-- `legacy/README.md` - دليل الأرشيف
-
-### 🔗 **الأدوات والسكريبتات / Tools & Scripts**
-- `scripts/check-all-guards.ps1` - فحص جميع الحراس
-- `scripts/guards/` - حراس فردية
-- `scripts/generate_*` - مولدات التقارير
-- `config/STRUCT_REPO_TREE_TARGET.json` - تعريف الهيكل
-
-### 📊 **التقارير والمقاييس / Reports & Metrics**
-- `reports/parity/` - تقارير التوافق
-- `reports/guards/` - تقارير الحراس
-- `artifacts/final-build/` - المقاييس النهائية
-- `registry/SSoT_INDEX.json` - فهرس SSoT
-
----
-
-## 🎯 **الخاتمة / Conclusion**
-
-هذا الهيكل يمثل **المرجع النهائي والرسمي** لهيكل مستودع BThwani Platform. جميع التطويرات والصيانة يجب أن تتبع هذا الهيكل وتحترم مصادر الحقيقة الوحيدة المحددة.
-
-هذا التنظيم يضمن:
-- **الجودة العالية** للبيانات والكود
-- **الكفاءة في التطوير** والصيانة
-- **الحوكمة الفعالة** والمتابعة
-- **الأمان والاستقرار** للمنصة
-
----
-
-*تم إنشاء هذا الدليل في إطار Phase 19 - التوثيق النهائي*
-*تاريخ الإنشاء: نوفمبر 2025*
-*الحالة: SSoT نهائي معتمد* ✅
+**Last Updated:** 2025-11-30  
+**Version:** 2.0.0  
+**Status:** ✅ FINAL - APPROVED

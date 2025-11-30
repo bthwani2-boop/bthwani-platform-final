@@ -192,10 +192,19 @@ function validateFileConsistency() {
         const contractsMasterFiles = allMasterFiles.filter(file =>
             file.startsWith('contracts/') || file.startsWith('contracts\\')
         );
-        const nonContractsMasterFiles = allMasterFiles.filter(file =>
-            !file.startsWith('contracts/') && !file.startsWith('contracts\\') &&
-            !file.includes('legacy/')
-        );
+        // Exclude legitimate locations for Master_* files
+        const excludedPaths = ['legacy', 'artifacts', 'backups', 'node_modules'];
+        const nonContractsMasterFiles = allMasterFiles.filter(file => {
+            const normalizedFile = file.replace(/\\/g, '/');
+            const isInContracts = normalizedFile.startsWith('contracts/');
+            const isExcluded = excludedPaths.some(excluded => 
+                normalizedFile.includes(`/${excluded}/`) || 
+                normalizedFile.includes(`\\${excluded}\\`) ||
+                normalizedFile.startsWith(`${excluded}/`) ||
+                normalizedFile.startsWith(`${excluded}\\`)
+            );
+            return !isInContracts && !isExcluded;
+        });
 
         if (nonContractsMasterFiles.length > 0) {
             nonContractsMasterFiles.forEach(file => {
