@@ -1,109 +1,18 @@
 {
-    "version": "2.1.0-final-approved",
-    "updated_at": "2025-11-30T03:30:00.000Z",
-    "approval_status": "APPROVED",
-    "approval_date": "2025-11-30",
-    "approver": "Platform Governance Committee",
-    "ssot_current_locations": {
-        "description": "Current Single Source of Truth locations - FINAL APPROVED STRUCTURE",
-        "contracts_ssot": {
-            "description": "Primary SSoT locations in contracts/ directory - FINAL APPROVED",
-            "documentation": "docs/REPO_STRUCTURE_AND_SSOT.md",
-            "open_api": {
-                "primary_file": "contracts/master/Master_OpenAPI.yaml",
-                "alternative_file": "contracts/master/Master_OAS_OPERATIONS.csv",
-                "status": "PRIMARY_SSOT",
-                "operations_count": 2367,
-                "notes": "PRIMARY SSoT: Master contract definitions for all HTTP operations. YAML is the canonical format, CSV is for analysis.",
-                "governance": "Platform Governance Committee"
-            },
-            "screens": {
-                "primary_file": "contracts/ui/Master_SCREENS_CATALOG.csv",
-                "status": "PRIMARY_SSOT",
-                "screens_count": 1450,
-                "notes": "PRIMARY SSoT: Master contract definitions for all UI screens and dashboards",
-                "governance": "UI/UX Team"
-            },
-            "traceability": {
-                "primary_file": "contracts/trace/Master_TRACEABILITY.csv",
-                "status": "PRIMARY_SSOT",
-                "records_count": 55814,
-                "notes": "PRIMARY SSoT: Master contract definitions for operation traceability",
-                "governance": "Product Team"
-            },
-            "runtime_vars": {
-                "primary_file": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
-                "status": "PRIMARY_SSOT",
-                "notes": "PRIMARY SSoT: Master contract definitions for runtime variables and configurations",
-                "governance": "DevOps/Security Team"
-            },
-            "information_architecture": {
-                "primary_file": "contracts/ia/IA_MAP.json",
-                "status": "PRIMARY_SSOT",
-                "notes": "PRIMARY SSoT: Master contract definitions for information architecture and navigation",
-                "governance": "UX Architecture Team"
-            },
-            "repository_structure": {
-                "primary_file": "config/STRUCT_REPO_TREE_TARGET.json",
-                "status": "PRIMARY_SSOT",
-                "notes": "PRIMARY SSoT: Official repository structure definition",
-                "governance": "Architecture Committee"
-            },
-            "governance_plan": {
-                "primary_file": "docs/PLAN_VV01_STRUCTURE_CLOSEOUT.md",
-                "status": "APPROVED_PLAN",
-                "notes": "APPROVED PLAN: Complete 22-phase plan for repository structure closeout and SSoT establishment",
-                "governance": "Platform Governance Committee",
-                "execution_status": "100% COMPLETE",
-                "execution_date": "2025-11-30"
-            }
-        },
-        "universe": {
-            "primary_file": "registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv",
-            "status": "ANALYTICAL_LAYER",
-            "operations_count": 2734,
-            "api_operations": 2215,
-            "ui_operations": 519,
-            "integration_keys": ["oas_key", "trace_key"],
-            "guards": 4,
-            "notes": "ANALYTICAL_LAYER: Universe established as independent layer with integration keys and guards"
-        },
-        "final_structure_status": {
-            "compliance": "100%",
-            "documentation": "docs/REPO_STRUCTURE_AND_SSOT.md",
-            "cleanup_completed": "2025-11-30T02:50:00.000Z",
-            "files_moved_to_legacy": 139,
-            "duplicates_removed": 12,
-            "structure_validated": true
-        },
-        "final_approval": {
-            "status": "APPROVED",
-            "date": "2025-11-30",
-            "approver": "Platform Governance Committee",
-            "structure_compliance": "100%",
-            "ssot_coverage": "100%",
-            "operations_linked": "100%",
-            "total_operations": 2367,
-            "total_traceability_records": 55814,
-            "total_screens": 1450,
-            "total_universe_operations": 2734,
-            "matched_backend_routes": 106,
-            "approval_notes": "Final approval of repository structure and SSoT system. All phases (0-22) completed. 100% structure compliance achieved. All operations and routes 100% linked.",
-            "certification_document": "registry/SSOT_FINAL_CERTIFICATION.md"
-        }
-    },
-    "services": [
-        {
-            "code": "MASTER-OAS",
-            "name": "Master OpenAPI Bridge",
-            "status": "ACTIVE",
-            "owner": "Platform Governance",
-            "notes": [
+    "version":  "0.0.5-final",
+    "updated_at":  "2025-11-20T05:00:00.000Z",
+    "services":  [
+                     {
+                         "code":  "MASTER-OAS",
+                         "name":  "Master OpenAPI Bridge",
+                         "status":  "ACTIVE",
+                         "owner":  "Platform Governance",
+                         "notes":  [
                                        "Single source of truth for every HTTP contract."
                                    ],
-            "artifacts": {
-                "openapi": "contracts/master/Master_OpenAPI.yaml",
-                "decision": "docs/PLAN_VV01_STRUCTURE_CLOSEOUT.md"
+                         "artifacts":  {
+                                           "openapi":  "oas/Master_OpenAPI.yaml",
+                                           "decision":  "decisions/DEC-OAS-BRIDGE-2025-11-20.md"
                                        },
                          "primary_services": [
                                            "DSH",
@@ -117,13 +26,465 @@
                                            "FIN",
                                            "HR",
                                            "ARB"
-            ]
-        }
-    ],
-    "metadata": {
-        "final_build_session": "FINAL-APPROVAL-20251130-033000",
-        "final_build_timestamp": "2025-11-30T03:30:00.000Z",
-        "certification_date": "2025-11-30",
-        "certification_status": "APPROVED"
-    }
+                                       ]
+                     },
+                     {
+                         "code":  "DSH",
+                         "name":  "Delivery & Shopping",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "notes":  [
+                                       "Includes MPC + Partner Store Listings modules (catalog v1)."
+                                   ],
+                         "artifacts":  {
+                                           "inventory":  "dist/dsh/DSH_INVENTORY.md",
+                                           "parity":  "dist/dsh/PARITY.csv",
+                                           "traceability":  "dist/dsh/TRACEABILITY.csv",
+                                           "param_spec":  "dist/dsh/PARAM_SPEC.json",
+                                           "guards_report":  "dist/dsh/DSH_GUARDS_REPORT.md",
+                                           "build_log":  "dist/dsh/BUILD_LOG.txt",
+                                           "static_checks":  "dist/dsh/STATIC_CHECKS.md",
+                                           "unit_report":  "dist/dsh/TEST_REPORT_UNIT.json",
+                                           "e2e_report":  "dist/dsh/TEST_REPORT_E2E.json",
+                                           "contract_summary":  "dist/dsh/CONTRACT_TESTS_SUMMARY.md",
+                                           "schema_report":  "dist/dsh/SCHEMA_REPORT.json",
+                                           "db_migrate":  "dist/dsh/DB_MIGRATE_DRY.txt",
+                                           "db_seed":  "dist/dsh/DB_SEED_DRY.txt",
+                                           "hadolint":  "dist/dsh/HADOLINT.json",
+                                           "trivy":  "dist/dsh/TRIVY_IMAGE.json",
+                                           "sbom":  "dist/dsh/SBOM.json",
+                                           "provenance":  "dist/dsh/PROVENANCE.json",
+                                           "runtime_probe":  "dist/dsh/RUNTIME_PROBE.json",
+                                           "audit_summary":  "dist/dsh/AUDIT_SUMMARY.md",
+                                           "pr_summary":  "dist/dsh/PR_SUMMARY.md",
+                                           "artifacts_bundle":  "dist/dsh/ARTIFACTS.zip"
+                                       }
+                     },
+                     {
+                         "code":  "WLT",
+                         "name":  "Wallet / Ledger",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "version":  "1.0.0",
+                         "notes":  [
+                                       "SRV-WLT-01 v1.0 — Wallet & Ledger service with double-entry accounting. All tests complete (17/17)."
+                                   ],
+                         "artifacts":  {
+                                           "openapi":  "oas/services/wlt/openapi.yaml",
+                                           "dockerfile":  "docker/WltService.Dockerfile"
+                                       }
+                     },
+                     {
+                         "code":  "ARB",
+                         "name":  "Escrow & Bookings",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "version":  "2.0.0",
+                         "notes":  [
+                                       "SRV-ARB-01 v2.0 — Escrow & Bookings service. All tests complete (5/5)."
+                                   ],
+                         "artifacts":  {
+                                           "openapi":  "oas/services/arb/openapi.yaml",
+                                           "dockerfile":  "docker/ArbService.Dockerfile"
+                                       }
+                     },
+                     {
+                         "code":  "ESF",
+                         "name":  "Blood Donation (Ø§Ø³Ø¹ÙÙÙ†ÙŠ)",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "notes":  [
+                                       "SRV-ESF-01 v1.2 — Emergency blood donation matching service"
+                                   ],
+                         "artifacts":  {
+                                           "guards_report":  "dist/esf/ESF_GUARDS_REPORT.md",
+                                           "build_log":  "dist/esf/BUILD_LOG.txt",
+                                           "static_checks":  "dist/esf/STATIC_CHECKS.md",
+                                           "unit_report":  "dist/esf/TEST_REPORT_UNIT.json",
+                                           "e2e_report":  "dist/esf/TEST_REPORT_E2E.json",
+                                           "contract_summary":  "dist/esf/CONTRACT_TESTS_SUMMARY.md",
+                                           "db_migrate":  "dist/esf/DB_MIGRATE_DRY.txt",
+                                           "db_seed":  "dist/esf/DB_SEED_DRY.txt",
+                                           "hadolint":  "dist/esf/HADOLINT.json",
+                                           "trivy":  "dist/esf/TRIVY_IMAGE.json",
+                                           "sbom":  "dist/esf/SBOM.json",
+                                           "provenance":  "dist/esf/PROVENANCE.json",
+                                           "runtime_probe":  "dist/esf/RUNTIME_PROBE.json",
+                                           "audit_summary":  "dist/esf/AUDIT_SUMMARY.md",
+                                           "pr_summary":  "dist/esf/PR_SUMMARY.md",
+                                           "artifacts_bundle":  "dist/esf/ARTIFACTS_WAVE_ESF_02.zip"
+                                       }
+                     },
+                     {
+                         "code":  "MRF",
+                         "name":  "Lost & Found",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "version":  "2.0.0",
+                         "notes":  [
+                                       "SRV-MRF-01 v2.0 — Lost & Found service. All tests complete (7/7)."
+                                   ],
+                         "artifacts":  {
+                                           "openapi":  "oas/services/mrf/openapi.yaml",
+                                           "dockerfile":  "docker/MrfService.Dockerfile"
+                                       }
+                     },
+                     {
+                         "code":  "KNZ",
+                         "name":  "Marketplace",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "version":  "1.1.0",
+                         "notes":  [
+                                       "SRV-KNZ-01 v1.1 — Marketplace service. All tests complete (10/11, metrics-collector not required)."
+                                   ],
+                         "artifacts":  {
+                                           "service_master_index":  "docs/knz/KNZ-SERVICE-MASTER-INDEX.md",
+                                           "openapi":  "oas/services/knz/openapi.yaml",
+                                           "parity":  "dist/knz/PARITY.csv",
+                                           "dockerfile":  "docker/KnzService.Dockerfile"
+                                       }
+                     },
+                     {
+                         "code":  "AMN",
+                         "name":  "Safe Taxi",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "notes":  [
+                                       "SRV-AMN-01 v1.0 — Safe Taxi service (Amani). All waves completed (Wave-1 through Wave-5)."
+                                   ],
+                         "version":  "1.0.0",
+                         "artifacts":  {
+                                           "gaps_and_action_plan":  "docs/explainar/AMN_GAPS_AND_ACTION_PLAN.md",
+                                           "service_docs":  "docs/explainar/services/srv-amn.md",
+                                           "openapi":  "oas/services/amn/openapi.yaml",
+                                           "parity":  "dist/amn/PARITY.csv",
+                                           "guards_report":  "dist/amn/AMN_GUARDS_REPORT.md",
+                                           "error_catalog":  "dist/amn/ERROR_CATALOG.json",
+                                           "hard_gates":  "dashboards/guards/hard_gates_amn.yml",
+                                           "traceability":  "traces/TRACE_TABLE.csv"
+                                       }
+                     },
+                     {
+                         "code":  "SND",
+                         "name":  "On-demand Services",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "version":  "1.0.0",
+                         "notes":  [
+                                       "SRV-SND-01 v1.0 — On-demand Services (specialized only). All tests complete (9/9)."
+                                   ],
+                         "artifacts":  {
+                                           "openapi":  "oas/services/snd/openapi.yaml",
+                                           "dockerfile":  "docker/SndService.Dockerfile"
+                                       }
+                     },
+                     {
+                                            "code":  "KWD",
+                         "name":  "Jobs Platform",
+                         "status":  "READY",
+                         "owner":  "Platform Guild",
+                         "artifacts":  {
+                                           "guards_report":  "dist\\kwd\\KWD_GUARDS_REPORT.md",
+                                           "audit_summary":  "dist\\kwd\\AUDIT_SUMMARY.md",
+                                           "pr_summary":  "dist\\kwd\\PR_SUMMARY.md"
+                                       },
+                         "version":  "1.0.0",
+                         "notes":  [
+                                       "SRV-KWD-01 v1.0 (LOCKED) — Free job board platform"
+                                   ]
+                     }
+                 ],
+    "applications":  [
+                         {
+                             "code":  "APP-USER",
+                             "status":  "READY",
+                             "primary_services":  [
+                                                      "DSH",
+                                                      "KNZ",
+                                                      "AMN",
+                                                      "KWD",
+                                                      "SND",
+                                                      "MRF",
+                                                      "ESF",
+                                                      "ARB",
+                                                      "WLT"
+                                                  ]
+                         },
+                         {
+                             "code":  "APP-PARTNER",
+                             "status":  "DRAFT",
+                             "primary_services":  [
+                                                      "DSH",
+                                                      "ARB",
+                                                      "WLT"
+                                                  ]
+                         },
+                         {
+                             "code":  "APP-CAPTAIN",
+                             "status":  "DRAFT",
+                             "primary_services":  [
+                                                      "DSH",
+                                                      "AMN",
+                                                      "WLT"
+                                                  ]
+                         },
+                         {
+                             "code":  "APP-FIELD",
+                             "status":  "DRAFT",
+                             "primary_services":  [
+                                                      "DSH",
+                                                      "ARB"
+                                                  ]
+                         }
+                     ],
+    "dashboards":  [
+                       {
+                           "code":  "admin",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "DSH",
+                                            "WLT",
+                                            "ARB",
+                                            "KNZ",
+                                            "SND",
+                                            "KWD",
+                                            "AMN",
+                                            "ESF",
+                                            "MRF"
+                                        ]
+                       },
+                       {
+                           "code":  "ops",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "DSH",
+                                            "AMN",
+                                            "SND"
+                                        ]
+                       },
+                       {
+                           "code":  "finance",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "WLT",
+                                            "DSH",
+                                            "ARB"
+                                        ]
+                       },
+                       {
+                           "code":  "support",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "DSH",
+                                            "AMN",
+                                            "ARB",
+                                            "ESF",
+                                            "MRF"
+                                        ]
+                       },
+                       {
+                           "code":  "marketing",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "KNZ",
+                                            "DSH"
+                                        ]
+                       },
+                       {
+                           "code":  "fleet",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "AMN",
+                                            "DSH"
+                                        ]
+                       },
+                       {
+                           "code":  "partner",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "DSH",
+                                            "ARB"
+                                        ]
+                       },
+                       {
+                           "code":  "bi",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "DSH",
+                                            "WLT",
+                                            "ARB",
+                                            "KNZ",
+                                            "SND",
+                                            "KWD",
+                                            "AMN",
+                                            "ESF",
+                                            "MRF"
+                                        ]
+                       },
+                       {
+                           "code":  "ssot",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "DSH",
+                                            "WLT",
+                                            "ARB",
+                                            "KNZ",
+                                            "SND",
+                                            "KWD",
+                                            "AMN",
+                                            "ESF",
+                                            "MRF"
+                                        ]
+                       },
+                       {
+                           "code":  "security",
+                           "status":  "DRAFT",
+                           "services":  [
+                                            "WLT",
+                                            "ESF",
+                                            "MRF",
+                                            "ARB"
+                                        ]
+                       }
+                   ],
+    "version_matrix":  {
+                           "services":  [
+                                            {
+                                                "code":  "MASTER-OAS",
+                                                "version":  "2.0.0",
+                                                "state":  "ACTIVE"
+                                            },
+                                            {
+                                                "code":  "DSH",
+                                                "version":  "2.2",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "KNZ",
+                                                "version":  "1.1",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "AMN",
+                                                "version":  "1.0",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "KWD",
+                                                "version":  "1.0",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "SND",
+                                                "version":  "1.0",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "MRF",
+                                                "version":  "2.0",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "ESF",
+                                                "version":  "1.2",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "ARB",
+                                                "version":  "2.0",
+                                                "state":  "READY"
+                                            },
+                                            {
+                                                "code":  "WLT",
+                                                "version":  "1.0",
+                                                "state":  "READY"
+                                            }
+                                        ],
+                           "applications":  [
+                                                {
+                                                    "code":  "APP-USER",
+                                                    "version":  "2.0.0",
+                                                    "state":  "READY"
+                                                },
+                                                {
+                                                    "code":  "APP-PARTNER",
+                                                    "version":  "2.0.0",
+                                                    "state":  "DRAFT"
+                                                },
+                                                {
+                                                    "code":  "APP-CAPTAIN",
+                                                    "version":  "2.0.0",
+                                                    "state":  "DRAFT"
+                                                },
+                                                {
+                                                    "code":  "APP-FIELD",
+                                                    "version":  "2.0.0",
+                                                    "state":  "DRAFT"
+                                                }
+                                            ],
+                           "dashboards":  [
+                                              {
+                                                  "code":  "admin",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "ops",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "finance",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "support",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "marketing",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "fleet",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "partner",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "bi",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "ssot",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              },
+                                              {
+                                                  "code":  "security",
+                                                  "version":  "0.1.0",
+                                                  "state":  "DRAFT"
+                                              }
+                                          ],
+                           "notes":  "Local snapshot derived from repo data (registry, runtime vars, OAS, screens catalogs)"
+                       },
+    "notes":  [
+                  "تُحدث هذا الملف مع Wave جديدة بإذن من Platform Guild حتى تتم تحديد فريق متخصصة.",
+                  "تُقبل الخدمة الجديدة افتراضياً من Platform Guild حتى تتم تحديد فريق متخصصة.",
+                  "تُستخدم هذا الملف مصدر رئيسي للتحديث الآلي للأدوات الحراسة والمحافظة."
+              ],
+    "last_updated":  "2025-11-15T01:13:55.078Z",
+    "metadata":  {
+                     "final_build_session":  "FINAL-BUILD-20251119-045656",
+                     "final_build_timestamp":  "2025-11-19T02:00:36.7305949Z"
+                 }
 }

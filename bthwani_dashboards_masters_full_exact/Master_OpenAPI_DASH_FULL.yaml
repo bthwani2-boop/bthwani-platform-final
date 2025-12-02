@@ -1,0 +1,4891 @@
+openapi: 3.0.0
+info:
+  title: BThwani Dashboards API (Operations Subset from Master_OAS_OPERATIONS)
+  version: 1.0.0-dash
+  description: This OpenAPI file is generated from Master_OAS_OPERATIONS for all DASH-*
+    surfaces (based on Master_OPERATIONS_UNIVERSE_normalized). It includes all dashboard
+    operations with method, path, operationId, and service_code. Schemas/components
+    are intentionally not expanded here.
+paths:
+  /api/bi/alerts:
+    patch:
+      operationId: BI:PATCH:/api/bi/alerts
+      summary: Dashboard operation BI:PATCH:/api/bi/alerts
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/dls/fin/settlements/batches:
+    post:
+      operationId: DLS:POST:/api/dls/fin/settlements/batches
+      summary: Dashboard operation DLS:POST:/api/dls/fin/settlements/batches
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/dls/fin/adjustments:
+    get:
+      operationId: DLS:GET:/api/dls/fin/adjustments
+      summary: Dashboard operation DLS:GET:/api/dls/fin/adjustments
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/requests:
+    get:
+      operationId: FIN:GET:/api/fin/settlements/requests
+      summary: Dashboard operation FIN:GET:/api/fin/settlements/requests
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/:settlement_id:
+    patch:
+      operationId: FIN:PATCH:/api/fin/settlements/{settlement_id}
+      summary: Dashboard operation FIN:PATCH:/api/fin/settlements/{settlement_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id:
+    patch:
+      operationId: FLEET:PATCH:/api/fleet/captains/{captain_id}
+      summary: Dashboard operation FLEET:PATCH:/api/fleet/captains/{captain_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/:id/approve:
+    patch:
+      operationId: FIN:PATCH:/api/fin/settlements/{id}/approve
+      summary: Dashboard operation FIN:PATCH:/api/fin/settlements/{id}/approve
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_arb_booking_details:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_arb_booking_details
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_arb_booking_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/queue:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/queue
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/queue
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_trip_rate:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_trip_rate
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_trip_rate
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_notifications_center:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_notifications_center
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_notifications_center
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/delivery_modes:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/delivery_modes
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/delivery_modes
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/attendance/period_summary:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/attendance/period_summary
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/attendance/period_summary
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_chat_thread:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_chat_thread
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_chat_thread
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_reports_list:
+    get:
+      operationId: ADMIN:GET:/api/admin/app_user_mrf_reports_list
+      summary: Dashboard operation ADMIN:GET:/api/admin/app_user_mrf_reports_list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_arb_bookings:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_arb_bookings
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_arb_bookings
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_trip_details:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_trip_details
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_trip_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_snd_request:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_snd_request
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_snd_request
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_arb_escrow_status:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_arb_escrow_status
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_arb_escrow_status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/identity:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/identity
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/identity
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_payment_status:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_payment_status
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_payment_status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/store/details:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/store/details
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/store/details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_sos_panel:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_sos_panel
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_sos_panel
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/details:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/details
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/guards/registry:
+    post:
+      operationId: ADMIN:POST:/api/admin/admin/guards/registry
+      summary: Dashboard operation ADMIN:POST:/api/admin/admin/guards/registry
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_esf_request:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_esf_request
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_esf_request
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_favorites:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_favorites
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_favorites
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_balance:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_balance
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_balance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_addresses:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_addresses
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_addresses
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/decision:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/decision
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/decision
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_fare_summary:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_fare_summary
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_fare_summary
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_wallet:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_wallet
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_wallet
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_seller_messages:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_seller_messages
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_seller_messages
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/attendance/daily:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/attendance/daily
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/attendance/daily
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_detail_dsh:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_detail_dsh
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_detail_dsh
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/payout_history:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/payout_history
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/payout_history
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_kwd_details:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_kwd_details
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_kwd_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/leaves/request_detail:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/leaves/request_detail
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/leaves/request_detail
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_arb_offers:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_arb_offers
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_arb_offers
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_messages:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_messages
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_messages
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/payroll/calculate:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/payroll/calculate
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/payroll/calculate
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_navigation:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_navigation
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_navigation
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_seller_orders:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_seller_orders
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_seller_orders
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/settlements/vendor_list:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/settlements/vendor_list
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/settlements/vendor_list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_seller_chat_thread:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_seller_chat_thread
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_seller_chat_thread
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_edit_listing:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_edit_listing
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_edit_listing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/store:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/store
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/store
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_kwd_search:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_kwd_search
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_kwd_search
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/review:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/review
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/review
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/dash_security_wlt_controls:
+    post:
+      operationId: ADMIN:POST:/api/admin/dash_security_wlt_controls
+      summary: Dashboard operation ADMIN:POST:/api/admin/dash_security_wlt_controls
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/performance/reviews:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/performance/reviews
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/performance/reviews
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/zones:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/zones
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/zones
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/params/finance:
+    put:
+      operationId: ADMIN:PUT:/api/admin/admin/params/finance
+      summary: Dashboard operation ADMIN:PUT:/api/admin/admin/params/finance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_offer_dsh:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_offer_dsh
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_offer_dsh
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_transactions:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_transactions
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_transactions
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/wallet/movements:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/wallet/movements
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/wallet/movements
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_esf_availability:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_esf_availability
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_esf_availability
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_auth_verify:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_auth_verify
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_auth_verify
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/wallet/accounts:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/wallet/accounts
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/wallet/accounts
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/runtime/vars:
+    post:
+      operationId: ADMIN:POST:/api/admin/admin/runtime/vars
+      summary: Dashboard operation ADMIN:POST:/api/admin/admin/runtime/vars
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_snd_tracking:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_snd_tracking
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_snd_tracking
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/payroll/run_detail:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/payroll/run_detail
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/payroll/run_detail
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/users:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/users
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/users
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/ledger/journals:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/ledger/journals
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/ledger/journals
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/dash_marketing_campaigns:
+    post:
+      operationId: ADMIN:POST:/api/admin/dash_marketing_campaigns
+      summary: Dashboard operation ADMIN:POST:/api/admin/dash_marketing_campaigns
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/jobs_offers_list:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/jobs_offers_list
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/jobs_offers_list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/overview/dashboard:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/overview/dashboard
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/overview/dashboard
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_report_create:
+    get:
+      operationId: ADMIN:GET:/api/admin/app_user_mrf_report_create
+      summary: Dashboard operation ADMIN:GET:/api/admin/app_user_mrf_report_create
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_offer_amn:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_offer_amn
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_offer_amn
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_profile:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_profile
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_profile
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/export/settlement:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/export/settlement
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/export/settlement
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_create_order:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_create_order
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_create_order
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/export/payroll:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/export/payroll
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/export/payroll
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/ledger/journal_detail:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/ledger/journal_detail
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/ledger/journal_detail
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_arb_chat:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_arb_chat
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_arb_chat
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/assets/depreciation_schedule:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/assets/depreciation_schedule
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/assets/depreciation_schedule
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_matches_list:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_mrf_matches_list
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_mrf_matches_list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_support:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_support
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_support
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_pod_code:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_pod_code
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_pod_code
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_kwd_report:
+    get:
+      operationId: ADMIN:GET:/api/admin/app_user_kwd_report
+      summary: Dashboard operation ADMIN:GET:/api/admin/app_user_kwd_report
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/leaves/requests:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/leaves/requests
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/leaves/requests
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_payment_intent:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_payment_intent
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_payment_intent
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_home:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_home
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_home
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/dash_security_privacy_exports:
+    post:
+      operationId: ADMIN:POST:/api/admin/dash_security_privacy_exports
+      summary: Dashboard operation ADMIN:POST:/api/admin/dash_security_privacy_exports
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/intake:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/intake
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/intake
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/ledger/chart_of_accounts:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/ledger/chart_of_accounts
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/ledger/chart_of_accounts
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/contracts/list:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/contracts/list
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/contracts/list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_esf_matches:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_esf_matches
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_esf_matches
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_pod_photo:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_pod_photo
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_pod_photo
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/earnings_home:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/earnings_home
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/earnings_home
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_search:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_search
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_search
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_notification_details:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_notification_details
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_notification_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_settings:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_settings
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_settings
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_report_abuse:
+    get:
+      operationId: ADMIN:GET:/api/admin/app_user_knz_report_abuse
+      summary: Dashboard operation ADMIN:GET:/api/admin/app_user_knz_report_abuse
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/bank:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/bank
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/bank
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_report_details:
+    get:
+      operationId: ADMIN:GET:/api/admin/app_user_mrf_report_details
+      summary: Dashboard operation ADMIN:GET:/api/admin/app_user_mrf_report_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/home_status:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/home_status
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/home_status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/reconcile/bank:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/reconcile/bank
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/reconcile/bank
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/dash_security_incidents:
+    post:
+      operationId: ADMIN:POST:/api/admin/dash_security_incidents
+      summary: Dashboard operation ADMIN:POST:/api/admin/dash_security_incidents
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_auth_profile:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_auth_profile
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_auth_profile
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/documents:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/documents
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/documents
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/audit/trail:
+    get:
+      operationId: ADMIN:GET:/api/admin/admin/audit/trail
+      summary: Dashboard operation ADMIN:GET:/api/admin/admin/audit/trail
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_my_listings:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_my_listings
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_my_listings
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_create_listing:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_create_listing
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_create_listing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/params/assets:
+    put:
+      operationId: ADMIN:PUT:/api/admin/admin/params/assets
+      summary: Dashboard operation ADMIN:PUT:/api/admin/admin/params/assets
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/ssot/viewer:
+    post:
+      operationId: ADMIN:POST:/api/admin/admin/ssot/viewer
+      summary: Dashboard operation ADMIN:POST:/api/admin/admin/ssot/viewer
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/payout_request:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/payout_request
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/payout_request
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/payroll/run_list:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/payroll/run_list
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/payroll/run_list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_quote:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_quote
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_quote
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_esf_chat:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_esf_chat
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_esf_chat
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/overview/dashboard:
+    post:
+      operationId: ADMIN:POST:/api/admin/admin/overview/dashboard
+      summary: Dashboard operation ADMIN:POST:/api/admin/admin/overview/dashboard
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_seller_performance:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_seller_performance
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_seller_performance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_claim_create:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_mrf_claim_create
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_mrf_claim_create
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/employee/profile:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/employee/profile
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/employee/profile
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/directory/list:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/directory/list
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/directory/list
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_orders:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_orders
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_orders
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_categories:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_categories
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/assets/registry:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/assets/registry
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/assets/registry
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/settlements/batch_approval:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/settlements/batch_approval
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/settlements/batch_approval
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_chat:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_mrf_chat
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_mrf_chat
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/dash_marketing_analytics:
+    get:
+      operationId: ADMIN:GET:/api/admin/dash_marketing_analytics
+      summary: Dashboard operation ADMIN:GET:/api/admin/dash_marketing_analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/settlements/batch_review:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/settlements/batch_review
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/settlements/batch_review
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_auth_refresh:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_auth_refresh
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_auth_refresh
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_mrf_match_details:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_mrf_match_details
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_mrf_match_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/hr/payroll/export:
+    post:
+      operationId: ADMIN:POST:/api/admin/hr/payroll/export
+      summary: Dashboard operation ADMIN:POST:/api/admin/hr/payroll/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_payment_confirm:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_payment_confirm
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_payment_confirm
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_home:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_home
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_home
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_sos:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_sos
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_sos
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_wlt_payment_methods:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_wlt_payment_methods
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_wlt_payment_methods
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/earnings_breakdown:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/earnings_breakdown
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/earnings_breakdown
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_places:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_places
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_places
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_notification_settings:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_notification_settings
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_notification_settings
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/reconcile/cod:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/reconcile/cod
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/reconcile/cod
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/field/partner/pricing:
+    post:
+      operationId: ADMIN:POST:/api/admin/field/partner/pricing
+      summary: Dashboard operation ADMIN:POST:/api/admin/field/partner/pricing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/screen/job_detail_amn:
+    post:
+      operationId: ADMIN:POST:/api/admin/screen/job_detail_amn
+      summary: Dashboard operation ADMIN:POST:/api/admin/screen/job_detail_amn
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_auth_login:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_auth_login
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_auth_login
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_trip_tracking:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_trip_tracking
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_trip_tracking
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_kwd_create:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_kwd_create
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_kwd_create
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_knz_listing_details:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_knz_listing_details
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_knz_listing_details
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/admin/params/hr:
+    put:
+      operationId: ADMIN:PUT:/api/admin/admin/params/hr
+      summary: Dashboard operation ADMIN:PUT:/api/admin/admin/params/hr
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/fin/overview/dashboard:
+    post:
+      operationId: ADMIN:POST:/api/admin/fin/overview/dashboard
+      summary: Dashboard operation ADMIN:POST:/api/admin/fin/overview/dashboard
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/admin/app_user_amn_rides:
+    post:
+      operationId: ADMIN:POST:/api/admin/app_user_amn_rides
+      summary: Dashboard operation ADMIN:POST:/api/admin/app_user_amn_rides
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/financial/settlements:
+    get:
+      operationId: BI:GET:/api/bi/financial/settlements
+      summary: Dashboard operation BI:GET:/api/bi/financial/settlements
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/market/segmentation:
+    get:
+      operationId: BI:GET:/api/bi/market/segmentation
+      summary: Dashboard operation BI:GET:/api/bi/market/segmentation
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/forecasting/growth:
+    get:
+      operationId: BI:GET:/api/bi/forecasting/growth
+      summary: Dashboard operation BI:GET:/api/bi/forecasting/growth
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/operational/resource-utilization:
+    get:
+      operationId: BI:GET:/api/bi/operational/resource-utilization
+      summary: Dashboard operation BI:GET:/api/bi/operational/resource-utilization
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/expansion/geographic:
+    get:
+      operationId: BI:GET:/api/bi/expansion/geographic
+      summary: Dashboard operation BI:GET:/api/bi/expansion/geographic
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/services/:service_code/analytics/export:
+    post:
+      operationId: BI:POST:/api/bi/services/{service_code}/analytics/export
+      summary: Dashboard operation BI:POST:/api/bi/services/{service_code}/analytics/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/expansion/growth:
+    get:
+      operationId: BI:GET:/api/bi/expansion/growth
+      summary: Dashboard operation BI:GET:/api/bi/expansion/growth
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/financial/revenue:
+    get:
+      operationId: BI:GET:/api/bi/financial/revenue
+      summary: Dashboard operation BI:GET:/api/bi/financial/revenue
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/strategic/scenarios:
+    get:
+      operationId: BI:GET:/api/bi/strategic/scenarios
+      summary: Dashboard operation BI:GET:/api/bi/strategic/scenarios
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: BI:POST:/api/bi/strategic/scenarios
+      summary: Dashboard operation BI:POST:/api/bi/strategic/scenarios
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/risk/operational-risk:
+    get:
+      operationId: BI:GET:/api/bi/risk/operational-risk
+      summary: Dashboard operation BI:GET:/api/bi/risk/operational-risk
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/forecasting/growth/export:
+    post:
+      operationId: BI:POST:/api/bi/forecasting/growth/export
+      summary: Dashboard operation BI:POST:/api/bi/forecasting/growth/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/analytics/export:
+    post:
+      operationId: BI:POST:/api/bi/customers/analytics/export
+      summary: Dashboard operation BI:POST:/api/bi/customers/analytics/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/strategic/planning:
+    get:
+      operationId: BI:GET:/api/bi/strategic/planning
+      summary: Dashboard operation BI:GET:/api/bi/strategic/planning
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/reports/export:
+    post:
+      operationId: BI:POST:/api/bi/reports/export
+      summary: Dashboard operation BI:POST:/api/bi/reports/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/expansion/growth/export:
+    post:
+      operationId: BI:POST:/api/bi/expansion/growth/export
+      summary: Dashboard operation BI:POST:/api/bi/expansion/growth/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/analytics:
+    get:
+      operationId: BI:GET:/api/bi/customers/analytics
+      summary: Dashboard operation BI:GET:/api/bi/customers/analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/cross-service/user-journey/export:
+    post:
+      operationId: BI:POST:/api/bi/cross-service/user-journey/export
+      summary: Dashboard operation BI:POST:/api/bi/cross-service/user-journey/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/forecasting/revenue/export:
+    post:
+      operationId: BI:POST:/api/bi/forecasting/revenue/export
+      summary: Dashboard operation BI:POST:/api/bi/forecasting/revenue/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/executive/summary/export:
+    post:
+      operationId: BI:POST:/api/bi/executive/summary/export
+      summary: Dashboard operation BI:POST:/api/bi/executive/summary/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/market/competition/export:
+    post:
+      operationId: BI:POST:/api/bi/market/competition/export
+      summary: Dashboard operation BI:POST:/api/bi/market/competition/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/profitability/cost-analysis/export:
+    post:
+      operationId: BI:POST:/api/bi/profitability/cost-analysis/export
+      summary: Dashboard operation BI:POST:/api/bi/profitability/cost-analysis/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/forecasting/demand:
+    get:
+      operationId: BI:GET:/api/bi/forecasting/demand
+      summary: Dashboard operation BI:GET:/api/bi/forecasting/demand
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/cross-service/analytics:
+    get:
+      operationId: BI:GET:/api/bi/cross-service/analytics
+      summary: Dashboard operation BI:GET:/api/bi/cross-service/analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/forecasting/demand/export:
+    post:
+      operationId: BI:POST:/api/bi/forecasting/demand/export
+      summary: Dashboard operation BI:POST:/api/bi/forecasting/demand/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/financial/overview/export:
+    post:
+      operationId: BI:POST:/api/bi/financial/overview/export
+      summary: Dashboard operation BI:POST:/api/bi/financial/overview/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/market/competition:
+    get:
+      operationId: BI:GET:/api/bi/market/competition
+      summary: Dashboard operation BI:GET:/api/bi/market/competition
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/churn/export:
+    post:
+      operationId: BI:POST:/api/bi/customers/churn/export
+      summary: Dashboard operation BI:POST:/api/bi/customers/churn/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/profitability/roi:
+    get:
+      operationId: BI:GET:/api/bi/profitability/roi
+      summary: Dashboard operation BI:GET:/api/bi/profitability/roi
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/operational/efficiency:
+    get:
+      operationId: BI:GET:/api/bi/operational/efficiency
+      summary: Dashboard operation BI:GET:/api/bi/operational/efficiency
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/risk/analysis:
+    get:
+      operationId: BI:GET:/api/bi/risk/analysis
+      summary: Dashboard operation BI:GET:/api/bi/risk/analysis
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/risk/analysis/export:
+    post:
+      operationId: BI:POST:/api/bi/risk/analysis/export
+      summary: Dashboard operation BI:POST:/api/bi/risk/analysis/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/expansion/market-opportunity/export:
+    post:
+      operationId: BI:POST:/api/bi/expansion/market-opportunity/export
+      summary: Dashboard operation BI:POST:/api/bi/expansion/market-opportunity/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/lifetime-value:
+    get:
+      operationId: BI:GET:/api/bi/customers/lifetime-value
+      summary: Dashboard operation BI:GET:/api/bi/customers/lifetime-value
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/cross-service/compare:
+    get:
+      operationId: BI:GET:/api/bi/cross-service/compare
+      summary: Dashboard operation BI:GET:/api/bi/cross-service/compare
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/financial/revenue/trends:
+    get:
+      operationId: BI:GET:/api/bi/financial/revenue/trends
+      summary: Dashboard operation BI:GET:/api/bi/financial/revenue/trends
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/profitability/analysis:
+    get:
+      operationId: BI:GET:/api/bi/profitability/analysis
+      summary: Dashboard operation BI:GET:/api/bi/profitability/analysis
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/cross-service/user-journey:
+    get:
+      operationId: BI:GET:/api/bi/cross-service/user-journey
+      summary: Dashboard operation BI:GET:/api/bi/cross-service/user-journey
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/strategic/planning/export:
+    post:
+      operationId: BI:POST:/api/bi/strategic/planning/export
+      summary: Dashboard operation BI:POST:/api/bi/strategic/planning/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/forecasting/revenue:
+    get:
+      operationId: BI:GET:/api/bi/forecasting/revenue
+      summary: Dashboard operation BI:GET:/api/bi/forecasting/revenue
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/services/metrics:
+    get:
+      operationId: BI:GET:/api/bi/services/metrics
+      summary: Dashboard operation BI:GET:/api/bi/services/metrics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/executive/summary:
+    get:
+      operationId: BI:GET:/api/bi/executive/summary
+      summary: Dashboard operation BI:GET:/api/bi/executive/summary
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/expansion/geographic/heatmap:
+    get:
+      operationId: BI:GET:/api/bi/expansion/geographic/heatmap
+      summary: Dashboard operation BI:GET:/api/bi/expansion/geographic/heatmap
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/profitability/roi/export:
+    post:
+      operationId: BI:POST:/api/bi/profitability/roi/export
+      summary: Dashboard operation BI:POST:/api/bi/profitability/roi/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/financial/overview:
+    get:
+      operationId: BI:GET:/api/bi/financial/overview
+      summary: Dashboard operation BI:GET:/api/bi/financial/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/operational/resource-utilization/export:
+    post:
+      operationId: BI:POST:/api/bi/operational/resource-utilization/export
+      summary: Dashboard operation BI:POST:/api/bi/operational/resource-utilization/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/strategic/scenarios/export:
+    post:
+      operationId: BI:POST:/api/bi/strategic/scenarios/export
+      summary: Dashboard operation BI:POST:/api/bi/strategic/scenarios/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/profitability/analysis/export:
+    post:
+      operationId: BI:POST:/api/bi/profitability/analysis/export
+      summary: Dashboard operation BI:POST:/api/bi/profitability/analysis/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/segmentation:
+    get:
+      operationId: BI:GET:/api/bi/customers/segmentation
+      summary: Dashboard operation BI:GET:/api/bi/customers/segmentation
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/operational/sla-compliance:
+    get:
+      operationId: BI:GET:/api/bi/operational/sla-compliance
+      summary: Dashboard operation BI:GET:/api/bi/operational/sla-compliance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/operational/sla-compliance/export:
+    post:
+      operationId: BI:POST:/api/bi/operational/sla-compliance/export
+      summary: Dashboard operation BI:POST:/api/bi/operational/sla-compliance/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/services/:service_code/analytics:
+    get:
+      operationId: BI:GET:/api/bi/services/{service_code}/analytics
+      summary: Dashboard operation BI:GET:/api/bi/services/{service_code}/analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/expansion/market-opportunity:
+    get:
+      operationId: BI:GET:/api/bi/expansion/market-opportunity
+      summary: Dashboard operation BI:GET:/api/bi/expansion/market-opportunity
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/churn:
+    get:
+      operationId: BI:GET:/api/bi/customers/churn
+      summary: Dashboard operation BI:GET:/api/bi/customers/churn
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/customers/lifetime-value/export:
+    post:
+      operationId: BI:POST:/api/bi/customers/lifetime-value/export
+      summary: Dashboard operation BI:POST:/api/bi/customers/lifetime-value/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/risk/financial-risk:
+    get:
+      operationId: BI:GET:/api/bi/risk/financial-risk
+      summary: Dashboard operation BI:GET:/api/bi/risk/financial-risk
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/operational/efficiency/export:
+    post:
+      operationId: BI:POST:/api/bi/operational/efficiency/export
+      summary: Dashboard operation BI:POST:/api/bi/operational/efficiency/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/profitability/cost-analysis:
+    get:
+      operationId: BI:GET:/api/bi/profitability/cost-analysis
+      summary: Dashboard operation BI:GET:/api/bi/profitability/cost-analysis
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/bi/financial/settlements/export:
+    post:
+      operationId: BI:POST:/api/bi/financial/settlements/export
+      summary: Dashboard operation BI:POST:/api/bi/financial/settlements/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/wlt/settlements:
+    get:
+      operationId: SERVICES:GET:/api/services/wlt/settlements
+      summary: Dashboard operation SERVICES:GET:/api/services/wlt/settlements
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/knz/fees:
+    patch:
+      operationId: SERVICES:PATCH:/api/services/knz/fees
+      summary: Dashboard operation SERVICES:PATCH:/api/services/knz/fees
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: SERVICES:POST:/api/services/knz/fees
+      summary: Dashboard operation SERVICES:POST:/api/services/knz/fees
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: SERVICES:GET:/api/services/knz/fees
+      summary: Dashboard operation SERVICES:GET:/api/services/knz/fees
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/amn/zones:
+    get:
+      operationId: SERVICES:GET:/api/services/amn/zones
+      summary: Dashboard operation SERVICES:GET:/api/services/amn/zones
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/amn/zones
+      summary: Dashboard operation SERVICES:PATCH:/api/services/amn/zones
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/knz/categories:
+    post:
+      operationId: SERVICES:POST:/api/services/knz/categories
+      summary: Dashboard operation SERVICES:POST:/api/services/knz/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: SERVICES:GET:/api/services/knz/categories
+      summary: Dashboard operation SERVICES:GET:/api/services/knz/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/knz/categories
+      summary: Dashboard operation SERVICES:PATCH:/api/services/knz/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/mrf/matching:
+    get:
+      operationId: SERVICES:GET:/api/services/mrf/matching
+      summary: Dashboard operation SERVICES:GET:/api/services/mrf/matching
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/mrf/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/mrf/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/mrf/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/finance:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/finance
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/finance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/wlt/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/wlt/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/wlt/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/merchants:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/merchants
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/merchants
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/runtime-vars:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/runtime-vars
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/runtime-vars
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/dsh/runtime-vars
+      summary: Dashboard operation SERVICES:PATCH:/api/services/dsh/runtime-vars
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/kwd/approval:
+    get:
+      operationId: SERVICES:GET:/api/services/kwd/approval
+      summary: Dashboard operation SERVICES:GET:/api/services/kwd/approval
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/esf/donors:
+    get:
+      operationId: SERVICES:GET:/api/services/esf/donors
+      summary: Dashboard operation SERVICES:GET:/api/services/esf/donors
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/amn/pricing:
+    get:
+      operationId: SERVICES:GET:/api/services/amn/pricing
+      summary: Dashboard operation SERVICES:GET:/api/services/amn/pricing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/amn/pricing
+      summary: Dashboard operation SERVICES:PATCH:/api/services/amn/pricing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/knz/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/knz/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/knz/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/config:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/config
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/config
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/dsh/config
+      summary: Dashboard operation SERVICES:PATCH:/api/services/dsh/config
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/arb/escrow:
+    get:
+      operationId: SERVICES:GET:/api/services/arb/escrow
+      summary: Dashboard operation SERVICES:GET:/api/services/arb/escrow
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/arb/escrow
+      summary: Dashboard operation SERVICES:PATCH:/api/services/arb/escrow
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/wlt/webhooks:
+    patch:
+      operationId: SERVICES:PATCH:/api/services/wlt/webhooks
+      summary: Dashboard operation SERVICES:PATCH:/api/services/wlt/webhooks
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: SERVICES:GET:/api/services/wlt/webhooks
+      summary: Dashboard operation SERVICES:GET:/api/services/wlt/webhooks
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/amn/safety:
+    get:
+      operationId: SERVICES:GET:/api/services/amn/safety
+      summary: Dashboard operation SERVICES:GET:/api/services/amn/safety
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/amn/safety
+      summary: Dashboard operation SERVICES:PATCH:/api/services/amn/safety
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/kwd/ranking:
+    get:
+      operationId: SERVICES:GET:/api/services/kwd/ranking
+      summary: Dashboard operation SERVICES:GET:/api/services/kwd/ranking
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/kwd/ranking
+      summary: Dashboard operation SERVICES:PATCH:/api/services/kwd/ranking
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/snd/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/snd/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/snd/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/wlt/providers:
+    get:
+      operationId: SERVICES:GET:/api/services/wlt/providers
+      summary: Dashboard operation SERVICES:GET:/api/services/wlt/providers
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/wlt/providers
+      summary: Dashboard operation SERVICES:PATCH:/api/services/wlt/providers
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/catalog:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/catalog
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/catalog
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/mrf/evidence:
+    get:
+      operationId: SERVICES:GET:/api/services/mrf/evidence
+      summary: Dashboard operation SERVICES:GET:/api/services/mrf/evidence
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/mrf/claims:
+    get:
+      operationId: SERVICES:GET:/api/services/mrf/claims
+      summary: Dashboard operation SERVICES:GET:/api/services/mrf/claims
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/esf/notifications:
+    get:
+      operationId: SERVICES:GET:/api/services/esf/notifications
+      summary: Dashboard operation SERVICES:GET:/api/services/esf/notifications
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/kwd/entities:
+    get:
+      operationId: SERVICES:GET:/api/services/kwd/entities
+      summary: Dashboard operation SERVICES:GET:/api/services/kwd/entities
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/snd/pricing:
+    get:
+      operationId: SERVICES:GET:/api/services/snd/pricing
+      summary: Dashboard operation SERVICES:GET:/api/services/snd/pricing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/policies:
+    patch:
+      operationId: SERVICES:PATCH:/api/services/dsh/policies
+      summary: Dashboard operation SERVICES:PATCH:/api/services/dsh/policies
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/policies
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/policies
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/arb/scheduling:
+    get:
+      operationId: SERVICES:GET:/api/services/arb/scheduling
+      summary: Dashboard operation SERVICES:GET:/api/services/arb/scheduling
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/arb/deposits:
+    get:
+      operationId: SERVICES:GET:/api/services/arb/deposits
+      summary: Dashboard operation SERVICES:GET:/api/services/arb/deposits
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/esf/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/esf/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/esf/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/kwd/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/kwd/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/kwd/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/dsh/ops:
+    get:
+      operationId: SERVICES:GET:/api/services/dsh/ops
+      summary: Dashboard operation SERVICES:GET:/api/services/dsh/ops
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/arb/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/arb/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/arb/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/knz/moderation:
+    get:
+      operationId: SERVICES:GET:/api/services/knz/moderation
+      summary: Dashboard operation SERVICES:GET:/api/services/knz/moderation
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/wlt/limits:
+    get:
+      operationId: SERVICES:GET:/api/services/wlt/limits
+      summary: Dashboard operation SERVICES:GET:/api/services/wlt/limits
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: SERVICES:PATCH:/api/services/wlt/limits
+      summary: Dashboard operation SERVICES:PATCH:/api/services/wlt/limits
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/amn/overview:
+    get:
+      operationId: SERVICES:GET:/api/services/amn/overview
+      summary: Dashboard operation SERVICES:GET:/api/services/amn/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/esf/matching:
+    get:
+      operationId: SERVICES:GET:/api/services/esf/matching
+      summary: Dashboard operation SERVICES:GET:/api/services/esf/matching
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/snd/requests:
+    get:
+      operationId: SERVICES:GET:/api/services/snd/requests
+      summary: Dashboard operation SERVICES:GET:/api/services/snd/requests
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/services/snd/assignment:
+    get:
+      operationId: SERVICES:GET:/api/services/snd/assignment
+      summary: Dashboard operation SERVICES:GET:/api/services/snd/assignment
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/ssot/propagation:
+    get:
+      operationId: GOV:GET:/api/gov/ssot/propagation
+      summary: Dashboard operation GOV:GET:/api/gov/ssot/propagation
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/overview:
+    get:
+      operationId: GOV:GET:/api/gov/overview
+      summary: Dashboard operation GOV:GET:/api/gov/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/platform/settings/:setting_key:
+    patch:
+      operationId: GOV:PATCH:/api/gov/platform/settings/{setting_key}
+      summary: Dashboard operation GOV:PATCH:/api/gov/platform/settings/{setting_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: GOV:GET:/api/gov/platform/settings/{setting_key}
+      summary: Dashboard operation GOV:GET:/api/gov/platform/settings/{setting_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/ssot/decisions:
+    post:
+      operationId: GOV:POST:/api/gov/ssot/decisions
+      summary: Dashboard operation GOV:POST:/api/gov/ssot/decisions
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: GOV:GET:/api/gov/ssot/decisions
+      summary: Dashboard operation GOV:GET:/api/gov/ssot/decisions
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/audit/logs:
+    get:
+      operationId: GOV:GET:/api/gov/audit/logs
+      summary: Dashboard operation GOV:GET:/api/gov/audit/logs
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: GOV:POST:/api/gov/audit/logs
+      summary: Dashboard operation GOV:POST:/api/gov/audit/logs
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/security/integrations:
+    get:
+      operationId: GOV:GET:/api/gov/security/integrations
+      summary: Dashboard operation GOV:GET:/api/gov/security/integrations
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/users/:user_id:
+    get:
+      operationId: GOV:GET:/api/gov/users/{user_id}
+      summary: Dashboard operation GOV:GET:/api/gov/users/{user_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: GOV:PATCH:/api/gov/users/{user_id}
+      summary: Dashboard operation GOV:PATCH:/api/gov/users/{user_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/runtime/vars/:var_key:
+    get:
+      operationId: GOV:GET:/api/gov/runtime/vars/{var_key}
+      summary: Dashboard operation GOV:GET:/api/gov/runtime/vars/{var_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: GOV:PATCH:/api/gov/runtime/vars/{var_key}
+      summary: Dashboard operation GOV:PATCH:/api/gov/runtime/vars/{var_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/ssot/decisions/:decision_id:
+    get:
+      operationId: GOV:GET:/api/gov/ssot/decisions/{decision_id}
+      summary: Dashboard operation GOV:GET:/api/gov/ssot/decisions/{decision_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: GOV:PATCH:/api/gov/ssot/decisions/{decision_id}
+      summary: Dashboard operation GOV:PATCH:/api/gov/ssot/decisions/{decision_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/services/:service_code:
+    patch:
+      operationId: GOV:PATCH:/api/gov/services/{service_code}
+      summary: Dashboard operation GOV:PATCH:/api/gov/services/{service_code}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: GOV:GET:/api/gov/services/{service_code}
+      summary: Dashboard operation GOV:GET:/api/gov/services/{service_code}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/security/policies/:policy_key:
+    patch:
+      operationId: GOV:PATCH:/api/gov/security/policies/{policy_key}
+      summary: Dashboard operation GOV:PATCH:/api/gov/security/policies/{policy_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: GOV:GET:/api/gov/security/policies/{policy_key}
+      summary: Dashboard operation GOV:GET:/api/gov/security/policies/{policy_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/platform/settings:
+    get:
+      operationId: GOV:GET:/api/gov/platform/settings
+      summary: Dashboard operation GOV:GET:/api/gov/platform/settings
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/audit/logs/search:
+    post:
+      operationId: GOV:POST:/api/gov/audit/logs/search
+      summary: Dashboard operation GOV:POST:/api/gov/audit/logs/search
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/security/integrations/:integration_type:
+    get:
+      operationId: GOV:GET:/api/gov/security/integrations/{integration_type}
+      summary: Dashboard operation GOV:GET:/api/gov/security/integrations/{integration_type}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: GOV:PATCH:/api/gov/security/integrations/{integration_type}
+      summary: Dashboard operation GOV:PATCH:/api/gov/security/integrations/{integration_type}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/security/policies:
+    get:
+      operationId: GOV:GET:/api/gov/security/policies
+      summary: Dashboard operation GOV:GET:/api/gov/security/policies
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/access/roles/:role_id:
+    get:
+      operationId: GOV:GET:/api/gov/access/roles/{role_id}
+      summary: Dashboard operation GOV:GET:/api/gov/access/roles/{role_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: GOV:PATCH:/api/gov/access/roles/{role_id}
+      summary: Dashboard operation GOV:PATCH:/api/gov/access/roles/{role_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/services:
+    get:
+      operationId: GOV:GET:/api/gov/services
+      summary: Dashboard operation GOV:GET:/api/gov/services
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/security/webhooks:
+    get:
+      operationId: GOV:GET:/api/gov/security/webhooks
+      summary: Dashboard operation GOV:GET:/api/gov/security/webhooks
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/users:
+    get:
+      operationId: GOV:GET:/api/gov/users
+      summary: Dashboard operation GOV:GET:/api/gov/users
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/runtime/vars:
+    get:
+      operationId: GOV:GET:/api/gov/runtime/vars
+      summary: Dashboard operation GOV:GET:/api/gov/runtime/vars
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/gov/access/roles:
+    get:
+      operationId: GOV:GET:/api/gov/access/roles
+      summary: Dashboard operation GOV:GET:/api/gov/access/roles
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/:settlement_id/attachments:
+    post:
+      operationId: FIN:POST:/api/fin/settlements/{settlement_id}/attachments
+      summary: Dashboard operation FIN:POST:/api/fin/settlements/{settlement_id}/attachments
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/exports/schedule:
+    post:
+      operationId: FIN:POST:/api/fin/exports/schedule
+      summary: Dashboard operation FIN:POST:/api/fin/exports/schedule
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/:id/reject:
+    patch:
+      operationId: FIN:PATCH:/api/fin/settlements/{id}/reject
+      summary: Dashboard operation FIN:PATCH:/api/fin/settlements/{id}/reject
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/payouts/:id/compliance:
+    get:
+      operationId: FIN:GET:/api/fin/payouts/{id}/compliance
+      summary: Dashboard operation FIN:GET:/api/fin/payouts/{id}/compliance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/reports/kpis/predictive:
+    get:
+      operationId: FIN:GET:/api/fin/reports/kpis/predictive
+      summary: Dashboard operation FIN:GET:/api/fin/reports/kpis/predictive
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/ledger/entries/query:
+    post:
+      operationId: FIN:POST:/api/fin/ledger/entries/query
+      summary: Dashboard operation FIN:POST:/api/fin/ledger/entries/query
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/exports/:id/logs:
+    get:
+      operationId: FIN:GET:/api/fin/exports/{id}/logs
+      summary: Dashboard operation FIN:GET:/api/fin/exports/{id}/logs
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/reports/kpis/analytics:
+    post:
+      operationId: FIN:POST:/api/fin/reports/kpis/analytics
+      summary: Dashboard operation FIN:POST:/api/fin/reports/kpis/analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/ledger/journal/templates:
+    get:
+      operationId: FIN:GET:/api/fin/ledger/journal/templates
+      summary: Dashboard operation FIN:GET:/api/fin/ledger/journal/templates
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/admin/settlements/bulk:
+    post:
+      operationId: FIN:POST:/api/fin/admin/settlements/bulk
+      summary: Dashboard operation FIN:POST:/api/fin/admin/settlements/bulk
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/admin/settlements/overview:
+    get:
+      operationId: FIN:GET:/api/fin/admin/settlements/overview
+      summary: Dashboard operation FIN:GET:/api/fin/admin/settlements/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/payouts/automate:
+    post:
+      operationId: FIN:POST:/api/fin/payouts/automate
+      summary: Dashboard operation FIN:POST:/api/fin/payouts/automate
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/payouts/:id/trace:
+    get:
+      operationId: FIN:GET:/api/fin/payouts/{id}/trace
+      summary: Dashboard operation FIN:GET:/api/fin/payouts/{id}/trace
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/cod/controls/rules:
+    post:
+      operationId: FIN:POST:/api/fin/cod/controls/rules
+      summary: Dashboard operation FIN:POST:/api/fin/cod/controls/rules
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/reconcile/insights:
+    get:
+      operationId: FIN:GET:/api/fin/reconcile/insights
+      summary: Dashboard operation FIN:GET:/api/fin/reconcile/insights
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/requests/:id/approve:
+    patch:
+      operationId: FIN:PATCH:/api/fin/settlements/requests/{id}/approve
+      summary: Dashboard operation FIN:PATCH:/api/fin/settlements/requests/{id}/approve
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/exports/templates:
+    get:
+      operationId: FIN:GET:/api/fin/exports/templates
+      summary: Dashboard operation FIN:GET:/api/fin/exports/templates
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/exports/:id/metrics:
+    get:
+      operationId: FIN:GET:/api/fin/exports/{id}/metrics
+      summary: Dashboard operation FIN:GET:/api/fin/exports/{id}/metrics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/reconcile/rules:
+    post:
+      operationId: FIN:POST:/api/fin/reconcile/rules
+      summary: Dashboard operation FIN:POST:/api/fin/reconcile/rules
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/payouts/:id/risk:
+    get:
+      operationId: FIN:GET:/api/fin/payouts/{id}/risk
+      summary: Dashboard operation FIN:GET:/api/fin/payouts/{id}/risk
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/ledger/entries/bulk:
+    post:
+      operationId: FIN:POST:/api/fin/ledger/entries/bulk
+      summary: Dashboard operation FIN:POST:/api/fin/ledger/entries/bulk
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/export:
+    get:
+      operationId: FIN:GET:/api/fin/settlements/export
+      summary: Dashboard operation FIN:GET:/api/fin/settlements/export
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/cod/controls/risk:
+    get:
+      operationId: FIN:GET:/api/fin/cod/controls/risk
+      summary: Dashboard operation FIN:GET:/api/fin/cod/controls/risk
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/settlements/:id/documents:
+    get:
+      operationId: FIN:GET:/api/fin/settlements/{id}/documents
+      summary: Dashboard operation FIN:GET:/api/fin/settlements/{id}/documents
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/admin/settlements/dashboard:
+    get:
+      operationId: FIN:GET:/api/fin/admin/settlements/dashboard
+      summary: Dashboard operation FIN:GET:/api/fin/admin/settlements/dashboard
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fin/ledger/journal/automate:
+    post:
+      operationId: FIN:POST:/api/fin/ledger/journal/automate
+      summary: Dashboard operation FIN:POST:/api/fin/ledger/journal/automate
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/pricing:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/{product_id}/pricing
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/{product_id}/pricing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/analytics/sales:
+    get:
+      operationId: PRODUCTS:GET:/api/products/analytics/sales
+      summary: Dashboard operation PRODUCTS:GET:/api/products/analytics/sales
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/analytics/categories:
+    get:
+      operationId: PRODUCTS:GET:/api/products/analytics/categories
+      summary: Dashboard operation PRODUCTS:GET:/api/products/analytics/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id:
+    get:
+      operationId: PRODUCTS:GET:/api/products/{product_id}
+      summary: Dashboard operation PRODUCTS:GET:/api/products/{product_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/{product_id}
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/{product_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/analytics/overview:
+    get:
+      operationId: PRODUCTS:GET:/api/products/analytics/overview
+      summary: Dashboard operation PRODUCTS:GET:/api/products/analytics/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/media:
+    get:
+      operationId: PRODUCTS:GET:/api/products/{product_id}/media
+      summary: Dashboard operation PRODUCTS:GET:/api/products/{product_id}/media
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: PRODUCTS:POST:/api/products/{product_id}/media
+      summary: Dashboard operation PRODUCTS:POST:/api/products/{product_id}/media
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products:
+    post:
+      operationId: PRODUCTS:POST:/api/products
+      summary: Dashboard operation PRODUCTS:POST:/api/products
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: PRODUCTS:GET:/api/products
+      summary: Dashboard operation PRODUCTS:GET:/api/products
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/categories:
+    post:
+      operationId: PRODUCTS:POST:/api/products/categories
+      summary: Dashboard operation PRODUCTS:POST:/api/products/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: PRODUCTS:GET:/api/products/categories
+      summary: Dashboard operation PRODUCTS:GET:/api/products/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/brands:
+    get:
+      operationId: PRODUCTS:GET:/api/products/brands
+      summary: Dashboard operation PRODUCTS:GET:/api/products/brands
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: PRODUCTS:POST:/api/products/brands
+      summary: Dashboard operation PRODUCTS:POST:/api/products/brands
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/status:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/{product_id}/status
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/{product_id}/status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/categories/:category_id:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/categories/{category_id}
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/categories/{category_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: PRODUCTS:GET:/api/products/categories/{category_id}
+      summary: Dashboard operation PRODUCTS:GET:/api/products/categories/{category_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/media/:media_id:
+    delete:
+      operationId: PRODUCTS:DELETE:/api/products/{product_id}/media/{media_id}
+      summary: Dashboard operation PRODUCTS:DELETE:/api/products/{product_id}/media/{media_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/variants:
+    post:
+      operationId: PRODUCTS:POST:/api/products/{product_id}/variants
+      summary: Dashboard operation PRODUCTS:POST:/api/products/{product_id}/variants
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: PRODUCTS:GET:/api/products/{product_id}/variants
+      summary: Dashboard operation PRODUCTS:GET:/api/products/{product_id}/variants
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/analytics/inventory:
+    get:
+      operationId: PRODUCTS:GET:/api/products/analytics/inventory
+      summary: Dashboard operation PRODUCTS:GET:/api/products/analytics/inventory
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/inventory:
+    get:
+      operationId: PRODUCTS:GET:/api/products/inventory
+      summary: Dashboard operation PRODUCTS:GET:/api/products/inventory
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/inventory:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/{product_id}/inventory
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/{product_id}/inventory
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/bulk/status:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/bulk/status
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/bulk/status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/:product_id/variants/:variant_id:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/{product_id}/variants/{variant_id}
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/{product_id}/variants/{variant_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/products/bulk/categories:
+    patch:
+      operationId: PRODUCTS:PATCH:/api/products/bulk/categories
+      summary: Dashboard operation PRODUCTS:PATCH:/api/products/bulk/categories
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id/status:
+    patch:
+      operationId: FLEET:PATCH:/api/fleet/captains/{captain_id}/status
+      summary: Dashboard operation FLEET:PATCH:/api/fleet/captains/{captain_id}/status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/alerts/:alert_id/acknowledge:
+    post:
+      operationId: FLEET:POST:/api/fleet/alerts/{alert_id}/acknowledge
+      summary: Dashboard operation FLEET:POST:/api/fleet/alerts/{alert_id}/acknowledge
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/vehicles:
+    post:
+      operationId: FLEET:POST:/api/fleet/vehicles
+      summary: Dashboard operation FLEET:POST:/api/fleet/vehicles
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: FLEET:GET:/api/fleet/vehicles
+      summary: Dashboard operation FLEET:GET:/api/fleet/vehicles
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains:
+    post:
+      operationId: FLEET:POST:/api/fleet/captains
+      summary: Dashboard operation FLEET:POST:/api/fleet/captains
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: FLEET:GET:/api/fleet/captains
+      summary: Dashboard operation FLEET:GET:/api/fleet/captains
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id/trips:
+    get:
+      operationId: FLEET:GET:/api/fleet/captains/{captain_id}/trips
+      summary: Dashboard operation FLEET:GET:/api/fleet/captains/{captain_id}/trips
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/vehicles/:vehicle_id:
+    get:
+      operationId: FLEET:GET:/api/fleet/vehicles/{vehicle_id}
+      summary: Dashboard operation FLEET:GET:/api/fleet/vehicles/{vehicle_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: FLEET:PATCH:/api/fleet/vehicles/{vehicle_id}
+      summary: Dashboard operation FLEET:PATCH:/api/fleet/vehicles/{vehicle_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/analytics/trips:
+    get:
+      operationId: FLEET:GET:/api/fleet/analytics/trips
+      summary: Dashboard operation FLEET:GET:/api/fleet/analytics/trips
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/alerts:
+    get:
+      operationId: FLEET:GET:/api/fleet/alerts
+      summary: Dashboard operation FLEET:GET:/api/fleet/alerts
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: FLEET:POST:/api/fleet/alerts
+      summary: Dashboard operation FLEET:POST:/api/fleet/alerts
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id/performance:
+    get:
+      operationId: FLEET:GET:/api/fleet/captains/{captain_id}/performance
+      summary: Dashboard operation FLEET:GET:/api/fleet/captains/{captain_id}/performance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id/trip-statistics:
+    get:
+      operationId: FLEET:GET:/api/fleet/captains/{captain_id}/trip-statistics
+      summary: Dashboard operation FLEET:GET:/api/fleet/captains/{captain_id}/trip-statistics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id/ratings:
+    get:
+      operationId: FLEET:GET:/api/fleet/captains/{captain_id}/ratings
+      summary: Dashboard operation FLEET:GET:/api/fleet/captains/{captain_id}/ratings
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/vehicles/:vehicle_id/assign:
+    post:
+      operationId: FLEET:POST:/api/fleet/vehicles/{vehicle_id}/assign
+      summary: Dashboard operation FLEET:POST:/api/fleet/vehicles/{vehicle_id}/assign
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/analytics/captains:
+    get:
+      operationId: FLEET:GET:/api/fleet/analytics/captains
+      summary: Dashboard operation FLEET:GET:/api/fleet/analytics/captains
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/zones/:zone_id/captains:
+    get:
+      operationId: FLEET:GET:/api/fleet/zones/{zone_id}/captains
+      summary: Dashboard operation FLEET:GET:/api/fleet/zones/{zone_id}/captains
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/zones:
+    get:
+      operationId: FLEET:GET:/api/fleet/zones
+      summary: Dashboard operation FLEET:GET:/api/fleet/zones
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/heatmap:
+    get:
+      operationId: FLEET:GET:/api/fleet/heatmap
+      summary: Dashboard operation FLEET:GET:/api/fleet/heatmap
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/analytics/customer-satisfaction:
+    get:
+      operationId: FLEET:GET:/api/fleet/analytics/customer-satisfaction
+      summary: Dashboard operation FLEET:GET:/api/fleet/analytics/customer-satisfaction
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/operations/status:
+    get:
+      operationId: FLEET:GET:/api/fleet/operations/status
+      summary: Dashboard operation FLEET:GET:/api/fleet/operations/status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/fleet/captains/:captain_id/customer-feedback:
+    get:
+      operationId: FLEET:GET:/api/fleet/captains/{captain_id}/customer-feedback
+      summary: Dashboard operation FLEET:GET:/api/fleet/captains/{captain_id}/customer-feedback
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/experiments/ab-tests/:test_id:
+    get:
+      operationId: TECH:GET:/api/tech/experiments/ab-tests/{test_id}
+      summary: Dashboard operation TECH:GET:/api/tech/experiments/ab-tests/{test_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: TECH:PATCH:/api/tech/experiments/ab-tests/{test_id}
+      summary: Dashboard operation TECH:PATCH:/api/tech/experiments/ab-tests/{test_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/experiments/flags/:flag_key:
+    get:
+      operationId: TECH:GET:/api/tech/experiments/flags/{flag_key}
+      summary: Dashboard operation TECH:GET:/api/tech/experiments/flags/{flag_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: TECH:PATCH:/api/tech/experiments/flags/{flag_key}
+      summary: Dashboard operation TECH:PATCH:/api/tech/experiments/flags/{flag_key}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/deployments:
+    get:
+      operationId: TECH:GET:/api/tech/deployments
+      summary: Dashboard operation TECH:GET:/api/tech/deployments
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: TECH:POST:/api/tech/deployments
+      summary: Dashboard operation TECH:POST:/api/tech/deployments
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/health/overview:
+    get:
+      operationId: TECH:GET:/api/tech/health/overview
+      summary: Dashboard operation TECH:GET:/api/tech/health/overview
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/logs/errors:
+    get:
+      operationId: TECH:GET:/api/tech/logs/errors
+      summary: Dashboard operation TECH:GET:/api/tech/logs/errors
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    post:
+      operationId: TECH:POST:/api/tech/logs/errors
+      summary: Dashboard operation TECH:POST:/api/tech/logs/errors
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/experiments/analytics:
+    get:
+      operationId: TECH:GET:/api/tech/experiments/analytics
+      summary: Dashboard operation TECH:GET:/api/tech/experiments/analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/logs/errors/:error_id/mute:
+    post:
+      operationId: TECH:POST:/api/tech/logs/errors/{error_id}/mute
+      summary: Dashboard operation TECH:POST:/api/tech/logs/errors/{error_id}/mute
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/content/app/screens/:screen_id:
+    get:
+      operationId: TECH:GET:/api/tech/content/app/screens/{screen_id}
+      summary: Dashboard operation TECH:GET:/api/tech/content/app/screens/{screen_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: TECH:PATCH:/api/tech/content/app/screens/{screen_id}
+      summary: Dashboard operation TECH:PATCH:/api/tech/content/app/screens/{screen_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/content/pages/:page_id:
+    patch:
+      operationId: TECH:PATCH:/api/tech/content/pages/{page_id}
+      summary: Dashboard operation TECH:PATCH:/api/tech/content/pages/{page_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: TECH:GET:/api/tech/content/pages/{page_id}
+      summary: Dashboard operation TECH:GET:/api/tech/content/pages/{page_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/dev/resources:
+    get:
+      operationId: TECH:GET:/api/tech/dev/resources
+      summary: Dashboard operation TECH:GET:/api/tech/dev/resources
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/ci-cd/status:
+    get:
+      operationId: TECH:GET:/api/tech/ci-cd/status
+      summary: Dashboard operation TECH:GET:/api/tech/ci-cd/status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/experiments/ab-tests:
+    post:
+      operationId: TECH:POST:/api/tech/experiments/ab-tests
+      summary: Dashboard operation TECH:POST:/api/tech/experiments/ab-tests
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: TECH:GET:/api/tech/experiments/ab-tests
+      summary: Dashboard operation TECH:GET:/api/tech/experiments/ab-tests
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/services/health:
+    get:
+      operationId: TECH:GET:/api/tech/services/health
+      summary: Dashboard operation TECH:GET:/api/tech/services/health
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/content/app/screens:
+    get:
+      operationId: TECH:GET:/api/tech/content/app/screens
+      summary: Dashboard operation TECH:GET:/api/tech/content/app/screens
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/content/pages:
+    get:
+      operationId: TECH:GET:/api/tech/content/pages
+      summary: Dashboard operation TECH:GET:/api/tech/content/pages
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/tech/experiments/flags:
+    get:
+      operationId: TECH:GET:/api/tech/experiments/flags
+      summary: Dashboard operation TECH:GET:/api/tech/experiments/flags
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/performance/reviews/:review_id:
+    get:
+      operationId: HR:GET:/api/hr/performance/reviews/{review_id}
+      summary: Dashboard operation HR:GET:/api/hr/performance/reviews/{review_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: HR:PATCH:/api/hr/performance/reviews/{review_id}
+      summary: Dashboard operation HR:PATCH:/api/hr/performance/reviews/{review_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/goals:
+    post:
+      operationId: HR:POST:/api/hr/goals
+      summary: Dashboard operation HR:POST:/api/hr/goals
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: HR:GET:/api/hr/goals
+      summary: Dashboard operation HR:GET:/api/hr/goals
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/performance/reviews:
+    post:
+      operationId: HR:POST:/api/hr/performance/reviews
+      summary: Dashboard operation HR:POST:/api/hr/performance/reviews
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: HR:GET:/api/hr/performance/reviews
+      summary: Dashboard operation HR:GET:/api/hr/performance/reviews
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/employees/:id/goals-kpis:
+    get:
+      operationId: HR:GET:/api/hr/employees/{id}/goals-kpis
+      summary: Dashboard operation HR:GET:/api/hr/employees/{id}/goals-kpis
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/employees/:id/performance:
+    get:
+      operationId: HR:GET:/api/hr/employees/{id}/performance
+      summary: Dashboard operation HR:GET:/api/hr/employees/{id}/performance
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/kpis/:kpi_id:
+    get:
+      operationId: HR:GET:/api/hr/kpis/{kpi_id}
+      summary: Dashboard operation HR:GET:/api/hr/kpis/{kpi_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    patch:
+      operationId: HR:PATCH:/api/hr/kpis/{kpi_id}
+      summary: Dashboard operation HR:PATCH:/api/hr/kpis/{kpi_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/kpis:
+    post:
+      operationId: HR:POST:/api/hr/kpis
+      summary: Dashboard operation HR:POST:/api/hr/kpis
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: HR:GET:/api/hr/kpis
+      summary: Dashboard operation HR:GET:/api/hr/kpis
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/hr/goals/:goal_id:
+    patch:
+      operationId: HR:PATCH:/api/hr/goals/{goal_id}
+      summary: Dashboard operation HR:PATCH:/api/hr/goals/{goal_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+    get:
+      operationId: HR:GET:/api/hr/goals/{goal_id}
+      summary: Dashboard operation HR:GET:/api/hr/goals/{goal_id}
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/app-content/colors:
+    post:
+      operationId: MKT:POST:/api/mkt/app-content/colors
+      summary: Dashboard operation MKT:POST:/api/mkt/app-content/colors
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/facebook:
+    post:
+      operationId: MKT:POST:/api/mkt/facebook
+      summary: Dashboard operation MKT:POST:/api/mkt/facebook
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/app-content/offers/pricing:
+    post:
+      operationId: MKT:POST:/api/mkt/app-content/offers/pricing
+      summary: Dashboard operation MKT:POST:/api/mkt/app-content/offers/pricing
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/engagement:
+    post:
+      operationId: MKT:POST:/api/mkt/engagement
+      summary: Dashboard operation MKT:POST:/api/mkt/engagement
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/app-content/general:
+    post:
+      operationId: MKT:POST:/api/mkt/app-content/general
+      summary: Dashboard operation MKT:POST:/api/mkt/app-content/general
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/app-content/products/images:
+    post:
+      operationId: MKT:POST:/api/mkt/app-content/products/images
+      summary: Dashboard operation MKT:POST:/api/mkt/app-content/products/images
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/landing-page:
+    post:
+      operationId: MKT:POST:/api/mkt/landing-page
+      summary: Dashboard operation MKT:POST:/api/mkt/landing-page
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/app-content/analytics:
+    get:
+      operationId: MKT:GET:/api/mkt/app-content/analytics
+      summary: Dashboard operation MKT:GET:/api/mkt/app-content/analytics
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/mkt/promotions:
+    post:
+      operationId: MKT:POST:/api/mkt/promotions
+      summary: Dashboard operation MKT:POST:/api/mkt/promotions
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/dls/fin/adjustments/:id/approve:
+    patch:
+      operationId: DLS:PATCH:/api/dls/fin/adjustments/{id}/approve
+      summary: Dashboard operation DLS:PATCH:/api/dls/fin/adjustments/{id}/approve
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
+  /api/dls/fin/settlements/batches/:batch_id/status:
+    get:
+      operationId: DLS:GET:/api/dls/fin/settlements/batches/{batch_id}/status
+      summary: Dashboard operation DLS:GET:/api/dls/fin/settlements/batches/{batch_id}/status
+      tags:
+      - DASHBOARD
+      - GENERAL
+      x-service-code: GENERAL
+      responses:
+        '200':
+          description: Successful response (schema not detailed in this dashboards
+            subset).
