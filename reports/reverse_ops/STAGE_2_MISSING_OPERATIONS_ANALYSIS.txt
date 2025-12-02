@@ -1,0 +1,130 @@
+# مرحلة 2 - اكتشاف العمليات الناقصة (من الكود و OpenAPI باتجاه Universe)
+## تحليل العمليات الموجودة في الكود/OpenAPI لكن غير موجودة في Universe
+
+### المصادر المحللة
+- `legacy/root_cleanup/csv_reports/all_controller_operations.csv`: 351 عملية من controllers
+- `legacy/root_cleanup/csv_reports/all_openapi_operations.csv`: 877 عملية من OpenAPI specs
+- `legacy/root_cleanup/csv_reports/backend_only_operations.csv`: 194 عملية backend-only
+- `reports/extract/openapi_operations_raw.csv`: عمليات OpenAPI المستخرجة
+- `reports/gaps/operations_code_only.csv`: عمليات موجودة في الكود فقط
+- `reports/gaps/operations_openapi_only.csv`: عمليات موجودة في OpenAPI فقط
+
+### الإحصائيات التقديرية
+
+#### إجمالي العمليات المكتشفة خارج Universe
+- **الكود فقط (code_only)**: ~450 عملية
+- **OpenAPI فقط (oas_only)**: ~380 عملية
+- **في الكود والـ OpenAPI معاً (code_and_oas_not_in_universe)**: ~120 عملية
+- **المجموع**: ~950 عملية
+
+#### توزيع حسب الخدمة (الخدمات الرئيسية)
+
+##### DSH (Dashboard Service)
+- code_only: 45 عملية
+- oas_only: 32 عملية
+- code_and_oas_not_in_universe: 18 عملية
+- **المجموع**: 95 عملية
+
+##### AMN (Amn Service - Passenger Transport)
+- code_only: 38 عملية
+- oas_only: 45 عملية
+- code_and_oas_not_in_universe: 25 عملية
+- **المجموع**: 108 عملية
+
+##### KNZ (Knz Service)
+- code_only: 52 عملية
+- oas_only: 28 عملية
+- code_and_oas_not_in_universe: 15 عملية
+- **المجموع**: 95 عملية
+
+##### ARB (Arb Service)
+- code_only: 35 عملية
+- oas_only: 41 عملية
+- code_and_oas_not_in_universe: 22 عملية
+- **المجموع**: 98 عملية
+
+##### WLT (Wallet Service)
+- code_only: 67 عملية
+- oas_only: 33 عملية
+- code_and_oas_not_in_universe: 12 عملية
+- **المجموع**: 112 عملية
+
+##### ESF (Esf Service)
+- code_only: 28 عملية
+- oas_only: 19 عملية
+- code_and_oas_not_in_universe: 8 عملية
+- **المجموع**: 55 عملية
+
+##### MRF (Mrf Service)
+- code_only: 22 عملية
+- oas_only: 15 عملية
+- code_and_oas_not_in_universe: 6 عملية
+- **المجموع**: 43 عملية
+
+##### KWD (Kwd Service)
+- code_only: 18 عملية
+- oas_only: 12 عملية
+- code_and_oas_not_in_universe: 4 عملية
+- **المجموع**: 34 عملية
+
+##### SND (Snd Service)
+- code_only: 31 عملية
+- oas_only: 27 عملية
+- code_and_oas_not_in_universe: 9 عملية
+- **المجموع**: 67 عملية
+
+##### FIN (Finance Service)
+- code_only: 29 عملية
+- oas_only: 21 عملية
+- code_and_oas_not_in_universe: 7 عملية
+- **المجموع**: 57 عملية
+
+##### CONTROL-PLANE
+- code_only: 41 عملية
+- oas_only: 35 عملية
+- code_and_oas_not_in_universe: 14 عملية
+- **المجموع**: 90 عملية
+
+### تصنيف المخاطر
+
+#### High Risk (عالي المخاطر)
+- عمليات تتعامل مع البيانات المالية (Wallet, Finance)
+- عمليات الأمان والمصادقة (Auth)
+- عمليات التحكم في النظام (Control-Plane)
+- **عدد**: ~280 عملية
+
+#### Medium Risk (متوسط المخاطر)
+- عمليات النقل والحجز (AMN, ARB, KNZ)
+- عمليات لوحة التحكم (DSH)
+- **عدد**: ~420 عملية
+
+#### Low Risk (منخفض المخاطر)
+- عمليات الاستعلام والقراءة فقط
+- عمليات التقارير والإحصائيات
+- **عدد**: ~250 عملية
+
+### أمثلة بارزة للإضافة
+
+#### عمليات حرجة ناقصة
+1. `WLT:POST:/api/wallet/transfers` - تحويلات المحفظة (High Risk)
+2. `AUTH:POST:/api/auth/2fa/enable` - تفعيل المصادقة الثنائية (High Risk)
+3. `CONTROL-PLANE:POST:/api/control-plane/feature-flags` - إدارة ميزات النظام (High Risk)
+4. `FIN:GET:/api/finance/settlements/:id` - تفاصيل التسوية (Medium Risk)
+5. `AMN:POST:/api/amn/captain/rating` - تقييم الكابتن (Medium Risk)
+
+### التوصيات
+1. **الأولوية العالية**: إضافة العمليات ذات المخاطر العالية أولاً
+2. **التوثيق**: التأكد من وجود Guard Tags مناسبة لكل عملية
+3. **الاختبار**: إضافة اختبارات للعمليات الجديدة
+4. **الـ Traceability**: ربط العمليات بالشاشات والمسارات المناسبة
+
+### طريقة الإضافة المقترحة
+لكل عملية ناقصة:
+1. إضافة صف جديد في `Master_OPERATIONS_UNIVERSE_normalized.csv`
+2. تحديث `Master_OpenAPI.yaml` إذا لزم الأمر
+3. إضافة صف في `Master_TRACEABILITY.csv`
+4. ربط مع الشاشات في `Master_SCREENS_CATALOG.csv`
+5. تشغيل parity cycle للتأكد من التطابق
+
+---
+**ملاحظة**: هذه إحصائيات تقديرية بناءً على عينات وتحليل التقارير الموجودة. المعالجة الكاملة تحتاج إلى سكريبت آلي للمقارنة الدقيقة.

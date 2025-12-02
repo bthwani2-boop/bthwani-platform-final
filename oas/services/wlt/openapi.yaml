@@ -1,6 +1,6 @@
-﻿openapi: 3.0.3
+openapi: 3.0.3
 info:
-  title: 'BThwani â€” Wallet (WLT) API'
+  title: 'BThwani — Wallet (WLT) API'
   description: Core endpoints for the internal wallet and ledger service (WLT).
   contact:
     name: BThwani Support
@@ -17,33 +17,33 @@ tags:
   - name: APP-USER
     description: User-facing endpoints
   - name: PaymentIntents
-    description: Ø¥Ø¯Ø§Ø±Ø© Ø¹Ù…Ù„ÙŠØ§Øª Ø¥Ù†Ø´Ø§Ø¡ ÙˆØ§Ø³ØªØ¹Ù„Ø§Ù… Ù†ÙˆØ§ÙŠØ§ Ø§Ù„Ø¯ÙØ¹.
+    description: إدارة عمليات إنشاء واستعلام نوايا الدفع.
   - name: PaymentConfirmations
-    description: ØªØ£ÙƒÙŠØ¯ Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ø¯ÙØ¹ Ø¨Ø¹Ø¯ Ù…ÙˆÙØ±ÙŠ PSP.
+    description: تأكيد عمليات الدفع بعد موفري PSP.
   - name: Settlements
-    description: ØªØ³ÙˆÙŠØ§Øª ÙˆØ¶Ø¨Ø· Ù…Ø¨Ø§Ù„Øº Ø§Ù„Ø§Ù„ØªÙ‚Ø§Ø· (capture) Ø¨Ø¹Ø¯ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª.
+    description: تسويات وضبط مبالغ الالتقاط (capture) بعد التعديلات.
   - name: WalletWebhooks
-    description: Webhooks ØµØ§Ø¯Ø±Ø© Ù…Ù† WLT Ø¥Ù„Ù‰ Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø£Ø®Ø±Ù‰ (Ù…Ø«Ù„ DSH) Ø­ÙˆÙ„ Ø§Ù„Ø§Ø³ØªØ±Ø¯Ø§Ø¯Ø§Øª.
+    description: Webhooks صادرة من WLT إلى الخدمات الأخرى (مثل DSH) حول الاستردادات.
   - name: Accounts
-    description: Ø¥Ø¯Ø§Ø±Ø© Ø­Ø³Ø§Ø¨Ø§Øª Ø§Ù„Ù…Ø­ÙØ¸Ø© ÙˆØ§Ù„Ø§Ø³ØªØ¹Ù„Ø§Ù… Ø¹Ù† Ø§Ù„Ø£Ø±ØµØ¯Ø© ÙˆØ§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª.
+    description: إدارة حسابات المحفظة والاستعلام عن الأرصدة والمعاملات.
   - name: Transfers
-    description: Ø§Ù„ØªØ­ÙˆÙŠÙ„Ø§Øª Ø§Ù„Ø¯Ø§Ø®Ù„ÙŠØ© Ø¨ÙŠÙ† Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª.
+    description: التحويلات الداخلية بين الحسابات.
   - name: Holds
-    description: Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø­Ø¬Ø² ÙˆØ§Ù„Ø¶Ù…Ø§Ù† (escrow/holds).
+    description: إدارة الحجز والضمان (escrow/holds).
   - name: Payments
-    description: Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ø´Ø­Ù† Ø¹Ø¨Ø± Ù…Ù‚Ø¯Ù…ÙŠ Ø§Ù„Ø®Ø¯Ù…Ø© (payment providers).
+    description: عمليات الشحن عبر مقدمي الخدمة (payment providers).
   - name: PartnerFinance
-    description: ÙˆØ§Ø¬Ù‡Ø§Øª Ø§Ù„ØªÙ…ÙˆÙŠÙ„ Ù„Ù„Ø´Ø±ÙƒØ§Ø¡ (overview, ledger, settlements).
+    description: واجهات التمويل للشركاء (overview, ledger, settlements).
   - name: Subscriptions
-    description: Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ù„Ù„Ø´Ø±ÙƒØ§Ø¡.
+    description: إدارة الاشتراكات للشركاء.
   - name: COD
-    description: Ø³ÙŠØ§Ø³Ø§Øª Ø§Ù„Ø¯ÙØ¹ Ø¹Ù†Ø¯ Ø§Ù„Ø§Ø³ØªÙ„Ø§Ù… (Cash on Delivery).
+    description: سياسات الدفع عند الاستلام (Cash on Delivery).
   - name: Config
-    description: Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª WLT (runtime variables).
+    description: إعدادات WLT (runtime variables).
   - name: Exports
-    description: ØªØµØ¯ÙŠØ± Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…Ø§Ù„ÙŠØ©.
+    description: تصدير البيانات المالية.
   - name: Support
-    description: Ø£Ø¯ÙˆØ§Øª Ø§Ù„Ø¯Ø¹Ù… ÙˆØ§Ù„ØªØ´Ø®ÙŠØµ.
+    description: أدوات الدعم والتشخيص.
 security:
   - bearerAuth: []
 paths:
@@ -51,7 +51,7 @@ paths:
     post:
       tags: [PaymentIntents]
       operationId: wlt_intents_create
-      summary: Ø¥Ù†Ø´Ø§Ø¡ Ù†ÙŠØ© Ø¯ÙØ¹ Ø¬Ø¯ÙŠØ¯Ø© Ù„Ø·Ù„Ø¨ ØªØ§Ø¨Ø¹ Ù„Ø®Ø¯Ù…Ø© DSH Ø£Ùˆ Ø®Ø¯Ù…Ø© Ø£Ø®Ø±Ù‰.
+      summary: إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
       description: |
         Creates a new wallet payment intent for an upstream order while enforcing idempotency.
 
@@ -75,7 +75,7 @@ paths:
               $ref: '#/components/schemas/PaymentIntentCreateRequest'
       responses:
         '201':
-          description: ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ù†ÙŠØ© Ø§Ù„Ø¯ÙØ¹.
+          description: تم إنشاء نية الدفع.
           content:
             application/json:
               schema:
@@ -86,7 +86,7 @@ paths:
     get:
       tags: [PaymentIntents]
       operationId: wlt_intents_get
-      summary: Ø§Ø³ØªØ¹Ù„Ø§Ù… Ø­Ø§Ù„Ø© Ù†ÙŠØ© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø­Ø§Ù„ÙŠØ©.
+      summary: استعلام حالة نية الدفع الحالية.
       description: |
         Retrieves the latest state of an existing wallet payment intent.
 
@@ -104,7 +104,7 @@ paths:
         - $ref: '#/components/parameters/IntentId'
       responses:
         '200':
-          description: Ø¨ÙŠØ§Ù†Ø§Øª Ù†ÙŠØ© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø­Ø§Ù„ÙŠØ©.
+          description: بيانات نية الدفع الحالية.
           content:
             application/json:
               schema:
@@ -115,7 +115,7 @@ paths:
     post:
       tags: [PaymentConfirmations]
       operationId: wlt_intents_confirm
-      summary: ØªØ£ÙƒÙŠØ¯ Ù†ÙŠØ© Ø§Ù„Ø¯ÙØ¹ Ø¨Ø¹Ø¯ Ø±Ø¯ Ù…Ø²ÙˆØ¯ Ø§Ù„Ø¯ÙØ¹.
+      summary: تأكيد نية الدفع بعد رد مزود الدفع.
       description: |
         Confirms a wallet payment intent using the PSP callback payload.
 
@@ -140,7 +140,7 @@ paths:
               $ref: '#/components/schemas/PaymentConfirmationRequest'
       responses:
         '200':
-          description: ØªÙ… ØªØ£ÙƒÙŠØ¯ Ù†ÙŠØ© Ø§Ù„Ø¯ÙØ¹.
+          description: تم تأكيد نية الدفع.
           content:
             application/json:
               schema:
@@ -151,7 +151,7 @@ paths:
     post:
       tags: [Settlements]
       operationId: wlt_capture_adjust
-      summary: ØªØ¹Ø¯ÙŠÙ„ Ù‚ÙŠÙ…Ø© Ø§Ù„Ø§Ù„ØªÙ‚Ø§Ø· Ø¨Ø¹Ø¯ ØªØºÙŠÙŠØ±Ø§Øª ÙÙŠ Ø§Ù„Ø·Ù„Ø¨ (Ù…Ø«Ù„ Ø§Ù„Ø§Ø³ØªØ¨Ø¯Ø§Ù„ Ø£Ùˆ Ø§Ù„Ø¥Ø±Ø¬Ø§Ø¹).
+      summary: تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
       description: |
         Applies a capture delta to align wallet settlement amounts with downstream order changes.
 
@@ -176,7 +176,7 @@ paths:
               $ref: '#/components/schemas/CaptureAdjustRequest'
       responses:
         '200':
-          description: ØªÙ… ØªØ¹Ø¯ÙŠÙ„ Ù‚ÙŠÙ…Ø© Ø§Ù„Ø§Ù„ØªÙ‚Ø§Ø·.
+          description: تم تعديل قيمة الالتقاط.
           content:
             application/json:
               schema:
@@ -187,7 +187,7 @@ paths:
     post:
       tags: [WalletWebhooks]
       operationId: wlt_refunds_inbound
-      summary: Webhook Ù„Ø§Ø³ØªÙ„Ø§Ù… Ø£Ø­Ø¯Ø§Ø« Ø§Ù„Ø§Ø³ØªØ±Ø¯Ø§Ø¯ Ø£Ùˆ Ø§Ù„Ù€ chargeback Ù…Ù† Ù…Ø²ÙˆØ¯ Ø§Ù„Ø¯ÙØ¹.
+      summary: Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
       description: |
         Ingests signed refund or chargeback events emitted by the PSP for wallet reconciliation.
 
@@ -209,14 +209,14 @@ paths:
               $ref: '#/components/schemas/WltRefundWebhook'
       responses:
         '204':
-          description: ØªÙ… Ù‚Ø¨ÙˆÙ„ Ø§Ù„Ø­Ø¯Ø«.
+          description: تم قبول الحدث.
         default:
           $ref: '#/components/responses/StandardError'
   /wallet/accounts/{account_id}/balance:
     get:
       tags: [Accounts]
       operationId: wlt_accounts_balance
-      summary: Ø§Ø³ØªØ¹Ù„Ø§Ù… Ø±ØµÙŠØ¯ Ø­Ø³Ø§Ø¨ Ù…Ø­ÙØ¸Ø© Ù…Ø­Ø¯Ø¯.
+      summary: استعلام رصيد حساب محفظة محدد.
       description: |
         Retrieves the current balance for a specific wallet account.
 
@@ -234,13 +234,13 @@ paths:
         - $ref: '#/components/parameters/AccountId'
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø±ØµÙŠØ¯ Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع الرصيد بنجاح.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/BalanceResponse'
         '404':
-          description: Ø§Ù„Ø­Ø³Ø§Ø¨ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.
+          description: الحساب غير موجود.
           $ref: '#/components/responses/StandardError'
         default:
           $ref: '#/components/responses/StandardError'
@@ -248,7 +248,7 @@ paths:
     get:
       tags: [Accounts]
       operationId: wlt_accounts_transactions
-      summary: Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ø§Ù„Ù…Ø§Ù„ÙŠØ© Ù„Ù„Ø­Ø³Ø§Ø¨.
+      summary: قائمة المعاملات المالية للحساب.
       description: |
         Lists ledger transactions for a wallet account with cursor pagination.
 
@@ -272,37 +272,37 @@ paths:
           schema:
             type: string
             enum: [PAYMENT, SETTLEMENT, HOLD, TRANSFER, CHARGE, REFUND, COMMISSION]
-          description: ØªØµÙ†ÙŠÙ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø© Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: تصنيف المعاملة للفلترة.
         - name: service_ref
           in: query
           required: false
           schema:
             type: string
             maxLength: 64
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø© Ù„Ù„ÙÙ„ØªØ±Ø© (DSH/ARB/AMN).
+          description: مرجع الخدمة للفلترة (DSH/ARB/AMN).
         - name: date_from
           in: query
           required: false
           schema:
             type: string
             format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø§ÙŠØ© Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: تاريخ البداية للفلترة.
         - name: date_to
           in: query
           required: false
           schema:
             type: string
             format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ù†Ù‡Ø§ÙŠØ© Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: تاريخ النهاية للفلترة.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع المعاملات بنجاح.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/TransactionsResponse'
         '404':
-          description: Ø§Ù„Ø­Ø³Ø§Ø¨ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.
+          description: الحساب غير موجود.
           $ref: '#/components/responses/StandardError'
         default:
           $ref: '#/components/responses/StandardError'
@@ -310,7 +310,7 @@ paths:
     post:
       tags: [Transfers]
       operationId: wlt_transfers_create
-      summary: ØªØ­ÙˆÙŠÙ„ Ø¯Ø§Ø®Ù„ÙŠ Ø¨ÙŠÙ† Ø­Ø³Ø§Ø¨Ø§Øª Ø§Ù„Ù…Ø­ÙØ¸Ø©.
+      summary: تحويل داخلي بين حسابات المحفظة.
       description: |
         Executes an internal transfer between two wallet accounts.
 
@@ -334,7 +334,7 @@ paths:
               $ref: '#/components/schemas/InternalTransferRequest'
       responses:
         '201':
-          description: ØªÙ… Ø§Ù„ØªØ­ÙˆÙŠÙ„ Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم التحويل بنجاح.
           content:
             application/json:
               schema:
@@ -345,7 +345,7 @@ paths:
     post:
       tags: [Holds]
       operationId: wlt_holds_create
-      summary: Ø¥Ù†Ø´Ø§Ø¡ Ø­Ø¬Ø² (escrow/hold) Ø¹Ù„Ù‰ Ø­Ø³Ø§Ø¨.
+      summary: إنشاء حجز (escrow/hold) على حساب.
       description: |
         Creates an escrow hold on a customer account for an order/booking/trip.
 
@@ -369,7 +369,7 @@ paths:
               $ref: '#/components/schemas/CreateHoldRequest'
       responses:
         '201':
-          description: ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ø­Ø¬Ø² Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم إنشاء الحجز بنجاح.
           content:
             application/json:
               schema:
@@ -380,7 +380,7 @@ paths:
     get:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_status
-      summary: Ø­Ø§Ù„Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ø­Ø§Ù„ÙŠØ© Ù„Ù„Ø´Ø±ÙŠÙƒ
+      summary: حالة الاشتراك الحالية للشريك
       description: |
         Gets current subscription status for partner.
 
@@ -396,7 +396,7 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Ø­Ø§Ù„Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ
+          description: حالة الاشتراك
           content:
             application/json:
               schema:
@@ -423,7 +423,7 @@ paths:
     get:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_plans
-      summary: Ù‚Ø§Ø¦Ù…Ø© Ø®Ø·Ø· Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ù…ØªØ§Ø­Ø©
+      summary: قائمة خطط الاشتراك المتاحة
       description: |
         Gets available subscription plans (Free, Pro, Pro+).
 
@@ -439,7 +439,7 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø®Ø·Ø·
+          description: قائمة الخطط
           content:
             application/json:
               schema:
@@ -482,7 +482,7 @@ paths:
     post:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_checkout
-      summary: Ø¥ØªÙ…Ø§Ù… Ø´Ø±Ø§Ø¡ Ø§Ø´ØªØ±Ø§Ùƒ
+      summary: إتمام شراء اشتراك
       description: |
         Checks out subscription with payment via wallet balance or settlement deduction.
 
@@ -523,7 +523,7 @@ paths:
                     - wallet_balance
       responses:
         '200':
-          description: ØªÙ… Ø´Ø±Ø§Ø¡ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø¨Ù†Ø¬Ø§Ø­
+          description: تم شراء الاشتراك بنجاح
           content:
             application/json:
               schema:
@@ -550,7 +550,7 @@ paths:
     get:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_invoices_list
-      summary: Ù‚Ø§Ø¦Ù…Ø© ÙÙˆØ§ØªÙŠØ± Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ
+      summary: قائمة فواتير الاشتراك
       description: |
         List partner subscription invoices.
 
@@ -569,7 +569,7 @@ paths:
         - $ref: '#/components/parameters/Limit'
       responses:
         '200':
-          description: Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„ÙÙˆØ§ØªÙŠØ±
+          description: قائمة الفواتير
           content:
             application/json:
               schema:
@@ -588,7 +588,7 @@ paths:
     get:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_invoice_get
-      summary: ØªÙØ§ØµÙŠÙ„ ÙØ§ØªÙˆØ±Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ
+      summary: تفاصيل فاتورة الاشتراك
       description: |
         Get subscription invoice details.
 
@@ -611,7 +611,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: ØªÙØ§ØµÙŠÙ„ Ø§Ù„ÙØ§ØªÙˆØ±Ø©
+          description: تفاصيل الفاتورة
           content:
             application/json:
               schema:
@@ -624,7 +624,7 @@ paths:
     post:
       tags: [Subscriptions]
       operationId: wlt_subscriptions_cancel
-      summary: Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ
+      summary: إلغاء الاشتراك
       description: |
         Cancel subscription.
 
@@ -653,7 +653,7 @@ paths:
                   type: boolean
       responses:
         '200':
-          description: ØªÙ… Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ
+          description: تم إلغاء الاشتراك
           content:
             application/json:
               schema:
@@ -684,7 +684,7 @@ paths:
     post:
       tags: [Holds]
       operationId: wlt_holds_release
-      summary: Ø¥Ø·Ù„Ø§Ù‚ Ø­Ø¬Ø² Ø¥Ù„Ù‰ Ø§Ù„Ø±ØµÙŠØ¯ Ø£Ùˆ Ø­Ø³Ø§Ø¨ Ù…Ø³ØªÙ‡Ø¯Ù.
+      summary: إطلاق حجز إلى الرصيد أو حساب مستهدف.
       description: |
         Releases a hold to balance or target accounts.
 
@@ -709,7 +709,7 @@ paths:
               $ref: '#/components/schemas/ReleaseHoldRequest'
       responses:
         '200':
-          description: ØªÙ… Ø¥Ø·Ù„Ø§Ù‚ Ø§Ù„Ø­Ø¬Ø² Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم إطلاق الحجز بنجاح.
           content:
             application/json:
               schema:
@@ -720,7 +720,7 @@ paths:
     post:
       tags: [Payments]
       operationId: wlt_providers_charge
-      summary: Ø´Ø­Ù† Ø¹Ø¨Ø± Ù…Ù‚Ø¯Ù… Ø®Ø¯Ù…Ø© Ø§Ù„Ø¯ÙØ¹ Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠ.
+      summary: شحن عبر مقدم خدمة الدفع الخارجي.
       description: |
         Charges via external payment provider and maps to wallet.
 
@@ -745,7 +745,7 @@ paths:
               $ref: '#/components/schemas/ProviderChargeRequest'
       responses:
         '201':
-          description: ØªÙ… Ø¨Ø¯Ø¡ Ø§Ù„Ø´Ø­Ù† Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم بدء الشحن بنجاح.
           content:
             application/json:
               schema:
@@ -756,7 +756,7 @@ paths:
     post:
       tags: [Payments]
       operationId: wlt_providers_webhook
-      summary: Webhook Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ù…Ù‚Ø¯Ù… Ø§Ù„Ø®Ø¯Ù…Ø©.
+      summary: Webhook لإشعارات مقدم الخدمة.
       description: |
         Webhook endpoint for payment provider notifications with HMAC verification.
 
@@ -780,14 +780,14 @@ paths:
               $ref: '#/components/schemas/ProviderWebhookPayload'
       responses:
         '204':
-          description: ØªÙ… Ù…Ø¹Ø§Ù„Ø¬Ø© Webhook Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم معالجة Webhook بنجاح.
         default:
           $ref: '#/components/responses/StandardError'
   /wallet/settlements:
     get:
       tags: [Settlements]
       operationId: wlt_settlements_list
-      summary: Ù‚Ø§Ø¦Ù…Ø© Ø¯ÙØ¹Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠØ©.
+      summary: قائمة دفعات التسوية.
       description: |
         Lists settlement batches with cursor pagination.
 
@@ -810,16 +810,16 @@ paths:
           schema:
             type: string
             enum: [draft, pending_approval, approved, exported, reconciled]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„Ø¯ÙØ¹Ø© Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: حالة الدفعة للفلترة.
         - name: partner_id
           in: query
           required: false
           schema:
             type: string
-          description: Ù…Ø¹Ø±Ù Ø§Ù„Ø´Ø±ÙŠÙƒ Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: معرف الشريك للفلترة.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¯ÙØ¹Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع الدفعات بنجاح.
           content:
             application/json:
               schema:
@@ -829,7 +829,7 @@ paths:
     post:
       tags: [Settlements]
       operationId: wlt_settlements_create
-      summary: Ø¥Ù†Ø´Ø§Ø¡ Ø¯ÙØ¹Ø© ØªØ³ÙˆÙŠØ© Ø¬Ø¯ÙŠØ¯Ø©.
+      summary: إنشاء دفعة تسوية جديدة.
       description: |
         Creates a new settlement batch per criteria with Step-Up authentication required.
 
@@ -853,7 +853,7 @@ paths:
               $ref: '#/components/schemas/CreateSettlementRequest'
       responses:
         '201':
-          description: ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ø¯ÙØ¹Ø© Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم إنشاء الدفعة بنجاح.
           content:
             application/json:
               schema:
@@ -864,7 +864,7 @@ paths:
     post:
       tags: [Settlements]
       operationId: wlt_settlements_approve
-      summary: Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© Ø¹Ù„Ù‰ Ø¯ÙØ¹Ø© ØªØ³ÙˆÙŠØ© (dual-sign).
+      summary: الموافقة على دفعة تسوية (dual-sign).
       description: |
         Approves a settlement batch with dual-sign requirement. Step-Up authentication required.
 
@@ -889,7 +889,7 @@ paths:
               $ref: '#/components/schemas/ApproveSettlementRequest'
       responses:
         '200':
-          description: ØªÙ…Øª Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© Ø¨Ù†Ø¬Ø§Ø­.
+          description: تمت الموافقة بنجاح.
           content:
             application/json:
               schema:
@@ -900,7 +900,7 @@ paths:
     post:
       tags: [Exports]
       operationId: wlt_exports_statements
-      summary: ØªØµØ¯ÙŠØ± Ø¨ÙŠØ§Ù†Ø§Øª Ù…Ø§Ù„ÙŠØ©.
+      summary: تصدير بيانات مالية.
       description: |
         Generates finance/HR statement export with privacy levels. Step-Up authentication required.
 
@@ -924,7 +924,7 @@ paths:
               $ref: '#/components/schemas/ExportStatementRequest'
       responses:
         '201':
-          description: ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„ØªØµØ¯ÙŠØ± Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم إنشاء التصدير بنجاح.
           content:
             application/json:
               schema:
@@ -935,7 +935,7 @@ paths:
     get:
       tags: [PartnerFinance]
       operationId: wlt_partner_finance_overview
-      summary: Ù†Ø¸Ø±Ø© Ø¹Ø§Ù…Ø© Ø¹Ù„Ù‰ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù…Ø§Ù„ÙŠ Ù„Ù„Ø´Ø±ÙŠÙƒ.
+      summary: نظرة عامة على الوضع المالي للشريك.
       description: |
         Gets partner finance overview including total sales, commissions, net payable, and pending balance.
 
@@ -951,7 +951,7 @@ paths:
         - bearerAuth: []
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع البيانات بنجاح.
           content:
             application/json:
               schema:
@@ -962,7 +962,7 @@ paths:
     get:
       tags: [PartnerFinance]
       operationId: wlt_partner_ledger
-      summary: Ø¯ÙØªØ± Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„Ù„Ø´Ø±ÙŠÙƒ.
+      summary: دفتر الأستاذ للشريك.
       description: |
         Gets partner ledger transactions with Chart of Accounts (CoA) mapping. Read-only, masked.
 
@@ -984,30 +984,30 @@ paths:
           required: false
           schema:
             type: string
-          description: ÙÙ„ØªØ±Ø© Ø­Ø³Ø¨ Ø§Ù„Ø®Ø¯Ù…Ø© (DSH/ARB).
+          description: فلترة حسب الخدمة (DSH/ARB).
         - name: category
           in: query
           required: false
           schema:
             type: string
-          description: ÙÙ„ØªØ±Ø© Ø­Ø³Ø¨ Ø§Ù„ØªØµÙ†ÙŠÙ.
+          description: فلترة حسب التصنيف.
         - name: date_from
           in: query
           required: false
           schema:
             type: string
             format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©.
+          description: تاريخ البداية.
         - name: date_to
           in: query
           required: false
           schema:
             type: string
             format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ù†Ù‡Ø§ÙŠØ©.
+          description: تاريخ النهاية.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع البيانات بنجاح.
           content:
             application/json:
               schema:
@@ -1018,7 +1018,7 @@ paths:
     get:
       tags: [PartnerFinance]
       operationId: wlt_partner_settlements_list
-      summary: Ù‚Ø§Ø¦Ù…Ø© ØªØ³ÙˆÙŠØ§Øª Ø§Ù„Ø´Ø±ÙŠÙƒ.
+      summary: قائمة تسويات الشريك.
       description: |
         Lists partner settlements. Read-only, masked.
 
@@ -1040,10 +1040,10 @@ paths:
           required: false
           schema:
             type: string
-          description: ÙÙ„ØªØ±Ø© Ø­Ø³Ø¨ Ø§Ù„Ø­Ø§Ù„Ø©.
+          description: فلترة حسب الحالة.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع البيانات بنجاح.
           content:
             application/json:
               schema:
@@ -1054,7 +1054,7 @@ paths:
     get:
       tags: [PartnerFinance]
       operationId: wlt_partner_settlements_get
-      summary: ØªÙØ§ØµÙŠÙ„ ØªØ³ÙˆÙŠØ© Ø´Ø±ÙŠÙƒ Ù…Ø­Ø¯Ø¯.
+      summary: تفاصيل تسوية شريك محدد.
       description: |
         Gets settlement details for a partner. Read-only, masked.
 
@@ -1074,10 +1074,10 @@ paths:
           required: true
           schema:
             type: string
-          description: Ù…Ø¹Ø±Ù Ø§Ù„ØªØ³ÙˆÙŠØ©.
+          description: معرف التسوية.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع البيانات بنجاح.
           content:
             application/json:
               schema:
@@ -1088,7 +1088,7 @@ paths:
     post:
       tags: [PartnerFinance]
       operationId: wlt_partner_exports
-      summary: ØªØµØ¯ÙŠØ± ØªÙ‚Ø±ÙŠØ± Ù…Ø§Ù„ÙŠ Ù„Ù„Ø´Ø±ÙŠÙƒ.
+      summary: تصدير تقرير مالي للشريك.
       description: |
         Exports finance report for partner. Always masked.
 
@@ -1112,7 +1112,7 @@ paths:
               $ref: '#/components/schemas/PartnerExportRequest'
       responses:
         '202':
-          description: ØªÙ… Ø¨Ø¯Ø¡ Ø§Ù„ØªØµØ¯ÙŠØ± Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم بدء التصدير بنجاح.
           content:
             application/json:
               schema:
@@ -1123,7 +1123,7 @@ paths:
     get:
       tags: [COD]
       operationId: wlt_cod_captains_limits
-      summary: Ø­Ø¯ÙˆØ¯ COD Ù„Ù„ÙƒØ§Ø¨ØªÙ†.
+      summary: حدود COD للكابتن.
       description: |
         Gets COD float/exposure limits for a captain.
 
@@ -1144,16 +1144,16 @@ paths:
           required: false
           schema:
             type: string
-          description: Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø¯ÙŠÙ†Ø© Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: معرف المدينة للفلترة.
         - name: service_ref
           in: query
           required: false
           schema:
             type: string
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø© Ù„Ù„ÙÙ„ØªØ±Ø©.
+          description: مرجع الخدمة للفلترة.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع البيانات بنجاح.
           content:
             application/json:
               schema:
@@ -1164,7 +1164,7 @@ paths:
     get:
       tags: [Config]
       operationId: wlt_config_get
-      summary: Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª WLT.
+      summary: استرجاع إعدادات WLT.
       description: |
         Gets WLT runtime config (scoped VARs).
 
@@ -1184,23 +1184,23 @@ paths:
           required: true
           schema:
             type: string
-          description: Ù…ÙØªØ§Ø­ Ø§Ù„Ù…ØªØºÙŠØ±.
+          description: مفتاح المتغير.
         - name: scope
           in: query
           required: false
           schema:
             type: string
             enum: [global, region, city, service]
-          description: Ø§Ù„Ù†Ø·Ø§Ù‚ (global/region/city/service).
+          description: النطاق (global/region/city/service).
         - name: scope_value
           in: query
           required: false
           schema:
             type: string
-          description: Ù‚ÙŠÙ…Ø© Ø§Ù„Ù†Ø·Ø§Ù‚.
+          description: قيمة النطاق.
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع الإعدادات بنجاح.
           content:
             application/json:
               schema:
@@ -1210,7 +1210,7 @@ paths:
     patch:
       tags: [Config]
       operationId: wlt_config_update
-      summary: ØªØ­Ø¯ÙŠØ« Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª WLT.
+      summary: تحديث إعدادات WLT.
       description: |
         Updates WLT runtime config via preview/publish. Step-Up authentication required.
 
@@ -1234,7 +1234,7 @@ paths:
               $ref: '#/components/schemas/UpdateConfigRequest'
       responses:
         '200':
-          description: ØªÙ… ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم تحديث الإعدادات بنجاح.
           content:
             application/json:
               schema:
@@ -1245,7 +1245,7 @@ paths:
     post:
       tags: [Config]
       operationId: wlt_config_publish
-      summary: Ù†Ø´Ø± Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù…Ø³ÙˆØ¯Ø©.
+      summary: نشر إعدادات مسودة.
       description: |
         Publishes draft config. Step-Up authentication required.
 
@@ -1269,7 +1269,7 @@ paths:
               $ref: '#/components/schemas/PublishConfigRequest'
       responses:
         '200':
-          description: ØªÙ… Ø§Ù„Ù†Ø´Ø± Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم النشر بنجاح.
           content:
             application/json:
               schema:
@@ -1280,7 +1280,7 @@ paths:
     post:
       tags: [Config]
       operationId: wlt_config_rollback
-      summary: Ø§Ù„ØªØ±Ø§Ø¬Ø¹ Ø¹Ù† Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù…Ù†Ø´ÙˆØ±Ø©.
+      summary: التراجع عن إعدادات منشورة.
       description: |
         Rollbacks published config. Step-Up authentication required.
 
@@ -1304,7 +1304,7 @@ paths:
               $ref: '#/components/schemas/RollbackConfigRequest'
       responses:
         '200':
-          description: ØªÙ… Ø§Ù„ØªØ±Ø§Ø¬Ø¹ Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم التراجع بنجاح.
           content:
             application/json:
               schema:
@@ -1315,7 +1315,7 @@ paths:
     get:
       tags: [Support]
       operationId: wlt_support_account_snapshot
-      summary: Ù„Ù‚Ø·Ø© Ù…Ø­Ø¬ÙˆØ¨Ø© Ù„Ù„Ø­Ø³Ø§Ø¨ Ù„Ù„ØªØ´Ø®ÙŠØµ.
+      summary: لقطة محجوبة للحساب للتشخيص.
       description: |
         Gets masked snapshot for support diagnostics.
 
@@ -1333,13 +1333,13 @@ paths:
         - $ref: '#/components/parameters/AccountId'
       responses:
         '200':
-          description: ØªÙ… Ø§Ø³ØªØ±Ø¬Ø§Ø¹ Ø§Ù„Ù„Ù‚Ø·Ø© Ø¨Ù†Ø¬Ø§Ø­.
+          description: تم استرجاع اللقطة بنجاح.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/AccountSnapshot'
         '404':
-          description: Ø§Ù„Ø­Ø³Ø§Ø¨ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.
+          description: الحساب غير موجود.
           $ref: '#/components/responses/StandardError'
         default:
           $ref: '#/components/responses/StandardError'
@@ -2019,475 +2019,6 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
-  '/wallet/accounts/:account_id/balance':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_accounts_account_id_balance_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/accounts/:account_id/transactions':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_accounts_account_id_transactions_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/cod/captains/:captain_id/limits':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_cod_captains_captain_id_limits_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/admin/config/publish':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_admin_config_publish_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/admin/config/rollback':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_admin_config_rollback_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/exports/statements':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_exports_statements_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/finance/overview':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_finance_overview_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/ledger':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_ledger_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/settlements':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_settlements_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/settlements/:settlement_id':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_settlements_settlement_id_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/exports':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_partner_exports_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents/:intent_id':
-  get:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_intent_id_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents/:intent_id/confirm':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_intent_id_confirm_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents/:intent_id/capture-adjust':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_intent_id_capture-adjust_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/inbound/refunds':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_inbound_refunds_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/settlements/:batch_id/approve':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_settlements_batch_id_approve_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/support/accounts/:account_id/snapshot':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_support_accounts_account_id_snapshot_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-paths:
-  '/wallet/accounts/:account_id/balance':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_accounts_account_id_balance_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/accounts/:account_id/transactions':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_accounts_account_id_transactions_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/cod/captains/:captain_id/limits':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_cod_captains_captain_id_limits_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/admin/config/publish':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_admin_config_publish_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/admin/config/rollback':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_admin_config_rollback_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/exports/statements':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_exports_statements_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/finance/overview':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_finance_overview_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/ledger':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_ledger_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/settlements':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_settlements_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/settlements/:settlement_id':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_partner_settlements_settlement_id_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/partner/exports':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_partner_exports_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents/:intent_id':
-  get:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_intent_id_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents/:intent_id/confirm':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_intent_id_confirm_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/intents/:intent_id/capture-adjust':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_intents_intent_id_capture-adjust_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/api/wlt/inbound/refunds':
-  post:
-    summary: ""
-    operationId: "wlt_api_wlt_inbound_refunds_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/settlements/:batch_id/approve':
-  post:
-    summary: ""
-    operationId: "wlt_wallet_settlements_batch_id_approve_post"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
-  '/wallet/support/accounts/:account_id/snapshot':
-  get:
-    summary: ""
-    operationId: "wlt_wallet_support_accounts_account_id_snapshot_get"
-    tags:
-      - "WLT"
-    responses:
-      '200':
-        description: "Success"
-      '400':
-        description: "Bad Request"
-      '500':
-        description: "Internal Server Error"
 components:
   securitySchemes:
     bearerAuth:
@@ -2512,7 +2043,7 @@ components:
       required: true
       schema:
         type: string
-      description: Ù…Ø¹Ø±Ù‘Ù Ù†ÙŠØ© Ø§Ù„Ø¯ÙØ¹ Ø¯Ø§Ø®Ù„ WLT.
+      description: معرّف نية الدفع داخل WLT.
     AccountId:
       name: account_id
       in: path
@@ -2520,28 +2051,28 @@ components:
       schema:
         type: string
         format: uuid
-      description: Ù…Ø¹Ø±Ù‘Ù Ø­Ø³Ø§Ø¨ Ø§Ù„Ù…Ø­ÙØ¸Ø©.
+      description: معرّف حساب المحفظة.
     HoldId:
       name: hold_id
       in: path
       required: true
       schema:
         type: string
-      description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø¬Ø².
+      description: معرّف الحجز.
     BatchId:
       name: batch_id
       in: path
       required: true
       schema:
         type: string
-      description: Ù…Ø¹Ø±Ù‘Ù Ø¯ÙØ¹Ø© Ø§Ù„ØªØ³ÙˆÙŠØ©.
+      description: معرّف دفعة التسوية.
     CaptainId:
       name: captain_id
       in: path
       required: true
       schema:
         type: string
-      description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„ÙƒØ§Ø¨ØªÙ†.
+      description: معرّف الكابتن.
     ProviderCode:
       name: provider_code
       in: path
@@ -2549,7 +2080,7 @@ components:
       schema:
         type: string
         enum: [kuraimi_epay]
-      description: Ø±Ù…Ø² Ù…Ù‚Ø¯Ù… Ø®Ø¯Ù…Ø© Ø§Ù„Ø¯ÙØ¹.
+      description: رمز مقدم خدمة الدفع.
     Cursor:
       name: cursor
       in: query
@@ -2660,24 +2191,24 @@ components:
         amount:
           type: integer
           minimum: 1
-          description: Ù‚ÙŠÙ…Ø© Ø§Ù„Ø·Ù„Ø¨ Ø¨Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ© (YER Ø§ÙØªØ±Ø§Ø¶ÙŠÙ‹Ø§).
+          description: قيمة الطلب بالعملة الأساسية (YER افتراضيًا).
         currency:
           type: string
           minLength: 3
           maxLength: 3
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø© Ø¹Ù„Ù‰ ISO-4217 (YER Ø§ÙØªØ±Ø§Ø¶ÙŠÙ‹Ø§).
+          description: رمز العملة على ISO-4217 (YER افتراضيًا).
         order_reference:
           type: string
           maxLength: 64
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø·Ù„Ø¨ ÙÙŠ Ø§Ù„Ø®Ø¯Ù…Ø© Ø§Ù„Ù…Ø³ØªÙ‡Ù„ÙƒØ© (Ù…Ø«Ù„ DSH).
+          description: معرّف الطلب في الخدمة المستهلكة (مثل DSH).
         customer_id:
           type: string
           maxLength: 64
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù… Ø¯Ø§Ø®Ù„ Ø§Ù„Ù†Ø¸Ø§Ù….
+          description: معرّف المستخدم داخل النظام.
         metadata:
           type: object
           additionalProperties: true
-          description: Ø­Ù‚ÙˆÙ„ Ø¥Ø¶Ø§ÙÙŠØ© Ù„Ù„ØªÙƒØ§Ù…Ù„ (Ø¨Ø±ÙŠØ¯ØŒ Ù‚Ù†Ø§Ø©ØŒ Ø³ÙŠØ§Ù‚).
+          description: حقول إضافية للتكامل (بريد، قناة، سياق).
     PaymentIntent:
       type: object
       additionalProperties: false
@@ -2737,10 +2268,10 @@ components:
         provider_payload:
           type: object
           additionalProperties: true
-          description: Ø§Ù„Ø±Ø¯ Ø§Ù„Ø£ØµÙ„ÙŠ Ù…Ù† Ù…Ø²ÙˆØ¯ PSP Ø¨Ø¹Ø¯ ØªÙ†ÙÙŠØ° Ø§Ù„Ø¯ÙØ¹.
+          description: الرد الأصلي من مزود PSP بعد تنفيذ الدفع.
         reconciliation_reference:
           type: string
-          description: Ø±Ù‚Ù… Ø§Ù„Ù…Ø±Ø¬Ø¹ Ù„Ù„Ù…ØµØ§Ù„Ø­Ø© Ø§Ù„Ù…Ø§Ù„ÙŠØ© Ø¥Ø°Ø§ ØªÙˆÙØ±.
+          description: رقم المرجع للمصالحة المالية إذا توفر.
     CaptureAdjustRequest:
       type: object
       additionalProperties: false
@@ -2750,7 +2281,7 @@ components:
       properties:
         delta_amount:
           type: integer
-          description: Ø§Ù„ÙØ±Ù‚ Ø§Ù„Ø°ÙŠ Ø³ÙŠØªÙ… ØªØ·Ø¨ÙŠÙ‚Ù‡ Ø¹Ù„Ù‰ Ø§Ù„Ø§Ù„ØªÙ‚Ø§Ø· (ÙŠÙ…ÙƒÙ† Ø£Ù† ÙŠÙƒÙˆÙ† Ø³Ø§Ù„Ø¨Ù‹Ø§).
+          description: الفرق الذي سيتم تطبيقه على الالتقاط (يمكن أن يكون سالبًا).
         reason_code:
           type: string
           enum:
@@ -2761,7 +2292,7 @@ components:
         notes:
           type: string
           maxLength: 256
-          description: ØªØ¹Ù„ÙŠÙ‚ Ø§Ø®ØªÙŠØ§Ø±ÙŠ Ù…Ù† Ø§Ù„Ù†Ø¸Ø§Ù… Ø§Ù„Ù…Ø³ØªÙ‡Ù„Ùƒ (Ù…Ø«Ù„ DSH).
+          description: تعليق اختياري من النظام المستهلك (مثل DSH).
     WltRefundWebhook:
       type: object
       additionalProperties: false
@@ -2780,14 +2311,14 @@ components:
             - chargeback.closed
         signature:
           type: string
-          description: Ø§Ù„ØªÙˆÙ‚ÙŠØ¹ Ø§Ù„Ø±Ù‚Ù…ÙŠ Ø§Ù„Ù…ÙˆÙ„Ù‘Ø¯ Ø¹Ø¨Ø± Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø³Ø±ÙŠ Ø§Ù„Ù…Ø´ØªØ±Ùƒ.
+          description: التوقيع الرقمي المولّد عبر المفتاح السري المشترك.
         issued_at:
           type: string
           format: date-time
         data:
           type: object
           additionalProperties: true
-          description: Ø§Ù„Ø­Ù…ÙˆÙ„Ø© Ø§Ù„ØªÙØµÙŠÙ„ÙŠØ© Ù„Ù„Ø­Ø¯Ø« (Ù…Ø¨Ù„ØºØŒ intent_idØŒ ØªÙØ§ØµÙŠÙ„ PSP).
+          description: الحمولة التفصيلية للحدث (مبلغ، intent_id، تفاصيل PSP).
     BalanceResponse:
       type: object
       additionalProperties: false
@@ -2799,15 +2330,15 @@ components:
         account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨.
+          description: معرّف الحساب.
         balance:
           type: integer
-          description: Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø­Ø§Ù„ÙŠ Ø¨ÙˆØ­Ø¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£ØµØºØ±.
+          description: الرصيد الحالي بوحدة العملة الأصغر.
         currency:
           type: string
           minLength: 3
           maxLength: 3
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø© (ISO-4217).
+          description: رمز العملة (ISO-4217).
     TransactionsResponse:
       type: object
       additionalProperties: false
@@ -2821,11 +2352,11 @@ components:
         next_cursor:
           type: string
           nullable: true
-          description: Ù…Ø¤Ø´Ø± Ù„Ù„ØµÙØ­Ø© Ø§Ù„ØªØ§Ù„ÙŠØ©.
+          description: مؤشر للصفحة التالية.
         prev_cursor:
           type: string
           nullable: true
-          description: Ù…Ø¤Ø´Ø± Ù„Ù„ØµÙØ­Ø© Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©.
+          description: مؤشر للصفحة السابقة.
     Transaction:
       type: object
       additionalProperties: false
@@ -2840,43 +2371,43 @@ components:
       properties:
         id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©.
+          description: معرّف المعاملة.
         account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨.
+          description: معرّف الحساب.
         entry_type:
           type: string
           enum: [DEBIT, CREDIT]
-          description: Ù†ÙˆØ¹ Ø§Ù„Ù‚ÙŠØ¯ (Ù…Ø¯ÙŠÙ†/Ø¯Ø§Ø¦Ù†).
+          description: نوع القيد (مدين/دائن).
         category:
           type: string
           enum: [PAYMENT, SETTLEMENT, HOLD, TRANSFER, CHARGE, REFUND, COMMISSION]
-          description: ØªØµÙ†ÙŠÙ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©.
+          description: تصنيف المعاملة.
         amount:
           type: integer
           minimum: 0
-          description: Ø§Ù„Ù…Ø¨Ù„Øº Ø¨ÙˆØ­Ø¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£ØµØºØ±.
+          description: المبلغ بوحدة العملة الأصغر.
         currency:
           type: string
           minLength: 3
           maxLength: 3
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
         transaction_ref:
           type: string
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©.
+          description: مرجع المعاملة.
         service_ref:
           type: string
           nullable: true
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø© (DSH/ARB/AMN).
+          description: مرجع الخدمة (DSH/ARB/AMN).
         description:
           type: string
           nullable: true
-          description: ÙˆØµÙ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©.
+          description: وصف المعاملة.
         created_at:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¥Ù†Ø´Ø§Ø¡.
+          description: تاريخ الإنشاء.
     InternalTransferRequest:
       type: object
       additionalProperties: false
@@ -2888,32 +2419,32 @@ components:
         from_account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ù…ØµØ¯Ø±.
+          description: معرّف الحساب المصدر.
         to_account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ù…Ø³ØªÙ‡Ø¯Ù.
+          description: معرّف الحساب المستهدف.
         amount:
           type: integer
           minimum: 1
-          description: Ø§Ù„Ù…Ø¨Ù„Øº Ù„Ù„ØªØ­ÙˆÙŠÙ„ Ø¨ÙˆØ­Ø¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£ØµØºØ±.
+          description: المبلغ للتحويل بوحدة العملة الأصغر.
         currency:
           type: string
           minLength: 3
           maxLength: 3
           default: YER
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
         service_ref:
           type: string
           maxLength: 64
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø©.
+          description: مرجع الخدمة.
         description:
           type: string
-          description: ÙˆØµÙ Ø§Ù„ØªØ­ÙˆÙŠÙ„.
+          description: وصف التحويل.
         metadata:
           type: object
           additionalProperties: true
-          description: Ø¨ÙŠØ§Ù†Ø§Øª Ø¥Ø¶Ø§ÙÙŠØ©.
+          description: بيانات إضافية.
     TransferResponse:
       type: object
       additionalProperties: false
@@ -2923,7 +2454,7 @@ components:
         status:
           type: string
           enum: [success]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„ØªØ­ÙˆÙŠÙ„.
+          description: حالة التحويل.
     CreateHoldRequest:
       type: object
       additionalProperties: false
@@ -2936,41 +2467,41 @@ components:
         account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨.
+          description: معرّف الحساب.
         amount:
           type: integer
           minimum: 1
-          description: Ù…Ø¨Ù„Øº Ø§Ù„Ø­Ø¬Ø² Ø¨ÙˆØ­Ø¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£ØµØºØ±.
+          description: مبلغ الحجز بوحدة العملة الأصغر.
         currency:
           type: string
           minLength: 3
           maxLength: 3
           default: YER
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
         external_ref:
           type: string
           maxLength: 255
-          description: Ù…Ø±Ø¬Ø¹ Ø®Ø§Ø±Ø¬ÙŠ (order/booking/ride ID).
+          description: مرجع خارجي (order/booking/ride ID).
         service_ref:
           type: string
           maxLength: 64
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø© (DSH/ARB/AMN).
+          description: مرجع الخدمة (DSH/ARB/AMN).
         release_rules:
           type: object
           properties:
             release_days:
               type: integer
               minimum: 0
-              description: Ø¹Ø¯Ø¯ Ø§Ù„Ø£ÙŠØ§Ù… Ù‚Ø¨Ù„ Ø§Ù„Ø¥Ø·Ù„Ø§Ù‚ Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ.
+              description: عدد الأيام قبل الإطلاق التلقائي.
             no_show_split:
               type: number
               minimum: 0
               maximum: 1
-              description: Ù†Ø³Ø¨Ø© Ø§Ù„Ø§Ù†Ù‚Ø³Ø§Ù… ÙÙŠ Ø­Ø§Ù„Ø© no-show.
+              description: نسبة الانقسام في حالة no-show.
         metadata:
           type: object
           additionalProperties: true
-          description: Ø¨ÙŠØ§Ù†Ø§Øª Ø¥Ø¶Ø§ÙÙŠØ©.
+          description: بيانات إضافية.
     HoldResponse:
       type: object
       additionalProperties: false
@@ -2982,46 +2513,46 @@ components:
       properties:
         hold_id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø¬Ø².
+          description: معرّف الحجز.
         account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨.
+          description: معرّف الحساب.
         status:
           type: string
           enum: [PENDING, RELEASED, CAPTURED]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„Ø­Ø¬Ø².
+          description: حالة الحجز.
         amount:
           type: integer
           minimum: 0
-          description: Ù…Ø¨Ù„Øº Ø§Ù„Ø­Ø¬Ø².
+          description: مبلغ الحجز.
         currency:
           type: string
           minLength: 3
           maxLength: 3
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
         external_ref:
           type: string
-          description: Ù…Ø±Ø¬Ø¹ Ø®Ø§Ø±Ø¬ÙŠ.
+          description: مرجع خارجي.
         created_at:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¥Ù†Ø´Ø§Ø¡.
+          description: تاريخ الإنشاء.
     ReleaseHoldRequest:
       type: object
       additionalProperties: false
       properties:
         release_to_balance:
           type: boolean
-          description: Ø¥Ø·Ù„Ø§Ù‚ Ø¥Ù„Ù‰ Ø±ØµÙŠØ¯ Ø§Ù„Ø­Ø³Ø§Ø¨.
+          description: إطلاق إلى رصيد الحساب.
         target_account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ù…Ø³ØªÙ‡Ø¯Ù (Ø¥Ø°Ø§ ÙƒØ§Ù† Ù…Ø®ØªÙ„ÙØ§Ù‹).
+          description: معرّف الحساب المستهدف (إذا كان مختلفاً).
         amount:
           type: integer
           minimum: 0
-          description: Ø§Ù„Ù…Ø¨Ù„Øº Ù„Ù„Ø¥Ø·Ù„Ø§Ù‚ (Ø¥Ø°Ø§ ÙƒØ§Ù† Ø¬Ø²Ø¦ÙŠØ§Ù‹).
+          description: المبلغ للإطلاق (إذا كان جزئياً).
     ProviderChargeRequest:
       type: object
       additionalProperties: false
@@ -3032,29 +2563,29 @@ components:
         account_id:
           type: string
           format: uuid
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨.
+          description: معرّف الحساب.
         amount:
           type: integer
           minimum: 1
-          description: Ù…Ø¨Ù„Øº Ø§Ù„Ø´Ø­Ù† Ø¨ÙˆØ­Ø¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£ØµØºØ±.
+          description: مبلغ الشحن بوحدة العملة الأصغر.
         currency:
           type: string
           minLength: 3
           maxLength: 3
           default: YER
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
         provider_payload:
           type: object
           additionalProperties: true
-          description: Ø¨ÙŠØ§Ù†Ø§Øª Ø®Ø§ØµØ© Ø¨Ù…Ù‚Ø¯Ù… Ø§Ù„Ø®Ø¯Ù…Ø©.
+          description: بيانات خاصة بمقدم الخدمة.
         service_ref:
           type: string
           maxLength: 64
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø©.
+          description: مرجع الخدمة.
         metadata:
           type: object
           additionalProperties: true
-          description: Ø¨ÙŠØ§Ù†Ø§Øª Ø¥Ø¶Ø§ÙÙŠØ©.
+          description: بيانات إضافية.
     ProviderChargeResponse:
       type: object
       additionalProperties: false
@@ -3064,15 +2595,15 @@ components:
       properties:
         transaction_ref:
           type: string
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø©.
+          description: مرجع المعاملة.
         status:
           type: string
           enum: [success, pending, failed]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„Ø´Ø­Ù†.
+          description: حالة الشحن.
         provider_response:
           type: object
           additionalProperties: true
-          description: Ø±Ø¯ Ù…Ù‚Ø¯Ù… Ø§Ù„Ø®Ø¯Ù…Ø©.
+          description: رد مقدم الخدمة.
     ProviderWebhookPayload:
       type: object
       additionalProperties: false
@@ -3084,18 +2615,18 @@ components:
       properties:
         event:
           type: string
-          description: Ù†ÙˆØ¹ Ø§Ù„Ø­Ø¯Ø«.
+          description: نوع الحدث.
         signature:
           type: string
-          description: Ø§Ù„ØªÙˆÙ‚ÙŠØ¹ HMAC.
+          description: التوقيع HMAC.
         issued_at:
           type: string
           format: date-time
-          description: ÙˆÙ‚Øª Ø¥ØµØ¯Ø§Ø± Ø§Ù„Ø­Ø¯Ø«.
+          description: وقت إصدار الحدث.
         data:
           type: object
           additionalProperties: true
-          description: Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø­Ø¯Ø«.
+          description: بيانات الحدث.
     CreateSettlementRequest:
       type: object
       additionalProperties: false
@@ -3105,15 +2636,15 @@ components:
       properties:
         partner_id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø´Ø±ÙŠÙƒ (Ø§Ø®ØªÙŠØ§Ø±ÙŠ).
+          description: معرّف الشريك (اختياري).
         period_start:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ بداية الفترة.
         period_end:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ù†Ù‡Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ نهاية الفترة.
         criteria:
           type: object
           properties:
@@ -3121,12 +2652,12 @@ components:
               type: array
               items:
                 type: string
-              description: Ù‚Ø§Ø¦Ù…Ø© Ù…Ø¹Ø±ÙØ§Øª Ø§Ù„Ø´Ø±ÙƒØ§Ø¡.
+              description: قائمة معرفات الشركاء.
             service_refs:
               type: array
               items:
                 type: string
-              description: Ù‚Ø§Ø¦Ù…Ø© Ù…Ø±Ø§Ø¬Ø¹ Ø§Ù„Ø®Ø¯Ù…Ø§Øª.
+              description: قائمة مراجع الخدمات.
             date_from:
               type: string
               format: date-time
@@ -3147,39 +2678,39 @@ components:
       properties:
         id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø¯ÙØ¹Ø©.
+          description: معرّف الدفعة.
         status:
           type: string
           enum: [draft, pending_approval, approved, exported, reconciled]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„Ø¯ÙØ¹Ø©.
+          description: حالة الدفعة.
         period_start:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ بداية الفترة.
         period_end:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ù†Ù‡Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ نهاية الفترة.
         total_amount:
           type: integer
-          description: Ø§Ù„Ù…Ø¨Ù„Øº Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ.
+          description: المبلغ الإجمالي.
         currency:
           type: string
           minLength: 3
           maxLength: 3
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
         approver_1_id:
           type: string
           nullable: true
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ù…ÙˆØ§ÙÙ‚ Ø§Ù„Ø£ÙˆÙ„.
+          description: معرّف الموافق الأول.
         approver_2_id:
           type: string
           nullable: true
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ù…ÙˆØ§ÙÙ‚ Ø§Ù„Ø«Ø§Ù†ÙŠ.
+          description: معرّف الموافق الثاني.
         created_at:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¥Ù†Ø´Ø§Ø¡.
+          description: تاريخ الإنشاء.
     SettlementsResponse:
       type: object
       additionalProperties: false
@@ -3204,7 +2735,7 @@ components:
       properties:
         is_first_approval:
           type: boolean
-          description: Ù‡Ù„ Ù‡Ø°Ù‡ Ù‡ÙŠ Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰ Ø£Ù… Ø§Ù„Ø«Ø§Ù†ÙŠØ© (dual-sign).
+          description: هل هذه هي الموافقة الأولى أم الثانية (dual-sign).
     ExportStatementRequest:
       type: object
       additionalProperties: false
@@ -3217,24 +2748,24 @@ components:
           items:
             type: string
             format: uuid
-          description: Ù‚Ø§Ø¦Ù…Ø© Ù…Ø¹Ø±ÙØ§Øª Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª (Ø§Ø®ØªÙŠØ§Ø±ÙŠ).
+          description: قائمة معرفات الحسابات (اختياري).
         account_type:
           type: string
           enum: [USER, PARTNER, CAPTAIN, PLATFORM, SERVICE, CHANNEL]
-          description: Ù†ÙˆØ¹ Ø§Ù„Ø­Ø³Ø§Ø¨ Ù„Ù„ÙÙ„ØªØ±Ø© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ).
+          description: نوع الحساب للفلترة (اختياري).
         date_from:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©.
+          description: تاريخ البداية.
         date_to:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ù†Ù‡Ø§ÙŠØ©.
+          description: تاريخ النهاية.
         privacy_level:
           type: string
           enum: [masked, unmasked]
           default: masked
-          description: Ù…Ø³ØªÙˆÙ‰ Ø§Ù„Ø®ØµÙˆØµÙŠØ©.
+          description: مستوى الخصوصية.
     ExportResponse:
       type: object
       additionalProperties: false
@@ -3244,16 +2775,16 @@ components:
       properties:
         export_id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„ØªØµØ¯ÙŠØ±.
+          description: معرّف التصدير.
         status:
           type: string
           enum: [pending, processing, completed, failed]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„ØªØµØ¯ÙŠØ±.
+          description: حالة التصدير.
         download_url:
           type: string
           format: uri
           nullable: true
-          description: Ø±Ø§Ø¨Ø· Ø§Ù„ØªØ­Ù…ÙŠÙ„ (signed URL).
+          description: رابط التحميل (signed URL).
     PartnerFinanceOverview:
       type: object
       additionalProperties: false
@@ -3297,7 +2828,7 @@ components:
           type: string
           format: date-time
           nullable: true
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„ØªØ³ÙˆÙŠØ© Ø§Ù„Ù‚Ø§Ø¯Ù…Ø©.
+          description: تاريخ التسوية القادمة.
     Amount:
       type: object
       additionalProperties: false
@@ -3307,12 +2838,12 @@ components:
       properties:
         amount:
           type: string
-          description: Ø§Ù„Ù…Ø¨Ù„Øº ÙƒÙ†Øµ.
+          description: المبلغ كنص.
         currency:
           type: string
           minLength: 3
           maxLength: 3
-          description: Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©.
+          description: رمز العملة.
     PartnerLedgerResponse:
       type: object
       additionalProperties: false
@@ -3342,35 +2873,35 @@ components:
       properties:
         id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ù‚ÙŠØ¯.
+          description: معرّف القيد.
         date:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ù‚ÙŠØ¯.
+          description: تاريخ القيد.
         reference:
           type: string
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ù‚ÙŠØ¯.
+          description: مرجع القيد.
         description:
           type: string
-          description: ÙˆØµÙ Ø§Ù„Ù‚ÙŠØ¯.
+          description: وصف القيد.
         amount:
           type: string
-          description: Ø§Ù„Ù…Ø¨Ù„Øº (Ù…ÙˆØ¬Ø¨ Ù„Ù„Ø¯Ø§Ø¦Ù†ØŒ Ø³Ø§Ù„Ø¨ Ù„Ù„Ù…Ø¯ÙŠÙ†).
+          description: المبلغ (موجب للدائن، سالب للمدين).
         type:
           type: string
-          description: Ù†ÙˆØ¹ Ø§Ù„Ù‚ÙŠØ¯.
+          description: نوع القيد.
         service:
           type: string
           nullable: true
-          description: Ø§Ù„Ø®Ø¯Ù…Ø© (DSH/ARB).
+          description: الخدمة (DSH/ARB).
         coa_code:
           type: string
           nullable: true
-          description: Ø±Ù…Ø² Chart of Accounts.
+          description: رمز Chart of Accounts.
         settlement_status:
           type: string
           nullable: true
-          description: Ø­Ø§Ù„Ø© Ø§Ù„ØªØ³ÙˆÙŠØ©.
+          description: حالة التسوية.
     PartnerSettlementsResponse:
       type: object
       additionalProperties: false
@@ -3394,15 +2925,15 @@ components:
       properties:
         id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„ØªØ³ÙˆÙŠØ©.
+          description: معرّف التسوية.
         period_start:
           type: string
           format: date
-          description: ØªØ§Ø±ÙŠØ® Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ بداية الفترة.
         period_end:
           type: string
           format: date
-          description: ØªØ§Ø±ÙŠØ® Ù†Ù‡Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ نهاية الفترة.
         total_sales:
           $ref: '#/components/schemas/Amount'
         total_commissions:
@@ -3412,15 +2943,15 @@ components:
         status:
           type: string
           enum: [draft, pending_approval, approved, exported, reconciled]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„ØªØ³ÙˆÙŠØ©.
+          description: حالة التسوية.
         bank_reference:
           type: string
           nullable: true
-          description: Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¨Ù†Ùƒ (masked).
+          description: مرجع البنك (masked).
         created_at:
           type: string
           format: date-time
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¥Ù†Ø´Ø§Ø¡.
+          description: تاريخ الإنشاء.
     PartnerSettlementDetails:
       allOf:
         - $ref: '#/components/schemas/PartnerSettlement'
@@ -3441,24 +2972,24 @@ components:
         period_start:
           type: string
           format: date
-          description: ØªØ§Ø±ÙŠØ® Ø¨Ø¯Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ بداية الفترة.
         period_end:
           type: string
           format: date
-          description: ØªØ§Ø±ÙŠØ® Ù†Ù‡Ø§ÙŠØ© Ø§Ù„ÙØªØ±Ø©.
+          description: تاريخ نهاية الفترة.
         detail_level:
           type: string
           enum: [summary, detailed]
           default: summary
-          description: Ù…Ø³ØªÙˆÙ‰ Ø§Ù„ØªÙØ§ØµÙŠÙ„.
+          description: مستوى التفاصيل.
         include_coa:
           type: boolean
           default: false
-          description: ØªØ¶Ù…ÙŠÙ† Chart of Accounts.
+          description: تضمين Chart of Accounts.
         format:
           type: string
           enum: [csv, pdf, excel]
-          description: ØµÙŠØºØ© Ø§Ù„Ù…Ù„Ù.
+          description: صيغة الملف.
     SubscriptionStatus:
       type: object
       additionalProperties: false
@@ -3470,27 +3001,27 @@ components:
       properties:
         plan_code:
           type: string
-          description: Ø±Ù…Ø² Ø§Ù„Ø®Ø·Ø©.
+          description: رمز الخطة.
         plan_name:
           type: string
-          description: Ø§Ø³Ù… Ø§Ù„Ø®Ø·Ø©.
+          description: اسم الخطة.
         status:
           type: string
           enum: [active, expired, canceled]
-          description: Ø­Ø§Ù„Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ.
+          description: حالة الاشتراك.
         start_date:
           type: string
           format: date
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø¡.
+          description: تاريخ البدء.
         end_date:
           type: string
           format: date
           nullable: true
-          description: ØªØ§Ø±ÙŠØ® Ø§Ù„Ø§Ù†ØªÙ‡Ø§Ø¡.
+          description: تاريخ الانتهاء.
         commission_effect:
           type: string
           nullable: true
-          description: ØªØ£Ø«ÙŠØ± Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø¹Ù„Ù‰ Ø§Ù„Ø¹Ù…ÙˆÙ„Ø§Øª.
+          description: تأثير الاشتراك على العمولات.
     SubscriptionPlansResponse:
       type: object
       additionalProperties: false
@@ -3512,54 +3043,54 @@ components:
       properties:
         code:
           type: string
-          description: Ø±Ù…Ø² Ø§Ù„Ø®Ø·Ø©.
+          description: رمز الخطة.
         name:
           type: string
-          description: Ø§Ø³Ù… Ø§Ù„Ø®Ø·Ø©.
+          description: اسم الخطة.
         name_ar:
           type: string
-          description: Ø§Ø³Ù… Ø§Ù„Ø®Ø·Ø© Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©.
+          description: اسم الخطة بالعربية.
         price:
           type: integer
           minimum: 0
-          description: Ø§Ù„Ø³Ø¹Ø± Ø¨ÙˆØ­Ø¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø© Ø§Ù„Ø£ØµØºØ±.
+          description: السعر بوحدة العملة الأصغر.
         billing_cycle:
           type: string
           enum: [monthly, quarterly, yearly]
-          description: Ø¯ÙˆØ±Ø© Ø§Ù„ÙÙˆØªØ±Ø©.
+          description: دورة الفوترة.
         benefits:
           type: array
           items:
             type: string
-          description: Ø§Ù„Ù…Ø²Ø§ÙŠØ§.
+          description: المزايا.
         commission_discount_pct:
           type: number
           minimum: 0
           maximum: 100
-          description: Ù†Ø³Ø¨Ø© Ø®ØµÙ… Ø§Ù„Ø¹Ù…ÙˆÙ„Ø©.
+          description: نسبة خصم العمولة.
         base_commission_pct:
           type: number
           minimum: 0
           maximum: 100
-          description: Ù†Ø³Ø¨Ø© Ø§Ù„Ø¹Ù…ÙˆÙ„Ø© Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ©.
+          description: نسبة العمولة الأساسية.
         default_commission_pct_without_plan:
           type: number
           minimum: 0
           maximum: 100
-          description: Ù†Ø³Ø¨Ø© Ø§Ù„Ø¹Ù…ÙˆÙ„Ø© Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ© Ø¨Ø¯ÙˆÙ† Ø®Ø·Ø©.
+          description: نسبة العمولة الافتراضية بدون خطة.
         listing_rank_boost:
           type: integer
           minimum: 0
-          description: Ø²ÙŠØ§Ø¯Ø© ØªØ±ØªÙŠØ¨ Ø§Ù„Ù‚Ø§Ø¦Ù…Ø©.
+          description: زيادة ترتيب القائمة.
         featured_badge:
           type: boolean
-          description: Ø´Ø§Ø±Ø© Ù…Ù…ÙŠØ².
+          description: شارة مميز.
         access_to_shared_coupons:
           type: boolean
-          description: Ø§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„ÙƒÙˆØ¨ÙˆÙ†Ø§Øª Ø§Ù„Ù…Ø´ØªØ±ÙƒØ©.
+          description: الوصول إلى الكوبونات المشتركة.
         access_to_marketing_tools:
           type: boolean
-          description: Ø§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø£Ø¯ÙˆØ§Øª Ø§Ù„ØªØ³ÙˆÙŠÙ‚.
+          description: الوصول إلى أدوات التسويق.
     SubscriptionCheckoutRequest:
       type: object
       additionalProperties: false
@@ -3569,16 +3100,16 @@ components:
       properties:
         plan_code:
           type: string
-          description: Ø±Ù…Ø² Ø§Ù„Ø®Ø·Ø©.
+          description: رمز الخطة.
         billing_cycle:
           type: string
           enum: [monthly, quarterly, yearly]
-          description: Ø¯ÙˆØ±Ø© Ø§Ù„ÙÙˆØªØ±Ø©.
+          description: دورة الفوترة.
         payment_method:
           type: string
           enum: [settlement_deduction, wallet_balance]
           default: settlement_deduction
-          description: Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹.
+          description: طريقة الدفع.
     CodLimitsResponse:
       type: object
       additionalProperties: false
@@ -3591,24 +3122,24 @@ components:
       properties:
         captain_id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„ÙƒØ§Ø¨ØªÙ†.
+          description: معرّف الكابتن.
         cod_cap:
           type: integer
           minimum: 0
-          description: Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ù‚ØµÙ‰ Ù„Ù€ COD.
+          description: الحد الأقصى لـ COD.
         current_exposure:
           type: integer
           minimum: 0
-          description: Ø§Ù„ØªØ¹Ø±Ø¶ Ø§Ù„Ø­Ø§Ù„ÙŠ.
+          description: التعرض الحالي.
         float_minimum:
           type: integer
           minimum: 0
-          description: Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ø¯Ù†Ù‰ Ù„Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨.
+          description: الحد الأدنى للرصيد المطلوب.
         coverage_ratio:
           type: number
           minimum: 0
           maximum: 1
-          description: Ù†Ø³Ø¨Ø© Ø§Ù„ØªØºØ·ÙŠØ©.
+          description: نسبة التغطية.
     RuntimeConfig:
       type: object
       additionalProperties: false
@@ -3620,22 +3151,22 @@ components:
       properties:
         key:
           type: string
-          description: Ù…ÙØªØ§Ø­ Ø§Ù„Ù…ØªØºÙŠØ±.
+          description: مفتاح المتغير.
         value:
           type: string
-          description: Ù‚ÙŠÙ…Ø© Ø§Ù„Ù…ØªØºÙŠØ±.
+          description: قيمة المتغير.
         scope:
           type: string
           enum: [global, region, city, service]
-          description: Ø§Ù„Ù†Ø·Ø§Ù‚.
+          description: النطاق.
         scope_value:
           type: string
           nullable: true
-          description: Ù‚ÙŠÙ…Ø© Ø§Ù„Ù†Ø·Ø§Ù‚.
+          description: قيمة النطاق.
         status:
           type: string
           enum: [draft, published, rolled_back]
-          description: Ø§Ù„Ø­Ø§Ù„Ø©.
+          description: الحالة.
     UpdateConfigRequest:
       type: object
       additionalProperties: false
@@ -3646,21 +3177,21 @@ components:
       properties:
         key:
           type: string
-          description: Ù…ÙØªØ§Ø­ Ø§Ù„Ù…ØªØºÙŠØ±.
+          description: مفتاح المتغير.
         scope:
           type: string
           enum: [global, region, city, service]
-          description: Ø§Ù„Ù†Ø·Ø§Ù‚.
+          description: النطاق.
         scope_value:
           type: string
-          description: Ù‚ÙŠÙ…Ø© Ø§Ù„Ù†Ø·Ø§Ù‚ (Ø¥Ø°Ø§ ÙƒØ§Ù† scope Ù„ÙŠØ³ global).
+          description: قيمة النطاق (إذا كان scope ليس global).
         value:
           type: string
-          description: Ø§Ù„Ù‚ÙŠÙ…Ø© Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©.
+          description: القيمة الجديدة.
         preview:
           type: boolean
           default: false
-          description: Ù…Ø¹Ø§ÙŠÙ†Ø© ÙÙ‚Ø· (Ù„Ø§ Ù†Ø´Ø±).
+          description: معاينة فقط (لا نشر).
     PublishConfigRequest:
       type: object
       additionalProperties: false
@@ -3669,7 +3200,7 @@ components:
       properties:
         key:
           type: string
-          description: Ù…ÙØªØ§Ø­ Ø§Ù„Ù…ØªØºÙŠØ± Ù„Ù„Ù†Ø´Ø±.
+          description: مفتاح المتغير للنشر.
     RollbackConfigRequest:
       type: object
       additionalProperties: false
@@ -3678,7 +3209,7 @@ components:
       properties:
         key:
           type: string
-          description: Ù…ÙØªØ§Ø­ Ø§Ù„Ù…ØªØºÙŠØ± Ù„Ù„ØªØ±Ø§Ø¬Ø¹.
+          description: مفتاح المتغير للتراجع.
     AccountSnapshot:
       type: object
       additionalProperties: false
@@ -3688,12 +3219,10 @@ components:
       properties:
         account_id:
           type: string
-          description: Ù…Ø¹Ø±Ù‘Ù Ø§Ù„Ø­Ø³Ø§Ø¨ (masked).
+          description: معرّف الحساب (masked).
         balance:
           $ref: '#/components/schemas/BalanceResponse'
         recent_transactions:
           type: array
           items:
             $ref: '#/components/schemas/Transaction'
-
-

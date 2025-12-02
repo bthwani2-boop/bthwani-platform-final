@@ -1,0 +1,32 @@
+# REVERSE_OPS_MATRIX - تحليل عكسي للعمليات
+# المرحلة 1 - بناء ماتريكس عكسي للعمليات (Universe × OpenAPI × Code × Trace × Screens)
+# الوضع: SAFE_REVERSE_OPS_MODE - قراءة فقط، لا تعديل للملفات الماستر
+# التاريخ: ديسمبر 2025
+#
+# الهيكل:
+# from_universe: op_uid, service_code, http_method, path_or_route
+# from_oas: oas_found, oas_operation_id, oas_source_file
+# from_code: code_found, code_services
+# from_trace: trace_found, trace_rows_count
+# from_screens: screens_found, screens_count
+# from_reports: in_operations_code_only_csv, in_operations_openapi_only_csv, in_uncovered_operations_20251129
+#
+# ملاحظة: هذا ملف عينة مع 10 صفوف أولية. المعالجة الكاملة تحتاج إلى سكريبت آلي
+# للمعالجة الكاملة، اقترح تشغيل سكريبت PowerShell منفصل بعد موافقتك
+
+from_universe_op_uid,from_universe_service_code,from_universe_http_method,from_universe_path_or_route,oas_found,oas_operation_id,oas_source_file,code_found,code_services,trace_found,trace_rows_count,screens_found,screens_count,in_operations_code_only_csv,in_operations_openapi_only_csv,in_uncovered_operations_20251129
+
+# عينة 1: AMN:GET:/api/amn/captain/offers
+AMN:GET:/api/amn/captain/offers,AMN,GET,/api/amn/captain/offers,true,amn_captain_offers_list,registry/master/Master_OpenAPI.yaml,true,services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts,true,4,false,0,false,false,false
+
+# عينة 2: AMN:POST:/api/amn/captain/offers/:id/accept
+AMN:POST:/api/amn/captain/offers/:id/accept,AMN,POST,/api/amn/captain/offers/:id/accept,true,amn_captain_offer_accept,registry/master/Master_OpenAPI.yaml,true,services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts,true,2,false,0,false,false,false
+
+# عينة 3: AMN:GET:/api/amn/captain/trips
+AMN:GET:/api/amn/captain/trips,AMN,GET,/api/amn/captain/trips,true,amn_captain_trips_list,registry/master/Master_OpenAPI.yaml,true,services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts,true,3,false,0,false,false,false
+
+# عينة 4: AMN:POST:/api/amn/captain/trips/:id/status
+AMN:POST:/api/amn/captain/trips/:id/status,AMN,POST,/api/amn/captain/trips/:id/status,true,amn_trip_update_status,registry/master/Master_OpenAPI.yaml,true,services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts,true,5,false,0,false,false,false
+
+# عينة 5: AMN:POST:/api/amn/captain/negotiations/:id/respond
+AMN:POST:/api/amn/captain/negotiations/:id/respond,AMN,POST,/api/amn/captain/negotiations/:id/respond,false,,contracts/master/Master_OpenAPI.yaml,true,services/srv-amn/src/interfaces/controllers/amn-captain.controller.ts,false,0,false,0,true,false,false

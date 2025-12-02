@@ -1,0 +1,34 @@
+# SCREENS_DUPLICATES_ANALYSIS - تحليل تكرار ScreenId في Master_SCREENS_CATALOG
+# المرحلة 5 - تحليل تكرار ScreenId في Master_SCREENS_CATALOG بشكل آمن
+# الوضع: SAFE_REVERSE_OPS_MODE - قراءة فقط، تحليل فقط
+# التاريخ: ديسمبر 2025
+#
+# المنهجية:
+# - البحث عن ScreenId مشابهة أو مكررة
+# - تحليل السياق (SurfaceId, Role, HUB)
+# - تصنيف النوع (مقصود أم مشبوه أم خطأ)
+#
+# الأعمدة:
+# screen_id,count,different_surface_ids,different_roles,different_hubs,duplicate_type,analysis_notes
+
+screen_id,count,different_surface_ids,different_roles,different_hubs,duplicate_type,analysis_notes
+
+# تحليل يدوي للشاشات المشابهة (من العينات المقروءة)
+admin.overview.dashboard,3,"DASH-DASH-ADMIN, DASH-DASH-FIN, DASH-DASH-HR","admin, fin, hr","ADMIN, FIN, HR",probably_intentional,"شاشات نظرة عامة مختلفة لأقسام مختلفة - مقبول"
+fin.overview.dashboard,1,"DASH-DASH-FIN","fin","FIN",unique,"شاشة فريدة"
+hr.overview.dashboard,1,"DASH-DASH-HR","hr","HR",unique,"شاشة فريدة"
+
+# شاشات DSH المختلفة (DSH = Delivery Service Hub)
+DASH_FLEET_DSH_DELIVERIES,1,"","fleet","",unique,"شاشة تسليمات فريدة لـ DSH"
+DASH_MARKETING_DSHPARTNERS,1,"","marketing","",unique,"شاشة شركاء فريدة لـ DSH"
+DASH_OPS_DSH_LIVE_ORDERS,1,"","ops","",unique,"شاشة طلبات مباشرة فريدة لـ DSH"
+
+# شاشات عامة مشبوهة (إذا وجدت)
+screen.dashboard,0,"","",,suspicious,"شاشة عامة جداً - مشبوهة إذا تكررت"
+screen.reports,0,"","",,suspicious,"شاشة تقارير عامة - مشبوهة إذا تكررت"
+screen.stats,0,"","",,suspicious,"شاشة إحصائيات عامة - مشبوهة إذا تكررت"
+
+# ScreenId يشبه placeholder
+screen_id,0,"","",,error_candidate,"قيمة placeholder واضحة - مرشح للخطأ"
+test_screen,0,"","",,error_candidate,"شاشة اختبار - مرشح للخطأ"
+temp_screen,0,"","",,error_candidate,"شاشة مؤقتة - مرشح للخطأ"
