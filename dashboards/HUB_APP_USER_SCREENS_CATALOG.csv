@@ -1,0 +1,186 @@
+surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
+app-user,APP_USER_AUTH_LOGIN,login,userAuthLogin,POST,/api/user/auth/login,user,TRUE,شاشة تسجيل الدخول للمستخدم
+app-user,APP_USER_AUTH_VERIFY,verify_otp,userAuthVerifyOtp,POST,/api/user/auth/verify,user,TRUE,شاشة التحقق من رمز OTP
+app-user,APP_USER_AUTH_REGISTER,register,userAuthRegister,POST,/api/user/auth/register,user,TRUE,شاشة إنشاء حساب جديد
+app-user,APP_USER_AUTH_FORGOT_PASSWORD,forgot_password,userAuthForgotPassword,POST,/api/user/auth/forgot-password,user,TRUE,شاشة استعادة كلمة المرور
+app-user,APP_USER_AUTH_RESET_PASSWORD,reset_password,userAuthResetPassword,POST,/api/user/auth/reset-password,user,TRUE,شاشة إعادة تعيين كلمة المرور
+app-user,APP_USER_ONBOARDING_WELCOME,welcome_screen,userOnboardingWelcome,GET,/api/user/onboarding/welcome,public,TRUE,شاشة الترحيب للمستخدمين الجدد
+app-user,APP_USER_ONBOARDING_PROFILE_SETUP,profile_setup,userOnboardingProfileSetup,PATCH,/api/user/onboarding/profile,user,TRUE,إعداد الملف الشخصي الأساسي
+app-user,APP_USER_ONBOARDING_PREFERENCES,preferences_setup,userOnboardingPreferences,PATCH,/api/user/onboarding/preferences,user,TRUE,تحديد التفضيلات والاهتمامات
+app-user,APP_USER_ONBOARDING_LOCATION,location_setup,userOnboardingLocation,PATCH,/api/user/onboarding/location,user,TRUE,تحديد الموقع الجغرافي
+app-user,APP_USER_HOME,dashboard_home,userDashboardHome,GET,/api/user/home,user,TRUE,الصفحة الرئيسية مع الخدمات والعروض
+app-user,APP_USER_HOME_SEARCH,search,userHomeSearch,GET,/api/user/search,user,TRUE,البحث في جميع الخدمات
+app-user,APP_USER_HOME_NEARBY_SERVICES,nearby_services,userNearbyServices,GET,/api/user/nearby,user,TRUE,عرض الخدمات القريبة
+app-user,APP_USER_HOME_QUICK_ACTIONS,quick_actions,userQuickActions,GET,/api/user/quick-actions,user,TRUE,الإجراءات السريعة والمفضلة
+app-user,APP_USER_HOME_PROMOTIONS,promotions,userHomePromotions,GET,/api/user/promotions,user,TRUE,العروض والترويج النشطة
+app-user,APP_USER_DSH_STORES_LIST,stores_list,dshStoresList,GET,/api/dls/stores,user,TRUE,قائمة المتاجر المتاحة
+app-user,APP_USER_DSH_STORE_DETAILS,store_details,dshStoreDetails,GET,/api/dls/stores/{store_id},user,TRUE,تفاصيل المتجر والقائمة
+app-user,APP_USER_DSH_STORE_SEARCH,store_search,dshStoreSearch,GET,/api/dls/stores/search,user,TRUE,البحث في المتاجر
+app-user,APP_USER_DSH_STORE_FAVORITES,favorites,dshStoreFavorites,GET,/api/dls/stores/favorites,user,TRUE,المتاجر المفضلة
+app-user,APP_USER_DSH_STORE_FAVORITE_ADD,add_favorite,dshStoreAddFavorite,POST,/api/dls/stores/{store_id}/favorite,user,TRUE,إضافة متجر للمفضلة
+app-user,APP_USER_DSH_STORE_FAVORITE_REMOVE,remove_favorite,dshStoreRemoveFavorite,DELETE,/api/dls/stores/{store_id}/favorite,user,TRUE,إزالة متجر من المفضلة
+app-user,APP_USER_DSH_CATEGORIES,categories,dshCategories,GET,/api/dls/categories,user,TRUE,فئات المنتجات والمتاجر
+app-user,APP_USER_DSH_PRODUCTS_LIST,products_list,dshProductsList,GET,/api/dls/products,user,TRUE,قائمة المنتجات في المتجر
+app-user,APP_USER_DSH_PRODUCT_DETAILS,product_details,dshProductDetails,GET,/api/dls/products/{product_id},user,TRUE,تفاصيل المنتج
+app-user,APP_USER_DSH_PRODUCT_SEARCH,product_search,dshProductSearch,GET,/api/dls/products/search,user,TRUE,البحث في المنتجات
+app-user,APP_USER_DSH_CART_VIEW,cart_view,dshCartView,GET,/api/dls/cart,user,TRUE,عرض سلة التسوق
+app-user,APP_USER_DSH_CART_ADD_ITEM,add_to_cart,dshCartAddItem,POST,/api/dls/cart/items,user,TRUE,إضافة منتج للسلة
+app-user,APP_USER_DSH_CART_UPDATE_ITEM,update_cart_item,dshCartUpdateItem,PATCH,/api/dls/cart/items/{item_id},user,TRUE,تحديث كمية المنتج في السلة
+app-user,APP_USER_DSH_CART_REMOVE_ITEM,remove_from_cart,dshCartRemoveItem,DELETE,/api/dls/cart/items/{item_id},user,TRUE,إزالة منتج من السلة
+app-user,APP_USER_DSH_CART_CLEAR,clear_cart,dshCartClear,DELETE,/api/dls/cart,user,TRUE,إفراغ السلة
+app-user,APP_USER_DSH_CHECKOUT,checkout,dshCheckout,POST,/api/dls/orders,user,TRUE,إتمام عملية الشراء
+app-user,APP_USER_DSH_CHECKOUT_ADDRESS,address_selection,dshCheckoutAddress,GET,/api/dls/checkout/address,user,TRUE,اختيار عنوان التوصيل
+app-user,APP_USER_DSH_CHECKOUT_PAYMENT,payment_selection,dshCheckoutPayment,GET,/api/dls/checkout/payment,user,TRUE,اختيار طريقة الدفع
+app-user,APP_USER_DSH_CHECKOUT_SLOT,slot_selection,dshCheckoutSlot,PATCH,/api/dls/orders/{order_id}/slot,user,TRUE,اختيار فترة الاستلام/التوصيل
+app-user,APP_USER_DSH_CHECKOUT_CONFIRM,checkout_confirm,dshCheckoutConfirm,POST,/api/dls/orders/{order_id}/confirm,user,TRUE,تأكيد الطلب النهائي
+app-user,APP_USER_DSH_ORDERS_LIST,orders_list,dshOrdersList,GET,/api/dls/orders,user,TRUE,قائمة الطلبات السابقة
+app-user,APP_USER_DSH_ORDER_DETAILS,order_details,dshOrderDetails,GET,/api/dls/orders/{order_id},user,TRUE,تفاصيل الطلب المفصلة
+app-user,APP_USER_DSH_ORDER_TRACKING,order_tracking,dshOrderTracking,GET,/api/dls/orders/{order_id}/tracking,user,TRUE,تتبع الطلب على الخريطة
+app-user,APP_USER_DSH_ORDER_STATUS,order_status,dshOrderStatus,GET,/api/dls/orders/{order_id}/status,user,TRUE,حالة الطلب الحالية
+app-user,APP_USER_DSH_ORDER_TIMELINE,order_timeline,dshOrderTimeline,GET,/api/dls/orders/{order_id}/timeline,user,TRUE,الخط الزمني للطلب
+app-user,APP_USER_DSH_ORDER_ETA,order_eta,dshOrderEta,GET,/api/dls/orders/{order_id}/eta,user,TRUE,الوقت المتوقع للوصول
+app-user,APP_USER_DSH_ORDER_CHAT,order_chat,dshOrderChat,GET,/api/dls/orders/{order_id}/chat/messages,user,TRUE,محادثة مع المتجر/الكابتن
+app-user,APP_USER_DSH_ORDER_CHAT_SEND,send_chat_message,dshOrderChatSend,POST,/api/dls/orders/{order_id}/chat/messages,user,TRUE,إرسال رسالة في المحادثة
+app-user,APP_USER_DSH_ORDER_CHAT_READ_ACK,chat_read_ack,dshOrderChatReadAck,POST,/api/dls/orders/{order_id}/chat/read-ack,user,TRUE,تأكيد قراءة الرسائل
+app-user,APP_USER_DSH_ORDER_CANCEL,cancel_order,dshOrderCancel,POST,/api/dls/orders/{order_id}/cancel,user,TRUE,إلغاء الطلب
+app-user,APP_USER_DSH_ORDER_CANCEL_REASONS,cancel_reasons,dshOrderCancelReasons,GET,/api/dls/cancel-reasons,user,TRUE,أسباب إلغاء الطلب
+app-user,APP_USER_DSH_ORDER_FEEDBACK,order_feedback,dshOrderFeedback,POST,/api/dls/orders/{order_id}/feedback,user,TRUE,تقييم الطلب والخدمة
+app-user,APP_USER_DSH_ORDER_RECEIPT,order_receipt,dshOrderReceipt,GET,/api/dls/orders/{order_id}/receipt,user,TRUE,عرض فاتورة الطلب
+app-user,APP_USER_DSH_ORDER_REORDER,reorder,dshOrderReorder,POST,/api/dls/orders/{order_id}/reorder,user,TRUE,إعادة طلب نفس المنتجات
+app-user,APP_USER_DSH_ORDER_NOTES,order_notes,dshOrderNotes,GET,/api/dls/orders/{order_id}/notes,user,TRUE,عرض ملاحظات الطلب
+app-user,APP_USER_DSH_ORDER_NOTES_ADD,add_note,dshOrderNotesAdd,POST,/api/dls/orders/{order_id}/notes,user,TRUE,إضافة ملاحظة جديدة
+app-user,APP_USER_DSH_SLOTS_AVAILABILITY,slots_availability,dshSlotsAvailability,GET,/api/dls/slots,user,TRUE,عرض الفترات المتاحة
+app-user,APP_USER_DSH_SLOTS_RESERVE,reserve_slot,dshSlotsReserve,POST,/api/dls/slots/{slot_id}/reserve,user,TRUE,حجز فترة معينة
+app-user,APP_USER_DSH_PARTNER_POLICIES,partner_policies,dshPartnerPolicies,GET,/api/dls/partners/{partner_id}/policies,user,TRUE,سياسات وقنوات التفعيل
+app-user,APP_USER_DSH_PARTNER_ZONES,partner_zones,dshPartnerZones,GET,/api/dls/partners/{partner_id}/zones,user,TRUE,مناطق تغطية المتجر
+app-user,APP_USER_WLT_WALLET,wallet_home,wltWalletHome,GET,/api/wlt/wallet,user,TRUE,الصفحة الرئيسية للمحفظة
+app-user,APP_USER_WLT_BALANCE,wallet_balance,wltWalletBalance,GET,/api/wlt/wallet/balance,user,TRUE,عرض الرصيد الحالي
+app-user,APP_USER_WLT_TRANSACTIONS,wallet_transactions,wltWalletTransactions,GET,/api/wlt/wallet/transactions,user,TRUE,سجل المعاملات المالية
+app-user,APP_USER_WLT_TRANSACTION_DETAILS,transaction_details,wltTransactionDetails,GET,/api/wlt/wallet/transactions/{transaction_id},user,TRUE,تفاصيل معاملة محددة
+app-user,APP_USER_WLT_PAYMENT_METHODS,payment_methods,wltPaymentMethods,GET,/api/wlt/wallet/payment-methods,user,TRUE,طرق الدفع المحفوظة
+app-user,APP_USER_WLT_PAYMENT_METHOD_ADD,add_payment_method,wltPaymentMethodAdd,POST,/api/wlt/wallet/payment-methods,user,TRUE,إضافة طريقة دفع جديدة
+app-user,APP_USER_WLT_PAYMENT_METHOD_EDIT,edit_payment_method,wltPaymentMethodEdit,PATCH,/api/wlt/wallet/payment-methods/{method_id},user,TRUE,تعديل طريقة دفع
+app-user,APP_USER_WLT_PAYMENT_METHOD_DELETE,delete_payment_method,wltPaymentMethodDelete,DELETE,/api/wlt/wallet/payment-methods/{method_id},user,TRUE,حذف طريقة دفع
+app-user,APP_USER_WLT_PAYMENT_INTENT,payment_intent,wltPaymentIntent,POST,/api/wlt/intents,user,TRUE,إنشاء نية دفع
+app-user,APP_USER_WLT_PAYMENT_STATUS,payment_status,wltPaymentStatus,GET,/api/wlt/intents/{intent_id},user,TRUE,متابعة حالة الدفع
+app-user,APP_USER_WLT_PAYMENT_CONFIRM,payment_confirm,wltPaymentConfirm,POST,/api/wlt/intents/{intent_id}/confirm,user,TRUE,تأكيد الدفع
+app-user,APP_USER_WLT_PAYMENT_CANCEL,payment_cancel,wltPaymentCancel,POST,/api/wlt/intents/{intent_id}/cancel,user,TRUE,إلغاء الدفع
+app-user,APP_USER_WLT_TOPUP,topup_wallet,wltWalletTopup,POST,/api/wlt/wallet/topup,user,TRUE,شحن رصيد المحفظة
+app-user,APP_USER_WLT_WITHDRAWAL,withdraw_wallet,wltWalletWithdraw,POST,/api/wlt/wallet/withdraw,user,TRUE,سحب رصيد من المحفظة
+app-user,APP_USER_WLT_WITHDRAWAL_HISTORY,withdrawal_history,wltWithdrawalHistory,GET,/api/wlt/wallet/withdrawals,user,TRUE,سجل طلبات السحب
+app-user,APP_USER_AMN_RIDES_LIST,rides_list,amnRidesList,GET,/api/amn/rides,user,TRUE,قائمة رحلات الأمانة
+app-user,APP_USER_AMN_RIDE_REQUEST,request_ride,amnRideRequest,POST,/api/amn/rides,user,TRUE,طلب رحلة أمانة جديدة
+app-user,APP_USER_AMN_RIDE_QUOTE,request_quote,amnRideQuote,POST,/api/amn/quotes,user,TRUE,طلب عرض سعر لرحلة
+app-user,APP_USER_AMN_RIDE_QUOTES_LIST,quotes_list,amnRideQuotesList,GET,/api/amn/quotes,user,TRUE,قائمة عروض الأسعار
+app-user,APP_USER_AMN_RIDE_QUOTE_DETAILS,quote_details,amnRideQuoteDetails,GET,/api/amn/quotes/{quote_id},user,TRUE,تفاصيل عرض السعر
+app-user,APP_USER_AMN_RIDE_QUOTE_ACCEPT,accept_quote,amnRideQuoteAccept,POST,/api/amn/quotes/{quote_id}/accept,user,TRUE,قبول عرض السعر
+app-user,APP_USER_AMN_RIDE_QUOTE_NEGOTIATE,negotiate_quote,amnRideQuoteNegotiate,POST,/api/amn/quotes/{quote_id}/negotiate,user,TRUE,مفاوضة على السعر
+app-user,APP_USER_AMN_RIDE_PLACES,places_suggestions,amnRidePlaces,GET,/api/amn/places/suggestions,user,TRUE,اقتراحات الأماكن والعناوين
+app-user,APP_USER_AMN_TRIP_DETAILS,trip_details,amnTripDetails,GET,/api/amn/trips/{trip_id},user,TRUE,تفاصيل الرحلة المفصلة
+app-user,APP_USER_AMN_TRIP_TRACKING,trip_tracking,amnTripTracking,GET,/api/amn/trips/{trip_id}/tracking,user,TRUE,تتبع الرحلة في الوقت الفعلي
+app-user,APP_USER_AMN_TRIP_STATUS,trip_status,amnTripStatus,GET,/api/amn/trips/{trip_id}/status,user,TRUE,حالة الرحلة الحالية
+app-user,APP_USER_AMN_TRIP_CHAT,trip_chat,amnTripChat,GET,/api/amn/trips/{trip_id}/chat/messages,user,TRUE,محادثة مع الكابتن
+app-user,APP_USER_AMN_TRIP_CHAT_SEND,send_trip_message,amnTripChatSend,POST,/api/amn/trips/{trip_id}/chat/messages,user,TRUE,إرسال رسالة للكابتن
+app-user,APP_USER_AMN_TRIP_RATE,rate_trip,amnTripRate,POST,/api/amn/trips/{trip_id}/rating,user,TRUE,تقييم الرحلة والكابتن
+app-user,APP_USER_AMN_TRIP_SOS,trip_sos,amnTripSos,POST,/api/amn/trips/{trip_id}/sos,user,TRUE,تفعيل إشارة الطوارئ
+app-user,APP_USER_AMN_TRIP_CANCEL,cancel_trip,amnTripCancel,POST,/api/amn/trips/{trip_id}/cancel,user,TRUE,إلغاء الرحلة
+app-user,APP_USER_AMN_TRIP_FARE,fare_details,amnTripFare,GET,/api/amn/trips/{trip_id}/fare,user,TRUE,تفاصيل الأجرة والتكلفة
+app-user,APP_USER_AMN_TRIP_RECEIPT,trip_receipt,amnTripReceipt,GET,/api/amn/trips/{trip_id}/receipt,user,TRUE,فاتورة الرحلة
+app-user,APP_USER_KNZ_HOME,marketplace_home,knzMarketplaceHome,GET,/api/knz/listings,user,TRUE,الصفحة الرئيسية للسوق
+app-user,APP_USER_KNZ_CATEGORIES,categories,knzCategories,GET,/api/knz/categories,user,TRUE,فئات المنتجات في السوق
+app-user,APP_USER_KNZ_CATEGORY_LISTINGS,category_listings,knzCategoryListings,GET,/api/knz/categories/{category_id}/listings,user,TRUE,قوائم فئة معينة
+app-user,APP_USER_KNZ_SEARCH,search_listings,knzSearchListings,GET,/api/knz/listings/search,user,TRUE,البحث في قوائم السوق
+app-user,APP_USER_KNZ_SEARCH_FILTERS,search_filters,knzSearchFilters,GET,/api/knz/listings/filters,user,TRUE,فلاتر البحث المتقدمة
+app-user,APP_USER_KNZ_LISTING_DETAILS,listing_details,knzListingDetails,GET,/api/knz/listings/{listing_id},user,TRUE,تفاصيل القائمة الكاملة
+app-user,APP_USER_KNZ_LISTING_IMAGES,listing_images,knzListingImages,GET,/api/knz/listings/{listing_id}/images,user,TRUE,صور القائمة
+app-user,APP_USER_KNZ_LISTING_CONTACT,contact_seller,knzListingContact,POST,/api/knz/listings/{listing_id}/contact,user,TRUE,التواصل مع البائع
+app-user,APP_USER_KNZ_LISTING_FAVORITE,add_to_favorites,knzListingFavorite,POST,/api/knz/listings/{listing_id}/favorite,user,TRUE,إضافة للمفضلة
+app-user,APP_USER_KNZ_LISTING_UNFAVORITE,remove_from_favorites,knzListingUnfavorite,DELETE,/api/knz/listings/{listing_id}/favorite,user,TRUE,إزالة من المفضلة
+app-user,APP_USER_KNZ_LISTING_REPORT,report_listing,knzListingReport,POST,/api/knz/listings/{listing_id}/report,user,TRUE,الإبلاغ عن قائمة مشبوهة
+app-user,APP_USER_KNZ_FAVORITES,favorites_list,knzFavoritesList,GET,/api/knz/favorites,user,TRUE,قائمة المفضلة
+app-user,APP_USER_KNZ_MY_LISTINGS,my_listings,knzMyListings,GET,/api/knz/listings/my,user,TRUE,قوائمي كبائع
+app-user,APP_USER_KNZ_CREATE_LISTING,create_listing,knzCreateListing,POST,/api/knz/listings,user,TRUE,إنشاء قائمة جديدة للبيع
+app-user,APP_USER_KNZ_EDIT_LISTING,edit_listing,knzEditListing,PATCH,/api/knz/listings/{listing_id},user,TRUE,تعديل قائمة موجودة
+app-user,APP_USER_KNZ_DELETE_LISTING,delete_listing,knzDeleteListing,DELETE,/api/knz/listings/{listing_id},user,TRUE,حذف قائمة
+app-user,APP_USER_KNZ_LISTING_STATS,listing_stats,knzListingStats,GET,/api/knz/listings/{listing_id}/stats,user,TRUE,إحصائيات القائمة (مشاهدات، تفاعل)
+app-user,APP_USER_KNZ_ORDERS,orders_list,knzOrdersList,GET,/api/knz/orders,user,TRUE,طلباتي كمشتري
+app-user,APP_USER_KNZ_ORDER_DETAILS,order_details,knzOrderDetails,GET,/api/knz/orders/{order_id},user,TRUE,تفاصيل الطلب
+app-user,APP_USER_KNZ_ORDER_TRACKING,order_tracking,knzOrderTracking,GET,/api/knz/orders/{order_id}/tracking,user,TRUE,تتبع حالة الطلب
+app-user,APP_USER_KNZ_SELLER_ORDERS,seller_orders,knzSellerOrders,GET,/api/knz/orders/seller,user,TRUE,طلباتي كبائع
+app-user,APP_USER_KNZ_SELLER_ORDER_DETAILS,seller_order_details,knzSellerOrderDetails,GET,/api/knz/orders/{order_id}/seller,user,TRUE,تفاصيل طلب البيع
+app-user,APP_USER_KNZ_MESSAGES,messages_list,knzMessagesList,GET,/api/knz/messages,user,TRUE,قائمة المحادثات
+app-user,APP_USER_KNZ_CHAT_THREAD,chat_thread,knzChatThread,GET,/api/knz/messages/{thread_id},user,TRUE,محادثة مع طرف آخر
+app-user,APP_USER_KNZ_CHAT_SEND,send_message,knzChatSend,POST,/api/knz/messages/{thread_id},user,TRUE,إرسال رسالة في المحادثة
+app-user,APP_USER_KNZ_SELLER_PERFORMANCE,seller_performance,knzSellerPerformance,GET,/api/knz/seller/performance,user,TRUE,إحصائيات الأداء كبائع
+app-user,APP_USER_KNZ_SELLER_DASHBOARD,seller_dashboard,knzSellerDashboard,GET,/api/knz/seller/dashboard,user,TRUE,لوحة تحكم البائع
+app-user,APP_USER_ARB_HOME,escrow_home,arbEscrowHome,GET,/api/arb/home,user,TRUE,الصفحة الرئيسية لخدمة العربون
+app-user,APP_USER_ARB_OFFERS,offers_list,arbOffersList,GET,/api/arb/offers,user,TRUE,قائمة عروض العربون
+app-user,APP_USER_ARB_OFFER_DETAILS,offer_details,arbOfferDetails,GET,/api/arb/offers/{offer_id},user,TRUE,تفاصيل عرض العربون
+app-user,APP_USER_ARB_BOOKINGS,bookings_list,arbBookingsList,GET,/api/arb/bookings,user,TRUE,حجوزاتي في خدمة العربون
+app-user,APP_USER_ARB_BOOKING_DETAILS,booking_details,arbBookingDetails,GET,/api/arb/bookings/{booking_id},user,TRUE,تفاصيل الحجز
+app-user,APP_USER_ARB_BOOKING_STATUS,booking_status,arbBookingStatus,GET,/api/arb/bookings/{booking_id}/status,user,TRUE,حالة الحجز والعربون
+app-user,APP_USER_ARB_BOOKING_CHAT,booking_chat,arbBookingChat,GET,/api/arb/bookings/{booking_id}/chat/messages,user,TRUE,محادثة مع الطرف الآخر
+app-user,APP_USER_ARB_BOOKING_CHAT_SEND,send_booking_message,arbBookingChatSend,POST,/api/arb/bookings/{booking_id}/chat/messages,user,TRUE,إرسال رسالة في محادثة الحجز
+app-user,APP_USER_ARB_ESCROW_STATUS,escrow_status,arbEscrowStatus,GET,/api/arb/bookings/{booking_id}/escrow,user,TRUE,حالة العربون والإيداع
+app-user,APP_USER_ARB_ESCROW_RELEASE,release_escrow,arbEscrowRelease,POST,/api/arb/bookings/{booking_id}/escrow/release,user,TRUE,إفراج عن العربون
+app-user,APP_USER_ARB_ESCROW_DISPUTE,dispute_escrow,arbEscrowDispute,POST,/api/arb/bookings/{booking_id}/escrow/dispute,user,TRUE,تقديم نزاع على العربون
+app-user,APP_USER_KWD_HOME,jobs_home,kwdJobsHome,GET,/api/kawader/jobs,user,TRUE,الصفحة الرئيسية لوظائف كوادر
+app-user,APP_USER_KWD_SEARCH,jobs_search,kwdJobsSearch,GET,/api/kawader/jobs/search,user,TRUE,البحث في الوظائف المتاحة
+app-user,APP_USER_KWD_JOB_DETAILS,job_details,kwdJobDetails,GET,/api/kawader/jobs/{job_id},user,TRUE,تفاصيل الوظيفة الكاملة
+app-user,APP_USER_KWD_JOB_APPLY,apply_for_job,kwdJobApply,POST,/api/kawader/jobs/{job_id}/apply,user,TRUE,التقدم لوظيفة
+app-user,APP_USER_KWD_MY_APPLICATIONS,my_applications,kwdMyApplications,GET,/api/kawader/applications,user,TRUE,طلباتي المقدمة
+app-user,APP_USER_KWD_APPLICATION_DETAILS,application_details,kwdApplicationDetails,GET,/api/kawader/applications/{application_id},user,TRUE,تفاصيل طلب التقدم
+app-user,APP_USER_KWD_CREATE_JOB,create_job_posting,kwdCreateJobPosting,POST,/api/kawader/jobs,user,TRUE,إنشاء إعلان وظيفة جديد
+app-user,APP_USER_KWD_EDIT_JOB,edit_job_posting,kwdEditJobPosting,PATCH,/api/kawader/jobs/{job_id},user,TRUE,تعديل إعلان وظيفة
+app-user,APP_USER_KWD_JOB_APPLICATIONS,job_applications,kwdJobApplications,GET,/api/kawader/jobs/{job_id}/applications,user,TRUE,طلبات التقدم لوظيفتي
+app-user,APP_USER_KWD_JOB_STATS,job_stats,kwdJobStats,GET,/api/kawader/jobs/{job_id}/stats,user,TRUE,إحصائيات الإعلان الوظيفي
+app-user,APP_USER_MRF_HOME,lost_found_home,mrfLostFoundHome,GET,/api/mrf/home,user,TRUE,الصفحة الرئيسية للضياع والعثور
+app-user,APP_USER_MRF_CREATE_REPORT,create_report,mrfCreateReport,POST,/api/mrf/reports,user,TRUE,إنشاء بلاغ ضياع أو عثور
+app-user,APP_USER_MRF_REPORTS_LIST,my_reports,mrfMyReports,GET,/api/mrf/reports,user,TRUE,بلاغاتي المقدمة
+app-user,APP_USER_MRF_REPORT_DETAILS,report_details,mrfReportDetails,GET,/api/mrf/reports/{report_id},user,TRUE,تفاصيل البلاغ
+app-user,APP_USER_MRF_REPORT_EDIT,edit_report,mrfEditReport,PATCH,/api/mrf/reports/{report_id},user,TRUE,تعديل بلاغ
+app-user,APP_USER_MRF_MATCHES_LIST,matches_list,mrfMatchesList,GET,/api/mrf/reports/{report_id}/matches,user,TRUE,قائمة التطابقات المحتملة
+app-user,APP_USER_MRF_MATCH_DETAILS,match_details,mrfMatchDetails,GET,/api/mrf/matches/{match_id},user,TRUE,تفاصيل التطابق
+app-user,APP_USER_MRF_CLAIM_ITEM,claim_item,mrfClaimItem,POST,/api/mrf/matches/{match_id}/claims,user,TRUE,تقديم مطالبة بالعنصر
+app-user,APP_USER_MRF_CLAIM_STATUS,claim_status,mrfClaimStatus,GET,/api/mrf/claims/{claim_id},user,TRUE,حالة المطالبة
+app-user,APP_USER_MRF_CHAT,match_chat,mrfMatchChat,GET,/api/mrf/matches/{match_id}/messages,user,TRUE,محادثة مع الطرف الآخر
+app-user,APP_USER_MRF_CHAT_SEND,send_match_message,mrfMatchChatSend,POST,/api/mrf/matches/{match_id}/messages,user,TRUE,إرسال رسالة في المحادثة
+app-user,APP_USER_ESF_HOME,blood_donation_home,esfBloodDonationHome,GET,/api/esf/home,user,TRUE,الصفحة الرئيسية للتبرع بالدم
+app-user,APP_USER_ESF_CREATE_REQUEST,create_donation_request,esfCreateDonationRequest,POST,/api/esf/requests,user,TRUE,إنشاء طلب تبرع بالدم
+app-user,APP_USER_ESF_REQUESTS_LIST,my_requests,esfMyRequests,GET,/api/esf/requests,user,TRUE,طلباتي كطالب تبرع
+app-user,APP_USER_ESF_REQUEST_DETAILS,request_details,esfRequestDetails,GET,/api/esf/requests/{request_id},user,TRUE,تفاصيل طلب التبرع
+app-user,APP_USER_ESF_MATCHES_LIST,donation_matches,esfDonationMatches,GET,/api/esf/matches/inbox,user,TRUE,قائمة المتبرعين المتطابقين
+app-user,APP_USER_ESF_MATCH_DETAILS,match_details,esfMatchDetails,GET,/api/esf/matches/{match_id},user,TRUE,تفاصيل التطابق مع متبرع
+app-user,APP_USER_ESF_AVAILABILITY,set_availability,esfSetAvailability,PATCH,/api/esf/me/availability,user,TRUE,تحديد توفري كمتبرع
+app-user,APP_USER_ESF_DONATION_HISTORY,donation_history,esfDonationHistory,GET,/api/esf/me/history,user,TRUE,سجل تبرعاتي بالدم
+app-user,APP_USER_ESF_CHAT,donation_chat,esfDonationChat,GET,/api/esf/matches/{match_id}/messages,user,TRUE,محادثة مع المتبرع/الطالب
+app-user,APP_USER_ESF_CHAT_SEND,send_donation_message,esfDonationChatSend,POST,/api/esf/matches/{match_id}/messages,user,TRUE,إرسال رسالة في المحادثة
+app-user,APP_USER_SND_HOME,social_help_home,sndSocialHelpHome,GET,/api/snd/home,user,TRUE,الصفحة الرئيسية للمساعدة الاجتماعية
+app-user,APP_USER_SND_CREATE_REQUEST,create_help_request,sndCreateHelpRequest,POST,/api/snd/requests,user,TRUE,إنشاء طلب مساعدة اجتماعية
+app-user,APP_USER_SND_REQUESTS_LIST,my_help_requests,sndMyHelpRequests,GET,/api/snd/requests,user,TRUE,طلبات المساعدة المقدمة
+app-user,APP_USER_SND_REQUEST_DETAILS,help_request_details,sndHelpRequestDetails,GET,/api/snd/requests/{request_id},user,TRUE,تفاصيل طلب المساعدة
+app-user,APP_USER_SND_REQUEST_TRACKING,track_request,sndTrackRequest,GET,/api/snd/requests/{request_id},user,TRUE,تتبع حالة طلب المساعدة
+app-user,APP_USER_SND_OFFER_HELP,offer_help,sndOfferHelp,POST,/api/snd/requests/{request_id}/offers,user,TRUE,تقديم المساعدة لشخص آخر
+app-user,APP_USER_SND_MY_OFFERS,my_offers,sndMyOffers,GET,/api/snd/offers,user,TRUE,عروض المساعدة المقدمة مني
+app-user,APP_USER_PROFILE_VIEW,profile_view,userProfileView,GET,/api/user/profile,user,TRUE,عرض الملف الشخصي
+app-user,APP_USER_PROFILE_EDIT,profile_edit,userProfileEdit,PATCH,/api/user/profile,user,TRUE,تعديل الملف الشخصي
+app-user,APP_USER_ADDRESSES_LIST,addresses_list,userAddressesList,GET,/api/user/addresses,user,TRUE,قائمة العناوين المحفوظة
+app-user,APP_USER_ADDRESSES_ADD,add_address,userAddressesAdd,POST,/api/user/addresses,user,TRUE,إضافة عنوان جديد
+app-user,APP_USER_ADDRESSES_EDIT,edit_address,userAddressesEdit,PATCH,/api/user/addresses/{address_id},user,TRUE,تعديل عنوان موجود
+app-user,APP_USER_ADDRESSES_DELETE,delete_address,userAddressesDelete,DELETE,/api/user/addresses/{address_id},user,TRUE,حذف عنوان
+app-user,APP_USER_SETTINGS_VIEW,settings_view,userSettingsView,GET,/api/user/settings,user,TRUE,عرض إعدادات التطبيق
+app-user,APP_USER_SETTINGS_UPDATE,settings_update,userSettingsUpdate,PATCH,/api/user/settings,user,TRUE,تحديث إعدادات التطبيق
+app-user,APP_USER_NOTIFICATIONS_LIST,notifications_list,userNotificationsList,GET,/api/notifications,user,TRUE,قائمة الإشعارات
+app-user,APP_USER_NOTIFICATIONS_DETAILS,notification_details,userNotificationDetails,GET,/api/notifications/{notification_id},user,TRUE,تفاصيل إشعار محدد
+app-user,APP_USER_NOTIFICATIONS_SETTINGS,notification_settings,userNotificationSettings,GET,/api/notifications/settings,user,TRUE,إعدادات الإشعارات
+app-user,APP_USER_NOTIFICATIONS_SETTINGS_UPDATE,update_notification_settings,userNotificationSettingsUpdate,PATCH,/api/notifications/settings,user,TRUE,تحديث إعدادات الإشعارات
+app-user,APP_USER_SUPPORT_CENTER,support_center,userSupportCenter,GET,/api/support,user,TRUE,مركز المساعدة والدعم
+app-user,APP_USER_SUPPORT_FAQ,support_faq,userSupportFaq,GET,/api/support/faq,user,TRUE,الأسئلة الشائعة
+app-user,APP_USER_SUPPORT_CONTACT,contact_support,userContactSupport,POST,/api/support/contact,user,TRUE,التواصل مع الدعم الفني
+app-user,APP_USER_SUPPORT_TICKETS,support_tickets,userSupportTickets,GET,/api/support/tickets,user,TRUE,تذاكر الدعم المفتوحة
+app-user,APP_USER_SUPPORT_TICKET_DETAILS,ticket_details,userSupportTicketDetails,GET,/api/support/tickets/{ticket_id},user,TRUE,تفاصيل تذكرة دعم
+app-user,APP_USER_APP_UPDATE,check_app_update,userAppUpdateCheck,GET,/api/user/app/updates,user,TRUE,التحقق من تحديثات التطبيق
+app-user,APP_USER_APP_VERSION,app_version,userAppVersion,GET,/api/user/app/version,user,TRUE,معلومات إصدار التطبيق
+app-user,APP_USER_DEVICE_INFO,device_info,userDeviceInfo,GET,/api/user/device/info,user,TRUE,معلومات الجهاز والتطبيق
+app-user,APP_USER_OFFLINE_MODE,offline_mode,userOfflineMode,GET,/api/user/offline,status,user,TRUE,حالة وضع عدم الاتصال
+app-user,APP_USER_OFFLINE_SYNC,sync_offline_data,userOfflineSync,POST,/api/user/offline/sync,user,TRUE,مزامنة البيانات المحلية

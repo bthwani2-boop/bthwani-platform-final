@@ -2,7 +2,7 @@
 
 **Service Code**: `SRV-DSH-01` (DSH), `SRV-DSH-02` (Thwani submodule)  
 **API Path**: `/api/dls/*`  
-**Version**: 2.2.0  
+**Version**: 2.2  
 **Status**: READY
 
 ## 1. Overview

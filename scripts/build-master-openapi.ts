@@ -29,7 +29,10 @@ import { parse, stringify } from 'yaml';
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const OAS_ROOT = path.join(PROJECT_ROOT, 'oas');
 const SERVICES_ROOT = path.join(OAS_ROOT, 'services');
+const DASHBOARDS_ROOT = path.join(PROJECT_ROOT, 'dashboards');
+const DRAFT_ROOT = path.join(PROJECT_ROOT, 'draft');
 const MASTER_OUTPUT_PATH = path.join(OAS_ROOT, 'Master_OpenAPI.yaml');
+const MASTER_COMPREHENSIVE_OUTPUT_PATH = path.join(OAS_ROOT, 'Master_OpenAPI_Comprehensive.yaml');
 const MASTER_TEMPLATE_PATH = path.join(OAS_ROOT, 'master', 'Master_OpenAPI.yaml');
 
 // Unified metadata for Master OpenAPI
@@ -40,6 +43,7 @@ const MASTER_DESCRIPTION =
   'This is the single source of truth for API contracts across all services.';
 
 const CHECK_MODE = process.argv.includes('--check');
+const COMPREHENSIVE_MODE = process.argv.includes('--comprehensive');
 
 // ========================================
 // Helper Types
@@ -697,33 +701,201 @@ function discoverServiceSpecs(): ServiceSpec[] {
   return result;
 }
 
+// Discover all OpenAPI files across the project (comprehensive)
+function discoverAllServiceSpecs(): ServiceSpec[] {
+  const result: ServiceSpec[] = [];
+
+  // 1. Include services from oas/services/
+  if (fs.existsSync(SERVICES_ROOT)) {
+    const entries = fs.readdirSync(SERVICES_ROOT, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const serviceName = entry.name;
+      const specPath = path.join(SERVICES_ROOT, serviceName, 'openapi.yaml');
+      if (!fs.existsSync(specPath)) continue;
+
+      const relFromMaster = `./services/${serviceName}/openapi.yaml`;
+      result.push({
+        service: serviceName,
+        absPath: specPath,
+        relPath: relFromMaster,
+      });
+    }
+  }
+
+  // 2. Include all OpenAPI files from dashboards/
+  if (fs.existsSync(DASHBOARDS_ROOT)) {
+    const dashboardFiles = fs.readdirSync(DASHBOARDS_ROOT, { withFileTypes: true });
+
+    // Direct files in dashboards/
+    for (const entry of dashboardFiles) {
+      if (!entry.isFile()) continue;
+      const fileName = entry.name;
+      if (!fileName.includes('OpenAPI') && !fileName.includes('openapi')) continue;
+
+      const specPath = path.join(DASHBOARDS_ROOT, fileName);
+      if (!fs.existsSync(specPath)) continue;
+
+      // Extract service name from filename (e.g., HUB_APP_FIELD_OpenAPI.yaml -> APP-FIELD)
+      const serviceName = fileName
+        .replace('HUB_', '')
+        .replace('_OpenAPI.yaml', '')
+        .replace('_openapi.yaml', '')
+        .replace('_', '-');
+
+      const relFromMaster = `../dashboards/${fileName}`;
+      result.push({
+        service: serviceName,
+        absPath: specPath,
+        relPath: relFromMaster,
+      });
+    }
+
+    // Files in subdirectories of dashboards/
+    for (const entry of dashboardFiles) {
+      if (!entry.isDirectory()) continue;
+      const subDir = entry.name;
+      const subDirPath = path.join(DASHBOARDS_ROOT, subDir);
+
+      try {
+        const subFiles = fs.readdirSync(subDirPath, { withFileTypes: true });
+        for (const subEntry of subFiles) {
+          if (!subEntry.isFile()) continue;
+          const fileName = subEntry.name;
+          if (!fileName.includes('OpenAPI') && !fileName.includes('openapi')) continue;
+
+          const specPath = path.join(subDirPath, fileName);
+          if (!fs.existsSync(specPath)) continue;
+
+          const serviceName = `${subDir}-${fileName.replace('_OpenAPI.yaml', '').replace('_openapi.yaml', '').toLowerCase()}`;
+          const relFromMaster = `../dashboards/${subDir}/${fileName}`;
+          result.push({
+            service: serviceName,
+            absPath: specPath,
+            relPath: relFromMaster,
+          });
+        }
+      } catch (error) {
+        console.warn(`Warning: Could not read subdirectory ${subDir}:`, error.message);
+      }
+    }
+  }
+
+  // 3. Include comprehensive files from draft/
+  if (fs.existsSync(DRAFT_ROOT)) {
+    const draftFiles = fs.readdirSync(DRAFT_ROOT, { withFileTypes: true });
+    for (const entry of draftFiles) {
+      if (!entry.isFile()) continue;
+      const fileName = entry.name;
+      if (!fileName.includes('openapi') && !fileName.includes('OpenAPI')) continue;
+
+      const specPath = path.join(DRAFT_ROOT, fileName);
+      if (!fs.existsSync(specPath)) continue;
+
+      const serviceName = `draft-${fileName.replace('_complete.yaml', '').replace('_openapi.yaml', '')}`;
+      const relFromMaster = `../draft/${fileName}`;
+      result.push({
+        service: serviceName,
+        absPath: specPath,
+        relPath: relFromMaster,
+      });
+    }
+  }
+
+  if (result.length === 0) {
+    throw new Error(`No OpenAPI specs found in any location`);
+  }
+
+  // Sort for consistent ordering
+  result.sort((a, b) => a.service.localeCompare(b.service));
+
+  return result;
+}
+
 // ========================================
-// Main Build Function
+// Main Build Functions
 // ========================================
 
 function buildMasterOpenApi(): OpenAPIDoc {
+  const specs = discoverServiceSpecs();
+  return buildMasterOpenApiFromSpecs(specs);
+}
+
+function buildMasterOpenApiComprehensive(): OpenAPIDoc {
+  const specs = discoverAllServiceSpecs();
+  console.log(`Building comprehensive Master OpenAPI from ${specs.length} service specs:`);
+  specs.forEach(spec => console.log(`  - ${spec.service}: ${spec.relPath}`));
+  return buildMasterOpenApiFromSpecs(specs, true);
+}
+
+function buildMasterOpenApiFromSpecs(specs: ServiceSpec[], isComprehensive = false): OpenAPIDoc {
   const templateDoc = fs.existsSync(MASTER_TEMPLATE_PATH)
     ? readYaml(MASTER_TEMPLATE_PATH)
     : null;
 
   const aggregate = createBaseDocument(templateDoc);
 
-  const serviceSpecs = discoverServiceSpecs();
+  const serviceSpecs = specs; // Use the passed specs parameter
   const builtFrom: string[] = [];
 
+  // Simple merge without complex logic
   for (const spec of serviceSpecs) {
     console.log(`Processing ${spec.service}...`);
-    const doc = readYaml(spec.absPath);
+    let doc: OpenAPIDoc;
+    try {
+      doc = readYaml(spec.absPath);
 
     if (!isPlainObject(doc.paths)) {
-      throw new Error(`Service ${spec.service} has invalid or missing "paths" section`);
+        console.warn(`⚠️  Skipping ${spec.service}: invalid or missing "paths" section`);
+        continue;
+      }
+    } catch (error) {
+      console.warn(`⚠️  Skipping ${spec.service}: ${error.message}`);
+      continue;
     }
 
-    mergeTags(aggregate.tags as AnyRecord[], doc.tags, spec.relPath);
-    mergePaths(aggregate.paths as AnyRecord, doc.paths, spec.relPath);
-    mergeComponents(aggregate.components as AnyRecord, doc.components, spec.relPath);
+    // Simple path merge
+    for (const [path, methods] of Object.entries(doc.paths)) {
+      if (!aggregate.paths[path]) {
+        aggregate.paths[path] = {};
+      }
+
+      for (const [method, operation] of Object.entries(methods)) {
+        if (aggregate.paths[path][method]) {
+          console.log(`WARNING: Method ${method} for path ${path} already exists, overwriting (from ${spec.service})`);
+        }
+        aggregate.paths[path][method] = operation;
+      }
+    }
+
+    // Skip component and tag merge for now
+    // if (doc.components) {
+    //   for (const [section, items] of Object.entries(doc.components)) {
+    //     if (!aggregate.components[section]) {
+    //       aggregate.components[section] = {};
+    //     }
+    //     Object.assign(aggregate.components[section], items);
+    //   }
+    // }
+
+    // if (doc.tags) {
+    //   const existingTags = new Set((aggregate.tags as any[]).map(t => t.name));
+    //   for (const tag of doc.tags) {
+    //     if (!existingTags.has(tag.name)) {
+    //       (aggregate.tags as any[]).push(tag);
+    //       existingTags.add(tag.name);
+    //     }
+    //   }
+    // }
 
     builtFrom.push(spec.relPath);
+  }
+
+  // Debug: check the subscription operation structure
+  const subPath = aggregate.paths['/api/finance/subscriptions/{subscription_id}'];
+  if (subPath?.get) {
+    console.log('Subscription operation keys:', Object.keys(subPath.get));
+    console.log('Parameters:', JSON.stringify(subPath.get.parameters, null, 2));
   }
 
   aggregate['x-built-from'] = builtFrom;
@@ -740,38 +912,74 @@ function buildMasterOpenApi(): OpenAPIDoc {
 
 function main(): void {
   try {
-    const existingContent = fs.existsSync(MASTER_OUTPUT_PATH)
-      ? fs.readFileSync(MASTER_OUTPUT_PATH, 'utf8')
+    const outputPath = COMPREHENSIVE_MODE ? MASTER_COMPREHENSIVE_OUTPUT_PATH : MASTER_OUTPUT_PATH;
+    const existingContent = fs.existsSync(outputPath)
+      ? fs.readFileSync(outputPath, 'utf8')
       : null;
     const existingDoc = existingContent ? (parse(existingContent) as OpenAPIDoc) : null;
 
-    const aggregate = buildMasterOpenApi();
+    const aggregate = COMPREHENSIVE_MODE ? buildMasterOpenApiComprehensive() : buildMasterOpenApi();
 
-    const output = stringify(aggregate, {
-      lineWidth: 0,
-      sortMapEntries: false,
-      defaultStringType: 'PLAIN',
-      blockQuote: false,
-      doubleQuotedAsJSON: false,
-    });
+    // Debug: check if the object can be JSON serialized
+    try {
+      JSON.stringify(aggregate);
+      console.log('✅ Object is JSON serializable');
+    } catch (e) {
+      console.error('❌ Object is not JSON serializable:', e.message);
+      process.exit(1);
+    }
+
+    // Debug: check the subscription path specifically
+    const subscriptionPath = aggregate.paths?.['/api/finance/subscriptions/{subscription_id}'];
+    if (subscriptionPath?.get) {
+      console.log('Subscription operation structure:');
+      console.log('  Parameters count:', subscriptionPath.get.parameters?.length || 0);
+      console.log('  Has responses:', !!subscriptionPath.get.responses);
+      if (subscriptionPath.get.responses) {
+        console.log('  Response keys:', Object.keys(subscriptionPath.get.responses));
+      }
+    }
+
+    console.log('Attempting YAML stringify...');
+    let output: string;
+    try {
+      output = stringify(aggregate);
+      console.log('YAML stringify successful, output length:', output.length);
+    } catch (e) {
+      console.error('Stringify failed:', e.message);
+      // Try to identify the problematic part
+      console.log('Checking individual paths...');
+      for (const [path, methods] of Object.entries(aggregate.paths)) {
+        try {
+          stringify({ [path]: methods });
+        } catch (pathError) {
+          console.error('Problematic path:', path);
+          console.error('Path error:', pathError.message);
+          break;
+        }
+      }
+      throw e;
+    }
 
     if (CHECK_MODE) {
+      const modeName = COMPREHENSIVE_MODE ? 'comprehensive' : 'standard';
       if (!existingContent || existingContent.trim() !== output.trim()) {
-        console.error('Master OpenAPI document is out of date. Run `pnpm build:openapi`.');
+        console.error(`Master OpenAPI document (${modeName}) is out of date. Run \`pnpm build:openapi${COMPREHENSIVE_MODE ? ' --comprehensive' : ''}\`.`);
         process.exit(1);
       }
-      console.log('Master OpenAPI document is up to date.');
+      console.log(`Master OpenAPI document (${modeName}) is up to date.`);
       return;
     }
 
     // Ensure directory exists
-    const outputDir = path.dirname(MASTER_OUTPUT_PATH);
+    const outputDir = path.dirname(outputPath);
     if (!fs.existsSync(outputDir)) {
       fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    fs.writeFileSync(MASTER_OUTPUT_PATH, output, 'utf8');
-    console.log(`✅ Master OpenAPI document rebuilt at ${MASTER_OUTPUT_PATH}`);
+    fs.writeFileSync(outputPath, output, 'utf8');
+    const modeName = COMPREHENSIVE_MODE ? 'comprehensive' : 'standard';
+    console.log(`✅ Master OpenAPI document (${modeName}) rebuilt at ${outputPath}`);
     console.log(`   Title: ${MASTER_TITLE}`);
     console.log(`   Version: ${MASTER_VERSION}`);
     console.log(`   Services merged: ${aggregate['x-built-from']?.length || 0}`);

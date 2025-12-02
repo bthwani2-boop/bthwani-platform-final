@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 /**
  * RBAC Service for Bars
  *
@@ -36,11 +38,9 @@ export class RbacService {
 
     try {
       // Try to load from API first
-      const response = await fetch('/api/rbac/matrix');
-      if (response.ok) {
-        const data = await response.json();
-        this.loadMatrix(data.permissions || []);
-      } else {
+      const data = await fetchClient('/api/rbac/matrix');
+this.loadMatrix(data.permissions || []);
+       else {
         // Fallback to CSV parsing
         await this.loadFromCsv();
       }
@@ -57,7 +57,7 @@ export class RbacService {
    */
   private async loadFromCsv(): Promise<void> {
     try {
-      const response = await fetch('/RBAC_MATRIX.csv');
+      const data = await fetchClient('/RBAC_MATRIX.csv');
       const text = await response.text();
       const lines = text.split('\n').slice(1); // Skip header
 
@@ -179,8 +179,7 @@ export class RbacService {
 
     // Load bar configuration from registry
     try {
-      const registryResponse = await fetch('/dashboards/_shared/BARS_REGISTRY.json');
-      const registry = await registryResponse.json();
+      const data = await fetchClient('/dashboards/_shared/BARS_REGISTRY.json');
       const barConfig = registry.bars_index[barId];
 
       if (!barConfig) return false;
@@ -214,8 +213,7 @@ export class RbacService {
     await this.initialize();
 
     try {
-      const registryResponse = await fetch('/dashboards/_shared/BARS_REGISTRY.json');
-      const registry = await registryResponse.json();
+      const data = await fetchClient('/dashboards/_shared/BARS_REGISTRY.json');
       const barConfig = registry.bars_index[barId];
 
       if (!barConfig) return [];
@@ -223,8 +221,7 @@ export class RbacService {
       const allowedActions: string[] = [];
 
       // Load bar spec for actions
-      const specResponse = await fetch('/BARS_SPEC.json');
-      const spec = await specResponse.json();
+      const data = await fetchClient('/BARS_SPEC.json');
       const bar = spec.bars.find((b: any) => b.id === barId);
 
       if (!bar) return [];

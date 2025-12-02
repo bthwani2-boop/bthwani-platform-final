@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -66,13 +68,15 @@ export const StepUpBar: React.FC<StepUpBarProps> = ({
         }
       } else {
         // Default API call
-        const response = await fetch('/api/auth/stepup/verify', {
+        const data = await fetchClient<{ valid?: boolean }>(
+          '/api/auth/stepup/verify',
+          {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token, action, reason }),
-        });
+          }
+        );
 
-        if (response.ok) {
+        if (data.valid) {
           setIsVerified(true);
           setTimeRemaining(sessionExpiryMin * 60);
         } else {

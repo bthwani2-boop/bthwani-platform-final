@@ -1,0 +1,2456 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Fleet Dashboard APIs
+  version: 1.0.0
+  description: Fleet management, captain tracking, performance monitoring, and operations. This contains all API operations specific to the Fleet Dashboard.
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+servers:
+- url: https://api-dev.bthwani.com
+  description: Dev
+- url: https://api-stage.bthwani.com
+  description: Stage
+- url: https://api.bthwani.com
+  description: Prod
+tags:
+- name: DASH-FLEET
+  description: DASH-FLEET endpoints for Fleet Dashboard operations
+paths:
+  # Captain Management
+  /api/fleet/captains:
+    get:
+      operationId: fleet_captains_list
+      summary: List captains
+      description: List all captains with filtering and pagination
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [active, inactive, suspended, pending]
+        description: Filter by captain status
+      - name: zone
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by operational zone
+      - name: rating_min
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          maximum: 5
+        description: Minimum rating filter
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Captains list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_captains
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: fleet_manager
+    post:
+      operationId: fleet_captain_create
+      summary: Create captain
+      description: Create a new captain record
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainCreateRequest'
+      responses:
+        '201':
+          description: Captain created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Captain'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_captain
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: fleet_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /api/fleet/captains/{captain_id}:
+    get:
+      operationId: fleet_captain_get
+      summary: Get captain details
+      description: Get detailed information about a specific captain
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Captain details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainDetail'
+        '404':
+          description: Captain not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_captain
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: fleet_manager
+    patch:
+      operationId: fleet_captain_update
+      summary: Update captain
+      description: Update captain information and status
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainUpdateRequest'
+      responses:
+        '200':
+          description: Captain updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Captain'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_captain
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/captains/{captain_id}/status:
+    patch:
+      operationId: fleet_captain_status_update
+      summary: Update captain status
+      description: Update captain operational status (active/inactive/suspended)
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainStatusUpdateRequest'
+      responses:
+        '200':
+          description: Captain status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Captain'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_captain_status
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem,Audit-Immutable)
+      x-rbac-role: fleet_manager
+  # Captain Performance & Analytics
+  /api/fleet/captains/{captain_id}/performance:
+    get:
+      operationId: fleet_captain_performance_get
+      summary: Get captain performance metrics
+      description: Get comprehensive performance metrics for a captain
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+          default: monthly
+        description: Performance period
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+        description: Start date for period
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+        description: End date for period
+      responses:
+        '200':
+          description: Captain performance metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainPerformance'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_captain_performance
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/captains/{captain_id}/trips:
+    get:
+      operationId: fleet_captain_trips_list
+      summary: List captain trips
+      description: List all trips for a specific captain with filtering
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [completed, cancelled, in_progress]
+        description: Filter by trip status
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+        description: Start date filter
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+        description: End date filter
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Captain trips list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainTripsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_captain_trips
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: fleet_manager
+  # Captain Customer Ratings & Reviews
+  /api/fleet/captains/{captain_id}/ratings:
+    get:
+      operationId: fleet_captain_ratings_list
+      summary: List captain customer ratings
+      description: List all customer ratings and reviews for a specific captain
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: rating
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 5
+        description: Filter by rating (1-5 stars)
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [last_7_days, last_30_days, last_90_days, all_time]
+          default: last_30_days
+        description: Time period for ratings
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Captain ratings list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainRatingsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_captain_ratings
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: fleet_manager
+  /api/fleet/captains/{captain_id}/customer-feedback:
+    get:
+      operationId: fleet_captain_customer_feedback
+      summary: Get captain customer feedback summary
+      description: Get aggregated customer feedback and satisfaction metrics for a captain
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [last_7_days, last_30_days, last_90_days, last_6_months, all_time]
+          default: last_30_days
+        description: Analysis period
+      responses:
+        '200':
+          description: Captain customer feedback summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainCustomerFeedback'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_captain_customer_feedback
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: fleet_manager
+  # Fleet Operations
+  /api/fleet/operations/status:
+    get:
+      operationId: fleet_operations_status
+      summary: Get fleet operations status
+      description: Get real-time status of fleet operations including active captains, trips, and zones
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Fleet operations status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetOperationsStatus'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_fleet_operations_status
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/zones:
+    get:
+      operationId: fleet_zones_list
+      summary: List operational zones
+      description: List all operational zones with captain distribution and performance metrics
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Zones list with metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonesList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_zones
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/zones/{zone_id}/captains:
+    get:
+      operationId: fleet_zone_captains_list
+      summary: List captains in zone
+      description: List all captains operating in a specific zone
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: zone_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [active, inactive, available, busy]
+        description: Filter by captain status
+      responses:
+        '200':
+          description: Zone captains list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneCaptainsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_zone_captains
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  # Fleet Analytics & Heatmaps
+  /api/fleet/analytics/captains:
+    get:
+      operationId: fleet_captains_analytics
+      summary: Get captains analytics
+      description: Get aggregated analytics for all captains including performance trends and distribution
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+          default: monthly
+        description: Analytics period
+      - name: zone
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by zone
+      responses:
+        '200':
+          description: Captains analytics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainsAnalytics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_captains_analytics
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/analytics/trips:
+    get:
+      operationId: fleet_trips_analytics
+      summary: Get trips analytics
+      description: Get aggregated trip analytics including completion rates, wait times, and revenue
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+          default: daily
+        description: Analytics period
+      - name: zone
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by zone
+      responses:
+        '200':
+          description: Trips analytics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripsAnalytics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_trips_analytics
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/analytics/customer-satisfaction:
+    get:
+      operationId: fleet_customer_satisfaction_analytics
+      summary: Get customer satisfaction analytics
+      description: Get comprehensive customer satisfaction analytics across the entire fleet
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+          default: monthly
+        description: Analytics period
+      - name: zone
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by zone
+      - name: captain_id
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by specific captain
+      responses:
+        '200':
+          description: Customer satisfaction analytics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSatisfactionAnalytics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_customer_satisfaction_analytics
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/heatmap:
+    get:
+      operationId: fleet_heatmap_get
+      summary: Get fleet heatmap data
+      description: Get heatmap data showing captain distribution, trip density, and demand patterns
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: zone
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by zone
+      - name: time_range
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [live, last_hour, last_4_hours, today]
+          default: live
+        description: Time range for heatmap
+      - name: data_type
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [captains, trips, demand, supply]
+          default: captains
+        description: Type of data to show on heatmap
+      responses:
+        '200':
+          description: Heatmap data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetHeatmapData'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_fleet_heatmap
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+  # Captain Trip Statistics
+  /api/fleet/captains/{captain_id}/trip-statistics:
+    get:
+      operationId: fleet_captain_trip_statistics
+      summary: Get captain trip statistics
+      description: Get detailed trip completion statistics and performance metrics for a captain
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [daily, weekly, monthly, quarterly, annually]
+          default: monthly
+        description: Statistics period
+      responses:
+        '200':
+          description: Captain trip statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainTripStatistics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_captain_trip_statistics
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: fleet_manager
+  # Fleet Alerts & Notifications
+  /api/fleet/alerts:
+    get:
+      operationId: fleet_alerts_list
+      summary: List fleet alerts
+      description: List active alerts and notifications for fleet operations
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [active, acknowledged, resolved]
+          default: active
+        description: Filter by alert status
+      - name: priority
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [low, medium, high, critical]
+        description: Filter by alert priority
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Fleet alerts list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetAlertsList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_fleet_alerts
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: fleet_manager
+    post:
+      operationId: fleet_alert_create
+      summary: Create fleet alert
+      description: Create a new alert for fleet operations (system or manual)
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FleetAlertCreateRequest'
+      responses:
+        '201':
+          description: Alert created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetAlert'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_fleet_alert
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: fleet_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /api/fleet/alerts/{alert_id}/acknowledge:
+    post:
+      operationId: fleet_alert_acknowledge
+      summary: Acknowledge fleet alert
+      description: Acknowledge an active alert
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: alert_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notes:
+                  type: string
+                  maxLength: 500
+                  description: Acknowledgement notes
+      responses:
+        '200':
+          description: Alert acknowledged successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetAlert'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: acknowledge_fleet_alert
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: fleet_manager
+  # Fleet Vehicles Management
+  /api/fleet/vehicles:
+    get:
+      operationId: fleet_vehicles_list
+      summary: List fleet vehicles
+      description: List all vehicles in the fleet with status and assignments
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [active, maintenance, inactive, suspended]
+        description: Filter by vehicle status
+      - name: captain_id
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Filter by assigned captain
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Fleet vehicles list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetVehiclesList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_fleet_vehicles
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: fleet_manager
+    post:
+      operationId: fleet_vehicle_create
+      summary: Create fleet vehicle
+      description: Add a new vehicle to the fleet
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FleetVehicleCreateRequest'
+      responses:
+        '201':
+          description: Vehicle created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetVehicle'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_fleet_vehicle
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: fleet_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /api/fleet/vehicles/{vehicle_id}:
+    get:
+      operationId: fleet_vehicle_get
+      summary: Get vehicle details
+      description: Get detailed information about a fleet vehicle
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: vehicle_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Vehicle details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetVehicleDetail'
+        '404':
+          description: Vehicle not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_fleet_vehicle
+      x-entity-code: FLEET
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: fleet_manager
+    patch:
+      operationId: fleet_vehicle_update
+      summary: Update vehicle
+      description: Update vehicle information and maintenance status
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: vehicle_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FleetVehicleUpdateRequest'
+      responses:
+        '200':
+          description: Vehicle updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetVehicle'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_fleet_vehicle
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: fleet_manager
+  /api/fleet/vehicles/{vehicle_id}/assign:
+    post:
+      operationId: fleet_vehicle_assign
+      summary: Assign vehicle to captain
+      description: Assign or reassign a vehicle to a captain
+      tags:
+      - DASH-FLEET
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: vehicle_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehicleAssignmentRequest'
+      responses:
+        '200':
+          description: Vehicle assigned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetVehicle'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: assign_vehicle_to_captain
+      x-entity-code: FLEET
+      x-guards: PASS(Idempotency,RBAC,Problem,Audit-Immutable)
+      x-rbac-role: fleet_manager
+components:
+  schemas:
+    # Captain Management Schemas
+    Captain:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        full_name_ar:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        license_number:
+          type: string
+        license_expiry:
+          type: string
+          format: date
+        vehicle_id:
+          type: string
+          format: uuid
+        zone_id:
+          type: string
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        total_trips:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive, suspended, pending]
+        is_online:
+          type: boolean
+        last_location:
+          $ref: '#/components/schemas/GeoPoint'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CaptainDetail:
+      allOf:
+      - $ref: '#/components/schemas/Captain'
+      - type: object
+        properties:
+          performance_metrics:
+            $ref: '#/components/schemas/CaptainPerformance'
+          recent_trips:
+            type: array
+            items:
+              $ref: '#/components/schemas/TripSummary'
+          documents:
+            type: array
+            items:
+              $ref: '#/components/schemas/Document'
+    CaptainsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Captain'
+        nextCursor:
+          type: string
+        summary:
+          type: object
+          properties:
+            total_captains:
+              type: integer
+            active_captains:
+              type: integer
+            online_captains:
+              type: integer
+            average_rating:
+              type: number
+    CaptainCreateRequest:
+      type: object
+      required:
+      - user_id
+      - license_number
+      - license_expiry
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        license_number:
+          type: string
+          minLength: 1
+        license_expiry:
+          type: string
+          format: date
+        zone_id:
+          type: string
+        notes:
+          type: string
+          maxLength: 500
+    CaptainUpdateRequest:
+      type: object
+      properties:
+        license_number:
+          type: string
+        license_expiry:
+          type: string
+          format: date
+        zone_id:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, suspended, pending]
+        notes:
+          type: string
+          maxLength: 500
+    CaptainStatusUpdateRequest:
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          enum: [active, inactive, suspended, pending]
+        reason:
+          type: string
+          maxLength: 500
+    CaptainPerformance:
+      type: object
+      properties:
+        period:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+        total_trips:
+          type: integer
+        completed_trips:
+          type: integer
+        cancelled_trips:
+          type: integer
+        completion_rate:
+          type: number
+          minimum: 0
+          maximum: 100
+        average_rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        total_earnings:
+          type: number
+        average_trip_time:
+          type: integer
+          description: Average trip duration in minutes
+        average_wait_time:
+          type: integer
+          description: Average wait time in minutes
+        customer_satisfaction_score:
+          type: number
+          minimum: 0
+          maximum: 100
+        trends:
+          type: object
+          properties:
+            trips_trend:
+              type: number
+              description: Percentage change from previous period
+            rating_trend:
+              type: number
+              description: Rating change from previous period
+            earnings_trend:
+              type: number
+              description: Earnings change from previous period
+    CaptainTripsList:
+      type: object
+      properties:
+        captain_id:
+          type: string
+          format: uuid
+        captain_name:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TripSummary'
+        nextCursor:
+          type: string
+        summary:
+          type: object
+          properties:
+            total_trips:
+              type: integer
+            completed_trips:
+              type: integer
+            cancelled_trips:
+              type: integer
+            completion_rate:
+              type: number
+            total_earnings:
+              type: number
+            average_rating:
+              type: number
+            average_trip_time:
+              type: integer
+    # Captain Customer Ratings Schemas
+    CaptainRating:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        trip_id:
+          type: string
+          format: uuid
+        customer_id:
+          type: string
+          format: uuid
+        captain_id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Customer rating (1-5 stars)
+        review_text:
+          type: string
+          maxLength: 1000
+          description: Customer review text
+        categories:
+          type: array
+          items:
+            type: string
+            enum: [driving_quality, punctuality, vehicle_condition, communication, safety, overall_experience]
+          description: Rating categories
+        category_ratings:
+          type: object
+          properties:
+            driving_quality:
+              type: integer
+              minimum: 1
+              maximum: 5
+            punctuality:
+              type: integer
+              minimum: 1
+              maximum: 5
+            vehicle_condition:
+              type: integer
+              minimum: 1
+              maximum: 5
+            communication:
+              type: integer
+              minimum: 1
+              maximum: 5
+            safety:
+              type: integer
+              minimum: 1
+              maximum: 5
+            overall_experience:
+              type: integer
+              minimum: 1
+              maximum: 5
+        trip_date:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        is_verified:
+          type: boolean
+          description: Whether the rating is from a verified completed trip
+    CaptainRatingsList:
+      type: object
+      properties:
+        captain_id:
+          type: string
+          format: uuid
+        captain_name:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaptainRating'
+        nextCursor:
+          type: string
+        summary:
+          type: object
+          properties:
+            total_ratings:
+              type: integer
+            average_rating:
+              type: number
+              minimum: 0
+              maximum: 5
+            rating_distribution:
+              type: object
+              properties:
+                5_stars:
+                  type: integer
+                4_stars:
+                  type: integer
+                3_stars:
+                  type: integer
+                2_stars:
+                  type: integer
+                1_star:
+                  type: integer
+            recent_rating_trend:
+              type: number
+              description: Percentage change in average rating (last 30 days vs previous 30 days)
+    CaptainCustomerFeedback:
+      type: object
+      properties:
+        captain_id:
+          type: string
+          format: uuid
+        captain_name:
+          type: string
+        period:
+          type: string
+          enum: [last_7_days, last_30_days, last_90_days, last_6_months, all_time]
+        overall_satisfaction:
+          type: object
+          properties:
+            average_rating:
+              type: number
+              minimum: 0
+              maximum: 5
+            total_ratings:
+              type: integer
+            satisfaction_score:
+              type: number
+              minimum: 0
+              maximum: 100
+              description: Calculated satisfaction score based on ratings
+        category_breakdown:
+          type: object
+          properties:
+            driving_quality:
+              type: object
+              properties:
+                average:
+                  type: number
+                count:
+                  type: integer
+            punctuality:
+              type: object
+              properties:
+                average:
+                  type: number
+                count:
+                  type: integer
+            vehicle_condition:
+              type: object
+              properties:
+                average:
+                  type: number
+                count:
+                  type: integer
+            communication:
+              type: object
+              properties:
+                average:
+                  type: number
+                count:
+                  type: integer
+            safety:
+              type: object
+              properties:
+                average:
+                  type: number
+                count:
+                  type: integer
+        customer_complaints:
+          type: object
+          properties:
+            total_complaints:
+              type: integer
+            complaint_categories:
+              type: object
+              properties:
+                late_arrival:
+                  type: integer
+                poor_driving:
+                  type: integer
+                vehicle_issues:
+                  type: integer
+                communication_problems:
+                  type: integer
+                safety_concerns:
+                  type: integer
+                other:
+                  type: integer
+            recent_complaints:
+              type: array
+              items:
+                type: object
+                properties:
+                  complaint_id:
+                    type: string
+                  category:
+                    type: string
+                  description:
+                    type: string
+                  date:
+                    type: string
+                    format: date-time
+                  resolved:
+                    type: boolean
+        positive_feedback:
+          type: array
+          items:
+            type: object
+            properties:
+              rating_id:
+                type: string
+              customer_rating:
+                type: integer
+              customer_comment:
+                type: string
+              trip_date:
+                type: string
+                format: date-time
+        improvement_areas:
+          type: array
+          items:
+            type: object
+            properties:
+              category:
+                type: string
+              current_score:
+                type: number
+              target_score:
+                type: number
+              priority:
+                type: string
+                enum: [high, medium, low]
+    # Fleet Operations Schemas
+    FleetOperationsStatus:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        total_captains:
+          type: integer
+        active_captains:
+          type: integer
+        online_captains:
+          type: integer
+        busy_captains:
+          type: integer
+        available_captains:
+          type: integer
+        active_trips:
+          type: integer
+        pending_trips:
+          type: integer
+        zones_status:
+          type: array
+          items:
+            $ref: '#/components/schemas/ZoneStatus'
+        alerts_count:
+          type: integer
+        system_health:
+          type: string
+          enum: [healthy, warning, critical]
+    ZoneStatus:
+      type: object
+      properties:
+        zone_id:
+          type: string
+        zone_name:
+          type: string
+        total_captains:
+          type: integer
+        active_captains:
+          type: integer
+        available_captains:
+          type: integer
+        active_trips:
+          type: integer
+        demand_level:
+          type: string
+          enum: [low, medium, high, critical]
+    ZonesList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              zone_name:
+                type: string
+              zone_boundary:
+                $ref: '#/components/schemas/GeoBoundary'
+              total_captains:
+                type: integer
+              active_captains:
+                type: integer
+              average_rating:
+                type: number
+              total_trips_today:
+                type: integer
+              performance_score:
+                type: number
+                minimum: 0
+                maximum: 100
+        summary:
+          type: object
+          properties:
+            total_zones:
+              type: integer
+            total_captains:
+              type: integer
+            average_performance:
+              type: number
+    ZoneCaptainsList:
+      type: object
+      properties:
+        zone_id:
+          type: string
+        zone_name:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Captain'
+        summary:
+          type: object
+          properties:
+            total_captains:
+              type: integer
+            active_captains:
+              type: integer
+            average_rating:
+              type: number
+    # Analytics Schemas
+    CaptainsAnalytics:
+      type: object
+      properties:
+        period:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+        total_captains:
+          type: integer
+        active_captains:
+          type: integer
+        new_captains:
+          type: integer
+        deactivated_captains:
+          type: integer
+        average_rating:
+          type: number
+        rating_distribution:
+          type: object
+          properties:
+            excellent:
+              type: integer
+              description: Rating 4.5-5.0
+            good:
+              type: integer
+              description: Rating 3.5-4.4
+            average:
+              type: integer
+              description: Rating 2.5-3.4
+            poor:
+              type: integer
+              description: Rating 0-2.4
+        performance_distribution:
+          type: object
+          properties:
+            top_performers:
+              type: integer
+              description: Top 10% performers
+            average_performers:
+              type: integer
+              description: Middle 80% performers
+            low_performers:
+              type: integer
+              description: Bottom 10% performers
+        trends:
+          type: object
+          properties:
+            rating_trend:
+              type: number
+            trips_trend:
+              type: number
+            earnings_trend:
+              type: number
+    TripsAnalytics:
+      type: object
+      properties:
+        period:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+        total_trips:
+          type: integer
+        completed_trips:
+          type: integer
+        cancelled_trips:
+          type: integer
+        completion_rate:
+          type: number
+          minimum: 0
+          maximum: 100
+        average_trip_duration:
+          type: integer
+          description: Average trip duration in minutes
+        average_wait_time:
+          type: integer
+          description: Average wait time in minutes
+        average_fare:
+          type: number
+        total_revenue:
+          type: number
+        trips_by_hour:
+          type: array
+          items:
+            type: object
+            properties:
+              hour:
+                type: integer
+                minimum: 0
+                maximum: 23
+              trip_count:
+                type: integer
+              average_fare:
+                type: number
+        trips_by_zone:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              zone_name:
+                type: string
+              trip_count:
+                type: integer
+              completion_rate:
+                type: number
+        trends:
+          type: object
+          properties:
+            trips_trend:
+              type: number
+            revenue_trend:
+              type: number
+            completion_rate_trend:
+              type: number
+    CustomerSatisfactionAnalytics:
+      type: object
+      properties:
+        period:
+          type: string
+          enum: [daily, weekly, monthly, quarterly]
+        overall_metrics:
+          type: object
+          properties:
+            total_trips_rated:
+              type: integer
+            overall_satisfaction_score:
+              type: number
+              minimum: 0
+              maximum: 100
+            average_rating:
+              type: number
+              minimum: 0
+              maximum: 5
+            rating_completion_rate:
+              type: number
+              minimum: 0
+              maximum: 100
+        captain_performance:
+          type: array
+          items:
+            type: object
+            properties:
+              captain_id:
+                type: string
+                format: uuid
+              captain_name:
+                type: string
+              average_rating:
+                type: number
+              total_ratings:
+                type: integer
+              satisfaction_score:
+                type: number
+              ranking:
+                type: integer
+                description: Captain ranking by satisfaction score
+        category_performance:
+          type: object
+          properties:
+            driving_quality:
+              type: object
+              properties:
+                fleet_average:
+                  type: number
+                best_performing:
+                  type: string
+                  description: Best captain ID
+                needs_improvement:
+                  type: array
+                  items:
+                    type: string
+                  description: Captain IDs needing improvement
+            punctuality:
+              type: object
+              properties:
+                fleet_average:
+                  type: number
+                best_performing:
+                  type: string
+                needs_improvement:
+                  type: array
+                  items:
+                    type: string
+            vehicle_condition:
+              type: object
+              properties:
+                fleet_average:
+                  type: number
+                best_performing:
+                  type: string
+                needs_improvement:
+                  type: array
+                  items:
+                    type: string
+            communication:
+              type: object
+              properties:
+                fleet_average:
+                  type: number
+                best_performing:
+                  type: string
+                needs_improvement:
+                  type: array
+                  items:
+                    type: string
+            safety:
+              type: object
+              properties:
+                fleet_average:
+                  type: number
+                best_performing:
+                  type: string
+                needs_improvement:
+                  type: array
+                  items:
+                    type: string
+        trends:
+          type: object
+          properties:
+            satisfaction_trend:
+              type: number
+              description: Percentage change in satisfaction score
+            rating_trend:
+              type: number
+              description: Percentage change in average rating
+            completion_rate_trend:
+              type: number
+              description: Percentage change in rating completion rate
+        zone_comparison:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              zone_name:
+                type: string
+              satisfaction_score:
+                type: number
+              average_rating:
+                type: number
+              total_ratings:
+                type: integer
+    CaptainTripStatistics:
+      type: object
+      properties:
+        captain_id:
+          type: string
+          format: uuid
+        captain_name:
+          type: string
+        period:
+          type: string
+          enum: [daily, weekly, monthly, quarterly, annually]
+        trip_metrics:
+          type: object
+          properties:
+            total_assigned_trips:
+              type: integer
+              description: Total trips assigned to captain
+            accepted_trips:
+              type: integer
+              description: Trips accepted by captain
+            completed_trips:
+              type: integer
+              description: Successfully completed trips
+            cancelled_trips:
+              type: integer
+              description: Trips cancelled by captain or customer
+            rejection_rate:
+              type: number
+              minimum: 0
+              maximum: 100
+              description: Percentage of trips rejected
+            completion_rate:
+              type: number
+              minimum: 0
+              maximum: 100
+              description: Percentage of accepted trips completed
+            on_time_completion_rate:
+              type: number
+              minimum: 0
+              maximum: 100
+              description: Percentage of trips completed on time
+        performance_indicators:
+          type: object
+          properties:
+            average_response_time:
+              type: integer
+              description: Average time to accept trip (seconds)
+            average_trip_duration:
+              type: integer
+              description: Average trip duration (minutes)
+            average_wait_time:
+              type: integer
+              description: Average customer wait time (minutes)
+            average_distance_per_trip:
+              type: number
+              description: Average distance per trip (km)
+            fuel_efficiency_score:
+              type: number
+              description: Fuel efficiency rating (0-100)
+        customer_satisfaction:
+          type: object
+          properties:
+            average_rating:
+              type: number
+              minimum: 0
+              maximum: 5
+            total_ratings:
+              type: integer
+            satisfaction_score:
+              type: number
+              minimum: 0
+              maximum: 100
+            rating_distribution:
+              type: object
+              properties:
+                5_stars:
+                  type: integer
+                4_stars:
+                  type: integer
+                3_stars:
+                  type: integer
+                2_stars:
+                  type: integer
+                1_star:
+                  type: integer
+        earnings_metrics:
+          type: object
+          properties:
+            total_earnings:
+              type: number
+            average_earning_per_trip:
+              type: number
+            earnings_per_hour:
+              type: number
+            bonus_earnings:
+              type: number
+            penalty_deductions:
+              type: number
+        operational_efficiency:
+          type: object
+          properties:
+            online_hours:
+              type: integer
+              description: Total hours captain was online
+            active_hours:
+              type: integer
+              description: Total hours with active trips
+            utilization_rate:
+              type: number
+              minimum: 0
+              maximum: 100
+              description: Percentage of online time spent on trips
+            trips_per_hour:
+              type: number
+              description: Average trips completed per active hour
+    FleetHeatmapData:
+      type: object
+      properties:
+        data_type:
+          type: string
+          enum: [captains, trips, demand, supply]
+        time_range:
+          type: string
+          enum: [live, last_hour, last_4_hours, today]
+        zone_id:
+          type: string
+        points:
+          type: array
+          items:
+            type: object
+            properties:
+              location:
+                $ref: '#/components/schemas/GeoPoint'
+              intensity:
+                type: number
+                minimum: 0
+                maximum: 1
+              metadata:
+                type: object
+                description: Additional data based on data_type
+        bounds:
+          $ref: '#/components/schemas/GeoBoundary'
+        generated_at:
+          type: string
+          format: date-time
+    # Alerts Schemas
+    FleetAlert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        alert_type:
+          type: string
+          enum: [captain_offline, low_completion_rate, high_cancellation_rate, zone_undercoverage, system_issue, safety_concern]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        status:
+          type: string
+          enum: [active, acknowledged, resolved]
+        title:
+          type: string
+        description:
+          type: string
+        affected_captains:
+          type: array
+          items:
+            type: string
+            format: uuid
+        affected_zones:
+          type: array
+          items:
+            type: string
+        metadata:
+          type: object
+          description: Additional alert-specific data
+        acknowledged_by:
+          type: string
+          format: uuid
+        acknowledged_at:
+          type: string
+          format: date-time
+        resolved_by:
+          type: string
+          format: uuid
+        resolved_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    FleetAlertsList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FleetAlert'
+        nextCursor:
+          type: string
+        summary:
+          type: object
+          properties:
+            total_alerts:
+              type: integer
+            active_alerts:
+              type: integer
+            critical_alerts:
+              type: integer
+            acknowledged_today:
+              type: integer
+    FleetAlertCreateRequest:
+      type: object
+      required:
+      - alert_type
+      - priority
+      - title
+      properties:
+        alert_type:
+          type: string
+          enum: [captain_offline, low_completion_rate, high_cancellation_rate, zone_undercoverage, system_issue, safety_concern]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 1000
+        affected_captains:
+          type: array
+          items:
+            type: string
+            format: uuid
+        affected_zones:
+          type: array
+          items:
+            type: string
+        metadata:
+          type: object
+    # Vehicle Management Schemas
+    FleetVehicle:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        license_plate:
+          type: string
+        make:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        color:
+          type: string
+        capacity:
+          type: integer
+          description: Passenger capacity
+        assigned_captain_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [active, maintenance, inactive, suspended]
+        last_maintenance:
+          type: string
+          format: date
+        next_maintenance:
+          type: string
+          format: date
+        mileage:
+          type: integer
+        fuel_level:
+          type: number
+          minimum: 0
+          maximum: 100
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    FleetVehicleDetail:
+      allOf:
+      - $ref: '#/components/schemas/FleetVehicle'
+      - type: object
+        properties:
+          maintenance_history:
+            type: array
+            items:
+              $ref: '#/components/schemas/MaintenanceRecord'
+          trip_history:
+            type: array
+            items:
+              $ref: '#/components/schemas/TripSummary'
+          current_location:
+            $ref: '#/components/schemas/GeoPoint'
+    FleetVehiclesList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FleetVehicle'
+        nextCursor:
+          type: string
+        summary:
+          type: object
+          properties:
+            total_vehicles:
+              type: integer
+            active_vehicles:
+              type: integer
+            maintenance_vehicles:
+              type: integer
+            assigned_vehicles:
+              type: integer
+    FleetVehicleCreateRequest:
+      type: object
+      required:
+      - license_plate
+      - make
+      - model
+      - year
+      - capacity
+      properties:
+        license_plate:
+          type: string
+          minLength: 1
+        make:
+          type: string
+          minLength: 1
+        model:
+          type: string
+          minLength: 1
+        year:
+          type: integer
+          minimum: 2000
+          maximum: 2030
+        color:
+          type: string
+        capacity:
+          type: integer
+          minimum: 1
+          maximum: 20
+        notes:
+          type: string
+          maxLength: 500
+    FleetVehicleUpdateRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [active, maintenance, inactive, suspended]
+        last_maintenance:
+          type: string
+          format: date
+        next_maintenance:
+          type: string
+          format: date
+        mileage:
+          type: integer
+        notes:
+          type: string
+          maxLength: 500
+    VehicleAssignmentRequest:
+      type: object
+      required:
+      - captain_id
+      properties:
+        captain_id:
+          type: string
+          format: uuid
+        notes:
+          type: string
+          maxLength: 500
+    # Common Schemas
+    GeoPoint:
+      type: object
+      required:
+      - lat
+      - lng
+      properties:
+        lat:
+          type: number
+          format: double
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          format: double
+          minimum: -180
+          maximum: 180
+        accuracy:
+          type: number
+          description: Location accuracy in meters
+        timestamp:
+          type: string
+          format: date-time
+    GeoBoundary:
+      type: object
+      required:
+      - northeast
+      - southwest
+      properties:
+        northeast:
+          $ref: '#/components/schemas/GeoPoint'
+        southwest:
+          $ref: '#/components/schemas/GeoPoint'
+    TripSummary:
+      type: object
+      properties:
+        trip_id:
+          type: string
+          format: uuid
+        captain_id:
+          type: string
+          format: uuid
+        captain_name:
+          type: string
+        status:
+          type: string
+          enum: [completed, cancelled, in_progress]
+        pickup_location:
+          $ref: '#/components/schemas/GeoPoint'
+        dropoff_location:
+          $ref: '#/components/schemas/GeoPoint'
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        fare:
+          type: number
+        distance:
+          type: number
+          description: Distance in kilometers
+        duration:
+          type: integer
+          description: Duration in minutes
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_type:
+          type: string
+          enum: [license, insurance, registration, background_check]
+        file_url:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected, expired]
+        expiry_date:
+          type: string
+          format: date
+        uploaded_at:
+          type: string
+          format: date-time
+    MaintenanceRecord:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        maintenance_type:
+          type: string
+          enum: [regular, repair, emergency]
+        description:
+          type: string
+        cost:
+          type: number
+        performed_at:
+          type: string
+          format: date
+        next_due:
+          type: string
+          format: date
+        performed_by:
+          type: string
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        traceId:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+        description: Unique identifier for request idempotency
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              message:
+                type: string
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: Access denied
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: Resource conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

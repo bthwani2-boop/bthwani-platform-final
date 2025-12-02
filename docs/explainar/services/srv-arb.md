@@ -1,5 +1,8 @@
 ﻿# SRV-ARB - Escrow & Bookings
 
+**Version**: 2.0.0
+**Status**: READY
+
 ## 1. Overview
 
 The **ARB** service (Ø¹Ø±Ø¨ÙˆÙ†) handles deposits and bookings for service offers with escrow management. It provides offer management with deposit rules, booking system with escrow holds, escrow engine (hold/release/refund/forfeit), encrypted chat between customers and partners, admin configuration and metrics, and support dispute resolution.

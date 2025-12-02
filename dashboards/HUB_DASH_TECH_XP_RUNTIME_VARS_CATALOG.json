@@ -1,0 +1,371 @@
+[
+  {
+    "var_key": "VAR_TECH_XP_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل لوحة التقنية والتجربة",
+    "status": "READY",
+    "notes": "Scope: Global; Controls technology and experience dashboard access"
+  },
+  {
+    "var_key": "VAR_TECH_HEALTH_MONITORING_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل مراقبة الصحة التقنية",
+    "status": "READY",
+    "notes": "Scope: Global; Enables technical health monitoring features"
+  },
+  {
+    "var_key": "VAR_TECH_HEALTH_CHECK_INTERVAL",
+    "scope": "GLOBAL",
+    "default_value": "30",
+    "service_ref": "GLOBAL",
+    "description": "فترة فحص الصحة التقنية بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; Technical health check interval"
+  },
+  {
+    "var_key": "VAR_TECH_HEALTH_METRICS_RETENTION",
+    "scope": "GLOBAL",
+    "default_value": "7",
+    "service_ref": "GLOBAL",
+    "description": "مدة حفظ مؤشرات الصحة التقنية بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Technical health metrics retention period"
+  },
+  {
+    "var_key": "VAR_TECH_SERVICES_HEALTH_ALERT_THRESHOLD",
+    "scope": "GLOBAL",
+    "default_value": "90",
+    "service_ref": "GLOBAL",
+    "description": "عتبة تنبيهات صحة الخدمات بالنسبة المئوية",
+    "status": "READY",
+    "notes": "Scope: Global; Services health alert threshold percentage"
+  },
+  {
+    "var_key": "VAR_TECH_DEPLOYMENTS_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إدارة النشر والتكامل",
+    "status": "READY",
+    "notes": "Scope: Global; Enables deployment management features"
+  },
+  {
+    "var_key": "VAR_TECH_DEPLOYMENT_HISTORY_RETENTION",
+    "scope": "GLOBAL",
+    "default_value": "90",
+    "service_ref": "GLOBAL",
+    "description": "مدة حفظ تاريخ النشر بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Deployment history retention period"
+  },
+  {
+    "var_key": "VAR_TECH_DEPLOYMENT_AUTO_TRIGGER",
+    "scope": "GLOBAL",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل تشغيل النشر التلقائي",
+    "status": "READY",
+    "notes": "Scope: Global; Enable automatic deployment triggers"
+  },
+  {
+    "var_key": "VAR_TECH_DEPLOYMENT_APPROVAL_REQUIRED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "إلزامية موافقة النشر للإنتاج",
+    "status": "READY",
+    "notes": "Scope: Global; Require approval for production deployments"
+  },
+  {
+    "var_key": "VAR_TECH_DEPLOYMENT_ROLLBACK_WINDOW",
+    "scope": "GLOBAL",
+    "default_value": "60",
+    "service_ref": "GLOBAL",
+    "description": "نافذة التراجع عن النشر بالدقائق",
+    "status": "READY",
+    "notes": "Scope: Global; Deployment rollback window in minutes"
+  },
+  {
+    "var_key": "VAR_TECH_CI_CD_STATUS_REFRESH",
+    "scope": "GLOBAL",
+    "default_value": "60",
+    "service_ref": "GLOBAL",
+    "description": "فترة تحديث حالة CI/CD بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; CI/CD status refresh interval"
+  },
+  {
+    "var_key": "VAR_TECH_LOGS_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إدارة السجلات والأخطاء",
+    "status": "READY",
+    "notes": "Scope: Global; Enables logs and errors management"
+  },
+  {
+    "var_key": "VAR_TECH_LOGS_RETENTION_DAYS",
+    "scope": "GLOBAL",
+    "default_value": "30",
+    "service_ref": "GLOBAL",
+    "description": "مدة حفظ سجلات الأخطاء بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Error logs retention period"
+  },
+  {
+    "var_key": "VAR_TECH_LOGS_ERROR_MUTE_MAX_DURATION",
+    "scope": "GLOBAL",
+    "default_value": "24",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لمدة كتم التنبيهات بالساعات",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum error mute duration in hours"
+  },
+  {
+    "var_key": "VAR_TECH_LOGS_SEARCH_MAX_RESULTS",
+    "scope": "GLOBAL",
+    "default_value": "1000",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لنتائج البحث في السجلات",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum search results in logs"
+  },
+  {
+    "var_key": "VAR_TECH_CONTENT_MANAGEMENT_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إدارة المحتوى والصفحات",
+    "status": "READY",
+    "notes": "Scope: Global; Enables content management features"
+  },
+  {
+    "var_key": "VAR_TECH_CONTENT_AUTO_PUBLISH",
+    "scope": "GLOBAL",
+    "default_value": "false",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل النشر التلقائي للمحتوى",
+    "status": "READY",
+    "notes": "Scope: Global; Enable automatic content publishing"
+  },
+  {
+    "var_key": "VAR_TECH_CONTENT_REVIEW_REQUIRED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "إلزامية مراجعة المحتوى قبل النشر",
+    "status": "READY",
+    "notes": "Scope: Global; Require content review before publishing"
+  },
+  {
+    "var_key": "VAR_TECH_CONTENT_BACKUP_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل النسخ الاحتياطي للمحتوى",
+    "status": "READY",
+    "notes": "Scope: Global; Enable content backup"
+  },
+  {
+    "var_key": "VAR_TECH_CONTENT_BACKUP_RETENTION",
+    "scope": "GLOBAL",
+    "default_value": "365",
+    "service_ref": "GLOBAL",
+    "description": "مدة حفظ النسخ الاحتياطية للمحتوى بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Content backup retention period"
+  },
+  {
+    "var_key": "VAR_TECH_CONTENT_VERSIONING_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل النسخ الإصداري للمحتوى",
+    "status": "READY",
+    "notes": "Scope: Global; Enable content versioning"
+  },
+  {
+    "var_key": "VAR_TECH_EXPERIMENTS_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل إدارة التجارب والميزات",
+    "status": "READY",
+    "notes": "Scope: Global; Enables experiments and feature flags"
+  },
+  {
+    "var_key": "VAR_TECH_EXPERIMENTS_MAX_CONCURRENT",
+    "scope": "GLOBAL",
+    "default_value": "5",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى للتجارب المتزامنة",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum concurrent experiments"
+  },
+  {
+    "var_key": "VAR_TECH_EXPERIMENTS_AUTO_STOP",
+    "scope": "GLOBAL",
+    "default_value": "90",
+    "service_ref": "GLOBAL",
+    "description": "إيقاف تلقائي للتجارب بعد عدد الأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Auto-stop experiments after days"
+  },
+  {
+    "var_key": "VAR_TECH_EXPERIMENTS_SIGNIFICANCE_THRESHOLD",
+    "scope": "GLOBAL",
+    "default_value": "95",
+    "service_ref": "GLOBAL",
+    "description": "عتبة الدلالة الإحصائية للتجارب",
+    "status": "READY",
+    "notes": "Scope: Global; Statistical significance threshold percentage"
+  },
+  {
+    "var_key": "VAR_TECH_EXPERIMENTS_SAMPLE_SIZE_MIN",
+    "scope": "GLOBAL",
+    "default_value": "1000",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأدنى لحجم العينة في التجارب",
+    "status": "READY",
+    "notes": "Scope: Global; Minimum sample size for experiments"
+  },
+  {
+    "var_key": "VAR_TECH_EXPERIMENTS_DATA_RETENTION",
+    "scope": "GLOBAL",
+    "default_value": "180",
+    "service_ref": "GLOBAL",
+    "description": "مدة حفظ بيانات التجارب بالأيام",
+    "status": "READY",
+    "notes": "Scope: Global; Experiment data retention period"
+  },
+  {
+    "var_key": "VAR_TECH_FEATURE_FLAGS_GRADUAL_ROLLOUT",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل الطرح التدريجي للميزات",
+    "status": "READY",
+    "notes": "Scope: Global; Enable gradual feature flag rollout"
+  },
+  {
+    "var_key": "VAR_TECH_FEATURE_FLAGS_ROLLOUT_STEP",
+    "scope": "GLOBAL",
+    "default_value": "10",
+    "service_ref": "GLOBAL",
+    "description": "خطوة الطرح التدريجي للميزات بالنسبة المئوية",
+    "status": "READY",
+    "notes": "Scope: Global; Feature flag gradual rollout step percentage"
+  },
+  {
+    "var_key": "VAR_TECH_DEV_RESOURCES_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل مساحة المطورين والموارد",
+    "status": "READY",
+    "notes": "Scope: Global; Enables developer resources workspace"
+  },
+  {
+    "var_key": "VAR_TECH_DEV_REPOS_ACCESS_LEVEL",
+    "scope": "GLOBAL",
+    "default_value": "read",
+    "service_ref": "GLOBAL",
+    "description": "مستوى الوصول للمستودعات في مساحة المطورين",
+    "status": "READY",
+    "notes": "Scope: Global; Repository access level in dev workspace"
+  },
+  {
+    "var_key": "VAR_TECH_DEV_SHORTCUTS_MAX_COUNT",
+    "scope": "GLOBAL",
+    "default_value": "50",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى للاختصارات في مساحة المطورين",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum shortcuts in developer workspace"
+  },
+  {
+    "var_key": "VAR_TECH_DEV_DOCS_CACHE_TTL",
+    "scope": "GLOBAL",
+    "default_value": "3600",
+    "service_ref": "GLOBAL",
+    "description": "مدة حفظ التوثيق في الذاكرة المؤقتة بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; Documentation cache TTL in dev workspace"
+  },
+  {
+    "var_key": "VAR_TECH_MONITORING_METRICS_REFRESH",
+    "scope": "GLOBAL",
+    "default_value": "60",
+    "service_ref": "GLOBAL",
+    "description": "فترة تحديث المؤشرات التقنية بالثواني",
+    "status": "READY",
+    "notes": "Scope: Global; Technical metrics refresh interval"
+  },
+  {
+    "var_key": "VAR_TECH_ALERTS_ERROR_THRESHOLD",
+    "scope": "GLOBAL",
+    "default_value": "5",
+    "service_ref": "GLOBAL",
+    "description": "عتبة الأخطاء لإرسال التنبيهات",
+    "status": "READY",
+    "notes": "Scope: Global; Error threshold for alerts"
+  },
+  {
+    "var_key": "VAR_TECH_ALERTS_LATENCY_THRESHOLD_MS",
+    "scope": "GLOBAL",
+    "default_value": "2000",
+    "service_ref": "GLOBAL",
+    "description": "عتبة التأخير لإرسال التنبيهات بالميلي ثانية",
+    "status": "READY",
+    "notes": "Scope: Global; Latency threshold for alerts in milliseconds"
+  },
+  {
+    "var_key": "VAR_TECH_INTEGRATIONS_HEALTH_CHECK",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل فحص صحة التكاملات التقنية",
+    "status": "READY",
+    "notes": "Scope: Global; Enable technical integrations health check"
+  },
+  {
+    "var_key": "VAR_TECH_PERFORMANCE_BUDGET_ENABLED",
+    "scope": "GLOBAL",
+    "default_value": "true",
+    "service_ref": "GLOBAL",
+    "description": "تفعيل مراقبة ميزانية الأداء",
+    "status": "READY",
+    "notes": "Scope: Global; Enable performance budget monitoring"
+  },
+  {
+    "var_key": "VAR_TECH_PERFORMANCE_BUDGET_LCP_MAX",
+    "scope": "GLOBAL",
+    "default_value": "2500",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لـ LCP بالميلي ثانية",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum LCP in milliseconds"
+  },
+  {
+    "var_key": "VAR_TECH_PERFORMANCE_BUDGET_CLS_MAX",
+    "scope": "GLOBAL",
+    "default_value": "0.1",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لـ CLS",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum CLS score"
+  },
+  {
+    "var_key": "VAR_TECH_PERFORMANCE_BUDGET_FID_MAX",
+    "scope": "GLOBAL",
+    "default_value": "100",
+    "service_ref": "GLOBAL",
+    "description": "الحد الأقصى لـ FID بالميلي ثانية",
+    "status": "READY",
+    "notes": "Scope: Global; Maximum FID in milliseconds"
+  }
+]

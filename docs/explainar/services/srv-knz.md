@@ -1,5 +1,8 @@
 ﻿# SRV-KNZ - Marketplace
 
+**Version**: 1.1.0
+**Status**: READY
+
 ## 1. Overview
 
 The **KNZ** service handles marketplace listings, categories, orders, chat, fees, moderation, and escrow-related state. It provides categories admin, fees admin, reporting query, export service, abuse moderation, SSOT bridge functionality, and integrates with **ARB** (Escrow & Bookings) and **WLT** (Wallet & Ledger) for all financial and escrow operations.

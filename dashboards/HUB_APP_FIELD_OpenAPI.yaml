@@ -1,0 +1,3148 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Field Agent App API
+  description: Complete Field Agent Mobile App API for BThwani Platform - Partner Onboarding and Field Operations
+  version: 1.0.0
+  contact:
+    name: BThwani Platform Support
+    email: support@bthwani.com
+servers:
+- url: https://api.bthwani.com
+  description: Production Server
+- url: https://staging-api.bthwani.com
+  description: Staging Server
+security:
+- bearerAuth: []
+paths:
+  /api/auth/login:
+    post:
+      operationId: fieldAuthLogin
+      description: Authenticate field agent with enhanced security measures
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - AUTH
+      x-action-id: login
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,RateLimit,DeviceValidation)
+      x-rbac-role: field_agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FieldLoginRequest'
+  /api/auth/verify:
+    post:
+      operationId: fieldAuthVerifyOtp
+      description: Verify OTP code for field agent authentication
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - AUTH
+      x-action-id: verify_otp
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,RateLimit)
+      x-rbac-role: field_agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequest'
+  /api/field/dashboard:
+    get:
+      operationId: fieldDashboardHome
+      description: Get field agent's main dashboard with KPIs and quick actions
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FieldDashboardResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: dashboard_home
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: field_agent
+  /api/field/stats:
+    get:
+      operationId: fieldDashboardStats
+      description: Get detailed performance statistics for the field agent
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FieldStatsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: dashboard_stats
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: field_agent
+  /api/field/tasks/overview:
+    get:
+      operationId: fieldTasksOverview
+      description: Get overview of all assigned tasks and their status
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TasksOverviewResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TASKS
+      x-action-id: tasks_overview
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: field_agent
+  /api/field/tasks:
+    get:
+      operationId: fieldTasksList
+      description: Get paginated list of field agent's assigned tasks
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TasksListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TASKS
+      x-action-id: tasks_list
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: field_agent
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - in_progress
+          - completed
+          - cancelled
+      - name: priority
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - low
+          - normal
+          - high
+          - urgent
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+  /api/field/tasks/{task_id}:
+    get:
+      operationId: fieldTaskDetails
+      description: Get detailed information about a specific task
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TASKS
+      x-action-id: task_details
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/field/tasks/{task_id}/status:
+    patch:
+      operationId: fieldTaskStatusUpdate
+      description: Update the status of a field task
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TASKS
+      x-action-id: update_task_status
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskStatusUpdateRequest'
+  /api/field/tasks/{task_id}/complete:
+    post:
+      operationId: fieldTaskComplete
+      description: Mark a field task as completed
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TASKS
+      x-action-id: complete_task
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskCompletionRequest'
+  /api/field/tasks/{task_id}/notes:
+    post:
+      operationId: fieldTaskNotesAdd
+      description: Add notes to a field task
+      responses:
+        '201':
+          description: Note added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskNoteResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TASKS
+      x-action-id: add_task_notes
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddTaskNoteRequest'
+  /api/field/partners:
+    get:
+      operationId: fieldPartnersList
+      description: Get list of partners managed by the field agent
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnersListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: partners_list
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: field_agent
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - draft
+          - pending_review
+          - under_review
+          - approved
+          - rejected
+          - active
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+  /api/field/partners/intake:
+    post:
+      operationId: fieldPartnerIntakeStart
+      description: Start the partner intake process
+      responses:
+        '201':
+          description: Intake started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerIntakeResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: start_partner_intake
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartPartnerIntakeRequest'
+  /api/field/partners/{partner_id}/intake:
+    get:
+      operationId: fieldPartnerIntakeDetails
+      description: Get partner intake process details
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerIntakeDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: partner_intake_details
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/field/partners/{partner_id}/identity:
+    post:
+      operationId: fieldPartnerIdentitySubmit
+      description: Submit partner's identity information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerIdentityResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: submit_partner_identity
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerIdentityRequest'
+  /api/field/partners/{partner_id}/documents/upload:
+    post:
+      operationId: fieldPartnerDocumentsUpload
+      description: Upload documents for partner verification
+      responses:
+        '201':
+          description: Documents uploaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentUploadResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: upload_partner_documents
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security,FileUpload)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DocumentUploadRequest'
+  /api/field/partners/{partner_id}/documents:
+    get:
+      operationId: fieldPartnerDocumentsList
+      description: Get list of partner's uploaded documents
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: list_partner_documents
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/field/partners/{partner_id}/documents/verify:
+    post:
+      operationId: fieldPartnerDocumentsVerify
+      description: Verify uploaded documents
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVerificationResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: verify_partner_documents
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentVerificationRequest'
+  /api/field/partners/{partner_id}/kyc/start:
+    post:
+      operationId: fieldPartnerKycStart
+      description: Start KYC verification process for partner
+      responses:
+        '200':
+          description: KYC started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KycStartResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: start_partner_kyc
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/field/partners/{partner_id}/kyc:
+    patch:
+      operationId: fieldPartnerKycUpdate
+      description: Update KYC information for partner
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KycUpdateResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: update_partner_kyc
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KycUpdateRequest'
+    post:
+      operationId: fieldPartnerKycVerify
+      description: Verify KYC information for partner
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KycVerificationResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: verify_partner_kyc
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KycVerificationRequest'
+  /api/field/partners/{partner_id}/store:
+    post:
+      operationId: fieldPartnerStoreCreate
+      description: Create a store for the partner
+      responses:
+        '201':
+          description: Store created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: create_partner_store
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateStoreRequest'
+  /api/field/partners/{partner_id}/store/{store_id}:
+    patch:
+      operationId: fieldPartnerStoreUpdate
+      description: Update store information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: update_partner_store
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateStoreRequest'
+  /api/field/partners/stores/{store_id}:
+    get:
+      operationId: fieldPartnerStoreDetails
+      description: Get detailed store information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: get_partner_store_details
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/field/partners/stores/{store_id}/zones:
+    put:
+      operationId: fieldStoreZonesSet
+      description: Set delivery zones for the store
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreZonesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: set_store_zones
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreZonesRequest'
+  /api/field/partners/stores/{store_id}/delivery-modes:
+    put:
+      operationId: fieldStoreDeliveryModesSet
+      description: Set delivery modes for the store
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreDeliveryModesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: set_delivery_modes
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreDeliveryModesRequest'
+  /api/field/partners/stores/{store_id}/commission:
+    put:
+      operationId: fieldStoreCommissionSet
+      description: Set commission rates for the store
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreCommissionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: set_store_commission
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreCommissionRequest'
+  /api/field/partners/{partner_id}/bank:
+    put:
+      operationId: fieldPartnerBankSetup
+      description: Setup bank account information for the partner
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBankResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: setup_partner_bank
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security,StepUp)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerBankRequest'
+  /api/field/partners/{partner_id}/users/invite:
+    post:
+      operationId: fieldPartnerManagerInvite
+      description: Invite a store manager for the partner
+      responses:
+        '200':
+          description: Invitation sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: invite_store_manager
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InviteManagerRequest'
+  /api/field/partners/{partner_id}/submit-review:
+    post:
+      operationId: fieldPartnerSubmitReview
+      description: Submit partner for review and approval
+      responses:
+        '200':
+          description: Submitted for review
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewSubmissionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: submit_for_review
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/field/partners/pending:
+    get:
+      operationId: fieldPartnersPendingList
+      description: Get list of partners pending review
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingPartnersResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: list_pending_partners
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: field_agent
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+  /api/field/partners/{partner_id}:
+    get:
+      operationId: fieldPartnerDetails
+      description: Get complete partner details
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: get_partner_details
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      operationId: fieldPartnerUpdate
+      description: Update partner information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: update_partner_info
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePartnerRequest'
+  /api/field/partners/{partner_id}/notes:
+    post:
+      operationId: fieldPartnerNotesAdd
+      description: Add notes to partner record
+      responses:
+        '201':
+          description: Note added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerNoteResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: add_partner_notes
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddPartnerNoteRequest'
+  /api/field/partners/{partner_id}/approve:
+    post:
+      operationId: fieldPartnerApprove
+      description: Approve partner application
+      responses:
+        '200':
+          description: Partner approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerApprovalResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: approve_partner
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security,StepUp)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerApprovalRequest'
+  /api/field/partners/{partner_id}/reject:
+    post:
+      operationId: fieldPartnerReject
+      description: Reject partner application with reasons
+      responses:
+        '200':
+          description: Partner rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerRejectionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNERS
+      x-action-id: reject_partner
+      x-entity-code: APP-FIELD
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerRejectionRequest'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        status:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+    GenericSuccessResponse:
+      type: object
+      required:
+      - success
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+    AuthResponse:
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      - agent
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        expires_in:
+          type: integer
+        token_type:
+          type: string
+          default: Bearer
+        agent:
+          $ref: '#/components/schemas/FieldAgent'
+        session_info:
+          type: object
+          properties:
+            device_id:
+              type: string
+            location_enabled:
+              type: boolean
+            offline_mode_supported:
+              type: boolean
+    FieldLoginRequest:
+      type: object
+      required:
+      - username
+      - password
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 50
+        password:
+          type: string
+          minLength: 8
+          maxLength: 100
+        device_info:
+          type: object
+          properties:
+            device_id:
+              type: string
+            device_type:
+              type: string
+            os_version:
+              type: string
+            app_version:
+              type: string
+            location_enabled:
+              type: boolean
+        remember_me:
+          type: boolean
+          default: false
+    VerifyOtpRequest:
+      type: object
+      required:
+      - session_token
+      - otp_code
+      properties:
+        session_token:
+          type: string
+        otp_code:
+          type: string
+          pattern: '^\d{6}$'
+    FieldAgent:
+      type: object
+      required:
+      - id
+      - username
+      - role
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+          - field_agent
+          - senior_field_agent
+          - field_supervisor
+        permissions:
+          type: array
+          items:
+            type: string
+        name:
+          type: string
+        phone_number:
+          type: string
+        region:
+          type: string
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - suspended
+        assigned_partners_limit:
+          type: integer
+        current_location:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+            lng:
+              type: number
+              format: double
+            accuracy:
+              type: number
+            timestamp:
+              type: string
+              format: date-time
+        created_at:
+          type: string
+          format: date-time
+        last_login:
+          type: string
+          format: date-time
+    FieldDashboardResponse:
+      type: object
+      required:
+      - today_stats
+      - pending_tasks
+      - recent_partners
+      - alerts
+      properties:
+        today_stats:
+          $ref: '#/components/schemas/DashboardStats'
+        pending_tasks:
+          type: integer
+        recent_partners:
+          type: array
+          items:
+            $ref: '#/components/schemas/PartnerSummary'
+        alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemAlert'
+        quick_actions:
+          type: array
+          items:
+            type: object
+            properties:
+              action:
+                type: string
+              label:
+                type: string
+              icon:
+                type: string
+    FieldStatsResponse:
+      type: object
+      required:
+      - performance_metrics
+      - partner_stats
+      - task_completion_rates
+      properties:
+        performance_metrics:
+          type: object
+          properties:
+            partners_onboarded_today:
+              type: integer
+            tasks_completed_today:
+              type: integer
+            average_task_completion_time:
+              type: string
+            partner_approval_rate:
+              type: number
+              format: float
+        partner_stats:
+          type: object
+          properties:
+            total_partners:
+              type: integer
+            active_partners:
+              type: integer
+            pending_partners:
+              type: integer
+            rejected_partners:
+              type: integer
+        task_completion_rates:
+          type: object
+          properties:
+            daily_completion_rate:
+              type: number
+              format: float
+            weekly_completion_rate:
+              type: number
+              format: float
+            monthly_completion_rate:
+              type: number
+              format: float
+    TasksOverviewResponse:
+      type: object
+      required:
+      - total_tasks
+      - pending_tasks
+      - in_progress_tasks
+      - completed_today
+      properties:
+        total_tasks:
+          type: integer
+        pending_tasks:
+          type: integer
+        in_progress_tasks:
+          type: integer
+        completed_today:
+          type: integer
+        overdue_tasks:
+          type: integer
+        tasks_by_priority:
+          type: object
+          properties:
+            urgent:
+              type: integer
+            high:
+              type: integer
+            normal:
+              type: integer
+            low:
+              type: integer
+    TasksListResponse:
+      type: object
+      required:
+      - tasks
+      - pagination
+      properties:
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    TaskDetailsResponse:
+      type: object
+      required:
+      - task
+      properties:
+        task:
+          $ref: '#/components/schemas/Task'
+    TaskResponse:
+      type: object
+      required:
+      - task
+      properties:
+        task:
+          $ref: '#/components/schemas/Task'
+    TaskNoteResponse:
+      type: object
+      required:
+      - note
+      properties:
+        note:
+          $ref: '#/components/schemas/TaskNote'
+    TaskStatusUpdateRequest:
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          enum:
+          - pending
+          - in_progress
+          - completed
+          - cancelled
+        notes:
+          type: string
+          maxLength: 500
+        location:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+            lng:
+              type: number
+              format: double
+    TaskCompletionRequest:
+      type: object
+      required:
+      - completion_notes
+      properties:
+        completion_notes:
+          type: string
+          maxLength: 1000
+        photos:
+          type: array
+          items:
+            type: string
+            format: uri
+        location:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+            lng:
+              type: number
+              format: double
+    AddTaskNoteRequest:
+      type: object
+      required:
+      - content
+      properties:
+        content:
+          type: string
+          maxLength: 1000
+        is_private:
+          type: boolean
+          default: false
+        attachments:
+          type: array
+          items:
+            type: string
+            format: uri
+    PartnersListResponse:
+      type: object
+      required:
+      - partners
+      - pagination
+      properties:
+        partners:
+          type: array
+          items:
+            $ref: '#/components/schemas/PartnerSummary'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+        stats:
+          type: object
+          properties:
+            total_partners:
+              type: integer
+            active_partners:
+              type: integer
+            pending_partners:
+              type: integer
+    PartnerIntakeResponse:
+      type: object
+      required:
+      - partner_id
+      - intake_session
+      properties:
+        partner_id:
+          type: string
+          format: uuid
+        intake_session:
+          type: object
+          properties:
+            session_id:
+              type: string
+              format: uuid
+            expires_at:
+              type: string
+              format: date-time
+            steps_completed:
+              type: array
+              items:
+                type: string
+            next_required_step:
+              type: string
+    StartPartnerIntakeRequest:
+      type: object
+      required:
+      - partner_type
+      - initial_location
+      properties:
+        partner_type:
+          type: string
+          enum:
+          - restaurant
+          - cafe
+          - grocery
+          - pharmacy
+          - other
+        initial_location:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+            lng:
+              type: number
+              format: double
+            address:
+              type: string
+        contact_info:
+          type: object
+          properties:
+            name:
+              type: string
+            phone_number:
+              type: string
+            email:
+              type: string
+    PartnerIntakeDetailsResponse:
+      type: object
+      required:
+      - partner
+      - intake_progress
+      properties:
+        partner:
+          $ref: '#/components/schemas/Partner'
+        intake_progress:
+          type: object
+          properties:
+            completed_steps:
+              type: array
+              items:
+                type: string
+            pending_steps:
+              type: array
+              items:
+                type: string
+            next_step:
+              type: string
+            overall_progress:
+              type: number
+              format: float
+    PartnerIdentityRequest:
+      type: object
+      required:
+      - full_name
+      - phone_number
+      - email
+      properties:
+        full_name:
+          type: string
+          maxLength: 100
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        email:
+          type: string
+          format: email
+        national_id:
+          type: string
+          maxLength: 20
+        date_of_birth:
+          type: string
+          format: date
+        address:
+          type: object
+          properties:
+            street:
+              type: string
+            city:
+              type: string
+            state:
+              type: string
+            postal_code:
+              type: string
+            country:
+              type: string
+    PartnerIdentityResponse:
+      type: object
+      required:
+      - success
+      - partner
+      properties:
+        success:
+          type: boolean
+        partner:
+          $ref: '#/components/schemas/Partner'
+        validation_results:
+          type: object
+          properties:
+            phone_verified:
+              type: boolean
+            email_verified:
+              type: boolean
+            identity_verified:
+              type: boolean
+    DocumentUploadRequest:
+      type: object
+      required:
+      - files
+      properties:
+        files:
+          type: array
+          items:
+            type: object
+            properties:
+              file:
+                type: string
+                format: binary
+              document_type:
+                type: string
+                enum:
+                - business_license
+                - tax_certificate
+                - bank_statement
+                - identity_proof
+                - food_safety_certificate
+                - other
+              title:
+                type: string
+                maxLength: 100
+    DocumentUploadResponse:
+      type: object
+      required:
+      - uploaded_documents
+      properties:
+        uploaded_documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        validation_status:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+    DocumentsListResponse:
+      type: object
+      required:
+      - documents
+      properties:
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+    DocumentVerificationRequest:
+      type: object
+      required:
+      - document_ids
+      - verification_status
+      properties:
+        document_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        verification_status:
+          type: string
+          enum:
+          - approved
+          - rejected
+        rejection_reason:
+          type: string
+          maxLength: 500
+        notes:
+          type: string
+          maxLength: 1000
+    DocumentVerificationResponse:
+      type: object
+      required:
+      - verified_documents
+      properties:
+        verified_documents:
+          type: integer
+        total_documents:
+          type: integer
+        verification_summary:
+          type: object
+          properties:
+            approved:
+              type: integer
+            rejected:
+              type: integer
+            pending:
+              type: integer
+    KycStartResponse:
+      type: object
+      required:
+      - kyc_session_id
+      - required_documents
+      properties:
+        kyc_session_id:
+          type: string
+          format: uuid
+        required_documents:
+          type: array
+          items:
+            type: string
+        verification_steps:
+          type: array
+          items:
+            type: string
+        estimated_completion_time:
+          type: string
+    KycUpdateRequest:
+      type: object
+      properties:
+        personal_info:
+          type: object
+          properties:
+            full_name:
+              type: string
+            date_of_birth:
+              type: string
+              format: date
+            nationality:
+              type: string
+        business_info:
+          type: object
+          properties:
+            business_name:
+              type: string
+            business_type:
+              type: string
+            registration_number:
+              type: string
+            tax_id:
+              type: string
+        address_info:
+          type: object
+          properties:
+            residential_address:
+              type: string
+            business_address:
+              type: string
+        financial_info:
+          type: object
+          properties:
+            monthly_revenue:
+              type: number
+            bank_account_details:
+              type: object
+              properties:
+                bank_name:
+                  type: string
+                account_number:
+                  type: string
+    KycUpdateResponse:
+      type: object
+      required:
+      - success
+      - updated_fields
+      properties:
+        success:
+          type: boolean
+        updated_fields:
+          type: array
+          items:
+            type: string
+        validation_errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              error:
+                type: string
+    KycVerificationRequest:
+      type: object
+      required:
+      - verification_decision
+      properties:
+        verification_decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+          - needs_more_info
+        rejection_reason:
+          type: string
+          maxLength: 500
+        required_additional_info:
+          type: array
+          items:
+            type: string
+        notes:
+          type: string
+          maxLength: 1000
+    KycVerificationResponse:
+      type: object
+      required:
+      - verification_status
+      properties:
+        verification_status:
+          type: string
+          enum:
+          - approved
+          - rejected
+          - pending
+          - needs_more_info
+        verified_at:
+          type: string
+          format: date-time
+        verified_by:
+          type: string
+        next_steps:
+          type: array
+          items:
+            type: string
+    CreateStoreRequest:
+      type: object
+      required:
+      - name
+      - address
+      - contact_info
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+        address:
+          type: object
+          properties:
+            street:
+              type: string
+            building:
+              type: string
+            city:
+              type: string
+            state:
+              type: string
+            postal_code:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  format: double
+                lng:
+                  type: number
+                  format: double
+        contact_info:
+          type: object
+          properties:
+            phone_number:
+              type: string
+            email:
+              type: string
+            manager_name:
+              type: string
+        business_hours:
+          type: object
+          properties:
+            monday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        cuisine_types:
+          type: array
+          items:
+            type: string
+        special_features:
+          type: array
+          items:
+            type: string
+    StoreResponse:
+      type: object
+      required:
+      - store
+      properties:
+        store:
+          $ref: '#/components/schemas/Store'
+    UpdateStoreRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+        address:
+          type: object
+          properties:
+            street:
+              type: string
+            building:
+              type: string
+            city:
+              type: string
+            state:
+              type: string
+            postal_code:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  format: double
+                lng:
+                  type: number
+                  format: double
+        contact_info:
+          type: object
+          properties:
+            phone_number:
+              type: string
+            email:
+              type: string
+            manager_name:
+              type: string
+        business_hours:
+          type: object
+        cuisine_types:
+          type: array
+          items:
+            type: string
+        special_features:
+          type: array
+          items:
+            type: string
+    StoreDetailsResponse:
+      type: object
+      required:
+      - store
+      properties:
+        store:
+          $ref: '#/components/schemas/Store'
+    StoreZonesRequest:
+      type: object
+      required:
+      - zones
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              coordinates:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    lat:
+                      type: number
+                      format: double
+                    lng:
+                      type: number
+                      format: double
+              delivery_fee:
+                type: number
+                format: decimal
+              minimum_order:
+                type: number
+                format: decimal
+              estimated_delivery_time:
+                type: integer
+    StoreZonesResponse:
+      type: object
+      required:
+      - zones
+      properties:
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeliveryZone'
+    StoreDeliveryModesRequest:
+      type: object
+      required:
+      - delivery_modes
+      properties:
+        delivery_modes:
+          type: array
+          items:
+            type: string
+            enum:
+            - pickup
+            - delivery
+            - dine_in
+            - drive_thru
+    StoreDeliveryModesResponse:
+      type: object
+      required:
+      - delivery_modes
+      properties:
+        delivery_modes:
+          type: array
+          items:
+            type: string
+    StoreCommissionRequest:
+      type: object
+      required:
+      - commission_rate
+      properties:
+        commission_rate:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        commission_type:
+          type: string
+          enum:
+          - percentage
+          - fixed_amount
+        minimum_commission:
+          type: number
+          format: decimal
+        maximum_commission:
+          type: number
+          format: decimal
+    StoreCommissionResponse:
+      type: object
+      required:
+      - commission_settings
+      properties:
+        commission_settings:
+          $ref: '#/components/schemas/CommissionSettings'
+    PartnerBankRequest:
+      type: object
+      required:
+      - account_holder_name
+      - account_number
+      - bank_name
+      - iban
+      properties:
+        account_holder_name:
+          type: string
+          maxLength: 100
+        account_number:
+          type: string
+          maxLength: 50
+        bank_name:
+          type: string
+          maxLength: 100
+        iban:
+          type: string
+          maxLength: 34
+        swift_code:
+          type: string
+          maxLength: 11
+        branch_code:
+          type: string
+          maxLength: 20
+        account_type:
+          type: string
+          enum:
+          - checking
+          - savings
+          - business
+        currency:
+          type: string
+          default: SAR
+    PartnerBankResponse:
+      type: object
+      required:
+      - bank_account
+      properties:
+        bank_account:
+          $ref: '#/components/schemas/BankAccount'
+        verification_status:
+          type: string
+          enum:
+          - pending
+          - verified
+          - rejected
+    InviteManagerRequest:
+      type: object
+      required:
+      - email
+      - role
+      properties:
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+          - manager
+          - assistant_manager
+          - supervisor
+        name:
+          type: string
+          maxLength: 100
+        phone_number:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        send_invitation_email:
+          type: boolean
+          default: true
+    InvitationResponse:
+      type: object
+      required:
+      - invitation_id
+      - status
+      properties:
+        invitation_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - sent
+          - accepted
+          - expired
+        expires_at:
+          type: string
+          format: date-time
+        invited_user:
+          type: object
+          properties:
+            email:
+              type: string
+            name:
+              type: string
+            role:
+              type: string
+    ReviewSubmissionResponse:
+      type: object
+      required:
+      - submission_id
+      - status
+      properties:
+        submission_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - submitted
+          - under_review
+          - approved
+          - rejected
+        submitted_at:
+          type: string
+          format: date-time
+        estimated_review_time:
+          type: string
+        next_steps:
+          type: array
+          items:
+            type: string
+    PendingPartnersResponse:
+      type: object
+      required:
+      - partners
+      - pagination
+      properties:
+        partners:
+          type: array
+          items:
+            $ref: '#/components/schemas/PendingPartner'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    PartnerDetailsResponse:
+      type: object
+      required:
+      - partner
+      properties:
+        partner:
+          $ref: '#/components/schemas/Partner'
+    UpdatePartnerRequest:
+      type: object
+      properties:
+        contact_info:
+          type: object
+          properties:
+            phone_number:
+              type: string
+            email:
+              type: string
+        business_info:
+          type: object
+          properties:
+            description:
+              type: string
+            website:
+              type: string
+            social_media:
+              type: object
+              properties:
+                facebook:
+                  type: string
+                instagram:
+                  type: string
+                twitter:
+                  type: string
+        preferences:
+          type: object
+          properties:
+            notifications_enabled:
+              type: boolean
+            marketing_emails:
+              type: boolean
+    PartnerResponse:
+      type: object
+      required:
+      - partner
+      properties:
+        partner:
+          $ref: '#/components/schemas/Partner'
+    AddPartnerNoteRequest:
+      type: object
+      required:
+      - content
+      properties:
+        content:
+          type: string
+          maxLength: 1000
+        category:
+          type: string
+          enum:
+          - general
+          - issue
+          - follow_up
+          - approval
+          - rejection
+        is_private:
+          type: boolean
+          default: false
+        attachments:
+          type: array
+          items:
+            type: string
+            format: uri
+    PartnerNoteResponse:
+      type: object
+      required:
+      - note
+      properties:
+        note:
+          $ref: '#/components/schemas/PartnerNote'
+    PartnerApprovalRequest:
+      type: object
+      required:
+      - approval_decision
+      properties:
+        approval_decision:
+          type: string
+          enum:
+          - approved
+          - conditional_approval
+          - rejected
+        approval_conditions:
+          type: array
+          items:
+            type: string
+        rejection_reasons:
+          type: array
+          items:
+            type: string
+        approval_notes:
+          type: string
+          maxLength: 1000
+        approved_by:
+          type: string
+        approval_level:
+          type: string
+          enum:
+          - field_agent
+          - supervisor
+          - manager
+    PartnerApprovalResponse:
+      type: object
+      required:
+      - approval_status
+      properties:
+        approval_status:
+          type: string
+          enum:
+          - approved
+          - conditional_approval
+          - rejected
+        approved_at:
+          type: string
+          format: date-time
+        approved_by:
+          type: string
+        partner_status:
+          type: string
+          enum:
+          - active
+          - pending_setup
+          - rejected
+        next_steps:
+          type: array
+          items:
+            type: string
+        welcome_package_sent:
+          type: boolean
+    PartnerRejectionRequest:
+      type: object
+      required:
+      - rejection_reasons
+      properties:
+        rejection_reasons:
+          type: array
+          items:
+            type: string
+            enum:
+            - incomplete_documents
+            - invalid_business_info
+            - location_not_suitable
+            - poor_credit_history
+            - regulatory_compliance
+            - other
+        rejection_notes:
+          type: string
+          maxLength: 1000
+        can_reapply:
+          type: boolean
+          default: true
+        reapply_after_days:
+          type: integer
+          minimum: 30
+    PartnerRejectionResponse:
+      type: object
+      required:
+      - rejection_status
+      properties:
+        rejection_status:
+          type: string
+          enum:
+          - rejected
+        rejected_at:
+          type: string
+          format: date-time
+        rejected_by:
+          type: string
+        can_reapply:
+          type: boolean
+        reapply_after:
+          type: string
+          format: date
+        appeal_instructions:
+          type: string
+    Partner:
+      type: object
+      required:
+      - id
+      - name
+      - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        contact_info:
+          type: object
+          properties:
+            phone_number:
+              type: string
+            email:
+              type: string
+            secondary_phone:
+              type: string
+        business_info:
+          type: object
+          properties:
+            business_type:
+              type: string
+            description:
+              type: string
+            registration_number:
+              type: string
+            tax_id:
+              type: string
+            established_date:
+              type: string
+              format: date
+        status:
+          type: string
+          enum:
+          - draft
+          - pending_review
+          - under_review
+          - approved
+          - rejected
+          - active
+          - suspended
+          - inactive
+        kyc_status:
+          type: string
+          enum:
+          - not_started
+          - in_progress
+          - completed
+          - failed
+        documents_status:
+          type: string
+          enum:
+          - not_uploaded
+          - pending_review
+          - approved
+          - rejected
+        store:
+          $ref: '#/components/schemas/Store'
+        bank_account:
+          $ref: '#/components/schemas/BankAccount'
+        assigned_agent:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        last_activity:
+          type: string
+          format: date-time
+    PartnerSummary:
+      type: object
+      required:
+      - id
+      - name
+      - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        business_type:
+          type: string
+        status:
+          type: string
+        location:
+          type: object
+          properties:
+            city:
+              type: string
+            area:
+              type: string
+        assigned_agent:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        last_update:
+          type: string
+          format: date-time
+    PendingPartner:
+      type: object
+      required:
+      - id
+      - name
+      - submitted_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        business_type:
+          type: string
+        location:
+          type: object
+          properties:
+            address:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  format: double
+                lng:
+                  type: number
+                  format: double
+        submitted_at:
+          type: string
+          format: date-time
+        assigned_agent:
+          type: string
+        priority:
+          type: string
+          enum:
+          - low
+          - normal
+          - high
+          - urgent
+        documents_count:
+          type: integer
+        missing_requirements:
+          type: array
+          items:
+            type: string
+    Store:
+      type: object
+      required:
+      - id
+      - name
+      - address
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        address:
+          type: object
+          properties:
+            street:
+              type: string
+            building:
+              type: string
+            city:
+              type: string
+            state:
+              type: string
+            postal_code:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  format: double
+                lng:
+                  type: number
+                  format: double
+        contact_info:
+          type: object
+          properties:
+            phone_number:
+              type: string
+            email:
+              type: string
+            manager_name:
+              type: string
+        business_hours:
+          type: object
+        cuisine_types:
+          type: array
+          items:
+            type: string
+        special_features:
+          type: array
+          items:
+            type: string
+        delivery_zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeliveryZone'
+        delivery_modes:
+          type: array
+          items:
+            type: string
+        commission_settings:
+          $ref: '#/components/schemas/CommissionSettings'
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - inactive
+          - suspended
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    DeliveryZone:
+      type: object
+      required:
+      - id
+      - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        coordinates:
+          type: array
+          items:
+            type: object
+            properties:
+              lat:
+                type: number
+                format: double
+              lng:
+                type: number
+                format: double
+        delivery_fee:
+          type: number
+          format: decimal
+        minimum_order:
+          type: number
+          format: decimal
+        estimated_delivery_time:
+          type: integer
+        is_active:
+          type: boolean
+    CommissionSettings:
+      type: object
+      required:
+      - rate
+      - type
+      properties:
+        rate:
+          type: number
+          format: float
+        type:
+          type: string
+          enum:
+          - percentage
+          - fixed_amount
+        minimum_commission:
+          type: number
+          format: decimal
+        maximum_commission:
+          type: number
+          format: decimal
+        effective_from:
+          type: string
+          format: date
+    BankAccount:
+      type: object
+      required:
+      - id
+      - account_holder_name
+      - account_number
+      - bank_name
+      - iban
+      properties:
+        id:
+          type: string
+          format: uuid
+        account_holder_name:
+          type: string
+        account_number:
+          type: string
+        bank_name:
+          type: string
+        iban:
+          type: string
+        swift_code:
+          type: string
+        branch_code:
+          type: string
+        account_type:
+          type: string
+        currency:
+          type: string
+        is_verified:
+          type: boolean
+        verification_status:
+          type: string
+          enum:
+          - pending
+          - verified
+          - rejected
+        created_at:
+          type: string
+          format: date-time
+    Document:
+      type: object
+      required:
+      - id
+      - document_type
+      - file_url
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_type:
+          type: string
+        title:
+          type: string
+        file_url:
+          type: string
+          format: uri
+        file_size:
+          type: integer
+        mime_type:
+          type: string
+        expiry_date:
+          type: string
+          format: date
+        is_verified:
+          type: boolean
+        verification_status:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+        uploaded_at:
+          type: string
+          format: date-time
+        verified_at:
+          type: string
+          format: date-time
+        verified_by:
+          type: string
+    PartnerNote:
+      type: object
+      required:
+      - id
+      - content
+      - created_by
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        content:
+          type: string
+        category:
+          type: string
+        created_by:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        is_private:
+          type: boolean
+        attachments:
+          type: array
+          items:
+            type: string
+            format: uri
+    Task:
+      type: object
+      required:
+      - id
+      - title
+      - status
+      - priority
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum:
+          - pending
+          - in_progress
+          - completed
+          - cancelled
+        priority:
+          type: string
+          enum:
+          - low
+          - normal
+          - high
+          - urgent
+        assigned_to:
+          type: string
+          format: uuid
+        partner_id:
+          type: string
+          format: uuid
+        location:
+          type: object
+          properties:
+            address:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  format: double
+                lng:
+                  type: number
+                  format: double
+        scheduled_date:
+          type: string
+          format: date
+        due_date:
+          type: string
+          format: date-time
+        estimated_duration:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskNote'
+    TaskNote:
+      type: object
+      required:
+      - id
+      - content
+      - created_by
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        content:
+          type: string
+        created_by:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        is_private:
+          type: boolean
+        attachments:
+          type: array
+          items:
+            type: string
+            format: uri
+    DashboardStats:
+      type: object
+      required:
+      - partners_onboarded_today
+      - tasks_completed_today
+      - pending_reviews
+      properties:
+        partners_onboarded_today:
+          type: integer
+        tasks_completed_today:
+          type: integer
+        pending_reviews:
+          type: integer
+        active_partners:
+          type: integer
+        total_partners:
+          type: integer
+        completion_rate:
+          type: number
+          format: float
+    SystemAlert:
+      type: object
+      required:
+      - id
+      - type
+      - severity
+      - message
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+          - partner
+          - task
+          - system
+          - compliance
+        severity:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+        message:
+          type: string
+        action_required:
+          type: boolean
+        action_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+    PaginationMeta:
+      type: object
+      required:
+      - page
+      - limit
+      - total
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer

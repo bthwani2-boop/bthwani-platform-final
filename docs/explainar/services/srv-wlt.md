@@ -1,5 +1,8 @@
 ﻿# SRV-WLT - Wallet & Ledger
 
+**Version**: 1.0.0
+**Status**: READY
+
 ## 1. Overview
 
 The **WLT** service is the core financial service providing unified wallet and ledger operations for all BThwani platform financial transactions. It orchestrates double-entry ledger system with Wallet=Ledger invariants, internal wallet accounts, escrow/hold management, payment provider orchestration, settlement batching with dual-sign approvals, and COD policy enforcement.

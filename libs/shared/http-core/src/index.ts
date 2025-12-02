@@ -7,9 +7,11 @@
 
 export {
   httpClient,
+  fetchClient,
   createHttpClient,
   setTokenProvider,
   type HttpClientConfig,
+  type FetchRequestConfig,
   type TokenProvider,
   type AxiosInstance,
   type AxiosRequestConfig,

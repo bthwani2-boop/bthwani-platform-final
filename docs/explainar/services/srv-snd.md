@@ -1,5 +1,8 @@
 ﻿# SRV-SND - On-demand Services (Ø³Ù†Ø¯)
 
+**Version**: 1.0.0
+**Status**: READY
+
 ## 1. Overview
 
 The **SND** service (Ø³Ù†Ø¯) provides specialized services (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©) with chat-only tracking. **Note**: Instant Help requests have been migrated to DSH Thwani submodule.

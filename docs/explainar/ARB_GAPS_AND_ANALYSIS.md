@@ -434,7 +434,7 @@ private async handleCompleted(booking: BookingEntity): Promise<void> {
 
 ---
 
-**آخر تحديث**: 2025-01-15  
+**آخر تحديث**: 2025-11-26  
 **المراجع**:
 - `docs/explainar/services/srv-arb.md`
 - `services/srv-arb/README.md`

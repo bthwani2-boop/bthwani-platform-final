@@ -1,0 +1,139 @@
+﻿param(
+    [ValidateSet("Scan", "Cleanup", "Guards", "All")]
+    [string]$Mode = "All"
+)
+
+$ErrorActionPreference = "Stop"
+
+function Write-Section {
+    param(
+        [string]$Title
+    )
+    Write-Host "------------------------------------------------------------"
+    Write-Host $Title
+    Write-Host "------------------------------------------------------------"
+}
+
+# تحديد جذر المستودع
+$RepoRoot = Split-Path -Parent $PSScriptRoot
+
+Write-Host "============================================================"
+Write-Host "  BThwani - vv01 Orchestrator (Scan / Cleanup / Guards)"
+Write-Host "  RepoRoot: $RepoRoot"
+Write-Host "  Mode    : $Mode"
+Write-Host "============================================================"
+
+# =========================
+# SCAN
+# =========================
+if ($Mode -eq "Scan" -or $Mode -eq "All") {
+    Write-Section "[SCAN] Global tools versions (node / pnpm)"
+    try {
+        node -v
+    } catch {
+        Write-Host "node not found or not on PATH" -ForegroundColor Yellow
+    }
+    try {
+        pnpm -v
+    } catch {
+        Write-Host "pnpm not found or not on PATH" -ForegroundColor Yellow
+    }
+
+    Write-Section "[SCAN] Repo health"
+    if (Test-Path "$RepoRoot\scripts\scan-repo-health.ps1") {
+        & "$RepoRoot\scripts\scan-repo-health.ps1"
+    } else {
+        Write-Host "scan-repo-health.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    Write-Section "[SCAN] Legacy inventory"
+    if (Test-Path "$RepoRoot\scripts\scan-legacy-inventory.ps1") {
+        & "$RepoRoot\scripts\scan-legacy-inventory.ps1"
+    } else {
+        Write-Host "scan-legacy-inventory.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    Write-Host ""
+}
+
+# =========================
+# CLEANUP
+# =========================
+if ($Mode -eq "Cleanup" -or $Mode -eq "All") {
+    Write-Section "[CLEANUP] Legacy and backups"
+    if (Test-Path "$RepoRoot\scripts\cleanup-legacy-and-backups.ps1") {
+        & "$RepoRoot\scripts\cleanup-legacy-and-backups.ps1"
+    } else {
+        Write-Host "cleanup-legacy-and-backups.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    if (Test-Path "$RepoRoot\scripts\cleanup-accidental-files.ps1") {
+        & "$RepoRoot\scripts\cleanup-accidental-files.ps1"
+    } else {
+        Write-Host "cleanup-accidental-files.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    Write-Section "[CLEANUP] Master_OpenAPI & lock files"
+    if (Test-Path "$RepoRoot\scripts\cleanup-master-openapi.ps1") {
+        & "$RepoRoot\scripts\cleanup-master-openapi.ps1"
+    } else {
+        Write-Host "cleanup-master-openapi.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    Write-Host ""
+}
+
+# =========================
+# GUARDS
+# =========================
+if ($Mode -eq "Guards" -or $Mode -eq "All") {
+    Write-Section "[GUARDS] Baseline SSoT / versions / dashboards"
+    if (Test-Path "$RepoRoot\scripts\check-baseline-ssot.ps1") {
+        & "$RepoRoot\scripts\check-baseline-ssot.ps1"
+    } else {
+        Write-Host "check-baseline-ssot.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    if (Test-Path "$RepoRoot\scripts\check-ssot-package-versions.ps1") {
+        & "$RepoRoot\scripts\check-ssot-package-versions.ps1"
+    } else {
+        Write-Host "check-ssot-package-versions.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    Write-Section "[GUARDS] Lock files, legacy dirs, and main guards"
+    if (Test-Path "$RepoRoot\scripts\guard-lock-files.ps1") {
+        & "$RepoRoot\scripts\guard-lock-files.ps1"
+    } else {
+        Write-Host "guard-lock-files.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    if (Test-Path "$RepoRoot\scripts\guard-legacy-dirs.ps1") {
+        & "$RepoRoot\scripts\guard-legacy-dirs.ps1"
+    } else {
+        Write-Host "guard-legacy-dirs.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    if (Test-Path "$RepoRoot\scripts\check-all-guards.ps1") {
+        & "$RepoRoot\scripts\check-all-guards.ps1"
+    } else {
+        Write-Host "check-all-guards.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+
+    Write-Host ""
+}
+
+# =========================
+# STRUCT (ضمن All فقط)
+# =========================
+if ($Mode -eq "All") {
+    Write-Section "[STRUCT] Run surfaces struct catalog"
+    if (Test-Path "$RepoRoot\scripts\vv01-struct-surfaces.ps1") {
+        & "$RepoRoot\scripts\vv01-struct-surfaces.ps1" -RepoRoot $RepoRoot
+    } else {
+        Write-Host "vv01-struct-surfaces.ps1 not found; skipping." -ForegroundColor Yellow
+    }
+}
+
+Write-Host "============================================================"
+Write-Host "  vv01 Orchestrator finished. Mode: $Mode"
+Write-Host "============================================================"

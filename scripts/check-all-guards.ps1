@@ -44,17 +44,29 @@ Invoke-Guard "Routes parity (pnpm run check:parity)" {
     pnpm run check:parity
 }
 
-# ===== حارس Legacy dirs (نسخة واحدة فقط) =====
-Write-Host "------------------------------------------------------------"
-Write-Host "[GUARD] Legacy dirs (analyze + policy)" -ForegroundColor Yellow
-Write-Host "------------------------------------------------------------"
+# ===== حارس البنية - يستخدم config/STRUCT_REPO_TREE_TARGET.json =====
+Invoke-Guard "Repository Structure (config/STRUCT_REPO_TREE_TARGET.json)" {
+    & "$scriptDir\guards\repo-structure-guard.ps1"
+}
 
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "guard-legacy-dirs.ps1")
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "❌ Guard FAILED: Legacy dirs (exit code = $LASTEXITCODE)" -ForegroundColor Red
-    exit $LASTEXITCODE
-} else {
-    Write-Host "✅ Guard passed: Legacy dirs" -ForegroundColor Green
+# ===== حارس العقود - يقرأ من contracts/** =====
+Invoke-Guard "Contracts Integrity (contracts/**)" {
+    & "$scriptDir\guards\contracts-integrity-guard.js"
+}
+
+# ===== حارس Legacy - يبحث خارج legacy فقط =====
+Invoke-Guard "Legacy Files (outside legacy/)" {
+    & "$scriptDir\guards\legacy-files-guard.js"
+}
+
+# ===== حارس جديد - عدم إضافة Master_* جديد خارج contracts/** =====
+Invoke-Guard "Master Files Location (no Master_* outside contracts/)" {
+    & "$scriptDir\guards\master-files-location-guard.ps1"
+}
+
+# ===== حارس جديد - عدم وجود IA_MAP خارج المسارات المسموحة =====
+Invoke-Guard "IA_MAP Files Location (only in allowed paths)" {
+    & "$scriptDir\guards\ia-map-location-guard.ps1"
 }
 
 Write-Host ""

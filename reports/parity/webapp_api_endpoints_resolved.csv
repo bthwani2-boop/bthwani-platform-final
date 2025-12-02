@@ -1,0 +1,13 @@
+app,call_type,file,line_context,method,normalized_url,oas_match_type,oas_operation_id,oas_route_key,original_url,resolved_url,url
+webapp,apiClient,web/webapp\src\app\[locale]\login\page.tsx,"const response = await apiClient.post('/auth/login', { phone });",POST,/auth/login,no_match,,POST /auth/login,/auth/login,/auth/login,/auth/login
+webapp,apiClient,web/webapp\src\app\[locale]\verify\page.tsx,"const response = await apiClient.post('/auth/verify', {",POST,/auth/verify,no_match,,POST /auth/verify,/auth/verify,/auth/verify,/auth/verify
+webapp,apiClient,web/webapp\src\services\authService.ts,"const response = await apiClient.post('/auth/login', data);",POST,/auth/login,no_match,,POST /auth/login,/auth/login,/auth/login,/auth/login
+webapp,apiClient,web/webapp\src\services\authService.ts,"const response = await apiClient.post('/auth/verify', data);",POST,/auth/verify,no_match,,POST /auth/verify,/auth/verify,/auth/verify,/auth/verify
+webapp,apiClient,web/webapp\src\services\authService.ts,const response = await apiClient.post('/auth/refresh');,POST,/auth/refresh,no_match,,POST /auth/refresh,/auth/refresh,/auth/refresh,/auth/refresh
+webapp,apiClient,web/webapp\src\services\authService.ts,await apiClient.post('/auth/logout');,POST,/auth/logout,no_match,,POST /auth/logout,/auth/logout,/auth/logout,/auth/logout
+webapp,apiClient,web/webapp\src\services\authService.ts,const response = await apiClient.get('/auth/me');,GET,/auth/me,no_match,,GET /auth/me,/auth/me,/auth/me,/auth/me
+webapp,apiClient,web/webapp\src\services\dshService.ts,"const response = await apiClient.get('/dls/orders', { params });",GET,/dls/orders,exact,GENERAL:GET:/dls/orders,GET /dls/orders,/dls/orders,/dls/orders,/dls/orders
+webapp,apiClient,web/webapp\src\services\dshService.ts,const response = await apiClient.get(`/dls/orders/${orderId}`);,GET,`/dls/orders/${orderId}`,exact,GENERAL:GET:/dls/orders,GET /dls/orders,`/dls/orders/${orderId}`,/dls/orders,`/dls/orders/${orderId}`
+webapp,apiClient,web/webapp\src\services\dshService.ts,"const response = await apiClient.get('/dls/orders', { params });",POST,/dls/orders,exact,GENERAL:POST:/dls/orders,POST /dls/orders,/dls/orders,/dls/orders,/dls/orders
+webapp,apiClient,web/webapp\src\services\dshService.ts,"const response = await apiClient.post('/dls/quotes', data);",POST,/dls/quotes,no_match,,POST /dls/quotes,/dls/quotes,/dls/quotes,/dls/quotes
+webapp,apiClient_template,web/webapp\src\services\dshService.ts,,GET,/dls/orders/{orderId},no_match,,GET /dls/orders/{orderId},/dls/orders/{orderId},/dls/orders/{orderId},/dls/orders/{orderId}

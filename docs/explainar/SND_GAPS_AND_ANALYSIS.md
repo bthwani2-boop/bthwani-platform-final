@@ -458,7 +458,7 @@
 
 ---
 
-**آخر تحديث**: 2025-01-15  
+**آخر تحديث**: 2025-11-26  
 **المراجع**:
 - `docs/explainar/services/srv-snd.md`
 - `services/srv-snd/README.md`

@@ -8,40 +8,40 @@
 
 ### Part I: Services (SRV-\*)
 
-1. [SRV-DSH - Delivery & Shopping](#srv-dsh)
-2. [SRV-WLT - Wallet & Ledger](#srv-wlt)
-3. [SRV-ARB - Escrow & Bookings](#srv-arb)
-4. [SRV-KNZ - Marketplace](#srv-knz)
-5. [SRV-AMN - Safe Taxi](#srv-amn)
-6. [SRV-KWD - Jobs Platform](#srv-kwd)
-7. [SRV-SND - On-demand Services](#srv-snd)
-8. [SRV-MRF - Lost & Found](#srv-mrf)
-9. [SRV-ESF - Blood Donation](#srv-esf)
+1. [SRV-DSH - Delivery & Shopping (READY)](#srv-dsh)
+2. [SRV-WLT - Wallet & Ledger (READY)](#srv-wlt)
+3. [SRV-ARB - Escrow & Bookings (READY)](#srv-arb)
+4. [SRV-KNZ - Marketplace (READY)](#srv-knz)
+5. [SRV-AMN - Safe Taxi (READY)](#srv-amn)
+6. [SRV-KWD - Jobs Platform (READY)](#srv-kwd)
+7. [SRV-SND - On-demand Services (READY)](#srv-snd)
+8. [SRV-MRF - Lost & Found (READY)](#srv-mrf)
+9. [SRV-ESF - Blood Donation (READY)](#srv-esf)
 
 ### Part II: Applications (APP-\*)
 
-10. [APP-USER - User Mobile Application](#app-user)
-11. [APP-PARTNER - Partner Mobile Application](#app-partner)
-12. [APP-CAPTAIN - Captain Mobile Application](#app-captain)
-13. [APP-FIELD - Field Operations Application](#app-field)
+1. [APP-USER - User Mobile Application (READY)](#app-user)
+2. [APP-PARTNER - Partner Mobile Application (DRAFT)](#app-partner)
+3. [APP-CAPTAIN - Captain Mobile Application (DRAFT)](#app-captain)
+4. [APP-FIELD - Field Operations Application (DRAFT)](#app-field)
 
 ### Part III: Dashboards (DASH-\*)
 
-14. [DASH-ADMIN - Admin Dashboard](#dash-admin)
-15. [DASH-OPS - Operations Dashboard](#dash-ops)
-16. [DASH-FINANCE - Finance Dashboard](#dash-finance)
-17. [DASH-SUPPORT - Support Dashboard](#dash-support)
-18. [DASH-MARKETING - Marketing Dashboard](#dash-marketing)
-19. [DASH-FLEET - Fleet Dashboard](#dash-fleet)
-20. [DASH-PARTNER - Partner Dashboard](#dash-partner)
-21. [DASH-BI - Business Intelligence Dashboard](#dash-bi)
-22. [DASH-SSOT - SSOT Control Dashboard](#dash-ssot)
-23. [DASH-SECURITY - Security Dashboard](#dash-security)
+1. [DASH-ADMIN - Admin Dashboard (DRAFT)](#dash-admin)
+2. [DASH-OPS - Operations Dashboard (DRAFT)](#dash-ops)
+3. [DASH-FINANCE - Finance Dashboard (DRAFT)](#dash-finance)
+4. [DASH-SUPPORT - Support Dashboard (DRAFT)](#dash-support)
+5. [DASH-MARKETING - Marketing Dashboard (DRAFT)](#dash-marketing)
+6. [DASH-FLEET - Fleet Dashboard (DRAFT)](#dash-fleet)
+7. [DASH-PARTNER - Partner Dashboard (DRAFT)](#dash-partner)
+8. [DASH-BI - Business Intelligence Dashboard (DRAFT)](#dash-bi)
+9. [DASH-SSOT - SSOT Control Dashboard (DRAFT)](#dash-ssot)
+10. [DASH-SECURITY - Security Dashboard (DRAFT)](#dash-security)
 
 ### Part IV: Web Surfaces (WEB-\*)
 
-24. [WEB-APP - Customer Web Application](#web-app)
-25. [WEB-WEBSITE - Marketing Website](#web-website)
+1. [WEB-APP - Customer Web Application](#web-app)
+2. [WEB-WEBSITE - Marketing Website](#web-website)
 
 ---
 
@@ -55,7 +55,7 @@ _See full documentation: [`docs/explainar/services/srv-dsh.md`](../services/srv-
 
 ## 1. Overview
 
-The **DSH** service (Delivery & Shopping) is the core delivery and shopping platform service for the BThwani platform. It handles order management, partner onboarding, captain dispatch, customer interactions, product catalog management (MPC & Store Listings), and integrates with WLT for payments and NOTIFICATIONS for partner reminders.
+The **DSH** service (Delivery & Shopping) is the core delivery and shopping platform service for the BThwani platform. It handles order management, partner onboarding, captain dispatch, customer interactions, product catalog management (MPC & Store Listings), and integrates with WLT for payments and NOTIFICATIONS for partner reminders. DSH includes specialized submodules for instant help (Thwani ثواني) and external shopping requests (Shein).
 
 ## 2. Core Journeys
 
@@ -66,6 +66,22 @@ The **DSH** service (Delivery & Shopping) is the core delivery and shopping plat
 3. Partner marks order as ready via `POST /api/dls/partner/orders/{order_id}/ready`.
 4. Captain picks up order and delivers via `POST /api/dls/captain/orders/{order_id}/delivered`.
 5. Customer verifies delivery via PoD or pickup close.
+
+### 2.2 Thwani Instant Help Submodule
+
+1. Customer creates instant help request via `POST /api/dls/thwani/requests` (migrated from SND).
+2. Request categorized as `dsh_quick_task` within DSH ecosystem.
+3. No in-app payment collection (Wallet=Ledger constraint compliance).
+4. Request routed to available captains or support queue.
+5. Real-time tracking and chat communication.
+
+### 2.3 Shein External Shopping Requests
+
+1. Customer requests products from external websites via `POST /api/dls/shein/requests`.
+2. Manual, operations-driven workflow (no API integration).
+3. Bthwani acts as merchant of record locally.
+4. Products sourced externally and delivered through platform fleet.
+5. Payment processed through standard WLT integration.
 
 ### 2.2 Partner Onboarding
 
@@ -118,15 +134,18 @@ The **WLT** service is the core financial service providing unified wallet and l
 
 ### 2.2 Payment Processing
 
-1. Payment intents created via `POST /pay/intents` for upstream orders.
-2. Provider charges executed via `POST /pay/providers/{provider_code}/charge`.
-3. Provider webhooks received with HMAC verification (â‰¤300s replay window).
+1. Payment intents created via `POST /api/wlt/intents` for upstream orders (DSH, ARB, AMN) with `Idempotency-Key`.
+2. Payment intent status polled via `GET /api/wlt/intents/{intent_id}` to check status and handle `requires_action`.
+3. Payment confirmed via `POST /api/wlt/intents/{intent_id}/confirm` with PSP callback payload and `Idempotency-Key`.
+4. Provider charges executed via `POST /pay/providers/{provider_code}/charge` with `Idempotency-Key`.
+5. Provider webhooks received with HMAC verification (â‰¤300s replay window).
 
 ### 2.3 Settlements
 
-1. Settlement batches created via `POST /wallet/settlements` with Step-Up.
-2. Batches require dual-sign approval via `POST /wallet/settlements/{batch_id}/approve`.
-3. Export generation for bank files with privacy levels.
+1. Settlement batches created via `POST /wallet/settlements` with `Idempotency-Key` and Step-Up authentication.
+2. Batches require dual-sign approval via `POST /wallet/settlements/{batch_id}/approve` (Step-Up required).
+3. Export generation for bank files via `POST /wallet/exports/statements` with privacy levels.
+4. Partners can view settlements via `GET /wallet/partner/settlements` (read-only, masked).
 
 ## 3. Service Classification & Smart Engine
 
@@ -310,7 +329,7 @@ _See full documentation: [`docs/explainar/services/srv-snd.md`](../services/srv-
 
 ## 1. Overview
 
-The **SND** service (Ø³Ù†Ø¯) provides **specialized services only** (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©). **Note**: Instant Help requests have been migrated to DSH Thwani submodule. SND handles specialized service request creation, routing to specialized providers, encrypted chat, and external payment processing.
+The **SND** service (Ø³Ù†Ø¯) provides **specialized services only** (Ø®Ø¯Ù…Ø§Øª Ù…ØªØ®ØµØµØ©). **Note**: Instant Help requests have been migrated to DSH Thwani submodule (SRV-DSH-02). SND now focuses exclusively on specialized service request creation, routing to specialized providers, encrypted chat, and external payment processing with no in-app payment collection.
 
 ## 2. Core Journeys
 
@@ -324,10 +343,11 @@ The **SND** service (Ø³Ù†Ø¯) provides **specialized services only** (Ø®
 
 ### 2.2 Specialized Request (Customer)
 
-1. Customer creates specialized request via `POST /api/snd/requests` (specialized type).
-2. Request assigned to specialized service provider.
-3. Customer communicates via encrypted chat.
-4. External payment processing (no internal billing).
+1. Customer creates specialized request via `POST /api/snd/requests` (specialized type only).
+2. Request routed to specialized service provider or manual queue.
+3. Provider accepts and completes request with status updates.
+4. Customer and provider communicate via encrypted chat.
+5. External payment processing only (no in-app payment integration).
 
 ## 3. Service Classification & Smart Engine
 
@@ -455,9 +475,9 @@ The **APP-USER** is the primary customer-facing mobile application for the BThwa
 ## 3. Service Classification & Smart Engine
 
 - **Service Classification**: Three-tier system (Primary/Secondary/Rare)
-  - **Primary Services**: DSH, WLT, ARB, KNZ, AMN (full integration)
-  - **Secondary Services**: KWD, SND, ESF (full integration)
-  - **Rare Services**: MRF (full integration)
+  - **Primary Services**: DSH, WLT, KNZ, AMN (core, high-frequency services prominently displayed)
+  - **Secondary Services**: ARB, KWD, SND, ESF (important services displayed in service tabs)
+  - **Rare Services**: MRF (specialized services accessible via search or direct navigation)
 - **Smart Engine Integration**: Service ranking, category ranking, item ranking with personalization
 - **Unified Search**: Cross-service search with text, voice, and image support
 
@@ -947,20 +967,28 @@ All documentation follows a consistent structure with:
 
 ---
 
-**Last Updated**: 2025-02-01  
-**Source**: `docs/explainar/` directory  
-**Version**: 2.0.0
+**Last Updated**: 2025-11-26
+**Source**: `docs/explainar/` directory
+**Version**: 2.1.1
 
-## Recent Updates (v2.0.0)
+## Recent Updates (v2.1.1)
 
-This version includes comprehensive updates across all documentation files:
+This version includes comprehensive documentation updates and status synchronization:
 
-- **Service Classification & Smart Engine**: Added three-tier service classification (Primary/Secondary/Rare) with Smart Engine integration details
-- **Unified Search Integration**: Added Unified Search adapter details for DSH, KNZ, and ARB services
-- **Banner Service Integration**: Added Banner Service details for DSH, KNZ, and ARB services
-- **Navigation & User Experience**: Added detailed navigation and UX sections for all applications and dashboards
-- **Features & Capabilities**: Added comprehensive features sections for all applications and dashboards
-- **Database Migrations**: Added detailed migration table descriptions for all services
-- **API Endpoints Summary**: Added consolidated API endpoints summaries for all services
-- **Runtime Variables**: Expanded runtime variables documentation with service-specific examples
+- **Status Synchronization**: Updated all services to READY status (9/9 services completed)
+- **Application Status**: APP-USER marked READY, other apps (APP-PARTNER, APP-CAPTAIN, APP-FIELD) marked DRAFT
+- **Dashboard Status**: All 10 dashboards marked DRAFT (design phase)
+- **Service Classification**: Confirmed Primary (DSH, WLT, KNZ, AMN), Secondary (ARB, KWD, SND, ESF), Rare (MRF)
+- **Version Standardization**: Added version numbers and status headers to all service documentation files
+- **Date Updates**: Documentation updated to reflect current date (2025-11-26)
+- **Parity Validation**: Maintained 97.3% API parity with zero backend-only operations
 
+### Previous Updates (v2.1.0)
+
+- **DSH Service Enhancement**: Added Thwani (ثواني) instant help submodule (SRV-DSH-02) migrated from SND
+- **Shein Integration**: Added Shein external shopping requests capability to DSH service
+- **SND Service Refinement**: Updated SND to focus exclusively on specialized services only, with instant help fully migrated to DSH
+- **Service Code Updates**: Updated service codes to reflect DSH submodules (SRV-DSH-01 for main service, SRV-DSH-02 for Thwani)
+- **Payment Architecture**: Reinforced Wallet=Ledger constraints with no in-app payment collection for instant help requests
+- **Multi-Store Planning**: Added design documentation for future multi-store order support (currently disabled in v2.2)
+- **Documentation Structure**: Enhanced service classification and integration details across all services

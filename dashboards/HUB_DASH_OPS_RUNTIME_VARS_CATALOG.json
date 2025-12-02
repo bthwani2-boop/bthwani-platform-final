@@ -1,0 +1,302 @@
+[
+    {
+        "var_key": "VAR_AMN_ALLOWED_REGIONS",
+        "scope": "AMN",
+        "default_value": "[\"sanaa\",\"aden\",\"taiz\"]",
+        "service_ref": "AMN",
+        "description": "قائمة المناطق المفعلة لخدمة النقل الآمن",
+        "status": "DRAFT",
+        "notes": "قيم افتراضية آمنة - قابلة للتعديل من لوحة التحكم"
+    },
+    {
+        "var_key": "VAR_AMN_BASE_FARE_YER",
+        "scope": "AMN",
+        "default_value": "300",
+        "service_ref": "AMN",
+        "description": "الأجرة الأساسية لخدمة أماني (YER) - حسب SSOT لصنعاء",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 300 YER for Sanaa"
+    },
+    {
+        "var_key": "VAR_AMN_CANCEL_FEE_YER",
+        "scope": "AMN",
+        "default_value": "200",
+        "service_ref": "AMN",
+        "description": "رسوم الإلغاء بعد نافذة الإلغاء المجاني (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 200 YER"
+    },
+    {
+        "var_key": "VAR_AMN_CANCEL_FREE_WINDOW_MINUTES",
+        "scope": "AMN",
+        "default_value": "3",
+        "service_ref": "AMN",
+        "description": "نافذة الإلغاء المجاني بالدقائق من وقت إنشاء الرحلة",
+        "status": "DRAFT",
+        "notes": "Default: 3 minutes"
+    },
+    {
+        "var_key": "VAR_AMN_MATCH_BATCH_SIZE",
+        "scope": "AMN",
+        "default_value": "10",
+        "service_ref": "AMN",
+        "description": "عدد الكباتن المرسل لهم عرض في كل دفعة",
+        "status": "DRAFT",
+        "notes": "Default: 10 captains per batch"
+    },
+    {
+        "var_key": "VAR_AMN_MAX_MALE_AGE_WITHOUT_MAHRAM",
+        "scope": "AMN",
+        "default_value": "14",
+        "service_ref": "AMN",
+        "description": "الحد الأقصى لعمر الذكور بدون محرم (بالسنوات)",
+        "status": "DRAFT",
+        "notes": "SSOT requirement: max 14 years for males without mahram"
+    },
+    {
+        "var_key": "VAR_AMN_MAX_MATCH_RADIUS_KM",
+        "scope": "AMN",
+        "default_value": "10",
+        "service_ref": "AMN",
+        "description": "أقصى نصف قطر بالكيلومترات للبحث عن كباتن متاحين",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 10 km"
+    },
+    {
+        "var_key": "VAR_AMN_MAX_TRIP_DURATION_HOURS",
+        "scope": "AMN",
+        "default_value": "24",
+        "service_ref": "AMN",
+        "description": "الحد الأقصى لمدة الرحلة بالساعات",
+        "status": "DRAFT",
+        "notes": "Default: 24 hours"
+    },
+    {
+        "var_key": "VAR_AMN_MIN_FARE_YER",
+        "scope": "AMN",
+        "default_value": "600",
+        "service_ref": "AMN",
+        "description": "الحد الأدنى للأجرة لخدمة أماني (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 600 YER"
+    },
+    {
+        "var_key": "VAR_AMN_NEGOTIATION_ENABLED",
+        "scope": "AMN",
+        "default_value": "true",
+        "service_ref": "AMN",
+        "description": "تفعيل التفاوض على الأجرة (80-120%) في خدمة أمانة",
+        "status": "DRAFT",
+        "notes": "Guard: G-PARITY>=0.90; Scope: City>Region>Global"
+    },
+    {
+        "var_key": "VAR_AMN_NEGOTIATION_MAX_PCT",
+        "scope": "AMN",
+        "default_value": "120",
+        "service_ref": "AMN",
+        "description": "الحد الأعلى لنسبة التفاوض من السعر المحسوب (٪)",
+        "status": "DRAFT",
+        "notes": "Default: 120%"
+    },
+    {
+        "var_key": "VAR_AMN_NEGOTIATION_MAX_ROUNDS",
+        "scope": "AMN",
+        "default_value": "2",
+        "service_ref": "AMN",
+        "description": "الحد الأقصى لعدد جولات التفاوض",
+        "status": "DRAFT",
+        "notes": "Guard: G-AMN-NEGOTIATION; Default: 2 rounds"
+    },
+    {
+        "var_key": "VAR_AMN_NEGOTIATION_MIN_PCT",
+        "scope": "AMN",
+        "default_value": "80",
+        "service_ref": "AMN",
+        "description": "الحد الأدنى لنسبة التفاوض من السعر المحسوب (٪)",
+        "status": "DRAFT",
+        "notes": "Default: 80%"
+    },
+    {
+        "var_key": "VAR_AMN_NEGOTIATION_ROUND_TIMEOUT_SECONDS",
+        "scope": "AMN",
+        "default_value": "90",
+        "service_ref": "AMN",
+        "description": "الوقت الأقصى بالثواني لكل جولة تفاوض",
+        "status": "DRAFT",
+        "notes": "Default: 90 seconds per round"
+    },
+    {
+        "var_key": "VAR_AMN_NIGHT_END_HOUR",
+        "scope": "AMN",
+        "default_value": "6",
+        "service_ref": "AMN",
+        "description": "ساعة نهاية الأجرة الليلية (24-hour format)",
+        "status": "DRAFT",
+        "notes": "Default: 6 (6 AM)"
+    },
+    {
+        "var_key": "VAR_AMN_NIGHT_START_HOUR",
+        "scope": "AMN",
+        "default_value": "20",
+        "service_ref": "AMN",
+        "description": "ساعة بداية الأجرة الليلية (24-hour format)",
+        "status": "DRAFT",
+        "notes": "Default: 20 (8 PM)"
+    },
+    {
+        "var_key": "VAR_AMN_NIGHT_SURCHARGE_PCT",
+        "scope": "AMN",
+        "default_value": "10",
+        "service_ref": "AMN",
+        "description": "نسبة إضافية للأجرة الليلية (٪) من 20:00-06:00",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 10%"
+    },
+    {
+        "var_key": "VAR_AMN_OPS_ADMIN_IDS",
+        "scope": "GLOBAL",
+        "default_value": "",
+        "service_ref": "GLOBAL",
+        "description": "قائمة معرفات المستخدمين للمدراء/العمليات الذين يجب إشعارهم عند SOS (مفصولة بفواصل)",
+        "status": "DRAFT",
+        "notes": "Format: comma-separated user IDs; Scope: City>Global"
+    },
+    {
+        "var_key": "VAR_AMN_PER_MIN_RATE_YER",
+        "scope": "AMN",
+        "default_value": "20",
+        "service_ref": "AMN",
+        "description": "سعر الدقيقة الواحدة لخدمة أماني (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 20 YER/min"
+    },
+    {
+        "var_key": "VAR_AMN_QUOTE_EXPIRY_MINUTES",
+        "scope": "AMN",
+        "default_value": "5",
+        "service_ref": "AMN",
+        "description": "مدة صلاحية عرض السعر بالدقائق",
+        "status": "DRAFT",
+        "notes": "Default: 5 minutes"
+    },
+    {
+        "var_key": "VAR_AMN_SLAB_0_5_KM_RATE_YER",
+        "scope": "AMN",
+        "default_value": "80",
+        "service_ref": "AMN",
+        "description": "سعر الكيلومتر للشريحة 0-5 كم (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 80 YER/km"
+    },
+    {
+        "var_key": "VAR_AMN_SLAB_10_15_KM_RATE_YER",
+        "scope": "AMN",
+        "default_value": "60",
+        "service_ref": "AMN",
+        "description": "سعر الكيلومتر للشريحة 10-15 كم (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 60 YER/km"
+    },
+    {
+        "var_key": "VAR_AMN_SLAB_15_PLUS_KM_RATE_YER",
+        "scope": "AMN",
+        "default_value": "55",
+        "service_ref": "AMN",
+        "description": "سعر الكيلومتر للشريحة أكثر من 15 كم (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 55 YER/km"
+    },
+    {
+        "var_key": "VAR_AMN_SLAB_5_10_KM_RATE_YER",
+        "scope": "AMN",
+        "default_value": "70",
+        "service_ref": "AMN",
+        "description": "سعر الكيلومتر للشريحة 5-10 كم (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 70 YER/km"
+    },
+    {
+        "var_key": "VAR_AMN_SOS_EMERGENCY_CONTACTS_ADEN",
+        "scope": "AMN",
+        "default_value": "[]",
+        "service_ref": "AMN",
+        "description": "قائمة جهات اتصال الطوارئ لعدن",
+        "status": "DRAFT",
+        "notes": "Format: JSON array of contacts"
+    },
+    {
+        "var_key": "VAR_AMN_SOS_EMERGENCY_CONTACTS_DEFAULT",
+        "scope": "GLOBAL",
+        "default_value": "[]",
+        "service_ref": "AMN",
+        "description": "قائمة جهات اتصال الطوارئ الافتراضية (JSON array)",
+        "status": "DRAFT",
+        "notes": "Format: [{\\type\\\":\\\"phone\\\"|\\\"whatsapp\\\"|\\\"email\\\"",
+        "null": [
+            "\\\"value\\\":\\\"...\\\"}]\""
+        ]
+    },
+    {
+        "var_key": "VAR_AMN_SOS_EMERGENCY_CONTACTS_SANA",
+        "scope": "AMN",
+        "default_value": "[]",
+        "service_ref": "AMN",
+        "description": "قائمة جهات اتصال الطوارئ لصنعاء",
+        "status": "DRAFT",
+        "notes": "Format: JSON array of contacts"
+    },
+    {
+        "var_key": "VAR_AMN_SOS_EMERGENCY_CONTACTS_TAIZ",
+        "scope": "AMN",
+        "default_value": "[]",
+        "service_ref": "AMN",
+        "description": "قائمة جهات اتصال الطوارئ لتعز",
+        "status": "DRAFT",
+        "notes": "Format: JSON array of contacts"
+    },
+    {
+        "var_key": "VAR_AMN_SOS_RESPONSE_TIMEOUT_SECONDS",
+        "scope": "AMN",
+        "default_value": "300",
+        "service_ref": "AMN",
+        "description": "الوقت الأقصى بالثواني لاستجابة SOS",
+        "status": "DRAFT",
+        "notes": "Default: 300 seconds (5 minutes)"
+    },
+    {
+        "var_key": "VAR_AMN_WAITING_FEE_PER_MIN_YER",
+        "scope": "AMN",
+        "default_value": "25",
+        "service_ref": "AMN",
+        "description": "رسوم الانتظار لكل دقيقة بعد الفترة المجانية (YER)",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Region>Global; Default: 25 YER/min"
+    },
+    {
+        "var_key": "VAR_AMN_WAITING_FREE_MINUTES",
+        "scope": "AMN",
+        "default_value": "3",
+        "service_ref": "AMN",
+        "description": "عدد الدقائق المجانية قبل تطبيق رسوم الانتظار",
+        "status": "DRAFT",
+        "notes": "Default: 3 minutes"
+    },
+    {
+        "var_key": "VAR_API_CLIENT_BASE_URL",
+        "scope": "GLOBAL",
+        "default_value": "https://api.bthwani.com",
+        "service_ref": "GLOBAL",
+        "description": "Base URL consumed by @bthwani/api-clients",
+        "status": "LOCKED",
+        "notes": "Changes require decision and oas:all"
+    },
+    {
+        "var_key": "VAR_CHAT_RETENTION_DAYS",
+        "scope": "GLOBAL",
+        "default_value": "30",
+        "service_ref": "GLOBAL",
+        "description": "عدد أيام الاحتفاظ بسجلات الدردشة",
+        "status": "DRAFT",
+        "notes": "Requires privacy approval"
+    }
+]

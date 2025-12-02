@@ -1,0 +1,173 @@
+[
+    {
+        "var_key": "VAR_CHAT_RETENTION_DAYS",
+        "scope": "GLOBAL",
+        "default_value": "30",
+        "service_ref": "GLOBAL",
+        "description": "عدد أيام الاحتفاظ بسجلات الدردشة",
+        "status": "DRAFT",
+        "notes": "Requires privacy approval"
+    },
+    {
+        "var_key": "VAR_SUPPORT_TICKET_AUTO_ASSIGN",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل التعيين التلقائي للتذاكر",
+        "status": "DRAFT",
+        "notes": "Scope: Global; Auto-assign tickets to available agents"
+    },
+    {
+        "var_key": "VAR_SUPPORT_TICKET_SLA_HOURS",
+        "scope": "GLOBAL",
+        "default_value": "24",
+        "service_ref": "GLOBAL",
+        "description": "الحد الأقصى للساعات للرد على التذكرة (SLA)",
+        "status": "DRAFT",
+        "notes": "Default: 24 hours; Scope: Global"
+    },
+    {
+        "var_key": "VAR_SUPPORT_TICKET_PRIORITY_ESCALATION",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل التصعيد التلقائي للتذاكر عالية الأولوية",
+        "status": "DRAFT",
+        "notes": "Scope: Global; Auto-escalate high priority tickets"
+    },
+    {
+        "var_key": "VAR_SUPPORT_CHAT_ENCRYPTION_KEY",
+        "scope": "GLOBAL",
+        "default_value": "PLACEHOLDER_SUPPORT_CHAT_KEY",
+        "service_ref": "GLOBAL",
+        "description": "مفتاح التشفير للدردشة (64 hex characters = 32 bytes)",
+        "status": "DRAFT",
+        "notes": "Vault reference - encrypted; يجب أن يكون 64 hex chars"
+    },
+    {
+        "var_key": "VAR_SUPPORT_EXPORT_MASKING_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل إخفاء PII في عمليات التصدير",
+        "status": "DRAFT",
+        "notes": "Guard: G-PRIVACY-EXPORT; Scope: Global"
+    },
+    {
+        "var_key": "VAR_SUPPORT_WALLET_SNAPSHOT_MASKING",
+        "scope": "WLT",
+        "default_value": "true",
+        "service_ref": "WLT",
+        "description": "تفعيل إخفاء PII في لقطات الحساب",
+        "status": "DRAFT",
+        "notes": "Guard: G-PRIVACY-EXPORT; Scope: WLT"
+    },
+    {
+        "var_key": "VAR_SUPPORT_ATTACHMENT_MAX_SIZE_MB",
+        "scope": "GLOBAL",
+        "default_value": "10",
+        "service_ref": "GLOBAL",
+        "description": "الحد الأقصى لحجم المرفق بالميجابايت",
+        "status": "DRAFT",
+        "notes": "Scope: Global; Maximum attachment file size"
+    },
+    {
+        "var_key": "VAR_SUPPORT_ATTACHMENT_ALLOWED_TYPES",
+        "scope": "GLOBAL",
+        "default_value": "pdf,doc,docx,jpg,jpeg,png",
+        "service_ref": "GLOBAL",
+        "description": "أنواع الملفات المسموحة للمرفقات (مفصولة بفواصل)",
+        "status": "DRAFT",
+        "notes": "Scope: Global; Comma-separated file types"
+    },
+    {
+        "var_key": "VAR_SUPPORT_AV_SCAN_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل فحص مضاد للفيروسات للمرفقات",
+        "status": "DRAFT",
+        "notes": "Guard: G-SCAN-AV; Scope: Global"
+    },
+    {
+        "var_key": "VAR_SUPPORT_NOTE_ENCRYPTION_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل تشفير الملاحظات الداخلية",
+        "status": "DRAFT",
+        "notes": "Guard: G-PRIVACY-EXPORT; Scope: Global"
+    },
+    {
+        "var_key": "VAR_SUPPORT_REDACT_AUTO_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "false",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل التصحيح التلقائي لـ PII في نصوص الدردشة",
+        "status": "DRAFT",
+        "notes": "Scope: Global; Auto-redact PII from chat transcripts"
+    },
+    {
+        "var_key": "VAR_SUPPORT_WEBHOOK_HMAC_SECRET",
+        "scope": "GLOBAL",
+        "default_value": "PLACEHOLDER_WEBHOOK_HMAC_SECRET",
+        "service_ref": "GLOBAL",
+        "description": "مفتاح HMAC للتحقق من webhooks الواردة",
+        "status": "DRAFT",
+        "notes": "Vault reference - encrypted; Guard: G-WEBHOOK-HMAC≤300s"
+    },
+    {
+        "var_key": "VAR_SUPPORT_WEBHOOK_REPLAY_WINDOW_SEC",
+        "scope": "GLOBAL",
+        "default_value": "300",
+        "service_ref": "GLOBAL",
+        "description": "نافذة منع إعادة تشغيل Webhook (بالثواني)",
+        "status": "DRAFT",
+        "notes": "Guard: G-WEBHOOK-HMAC≤300s; Scope: Global"
+    },
+    {
+        "var_key": "VAR_SUPPORT_UNMASK_APPROVAL_REQUIRED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "يتطلب اعتماد مزدوج لإلغاء التمويه",
+        "status": "DRAFT",
+        "notes": "Guard: G-STEPUP-GUARD; Scope: Global"
+    },
+    {
+        "var_key": "VAR_SUPPORT_EXPORT_JOB_TTL_HOURS",
+        "scope": "GLOBAL",
+        "default_value": "24",
+        "service_ref": "GLOBAL",
+        "description": "مدة صلاحية وظيفة التصدير قبل الحذف التلقائي (بالساعات)",
+        "status": "DRAFT",
+        "notes": "Default: 24 hours; Scope: Global"
+    },
+    {
+        "var_key": "VAR_DSH_SUPPORT_DISPUTE_AUTO_ASSIGN",
+        "scope": "DSH",
+        "default_value": "true",
+        "service_ref": "DSH",
+        "description": "تفعيل التعيين التلقائي لنزاعات DSH",
+        "status": "DRAFT",
+        "notes": "Scope: DSH; Auto-assign DSH disputes to support agents"
+    },
+    {
+        "var_key": "VAR_KNZ_SUPPORT_ABUSE_AUTO_ESCALATE",
+        "scope": "KNZ",
+        "default_value": "true",
+        "service_ref": "KNZ",
+        "description": "تفعيل التصعيد التلقائي لتقارير إساءة KNZ",
+        "status": "DRAFT",
+        "notes": "Scope: KNZ; Auto-escalate KNZ abuse reports"
+    },
+    {
+        "var_key": "VAR_WLT_SUPPORT_SNAPSHOT_RETENTION_DAYS",
+        "scope": "WLT",
+        "default_value": "7",
+        "service_ref": "WLT",
+        "description": "عدد أيام الاحتفاظ بلقطات الحساب",
+        "status": "DRAFT",
+        "notes": "Scope: WLT; Snapshot retention period"
+    }
+]

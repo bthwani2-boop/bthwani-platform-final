@@ -475,6 +475,6 @@ CREATE INDEX idx_heatmap_tiles_demand ON heatmap_tiles_demand(tile_id, time_buck
 ---
 
 **تم إعداد هذه المواصفات بواسطة**: AI Assistant  
-**آخر تحديث**: 2025-01-15  
+**آخر تحديث**: 2025-11-26  
 **الإصدار**: 1.0.0
 

@@ -1,0 +1,512 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BThwani Repository Structure Target (SSoT)",
+  "description": "Ø§Ù„Ø´Ø¬Ø±Ø© Ø§Ù„Ù…Ø³ØªÙ‡Ø¯ÙØ© Ø§Ù„Ø±Ø³Ù…ÙŠØ© Ù„Ù„Ù…Ø³ØªÙˆØ¯Ø¹ - Ø£ÙŠ Ø§Ù†Ø­Ø±Ø§Ù ÙŠÙØ¹ØªØ¨Ø± Ù…Ø®Ø§Ù„ÙØ©",
+  "version": "2.1.0-phase2",
+  "lastUpdated": "2025-11-29T17:30:00.000Z",
+  "phase2_status": "COMPLETED - Target directories created",
+  
+  "allowedRootFolders": [
+    "apps",
+    "web",
+    "services",
+    "libs",
+    "contracts",
+    "runtime",
+    "TRACEABILITY",
+    "traces",
+    "dashboards",
+    "designsystem",
+    "immutable",
+    "registry",
+    "artifacts",
+    "reports",
+    "scripts",
+    "config",
+    "docs",
+    "legacy",
+    "tools",
+    "parity",
+    "oas",
+    "governance",
+    "guards",
+    "shared",
+    "security",
+    "infra",
+    "docker",
+    "ci",
+    "migrations",
+    "test",
+    "tests",
+    "ops",
+    "release",
+    "decisions",
+    "snapshots",
+    "security_headers",
+    "src",
+    "tmp",
+    "coverage",
+    "dist",
+    "node_modules",
+    ".github",
+    ".cursor",
+    ".nx",
+    ".vscode"
+  ],
+  
+  "allowedRootFiles": [
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tsconfig.json",
+    "tsconfig.base.json",
+    "tsconfig.build.json",
+    "tsconfig.eslint.json",
+    "nx.json",
+    "nest-cli.json",
+    "jest.config.js",
+    "vitest.workspace.ts",
+    "playwright.config.ts",
+    "mikro-orm.config.ts",
+    "ecosystem.config.js",
+    "docker-compose.yml",
+    "docker-compose.production.yml",
+    "eas.json",
+    "app.json",
+    "README.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    ".gitignore",
+    ".prettierrc",
+    ".eslintrc.js",
+    ".editorconfig",
+    ".nvmrc",
+    ".node-version",
+    ".env.example"
+  ],
+  
+  "forbiddenPatterns": {
+    "globalForbidden": [
+      "*.backup*",
+      "*.bak*",
+      "*.old*",
+      "temp-*",
+      "TempProject*",
+      "*.tmp"
+    ],
+    "forbiddenDirs": [
+      "backup",
+      "backups",
+      "old",
+      "TempProject"
+    ],
+    "allowedOnlyIn": {
+      "legacy": ["backup", "backups", "old", "TempProject", "*.backup*", "*.bak*", "*.old*"]
+    }
+  },
+  
+  "ssotLocations": {
+    "openapi": {
+      "master": "contracts/master/Master_OpenAPI.yaml",
+      "services": "contracts/services/",
+      "legacyAllowed": ["oas/"]
+    },
+    "screens": {
+      "master": "contracts/ui/Master_SCREENS_CATALOG.csv",
+      "hubs": "dashboards/HUB_*_SCREENS_CATALOG.csv",
+      "artifacts": "artifacts/final-build/SCREENS_CATALOG.csv"
+    },
+    "traceability": {
+      "master": "contracts/trace/Master_TRACEABILITY.csv",
+      "hubs": "dashboards/HUB_*_TRACEABILITY.csv",
+      "artifacts": "artifacts/final-build/TRACEABILITY.csv"
+    },
+    "runtimeVars": {
+      "master": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.json",
+      "artifacts": "artifacts/final-build/RUNTIME_VARS_CATALOG.csv"
+    },
+    "ssotIndex": "registry/SSOT_INDEX.json"
+  },
+  
+  "services": {
+    "required": [
+      {
+        "code": "SRV-DSH-01",
+        "name": "srv-dsh",
+        "path": "services/srv-dsh",
+        "apiPrefix": "/api/dls",
+        "status": "active"
+      },
+      {
+        "code": "SRV-WLT-01",
+        "name": "srv-wlt",
+        "path": "services/srv-wlt",
+        "apiPrefix": "/api/wlt",
+        "status": "active"
+      },
+      {
+        "code": "SRV-KNZ-01",
+        "name": "srv-knz",
+        "path": "services/srv-knz",
+        "apiPrefix": "/api/knz",
+        "status": "active"
+      },
+      {
+        "code": "SRV-AMN-01",
+        "name": "srv-amn",
+        "path": "services/srv-amn",
+        "apiPrefix": "/api/amn",
+        "status": "active"
+      },
+      {
+        "code": "SRV-ARB-01",
+        "name": "srv-arb",
+        "path": "services/srv-arb",
+        "apiPrefix": "/api/arb",
+        "status": "active"
+      },
+      {
+        "code": "SRV-SND-01",
+        "name": "srv-snd",
+        "path": "services/srv-snd",
+        "apiPrefix": "/api/snd",
+        "status": "active"
+      },
+      {
+        "code": "SRV-ESF-01",
+        "name": "srv-esf",
+        "path": "services/srv-esf",
+        "apiPrefix": "/api/esf",
+        "status": "active"
+      },
+      {
+        "code": "SRV-MRF-01",
+        "name": "srv-mrf",
+        "path": "services/srv-mrf",
+        "apiPrefix": "/api/mrf",
+        "status": "active"
+      },
+      {
+        "code": "SRV-KWD-01",
+        "name": "srv-kwd",
+        "path": "services/srv-kwd",
+        "apiPrefix": "/api/kwd",
+        "status": "active"
+      },
+      {
+        "code": "SRV-FIN-01",
+        "name": "srv-fin",
+        "path": "services/srv-fin",
+        "apiPrefix": "/api/fin",
+        "status": "reserved"
+      },
+      {
+        "code": "SRV-HR-01",
+        "name": "srv-hr",
+        "path": "services/srv-hr",
+        "apiPrefix": "/api/hr",
+        "status": "reserved"
+      }
+    ],
+    "additional": [
+      {
+        "code": "SRV-ASSETS-01",
+        "name": "srv-assets",
+        "path": "services/srv-assets",
+        "status": "active"
+      },
+      {
+        "code": "SRV-CONTROLPLANE-01",
+        "name": "srv-controlplane",
+        "path": "services/srv-controlplane",
+        "status": "active"
+      },
+      {
+        "code": "SRV-SHARED-01",
+        "name": "srv-shared",
+        "path": "services/srv-shared",
+        "status": "library"
+      }
+    ]
+  },
+  
+  "surfaces": {
+    "apps": [
+      {
+        "code": "APP-USER-01",
+        "name": "app-user",
+        "path": "apps/app-user",
+        "type": "mobile"
+      },
+      {
+        "code": "APP-PARTNER-01",
+        "name": "app-partner",
+        "path": "apps/app-partner",
+        "type": "mobile"
+      },
+      {
+        "code": "APP-CAPTAIN-01",
+        "name": "app-captain",
+        "path": "apps/app-captain",
+        "type": "mobile"
+      },
+      {
+        "code": "APP-FIELD-01",
+        "name": "app-field",
+        "path": "apps/app-field",
+        "type": "mobile"
+      }
+    ],
+    "web": [
+      {
+        "code": "WEB-SITE-01",
+        "name": "website",
+        "path": "web/website",
+        "type": "web",
+        "domain": "bthwani.com"
+      },
+      {
+        "code": "WEB-APP-01",
+        "name": "webapp",
+        "path": "web/webapp",
+        "type": "web",
+        "domain": "app.bthwani.com"
+      },
+      {
+        "code": "WEB-PARTNER-01",
+        "name": "partner-portal",
+        "path": "web/partner-portal",
+        "type": "web",
+        "domain": "partner.bthwani.com"
+      }
+    ],
+    "dashboards": [
+      {
+        "code": "DASH-ADMIN-01",
+        "name": "Admin Dashboard",
+        "hubPrefix": "HUB_DASH_ADMIN"
+      },
+      {
+        "code": "DASH-OPS-01",
+        "name": "Operations Dashboard",
+        "hubPrefix": "HUB_DASH_OPS"
+      },
+      {
+        "code": "DASH-FIN-01",
+        "name": "Finance Dashboard",
+        "hubPrefix": "HUB_DASH_FIN"
+      },
+      {
+        "code": "DASH-HR-01",
+        "name": "HR Dashboard",
+        "hubPrefix": "HUB_DASH_HR"
+      },
+      {
+        "code": "DASH-PARTNER-01",
+        "name": "Partner Dashboard",
+        "hubPrefix": "HUB_DASH_PARTNER"
+      },
+      {
+        "code": "DASH-FLEET-01",
+        "name": "Fleet Dashboard",
+        "hubPrefix": "HUB_DASH_FLEET"
+      },
+      {
+        "code": "DASH-CRM-01",
+        "name": "CRM Dashboard",
+        "hubPrefix": "HUB_DASH_CRM"
+      },
+      {
+        "code": "DASH-MARKETING-01",
+        "name": "Marketing Dashboard",
+        "hubPrefix": "HUB_DASH_MARKETING"
+      },
+      {
+        "code": "DASH-BI-01",
+        "name": "BI Dashboard",
+        "hubPrefix": "HUB_DASH_BI"
+      },
+      {
+        "code": "DASH-SSOT-01",
+        "name": "SSOT Dashboard",
+        "hubPrefix": "HUB_DASH_SSOT"
+      },
+      {
+        "code": "DASH-SECURITY-01",
+        "name": "Security Dashboard",
+        "hubPrefix": "HUB_DASH_SECURITY"
+      }
+    ]
+  },
+  
+  "guards": {
+    "required": [
+      {
+        "id": "G-LEDGER-INVARIANTS",
+        "name": "Ledger Invariants Guard",
+        "description": "Ø«ÙˆØ§Ø¨Øª Ø§Ù„Ù…Ø­ÙØ¸Ø© Ø§Ù„Ù…Ø§Ù„ÙŠØ©"
+      },
+      {
+        "id": "G-IDEMPOTENCY",
+        "name": "Idempotency Guard",
+        "description": "Idempotency-Key Ø¹Ù„Ù‰ POSTs",
+        "script": "scripts/guard-idempotency.ts"
+      },
+      {
+        "id": "G-WEBHOOK-HMAC",
+        "name": "Webhook HMAC Guard",
+        "description": "HMAC â‰¤300s replay window",
+        "script": "scripts/guard-webhook-hmac.ts"
+      },
+      {
+        "id": "G-STEPUP-GUARD",
+        "name": "Step-up Auth Guard",
+        "description": "Step-up authentication"
+      },
+      {
+        "id": "G-PRIVACY-EXPORT",
+        "name": "Privacy Export Guard",
+        "description": "Privacy/PII masking"
+      },
+      {
+        "id": "G-TRACE",
+        "name": "Trace Coverage Guard",
+        "description": "ÙƒÙ„ route Ù„Ù‡ trace = 1.0",
+        "threshold": 1.0
+      },
+      {
+        "id": "G-PARITY",
+        "name": "Parity Ratio Guard",
+        "description": "OpenAPI â†” Backend parity",
+        "threshold": 0.9,
+        "script": "scripts/check-routes-parity.ts"
+      },
+      {
+        "id": "G-NO-SECRETS",
+        "name": "No Secrets Guard",
+        "description": "Ù„Ø§ secrets ÙÙŠ Ø§Ù„ÙƒÙˆØ¯",
+        "script": "scripts/guard_secrets.mjs"
+      },
+      {
+        "id": "G-REPO-STRUCT",
+        "name": "Repo Structure Guard",
+        "description": "Ø¨Ù†ÙŠØ© Ø§Ù„Ù…Ø³ØªÙˆØ¯Ø¹ ØªØ·Ø§Ø¨Ù‚ Target"
+      }
+    ]
+  },
+  
+    "n8nIntegration": {
+    "openapi": {
+      "location": "contracts/services/integrations-n8n.openapi.yaml",
+      "tag": "n8n-integration",
+      "basePath": "/api/integrations/n8n"
+    },
+    "runtimeVars": [
+      "VAR_N8N_BASE_URL",
+      "VAR_N8N_API_KEY_SECRET_REF",
+      "VAR_N8N_ALLOWED_WORKFLOWS",
+      "VAR_N8N_WEBHOOK_HMAC_SECRET_REF",
+      "VAR_N8N_TIMEOUT_MS"
+    ],
+    "codeLocations": [
+      "services/srv-dsh/src/integrations/n8n/",
+      "libs/shared/integrations/n8n-client.ts"
+    ]
+  },
+
+  "directoryCategories": {
+    "description": "Classification of root directories by purpose and lifecycle (Phase 2)",
+    "categories": {
+      "live": {
+        "description": "Active, living code that is continuously developed and deployed",
+        "directories": [
+          "apps",
+          "services",
+          "web",
+          "libs",
+          "shared"
+        ],
+        "characteristics": "Read-write, version controlled, CI/CD active"
+      },
+      "ssot": {
+        "description": "Single Source of Truth for contracts and specifications",
+        "directories": [
+          "contracts"
+        ],
+        "substructure": {
+          "contracts/master": "OpenAPI specs and operations",
+          "contracts/ui": "Screen catalogs and UI contracts",
+          "contracts/trace": "Traceability mappings",
+          "contracts/runtime": "Runtime variables and configs",
+          "contracts/ia": "Information architecture"
+        },
+        "characteristics": "Controlled writes, version controlled, source of truth"
+      },
+      "derived": {
+        "description": "Generated artifacts and derived content",
+        "directories": [
+          "artifacts"
+        ],
+        "substructure": {
+          "artifacts/final-build": "CI/CD build artifacts"
+        },
+        "characteristics": "Generated content, can be regenerated, not version controlled"
+      },
+      "control": {
+        "description": "Repository control files, configurations, and automation",
+        "directories": [
+          "config",
+          "scripts",
+          "docs",
+          "tools",
+          "ci",
+          "security",
+          "guards",
+          ".github",
+          ".cursor"
+        ],
+        "characteristics": "Configuration files, automation scripts, documentation"
+      },
+      "archive": {
+        "description": "Archived content and historical data",
+        "directories": [
+          "legacy",
+          "registry"
+        ],
+        "substructure": {
+          "legacy": "Archived code and data (read-only)",
+          "registry": "Current SSoT location (temporary, will migrate to contracts/)"
+        },
+        "characteristics": "Read-only archives, controlled access"
+      },
+      "reports": {
+        "description": "Generated reports and analysis outputs",
+        "directories": [
+          "reports"
+        ],
+        "characteristics": "Generated content, analysis outputs, can be regenerated"
+      }
+    },
+    "migrationPlan": {
+      "phase2_completed": "âœ… Target directory structure created (contracts/, artifacts/, config/)",
+      "phase3_pending": "ðŸ”„ Migrate SSoT files from registry/ to contracts/",
+      "phase4_pending": "ðŸ”„ Update all scripts and references to use contracts/",
+      "registry_status": "TEMPORARY - Will be migrated to contracts/ in Phase 3"
+    }
+  },
+
+  "phase2_completion": {
+    "timestamp": "2025-11-29T17:30:00.000Z",
+    "actions_completed": [
+      "âœ… Created contracts/ with subdirectories (master, ui, trace, runtime, ia)",
+      "âœ… Created artifacts/ with subdirectories (final-build)",
+      "âœ… Created config/ directory",
+      "âœ… Updated STRUCT_REPO_TREE_TARGET.json with directory categories",
+      "âœ… Added migration plan and status tracking"
+    ],
+    "next_phase": "Phase 3 - Migrate SSoT files to contracts/",
+    "status": "COMPLETED"
+  }
+}
+
+

@@ -3,6 +3,8 @@
  * This is a simplified version that can be connected to the backend RBAC service
  */
 
+import { fetchClient } from '@bthwani/http-core';
+
 export interface RbacCheckResult {
   hasAccess: boolean;
   warning?: string;
@@ -47,16 +49,12 @@ export async function canViewBar(
   // Default implementation - can be replaced with API call
   // TODO: Connect to backend RbacService
   try {
-    const response = await fetch(`/api/rbac/bar/${barId}`, {
+    const data = await fetchClient<{ allowed?: boolean }>(`/api/rbac/bar/${barId}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role: userRole, surface }),
     });
 
-    if (response.ok) {
-      const data = await response.json();
       return data.allowed ?? false;
-    }
   } catch (error) {
     console.error('Failed to check bar access:', error);
   }
@@ -82,15 +80,14 @@ export async function checkBarAction(
   // Default implementation - can be replaced with API call
   // TODO: Connect to backend RbacService.checkBarAction
   try {
-    const response = await fetch(`/api/rbac/bar/${barId}/action/${actionId}`, {
+    return await fetchClient<{
+      allowed: boolean;
+      stepUpRequired?: boolean;
+      stepUpReason?: string;
+    }>(`/api/rbac/bar/${barId}/action/${actionId}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role: userRole, screenId, service }),
     });
-
-    if (response.ok) {
-      return await response.json();
-    }
   } catch (error) {
     console.error('Failed to check bar action:', error);
   }

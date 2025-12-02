@@ -1,0 +1,65 @@
+CONTRACTS INTEGRITY GUARD REPORT
+==================================
+
+Execution Time: 2025-11-29T23:46:58.526Z
+Contracts Directory: contracts
+Total Issues: 15
+
+ISSUES FOUND:
+=============
+
+1. INVALID_FILE: contracts\ia\IA_MAP.json
+   Message: File IA_MAP.json is corrupted or invalid: Expected property name or '}' in JSON at position 4
+
+2. UNEXPECTED_FILE: contracts\README.md
+   Message: ⚠️ LOW: Unexpected file 'README.md' found in contracts/ root. Only SSoT subdirectories should be here.
+
+3. MASTER_FILE_OUTSIDE_CONTRACTS: docs\ssot\Master_Files_SSoT.md
+   Message: ❌ CRITICAL: Master_* file 'docs\ssot\Master_Files_SSoT.md' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+4. MASTER_FILE_OUTSIDE_CONTRACTS: oas\Master_OpenAPI.yaml
+   Message: ❌ CRITICAL: Master_* file 'oas\Master_OpenAPI.yaml' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+5. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_DASH_ACTIONS.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_DASH_ACTIONS.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+6. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_OPERATIONS_UNIVERSE.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+7. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_normalized.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_OPERATIONS_UNIVERSE_normalized.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+8. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+9. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+10. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_OPERATIONS_UNIVERSE_with_traces.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_OPERATIONS_UNIVERSE_with_traces.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+11. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_ROUTES_BACKEND.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_ROUTES_BACKEND.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+12. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master\Master_ROUTES_FRONTEND.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master\Master_ROUTES_FRONTEND.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+13. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master-ops\Master_RUNTIME_VARS_CATALOG.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master-ops\Master_RUNTIME_VARS_CATALOG.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+14. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master-ops\Master_SCREENS_CATALOG.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master-ops\Master_SCREENS_CATALOG.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+15. MASTER_FILE_OUTSIDE_CONTRACTS: registry\master-ops\Master_TRACEABILITY.csv
+   Message: ❌ CRITICAL: Master_* file 'registry\master-ops\Master_TRACEABILITY.csv' found outside contracts/ directory. All SSoT files must be in contracts/ for proper governance.
+
+REQUIRED STRUCTURE:
+==================
+Directories: master, ui, trace, runtime, ia, services
+
+Required Files by Directory:
+- master/: Master_OpenAPI.yaml
+- ui/: Master_SCREENS_CATALOG.csv
+- trace/: Master_TRACEABILITY.csv
+- runtime/: Master_RUNTIME_VARS_CATALOG.csv
+- ia/: IA_MAP.json

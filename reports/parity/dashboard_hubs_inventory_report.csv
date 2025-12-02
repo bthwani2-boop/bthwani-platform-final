@@ -1,0 +1,37 @@
+hub_id,name,source_type,location,status,confidence,ia_name_en,ia_name_ar,tabs_count,services,rbac_required
+IMPORT_REFERENCE,Import Reference,code,web/dashboards/src/app/[locale]/dashboards\layout.tsx,found_in_code,low,,,,,
+HUB_DASH_ADMIN,Admin,code,web/dashboards/src/app/[locale]/dashboards\page.tsx,found_in_code,high,,,,,
+HUB_DASH_SECURITY,Security,code,web/dashboards/src/app/[locale]/dashboards\page.tsx,found_in_code,high,,,,,
+HUB_DASH_OBSERVABILITY,Observability,code,web/dashboards/src/app/[locale]/dashboards\page.tsx,found_in_code,high,,,,,
+HUB_DASH_DEVELOPER,Developer,code,web/dashboards/src/app/[locale]/dashboards\page.tsx,found_in_code,high,,,,,
+HUB_DASH_SSOT,Ssot,code,web/dashboards/src/app/[locale]/dashboards\page.tsx,found_in_code,high,,,,,
+DYNAMIC_HUBS,Dynamic Hub Routing,code,web/dashboards/src/app/[locale]/dashboards\page.tsx,found_in_code,medium,,,,,
+HUB_DASH_OPS,Ops,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_FINANCE,Finance,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_SUPPORT,Support,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_MARKETING,Marketing,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_HR,Hr,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_DATA,Data,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_FLEET,Fleet,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_PARTNER,Partner,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_SERVICES,Services,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_PLATFORM,Platform,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_REPOSITORY,Repository,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_PRODUCTS,Products,code,web/dashboards/src/components/dashboards\pages\DashboardPage.tsx,found_in_code,high,,,,,
+HUB_DASH_ADMIN,Admin Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Admin Dashboard,لوحة الإدارة,7,*,"admin, platform_admin"
+HUB_DASH_OPS,Operations Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Operations Dashboard,لوحة العمليات,5,"DSH, AMN, SND","ops, ops_manager, admin"
+HUB_DASH_FINANCE,Finance Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Finance Dashboard,لوحة المالية,5,,"finance, finance_manager, admin"
+HUB_DASH_SUPPORT,Support Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Support Dashboard,لوحة الدعم,4,"DSH, AMN, ARB, ESF, MRF","support, support_manager, admin"
+HUB_DASH_MARKETING,Marketing Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Marketing Dashboard,لوحة التسويق,4,"KNZ, DSH","marketing, marketing_manager, admin"
+HUB_DASH_HR,HR Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,HR Dashboard,لوحة الموارد البشرية,4,*,"hr, hr_manager, admin"
+HUB_DASH_OBSERVABILITY,Observability Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Observability Dashboard,لوحة المراقبة,4,*,"ops, devops, admin"
+HUB_DASH_SECURITY,Security Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Security Dashboard,لوحة الأمن,4,"WLT, ESF, MRF, ARB","security, security_manager, admin"
+HUB_DASH_DATA,Data & Analytics Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Data & Analytics Dashboard,لوحة البيانات والتحليلات,5,*,"analyst, data_engineer, admin"
+HUB_DASH_DEVELOPER,Developer Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Developer Dashboard,لوحة المطورين,4,*,"developer, api_manager, admin"
+HUB_DASH_FLEET,Fleet Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Fleet Dashboard,لوحة إدارة الأسطول,5,"AMN, DSH","fleet, fleet_manager, admin"
+HUB_DASH_PARTNER,Partner Portal,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Partner Portal,بوابة الشريك,5,"DSH, ARB","partner, partner_manager, admin"
+HUB_DASH_SSOT,SSOT Viewer Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,SSOT Viewer Dashboard,لوحة SSoT Viewer,4,*,"viewer, analyst, admin"
+HUB_DASH_SERVICES,Service Consoles,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Service Consoles,لوحات الخدمات,9,"DSH, KNZ, AMN, KWD, SND, MRF, ESF, ARB, WLT","service_admin, admin"
+HUB_DASH_PLATFORM,Platform Management Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Platform Management Dashboard,لوحة إدارة المنصة,14,*,"platform_admin, admin"
+HUB_DASH_REPOSITORY,Dashboards Repository,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Dashboards Repository,مستودع اللوحات,3,*,"admin, platform_admin"
+HUB_DASH_PRODUCTS,Products & Catalog Management Dashboard,ia_map,contracts/ia/IA_MAP_clean.json,defined_in_ia,high,Products & Catalog Management Dashboard,لوحة إدارة المنتجات والكتالوج,8,"DSH, KNZ","product_manager, catalog_admin, admin"

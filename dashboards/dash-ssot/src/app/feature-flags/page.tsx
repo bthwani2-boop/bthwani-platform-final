@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -33,11 +35,9 @@ export default function FeatureFlagsPage() {
       if (filters.serviceRef) queryParams.append('serviceRef', filters.serviceRef);
       if (filters.enabled) queryParams.append('enabled', filters.enabled);
 
-      const response = await fetch(`/api/control-plane/feature-flags?${queryParams}`);
-      if (response.ok) {
-        const data = await response.json();
-        setFlags(data);
-      }
+      const data = await fetchClient('/api/control-plane/feature-flags?${queryParams}');
+setFlags(data);
+      
     } catch (error) {
       console.error('Failed to fetch flags:', error);
     } finally {
@@ -47,11 +47,8 @@ export default function FeatureFlagsPage() {
 
   const handleToggleFlag = async (id: string, enabled: boolean) => {
     try {
-      const response = await fetch(`/api/control-plane/feature-flags/${id}/toggle`, {
+      const data = await fetchClient(`/api/control-plane/feature-flags/${id}/toggle`, {
         method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
           enabled,
           reason: `Toggled via Dash-SSOT: ${enabled ? 'enabled' : 'disabled'}`,
@@ -68,18 +65,15 @@ export default function FeatureFlagsPage() {
 
   const handleRolloutChange = async (id: string, percentage: number) => {
     try {
-      const response = await fetch(`/api/control-plane/feature-flags/${id}/rollout`, {
+      const data = await fetchClient(`/api/control-plane/feature-flags/${id}/rollout`, {
         method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
           percentage,
           reason: `Rollout changed to ${percentage}% via Dash-SSOT`,
         }),
       });
 
-      if (response.ok) {
+      if (data.success) {
         await fetchFlags();
       }
     } catch (error) {

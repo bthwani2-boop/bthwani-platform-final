@@ -428,10 +428,22 @@ function isInTraceTable(
   pathStr: string,
   traceTableRows: TraceTableRow[],
 ): boolean {
-  return traceTableRows.some((row) => {
+  const found = traceTableRows.some((row) => {
     if (!row.method || !row.path) return false;
-    return row.method === method && pathsMatch(row.path, pathStr);
+    const match = row.method === method && pathsMatch(row.path, pathStr);
+    if (match) {
+      console.log(`Found TRACE_TABLE match: ${method} ${pathStr} -> ${row.operation_id}`);
+    }
+    return match;
   });
+  if (!found && pathStr.includes('auth/verify')) {
+    console.log(`No TRACE_TABLE match found for: ${method} ${pathStr}`);
+    // Debug: show all rows with similar paths
+    traceTableRows.filter(row => row.path && row.path.includes('auth')).forEach(row => {
+      console.log(`  Available: ${row.method} ${row.path} (${row.operation_id})`);
+    });
+  }
+  return found;
 }
 
 /**

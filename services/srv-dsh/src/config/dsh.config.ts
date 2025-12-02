@@ -37,7 +37,7 @@ export const DSH_CONFIG = {
     process.env.VAR_DSH_PARTNER_ONBOARDING_REVIEW_HOURS || '24',
     10,
   ),
-  PARTNER_ACCEPT_SLA_MIN: parseInt(process.env.VAR_DLS_PARTNER_ACCEPT_SLA_MIN || '4', 10),
+  PARTNER_ACCEPT_SLA_MIN: parseInt(process.env.VAR_DSH_PARTNER_ACCEPT_SLA_MIN || '4', 10),
 
   // Wallet change (COD change via wallet)
   WALLET_CHANGE_ENABLED:

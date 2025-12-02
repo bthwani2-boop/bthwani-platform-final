@@ -1,8 +1,8 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
-  title: 'BThwani — Lost & Found (MRF) API'
+  title: 'BThwani â€” Lost & Found (MRF) API'
   description: |
-    Lost and found items management service (MRF - معروف) for the BThwani platform.
+    Lost and found items management service (MRF - Ù…Ø¹Ø±ÙˆÙ) for the BThwani platform.
     
     This service provides report creation, item matching, communication between finders and reporters, and recovery coordination.
     
@@ -902,6 +902,502 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
         - bearerAuth: []
+paths:
+  '/api/mrf/admin/reports':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_reports_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/reports/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_reports_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/reports/:id/status':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_reports_id_status_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims/:id/approve':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_id_approve_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims/:id/reject':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_id_reject_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/reports':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_reports_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/reports/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_reports_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/matches/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_matches_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/claims/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_claims_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports/:id/matches':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_id_matches_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/messages':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_messages_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/respond':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_respond_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/claims':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_claims_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/messages':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_messages_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+paths:
+  '/api/mrf/admin/reports':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_reports_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/reports/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_reports_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/reports/:id/status':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_reports_id_status_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims/:id/approve':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_id_approve_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/admin/claims/:id/reject':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_admin_claims_id_reject_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/reports':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_reports_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/reports/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_reports_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/matches/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_matches_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/support/claims/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_support_claims_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports/:id':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_id_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports/:id/matches':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_id_matches_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/messages':
+  get:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_messages_get"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/reports':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_reports_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/respond':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_respond_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/claims':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_claims_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
+  '/api/mrf/matches/:id/messages':
+  post:
+    summary: ""
+    operationId: "mrf_api_mrf_matches_id_messages_post"
+    tags:
+      - "MRF"
+    responses:
+      '200':
+        description: "Success"
+      '400':
+        description: "Bad Request"
+      '500':
+        description: "Internal Server Error"
 components:
   securitySchemes:
     bearerAuth:
@@ -1278,3 +1774,5 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Problem'
+
+

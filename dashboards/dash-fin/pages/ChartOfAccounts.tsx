@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -23,8 +25,7 @@ export default function ChartOfAccountsPage() {
 
   useEffect(() => {
     // TODO: Fetch from /api/fin/ledger/accounts/tree
-    fetch('/api/fin/ledger/accounts/tree')
-      .then((res) => res.json())
+    fetchClient('/api/fin/ledger/accounts/tree')
       .then((data) => {
         setAccounts(data);
         setLoading(false);

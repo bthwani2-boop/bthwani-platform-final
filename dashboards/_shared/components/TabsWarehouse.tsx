@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -23,8 +25,7 @@ export const TabsWarehouse: React.FC<TabsWarehouseProps> = ({ onTabRestore }) =>
     const fetchCounters = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/tabs/warehouse/counters');
-        const data = await response.json();
+        const data = await fetchClient('/api/tabs/warehouse/counters');
         setCounters(data.counters || []);
       } catch (error) {
         console.error('Failed to fetch tab counters:', error);

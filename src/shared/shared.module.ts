@@ -56,8 +56,6 @@ import { BannersAdminController } from './controllers/banners-admin.controller';
       },
       inject: ['ConfigService'],
     },
-  controllers: [UnifiedSearchController, BannersController, BannersAdminController],
-  providers: [
     UnifiedSearchService,
     RuntimeVariablesService,
     SmartEngineService,
@@ -81,6 +79,7 @@ import { BannersAdminController } from './controllers/banners-admin.controller';
     AzureImageAdapter,
     AwsImageAdapter,
   ],
+  controllers: [UnifiedSearchController, BannersController, BannersAdminController],
   exports: [
     UnifiedSearchService,
     RuntimeVariablesService,

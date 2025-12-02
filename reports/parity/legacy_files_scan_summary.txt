@@ -1,0 +1,39 @@
+﻿PHASE 15: Legacy Files Scan Summary
+==================================
+
+Scan Parameters:
+- Scan Timestamp: 2025-11-29 23:28:49
+- Patterns Searched: *backup*, *old*, *temp*, *copy*, *bak*, *archive*, *deprecated*, *.bak, *.old, *.tmp, *.temp, *_v[0-9]*, *_version*, *_backup_*, *_old_*, *_temp_*, *_copy_*, *_bak_*
+- Directories Excluded: .git, node_modules, .next, .expo, dist, build, .cursor, legacy
+- Directories Scanned: 494
+
+Results Summary:
+- Legacy Files Found: 20
+- Legacy Directories Found: 4
+- Total Legacy Items: 24
+
+Category Breakdown:
+- app_legacy: 7 items
+- service_legacy: 8 items
+- web_legacy: 5 items
+- unknown: 4 items
+
+File Age Analysis:
+- last_30_days: 24 items
+
+Recommendations:- Review all found legacy items for archival
+- Move items to appropriate legacy/ subdirectories
+- Update legacy/README.md with new entries
+- Run legacy guard after cleanup
+
+Top 10 Largest Files:
+- hold.service.spec.ts: 0.01MB (10 days old)
+- hold.service.ts: 0.01MB (10 days old)
+- TRACEABILITY.json.backup2: 0MB (6 days old)
+- TRACEABILITY.json.backup: 0MB (6 days old)
+- TRACEABILITY.json.backup2: 0MB (6 days old)
+- hold.repository.ts: 0MB (12 days old)
+- hold.entity.ts: 0MB (4 days old)
+- TRACEABILITY.json.backup2: 0MB (6 days old)
+- create-hold.dto.ts: 0MB (12 days old)
+- escrow-hold.dto.ts: 0MB (12 days old)

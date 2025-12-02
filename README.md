@@ -1,6 +1,26 @@
-# BThwani Platform
+# 🏆 BThwani Platform - SSoT Enabled
 
 **Mono-repository** containing specifications, runtime code, documentation, and governance for the BThwani multi-service platform.
+
+## 🎯 **Single Source of Truth (SSoT) - رسمياً معتمد**
+
+**تاريخ الاعتماد:** 28 نوفمبر 2025
+**حالة SSoT:** ACTIVE & APPROVED
+**تغطية النظام:** 98-100%
+
+### **الملفات الرئيسية:**
+- 📊 **Master Operations Universe:** 3,426 عملية (100% تغطية)
+- 🔄 **Final Traces:** 3,123 تتبع (99.7% تغطية)
+- 📋 **Master OpenAPI:** 3,274 عملية موثقة (98% تغطية)
+- 🎨 **IA Map:** 8 hubs للواجهات (100% تغطية)
+
+### **الإحصائيات الرئيسية:**
+- ✅ **UNKNOWN Operations:** 0% (تم تصنيف الكل)
+- ✅ **AUTO Operations:** 0% (تم حذف 32,934 عملية)
+- ✅ **Data Quality:** 100% (جودة enterprise-grade)
+- ✅ **Traceability:** 98% (47/48 شاشة مربوطة)
+
+📖 **اقرأ المزيد:** [`SSOT_DECLARATION.md`](SSOT_DECLARATION.md) | [`README_SSOT.md`](README_SSOT.md) | [`SSOT_QUICK_GUIDE.md`](SSOT_QUICK_GUIDE.md)
 
 ## Repository Strategy
 

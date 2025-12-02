@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -30,8 +32,7 @@ export const ReleaseBar: React.FC<ReleaseBarProps> = ({
     const fetchReleaseInfo = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/releases/current');
-        const data = await response.json();
+        const data = await fetchClient('/api/releases/current');
         setReleaseInfo(data);
       } catch (error) {
         console.error('Failed to fetch release info:', error);

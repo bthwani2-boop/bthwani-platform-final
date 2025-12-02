@@ -1,0 +1,83 @@
+﻿MASTER FILES LOCATION GUARD REPORT
+===================================
+
+Execution Time: 2025-11-30 01:57:23
+Contracts Directory: contracts
+
+SCAN RESULTS:
+============
+
+Total Master_* files found: 90
+Files in contracts/: 0
+Files outside contracts/ (excluding legacy/): 40
+
+ALLOWED LOCATIONS:
+=================
+
+ISSUES FOUND:
+=============
+âŒ Master_OpenAPI.yaml
+   Path: C:\Users\b\Documents\GitHub\bthwani-platform\artifacts\final-build\Master_OpenAPI.yaml
+   Directory: C:\Users\b\Documents\GitHub\bthwani-platform\artifacts\final-build
+   Message: Master_* file found outside contracts/ and not in legacy/
+
+
+DETAILED FILE LIST:
+==================
+
+Files in contracts/:
+
+Files outside contracts/ (should be moved):
+âŒ artifacts\final-build\Master_OpenAPI.yaml
+âŒ artifacts\final-build\Master_RUNTIME_VARS_CATALOG.csv
+âŒ artifacts\final-build\Master_SCREENS_CATALOG.csv
+âŒ artifacts\final-build\Master_TRACEABILITY.csv
+âŒ contracts\master\Master_OAS_OPERATIONS.csv
+âŒ contracts\master\Master_OAS_OPERATIONS_with_missing_apis.csv
+âŒ contracts\master\Master_OAS_OPERATIONS_with_top50.csv
+âŒ contracts\master\Master_OpenAPI.yaml
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_final.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_final2.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_fixed_v2.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_temp.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_temp2.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_v2.csv
+âŒ contracts\runtime\Master_RUNTIME_VARS_CATALOG_v3.csv
+âŒ contracts\trace\Master_TRACEABILITY.csv
+âŒ contracts\ui\Master_SCREENS_CATALOG.csv
+âŒ contracts\ui\Master_SCREENS_CATALOG_updated.csv
+âŒ docs\ssot\Master_Files_SSoT.md
+âŒ oas\Master_OpenAPI.yaml
+âŒ registry\master\Master_DASH_ACTIONS.csv
+âŒ registry\master\Master_OpenAPI.yaml
+âŒ registry\master\Master_OPERATIONS_UNIVERSE.csv
+âŒ registry\master\Master_OPERATIONS_UNIVERSE_normalized.csv
+âŒ registry\master\Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv
+âŒ registry\master\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv
+âŒ registry\master\Master_OPERATIONS_UNIVERSE_with_traces.csv
+âŒ registry\master\Master_ROUTES_BACKEND.csv
+âŒ registry\master\Master_ROUTES_FRONTEND.csv
+âŒ registry\master-ops\MASTER_OPS_DELETE_CANDIDATES.txt
+âŒ registry\master-ops\Master_RUNTIME_VARS_CATALOG.csv
+âŒ registry\master-ops\Master_SCREENS_CATALOG.csv
+âŒ registry\master-ops\Master_TRACEABILITY.csv
+âŒ reports\guards\master_files_location_guard_report_20251130.txt
+âŒ reports\guards\master_files_location_guard_report_20251130_013837.txt
+âŒ reports\guards\master_files_location_guard_report_20251130_013945.txt
+âŒ reports\guards\master_files_location_guard_report_20251130_014047.txt
+âŒ reports\guards\master_files_location_guard_report_20251130_014243.txt
+âŒ reports\guards\master_files_location_guard_report_20251130_015454.txt
+
+GUARD POLICY:
+============
+- Master_* files are only allowed in contracts/** subdirectories
+- Legacy copies are allowed in legacy/** (read-only)
+- Any Master_* files outside these locations must be moved or removed
+
+RECOMMENDED ACTIONS:
+==================
+1. Move Master_* files to appropriate contracts/ subdirectories
+2. Remove duplicates if they exist
+3. Update any scripts referencing old locations
+4. Run guard again to verify compliance

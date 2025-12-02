@@ -1,3 +1,5 @@
+import { fetchClient } from '@bthwani/http-core';
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -31,8 +33,7 @@ export const IncidentBar: React.FC<IncidentBarProps> = ({
     const fetchActiveIncidents = async () => {
       try {
         // TODO: Replace with actual API call
-        const response = await fetch('/api/incidents?status=active');
-        const data = await response.json();
+        const data = await fetchClient('/api/incidents?status=active');
         setActiveCount(data.count || 0);
       } catch (error) {
         console.error('Failed to fetch incidents:', error);

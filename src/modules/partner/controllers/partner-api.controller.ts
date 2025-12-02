@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Post,
+  Patch,
   Param,
   Query,
   Body,
@@ -896,6 +897,194 @@ export class PartnerApiController {
         name: branch.name,
         ...(branch.address ? { address: branch.address } : {}),
       })),
+    };
+  }
+
+  // ==================== Support & Complaints ====================
+
+  @Get('support/tickets')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Roles('partner')
+  @ApiOperation({
+    operationId: 'partner_support_tickets_list',
+    summary: 'List partner support tickets',
+    description: 'List support tickets for authenticated partner with filters and cursor pagination',
+  })
+  async listSupportTickets(
+    @CurrentUser() user: JwtPayload,
+    @Query('cursor') cursor?: string,
+    @Query('limit') limit?: number,
+    @Query('status') status?: string,
+  ): Promise<unknown> {
+    // TODO: Implement support tickets service integration
+    // This should integrate with SND service or a dedicated support service
+    return {
+      items: [],
+      cursor: null,
+      has_more: false,
+      total: 0,
+    };
+  }
+
+  @Post('support/tickets')
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @ApiBearerAuth()
+  @Roles('partner')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiHeader({ name: 'Idempotency-Key', required: true })
+  @ApiOperation({
+    operationId: 'partner_support_tickets_create',
+    summary: 'Create new support ticket',
+    description: 'Create a new support ticket for the authenticated partner',
+  })
+  async createSupportTicket(
+    @CurrentUser() user: JwtPayload,
+    @Body() body: {
+      subject: string;
+      category: string;
+      priority?: string;
+      description: string;
+      attachments?: Array<{ filename: string; content_type: string; data: string }>;
+    },
+    @Headers('idempotency-key') idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Implement support ticket creation
+    // This should integrate with SND service or a dedicated support service
+    return {
+      ticket_id: 'PLACEHOLDER',
+      subject: body.subject,
+      category: body.category,
+      priority: body.priority || 'medium',
+      status: 'open',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+  }
+
+  @Get('support/tickets/:ticket_id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Roles('partner')
+  @ApiOperation({
+    operationId: 'partner_support_tickets_get',
+    summary: 'Get support ticket details',
+    description: 'Get details of a specific support ticket',
+  })
+  async getSupportTicket(
+    @CurrentUser() user: JwtPayload,
+    @Param('ticket_id') ticketId: string,
+  ): Promise<unknown> {
+    // TODO: Implement support ticket retrieval
+    // This should integrate with SND service or a dedicated support service
+    return {
+      ticket_id: ticketId,
+      subject: 'PLACEHOLDER',
+      category: 'general',
+      priority: 'medium',
+      status: 'open',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+  }
+
+  @Patch('support/tickets/:ticket_id')
+  @UseGuards(JwtAuthGuard, IdempotencyGuard)
+  @ApiBearerAuth()
+  @Roles('partner')
+  @HttpCode(HttpStatus.OK)
+  @ApiHeader({ name: 'Idempotency-Key', required: true })
+  @ApiOperation({
+    operationId: 'partner_support_tickets_update',
+    summary: 'Update support ticket status',
+    description: 'Update status of a support ticket (partner can update to resolved/closed)',
+  })
+  async updateSupportTicket(
+    @CurrentUser() user: JwtPayload,
+    @Param('ticket_id') ticketId: string,
+    @Body() body: { status: string; notes?: string },
+    @Headers('idempotency-key') idempotencyKey: string,
+  ): Promise<unknown> {
+    // TODO: Implement support ticket update
+    // This should integrate with SND service or a dedicated support service
+    return {
+      ticket_id: ticketId,
+      status: body.status,
+      updated_at: new Date().toISOString(),
+    };
+  }
+
+  // ==================== Onboarding & Field Data ====================
+
+  @Get('onboarding-history')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Roles('partner')
+  @ApiOperation({
+    operationId: 'partner_onboarding_history_get',
+    summary: 'Get partner onboarding history and field application data',
+    description: 'Get complete onboarding history including field application data, approval status, and agent information',
+  })
+  async getOnboardingHistory(@CurrentUser() user: JwtPayload): Promise<unknown> {
+    // TODO: Implement onboarding history retrieval from DSH service
+    // This should fetch data from DSH service partner intake records
+    // Need to integrate with DSH service to get:
+    // - Intake data (legal_name, trade_name, category, address, coordinates, contacts)
+    // - Field agent information (field_agent_id, field_agent_name)
+    // - Approval status and dates
+    // - Site survey data
+    // - Readiness checklist
+
+    // For now, return placeholder structure
+    return {
+      partner_id: user.sub,
+      intake_date: new Date().toISOString(),
+      field_agent_id: 'PLACEHOLDER',
+      field_agent_name: 'PLACEHOLDER',
+      intake_data: {
+        legal_name: 'PLACEHOLDER',
+        trade_name: 'PLACEHOLDER',
+        category: 'PLACEHOLDER',
+        address: 'PLACEHOLDER',
+        latitude: 0,
+        longitude: 0,
+        contacts: [],
+      },
+      approval_date: null,
+      approval_status: 'pending',
+      approved_by: null,
+      site_survey_data: {},
+      readiness_checklist: {},
+    };
+  }
+
+  @Get('onboarding-documents')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Roles('partner')
+  @ApiOperation({
+    operationId: 'partner_onboarding_documents_list',
+    summary: 'List onboarding documents from field application',
+    description: 'List all documents uploaded during partner onboarding process',
+  })
+  async listOnboardingDocuments(
+    @CurrentUser() user: JwtPayload,
+    @Query('cursor') cursor?: string,
+    @Query('limit') limit?: number,
+  ): Promise<unknown> {
+    // TODO: Implement onboarding documents retrieval from DSH service
+    // This should fetch documents from DSH service partner documents endpoint
+    // Need to integrate with DSH service to get:
+    // - Document list with types (kyc, permit, contract, identity, other)
+    // - Upload dates and status (pending, approved, rejected)
+    // - Download URLs
+
+    // For now, return placeholder structure
+    return {
+      items: [],
+      cursor: null,
+      has_more: false,
+      total: 0,
     };
   }
 

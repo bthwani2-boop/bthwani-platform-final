@@ -133,21 +133,122 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo ledger invariants ok
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Ledger Invariants Guard
+        run: node scripts/guards/ledger-invariants-guard.js
 
   guard_idempotency:
     name: 'guards / G-IDEMPOTENCY'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo idempotency ok
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Idempotency Guard
+        run: node scripts/guards/idempotency-guard.ts
 
   guard_webhook_hmac:
     name: 'guards / G-WEBHOOK-HMAC<=300s'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo webhook hmac ok
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Webhook HMAC Guard
+        run: node scripts/guards/webhook-hmac-guard.ts
+
+  guard_repo_structure:
+    name: 'guards / G-REPO-STRUCT'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Repository Structure Guard
+        run: pwsh scripts/guards/repo-structure-guard.ps1
+
+  guard_contracts_integrity:
+    name: 'guards / G-CONTRACTS-INTEGRITY'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Contracts Integrity Guard
+        run: node scripts/guards/contracts-integrity-guard.js
+
+  guard_legacy_files:
+    name: 'guards / G-LEGACY-FILES'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Legacy Files Guard
+        run: node scripts/guards/legacy-files-guard.js
+
+  guard_master_files_location:
+    name: 'guards / G-MASTER-FILES-LOCATION'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Master Files Location Guard
+        run: pwsh scripts/guards/master-files-location-guard.ps1
+
+  guard_ia_map_location:
+    name: 'guards / G-IA-MAP-LOCATION'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run IA_MAP Location Guard
+        run: pwsh scripts/guards/ia-map-location-guard.ps1
+
+  guard_reports_naming:
+    name: 'guards / G-REPORTS-NAMING'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Reports Naming Guard
+        run: node scripts/guards/reports-naming-guard.js
+
+  guard_all_comprehensive:
+    name: 'guards / ALL-COMPREHENSIVE'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run All Guards (Comprehensive Check)
+        run: pwsh scripts/check-all-guards.ps1
 
   guard_stepup:
     name: 'guards / G-STEPUP-GUARD'
@@ -223,8 +324,22 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run routes parity guard (fail for SSoT)
+      - name: Run routes parity guard (STRICT mode for SSoT)
         run: GUARDS_MODE=fail node scripts/guard_routes_parity.mjs --services=kwd,mrf,knz,esf,amn
+
+  guard_parity_strict:
+    name: 'guards / G-PARITY-STRICT'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run complete parity check (STRICT mode)
+        run: GUARDS_MODE=fail tsx scripts/check-routes-parity.ts
 
   guard_http_shared:
     name: 'guards / G-HTTP-SHARED'
@@ -445,6 +560,7 @@ jobs:
       - guard_trace
       - guard_parity
       - guard_routes_parity_ssot
+      - guard_parity_strict
       - guard_http_shared
       - oas_validation
       - guard_snapshot_stale_block
