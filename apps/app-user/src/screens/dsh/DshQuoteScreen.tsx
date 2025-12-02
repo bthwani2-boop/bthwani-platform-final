@@ -223,8 +223,8 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 12,
   },
   sectionTitle: {
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: spacing[2],
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
   },
   quoteSection: {
     marginBottom: spacing[6],
-    padding: padding: spacing[4],
+    padding: spacing[4],
     backgroundColor: colors.neutral.backgroundAlt,
     borderRadius: 8,
   },
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   button: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

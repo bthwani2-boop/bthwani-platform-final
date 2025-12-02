@@ -133,8 +133,8 @@ const styles = StyleSheet.create({
   },
   balanceCard: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[6],
-    padding: padding: spacing[4],
+    padding: spacing[6],
+    padding: spacing[4],
     borderRadius: 12,
   },
   balanceLabel: {
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   section: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   sectionTitle: {
     ...typography.textVariants.subheadingMd,
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   actionButton: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     shadowColor: '#000',
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     marginBottom: spacing[2],
   },

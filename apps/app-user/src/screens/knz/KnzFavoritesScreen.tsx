@@ -108,13 +108,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: padding: spacing[2],
+    padding: spacing[2],
   },
   listingCard: {
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: padding: spacing[1],
+    padding: spacing[1],
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
   listingInfo: {
-    padding: padding: spacing[3],
+    padding: spacing[3],
   },
   listingTitle: {
     ...typography.textVariants.bodyMd,

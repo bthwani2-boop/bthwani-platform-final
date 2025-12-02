@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   },
   sosButton: {
     backgroundColor: colors.semantic.error,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     borderRadius: 8,
     alignItems: 'center',
   },

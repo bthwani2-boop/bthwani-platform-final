@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   jobTitle: {
@@ -197,11 +197,11 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     paddingBottom: 32,
   },
   button: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

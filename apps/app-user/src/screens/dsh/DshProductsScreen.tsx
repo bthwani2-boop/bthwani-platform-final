@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   },
   searchSection: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderBottomWidth: 1,
     borderBottomColor: colors.neutral.surface,
   },
@@ -207,18 +207,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[3],
+    padding: spacing[3],
     ...typography.textVariants.bodyMd,
     backgroundColor: colors.neutral.backgroundAlt,
   },
   listContainer: {
-    padding: padding: spacing[2],
+    padding: spacing[2],
   },
   productCard: {
     flex: 1,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: padding: spacing[1],
+    padding: spacing[1],
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     color: colors.neutral.textSubtle,
   },
   productInfo: {
-    padding: padding: spacing[3],
+    padding: spacing[3],
   },
   productName: {
     ...typography.textVariants.bodyMd,
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   },
   addButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[2],
+    padding: spacing[2],
     borderRadius: 6,
     alignItems: 'center',
   },

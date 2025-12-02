@@ -118,12 +118,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   tripCard: {
     backgroundColor: colors.background.primary,
     borderRadius: 12,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

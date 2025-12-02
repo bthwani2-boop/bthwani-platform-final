@@ -133,14 +133,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   emptyContainer: {
     flex: 1,
   },
   noteCard: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     marginBottom: 12,
     shadowColor: '#000',
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    padding: padding: spacing[6],
+    padding: spacing[6],
     maxHeight: '80%',
   },
   modalTitle: {
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     ...typography.textVariants.bodyMd,
     minHeight: 120,
     marginBottom: spacing[4],
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   },
   modalButton: {
     flex: 1,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

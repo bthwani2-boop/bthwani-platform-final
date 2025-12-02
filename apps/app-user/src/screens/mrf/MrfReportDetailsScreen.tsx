@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   header: {
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   imagesSection: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     gap: 8,
   },
   image: {
@@ -166,11 +166,11 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     paddingBottom: 32,
   },
   button: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

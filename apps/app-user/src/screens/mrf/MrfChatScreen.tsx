@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   messagesList: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   messageContainer: {
     marginBottom: 12,
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   },
   messageBubble: {
     maxWidth: '75%',
-    padding: padding: spacing[3],
+    padding: spacing[3],
     borderRadius: 16,
   },
   messageBubbleMe: {
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     backgroundColor: '#fff',
-    padding: padding: spacing[3],
+    padding: spacing[3],
     borderTopWidth: 1,
     borderTopColor: colors.neutral.surface,
     gap: 12,

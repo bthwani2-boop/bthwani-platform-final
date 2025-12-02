@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   statusCard: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     backgroundColor: colors.neutral.surface,
     alignItems: 'center',
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
   },
   actionButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -287,12 +287,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     paddingBottom: 32,
   },
   confirmButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

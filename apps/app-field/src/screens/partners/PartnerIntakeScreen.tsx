@@ -98,20 +98,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.background,
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   input: {
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     ...typography.textVariants.bodyLg,
     marginBottom: spacing[4],
     backgroundColor: '#fff',
   },
   button: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 8,

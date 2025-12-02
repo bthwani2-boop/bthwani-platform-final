@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary.surface,
   },
   content: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   header: {
     flexDirection: 'row',
@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 12,
     marginBottom: 12,
   },
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

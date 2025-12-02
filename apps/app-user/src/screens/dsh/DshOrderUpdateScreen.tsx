@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: spacing[2],
     borderWidth: 1,
     borderColor: colors.neutral.border,
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     ...typography.textVariants.bodyMd,
     minHeight: 100,
     textAlign: 'right',
@@ -287,12 +287,12 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     paddingBottom: 32,
   },
   updateButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

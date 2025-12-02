@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+﻿import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { safeLogger } from '../../../shared/src/logging/safeLogger';
@@ -34,7 +34,7 @@ export class StepUpService {
    * Sends verification code or challenge to user
    */
   async initiateStepUp(userId: string, userRole: string, method: 'totp' | 'sms' | 'email' | 'webauthn'): Promise<{ challengeId: string }> {
-    const correlationId = require('crypto').randomUUID();
+    const correlationId = randomUUID();
 
     safeLogger.logOperation('Initiating step-up authentication', {
       correlation_id: correlationId,
@@ -46,7 +46,7 @@ export class StepUpService {
     });
 
     try {
-      const challengeId = require('crypto').randomUUID();
+      const challengeId = randomUUID();
 
       switch (method) {
         case 'totp':
@@ -101,7 +101,7 @@ export class StepUpService {
    * Verify step-up authentication and issue enhanced token
    */
   async verifyStepUp(request: StepUpRequest, originalToken: string): Promise<StepUpToken> {
-    const correlationId = require('crypto').randomUUID();
+    const correlationId = randomUUID();
 
     safeLogger.logOperation('Verifying step-up authentication', {
       correlation_id: correlationId,
@@ -194,7 +194,7 @@ export class StepUpService {
     // TODO: Implement SMS sending logic
     // This would integrate with SMS service to send verification code
     safeLogger.info('SMS challenge would be sent', {
-      correlation_id: require('crypto').randomUUID(),
+      correlation_id: randomUUID(),
       service: 'AUTH'
     }, {
       userId,
@@ -205,7 +205,7 @@ export class StepUpService {
   private async sendEmailChallenge(userId: string, challengeId: string): Promise<void> {
     // TODO: Implement email sending logic
     safeLogger.info('Email challenge would be sent', {
-      correlation_id: require('crypto').randomUUID(),
+      correlation_id: randomUUID(),
       service: 'AUTH'
     }, {
       userId,
@@ -217,7 +217,7 @@ export class StepUpService {
     // TODO: Store challenge in Redis/database with TTL
     // For now, just log it
     safeLogger.info('Challenge stored', {
-      correlation_id: require('crypto').randomUUID(),
+      correlation_id: randomUUID(),
       service: 'AUTH'
     }, {
       challenge_id: challengeId,
@@ -230,7 +230,7 @@ export class StepUpService {
     // TODO: Implement actual verification logic
     // For now, accept any code for testing purposes
     safeLogger.info('Step-up code verified', {
-      correlation_id: require('crypto').randomUUID(),
+      correlation_id: randomUUID(),
       service: 'AUTH'
     }, {
       userId: request.userId,
@@ -243,10 +243,11 @@ export class StepUpService {
   private async clearChallenge(userId: string): Promise<void> {
     // TODO: Remove challenge from cache/database
     safeLogger.info('Challenge cleared', {
-      correlation_id: require('crypto').randomUUID(),
+      correlation_id: randomUUID(),
       service: 'AUTH'
     }, {
       userId
     });
   }
 }
+

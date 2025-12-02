@@ -1,4 +1,4 @@
-import { Injectable, ExecutionContext, ForbiddenException } from '@nestjs/common';
+﻿import { Injectable, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { OpaGuardService } from '../../../shared/src/services/opa-guard.service';
@@ -49,7 +49,7 @@ export class StepUpGuard extends JwtAuthGuard {
         const isStepUpVerified = this.verifyStepUpAuthentication(user);
 
         if (!isStepUpVerified) {
-          const correlationId = require('crypto').randomUUID();
+          const correlationId = randomUUID();
 
           safeLogger.warn('Step-up authentication required but not verified', {
             correlation_id: correlationId,
@@ -73,7 +73,7 @@ export class StepUpGuard extends JwtAuthGuard {
         }
 
         safeLogger.info('Step-up authentication verified', {
-          correlation_id: require('crypto').randomUUID(),
+          correlation_id: randomUUID(),
           service: 'AUTH',
           operation_type: 'stepup_verification'
         }, {
@@ -90,7 +90,7 @@ export class StepUpGuard extends JwtAuthGuard {
       }
 
       safeLogger.error('Error during step-up verification', error, {
-        correlation_id: require('crypto').randomUUID(),
+        correlation_id: randomUUID(),
         service: 'AUTH',
         operation_type: 'stepup_verification'
       }, {

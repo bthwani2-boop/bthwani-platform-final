@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
@@ -349,10 +349,10 @@ const styles = StyleSheet.create({
     color: colors.primary.main,
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   button: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     marginBottom: 12,
     alignItems: 'center',

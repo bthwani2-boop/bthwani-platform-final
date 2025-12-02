@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   title: {
     ...typography.textVariants.headingMd,

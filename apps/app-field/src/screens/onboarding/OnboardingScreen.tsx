@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: padding: spacing[6],
+    padding: spacing[6],
   },
   title: {
     ...typography.textVariants.headingLg,

@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   listContainer: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   listingCard: {
     backgroundColor: '#fff',
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   },
   listingInfo: {
     flex: 1,
-    padding: padding: spacing[3],
+    padding: spacing[3],
   },
   listingTitle: {
     ...typography.textVariants.bodyMd,
@@ -232,8 +232,8 @@ const styles = StyleSheet.create({
   },
   createButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

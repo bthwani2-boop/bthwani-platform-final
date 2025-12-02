@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
+    padding: spacing[4],
     marginBottom: 12,
   },
   sectionTitle: {
@@ -170,10 +170,10 @@ const styles = StyleSheet.create({
     ...typography.textVariants.bodyMd,
     color: colors.neutral.muted,
     textAlign: 'center',
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   paymentMethod: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
     backgroundColor: colors.neutral.backgroundAlt,
     borderRadius: 8,
     borderWidth: 1,
@@ -185,11 +185,11 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   actions: {
-    padding: padding: spacing[4],
+    padding: spacing[4],
   },
   checkoutButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },

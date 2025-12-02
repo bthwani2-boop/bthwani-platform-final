@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: 'center',
-    padding: padding: spacing[6],
+    padding: spacing[6],
   },
   title: {
     ...typography.textVariants.displayLg,
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     ...typography.textVariants.bodyLg,
     marginBottom: spacing[4],
     textAlign: 'right',
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   },
   quickLoginButton: {
     backgroundColor: colors.semantic.success,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 12,

@@ -155,8 +155,8 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: '#fff',
-    padding: padding: spacing[4],
-    padding: padding: spacing[4],
+    padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 12,
   },
   sectionTitle: {
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing[2],
   },
   starButton: {
-    padding: padding: spacing[1],
+    padding: spacing[1],
   },
   star: {
     ...typography.textVariants.displayLg,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.neutral.border,
     borderRadius: 8,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     ...typography.textVariants.bodyMd,
     minHeight: 120,
     textAlign: 'right',
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     backgroundColor: colors.primary.main,
-    padding: padding: spacing[4],
+    padding: spacing[4],
     borderRadius: 8,
     alignItems: 'center',
   },
