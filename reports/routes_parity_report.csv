@@ -1,80 +1,80 @@
 operation_id,method,path,tags,classification,status,notes
-partner_profile_get,GET,/partner/profile,"Authentication",matched,OK,
-bi_widget_chart,GET,/api/bi/widgets/{widget_id}/chart,"APP-DASHBI",backend-only,NEEDS_TRACEABILITY,user-facing
-notif_preferences_get,GET,/api/notif/preference,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-notif_preferences_update,PATCH,/api/notif/preference,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-notif_setting_get,GET,/api/notif/settings,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-notif_setting_update,PATCH,/api/notif/settings,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-partner_auth_login,POST,/partner/auth/login,"Authentication",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_auth_refresh,POST,/partner/auth/refresh,"Authentication",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_orders_list,GET,/partner/orders,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_orders_get,GET,/partner/orders/{order_id},"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_orders_accept,POST,/partner/orders/{order_id}/accept,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_orders_reject,POST,/partner/orders/{order_id}/reject,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_orders_ready,POST,/partner/orders/{order_id}/ready,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_orders_handoff,POST,/partner/orders/{order_id}/handoff,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_chat_messages_list,GET,/partner/orders/{order_id}/chat/messages,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_chat_messages_create,POST,/partner/orders/{order_id}/chat/messages,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_bookings_list,GET,/partner/bookings,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_bookings_get,GET,/partner/bookings/{booking_id},"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_bookings_confirm,POST,/partner/bookings/{booking_id}/confirm,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_bookings_reject,POST,/partner/bookings/{booking_id}/reject,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_booking_chat_messages_list,GET,/partner/bookings/{booking_id}/chat/messages,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_booking_chat_messages_create,POST,/partner/bookings/{booking_id}/chat/messages,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_wallet_ledger,GET,/partner/wallet/ledger,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_wallet_settlements,GET,/partner/wallet/settlements,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_wallet_settlement_get,GET,/partner/wallet/settlements/{settlement_id},"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_wallet_exports,POST,/partner/wallet/exports,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_wallet_finance_overview,GET,/partner/wallet/finance/overview,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_subscriptions_status,GET,/partner/subscriptions/status,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_subscriptions_plans,GET,/partner/subscriptions/plans,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_subscriptions_checkout,POST,/partner/subscriptions/checkout,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_store_toggle,POST,/partner/store/toggle,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_branches_list,GET,/partner/branches,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_dashboard_get,GET,/partner/portal/dashboard,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_orders_list,GET,/partner/portal/orders,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_orders_get,GET,/partner/portal/orders/{order_id},"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_orders_accept,POST,/partner/portal/orders/{order_id}/accept,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_orders_reject,POST,/partner/portal/orders/{order_id}/reject,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_orders_ready,POST,/partner/portal/orders/{order_id}/ready,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_orders_handoff,POST,/partner/portal/orders/{order_id}/handoff,"DSH Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_bookings_list,GET,/partner/portal/bookings,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_bookings_get,GET,/partner/portal/bookings/{booking_id},"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_bookings_confirm,POST,/partner/portal/bookings/{booking_id}/confirm,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_bookings_reject,POST,/partner/portal/bookings/{booking_id}/reject,"ARB Bookings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_finance_overview_get,GET,/partner/portal/finance/overview,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_finance_ledger_get,GET,/partner/portal/finance/ledger,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_finance_settlements_list,GET,/partner/portal/finance/settlements,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_finance_exports_post,POST,/partner/portal/finance/exports,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_subscriptions_status_get,GET,/partner/portal/subscriptions/status,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_subscriptions_plans_get,GET,/partner/portal/subscriptions/plans,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_subscriptions_checkout_post,POST,/partner/portal/subscriptions/checkout,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_store_toggle_post,POST,/partner/portal/store/toggle,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_portal_branches_list,GET,/partner/portal/branches,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_kyc_status,GET,/api/partner/kyc/user,"Authentication",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_kyc_update,POST,/api/partner/kyc/user,"Authentication",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_drivers_list,GET,/api/partner/drivers,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_finance_balance,GET,/api/partner/finance/balance,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_finance_reports,GET,/api/partner/finance/reports,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_finance_payment,POST,/api/partner/finance/payments,"Finance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_ops_alerts,GET,/api/partner/operations/alerts,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_ops_create_alert,POST,/api/partner/operations/alerts,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-partner_ops_acknowledge,POST,/api/partner/operations/alerts/{alert_id}/ack,"Store",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-privacy_consent_get,GET,/api/privacy/consent,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-privacy_consent_update,PATCH,/api/privacy/consent,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-privacy_sessions_list,GET,/api/privacy/sessions,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-privacy_session_revoke,POST,/api/privacy/sessions/{session_id}/revoke,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-privacy_get,GET,/api/privacy/settings,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-privacy_update,PATCH,/api/privacy/settings,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_faq_list,GET,/api/support/faqs,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_chat_init,POST,/api/support/chats,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_chat_messages,GET,/api/support/chats/{chat_id}/messages,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_chat_reply,POST,/api/support/chats/{chat_id}/messages,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_call_list,GET,/api/support/calls,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_call_detail,GET,/api/support/calls/{call_id},"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_ticket_open,POST,/api/support/tickets,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-support_ticket_status,GET,/api/support/tickets/{ticket_id},"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-assets_list_assets,GET,/assets/assets,"DASH-FIN",exception,OK,
-assets_create_asset,POST,/assets/assets,"DASH-FIN",exception,OK,
-assets_get_asset,GET,/assets/assets/{id},"DASH-FIN",exception,OK,
-assets_calculate_depreciation,POST,/assets/depreciation/calculate,"DASH-FIN",exception,OK,
+assets_list_assets,GET,/assets/assets,"DASH-FIN",matched,OK,
+assets_create_asset,POST,/assets/assets,"DASH-FIN",matched,OK,
+assets_get_asset,GET,/assets/assets/{id},"DASH-FIN",matched,OK,
+assets_calculate_depreciation,POST,/assets/depreciation/calculate,"DASH-FIN",matched,OK,
+bi_widget_chart,GET,/api/bi/widgets/{widget_id}/chart,"APP-DASHBI",matched,OK,
+notif_preferences_get,GET,/api/notif/preference,"APP-USER",matched,OK,
+notif_preferences_update,PATCH,/api/notif/preference,"APP-USER",matched,OK,
+notif_setting_get,GET,/api/notif/settings,"APP-USER",matched,OK,
+notif_setting_update,PATCH,/api/notif/settings,"APP-USER",matched,OK,
+privacy_consent_get,GET,/api/privacy/consent,"APP-USER",matched,OK,
+privacy_consent_update,PATCH,/api/privacy/consent,"APP-USER",matched,OK,
+privacy_sessions_list,GET,/api/privacy/sessions,"APP-USER",matched,OK,
+privacy_session_revoke,POST,/api/privacy/sessions/{session_id}/revoke,"APP-USER",matched,OK,
+privacy_get,GET,/api/privacy/settings,"APP-USER",matched,OK,
+privacy_update,PATCH,/api/privacy/settings,"APP-USER",matched,OK,
+support_faq_list,GET,/api/support/faqs,"APP-USER",matched,OK,
+support_chat_init,POST,/api/support/chats,"APP-USER",matched,OK,
+support_chat_messages,GET,/api/support/chats/{chat_id}/messages,"APP-USER",matched,OK,
+support_chat_reply,POST,/api/support/chats/{chat_id}/messages,"APP-USER",matched,OK,
+support_call_list,GET,/api/support/calls,"APP-USER",matched,OK,
+support_call_detail,GET,/api/support/calls/{call_id},"APP-USER",matched,OK,
+support_ticket_open,POST,/api/support/tickets,"APP-USER",matched,OK,
+support_ticket_status,GET,/api/support/tickets/{ticket_id},"APP-USER",matched,OK,
+partner_auth_login,POST,/partner/auth/login,"Authentication",exception,OK,
+partner_auth_refresh,POST,/partner/auth/refresh,"Authentication",exception,OK,
+partner_profile_get,GET,/partner/profile,"Authentication",exception,OK,
+partner_orders_list,GET,/partner/orders,"DSH Orders",exception,OK,
+partner_orders_get,GET,/partner/orders/{order_id},"DSH Orders",exception,OK,
+partner_orders_accept,POST,/partner/orders/{order_id}/accept,"DSH Orders",exception,OK,
+partner_orders_reject,POST,/partner/orders/{order_id}/reject,"DSH Orders",exception,OK,
+partner_orders_ready,POST,/partner/orders/{order_id}/ready,"DSH Orders",exception,OK,
+partner_orders_handoff,POST,/partner/orders/{order_id}/handoff,"DSH Orders",exception,OK,
+partner_chat_messages_list,GET,/partner/orders/{order_id}/chat/messages,"DSH Orders",exception,OK,
+partner_chat_messages_create,POST,/partner/orders/{order_id}/chat/messages,"DSH Orders",exception,OK,
+partner_bookings_list,GET,/partner/bookings,"ARB Bookings",exception,OK,
+partner_bookings_get,GET,/partner/bookings/{booking_id},"ARB Bookings",exception,OK,
+partner_bookings_confirm,POST,/partner/bookings/{booking_id}/confirm,"ARB Bookings",exception,OK,
+partner_bookings_reject,POST,/partner/bookings/{booking_id}/reject,"ARB Bookings",exception,OK,
+partner_booking_chat_messages_list,GET,/partner/bookings/{booking_id}/chat/messages,"ARB Bookings",exception,OK,
+partner_booking_chat_messages_create,POST,/partner/bookings/{booking_id}/chat/messages,"ARB Bookings",exception,OK,
+partner_wallet_ledger,GET,/partner/wallet/ledger,"Finance",exception,OK,
+partner_wallet_settlements,GET,/partner/wallet/settlements,"Finance",exception,OK,
+partner_wallet_settlement_get,GET,/partner/wallet/settlements/{settlement_id},"Finance",exception,OK,
+partner_wallet_exports,POST,/partner/wallet/exports,"Finance",exception,OK,
+partner_wallet_finance_overview,GET,/partner/wallet/finance/overview,"Finance",exception,OK,
+partner_subscriptions_status,GET,/partner/subscriptions/status,"Subscriptions",exception,OK,
+partner_subscriptions_plans,GET,/partner/subscriptions/plans,"Subscriptions",exception,OK,
+partner_subscriptions_checkout,POST,/partner/subscriptions/checkout,"Subscriptions",exception,OK,
+partner_store_toggle,POST,/partner/store/toggle,"Store",exception,OK,
+partner_branches_list,GET,/partner/branches,"Store",exception,OK,
+partner_portal_dashboard_get,GET,/partner/portal/dashboard,"Store",exception,OK,
+partner_portal_orders_list,GET,/partner/portal/orders,"DSH Orders",exception,OK,
+partner_portal_orders_get,GET,/partner/portal/orders/{order_id},"DSH Orders",exception,OK,
+partner_portal_orders_accept,POST,/partner/portal/orders/{order_id}/accept,"DSH Orders",exception,OK,
+partner_portal_orders_reject,POST,/partner/portal/orders/{order_id}/reject,"DSH Orders",exception,OK,
+partner_portal_orders_ready,POST,/partner/portal/orders/{order_id}/ready,"DSH Orders",exception,OK,
+partner_portal_orders_handoff,POST,/partner/portal/orders/{order_id}/handoff,"DSH Orders",exception,OK,
+partner_portal_bookings_list,GET,/partner/portal/bookings,"ARB Bookings",exception,OK,
+partner_portal_bookings_get,GET,/partner/portal/bookings/{booking_id},"ARB Bookings",exception,OK,
+partner_portal_bookings_confirm,POST,/partner/portal/bookings/{booking_id}/confirm,"ARB Bookings",exception,OK,
+partner_portal_bookings_reject,POST,/partner/portal/bookings/{booking_id}/reject,"ARB Bookings",exception,OK,
+partner_portal_finance_overview_get,GET,/partner/portal/finance/overview,"Finance",exception,OK,
+partner_portal_finance_ledger_get,GET,/partner/portal/finance/ledger,"Finance",exception,OK,
+partner_portal_finance_settlements_list,GET,/partner/portal/finance/settlements,"Finance",exception,OK,
+partner_portal_finance_exports_post,POST,/partner/portal/finance/exports,"Finance",exception,OK,
+partner_portal_subscriptions_status_get,GET,/partner/portal/subscriptions/status,"Subscriptions",exception,OK,
+partner_portal_subscriptions_plans_get,GET,/partner/portal/subscriptions/plans,"Subscriptions",exception,OK,
+partner_portal_subscriptions_checkout_post,POST,/partner/portal/subscriptions/checkout,"Subscriptions",exception,OK,
+partner_portal_store_toggle_post,POST,/partner/portal/store/toggle,"Store",exception,OK,
+partner_portal_branches_list,GET,/partner/portal/branches,"Store",exception,OK,
+partner_kyc_status,GET,/api/partner/kyc/user,"Authentication",exception,OK,
+partner_kyc_update,POST,/api/partner/kyc/user,"Authentication",exception,OK,
+partner_drivers_list,GET,/api/partner/drivers,"Store",exception,OK,
+partner_finance_balance,GET,/api/partner/finance/balance,"Finance",exception,OK,
+partner_finance_reports,GET,/api/partner/finance/reports,"Finance",exception,OK,
+partner_finance_payment,POST,/api/partner/finance/payments,"Finance",exception,OK,
+partner_ops_alerts,GET,/api/partner/operations/alerts,"Store",exception,OK,
+partner_ops_create_alert,POST,/api/partner/operations/alerts,"Store",exception,OK,
+partner_ops_acknowledge,POST,/api/partner/operations/alerts/{alert_id}/ack,"Store",exception,OK,

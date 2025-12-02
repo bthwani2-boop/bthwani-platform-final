@@ -1443,3 +1443,30 @@ APP-USER,AUTO_1441,ops_backup_list,ops_backup_list,GET,/api/auto/1441,user,TRUE,
 APP-USER,AUTO_1442,ops_backup_run,ops_backup_run,GET,/api/auto/1442,user,TRUE,From comprehensive analysis
 APP-USER,AUTO_1443,ops_heatmap_view,ops_heatmap_view,GET,/api/auto/1443,user,TRUE,From comprehensive analysis
 APP-USER,AUTO_1444,ops_logs_list,ops_logs_list,GET,/api/auto/1444,user,TRUE,From comprehensive analysis
+APP-DASHBI,DASHBI_1,bi_widget_chart,bi_widget_chart,GET,/api/bi/widgets/{widget_id}/chart,user,TRUE,Business Intelligence dashboard widget chart
+APP-USER,NOTIF_1,notif_preferences_get,notif_preferences_get,GET,/api/notif/preference,user,TRUE,Notification preferences management
+APP-USER,NOTIF_2,notif_preferences_update,notif_preferences_update,PATCH,/api/notif/preference,user,TRUE,Update notification preferences
+APP-USER,NOTIF_3,notif_setting_get,notif_setting_get,GET,/api/notif/settings,user,TRUE,Get notification settings
+APP-USER,NOTIF_4,notif_setting_update,notif_setting_update,PATCH,/api/notif/settings,user,TRUE,Update notification settings
+APP-USER,PRIVACY_1,privacy_consent_get,privacy_consent_get,GET,/api/privacy/consent,user,TRUE,Privacy consent management
+APP-USER,PRIVACY_2,privacy_consent_update,privacy_consent_update,PATCH,/api/privacy/consent,user,TRUE,Update privacy consent
+APP-USER,PRIVACY_3,privacy_sessions_list,privacy_sessions_list,GET,/api/privacy/sessions,user,TRUE,List active privacy sessions
+APP-USER,PRIVACY_4,privacy_session_revoke,privacy_session_revoke,POST,/api/privacy/sessions/{session_id}/revoke,user,TRUE,Revoke privacy session
+APP-USER,PRIVACY_5,privacy_get,privacy_get,GET,/api/privacy/settings,user,TRUE,Get privacy settings
+APP-USER,PRIVACY_6,privacy_update,privacy_update,PATCH,/api/privacy/settings,user,TRUE,Update privacy settings
+APP-USER,SUPPORT_1,support_faq_list,support_faq_list,GET,/api/support/faqs,user,TRUE,Support FAQ listing
+APP-USER,SUPPORT_2,support_chat_init,support_chat_init,POST,/api/support/chats,user,TRUE,Initialize support chat
+APP-USER,SUPPORT_3,support_chat_messages,support_chat_messages,GET,/api/support/chats/{chat_id}/messages,user,TRUE,Get support chat messages
+APP-USER,SUPPORT_4,support_chat_reply,support_chat_reply,POST,/api/support/chats/{chat_id}/messages,user,TRUE,Reply to support chat
+APP-USER,SUPPORT_5,support_call_list,support_call_list,GET,/api/support/calls,user,TRUE,List support calls
+APP-USER,SUPPORT_6,support_call_detail,support_call_detail,GET,/api/support/calls/{call_id},user,TRUE,Get support call details
+APP-USER,SUPPORT_7,support_ticket_open,support_ticket_open,POST,/api/support/tickets,user,TRUE,Open support ticket
+APP-USER,SUPPORT_8,support_ticket_status,support_ticket_status,GET,/api/support/tickets/{ticket_id},user,TRUE,Get support ticket status
+DASH-FIN,ASSETS_1,assets_create_asset,assets_create_asset,POST,/assets/assets,user,TRUE,Create new fixed asset
+DASH-FIN,ASSETS_2,assets_list_assets,assets_list_assets,GET,/assets/assets,user,TRUE,List all fixed assets
+DASH-FIN,ASSETS_3,assets_get_asset,assets_get_asset,GET,/assets/assets/{id},user,TRUE,Get specific asset details
+DASH-FIN,ASSETS_4,assets_calculate_depreciation,assets_calculate_depreciation,POST,/assets/depreciation/calculate,user,TRUE,Calculate asset depreciation
+SYSTEM,HEALTH_1,health_check,health_check,GET,/health,user,TRUE,Basic service health check
+SYSTEM,HEALTH_2,health_detailed,health_detailed,GET,/health/detailed,user,TRUE,Detailed service health check
+SYSTEM,METRICS_1,metrics_prometheus,metrics_prometheus,GET,/metrics,user,TRUE,Prometheus metrics endpoint
+SYSTEM,METRICS_2,metrics_custom,metrics_custom,GET,/metrics/custom,user,TRUE,Custom metrics endpoint
