@@ -4,3 +4,7 @@ export * from './order-chat-message.repository';
 export * from './order-note.repository';
 export * from './shein-request.repository';
 export * from './store.repository';
+export * from './user-subscription.repository';
+export * from './family-account.repository';
+export * from './family-member.repository';
+export * from './user-rewards.repository';
