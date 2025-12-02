@@ -16,6 +16,9 @@ import { DshIncentivesService } from './dsh-incentives.service';
 import { IncentivesCalculationContext } from '../../domain/incentives.types';
 import { MetricsService } from '../../infrastructure/services/metrics.service';
 import { CacheService } from '../../infrastructure/services/cache.service';
+import { SubscriptionService } from './subscription.service';
+import { FamilyService } from './family.service';
+import { RewardsService } from './rewards.service';
 
 // Performance monitoring decorator
 function MeasurePerformance(operation: string) {
@@ -64,6 +67,9 @@ export class DshOrdersService {
     private readonly pricingService: PricingService,
     private readonly catalogService: CatalogService,
     private readonly incentivesService: DshIncentivesService,
+    private readonly subscriptionService: SubscriptionService,
+    private readonly familyService: FamilyService,
+    private readonly rewardsService: RewardsService,
     private readonly logger: LoggerService,
     private readonly metricsService: MetricsService,
     private readonly cacheService: CacheService,
@@ -110,6 +116,11 @@ export class DshOrdersService {
     const baseSubtotal = this.toMinorUnits(pricing.subtotal.amount);
     const baseDeliveryFee = this.toMinorUnits(pricing.deliveryFee.amount);
 
+    // Get user subscription information
+    const userSubscription = await this.subscriptionService.getUserSubscription(customerId);
+    const userSubscriptionTier = userSubscription?.tier || 'basic';
+    const familyId = userSubscription?.familyId;
+
     const incentivesContext: IncentivesCalculationContext = {
       baseSubtotalYer: baseSubtotal,
       baseDeliveryFeeYer: baseDeliveryFee,
@@ -118,9 +129,14 @@ export class DshOrdersService {
       ...(createOrderDto.subscription_plan_id && {
         subscriptionPlanId: createOrderDto.subscription_plan_id,
       }),
+      userSubscriptionTier,
+      ...(familyId && { familyId }),
       ...(createOrderDto.coupon_code && { couponCode: createOrderDto.coupon_code }),
       ...(typeof createOrderDto.redeem_points === 'number' && {
         pointsToRedeem: createOrderDto.redeem_points,
+      }),
+      ...(createOrderDto.family_points_to_redeem && {
+        familyPointsToRedeem: createOrderDto.family_points_to_redeem,
       }),
       ...(createOrderDto.user_type && { userType: createOrderDto.user_type }),
     };
@@ -261,6 +277,14 @@ export class DshOrdersService {
       orderId: savedOrder.id,
       customerId,
       total: totalAmountAfterIncentives,
+    });
+
+    // Earn points for the order (async - don't block order creation)
+    this.earnPointsForOrder(savedOrder, incentivesContext).catch((error) => {
+      this.logger.error('Failed to earn points for order', error, {
+        orderId: savedOrder.id,
+        customerId,
+      });
     });
 
     return savedOrder;
@@ -441,5 +465,42 @@ export class DshOrdersService {
   private toMinorUnits(amount: string): number {
     const parsed = Number(amount);
     return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  private async earnPointsForOrder(
+    order: OrderEntity,
+    incentivesContext: IncentivesCalculationContext,
+  ): Promise<void> {
+    try {
+      const orderTotal = this.toMinorUnits(order.total_amount_yer || '0');
+
+      // Only earn points if order total is positive
+      if (orderTotal <= 0) {
+        return;
+      }
+
+      // Determine tier for points calculation
+      const tier = incentivesContext.userSubscriptionTier || 'basic';
+
+      await this.rewardsService.earnPoints(
+        order.customer_id,
+        order.id,
+        orderTotal,
+        'order_completion',
+      );
+
+      this.logger.log('Points earned for order', {
+        orderId: order.id,
+        customerId: order.customer_id,
+        tier,
+        orderTotal,
+      });
+    } catch (error) {
+      this.logger.error('Failed to earn points for order', error, {
+        orderId: order.id,
+        customerId: order.customer_id,
+      });
+      // Don't throw - points earning failure shouldn't block order creation
+    }
   }
 }

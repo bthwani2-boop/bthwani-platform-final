@@ -8,3 +8,6 @@ export * from './user-subscription.repository';
 export * from './family-account.repository';
 export * from './family-member.repository';
 export * from './user-rewards.repository';
+export * from './partner-private-entry.repository';
+export * from './captain-tier.repository';
+export * from './captain-rating.repository';

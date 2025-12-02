@@ -258,8 +258,11 @@ export interface IncentivesCalculationContext {
   readonly city?: string;
   readonly primaryCategory?: string;
   readonly subscriptionPlanId?: string;
+  readonly userSubscriptionTier?: 'basic' | 'pro' | 'family';
+  readonly familyId?: string;
   readonly couponCode?: string;
   readonly pointsToRedeem?: number;
+  readonly familyPointsToRedeem?: number;
   readonly userType?: 'new' | 'existing' | 'subscriber';
   readonly timestamp?: Date;
 }

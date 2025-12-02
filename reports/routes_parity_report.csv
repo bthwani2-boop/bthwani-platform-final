@@ -3,17 +3,24 @@ amn_trips_list,GET,/api/amn/trips,"Passenger",matched,OK,
 amn_trip_get,GET,/api/amn/trips/{trip_id},"Passenger",matched,OK,
 amn_places_autocomplete,GET,/api/amn/places/suggestions,"Passenger",matched,OK,
 amn_trip_update_status,POST,/api/amn/driver/trips/{trip_id}/status,"Captain",matched,OK,
-amn_trip_confirm_payment,POST,/api/amn/driver/trips/{trip_id}/payment-confirm,"Captain",matched,OK,
-amn_trip_sos_driver,POST,/api/amn/driver/trips/{trip_id}/sos,"Captain",matched,OK,
-amn_trip_offer_respond,POST,/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond,"Captain",matched,OK,
 amn_captain_offers_list,GET,/api/amn/captain/offers,"Captain",matched,OK,
 amn_captain_offer_accept,POST,/api/amn/captain/offers/{offer_id}/accept,"Captain",matched,OK,
 amn_captain_trips_list,GET,/api/amn/captain/trips,"Captain",matched,OK,
 amn_captain_trip_update_status,POST,/api/amn/captain/trips/{trip_id}/status,"Captain",matched,OK,
 arb_offers_search,GET,/api/arb/offers,"APP-USER",matched,OK,
+arb_offers_get,GET,/api/arb/offers/{offer_id},"APP-USER",matched,OK,
 arb_bookings_list,GET,/api/arb/bookings,"APP-USER",matched,OK,
+arb_bookings_create,POST,/api/arb/bookings,"APP-USER",matched,OK,
 arb_bookings_get,GET,/api/arb/bookings/{booking_id},"APP-USER;APP-PARTNER",matched,OK,
+arb_bookings_update_status,POST,/api/arb/bookings/{booking_id},"APP-USER;APP-PARTNER",matched,OK,
+arb_bookings_confirm,POST,/api/arb/bookings/{booking_id}/confirm,"APP-USER;APP-PARTNER",matched,OK,
+arb_bookings_reject,POST,/api/arb/bookings/{booking_id}/reject,"APP-USER;APP-PARTNER",matched,OK,
 arb_chat_messages_list,GET,/api/arb/bookings/{booking_id}/chat/messages,"APP-USER;APP-PARTNER",matched,OK,
+arb_chat_messages_create,POST,/api/arb/bookings/{booking_id}/chat/messages,"APP-USER;APP-PARTNER",matched,OK,
+arb_partner_bookings_list,GET,/api/arb/partner/bookings,"APP-PARTNER",matched,OK,
+arb_partner_bookings_get,GET,/api/arb/partner/bookings/{booking_id},"APP-PARTNER",matched,OK,
+arb_partner_bookings_confirm,POST,/api/arb/partner/bookings/{booking_id}/confirm,"APP-PARTNER",matched,OK,
+arb_partner_bookings_reject,POST,/api/arb/partner/bookings/{booking_id}/reject,"APP-PARTNER",matched,OK,
 assets_list_assets,GET,/assets/assets,"DASH-FIN",matched,OK,
 assets_create_asset,POST,/assets/assets,"DASH-FIN",matched,OK,
 assets_get_asset,GET,/assets/assets/{id},"DASH-FIN",matched,OK,
@@ -24,12 +31,16 @@ dls_cap_availability_set,POST,/api/dls/captain/availability,"APP-CAPTAIN",matche
 dls_cap_earnings_get,GET,/api/dls/captain/earnings,"APP-CAPTAIN",matched,OK,
 dls_cap_location_update,POST,/api/dls/captain/location,"APP-CAPTAIN",matched,OK,
 dls_cap_orders_list,GET,/api/dls/captain/orders,"APP-CAPTAIN",matched,OK,
+dls_cap_orders_get,GET,/api/dls/captain/orders/{order_id},"APP-CAPTAIN",matched,OK,
 dls_cap_orders_accept,POST,/api/dls/captain/orders/{order_id}/accept,"APP-CAPTAIN",matched,OK,
 dls_cap_orders_arrived_customer,POST,/api/dls/captain/orders/{order_id}/arrived-customer,"APP-CAPTAIN",matched,OK,
 dls_cap_orders_arrived_store,POST,/api/dls/captain/orders/{order_id}/arrived-store,"APP-CAPTAIN",matched,OK,
+dls_cap_chat_list,GET,/api/dls/captain/orders/{order_id}/chat/messages,"APP-CAPTAIN",matched,OK,
+dls_cap_chat_send,POST,/api/dls/captain/orders/{order_id}/chat/messages,"APP-CAPTAIN",matched,OK,
 dls_cap_orders_delivered,POST,/api/dls/captain/orders/{order_id}/delivered,"APP-CAPTAIN",matched,OK,
 dls_cap_orders_picked_up,POST,/api/dls/captain/orders/{order_id}/picked-up,"APP-CAPTAIN",matched,OK,
 dls_cap_orders_reject,POST,/api/dls/captain/orders/{order_id}/reject,"APP-CAPTAIN",matched,OK,
+dls_cap_orders_timeline_get,GET,/api/dls/captain/orders/{order_id}/timeline,"APP-CAPTAIN",matched,OK,
 dls_orders_list,GET,/api/dls/orders,"APP-USER",matched,OK,
 dls_orders_create,POST,/api/dls/orders,"APP-USER",matched,OK,
 dls_orders_get,GET,/api/dls/orders/{order_id},"APP-USER",matched,OK,
@@ -39,16 +50,26 @@ dls_order_notes_list,GET,/api/dls/orders/{order_id}/notes,"APP-USER",matched,OK,
 dls_receipt_get,GET,/api/dls/orders/{order_id}/receipt,"APP-USER",matched,OK,
 dls_orders_timeline_get,GET,/api/dls/orders/{order_id}/timeline,"APP-USER",matched,OK,
 dls_tracking_get,GET,/api/dls/orders/{order_id}/tracking,"APP-USER",matched,OK,
+dls_partner_orders_list,GET,/api/dls/partner/orders,"APP-PARTNER",matched,OK,
+dls_partner_orders_get,GET,/api/dls/partner/orders/{order_id},"APP-PARTNER",matched,OK,
+dls_partner_orders_accept,POST,/api/dls/partner/orders/{order_id}/accept,"APP-PARTNER",matched,OK,
+dls_partner_chat_list,GET,/api/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",matched,OK,
+dls_partner_chat_send,POST,/api/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",matched,OK,
 dls_partner_get,GET,/api/dls/partners/{partner_id},"APP-FIELD",matched,OK,
 dls_partner_policies_get,GET,/api/dls/partners/{partner_id}/policies,"APP-USER",matched,OK,
 dls_partner_zones_get,GET,/api/dls/partners/{partner_id}/zones,"APP-USER",matched,OK,
 dls_quotes_create,POST,/api/dls/quotes,"APP-USER",matched,OK,
 dls_slots_list,GET,/api/dls/slots,"APP-USER",matched,OK,
+dsh_partner_orders_list,GET,/dls/partner/orders,"APP-PARTNER",matched,OK,
+dsh_partner_order_get,GET,/dls/partner/orders/{order_id},"APP-PARTNER",matched,OK,
+dsh_partner_order_chat_messages_list,GET,/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",matched,OK,
+dsh_partner_order_chat_message_create,POST,/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",matched,OK,
 dsh_categories_list,GET,/api/dls/categories,"APP-USER",matched,OK,
 dsh_category_get,GET,/api/dls/categories/{code},"APP-USER",matched,OK,
 dsh_orders_list,GET,/dls/orders,"APP-USER",matched,OK,
 dsh_orders_create,POST,/dls/orders,"APP-USER",matched,OK,
 dsh_order_get,GET,/dls/orders/{order_id},"APP-USER",matched,OK,
+dsh_partner_order_accept_alt,POST,/dls/partner/orders/{order_id}/accept,"APP-PARTNER",matched,OK,
 esf_requests_list,GET,/esf/requests,"APP-USER",matched,OK,
 esf_donor_matches_inbox,GET,/esf/matches/inbox,"APP-USER",matched,OK,
 knz_get_categories,GET,/knz/categories,"KNZ Public Browse",matched,OK,
@@ -81,43 +102,14 @@ support_call_detail,GET,/api/support/calls/{call_id},"APP-USER",matched,OK,
 support_ticket_open,POST,/api/support/tickets,"APP-USER",matched,OK,
 support_ticket_status,GET,/api/support/tickets/{ticket_id},"APP-USER",matched,OK,
 wlt_intents_get,GET,/api/wlt/intents/{intent_id},"PaymentIntents",matched,OK,
-amn_quote_create,POST,/api/amn/quotes,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_create,POST,/api/amn/trips,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_get_assigned,GET,/api/amn/driver/trips/{trip_id},"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_accept,POST,/api/amn/driver/trips/{trip_id}/accept,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_captain_trip_get,GET,/api/amn/captain/trips/{trip_id},"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_accept,POST,/api/amn/captain/trips/{trip_id}/accept,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_confirm_payment,POST,/api/amn/captain/trips/{trip_id}/payment-confirm,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_sos_driver,POST,/api/amn/captain/trips/{trip_id}/sos,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_trip_offer_respond,POST,/api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_negotiation_start,POST,/api/amn/negotiations,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_negotiation_get,GET,/api/amn/negotiations/{id},"Passenger;Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_negotiation_propose_next,POST,/api/amn/negotiations/{id}/propose,"Passenger",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_captain_negotiation_respond,POST,/api/amn/captain/negotiations/{id}/respond,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-amn_captain_negotiations_list,GET,/api/amn/captain/negotiations,"Captain",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 arb_offers_create,POST,/api/arb/offers,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_offers_get,GET,/api/arb/offers/{offer_id},"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_offers_update,PATCH,/api/arb/offers/{offer_id},"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_bookings_create,POST,/api/arb/bookings,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_bookings_update_status,POST,/api/arb/bookings/{booking_id},"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_bookings_update_status_via_path,POST,/api/arb/bookings/{booking_id}/status,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_bookings_confirm,POST,/api/arb/bookings/{booking_id}/confirm,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_bookings_reject,POST,/api/arb/bookings/{booking_id}/reject,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_chat_messages_create,POST,/api/arb/bookings/{booking_id}/chat/messages,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_chat_escalate,POST,/api/arb/bookings/{booking_id}/chat/escalate,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_amendments_list,GET,/api/arb/bookings/{booking_id}/amendments,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_amendments_create,POST,/api/arb/bookings/{booking_id}/amendments,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_amendments_accept,POST,/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_amendments_reject,POST,/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject,"APP-USER;APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_partner_bookings_list,GET,/api/arb/partner/bookings,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_partner_bookings_get,GET,/api/arb/partner/bookings/{booking_id},"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_partner_bookings_confirm,POST,/api/arb/partner/bookings/{booking_id}/confirm,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-arb_partner_bookings_reject,POST,/api/arb/partner/bookings/{booking_id}/reject,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_dispute_messages_list,GET,/api/arb/disputes/{dispute_id}/messages,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_dispute_message_send,POST,/api/arb/disputes/{dispute_id}/messages,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 arb_dispute_escalate,POST,/api/arb/disputes/{dispute_id}/escalate,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -131,11 +123,7 @@ arb_partner_chat_messages_list,GET,/api/arb/partner/bookings/{booking_id}/chat/m
 arb_partner_chat_messages_create,POST,/api/arb/partner/bookings/{booking_id}/chat/messages,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_captain_status_toggle,POST,/api/dls/captain/status,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_captain_cod_balance,GET,/api/dls/captain/cod-balance,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_cap_orders_get,GET,/api/dls/captain/orders/{order_id},"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_cap_chat_list,GET,/api/dls/captain/orders/{order_id}/chat/messages,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_cap_chat_send,POST,/api/dls/captain/orders/{order_id}/chat/messages,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_cap_chat_read_ack,POST,/api/dls/captain/orders/{order_id}/chat/read-ack,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_cap_orders_timeline_get,GET,/api/dls/captain/orders/{order_id}/timeline,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_home_load,GET,/api/dls/home,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_home_banners_list,GET,/api/dls/home/banners,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_zone_change,POST,/api/dls/zone/select,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -167,12 +155,7 @@ dls_partner_menu_items_create,POST,/api/dls/partner/menu/items,"APP-PARTNER",bac
 dls_partner_menu_items_update,PATCH,/api/dls/partner/menu/items,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_menu_items_toggle_availability,POST,/api/dls/partner/menu/items/{itemId}/toggle-availability,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_finance_summary,GET,/api/dls/partner/finance/summary,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_partner_orders_list,GET,/api/dls/partner/orders,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_partner_orders_get,GET,/api/dls/partner/orders/{order_id},"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_partner_orders_accept,POST,/api/dls/partner/orders/{order_id}/accept,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_orders_preparing,POST,/api/dls/partner/orders/{order_id}/preparing,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_partner_chat_list,GET,/api/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dls_partner_chat_send,POST,/api/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_chat_read_ack,POST,/api/dls/partner/orders/{order_id}/chat/read-ack,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_orders_handoff,POST,/api/dls/partner/orders/{order_id}/handoff,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_order_notes_list,GET,/api/dls/partner/orders/{order_id}/notes,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -233,8 +216,6 @@ dsh_shein_request_get,GET,/api/dls/shein/requests/{request_id},"APP-USER",backen
 dsh_shein_request_confirm,PATCH,/api/dls/shein/requests/{request_id}/confirm,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_shein_request_cancel,PATCH,/api/dls/shein/requests/{request_id}/cancel,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_profile_get,GET,/dls/partner/profile,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dsh_partner_orders_list,GET,/dls/partner/orders,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dsh_partner_order_get,GET,/dls/partner/orders/{order_id},"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_order_accept,POST,/dls/partner/orders/{order_id},"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_order_reject,POST,/dls/partner/orders/{order_id}/reject,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_order_prepare,POST,/dls/partner/orders/{order_id}/prepare,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -242,8 +223,6 @@ dsh_partner_order_ready,POST,/dls/partner/orders/{order_id}/ready,"APP-PARTNER",
 dsh_partner_order_handoff,POST,/dls/partner/orders/{order_id}/handoff,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_order_notes_list,GET,/dls/partner/orders/{order_id}/notes,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_order_note_create,POST,/dls/partner/orders/{order_id}/notes,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dsh_partner_order_chat_messages_list,GET,/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
-dsh_partner_order_chat_message_create,POST,/dls/partner/orders/{order_id}/chat/messages,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_partner_order_chat_read_ack,POST,/dls/partner/orders/{order_id}/chat/read-ack,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_categories_featured_list,GET,/api/dls/categories/featured,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_customer_profile_get,GET,/dls/customers/me,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -257,7 +236,6 @@ dsh_captain_order_accept,PATCH,/dls/captains/orders/{order_id},"APP-CAPTAIN",bac
 dsh_captain_order_pickup,PATCH,/dls/captains/orders/{order_id}/pickup,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_captain_order_deliver,PATCH,/dls/captains/orders/{order_id}/deliver,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_captain_order_change_wallet,PATCH,/dls/captains/orders/{order_id}/change-wallet,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
-dsh_partner_order_accept_alt,POST,/dls/partner/orders/{order_id}/accept,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_captain_order_accept_alt,PATCH,/dls/captains/orders/{order_id}/accept,"APP-CAPTAIN",backend-only,NEEDS_TRACEABILITY,user-facing
 dsh_thwani_request_status_update,POST,/api/dls/thwani/requests/{request_id}/status,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 dls_partner_analytics_heatmap,GET,/api/dls/partners/me/analytics/heatmap,"APP-PARTNER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -310,64 +288,6 @@ hr_leave_create,POST,/api/hr/leaves/submit,"APP-USER",backend-only,NEEDS_TRACEAB
 hr_leave_cancel,POST,/api/hr/leaves/{leave_id}/cancel,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 hr_attendance_checkin,POST,/api/hr/attendance/checkin,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 hr_attendance_checkout,POST,/api/hr/attendance/checkout,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
-knz_get_home_feed,GET,/knz/home-feed,"KNZ Public Browse",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_search_listings,GET,/knz/search,"KNZ Public Browse",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_toggle_favorite,POST,/knz/listings/{listing_id},"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_listing_update,PATCH,/knz/listings/{listing_id},"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_listing_delete,DELETE,/knz/listings/{listing_id},"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_toggle_favorite,POST,/knz/listings/{listing_id}/favorite,"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_get_favorites,GET,/knz/listings/favorites,"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_create_order,POST,/knz/orders,"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_get_order,GET,/knz/orders/{id},"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_fund_escrow,POST,/knz/orders/{id},"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_fund_escrow,POST,/knz/orders/{id}/pay,"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_dispatch_dls,POST,/knz/orders/{id}/dispatch-dls,"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_cancel_order,POST,/knz/orders/{id}/cancel,"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_list_chat_messages,GET,/knz/listings/{listing_id}/chat/messages,"KNZ Public Chat",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_send_chat_message,POST,/knz/listings/{listing_id}/chat/messages,"KNZ Public Chat",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_mark_messages_read,PUT,/knz/listings/{listing_id}/chat/messages/read,"KNZ Public Chat",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_create_abuse_report,POST,/knz/reports,"KNZ Public Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_list_categories,GET,/knz/admin/categories,"KNZ Categories Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_create_category,POST,/knz/admin/categories,"KNZ Categories Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_get_category,GET,/knz/admin/categories/{category_id},"KNZ Categories Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_update_category,PUT,/knz/admin/categories/{category_id},"KNZ Categories Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_enable_category,POST,/knz/admin/categories/{category_id}/enable,"KNZ Categories Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_disable_category,POST,/knz/admin/categories/{category_id}/disable,"KNZ Categories Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_list_fee_profiles,GET,/knz/admin/fees,"KNZ Fees Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_create_fee_profile,POST,/knz/admin/fees,"KNZ Fees Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_get_fee_profile,GET,/knz/admin/fees/{id},"KNZ Fees Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_update_fee_profile,PUT,/knz/admin/fees/{id},"KNZ Fees Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_find_fee_profiles_by_scope,GET,/knz/admin/fees/scope/{scope},"KNZ Fees Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_list_abuse_reports,GET,/knz/admin/abuse/reports,"KNZ Abuse Moderation",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_get_abuse_report,GET,/knz/admin/abuse/reports/{id},"KNZ Abuse Moderation",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_resolve_abuse_report,PUT,/knz/admin/abuse/reports/{id}/resolve,"KNZ Abuse Moderation",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_admin_moderate_listing,POST,/knz/admin/abuse/listings/{id}/moderate,"KNZ Abuse Moderation",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_list_listings,GET,/knz/reporting/listings,"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_get_listing,GET,/knz/reporting/listings/{id},"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_list_orders,GET,/knz/reporting/orders,"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_get_order,GET,/knz/reporting/orders/{id},"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_list_abuse_reports,GET,/knz/reporting/abuse-reports,"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_get_abuse_report,GET,/knz/reporting/abuse-reports/{id},"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_reporting_get_metrics,GET,/knz/reporting/metrics,"KNZ Reporting",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_export_data,POST,/knz/export,"KNZ Export",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_ssot_get_decisions,GET,/knz/admin/ssot/decisions,"KNZ SSOT Bridge",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_ssot_get_parity,GET,/knz/admin/ssot/parity/{artifact_type}/{artifact_id},"KNZ SSOT Bridge",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_ssot_get_guard_statuses,GET,/knz/admin/ssot/guards,"KNZ SSOT Bridge",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_ssot_approve_decision,POST,/knz/admin/ssot/decisions/{id}/approve,"KNZ SSOT Bridge",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_listing_create,POST,/knz/listings,"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_listing_reviews_list,GET,/knz/listings/{listing_id}/reviews,"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_listing_review_create,POST,/knz/listings/{listing_id}/reviews,"KNZ Public Listings",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_order_payment_status,GET,/knz/orders/{id}/payment,"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-knz_order_receipt_get,GET,/knz/orders/{id}/receipt,"KNZ Public Orders",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_listing_update,PATCH,/api/kawader/{id},"KWD Public",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_listing_delete,DELETE,/api/kawader/{id},"KWD Public",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_listing_create,POST,/api/kawader,"KWD Public",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_listing_report,POST,/api/kawader/{id}/report,"KWD Public",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_admin_listings_review,GET,/api/kawader/admin/listings,"KWD Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_admin_listing_decision,POST,/api/kawader/admin/listings/{id}/decision,"KWD Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_admin_catalog,GET,/api/kawader/admin/catalog/skills,"KWD Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_admin_catalog_update,PATCH,/api/kawader/admin/catalog/skills,"KWD Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-kwd_admin_ranking_config,GET,/api/kawader/admin/ranking/config,"KWD Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 kwd_admin_ranking_update,PATCH,/api/kawader/admin/ranking/config,"KWD Admin",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 kwd_support_reports_inbox,GET,/api/kawader/support/reports,"KWD Support",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 kwd_support_listing_detail,GET,/api/kawader/support/listings/{id},"KWD Support",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
@@ -418,26 +338,6 @@ wlt_subscriptions_status,GET,/subscriptions/status,"Subscriptions",backend-only,
 wlt_subscriptions_plans,GET,/subscriptions/plans,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 wlt_subscriptions_checkout,POST,/subscriptions/checkout,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 wlt_subscriptions_invoices_list,GET,/subscriptions/invoices,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_subscriptions_invoice_get,GET,/subscriptions/invoices/{invoice_id},"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_subscriptions_cancel,POST,/subscriptions/cancel,"Subscriptions",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_holds_release,POST,/wallet/holds/{hold_id}/release,"Holds",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_providers_charge,POST,/pay/providers/{provider_code}/charge,"Payments",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_providers_webhook,POST,/pay/providers/{provider_code}/webhook,"Payments",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_settlements_list,GET,/wallet/settlements,"Settlements",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_settlements_create,POST,/wallet/settlements,"Settlements",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_settlements_approve,POST,/wallet/settlements/{batch_id}/approve,"Settlements",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_exports_statements,POST,/wallet/exports/statements,"Exports",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_partner_finance_overview,GET,/wallet/partner/finance/overview,"PartnerFinance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_partner_ledger,GET,/wallet/partner/ledger,"PartnerFinance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_partner_settlements_list,GET,/wallet/partner/settlements,"PartnerFinance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_partner_settlements_get,GET,/wallet/partner/settlements/{settlement_id},"PartnerFinance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_partner_exports,POST,/wallet/partner/exports,"PartnerFinance",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_cod_captains_limits,GET,/wallet/cod/captains/{captain_id}/limits,"COD",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_config_get,GET,/wallet/admin/config,"Config",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_config_update,PATCH,/wallet/admin/config,"Config",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_config_publish,POST,/wallet/admin/config/publish,"Config",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_config_rollback,POST,/wallet/admin/config/rollback,"Config",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
-wlt_support_account_snapshot,GET,/wallet/support/accounts/{account_id}/snapshot,"Support",backend-only,NEEDS_EXCEPTION,admin/webhook/internal
 wlt_accounts_list,GET,/api/wlt/accounts,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 wlt_account_create,POST,/api/wlt/accounts,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 wlt_balance_get,GET,/api/wlt/accounts/{account_id}/balance,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
@@ -454,6 +354,28 @@ wlt_kyc_status,GET,/api/wlt/kyc,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-
 wlt_vouchers_list,GET,/api/wlt/vouchers,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 wlt_voucher_claim,POST,/api/wlt/vouchers/{voucher_id}/claim,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
 wlt_shortcuts,GET,/api/wlt/shortcuts,"APP-USER",backend-only,NEEDS_TRACEABILITY,user-facing
+amn_quote_create,POST,/api/amn/quotes,"Passenger",exception,OK,
+amn_trip_create,POST,/api/amn/trips,"Passenger",exception,OK,
+amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,"Passenger",exception,OK,
+amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,"Passenger",exception,OK,
+amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,"Passenger",exception,OK,
+amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,"Passenger",exception,OK,
+amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,"Passenger",exception,OK,
+amn_trip_get_assigned,GET,/api/amn/driver/trips/{trip_id},"Captain",exception,OK,
+amn_trip_accept,POST,/api/amn/driver/trips/{trip_id}/accept,"Captain",exception,OK,
+amn_trip_confirm_payment,POST,/api/amn/driver/trips/{trip_id}/payment-confirm,"Captain",exception,OK,
+amn_trip_sos_driver,POST,/api/amn/driver/trips/{trip_id}/sos,"Captain",exception,OK,
+amn_trip_offer_respond,POST,/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond,"Captain",exception,OK,
+amn_captain_trip_get,GET,/api/amn/captain/trips/{trip_id},"Captain",exception,OK,
+amn_trip_accept,POST,/api/amn/captain/trips/{trip_id}/accept,"Captain",exception,OK,
+amn_trip_confirm_payment,POST,/api/amn/captain/trips/{trip_id}/payment-confirm,"Captain",exception,OK,
+amn_trip_sos_driver,POST,/api/amn/captain/trips/{trip_id}/sos,"Captain",exception,OK,
+amn_trip_offer_respond,POST,/api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond,"Captain",exception,OK,
+amn_negotiation_start,POST,/api/amn/negotiations,"Passenger",exception,OK,
+amn_negotiation_get,GET,/api/amn/negotiations/{id},"Passenger;Captain",exception,OK,
+amn_negotiation_propose_next,POST,/api/amn/negotiations/{id}/propose,"Passenger",exception,OK,
+amn_captain_negotiation_respond,POST,/api/amn/captain/negotiations/{id}/respond,"Captain",exception,OK,
+amn_captain_negotiations_list,GET,/api/amn/captain/negotiations,"Captain",exception,OK,
 arb_chat_audit_get,GET,/api/arb/bookings/{booking_id}/chat/audit,"DASH-SUPPORT;DASH-ADMIN",exception,OK,
 arb_admin_config_get,GET,/api/arb/admin/config,"DASH-ADMIN",exception,OK,
 arb_admin_config_update,PATCH,/api/arb/admin/config,"DASH-ADMIN",exception,OK,
@@ -708,6 +630,64 @@ hr_approve_leave_request,POST,/api/hr/leaves/request/{id}/approve,"DASH-HR",exce
 hr_calculate_payroll,POST,/api/hr/payroll/calculate,"DASH-HR",exception,OK,
 hr_approve_payroll,POST,/api/hr/payroll/{id}/approve,"DASH-HR",exception,OK,
 hr_lock_payroll,POST,/api/hr/payroll/{id}/lock,"DASH-HR",exception,OK,
+knz_get_home_feed,GET,/knz/home-feed,"KNZ Public Browse",exception,OK,
+knz_search_listings,GET,/knz/search,"KNZ Public Browse",exception,OK,
+knz_toggle_favorite,POST,/knz/listings/{listing_id},"KNZ Public Listings",exception,OK,
+knz_listing_update,PATCH,/knz/listings/{listing_id},"KNZ Public Listings",exception,OK,
+knz_listing_delete,DELETE,/knz/listings/{listing_id},"KNZ Public Listings",exception,OK,
+knz_toggle_favorite,POST,/knz/listings/{listing_id}/favorite,"KNZ Public Listings",exception,OK,
+knz_get_favorites,GET,/knz/listings/favorites,"KNZ Public Listings",exception,OK,
+knz_create_order,POST,/knz/orders,"KNZ Public Orders",exception,OK,
+knz_get_order,GET,/knz/orders/{id},"KNZ Public Orders",exception,OK,
+knz_fund_escrow,POST,/knz/orders/{id},"KNZ Public Orders",exception,OK,
+knz_fund_escrow,POST,/knz/orders/{id}/pay,"KNZ Public Orders",exception,OK,
+knz_dispatch_dls,POST,/knz/orders/{id}/dispatch-dls,"KNZ Public Orders",exception,OK,
+knz_cancel_order,POST,/knz/orders/{id}/cancel,"KNZ Public Orders",exception,OK,
+knz_list_chat_messages,GET,/knz/listings/{listing_id}/chat/messages,"KNZ Public Chat",exception,OK,
+knz_send_chat_message,POST,/knz/listings/{listing_id}/chat/messages,"KNZ Public Chat",exception,OK,
+knz_mark_messages_read,PUT,/knz/listings/{listing_id}/chat/messages/read,"KNZ Public Chat",exception,OK,
+knz_create_abuse_report,POST,/knz/reports,"KNZ Public Reporting",exception,OK,
+knz_admin_list_categories,GET,/knz/admin/categories,"KNZ Categories Admin",exception,OK,
+knz_admin_create_category,POST,/knz/admin/categories,"KNZ Categories Admin",exception,OK,
+knz_admin_get_category,GET,/knz/admin/categories/{category_id},"KNZ Categories Admin",exception,OK,
+knz_admin_update_category,PUT,/knz/admin/categories/{category_id},"KNZ Categories Admin",exception,OK,
+knz_admin_enable_category,POST,/knz/admin/categories/{category_id}/enable,"KNZ Categories Admin",exception,OK,
+knz_admin_disable_category,POST,/knz/admin/categories/{category_id}/disable,"KNZ Categories Admin",exception,OK,
+knz_admin_list_fee_profiles,GET,/knz/admin/fees,"KNZ Fees Admin",exception,OK,
+knz_admin_create_fee_profile,POST,/knz/admin/fees,"KNZ Fees Admin",exception,OK,
+knz_admin_get_fee_profile,GET,/knz/admin/fees/{id},"KNZ Fees Admin",exception,OK,
+knz_admin_update_fee_profile,PUT,/knz/admin/fees/{id},"KNZ Fees Admin",exception,OK,
+knz_admin_find_fee_profiles_by_scope,GET,/knz/admin/fees/scope/{scope},"KNZ Fees Admin",exception,OK,
+knz_admin_list_abuse_reports,GET,/knz/admin/abuse/reports,"KNZ Abuse Moderation",exception,OK,
+knz_admin_get_abuse_report,GET,/knz/admin/abuse/reports/{id},"KNZ Abuse Moderation",exception,OK,
+knz_admin_resolve_abuse_report,PUT,/knz/admin/abuse/reports/{id}/resolve,"KNZ Abuse Moderation",exception,OK,
+knz_admin_moderate_listing,POST,/knz/admin/abuse/listings/{id}/moderate,"KNZ Abuse Moderation",exception,OK,
+knz_reporting_list_listings,GET,/knz/reporting/listings,"KNZ Reporting",exception,OK,
+knz_reporting_get_listing,GET,/knz/reporting/listings/{id},"KNZ Reporting",exception,OK,
+knz_reporting_list_orders,GET,/knz/reporting/orders,"KNZ Reporting",exception,OK,
+knz_reporting_get_order,GET,/knz/reporting/orders/{id},"KNZ Reporting",exception,OK,
+knz_reporting_list_abuse_reports,GET,/knz/reporting/abuse-reports,"KNZ Reporting",exception,OK,
+knz_reporting_get_abuse_report,GET,/knz/reporting/abuse-reports/{id},"KNZ Reporting",exception,OK,
+knz_reporting_get_metrics,GET,/knz/reporting/metrics,"KNZ Reporting",exception,OK,
+knz_export_data,POST,/knz/export,"KNZ Export",exception,OK,
+knz_ssot_get_decisions,GET,/knz/admin/ssot/decisions,"KNZ SSOT Bridge",exception,OK,
+knz_ssot_get_parity,GET,/knz/admin/ssot/parity/{artifact_type}/{artifact_id},"KNZ SSOT Bridge",exception,OK,
+knz_ssot_get_guard_statuses,GET,/knz/admin/ssot/guards,"KNZ SSOT Bridge",exception,OK,
+knz_ssot_approve_decision,POST,/knz/admin/ssot/decisions/{id}/approve,"KNZ SSOT Bridge",exception,OK,
+knz_listing_create,POST,/knz/listings,"KNZ Public Listings",exception,OK,
+knz_listing_reviews_list,GET,/knz/listings/{listing_id}/reviews,"KNZ Public Listings",exception,OK,
+knz_listing_review_create,POST,/knz/listings/{listing_id}/reviews,"KNZ Public Listings",exception,OK,
+knz_order_payment_status,GET,/knz/orders/{id}/payment,"KNZ Public Orders",exception,OK,
+knz_order_receipt_get,GET,/knz/orders/{id}/receipt,"KNZ Public Orders",exception,OK,
+kwd_listing_update,PATCH,/api/kawader/{id},"KWD Public",exception,OK,
+kwd_listing_delete,DELETE,/api/kawader/{id},"KWD Public",exception,OK,
+kwd_listing_create,POST,/api/kawader,"KWD Public",exception,OK,
+kwd_listing_report,POST,/api/kawader/{id}/report,"KWD Public",exception,OK,
+kwd_admin_listings_review,GET,/api/kawader/admin/listings,"KWD Admin",exception,OK,
+kwd_admin_listing_decision,POST,/api/kawader/admin/listings/{id}/decision,"KWD Admin",exception,OK,
+kwd_admin_catalog,GET,/api/kawader/admin/catalog/skills,"KWD Admin",exception,OK,
+kwd_admin_catalog_update,PATCH,/api/kawader/admin/catalog/skills,"KWD Admin",exception,OK,
+kwd_admin_ranking_config,GET,/api/kawader/admin/ranking/config,"KWD Admin",exception,OK,
 mrf_health,GET,/api/mrf/health,"SYSTEM",exception,OK,
 mrf_admin_reports_list,GET,/api/mrf/admin/reports,"DASH-ADMIN",exception,OK,
 mrf_admin_report_get,GET,/api/mrf/admin/reports/{id},"DASH-ADMIN",exception,OK,
@@ -776,3 +756,23 @@ partner_finance_payment,POST,/api/partner/finance/payments,"Finance",exception,O
 partner_ops_alerts,GET,/api/partner/operations/alerts,"Store",exception,OK,
 partner_ops_create_alert,POST,/api/partner/operations/alerts,"Store",exception,OK,
 partner_ops_acknowledge,POST,/api/partner/operations/alerts/{alert_id}/ack,"Store",exception,OK,
+wlt_subscriptions_invoice_get,GET,/subscriptions/invoices/{invoice_id},"Subscriptions",exception,OK,
+wlt_subscriptions_cancel,POST,/subscriptions/cancel,"Subscriptions",exception,OK,
+wlt_holds_release,POST,/wallet/holds/{hold_id}/release,"Holds",exception,OK,
+wlt_providers_charge,POST,/pay/providers/{provider_code}/charge,"Payments",exception,OK,
+wlt_providers_webhook,POST,/pay/providers/{provider_code}/webhook,"Payments",exception,OK,
+wlt_settlements_list,GET,/wallet/settlements,"Settlements",exception,OK,
+wlt_settlements_create,POST,/wallet/settlements,"Settlements",exception,OK,
+wlt_settlements_approve,POST,/wallet/settlements/{batch_id}/approve,"Settlements",exception,OK,
+wlt_exports_statements,POST,/wallet/exports/statements,"Exports",exception,OK,
+wlt_partner_finance_overview,GET,/wallet/partner/finance/overview,"PartnerFinance",exception,OK,
+wlt_partner_ledger,GET,/wallet/partner/ledger,"PartnerFinance",exception,OK,
+wlt_partner_settlements_list,GET,/wallet/partner/settlements,"PartnerFinance",exception,OK,
+wlt_partner_settlements_get,GET,/wallet/partner/settlements/{settlement_id},"PartnerFinance",exception,OK,
+wlt_partner_exports,POST,/wallet/partner/exports,"PartnerFinance",exception,OK,
+wlt_cod_captains_limits,GET,/wallet/cod/captains/{captain_id}/limits,"COD",exception,OK,
+wlt_config_get,GET,/wallet/admin/config,"Config",exception,OK,
+wlt_config_update,PATCH,/wallet/admin/config,"Config",exception,OK,
+wlt_config_publish,POST,/wallet/admin/config/publish,"Config",exception,OK,
+wlt_config_rollback,POST,/wallet/admin/config/rollback,"Config",exception,OK,
+wlt_support_account_snapshot,GET,/wallet/support/accounts/{account_id}/snapshot,"Support",exception,OK,

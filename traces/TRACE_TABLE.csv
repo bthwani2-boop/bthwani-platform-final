@@ -1469,4 +1469,35 @@ DASH-FIN,ASSETS_4,assets_calculate_depreciation,assets_calculate_depreciation,PO
 SYSTEM,HEALTH_1,health_check,health_check,GET,/health,user,TRUE,Basic service health check
 SYSTEM,HEALTH_2,health_detailed,health_detailed,GET,/health/detailed,user,TRUE,Detailed service health check
 SYSTEM,METRICS_1,metrics_prometheus,metrics_prometheus,GET,/metrics,user,TRUE,Prometheus metrics endpoint
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_list,arb_bookings_list,GET,/api/arb/bookings,user,TRUE,ARB bookings list for user
+APP-USER,APP_USER_ARB_BOOKINGS,arb_bookings_create,arb_bookings_create,POST,/api/arb/bookings,user,TRUE,ARB booking creation for user
+APP-USER,APP_USER_ARB_BOOKING_DETAILS,arb_bookings_get,arb_bookings_get,GET,/api/arb/bookings/{booking_id},user,TRUE,ARB booking details for user
+APP-USER,APP_USER_ARB_BOOKING_DETAILS,arb_bookings_update_status,arb_bookings_update_status,POST,/api/arb/bookings/{booking_id},user,TRUE,ARB booking status update for user
+APP-USER,APP_USER_ARB_BOOKING_DETAILS,arb_bookings_confirm,arb_bookings_confirm,POST,/api/arb/bookings/{booking_id}/confirm,user,TRUE,ARB booking confirmation for user
+APP-USER,APP_USER_ARB_BOOKING_DETAILS,arb_bookings_reject,arb_bookings_reject,POST,/api/arb/bookings/{booking_id}/reject,user,TRUE,ARB booking rejection for user
+APP-USER,APP_USER_ARB_CHAT,arb_chat_messages_list,arb_chat_messages_list,GET,/api/arb/bookings/{booking_id}/chat/messages,user,TRUE,ARB chat messages list for user
+APP-USER,APP_USER_ARB_CHAT,arb_chat_messages_create,arb_chat_messages_create,POST,/api/arb/bookings/{booking_id}/chat/messages,user,TRUE,ARB chat message creation for user
+APP-USER,APP_USER_ARB_OFFERS,arb_offers_search,arb_offers_search,GET,/api/arb/offers,user,TRUE,ARB offers search for user
+APP-USER,APP_USER_ARB_OFFERS,arb_offers_get,arb_offers_get,GET,/api/arb/offers/{offer_id},user,TRUE,ARB offer details for user
+APP-PARTNER,PARTNER_ARB_BOOKINGS,arb_partner_bookings_list,arb_partner_bookings_list,GET,/api/arb/partner/bookings,partner,TRUE,ARB bookings list for partner
+APP-PARTNER,PARTNER_ARB_BOOKINGS,arb_partner_bookings_get,arb_partner_bookings_get,GET,/api/arb/partner/bookings/{booking_id},partner,TRUE,ARB booking details for partner
+APP-PARTNER,PARTNER_ARB_BOOKINGS,arb_partner_bookings_confirm,arb_partner_bookings_confirm,POST,/api/arb/partner/bookings/{booking_id}/confirm,partner,TRUE,ARB booking confirmation for partner
+APP-PARTNER,PARTNER_ARB_BOOKINGS,arb_partner_bookings_reject,arb_partner_bookings_reject,POST,/api/arb/partner/bookings/{booking_id}/reject,partner,TRUE,ARB booking rejection for partner
+APP-USER,APP_USER_DSH_CHECKOUT,dsh_orders_create,dsh_orders_create,POST,/api/dls/orders,user,TRUE,DSH order creation for user
+APP-USER,APP_USER_DSH_ORDERS,dsh_orders_list,dsh_orders_list,GET,/api/dls/orders,user,TRUE,DSH orders list for user
+APP-USER,APP_USER_DSH_ORDER_DETAILS,dsh_orders_get,dsh_orders_get,GET,/api/dls/orders/{order_id},user,TRUE,DSH order details for user
+APP-USER,APP_USER_DSH_QUOTES,dsh_quotes_create,dsh_quotes_create,POST,/api/dls/quotes,user,TRUE,DSH quote creation for user
+APP-USER,APP_USER_DSH_CANCEL_REASONS,dls_cancel_reasons_list,dls_cancel_reasons_list,GET,/api/dls/cancel-reasons,user,TRUE,DSH cancel reasons list for user
+APP-USER,APP_USER_DSH_ORDER_CHAT,dls_chat_list,dls_chat_list,GET,/api/dls/orders/{order_id}/chat/messages,user,TRUE,DSH chat messages list for user
+APP-USER,APP_USER_DSH_ORDER_TRACKING,dls_tracking_get,dls_tracking_get,GET,/api/dls/orders/{order_id}/tracking,user,TRUE,DSH order tracking for user
+APP-USER,APP_USER_DSH_ORDER_RECEIPT,dls_receipt_get,dls_receipt_get,GET,/api/dls/orders/{order_id}/receipt,user,TRUE,DSH order receipt for user
+APP-CAPTAIN,screen.job_detail_dsh,dls_cap_orders_get,dls_cap_orders_get,GET,/api/dls/captain/orders/{order_id},captain,TRUE,DSH captain order details
+APP-CAPTAIN,screen.job_detail_dsh,dls_cap_chat_list,dls_cap_chat_list,GET,/api/dls/captain/orders/{order_id}/chat/messages,captain,TRUE,DSH captain chat messages
+APP-CAPTAIN,screen.job_detail_dsh,dls_cap_chat_send,dls_cap_chat_send,POST,/api/dls/captain/orders/{order_id}/chat/messages,captain,TRUE,DSH captain chat send
+APP-CAPTAIN,screen.job_detail_dsh,dls_cap_orders_timeline_get,dls_cap_orders_timeline_get,GET,/api/dls/captain/orders/{order_id}/timeline,captain,TRUE,DSH captain order timeline
+APP-PARTNER,PARTNER_ORDERS_LIST,dls_partner_orders_list,dls_partner_orders_list,GET,/api/dls/partner/orders,partner,TRUE,DSH partner orders list
+APP-PARTNER,PARTNER_ORDER_DETAILS,dls_partner_orders_get,dls_partner_orders_get,GET,/api/dls/partner/orders/{order_id},partner,TRUE,DSH partner order details
+APP-PARTNER,PARTNER_ORDER_ACTIONS,dls_partner_orders_accept,dls_partner_orders_accept,POST,/api/dls/partner/orders/{order_id}/accept,partner,TRUE,DSH partner order accept
+APP-PARTNER,PARTNER_CHAT,dls_partner_chat_list,dls_partner_chat_list,GET,/api/dls/partner/orders/{order_id}/chat/messages,partner,TRUE,DSH partner chat messages
+APP-PARTNER,PARTNER_CHAT,dls_partner_chat_send,dls_partner_chat_send,POST,/api/dls/partner/orders/{order_id}/chat/messages,partner,TRUE,DSH partner chat send
 SYSTEM,METRICS_2,metrics_custom,metrics_custom,GET,/metrics/custom,user,TRUE,Custom metrics endpoint

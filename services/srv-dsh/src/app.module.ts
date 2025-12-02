@@ -8,18 +8,18 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { ThwaniModule } from './application/thwani/thwani.module';
 
 // Infrastructure
-import { OrderEntity, OrderChatMessageEntity, OrderNoteEntity, DshCategoryEntity, SheinRequestEntity, StoreEntity } from './infrastructure/entities';
-import { OrderRepository, OrderChatMessageRepository, OrderNoteRepository, DshCategoryRepository, SheinRequestRepository, StoreRepository } from './infrastructure/repositories';
+import { OrderEntity, OrderChatMessageEntity, OrderNoteEntity, DshCategoryEntity, SheinRequestEntity, StoreEntity, UserSubscription, FamilyAccount, FamilyMember, UserReward, PartnerPrivateEntry, PartnerInventory, PartnerInventoryTransaction, PartnerSalesInsight, PartnerInsightNotification, CaptainTier, CaptainPerformanceHistory, CaptainRating, CaptainGamification } from './infrastructure/entities';
+import { OrderRepository, OrderChatMessageRepository, OrderNoteRepository, DshCategoryRepository, SheinRequestRepository, StoreRepository, UserSubscriptionRepository, FamilyAccountRepository, FamilyMemberRepository, UserRewardsRepository, PartnerPrivateEntryRepository, CaptainTierRepository, CaptainRatingRepository } from './infrastructure/repositories';
 
 // Application services
-import { DshOrdersService, DshCaptainsService, DshPartnersService, DshCustomersService, DshIncentivesService, DshOrderChatService, DshOrderNotesService, DshCategoryService, SheinRequestService, DshStoreService } from './application/services';
+import { DshOrdersService, DshCaptainsService, DshPartnersService, DshCustomersService, DshIncentivesService, DshOrderChatService, DshOrderNotesService, DshCategoryService, SheinRequestService, DshStoreService, SubscriptionService, FamilyService, RewardsService, PartnerPrivateLedgerService, CaptainTiersService, CaptainRatingsService } from './application/services';
 
 // Infrastructure services
 import { MetricsService } from './infrastructure/services/metrics.service';
 import { CacheService } from './infrastructure/services/cache.service';
 
 // Controllers
-import { DshOrdersController, DshOrdersApiController, DshCaptainsController, DshCaptainApiController, DshCaptainAltController, DshPartnersController, DshPartnerOrdersApiController, DshPartnersApiController, DshPartnerAltController, DshCustomersController, DshOrderChatController, DshOrderNotesController, DshCategoriesController, DshMiscApiController, DshHrApiController, SheinRequestController, MonitoringController } from './interfaces/controllers';
+import { DshOrdersController, DshOrdersApiController, DshCaptainsController, DshCaptainApiController, DshCaptainAltController, DshPartnersController, DshPartnerOrdersApiController, DshPartnersApiController, DshPartnerAltController, DshCustomersController, DshOrderChatController, DshOrderNotesController, DshCategoriesController, DshMiscApiController, DshHrApiController, SheinRequestController, MonitoringController, DshSubscriptionController, DshFamilyController, DshRewardsController, DshPartnerLedgerController, DshCaptainTiersController } from './interfaces/controllers';
 
 // Config
 import { dshConfig } from './config/dsh.config';
@@ -61,7 +61,7 @@ import { LoggingInterceptor } from './infrastructure/interceptors/logging.interc
 
     // Database entities
     MikroOrmModule.forRoot({
-      entities: [OrderEntity, OrderChatMessageEntity, OrderNoteEntity, DshCategoryEntity, SheinRequestEntity, StoreEntity],
+      entities: [OrderEntity, OrderChatMessageEntity, OrderNoteEntity, DshCategoryEntity, SheinRequestEntity, StoreEntity, UserSubscription, FamilyAccount, FamilyMember, UserReward, PartnerPrivateEntry, PartnerInventory, PartnerInventoryTransaction, PartnerSalesInsight, PartnerInsightNotification, CaptainTier, CaptainPerformanceHistory, CaptainRating, CaptainGamification],
       dbName: process.env.DB_NAME || 'bthwani_dsh',
       type: 'postgresql',
       host: process.env.DB_HOST || 'localhost',
@@ -107,6 +107,17 @@ import { LoggingInterceptor } from './infrastructure/interceptors/logging.interc
 
     // Shein integration
     SheinRequestController,
+
+    // Subscription and rewards
+    DshSubscriptionController,
+    DshFamilyController,
+    DshRewardsController,
+
+    // Partner private features
+    DshPartnerLedgerController,
+
+    // Captain tiers & ratings
+    DshCaptainTiersController,
   ],
 
   providers: [
@@ -121,6 +132,12 @@ import { LoggingInterceptor } from './infrastructure/interceptors/logging.interc
     DshCategoryService,
     SheinRequestService,
     DshStoreService,
+    SubscriptionService,
+    FamilyService,
+    RewardsService,
+    PartnerPrivateLedgerService,
+    CaptainTiersService,
+    CaptainRatingsService,
 
     // Infrastructure repositories
     OrderRepository,
@@ -129,6 +146,13 @@ import { LoggingInterceptor } from './infrastructure/interceptors/logging.interc
     DshCategoryRepository,
     SheinRequestRepository,
     StoreRepository,
+    UserSubscriptionRepository,
+    FamilyAccountRepository,
+    FamilyMemberRepository,
+    UserRewardsRepository,
+    PartnerPrivateEntryRepository,
+    CaptainTierRepository,
+    CaptainRatingRepository,
   ],
 
   exports: [
@@ -143,6 +167,12 @@ import { LoggingInterceptor } from './infrastructure/interceptors/logging.interc
     DshCategoryService,
     SheinRequestService,
     DshStoreService,
+    SubscriptionService,
+    FamilyService,
+    RewardsService,
+    PartnerPrivateLedgerService,
+    CaptainTiersService,
+    CaptainRatingsService,
 
     // Infrastructure services
     MetricsService,
@@ -174,3 +204,6 @@ export class AppModule implements NestModule {
       .forRoutes('*'); // Apply to all routes
   }
 }
+
+// Export as DshModule for compatibility with tests
+export const DshModule = AppModule;

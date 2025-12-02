@@ -1,12 +1,10 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { Roles } from '@core/guards/rbac.guard';
 import { MetricsService } from '../../infrastructure/services/metrics.service';
 import { CacheService } from '../../infrastructure/services/cache.service';
 
 @ApiTags('Monitoring')
 @Controller('monitoring')
-@UseGuards()
 export class MonitoringController {
   constructor(
     private readonly metricsService: MetricsService,
@@ -26,7 +24,6 @@ export class MonitoringController {
   }
 
   @Get('metrics')
-  @Roles('admin', 'system')
   @ApiOperation({ summary: 'Get performance metrics' })
   @ApiResponse({ status: 200, description: 'Performance metrics' })
   getMetrics() {
@@ -34,7 +31,6 @@ export class MonitoringController {
   }
 
   @Get('cache/stats')
-  @Roles('admin', 'system')
   @ApiOperation({ summary: 'Get cache statistics' })
   @ApiResponse({ status: 200, description: 'Cache statistics' })
   getCacheStats() {

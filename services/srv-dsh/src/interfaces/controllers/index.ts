@@ -14,3 +14,8 @@ export * from './dsh-order-notes.controller';
 export * from './dsh-misc-api.controller';
 export * from './dsh-hr-api.controller';
 export * from './shein-request.controller';
+export * from './dsh-subscription.controller';
+export * from './dsh-family.controller';
+export * from './dsh-rewards.controller';
+export * from './dsh-partner-ledger.controller';
+export * from './dsh-captain-tiers.controller';

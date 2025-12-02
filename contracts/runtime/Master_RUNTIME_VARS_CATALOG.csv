@@ -219,6 +219,40 @@
 "VAR_DSH_SUB_PARTNER_PRO_ENABLED","used_in_code","Active runtime configuration variable"
 "VAR_DSH_SUB_USER_FAMILY_ENABLED","used_in_code","Active runtime configuration variable"
 "VAR_DSH_SUB_USER_FAMILY_MAX_MEMBERS","used_in_code","Active runtime configuration variable"
+"VAR_DSH_SUB_BASIC_CONFIG","planned","Basic subscription configuration object (no discount, standard points)"
+"VAR_DSH_SUB_PRO_CONFIG","planned","Pro subscription configuration object (delivery discount, priority, points multiplier, coupon limits)"
+"VAR_DSH_SUB_FAMILY_CONFIG","planned","Family subscription configuration object (shared benefits, family points mode, member limits)"
+"VAR_DSH_SUB_PRO_DELIVERY_DISCOUNT_PCT","planned","Pro subscription delivery fee discount percentage (e.g., 30)"
+"VAR_DSH_SUB_PRO_DELIVERY_DISCOUNT_CAP_YER","planned","Maximum delivery discount per order for Pro users (e.g., 5000 YER)"
+"VAR_DSH_SUB_PRO_ORDER_PRIORITY_WEIGHT","planned","Priority weight for Pro orders in queue distribution (e.g., 1.5)"
+"VAR_DSH_SUB_PRO_POINTS_MULTIPLIER","planned","Points multiplier for Pro users (e.g., 1.5 or 2.0)"
+"VAR_DSH_SUB_PRO_COUPON_MAX_PCT_PER_ORDER","planned","Maximum coupon discount percentage per order for Pro users"
+"VAR_DSH_SUB_PRO_COUPON_USAGE_PER_MONTH","planned","Maximum coupon usage count per month for Pro users"
+"VAR_DSH_SUB_PRO_DISCOUNT_STACKING_MODE","planned","Discount stacking policy for Pro users (full/partial/none)"
+"VAR_DSH_SUB_FAMILY_DELIVERY_DISCOUNT_PCT","planned","Family subscription delivery fee discount percentage"
+"VAR_DSH_SUB_FAMILY_MONTHLY_DISCOUNT_CAP_YER","planned","Monthly discount cap for all family orders combined"
+"VAR_DSH_SUB_FAMILY_POINTS_MODE","planned","Family points mode: shared|individual|mixed"
+"VAR_DSH_SUB_FAMILY_POINTS_MULTIPLIER","planned","Points multiplier for family members"
+"VAR_DSH_SUB_FAMILY_COUPON_USAGE_PER_MEMBER","planned","Coupon usage limit per family member"
+"VAR_DSH_SUB_FAMILY_COUPON_USAGE_PER_FAMILY","planned","Coupon usage limit for entire family per period"
+"VAR_DSH_SUB_FAMILY_MEMBER_INVITE_MODE","planned","Family member invitation mode: owner_only|owner_and_admins"
+"VAR_DSH_BASIC_POINTS_MAX_PCT_PER_ORDER","planned","Maximum points redemption percentage per order for Basic users"
+"VAR_DSH_SUB_USER_BASIC_POINTS_MULTIPLIER","planned","Points multiplier for Basic users (default: 1.0)"
+"VAR_DSH_SUB_USER_FAMILY_POINTS_MULTIPLIER","planned","Points multiplier for Family users"
+"VAR_DSH_SUB_PRO_MAX_FREE_DELIVERIES_MONTHLY","planned","Maximum free deliveries per month for Pro users"
+"VAR_DSH_SUB_FAMILY_MAX_FREE_DELIVERIES_MONTHLY","planned","Maximum free deliveries per month for Family accounts"
+"VAR_DSH_SUB_PRO_EXCLUSIVE_COUPONS_ENABLED","planned","Enable exclusive coupon campaigns for Pro users"
+"VAR_DSH_SUB_FAMILY_EXCLUSIVE_OFFERS_ENABLED","planned","Enable exclusive offers for Family accounts"
+"VAR_DSH_SUB_FAMILY_MEMBER_BENEFITS_INHERITANCE","planned","How family members inherit subscription benefits: full|partial|none"
+"VAR_DSH_SUB_PRO_TRIAL_PERIOD_DAYS","planned","Pro subscription trial period in days"
+"VAR_DSH_SUB_FAMILY_TRIAL_PERIOD_DAYS","planned","Family subscription trial period in days"
+"VAR_DSH_SUB_AUTO_RENEWAL_ENABLED","planned","Enable automatic subscription renewal"
+"VAR_DSH_SUB_GRACE_PERIOD_DAYS","planned","Grace period after subscription expiry before deactivation"
+"VAR_DSH_SUB_DOWNGRADE_PROTECTION_DAYS","planned","Protection period before allowing subscription downgrade"
+"VAR_DSH_SUB_FAMILY_OWNER_CHANGE_ENABLED","planned","Allow changing family account owner"
+"VAR_DSH_SUB_FAMILY_MEMBER_LEAVE_GRACE_PERIOD","planned","Grace period for family member to rejoin after leaving"
+"VAR_DSH_SUB_PRO_UPGRADE_BONUS_POINTS","planned","Bonus points awarded on Pro subscription upgrade"
+"VAR_DSH_SUB_FAMILY_CREATION_BONUS_POINTS","planned","Bonus points for creating family account"
 "VAR_DSH_SUB_USER_PRO_ENABLED","used_in_code","Active runtime configuration variable"
 "VAR_DSH_SUB_USER_PRO_MAX_FREE_ORDERS","used_in_code","Active runtime configuration variable"
 "VAR_DSH_SUB_USER_PRO_PCT_DISCOUNT","used_in_code","Active runtime configuration variable"
@@ -645,3 +679,95 @@
 "# They are kept for historical reference only"
 "VAR_AMN_NEGOTIATION_ENABLED","deprecated","Negotiation is always enabled in code - this variable is redundant"
 "VAR_DLS_PARTNER_ACCEPT_SLA_MIN","deprecated","Typo error - should be VAR_DSH_PARTNER_ACCEPT_SLA_MIN"
+VAR_PARTNER_DASHBOARD_ENABLED,READY,تفعيل لوحة تحكم الشركاء [Added from DASH-PARTNER]
+VAR_PARTNER_MAX_STORES_PER_PARTNER,READY,الحد الأقصى لعدد المتاجر لكل شريك [Added from DASH-PARTNER]
+VAR_PARTNER_ORDER_AUTO_ACCEPT_TIMEOUT,READY,مهلة قبول الطلب تلقائياً بالثواني [Added from DASH-PARTNER]
+VAR_PARTNER_PAYMENT_METHODS_ENABLED,READY,طرق الدفع المفعلة للشركاء [Added from DASH-PARTNER]
+VAR_PARTNER_DELIVERY_RADIUS_MAX,READY,نصف قطر التوصيل الأقصى بالكيلومترات [Added from DASH-PARTNER]
+VAR_PARTNER_CHAT_AUTO_RESPONSE,READY,تفعيل الرد التلقائي على الدردشة [Added from DASH-PARTNER]
+VAR_PARTNER_INVENTORY_LOW_THRESHOLD,READY,حد التنبيه المنخفض للمخزون [Added from DASH-PARTNER]
+VAR_PARTNER_PROMOTION_MAX_DISCOUNT,READY,الحد الأقصى للخصم المئوي في العروض [Added from DASH-PARTNER]
+VAR_PARTNER_SETTLEMENT_AUTO_PROCESS,READY,معالجة التسويات تلقائياً [Added from DASH-PARTNER]
+VAR_PARTNER_MEDIA_MAX_SIZE_MB,READY,الحد الأقصى لحجم ملف الوسائط بالميجابايت [Added from DASH-PARTNER]
+VAR_PARTNER_REPORTING_FREQUENCY,READY,تكرار إرسال التقارير [Added from DASH-PARTNER]
+VAR_PARTNER_SUPPORT_HOURS,READY,ساعات دعم الشركاء [Added from DASH-PARTNER]
+VAR_PARTNER_DASHBOARD_ENABLED,READY,تفعيل لوحة تحكم الشركاء [Added from DASH-PARTNER]
+VAR_PARTNER_MAX_STORES_PER_PARTNER,READY,الحد الأقصى لعدد المتاجر لكل شريك [Added from DASH-PARTNER]
+VAR_PARTNER_ORDER_AUTO_ACCEPT_TIMEOUT,READY,مهلة قبول الطلب تلقائياً بالثواني [Added from DASH-PARTNER]
+VAR_PARTNER_PAYMENT_METHODS_ENABLED,READY,طرق الدفع المفعلة للشركاء [Added from DASH-PARTNER]
+VAR_PARTNER_DELIVERY_RADIUS_MAX,READY,نصف قطر التوصيل الأقصى بالكيلومترات [Added from DASH-PARTNER]
+VAR_PARTNER_CHAT_AUTO_RESPONSE,READY,تفعيل الرد التلقائي على الدردشة [Added from DASH-PARTNER]
+VAR_PARTNER_INVENTORY_LOW_THRESHOLD,READY,حد التنبيه المنخفض للمخزون [Added from DASH-PARTNER]
+VAR_PARTNER_PROMOTION_MAX_DISCOUNT,READY,الحد الأقصى للخصم المئوي في العروض [Added from DASH-PARTNER]
+VAR_PARTNER_SETTLEMENT_AUTO_PROCESS,READY,معالجة التسويات تلقائياً [Added from DASH-PARTNER]
+VAR_PARTNER_MEDIA_MAX_SIZE_MB,READY,الحد الأقصى لحجم ملف الوسائط بالميجابايت [Added from DASH-PARTNER]
+VAR_PARTNER_REPORTING_FREQUENCY,READY,تكرار إرسال التقارير [Added from DASH-PARTNER]
+VAR_PARTNER_SUPPORT_HOURS,READY,ساعات دعم الشركاء [Added from DASH-PARTNER]
+
+"VAR_ATTEMPTS_MAX","used_in_code","DSH delivery attempts limit"
+
+"VAR_ATTEMPTS_WINDOW_MIN","used_in_code","DSH delivery attempts time window"
+
+"VAR_CANCEL_FREE_WINDOW_MIN","used_in_code","DSH free cancellation window"
+
+"VAR_STACKING_MAX","used_in_code","DSH maximum concurrent orders per captain"
+
+"VAR_PRICING_TIMEOUT_MS","used_in_code","DSH pricing calculation timeout"
+
+"VAR_MULTISTORE_ENABLED","used_in_code","DSH multi-store orders enable flag"
+
+"VAR_MULTISTORE_RADIUS_M","used_in_code","DSH multi-store maximum radius"
+
+"VAR_RIDER_COD_CAP","used_in_code","DSH captain COD balance limit"
+
+"VAR_COD_FLOAT_MIN","used_in_code","DSH minimum COD float requirement"
+
+"VAR_COD_COVERAGE_RATIO","used_in_code","DSH COD coverage ratio threshold"
+
+"VAR_POD_RETENTION_DAYS","used_in_code","DSH proof of delivery retention period"
+
+"VAR_POD_MASK_FACES_NUMBERS","used_in_code","DSH POD privacy masking flag"
+
+"VAR_DELIVERY_CODE_LENGTH","used_in_code","DSH delivery confirmation code length"
+
+"VAR_COUPONS_ENABLED","used_in_code","DSH coupons feature enable flag"
+"VAR_PARTNER_PRIVATE_LEDGER_ENABLED","used_in_code","Enable partner private ledger functionality"
+"VAR_PARTNER_INVENTORY_ENABLED","planned","Enable partner inventory management"
+"VAR_PARTNER_INVENTORY_LOW_STOCK_THRESHOLD","planned","Default reorder level for inventory items (default: 10)"
+"VAR_PARTNER_INSIGHTS_ENABLED","planned","Enable partner sales insights and notifications"
+"VAR_PARTNER_INSIGHTS_REFRESH_HOURS","planned","How often to refresh sales insights (hours, default: 24)"
+"VAR_PARTNER_LEDGER_RETENTION_DAYS","planned","How long to keep partner private ledger entries (days, default: 365)"
+"VAR_PARTNER_INVENTORY_AUTO_LINK_ORDERS","planned","Automatically update inventory when orders are fulfilled (default: false)"
+"VAR_PARTNER_NOTIFICATIONS_ENABLED","planned","Enable partner insight notifications (default: true)"
+"VAR_PARTNER_NOTIFICATIONS_OLD_DEBT_DAYS","planned","Days threshold for old debt notifications (default: 30)"
+"VAR_PARTNER_NOTIFICATIONS_EXPIRY_WARNING_DAYS","planned","Days before expiry to show warnings (default: 30)"
+"VAR_PARTNER_LEDGER_BACKUP_ENABLED","planned","Enable automatic backup of partner ledger data"
+"VAR_PARTNER_LEDGER_EXPORT_FORMATS","planned","Supported export formats for ledger data (pdf,excel,csv)"
+"VAR_CAPTAIN_TIERS_ENABLED","used_in_code","Enable captain tier system (gold/silver)"
+"VAR_CAPTAIN_GAMIFICATION_ENABLED","planned","Enable captain gamification and points system"
+"VAR_CAPTAIN_TIER_EVALUATION_INTERVAL_HOURS","planned","How often to evaluate captain tiers (hours, default: 24)"
+"VAR_CAPTAIN_RATING_RETENTION_DAYS","planned","How long to keep captain ratings (days, default: 365)"
+"VAR_CAPTAIN_PERFORMANCE_HISTORY_RETENTION_MONTHS","planned","How long to keep performance history (months, default: 12)"
+"VAR_CAPTAIN_GOLD_STACKING_MAX","planned","Maximum concurrent orders for gold tier captains (default: 2)"
+"VAR_CAPTAIN_SILVER_STACKING_MAX","planned","Maximum concurrent orders for silver tier captains (default: 1)"
+"VAR_CAPTAIN_GOLD_ORDER_PRIORITY","planned","Order priority weight for gold tier captains (default: 1)"
+"VAR_CAPTAIN_SILVER_ORDER_PRIORITY","planned","Order priority weight for silver tier captains (default: 2)"
+"VAR_CAPTAIN_TIER_DOWNGRADE_GRACE_PERIOD_DAYS","planned","Grace period before downgrading tier (days, default: 7)"
+"VAR_CAPTAIN_RATING_LOW_THRESHOLD","planned","Rating threshold for low performance alerts (default: 3.5)"
+"VAR_CAPTAIN_RATING_HIGH_THRESHOLD","planned","Rating threshold for high performance rewards (default: 4.5)"
+"VAR_CAPTAIN_GAMIFICATION_POINTS_PER_ORDER","planned","Points awarded per completed order (default: 1)"
+"VAR_CAPTAIN_GAMIFICATION_STREAK_MULTIPLIER","planned","Multiplier for consecutive day streaks (default: 1.5)"
+"VAR_CAPTAIN_GAMIFICATION_HIGH_RATING_BONUS","planned","Bonus points for 4-5 star ratings (default: 2)"
+"VAR_SERVICE_CLASSIFICATION_MATRIX","used_in_code","JSON matrix defining service classifications (vertical/horizontal)"
+"VAR_CAPTAIN_TIERS_ENABLED","used_in_code","Enable captain tier system (gold/silver)"
+"VAR_CAPTAIN_GAMIFICATION_ENABLED","planned","Enable captain gamification and points system"
+"VAR_CAPTAIN_TIER_EVALUATION_INTERVAL_HOURS","planned","How often to evaluate captain tiers (hours, default: 24)"
+"VAR_CAPTAIN_RATING_RETENTION_DAYS","planned","How long to keep captain ratings (days, default: 365)"
+"VAR_CAPTAIN_PERFORMANCE_HISTORY_RETENTION_MONTHS","planned","How long to keep performance history (months, default: 12)"
+"VAR_CAPTAIN_GOLD_STACKING_MAX","planned","Maximum concurrent orders for gold tier captains (default: 2)"
+"VAR_CAPTAIN_SILVER_STACKING_MAX","planned","Maximum concurrent orders for silver tier captains (default: 1)"
+"VAR_CAPTAIN_GOLD_ORDER_PRIORITY","planned","Order priority weight for gold tier captains (default: 1)"
+"VAR_CAPTAIN_SILVER_ORDER_PRIORITY","planned","Order priority weight for silver tier captains (default: 2)"
+"VAR_CAPTAIN_TIER_DOWNGRADE_GRACE_PERIOD_DAYS","planned","Grace period before downgrading tier (days, default: 7)"
+"VAR_CAPTAIN_RATING_LOW_THRESHOLD","planned","Rating threshold for low performance alerts (default: 3.5)"
+"VAR_CAPTAIN_RATING_HIGH_THRESHOLD","planned","Rating threshold for high performance rewards (default: 4.5)"

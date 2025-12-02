@@ -38782,3 +38782,425 @@
 "reports/ops-full/baseline-MN01_20251127-030541/MASTER_SCREENS_CATALOG_UNION_OPS_FULL_20251127-030541.csv",,,,,,"",""
 "reports/ops-full/baseline-MN01_20251127-030541/MASTER_SCREENS_CATALOG_UNION_OPS_FULL_20251127-030541.csv",,,,,,"",""
 "reports/ops-full/baseline-MN01_20251127-030541/MASTER_SCREENS_CATALOG_UNION_OPS_FULL_20251127-030541.csv",,,,,,"",
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_DASHBOARD","لوحة التحكم","DSH","/api/partner/overview","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_OVERVIEW","نظرة عامة","DSH","/api/partner/overview","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_STORES_LIST","قائمة المتاجر","DSH","/api/partner/stores","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_STORE_DETAIL","تفاصيل المتجر","DSH","/api/partner/stores/{store_id}","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_MENUS","إدارة القوائم","DSH","/api/partner/stores/{store_id}/menus","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_MENU_ITEMS","عناصر القائمة","DSH","/api/partner/stores/{store_id}/menus/{menu_id}/items","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ITEM_DETAIL","تفاصيل العنصر","DSH","/api/partner/stores/{store_id}/menus/{menu_id}/items/{item_id}","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ORDERS_LIST","قائمة الطلبات","DSH","/api/partner/stores/{store_id}/orders","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ORDER_DETAIL","تفاصيل الطلب","DSH","/api/partner/stores/{store_id}/orders/{order_id}","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ORDER_ACCEPT","قبول الطلب","DSH","/api/partner/stores/{store_id}/orders/{order_id}/accept","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ORDER_READY","الطلب جاهز","DSH","/api/partner/stores/{store_id}/orders/{order_id}/ready","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ORDER_REJECT","رفض الطلب","DSH","/api/partner/stores/{store_id}/orders/{order_id}/reject","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_INVENTORY","إدارة المخزون","DSH","/api/partner/stores/{store_id}/inventory/bulk","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_PRICING","إدارة التسعير","DSH","/api/partner/stores/{store_id}/pricing-profiles","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_PROMOTIONS","إدارة العروض","DSH","/api/partner/stores/{store_id}/promotions","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_COUPONS","إدارة الكوبونات","DSH","/api/partner/stores/{store_id}/coupons","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_AVAILABILITY","إدارة التوفر","DSH","/api/partner/stores/{store_id}/availability","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_HOURS","ساعات العمل","DSH","/api/partner/stores/{store_id}/hours","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_DELIVERY","طرق التوصيل","DSH","/api/partner/stores/{store_id}/delivery-modes","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_CHAT_THREADS","محادثات العملاء","DSH","/api/partner/stores/{store_id}/chat/threads","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_CHAT_MESSAGES","رسائل المحادثة","DSH","/api/partner/stores/{store_id}/chat/threads/{thread_id}/messages","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_INBOUND_MESSAGES","الرسائل الواردة","DSH","/api/partner/inbound/messages","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_MEDIA","إدارة الوسائط","DSH","/api/partner/media/signed-url","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_SETTLEMENTS","التسويات المالية","FIN","/api/fin/settlements","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_SETTLEMENT_REQUESTS","طلبات التسوية","FIN","/api/fin/settlements/requests","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_SETTLEMENT_DETAIL","تفاصيل التسوية","FIN","/api/fin/settlements/{settlement_id}","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_SUPPORT_TICKETS","شكاوى الشريك","DSH","/api/partner/support/tickets","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_SUPPORT_TICKET_DETAIL","تفاصيل الشكوى","DSH","/api/partner/support/tickets/{ticket_id}","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_SUPPORT_TICKET_CREATE","فتح شكوى","DSH","/api/partner/support/tickets","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ONBOARDING_HISTORY","تاريخ الانضمام","DSH","/api/partner/onboarding-history","partner","READY"
+"dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_ONBOARDING_DOCUMENTS","المستندات الأولية","DSH","/api/partner/onboarding-documents","partner","READY"
+"dashboards/SCREENS_CATALOG.csv","DASH-PARTNER","DASH_PARTNER_DSH_ORDERS","طلبات DSH","DSH","/api/dls/partner/orders","partner","DRAFT"
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_DASHBOARD,لوحة التحكم,DSH,/api/partner/overview,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_OVERVIEW,نظرة عامة,DSH,/api/partner/overview,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_STORES_LIST,قائمة المتاجر,DSH,/api/partner/stores,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_STORE_DETAIL,تفاصيل المتجر,DSH,/api/partner/stores/{store_id},partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_MENUS,إدارة القوائم,DSH,/api/partner/stores/{store_id}/menus,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_MENU_ITEMS,عناصر القائمة,DSH,/api/partner/stores/{store_id}/menus/{menu_id}/items,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_ITEM_DETAIL,تفاصيل العنصر,DSH,/api/partner/stores/{store_id}/menus/{menu_id}/items/{item_id},partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_ORDERS_LIST,قائمة الطلبات,DSH,/api/partner/stores/{store_id}/orders,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_ORDER_DETAIL,تفاصيل الطلب,DSH,/api/partner/stores/{store_id}/orders/{order_id},partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_ORDER_ACCEPT,قبول الطلب,DSH,/api/partner/stores/{store_id}/orders/{order_id}/accept,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_ORDER_READY,الطلب جاهز,DSH,/api/partner/stores/{store_id}/orders/{order_id}/ready,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_ORDER_REJECT,رفض الطلب,DSH,/api/partner/stores/{store_id}/orders/{order_id}/reject,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_INVENTORY,إدارة المخزون,DSH,/api/partner/stores/{store_id}/inventory/bulk,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_PRICING,إدارة التسعير,DSH,/api/partner/stores/{store_id}/pricing-profiles,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_PROMOTIONS,إدارة العروض,DSH,/api/partner/stores/{store_id}/promotions,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_COUPONS,إدارة الكوبونات,DSH,/api/partner/stores/{store_id}/coupons,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_AVAILABILITY,إدارة التوفر,DSH,/api/partner/stores/{store_id}/availability,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_HOURS,ساعات العمل,DSH,/api/partner/stores/{store_id}/hours,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_DELIVERY,طرق التوصيل,DSH,/api/partner/stores/{store_id}/delivery-modes,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_CHAT_THREADS,محادثات العملاء,DSH,/api/partner/stores/{store_id}/chat/threads,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_CHAT_MESSAGES,رسائل المحادثة,DSH,/api/partner/stores/{store_id}/chat/threads/{thread_id}/messages,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_INBOUND_MESSAGES,الرسائل الواردة,DSH,/api/partner/inbound/messages,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_MEDIA,إدارة الوسائط,DSH,/api/partner/media/signed-url,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_SETTLEMENTS,التسويات المالية,FIN,/api/fin/settlements,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_SETTLEMENT_REQUESTS,طلبات التسوية,FIN,/api/fin/settlements/requests,partner,READY
+dashboards/HUB_DASH_PARTNER_SCREENS_CATALOG.csv,,DASH_PARTNER_SETTLEMENT_DETAIL,تفاصيل التسوية,FIN,/api/fin/settlements/{settlement_id},partner,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_AUDIT_LOGS,,DSH,/api/ops/dls/audit/logs,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_DISPUTES,,DSH,/api/ops/dls/disputes,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_ORDERS,,DSH,/api/ops/dls/orders,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_PARTNERS_ONBOARDING,,DSH,/api/ops/dls/partners/onboarding,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_SLA_BREACHES,,DSH,/api/ops/dls/sla/breaches,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_INBOUND_MESSAGES,,DSH,/api/ops/dls/inbound/messages,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_DLS_SLOTS,,DSH,/api/ops/dls/slots/{slot_id},ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_OVERVIEW,,GLOBAL,/api/health,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_SETTINGS,,GLOBAL,/runtime/RUNTIME_VARS_CATALOG.csv,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_REPORTS,,GLOBAL,/api/bi/reports,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_ALERTS,,GLOBAL,/api/bi/alerts,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_MONITORING,,GLOBAL,/api/health,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_PERFORMANCE,,GLOBAL,/api/bi/metrics,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_BACKUP,,GLOBAL,/api/ops/backup,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_LOGS,,GLOBAL,/api/ops/logs,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_AMN_RIDES,,AMN,/api/amn/rides,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_SND_REQUESTS,,SND,/api/snd/requests,ops,READY
+dashboards/HUB_DASH_OPS_SCREENS_CATALOG.csv,,DASH_OPS_HEATMAP,,GLOBAL,/api/ops/heatmap,ops,READY
+
+"apps/app-user/src/screens/dsh/DshHomeScreen.tsx","APP-USER","dsh.home","Home Screen","DSH","/api/dls/home","user","ACTIVE"
+
+"apps/app-user/src/screens/dsh/DshStoresListScreen.tsx","APP-USER","dsh.stores","Stores List","DSH","/api/dls/stores","user","ACTIVE"
+
+"apps/app-user/src/screens/dsh/DshCartScreen.tsx","APP-USER","dsh.cart","Cart Screen","DSH","/api/dls/cart","user","ACTIVE"
+
+"apps/app-user/src/screens/dsh/DshCheckoutScreen.tsx","APP-USER","dsh.checkout","Checkout Screen","DSH","/api/dls/checkout","user","ACTIVE"
+
+"apps/app-user/src/screens/dsh/DshOrdersScreen.tsx","APP-USER","dsh.orders","Orders List","DSH","/api/dls/orders","user","ACTIVE"
+
+"apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx","APP-USER","dsh.order_details","Order Details","DSH","/api/dls/orders/{order_id}","user","ACTIVE"
+
+"apps/app-user/src/screens/dsh/DshTrackingScreen.tsx","APP-USER","dsh.tracking","Order Tracking","DSH","/api/dls/orders/{order_id}/tracking","user","ACTIVE"
+
+"apps/app-captain/src/screens/orders/OrdersListScreen.tsx","APP-CAPTAIN","captain.orders","Captain Orders List","DSH","/api/dls/captain/orders","captain","ACTIVE"
+
+"apps/app-captain/src/screens/orders/OrderDetailsScreen.tsx","APP-CAPTAIN","captain.order_details","Captain Order Details","DSH","/api/dls/captain/orders/{order_id}","captain","ACTIVE"
+
+"apps/app-captain/src/screens/orders/OrderTrackingScreen.tsx","APP-CAPTAIN","captain.tracking","Captain Order Tracking","DSH","/api/dls/captain/orders/{order_id}/tracking","captain","ACTIVE"
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_negotiation,Amn Negotiation,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_negotiations,Amn Negotiations,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_offers,Amn Offers,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_payment_confirm,Amn Payment-Confirm,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_trip_accept,Amn Trip-Accept,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_trip_details,Amn Trip-Details,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_trip_offers,Amn Trip-Offers,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_trip_sos,Amn Trip-Sos,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_trip_status,Amn Trip-Status,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_amn_trips,Amn Trips,AMN,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_captain.cod.limits,Captain.Cod.Limits,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_dls_order_chat,Dls Order-Chat,DLS,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_chat_list,Snd-Chat-List,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_chat_send,Snd-Chat-Send,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_request_accept,Snd-Request-Accept,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_request_close_code,Snd-Request-Close-Code,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_request_details,Snd-Request-Details,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_request_status,Snd-Request-Status,,,captain,DRAFT
+External_OpenAPI_Intake,APP-CAPTAIN,app_captain_snd_requests,Snd-Requests,,,captain,DRAFT
+External_OpenAPI_Intake,APP-DASHBI,app_dashbi_widget_chart,Widget-Chart,,,admin,DRAFT
+External_OpenAPI_Intake,APP-FIELD,app_field_dls_store_activation,Dls Store-Activation,DLS,,field_agent,DRAFT
+External_OpenAPI_Intake,APP-FIELD,app_field_dls_store_geo,Dls Store-Geo,DLS,,field_agent,DRAFT
+External_OpenAPI_Intake,APP-FIELD,app_field_dls_store_prospect_form,Dls Store-Prospect-Form,DLS,,field_agent,DRAFT
+External_OpenAPI_Intake,APP-FIELD,app_field_dls_store_visit,Dls Store-Visit,DLS,,field_agent,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_booking_amendments,Arb Booking-Amendments,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_booking_chat,Arb Booking-Chat,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_booking_details,Arb Booking-Details,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_bookings,Arb Bookings,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_finance,Arb Finance,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_offer_create,Arb Offer-Create,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_offer_edit,Arb Offer-Edit,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_arb_personal_offers,Arb Personal-Offers,ARB,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_analytics_heatmap,Dls Analytics-Heatmap,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_finance_summary,Dls Finance-Summary,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_menu_item_edit,Dls Menu-Item-Edit,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_menu_list,Dls Menu-List,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_order_details,Dls Order-Details,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_store_dashboard,Dls Store-Dashboard,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_store_profile,Dls Store-Profile,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_dls_store_profile_edit,Dls Store-Profile-Edit,DLS,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_drivers_list,Drivers-List,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_finance_balance,Finance-Balance,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_finance_payment,Finance-Payment,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_finance_reports,Finance-Reports,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_kyc_status,Kyc-Status,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_kyc_update,Kyc-Update,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_ops_acknowledge,Ops-Acknowledge,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_ops_alerts,Ops-Alerts,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_ops_create_alert,Ops-Create-Alert,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_partner.finance.overview,Partner.Finance.Overview,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_partner.ledger,Partner.Ledger,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_partner.settlements,Partner.Settlements,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_accept,Snd-Provider-Accept,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_complete,Snd-Provider-Complete,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_message_send,Snd-Provider-Message-Send,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_messages,Snd-Provider-Messages,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_request,Snd-Provider-Request,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_requests,Snd-Provider-Requests,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_snd_provider_status,Snd-Provider-Status,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_subscriptions.cancel,Subscriptions.Cancel,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_subscriptions.checkout,Subscriptions.Checkout,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_subscriptions.invoice,Subscriptions.Invoice,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_subscriptions.invoices,Subscriptions.Invoices,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_subscriptions.plans,Subscriptions.Plans,,,partner,DRAFT
+External_OpenAPI_Intake,APP-PARTNER,app_partner_subscriptions.status,Subscriptions.Status,,,partner,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_negotiation,Amn Negotiation,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_places,Amn Places,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_quote,Amn Quote,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_trip_create,Amn Trip-Create,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_trip_details,Amn Trip-Details,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_trip_offers,Amn Trip-Offers,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_trip_rating,Amn Trip-Rating,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_trip_sos,Amn Trip-Sos,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_amn_trips,Amn Trips,AMN,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_booking_amendments,Arb Booking-Amendments,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_booking_chat,Arb Booking-Chat,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_booking_create,Arb Booking-Create,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_booking_details,Arb Booking-Details,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_bookings,Arb Bookings,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_dispute_chat,Arb Dispute-Chat,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_dispute_escalate,Arb Dispute-Escalate,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_offer_details,Arb Offer-Details,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_offers,Arb Offers,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_personal_offers,Arb Personal-Offers,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_arb_vouchers,Arb Vouchers,ARB,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_checkout.payment,Checkout.Payment,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_cart,Dls Cart,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_checkout,Dls Checkout,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_home,Dls Home,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_order_chat,Dls Order-Chat,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_order_details,Dls Order-Details,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_orders_active,Dls Orders-Active,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_orders_history,Dls Orders-History,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_search,Dls Search,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_store_details,Dls Store-Details,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_store_menu,Dls Store-Menu,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_stores_list,Dls Stores-List,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_dls_zone_picker,Dls Zone-Picker,DLS,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_matches,Esf Matches,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_matches_{match_id}_accept,Esf Matches {Match_Id} Accept,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_matches_{match_id}_decline,Esf Matches {Match_Id} Decline,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_me_availability,Esf Me Availability,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_me_profile,Esf Me Profile,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_request_create,Esf Request-Create,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_request_details,Esf Request-Details,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_requests,Esf Requests,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_esf_requests_{request_id}_messages,Esf Requests {Request_Id} Messages,ESF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_budget,Finance-Budget,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_payment_methods,Finance-Payment-Methods,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_payments,Finance-Payments,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_payouts,Finance-Payouts,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_refunds,Finance-Refunds,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_reports,Finance-Reports,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_settlements,Finance-Settlements,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_statements,Finance-Statements,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_finance_subscriptions,Finance-Subscriptions,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_hr_attendance,Hr-Attendance,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_hr_health,Hr-Health,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_hr_jobs,Hr-Jobs,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_hr_leaves,Hr-Leaves,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_hr_payroll,Hr-Payroll,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_hr_performance,Hr-Performance,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_categories,Knz Categories,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_create_listing,Knz Create-Listing,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_favorites,Knz Favorites,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_home,Knz Home,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_listing_chat,Knz Listing-Chat,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_listing_delete,Knz Listing-Delete,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_listing_details,Knz Listing-Details,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_listing_review_create,Knz Listing-Review-Create,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_listing_reviews,Knz Listing-Reviews,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_listing_update,Knz Listing-Update,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_order_details,Knz Order-Details,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_order_payment_status,Knz Order-Payment-Status,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_order_receipt,Knz Order-Receipt,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_orders,Knz Orders,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_knz_search,Knz Search,KNZ,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_application_status,Kwd Application-Status,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_applications_list,Kwd Applications-List,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_create_application,Kwd Create-Application,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_favorites_list,Kwd Favorites-List,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_listing,Kwd Listing,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_listing_create,Kwd Listing-Create,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_listing_delete,Kwd Listing-Delete,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_listing_report,Kwd Listing-Report,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_listing_update,Kwd Listing-Update,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_search,Kwd Search,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_kwd_toggle_favorite,Kwd Toggle-Favorite,KWD,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_chat,Mrf Chat,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_claim_create,Mrf Claim-Create,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_match_respond,Mrf Match-Respond,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_report_create,Mrf Report-Create,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_report_details,Mrf Report-Details,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_report_matches,Mrf Report-Matches,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_mrf_reports,Mrf Reports,MRF,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_notif_preferences,Notif-Preferences,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_notif_settings,Notif-Settings,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_privacy_consent,Privacy-Consent,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_privacy_sessions,Privacy-Sessions,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_privacy_settings,Privacy-Settings,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_chat,Snd-Chat,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_chat_send,Snd-Chat-Send,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_create_request,Snd-Create-Request,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_provider_dashboard,Snd-Provider-Dashboard,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_provider_earnings,Snd-Provider-Earnings,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_provider_payouts,Snd-Provider-Payouts,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_request_details,Snd-Request-Details,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_request_status,Snd-Request-Status,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_snd_requests,Snd-Requests,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_call_detail,Support-Call-Detail,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_calls,Support-Calls,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_chat_init,Support-Chat-Init,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_chat_messages,Support-Chat-Messages,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_chat_reply,Support-Chat-Reply,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_faqs,Support-Faqs,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_ticket_open,Support-Ticket-Open,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_support_ticket_status,Support-Ticket-Status,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_accounts,Wallet-Accounts,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_balance,Wallet-Balance,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_kyc,Wallet-Kyc,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_limits,Wallet-Limits,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_shortcuts,Wallet-Shortcuts,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_statements,Wallet-Statements,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_status,Wallet-Status,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_transactions,Wallet-Transactions,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_transfer_fees,Wallet-Transfer-Fees,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_transfers,Wallet-Transfers,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wallet_vouchers,Wallet-Vouchers,,,user,DRAFT
+External_OpenAPI_Intake,APP-USER,app_user_wlt.wallet,Wlt.Wallet,,,user,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_admin.wallet.config,Admin.Wallet.Config,,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_arb_chat_audit,Arb Chat-Audit,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_arb_config,Arb Config,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_arb_kpis,Arb Kpis,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_dls_pricing_profiles,Dls Pricing-Profiles,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_dls_pricing_profiles_edit,Dls Pricing-Profiles-Edit,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_esf_alerts,Esf Alerts,ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_esf_config,Esf Config,ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_esf_metrics,Esf Metrics,ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_esf_requests,Esf Requests,ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_knz_categories,Knz Categories,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_knz_export,Knz Export,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_knz_fees,Knz Fees,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_kwd_catalog_skills,Kwd Catalog Skills,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_kwd_decision,Kwd Decision,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_kwd_ranking,Kwd Ranking,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_kwd_review_queue,Kwd Review-Queue,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_mrf_claim_details,Mrf Claim-Details,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_mrf_claims,Mrf Claims,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_mrf_report_details,Mrf Report-Details,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-ADMIN,dash_admin_mrf_reports,Mrf Reports,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-BI,dash_bi_dls_kpis,Dls Kpis,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-BI,dash_bi_knz_abuse_reports,Knz Abuse-Reports,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-BI,dash_bi_knz_listings,Knz Listings,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-BI,dash_bi_knz_metrics,Knz Metrics,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-BI,dash_bi_knz_orders,Knz Orders,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-CRM,dash_crm_dls_case_create,Dls Case-Create,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-CRM,dash_crm_dls_case_details,Dls Case-Details,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-FIN,dash_fin_dls_adjustments,Dls Adjustments,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-FIN,dash_fin_dls_settlements,Dls Settlements,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-FINANCE,dash_finance_exports,Exports,,,admin,DRAFT
+External_OpenAPI_Intake,DASH-FINANCE,dash_finance_settlements,Settlements,,,admin,DRAFT
+External_OpenAPI_Intake,DASH-FLEET,dash_fleet_dls_map,Dls Map,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-OPS,dash_ops_dls_order_details,Dls Order-Details,DLS,,admin,DRAFT
+External_OpenAPI_Intake,DASH-OPS,dash_ops_knz_abuse_reports,Knz Abuse-Reports,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-OPS,dash_ops_knz_listings,Knz Listings,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SSOT,dash_ssot_knz_decisions,Knz Decisions,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SSOT,dash_ssot_knz_guards,Knz Guards,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SSOT,dash_ssot_knz_parity,Knz Parity,KNZ,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_arb_booking_details,Arb Booking-Details,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_arb_chat_audit,Arb Chat-Audit,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_arb_disputes,Arb Disputes,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_arb_resolutions,Arb Resolutions,ARB,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_esf_actions,Esf Actions,ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_esf_requests_{request_id},Esf Requests {Request_Id},ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_esf_requests_{request_id}_messages,Esf Requests {Request_Id} Messages,ESF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_kwd_actions,Kwd Actions,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_kwd_listing_detail,Kwd Listing-Detail,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_kwd_reports,Kwd Reports,KWD,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_mrf_claim_details,Mrf Claim-Details,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_mrf_match_details,Mrf Match-Details,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_mrf_report_details,Mrf Report-Details,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_mrf_reports,Mrf Reports,MRF,,admin,DRAFT
+External_OpenAPI_Intake,DASH-SUPPORT,dash_support_support.wallet.snapshot,Support.Wallet.Snapshot,,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_auth_login,Auth Login,AUTH,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_auth_logout,Auth Logout,AUTH,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_auth_me,Auth Me,AUTH,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_auth_refresh,Auth Refresh,AUTH,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_dashboards_activity,Dashboards Activity,DASHBOARDS,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_dashboards_export,Dashboards Export,DASHBOARDS,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_dashboards_list,Dashboards List,DASHBOARDS,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_dashboards_refresh,Dashboards Refresh,DASHBOARDS,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_dashboards_stats,Dashboards Stats,DASHBOARDS,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_dashboards_{hubId},Dashboards {Hubid},DASHBOARDS,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_health,Health,,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_attribution,Marketing Attribution,MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_channels,Marketing Channels,MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_channels_{channel_id},Marketing Channels {Channel_Id},MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_metrics,Marketing Metrics,MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_offers,Marketing Offers,MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_offers_{offer_id},Marketing Offers {Offer_Id},MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_partners,Marketing Partners,MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_marketing_stats,Marketing Stats,MARKETING,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_rbac_bar,Rbac Bar,RBAC,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_rbac_bar_action,Rbac Bar Action,RBAC,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_rbac_check,Rbac Check,RBAC,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_user_pinned_dashboards,User Pinned-Dashboards,USER,,admin,DRAFT
+External_OpenAPI_Intake,DASHBOARDS,dashboards_user_preferences,User Preferences,USER,,admin,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_health,Health,,,,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_holds,Holds,,,,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_payments.charge,Payments.Charge,,,,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_settlements.capture,Settlements.Capture,,,,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_transfers,Transfers,,,,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_webhooks.provider,Webhooks.Provider,,,,DRAFT
+External_OpenAPI_Intake,SYSTEM,system_webhooks.refunds,Webhooks.Refunds,,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_negotiation,Amn Negotiation,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_places,Amn Places,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_quote,Amn Quote,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_trip_create,Amn Trip-Create,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_trip_details,Amn Trip-Details,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_trip_offers,Amn Trip-Offers,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_trip_rating,Amn Trip-Rating,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_trip_sos,Amn Trip-Sos,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_amn_trips,Amn Trips,AMN,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_arb_booking_create,Arb Booking-Create,ARB,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_arb_bookings,Arb Bookings,ARB,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_arb_offer_details,Arb Offer-Details,ARB,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_arb_offers,Arb Offers,ARB,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_cart,Dls Cart,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_checkout,Dls Checkout,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_home,Dls Home,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_order_details,Dls Order-Details,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_orders_active,Dls Orders-Active,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_orders_history,Dls Orders-History,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_search,Dls Search,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_store_details,Dls Store-Details,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_store_menu,Dls Store-Menu,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_dls_stores_list,Dls Stores-List,DLS,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_header_zone_picker,Header Zone-Picker,HEADER,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_categories,Knz Categories,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_favorites,Knz Favorites,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_home,Knz Home,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_listing_chat,Knz Listing-Chat,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_listing_details,Knz Listing-Details,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_order_details,Knz Order-Details,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_orders,Knz Orders,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_knz_search,Knz Search,KNZ,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_chat,Mrf Chat,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_claim_create,Mrf Claim-Create,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_match_respond,Mrf Match-Respond,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_report_create,Mrf Report-Create,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_report_details,Mrf Report-Details,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_report_matches,Mrf Report-Matches,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-APP,web_app_mrf_reports,Mrf Reports,MRF,,,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_arb_booking_details,Arb Booking-Details,ARB,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_arb_bookings,Arb Bookings,ARB,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_arb_offer_create,Arb Offer-Create,ARB,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_arb_offer_edit,Arb Offer-Edit,ARB,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_finance_summary,Dls Finance-Summary,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_menu_item_edit,Dls Menu-Item-Edit,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_menu_list,Dls Menu-List,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_order_details,Dls Order-Details,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_store_dashboard,Dls Store-Dashboard,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_store_profile,Dls Store-Profile,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB-PARTNER,web_partner_dls_store_profile_edit,Dls Store-Profile-Edit,DLS,,partner,DRAFT
+External_OpenAPI_Intake,WEB,web_kwd_listing,Kwd Listing,KWD,,,DRAFT
+External_OpenAPI_Intake,WEB,web_kwd_search,Kwd Search,KWD,,,DRAFT
