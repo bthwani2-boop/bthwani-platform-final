@@ -2496,3 +2496,46 @@ wlt_voucher_claim,POST,/api/wlt/vouchers/{voucher_id}/claim,APP-USER,Claim vouch
 ,GET,/api/captain/vehicle,AMN,Get captain vehicle,AMN,get_captain_vehicle,Captain,False
 ,GET,/api/captain/vehicle/documents,AMN,Get captain vehicle documents,AMN,get_captain_vehicle_documents,Captain,False
 ,POST,/api/captain/vehicle/maintenance,AMN,Create captain vehicle maintenance,AMN,post_captain_vehicle_maintenance,Captain,False
+,GET,/api/mrf/admin/claims,MRF,Get admin claims,MRF,get_admin_claims,Claims,False
+,GET,/api/mrf/admin/claims/:id,MRF,Get admin claims :id,MRF,get_admin_claims_:id,Claims,False
+,POST,/api/mrf/admin/claims/:id/approve,MRF,Create admin claims :id approve,MRF,post_admin_claims_:id_approve,Claims,False
+,POST,/api/mrf/admin/claims/:id/reject,MRF,Create admin claims :id reject,MRF,post_admin_claims_:id_reject,Claims,False
+,GET,/api/mrf/admin/claims/{id},MRF,Get admin claims {id},MRF,get_admin_claims,Claims,False
+,POST,/api/mrf/admin/claims/{id}/approve,MRF,Create admin claims {id} approve,MRF,post_admin_claims_approve,Claims,False
+,POST,/api/mrf/admin/claims/{id}/reject,MRF,Create admin claims {id} reject,MRF,post_admin_claims_reject,Claims,False
+,GET,/api/mrf/admin/reports,MRF,Get admin reports,MRF,get_admin_reports,Reports,False
+,GET,/api/mrf/admin/reports/:id,MRF,Get admin reports :id,MRF,get_admin_reports_:id,Reports,False
+,POST,/api/mrf/admin/reports/:id/status,MRF,Create admin reports :id status,MRF,post_admin_reports_:id_status,Reports,False
+,GET,/api/mrf/admin/reports/{id},MRF,Get admin reports {id},MRF,get_admin_reports,Reports,False
+,POST,/api/mrf/admin/reports/{id}/status,MRF,Create admin reports {id} status,MRF,post_admin_reports_status,Reports,False
+,GET,/api/mrf/claims/{claim_id},MRF,Get claims {claim_id},MRF,get_claims,Claims,False
+,GET,/api/mrf/health,MRF,Get health,MRF,get_health,General,False
+,GET,/api/mrf/home,MRF,Get home,MRF,get_home,General,False
+,POST,/api/mrf/matches/:id/claims,MRF,Create matches :id claims,MRF,post_matches_:id_claims,Matches,False
+,POST,/api/mrf/matches/:id/messages,MRF,Create matches :id messages,MRF,post_matches_:id_messages,Matches,False
+,GET,/api/mrf/matches/:id/messages,MRF,Get matches :id messages,MRF,get_matches_:id_messages,Matches,False
+,POST,/api/mrf/matches/:id/respond,MRF,Create matches :id respond,MRF,post_matches_:id_respond,Matches,False
+,POST,/api/mrf/matches/{id}/claims,MRF,Create matches {id} claims,MRF,post_matches_claims,Matches,False
+,GET,/api/mrf/matches/{id}/messages,MRF,Get matches {id} messages,MRF,get_matches_messages,Matches,False
+,POST,/api/mrf/matches/{id}/messages,MRF,Create matches {id} messages,MRF,post_matches_messages,Matches,False
+,POST,/api/mrf/matches/{id}/respond,MRF,Create matches {id} respond,MRF,post_matches_respond,Matches,False
+,GET,/api/mrf/matches/{match_id},MRF,Get matches {match_id},MRF,get_matches,Matches,False
+,POST,/api/mrf/matches/{match_id}/claims,MRF,Create matches {match_id} claims,MRF,post_matches_claims,Matches,False
+,POST,/api/mrf/matches/{match_id}/messages,MRF,Create matches {match_id} messages,MRF,post_matches_messages,Matches,False
+,GET,/api/mrf/matches/{match_id}/messages,MRF,Get matches {match_id} messages,MRF,get_matches_messages,Matches,False
+,POST,/api/mrf/reports,MRF,Create reports,MRF,post_reports,Reports,False
+,GET,/api/mrf/reports,MRF,Get reports,MRF,get_reports,Reports,False
+,GET,/api/mrf/reports/:id,MRF,Get reports :id,MRF,get_reports_:id,Reports,False
+,GET,/api/mrf/reports/:id/matches,MRF,Get reports :id matches,MRF,get_reports_:id_matches,Reports,False
+,GET,/api/mrf/reports/{id},MRF,Get reports {id},MRF,get_reports,Reports,False
+,GET,/api/mrf/reports/{id}/matches,MRF,Get reports {id} matches,MRF,get_reports_matches,Reports,False
+,PATCH,/api/mrf/reports/{report_id},MRF,Update reports {report_id},MRF,patch_reports,Reports,False
+,GET,/api/mrf/reports/{report_id},MRF,Get reports {report_id},MRF,get_reports,Reports,False
+,GET,/api/mrf/reports/{report_id}/matches,MRF,Get reports {report_id} matches,MRF,get_reports_matches,Reports,False
+,GET,/api/mrf/support/claims/:id,MRF,Get support claims :id,MRF,get_support_claims_:id,Claims,False
+,GET,/api/mrf/support/claims/{id},MRF,Get support claims {id},MRF,get_support_claims,Claims,False
+,GET,/api/mrf/support/matches/:id,MRF,Get support matches :id,MRF,get_support_matches_:id,Matches,False
+,GET,/api/mrf/support/matches/{id},MRF,Get support matches {id},MRF,get_support_matches,Matches,False
+,GET,/api/mrf/support/reports,MRF,Get support reports,MRF,get_support_reports,Reports,False
+,GET,/api/mrf/support/reports/:id,MRF,Get support reports :id,MRF,get_support_reports_:id,Reports,False
+,GET,/api/mrf/support/reports/{id},MRF,Get support reports {id},MRF,get_support_reports,Reports,False

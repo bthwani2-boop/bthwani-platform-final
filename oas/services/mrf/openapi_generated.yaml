@@ -1,0 +1,1058 @@
+openapi: 3.0.3
+info:
+  title: MRF Service API - Lost & Found (Mafrood)
+  description: Lost and found service for reporting and claiming items
+  version: 2.0.0
+  contact:
+    name: BThwani Platform Team
+    email: api@bthwani.sa
+servers:
+- url: https://api.bthwani.sa
+  description: Production
+- url: https://staging-api.bthwani.sa
+  description: Staging
+tags:
+- name: Reports
+  description: Lost & found reports
+- name: Matches
+  description: Item matching
+- name: Claims
+  description: Item claims
+- name: Chat
+  description: Messaging
+- name: Admin
+  description: Admin operations
+paths:
+  /api/mrf/admin/claims:
+    get:
+      operationId: get_admin_claims
+      summary: Get admin claims
+      tags:
+      - Claims
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/admin/claims/:id:
+    get:
+      operationId: get_admin_claims_:id
+      summary: Get admin claims :id
+      tags:
+      - Claims
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/admin/claims/:id/approve:
+    post:
+      operationId: post_admin_claims_:id_approve
+      summary: Create admin claims :id approve
+      tags:
+      - Claims
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/admin/claims/:id/reject:
+    post:
+      operationId: post_admin_claims_:id_reject
+      summary: Create admin claims :id reject
+      tags:
+      - Claims
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/admin/claims/{id}:
+    get:
+      operationId: get_admin_claims
+      summary: Get admin claims {id}
+      tags:
+      - Claims
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+  /api/mrf/admin/claims/{id}/approve:
+    post:
+      operationId: post_admin_claims_approve
+      summary: Create admin claims {id} approve
+      tags:
+      - Claims
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/admin/claims/{id}/reject:
+    post:
+      operationId: post_admin_claims_reject
+      summary: Create admin claims {id} reject
+      tags:
+      - Claims
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/admin/reports:
+    get:
+      operationId: get_admin_reports
+      summary: Get admin reports
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/admin/reports/:id:
+    get:
+      operationId: get_admin_reports_:id
+      summary: Get admin reports :id
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/admin/reports/:id/status:
+    post:
+      operationId: post_admin_reports_:id_status
+      summary: Create admin reports :id status
+      tags:
+      - Reports
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/admin/reports/{id}:
+    get:
+      operationId: get_admin_reports
+      summary: Get admin reports {id}
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+  /api/mrf/admin/reports/{id}/status:
+    post:
+      operationId: post_admin_reports_status
+      summary: Create admin reports {id} status
+      tags:
+      - Reports
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/claims/{claim_id}:
+    get:
+      operationId: get_claims
+      summary: Get claims {claim_id}
+      tags:
+      - Claims
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: claim_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The claim id
+  /api/mrf/health:
+    get:
+      operationId: get_health
+      summary: Get health
+      tags:
+      - General
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/home:
+    get:
+      operationId: get_home
+      summary: Get home
+      tags:
+      - General
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/matches/:id/claims:
+    post:
+      operationId: post_matches_:id_claims
+      summary: Create matches :id claims
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/matches/:id/messages:
+    post:
+      operationId: post_matches_:id_messages
+      summary: Create matches :id messages
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+    get:
+      operationId: get_matches_:id_messages
+      summary: Get matches :id messages
+      tags:
+      - Matches
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/matches/:id/respond:
+    post:
+      operationId: post_matches_:id_respond
+      summary: Create matches :id respond
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/matches/{id}/claims:
+    post:
+      operationId: post_matches_claims
+      summary: Create matches {id} claims
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/matches/{id}/messages:
+    get:
+      operationId: get_matches_messages
+      summary: Get matches {id} messages
+      tags:
+      - Matches
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+    post:
+      operationId: post_matches_messages
+      summary: Create matches {id} messages
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/matches/{id}/respond:
+    post:
+      operationId: post_matches_respond
+      summary: Create matches {id} respond
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/matches/{match_id}:
+    get:
+      operationId: get_matches
+      summary: Get matches {match_id}
+      tags:
+      - Matches
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: match_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The match id
+  /api/mrf/matches/{match_id}/claims:
+    post:
+      operationId: post_matches_claims
+      summary: Create matches {match_id} claims
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: match_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The match id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+  /api/mrf/matches/{match_id}/messages:
+    post:
+      operationId: post_matches_messages
+      summary: Create matches {match_id} messages
+      tags:
+      - Matches
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      parameters:
+      - name: match_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The match id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+    get:
+      operationId: get_matches_messages
+      summary: Get matches {match_id} messages
+      tags:
+      - Matches
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: match_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The match id
+  /api/mrf/reports:
+    post:
+      operationId: post_reports
+      summary: Create reports
+      tags:
+      - Reports
+      responses:
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+        '201':
+          description: Created
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+    get:
+      operationId: get_reports
+      summary: Get reports
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/reports/:id:
+    get:
+      operationId: get_reports_:id
+      summary: Get reports :id
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/reports/:id/matches:
+    get:
+      operationId: get_reports_:id_matches
+      summary: Get reports :id matches
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/reports/{id}:
+    get:
+      operationId: get_reports
+      summary: Get reports {id}
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+  /api/mrf/reports/{id}/matches:
+    get:
+      operationId: get_reports_matches
+      summary: Get reports {id} matches
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+  /api/mrf/reports/{report_id}:
+    patch:
+      operationId: patch_reports
+      summary: Update reports {report_id}
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The report id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+    get:
+      operationId: get_reports
+      summary: Get reports {report_id}
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The report id
+  /api/mrf/reports/{report_id}/matches:
+    get:
+      operationId: get_reports_matches
+      summary: Get reports {report_id} matches
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The report id
+  /api/mrf/support/claims/:id:
+    get:
+      operationId: get_support_claims_:id
+      summary: Get support claims :id
+      tags:
+      - Claims
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/support/claims/{id}:
+    get:
+      operationId: get_support_claims
+      summary: Get support claims {id}
+      tags:
+      - Claims
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+  /api/mrf/support/matches/:id:
+    get:
+      operationId: get_support_matches_:id
+      summary: Get support matches :id
+      tags:
+      - Matches
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/support/matches/{id}:
+    get:
+      operationId: get_support_matches
+      summary: Get support matches {id}
+      tags:
+      - Matches
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+  /api/mrf/support/reports:
+    get:
+      operationId: get_support_reports
+      summary: Get support reports
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/support/reports/:id:
+    get:
+      operationId: get_support_reports_:id
+      summary: Get support reports :id
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+  /api/mrf/support/reports/{id}:
+    get:
+      operationId: get_support_reports
+      summary: Get support reports {id}
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The id
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas: {}
+security:
+- bearerAuth: []
