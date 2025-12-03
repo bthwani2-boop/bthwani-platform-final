@@ -1,0 +1,104 @@
+{
+  "target": {
+    "type": "service",
+    "code": "DSH",
+    "ref": "SRV-DSH-01",
+    "name": "Delivery & Shopping"
+  },
+  "timestamp": "2025-12-03T22:47:39.677694",
+  "step1_universe": {
+    "total_operations": 411,
+    "with_oas_key": 376,
+    "without_oas_key": 35,
+    "with_trace_key": 376,
+    "without_trace_key": 35,
+    "without_surface": 0,
+    "by_surface": {
+      "APP-FIELD": 134,
+      "APP-USER": 101,
+      "APP-PARTNER": 91,
+      "APP-CAPTAIN": 45,
+      "DASH-FLEET": 24,
+      "SYSTEM": 6,
+      "DASH-FIN": 4,
+      "SHARED": 3,
+      "DASH-ADMIN": 3
+    },
+    "by_method": {
+      "GET": 160,
+      "POST": 156,
+      "PATCH": 40,
+      "ROUTE": 35,
+      "PUT": 13,
+      "DELETE": 7
+    }
+  },
+  "step2_openapi": {
+    "oas_operations": 0,
+    "universe_paths": 411,
+    "matched": 0,
+    "universe_only": 411,
+    "oas_only": 0,
+    "parity_rate": 0.0
+  },
+  "step4_frontend": {
+    "total_screens": 542,
+    "total_traces": 260,
+    "traced_operations": 147,
+    "untraced_operations": 264,
+    "trace_coverage": 35.8
+  },
+  "step5_vars": {
+    "total_vars": 58,
+    "missing_default_value": 12,
+    "missing_service": 0
+  },
+  "scores": {
+    "surface_coverage": 100.0,
+    "openapi_parity": 0.0,
+    "trace_coverage": 35.8,
+    "overall_score": 40.7
+  },
+  "worklist": [
+    {
+      "id": "T-DSH-OPS-ENRICH-001",
+      "type": "ENRICH",
+      "risk": "Low",
+      "description": "Fill 35 missing oas_key values",
+      "target_file": "registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "affected_count": 35,
+      "safe_for_auto": true,
+      "needs_manual": false
+    },
+    {
+      "id": "T-DSH-OAS-ADD-002",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Add 411 Universe operations to OpenAPI",
+      "target_file": "registry/master-ops/Master_OAS_OPERATIONS.csv",
+      "affected_count": 411,
+      "safe_for_auto": true,
+      "needs_manual": false
+    },
+    {
+      "id": "T-DSH-TRACE-ADD-003",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create 264 missing traces",
+      "target_file": "registry/master-ops/Master_TRACEABILITY.csv",
+      "affected_count": 264,
+      "safe_for_auto": true,
+      "needs_manual": false
+    },
+    {
+      "id": "T-DSH-VARS-ENRICH-004",
+      "type": "ENRICH",
+      "risk": "Low",
+      "description": "Fill missing default_value (12) and service (0)",
+      "target_file": "registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv",
+      "affected_count": 12,
+      "safe_for_auto": true,
+      "needs_manual": false
+    }
+  ]
+}
