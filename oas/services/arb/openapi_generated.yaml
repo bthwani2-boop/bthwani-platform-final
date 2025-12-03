@@ -1,0 +1,1070 @@
+openapi: 3.0.3
+info:
+  title: BThwani ARB Service API (Generated)
+  version: '2025-12-03'
+  description: Auto-generated OpenAPI specification for ARB service operations
+servers:
+- url: https://api.bthwani.com
+  description: Production
+- url: https://api-stage.bthwani.com
+  description: Staging
+- url: https://api-dev.bthwani.com
+  description: Development
+tags:
+- name: APP-USER
+  description: User-facing endpoints
+- name: APP-PARTNER
+  description: Partner-facing endpoints
+- name: DASH-ADMIN
+  description: Admin dashboard endpoints
+- name: DASH-SUPPORT
+  description: Support console endpoints
+paths:
+  /api/arb/admin/config:
+    get:
+      operationId: ARB_GET__api_arb_admin_config
+      summary: GET /api/arb/admin/config
+      description: 'ARB operation: ARB:GET:/api/arb/admin/config'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    patch:
+      operationId: ARB_PATCH__api_arb_admin_config
+      summary: PATCH /api/arb/admin/config
+      description: 'ARB operation: ARB:PATCH:/api/arb/admin/config'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/admin/kpis:
+    get:
+      operationId: ARB_GET__api_arb_admin_kpis
+      summary: GET /api/arb/admin/kpis
+      description: 'ARB operation: ARB:GET:/api/arb/admin/kpis'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/bookings:
+    post:
+      operationId: ARB_POST__api_arb_bookings
+      summary: POST /api/arb/bookings
+      description: 'ARB operation: ARB:POST:/api/arb/bookings'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+    get:
+      operationId: ARB_GET__api_arb_bookings
+      summary: GET /api/arb/bookings
+      description: 'ARB operation: ARB:GET:/api/arb/bookings'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/bookings/:booking_id:
+    get:
+      operationId: ARB_GET__api_arb_bookings__booking_id
+      summary: GET /api/arb/bookings/:booking_id
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/:booking_id'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/bookings/:booking_id/amendments:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_amendments
+      summary: POST /api/arb/bookings/:booking_id/amendments
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/amendments'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+    get:
+      operationId: ARB_GET__api_arb_bookings__booking_id_amendments
+      summary: GET /api/arb/bookings/:booking_id/amendments
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/:booking_id/amendments'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/bookings/:booking_id/amendments/:amendment_id/accept:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_amendments__amendment_id_accept
+      summary: POST /api/arb/bookings/:booking_id/amendments/:amendment_id/accept
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/amendments/:amendment_id/accept'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/:booking_id/amendments/:amendment_id/reject:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_amendments__amendment_id_reject
+      summary: POST /api/arb/bookings/:booking_id/amendments/:amendment_id/reject
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/amendments/:amendment_id/reject'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/:booking_id/chat/audit:
+    get:
+      operationId: ARB_GET__api_arb_bookings__booking_id_chat_audit
+      summary: GET /api/arb/bookings/:booking_id/chat/audit
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/:booking_id/chat/audit'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/bookings/:booking_id/chat/escalate:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_chat_escalate
+      summary: POST /api/arb/bookings/:booking_id/chat/escalate
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/chat/escalate'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/:booking_id/chat/messages:
+    get:
+      operationId: ARB_GET__api_arb_bookings__booking_id_chat_messages
+      summary: GET /api/arb/bookings/:booking_id/chat/messages
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/:booking_id/chat/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_chat_messages
+      summary: POST /api/arb/bookings/:booking_id/chat/messages
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/chat/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/:booking_id/confirm:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_confirm
+      summary: POST /api/arb/bookings/:booking_id/confirm
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/confirm'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/:booking_id/reject:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_reject
+      summary: POST /api/arb/bookings/:booking_id/reject
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/reject'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/:booking_id/status:
+    post:
+      operationId: ARB_POST__api_arb_bookings__booking_id_status
+      summary: POST /api/arb/bookings/:booking_id/status
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/:booking_id/status'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}:
+    get:
+      operationId: ARB_GET__api_arb_bookings_booking_id
+      summary: GET /api/arb/bookings/{booking_id}
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/{booking_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id
+      summary: POST /api/arb/bookings/{booking_id}
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/amendments:
+    get:
+      operationId: ARB_GET__api_arb_bookings_booking_id_amendments
+      summary: GET /api/arb/bookings/{booking_id}/amendments
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/{booking_id}/amendments'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_amendments
+      summary: POST /api/arb/bookings/{booking_id}/amendments
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/amendments'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept:
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_amendments_amendment_id_accept
+      summary: POST /api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject:
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_amendments_amendment_id_reject
+      summary: POST /api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/chat/audit:
+    get:
+      operationId: ARB_GET__api_arb_bookings_booking_id_chat_audit
+      summary: GET /api/arb/bookings/{booking_id}/chat/audit
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/{booking_id}/chat/audit'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/bookings/{booking_id}/chat/escalate:
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_chat_escalate
+      summary: POST /api/arb/bookings/{booking_id}/chat/escalate
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/chat/escalate'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/chat/messages:
+    get:
+      operationId: ARB_GET__api_arb_bookings_booking_id_chat_messages
+      summary: GET /api/arb/bookings/{booking_id}/chat/messages
+      description: 'ARB operation: ARB:GET:/api/arb/bookings/{booking_id}/chat/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_chat_messages
+      summary: POST /api/arb/bookings/{booking_id}/chat/messages
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/chat/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/confirm:
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_confirm
+      summary: POST /api/arb/bookings/{booking_id}/confirm
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/confirm'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/reject:
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_reject
+      summary: POST /api/arb/bookings/{booking_id}/reject
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/reject'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/bookings/{booking_id}/status:
+    post:
+      operationId: ARB_POST__api_arb_bookings_booking_id_status
+      summary: POST /api/arb/bookings/{booking_id}/status
+      description: 'ARB operation: ARB:POST:/api/arb/bookings/{booking_id}/status'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/disputes/{dispute_id}/escalate:
+    post:
+      operationId: ARB_POST__api_arb_disputes_dispute_id_escalate
+      summary: POST /api/arb/disputes/{dispute_id}/escalate
+      description: 'ARB operation: ARB:POST:/api/arb/disputes/{dispute_id}/escalate'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/disputes/{dispute_id}/messages:
+    get:
+      operationId: ARB_GET__api_arb_disputes_dispute_id_messages
+      summary: GET /api/arb/disputes/{dispute_id}/messages
+      description: 'ARB operation: ARB:GET:/api/arb/disputes/{dispute_id}/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_disputes_dispute_id_messages
+      summary: POST /api/arb/disputes/{dispute_id}/messages
+      description: 'ARB operation: ARB:POST:/api/arb/disputes/{dispute_id}/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/offers:
+    get:
+      operationId: ARB_GET__api_arb_offers
+      summary: GET /api/arb/offers
+      description: 'ARB operation: ARB:GET:/api/arb/offers'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_offers
+      summary: POST /api/arb/offers
+      description: 'ARB operation: ARB:POST:/api/arb/offers'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/offers/:offer_id:
+    get:
+      operationId: ARB_GET__api_arb_offers__offer_id
+      summary: GET /api/arb/offers/:offer_id
+      description: 'ARB operation: ARB:GET:/api/arb/offers/:offer_id'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    patch:
+      operationId: ARB_PATCH__api_arb_offers__offer_id
+      summary: PATCH /api/arb/offers/:offer_id
+      description: 'ARB operation: ARB:PATCH:/api/arb/offers/:offer_id'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/offers/{offer_id}:
+    get:
+      operationId: ARB_GET__api_arb_offers_offer_id
+      summary: GET /api/arb/offers/{offer_id}
+      description: 'ARB operation: ARB:GET:/api/arb/offers/{offer_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    patch:
+      operationId: ARB_PATCH__api_arb_offers_offer_id
+      summary: PATCH /api/arb/offers/{offer_id}
+      description: 'ARB operation: ARB:PATCH:/api/arb/offers/{offer_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/partner/bookings:
+    get:
+      operationId: ARB_GET__api_arb_partner_bookings
+      summary: GET /api/arb/partner/bookings
+      description: 'ARB operation: ARB:GET:/api/arb/partner/bookings'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/partner/bookings/{booking_id}:
+    get:
+      operationId: ARB_GET__api_arb_partner_bookings_booking_id
+      summary: GET /api/arb/partner/bookings/{booking_id}
+      description: 'ARB operation: ARB:GET:/api/arb/partner/bookings/{booking_id}'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/partner/bookings/{booking_id}/chat/messages:
+    get:
+      operationId: ARB_GET__api_arb_partner_bookings_booking_id_chat_messages
+      summary: GET /api/arb/partner/bookings/{booking_id}/chat/messages
+      description: 'ARB operation: ARB:GET:/api/arb/partner/bookings/{booking_id}/chat/messages'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ARB_POST__api_arb_partner_bookings_booking_id_chat_messages
+      summary: POST /api/arb/partner/bookings/{booking_id}/chat/messages
+      description: 'ARB operation: ARB:POST:/api/arb/partner/bookings/{booking_id}/chat/messages'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/partner/bookings/{booking_id}/confirm:
+    post:
+      operationId: ARB_POST__api_arb_partner_bookings_booking_id_confirm
+      summary: POST /api/arb/partner/bookings/{booking_id}/confirm
+      description: 'ARB operation: ARB:POST:/api/arb/partner/bookings/{booking_id}/confirm'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/partner/bookings/{booking_id}/reject:
+    post:
+      operationId: ARB_POST__api_arb_partner_bookings_booking_id_reject
+      summary: POST /api/arb/partner/bookings/{booking_id}/reject
+      description: 'ARB operation: ARB:POST:/api/arb/partner/bookings/{booking_id}/reject'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/partner/finance/ledger:
+    get:
+      operationId: ARB_GET__api_arb_partner_finance_ledger
+      summary: GET /api/arb/partner/finance/ledger
+      description: 'ARB operation: ARB:GET:/api/arb/partner/finance/ledger'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/partner/finance/overview:
+    get:
+      operationId: ARB_GET__api_arb_partner_finance_overview
+      summary: GET /api/arb/partner/finance/overview
+      description: 'ARB operation: ARB:GET:/api/arb/partner/finance/overview'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/partner/personal/offers:
+    get:
+      operationId: ARB_GET__api_arb_partner_personal_offers
+      summary: GET /api/arb/partner/personal/offers
+      description: 'ARB operation: ARB:GET:/api/arb/partner/personal/offers'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/personal/offers:
+    get:
+      operationId: ARB_GET__api_arb_personal_offers
+      summary: GET /api/arb/personal/offers
+      description: 'ARB operation: ARB:GET:/api/arb/personal/offers'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/personal/offers/{offer_id}:
+    patch:
+      operationId: ARB_PATCH__api_arb_personal_offers_offer_id
+      summary: PATCH /api/arb/personal/offers/{offer_id}
+      description: 'ARB operation: ARB:PATCH:/api/arb/personal/offers/{offer_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/support/bookings/:booking_id:
+    get:
+      operationId: ARB_GET__api_arb_support_bookings__booking_id
+      summary: GET /api/arb/support/bookings/:booking_id
+      description: 'ARB operation: ARB:GET:/api/arb/support/bookings/:booking_id'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/support/bookings/{booking_id}:
+    get:
+      operationId: ARB_GET__api_arb_support_bookings_booking_id
+      summary: GET /api/arb/support/bookings/{booking_id}
+      description: 'ARB operation: ARB:GET:/api/arb/support/bookings/{booking_id}'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/support/disputes:
+    get:
+      operationId: ARB_GET__api_arb_support_disputes
+      summary: GET /api/arb/support/disputes
+      description: 'ARB operation: ARB:GET:/api/arb/support/disputes'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/arb/support/resolutions:
+    post:
+      operationId: ARB_POST__api_arb_support_resolutions
+      summary: POST /api/arb/support/resolutions
+      description: 'ARB operation: ARB:POST:/api/arb/support/resolutions'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/arb/vouchers:
+    get:
+      operationId: ARB_GET__api_arb_vouchers
+      summary: GET /api/arb/vouchers
+      description: 'ARB operation: ARB:GET:/api/arb/vouchers'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
