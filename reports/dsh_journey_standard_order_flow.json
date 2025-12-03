@@ -1,0 +1,207 @@
+{
+  "journey_name": "Standard Order Flow",
+  "service_code": "DSH",
+  "timestamp": "2025-12-03T23:27:19.775909",
+  "steps": [
+    {
+      "surface_id": "APP-USER",
+      "step_name": "Step 1: User Browse & Order",
+      "total_operations": 101,
+      "journey_operations": 48,
+      "related_screens": 100,
+      "traced_operations": 48,
+      "trace_coverage": 100.0,
+      "key_operations": [
+        {
+          "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/chat/messages",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/captain/orders/{order_id}/chat/messages"
+        },
+        {
+          "op_uid": "DLS:GET:/api/dls/cart",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/cart"
+        },
+        {
+          "op_uid": "DLS:DELETE:/api/dls/cart",
+          "http_method": "DELETE",
+          "path_or_route": "/api/dls/cart"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/cart/items",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/cart/items"
+        },
+        {
+          "op_uid": "DLS:PATCH:/api/dls/cart/items/{item_id}",
+          "http_method": "PATCH",
+          "path_or_route": "/api/dls/cart/items/{item_id}"
+        },
+        {
+          "op_uid": "DLS:DELETE:/api/dls/cart/items/{item_id}",
+          "http_method": "DELETE",
+          "path_or_route": "/api/dls/cart/items/{item_id}"
+        },
+        {
+          "op_uid": "DLS:GET:/api/dls/checkout/address",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/checkout/address"
+        },
+        {
+          "op_uid": "DLS:GET:/api/dls/checkout/payment",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/checkout/payment"
+        },
+        {
+          "op_uid": "DLS:GET:/api/dls/orders",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/orders"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders"
+        }
+      ]
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "step_name": "Step 2: Partner Receive & Prepare",
+      "total_operations": 91,
+      "journey_operations": 34,
+      "related_screens": 124,
+      "traced_operations": 34,
+      "trace_coverage": 100.0,
+      "key_operations": [
+        {
+          "op_uid": "DLS:GET:/api/dls/orders/partner",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/orders/partner"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/accept",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/accept"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/dispatch",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/dispatch"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/prepare",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/prepare"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/ready",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/ready"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/reject",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/reject"
+        },
+        {
+          "op_uid": "DSH:POST:/api/dls/partner/inbound/status",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/partner/inbound/status"
+        },
+        {
+          "op_uid": "DLS:GET:/api/dls/partner/orders",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/partner/orders"
+        },
+        {
+          "op_uid": "DSH:GET:/api/dls/partner/orders/:order_id",
+          "http_method": "GET",
+          "path_or_route": "/api/dls/partner/orders/:order_id"
+        },
+        {
+          "op_uid": "DSH:POST:/api/dls/partner/orders/:order_id/accept",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/partner/orders/:order_id/accept"
+        }
+      ]
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "step_name": "Step 3: Captain Pickup & Deliver",
+      "total_operations": 45,
+      "journey_operations": 11,
+      "related_screens": 20,
+      "traced_operations": 11,
+      "trace_coverage": 100.0,
+      "key_operations": [
+        {
+          "op_uid": "DSH:POST:/api/dls/captain/orders/:order_id/accept",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/captain/orders/:order_id/accept"
+        },
+        {
+          "op_uid": "DSH:POST:/api/dls/captain/orders/:order_id/delivered",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/captain/orders/:order_id/delivered"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/deliver",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/deliver"
+        },
+        {
+          "op_uid": "DLS:POST:/api/dls/orders/{order_id}/pickup",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/orders/{order_id}/pickup"
+        },
+        {
+          "op_uid": "DSH:POST:/api/dls/thwani/captain/requests/:request_id/accept",
+          "http_method": "POST",
+          "path_or_route": "/api/dls/thwani/captain/requests/:request_id/accept"
+        },
+        {
+          "op_uid": "GENERAL:PATCH:/dls/captains/orders/:order_id/accept",
+          "http_method": "PATCH",
+          "path_or_route": "/dls/captains/orders/:order_id/accept"
+        },
+        {
+          "op_uid": "GENERAL:PATCH:/dls/captains/orders/:order_id/deliver",
+          "http_method": "PATCH",
+          "path_or_route": "/dls/captains/orders/:order_id/deliver"
+        },
+        {
+          "op_uid": "GENERAL:PATCH:/dls/captains/orders/:order_id/pickup",
+          "http_method": "PATCH",
+          "path_or_route": "/dls/captains/orders/:order_id/pickup"
+        },
+        {
+          "op_uid": "GENERAL:PUT:/dsh/delivery/:deliveryId/assign/:captainId",
+          "http_method": "PUT",
+          "path_or_route": "/dsh/delivery/:deliveryId/assign/:captainId"
+        },
+        {
+          "op_uid": "GENERAL:GET:/dsh/delivery/captain/:captainId",
+          "http_method": "GET",
+          "path_or_route": "/dsh/delivery/captain/:captainId"
+        }
+      ]
+    },
+    {
+      "surface_id": "DASH-OPS",
+      "step_name": "Step 4: Operations Monitor (DASH-OPS)",
+      "total_operations": 0,
+      "journey_operations": 0,
+      "related_screens": 13,
+      "traced_operations": 0,
+      "trace_coverage": 0,
+      "key_operations": []
+    }
+  ],
+  "summary": {
+    "total_journey_operations": 93,
+    "total_traced": 93,
+    "journey_trace_coverage": 100.0,
+    "total_screens": 257,
+    "steps_covered": 4
+  }
+}
