@@ -1,7 +1,7 @@
 {
   "service_code": "KNZ",
   "service_name": "Marketplace (Kanz)",
-  "analysis_timestamp": "2025-12-03T18:13:39.127536",
+  "analysis_timestamp": "2025-12-03T18:20:48.789746",
   "universe_snapshot": {
     "total_operations": 250,
     "with_http_method": 250,
@@ -87,12 +87,12 @@
   },
   "openapi_parity": {
     "universe_operations": 250,
-    "oas_operations": 0,
-    "matched": 0,
-    "universe_only": 250,
+    "oas_operations": 250,
+    "matched": 250,
+    "universe_only": 0,
     "oas_only": 0,
-    "parity_ratio": 0.0,
-    "parity_percentage": 0.0,
+    "parity_ratio": 1.0,
+    "parity_percentage": 100.0,
     "duplicate_path_method": 0,
     "duplicates_sample": {}
   },
@@ -116,14 +116,16 @@
   },
   "frontend_traceability": {
     "total_screens": 110,
-    "screens_with_trace": 0,
-    "screens_without_trace": 110,
-    "screen_trace_coverage_pct": 0.0,
-    "total_traces": 0,
-    "ops_with_trace": 0,
-    "ops_without_trace": 250,
-    "operation_trace_coverage_pct": 0.0,
-    "trace_surface_distribution": {},
+    "screens_with_trace": 8,
+    "screens_without_trace": 102,
+    "screen_trace_coverage_pct": 7.3,
+    "total_traces": 27,
+    "ops_with_trace": 27,
+    "ops_without_trace": 223,
+    "operation_trace_coverage_pct": 10.8,
+    "trace_surface_distribution": {
+      "APP-USER": 27
+    },
     "screen_sample": [
       {
         "ScreenId": "APP_USER_KNZCATEGORIESSCREEN",
@@ -189,34 +191,23 @@
   },
   "worklist": [
     {
-      "task_id": "KNZ-OAS-ADD-001",
-      "type": "ADD",
-      "risk": "Medium",
-      "title": "Add 250 operations to OpenAPI spec",
-      "affected_files": [
-        "oas/services/knz/openapi.yaml"
-      ],
-      "affected_count": 250,
-      "safe_for_automation": false
-    },
-    {
-      "task_id": "KNZ-TRACE-ADD-002",
+      "task_id": "KNZ-TRACE-ADD-001",
       "type": "ADD",
       "risk": "Low",
-      "title": "Create traces for 250 operations",
+      "title": "Create traces for 223 operations",
       "affected_files": [
         "registry/master-ops/Master_TRACEABILITY.csv"
       ],
-      "affected_count": 250,
+      "affected_count": 223,
       "safe_for_automation": false
     }
   ],
   "quality_score": {
-    "overall_score": 30.0,
+    "overall_score": 73.2,
     "component_scores": {
       "surface_coverage": 100.0,
-      "openapi_parity": 0.0,
-      "trace_coverage": 0.0
+      "openapi_parity": 100.0,
+      "trace_coverage": 10.8
     }
   }
 }
