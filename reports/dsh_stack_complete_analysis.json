@@ -1,0 +1,80 @@
+{
+  "batch": "Phase A - Batch 1.1 - DSH Stack Complete",
+  "target_code": "DSH",
+  "timestamp": "2025-12-03T23:48:52.726818",
+  "service": {
+    "operations": 430,
+    "oas_operations": 430,
+    "traced_operations": 430,
+    "oas_parity": 100.0,
+    "trace_coverage": 100.0
+  },
+  "apps": {
+    "APP-USER": {
+      "operations": 101,
+      "screens": 100
+    },
+    "APP-PARTNER": {
+      "operations": 91,
+      "screens": 124
+    },
+    "APP-CAPTAIN": {
+      "operations": 45,
+      "screens": 20
+    },
+    "APP-FIELD": {
+      "operations": 134,
+      "screens": 66
+    }
+  },
+  "dashboards": {
+    "DASH-OPS": {
+      "operations": 0,
+      "screens": 13
+    },
+    "DASH-SUPPORT": {
+      "operations": 0,
+      "screens": 1
+    },
+    "DASH-FLEET": {
+      "operations": 24,
+      "screens": 1
+    },
+    "DASH-FIN": {
+      "operations": 4,
+      "screens": 0
+    },
+    "DASH-ADMIN": {
+      "operations": 3,
+      "screens": 0
+    }
+  },
+  "vars": {
+    "total": 68,
+    "missing_default": 20
+  },
+  "unknown_ops": {
+    "unknown_dsh_related": 0,
+    "sample": []
+  },
+  "stack_metrics": {
+    "service_score": 100.0,
+    "total_app_operations": 371,
+    "total_app_screens": 310,
+    "total_dash_operations": 31,
+    "total_dash_screens": 15,
+    "stack_score": 100.0
+  },
+  "worklist": [
+    {
+      "id": "T-DSH-VARS-ENRICH-001",
+      "type": "ENRICH",
+      "risk": "Low",
+      "description": "Fill 20 missing default_value in DSH vars",
+      "target_file": "registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv",
+      "affected_count": 20,
+      "safe_for_auto": true,
+      "needs_manual": false
+    }
+  ]
+}
