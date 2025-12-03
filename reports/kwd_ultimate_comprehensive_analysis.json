@@ -1,0 +1,236 @@
+{
+  "service_code": "KWD",
+  "service_name": "Jobs Platform (كود)",
+  "analysis_timestamp": "2025-12-03T20:04:37.395148",
+  "step1_universe": {
+    "total_operations": 19,
+    "complete_operations": 19,
+    "incomplete_operations": 0,
+    "with_kwd_prefix": 14,
+    "with_kwd_path": 0,
+    "by_method": {
+      "GET": 9,
+      "POST": 6,
+      "PATCH": 3,
+      "DELETE": 1
+    },
+    "by_surface": {
+      "DASH-ADMIN": 6,
+      "USER": 5
+    },
+    "operations_list": [
+      {
+        "op_uid": "KAWADER:POST:/api/kawader",
+        "http_method": "POST",
+        "path_or_route": "/api/kawader",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/:id",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/:id",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KWD:PATCH:/api/kawader/:id",
+        "http_method": "PATCH",
+        "path_or_route": "/api/kawader/:id",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KWD:DELETE:/api/kawader/:id",
+        "http_method": "DELETE",
+        "path_or_route": "/api/kawader/:id",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KWD:POST:/api/kawader/:id/report",
+        "http_method": "POST",
+        "path_or_route": "/api/kawader/:id/report",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/admin/catalog/skills",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/admin/catalog/skills",
+        "surface_id": "DASH-ADMIN"
+      },
+      {
+        "op_uid": "KWD:PATCH:/api/kawader/admin/catalog/skills",
+        "http_method": "PATCH",
+        "path_or_route": "/api/kawader/admin/catalog/skills",
+        "surface_id": "DASH-ADMIN"
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/admin/listings",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/admin/listings",
+        "surface_id": "DASH-ADMIN"
+      },
+      {
+        "op_uid": "KWD:POST:/api/kawader/admin/listings/:id/decision",
+        "http_method": "POST",
+        "path_or_route": "/api/kawader/admin/listings/:id/decision",
+        "surface_id": "DASH-ADMIN"
+      },
+      {
+        "op_uid": "KAWADER:POST:/api/kawader/admin/listings/{id}/decision",
+        "http_method": "POST",
+        "path_or_route": "/api/kawader/admin/listings/{id}/decision",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/admin/ranking/config",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/admin/ranking/config",
+        "surface_id": "DASH-ADMIN"
+      },
+      {
+        "op_uid": "KWD:PATCH:/api/kawader/admin/ranking/config",
+        "http_method": "PATCH",
+        "path_or_route": "/api/kawader/admin/ranking/config",
+        "surface_id": "DASH-ADMIN"
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/search",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/search",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KWD:POST:/api/kawader/support/actions",
+        "http_method": "POST",
+        "path_or_route": "/api/kawader/support/actions",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/support/listings/:id",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/support/listings/:id",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KAWADER:GET:/api/kawader/support/listings/{id}",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/support/listings/{id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "KWD:GET:/api/kawader/support/reports",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/support/reports",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "KAWADER:GET:/api/kawader/{id}",
+        "http_method": "GET",
+        "path_or_route": "/api/kawader/{id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "KAWADER:POST:/api/kawader/{id}/report",
+        "http_method": "POST",
+        "path_or_route": "/api/kawader/{id}/report",
+        "surface_id": "USER"
+      }
+    ]
+  },
+  "step2_openapi": {
+    "oas_operations": 0,
+    "universe_only": 15,
+    "oas_only": 0,
+    "matched": 0,
+    "parity_rate": 0.0,
+    "dup_path_method": 0,
+    "conflict_keys": 0,
+    "universe_only_list": [
+      "/api/kawader/support/actions",
+      "/api/kawader/admin/catalog/skills",
+      "/api/kawader/support/listings/:id",
+      "/api/kawader/admin/listings/:id/decision",
+      "/api/kawader/admin/listings/{id}/decision",
+      "/api/kawader/{id}",
+      "/api/kawader/support/reports",
+      "/api/kawader/support/listings/{id}",
+      "/api/kawader/:id/report",
+      "/api/kawader/:id",
+      "/api/kawader",
+      "/api/kawader/admin/listings",
+      "/api/kawader/search",
+      "/api/kawader/admin/ranking/config",
+      "/api/kawader/{id}/report"
+    ],
+    "oas_only_list": [],
+    "matched_list": []
+  },
+  "step3_backend": {
+    "controller_files": 3,
+    "backend_endpoints_found": 3,
+    "backend_paths": 0,
+    "coverage_note": "Full AST parsing needed for complete backend analysis"
+  },
+  "step4_frontend": {
+    "total_screens": 36,
+    "total_traces": 17,
+    "traced_operations": 14,
+    "untraced_operations": 5,
+    "trace_coverage": 73.68421052631578,
+    "full_trace": 14,
+    "partial_trace": 0,
+    "back_only": 5,
+    "screens_by_surface": {
+      "APP-USER": 16,
+      "WEBAPP": 10,
+      "WEBSITE": 1
+    },
+    "traces_by_surface": {}
+  },
+  "step5_duplicates": {
+    "duplicates": {
+      "operation_key": 0,
+      "path_method": 0,
+      "trace": 0
+    },
+    "conflicts": {},
+    "gaps": {
+      "universe_not_in_oas": 19
+    },
+    "dup_op_keys_detail": [],
+    "dup_path_method_detail": []
+  },
+  "scores": {
+    "surface_coverage": 100.0,
+    "openapi_parity": 0.0,
+    "trace_coverage": 73.7,
+    "overall_score": 52.1
+  },
+  "worklist": [
+    {
+      "id": "KWD-OPS-REFINE-001",
+      "type": "REFINE",
+      "risk": "Low",
+      "description": "Fix misclassified operations: Change prefix to KWD:",
+      "target_file": "registry\\master-ops\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "affected_count": 5,
+      "safe_for_auto": true
+    },
+    {
+      "id": "KWD-OAS-ADD-002",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Add Universe operations to OpenAPI",
+      "target_file": "oas/services/kwd/openapi_generated.yaml",
+      "affected_count": 15,
+      "safe_for_auto": true
+    },
+    {
+      "id": "KWD-TRACE-ADD-003",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create traces for untraced operations",
+      "target_file": "registry\\master-ops\\Master_TRACEABILITY.csv",
+      "affected_count": 5,
+      "safe_for_auto": true
+    }
+  ]
+}
