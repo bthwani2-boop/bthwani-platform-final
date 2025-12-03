@@ -2356,3 +2356,143 @@ wlt_voucher_claim,POST,/api/wlt/vouchers/{voucher_id}/claim,APP-USER,Claim vouch
 ,GET,/knz/reporting/orders/:id,KNZ,Get knz reporting orders :id,KNZ,get_knz_reporting_orders_:id,Orders,False
 ,POST,/knz/reports,KNZ,Create knz reports,KNZ,post_knz_reports,Reports,False
 ,GET,/knz/search,KNZ,Get knz search,KNZ,get_knz_search,General,False
+,GET,/api/amn/captain/negotiations,AMN,Get captain negotiations,AMN,get_captain_negotiations,Captain,False
+,POST,/api/amn/captain/negotiations/:id/respond,AMN,Create captain negotiations :id respond,AMN,post_captain_negotiations_:id_respond,Captain,False
+,POST,/api/amn/captain/negotiations/{id}/respond,AMN,Create captain negotiations {id} respond,AMN,post_captain_negotiations_respond,Captain,False
+,GET,/api/amn/captain/offers,AMN,Get captain offers,AMN,get_captain_offers,Captain,False
+,POST,/api/amn/captain/offers/:id/accept,AMN,Create captain offers :id accept,AMN,post_captain_offers_:id_accept,Captain,False
+,POST,/api/amn/captain/offers/{offer_id}/accept,AMN,Create captain offers {offer_id} accept,AMN,post_captain_offers_accept,Captain,False
+,GET,/api/amn/captain/trips,AMN,Get captain trips,AMN,get_captain_trips,Captain,False
+,POST,/api/amn/captain/trips/:id/status,AMN,Create captain trips :id status,AMN,post_captain_trips_:id_status,Captain,False
+,GET,/api/amn/captain/trips/{trip_id},AMN,Get captain trips {trip_id},AMN,get_captain_trips,Captain,False
+,POST,/api/amn/captain/trips/{trip_id}/accept,AMN,Create captain trips {trip_id} accept,AMN,post_captain_trips_accept,Captain,False
+,POST,/api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond,AMN,Create captain trips {trip_id} offers {offer_id} respond,AMN,post_captain_trips_offers_respond,Captain,False
+,POST,/api/amn/captain/trips/{trip_id}/payment-confirm,AMN,Create captain trips {trip_id} payment-confirm,AMN,post_captain_trips_payment_confirm,Captain,False
+,POST,/api/amn/captain/trips/{trip_id}/sos,AMN,Create captain trips {trip_id} sos,AMN,post_captain_trips_sos,Captain,False
+,POST,/api/amn/captain/trips/{trip_id}/status,AMN,Create captain trips {trip_id} status,AMN,post_captain_trips_status,Captain,False
+,GET,/api/amn/driver/trips/:id,AMN,Get driver trips :id,AMN,get_driver_trips_:id,Captain,False
+,POST,/api/amn/driver/trips/:id/accept,AMN,Create driver trips :id accept,AMN,post_driver_trips_:id_accept,Captain,False
+,POST,/api/amn/driver/trips/:id/offers/:offer_id/respond,AMN,Create driver trips :id offers :offer_id respond,AMN,post_driver_trips_:id_offers_:offer_id_respond,Captain,False
+,POST,/api/amn/driver/trips/:id/payment-confirm,AMN,Create driver trips :id payment-confirm,AMN,post_driver_trips_:id_payment_confirm,Captain,False
+,POST,/api/amn/driver/trips/:id/sos,AMN,Create driver trips :id sos,AMN,post_driver_trips_:id_sos,Captain,False
+,POST,/api/amn/driver/trips/:id/status,AMN,Create driver trips :id status,AMN,post_driver_trips_:id_status,Captain,False
+,GET,/api/amn/driver/trips/{trip_id},AMN,Get driver trips {trip_id},AMN,get_driver_trips,Captain,False
+,POST,/api/amn/driver/trips/{trip_id}/accept,AMN,Create driver trips {trip_id} accept,AMN,post_driver_trips_accept,Captain,False
+,POST,/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond,AMN,Create driver trips {trip_id} offers {offer_id} respond,AMN,post_driver_trips_offers_respond,Captain,False
+,POST,/api/amn/driver/trips/{trip_id}/payment-confirm,AMN,Create driver trips {trip_id} payment-confirm,AMN,post_driver_trips_payment_confirm,Captain,False
+,POST,/api/amn/driver/trips/{trip_id}/sos,AMN,Create driver trips {trip_id} sos,AMN,post_driver_trips_sos,Captain,False
+,POST,/api/amn/driver/trips/{trip_id}/status,AMN,Create driver trips {trip_id} status,AMN,post_driver_trips_status,Captain,False
+,POST,/api/amn/negotiations,AMN,Create negotiations,AMN,post_negotiations,Negotiations,False
+,GET,/api/amn/negotiations/:id,AMN,Get negotiations :id,AMN,get_negotiations_:id,Negotiations,False
+,POST,/api/amn/negotiations/:id/propose,AMN,Create negotiations :id propose,AMN,post_negotiations_:id_propose,Negotiations,False
+,GET,/api/amn/negotiations/{id},AMN,Get negotiations {id},AMN,get_negotiations,Negotiations,False
+,POST,/api/amn/negotiations/{id}/propose,AMN,Create negotiations {id} propose,AMN,post_negotiations_propose,Negotiations,False
+,GET,/api/amn/places/suggestions,AMN,Get places suggestions,AMN,get_places_suggestions,General,False
+,POST,/api/amn/quotes,AMN,Create quotes,AMN,post_quotes,General,False
+,GET,/api/amn/quotes,AMN,Get quotes,AMN,get_quotes,General,False
+,GET,/api/amn/quotes/{quote_id},AMN,Get quotes {quote_id},AMN,get_quotes,General,False
+,POST,/api/amn/quotes/{quote_id}/accept,AMN,Create quotes {quote_id} accept,AMN,post_quotes_accept,General,False
+,POST,/api/amn/quotes/{quote_id}/negotiate,AMN,Create quotes {quote_id} negotiate,AMN,post_quotes_negotiate,General,False
+,POST,/api/amn/quotes/{quote_id}/submit,AMN,Create quotes {quote_id} submit,AMN,post_quotes_submit,General,False
+,GET,/api/amn/rides,AMN,Get rides,AMN,get_rides,General,False
+,POST,/api/amn/rides,AMN,Create rides,AMN,post_rides,General,False
+,POST,/api/amn/trips,AMN,Create trips,AMN,post_trips,Trips,False
+,GET,/api/amn/trips,AMN,Get trips,AMN,get_trips,Trips,False
+,GET,/api/amn/trips/:id,AMN,Get trips :id,AMN,get_trips_:id,Trips,False
+,POST,/api/amn/trips/:id/cancel,AMN,Create trips :id cancel,AMN,post_trips_:id_cancel,Trips,False
+,POST,/api/amn/trips/:id/offers,AMN,Create trips :id offers,AMN,post_trips_:id_offers,Trips,False
+,POST,/api/amn/trips/:id/offers/:offer_id/accept,AMN,Create trips :id offers :offer_id accept,AMN,post_trips_:id_offers_:offer_id_accept,Trips,False
+,POST,/api/amn/trips/:id/rating,AMN,Create trips :id rating,AMN,post_trips_:id_rating,Trips,False
+,POST,/api/amn/trips/:id/sos,AMN,Create trips :id sos,AMN,post_trips_:id_sos,Trips,False
+,GET,/api/amn/trips/{trip_id},AMN,Get trips {trip_id},AMN,get_trips,Trips,False
+,POST,/api/amn/trips/{trip_id}/cancel,AMN,Create trips {trip_id} cancel,AMN,post_trips_cancel,Trips,False
+,GET,/api/amn/trips/{trip_id}/chat/messages,AMN,Get trips {trip_id} chat messages,AMN,get_trips_chat_messages,Trips,False
+,POST,/api/amn/trips/{trip_id}/chat/messages,AMN,Create trips {trip_id} chat messages,AMN,post_trips_chat_messages,Trips,False
+,POST,/api/amn/trips/{trip_id}/complete,AMN,Create trips {trip_id} complete,AMN,post_trips_complete,Trips,False
+,GET,/api/amn/trips/{trip_id}/fare,AMN,Get trips {trip_id} fare,AMN,get_trips_fare,Trips,False
+,POST,/api/amn/trips/{trip_id}/offers,AMN,Create trips {trip_id} offers,AMN,post_trips_offers,Trips,False
+,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,AMN,Create trips {trip_id} offers {offer_id} accept,AMN,post_trips_offers_accept,Trips,False
+,POST,/api/amn/trips/{trip_id}/rating,AMN,Create trips {trip_id} rating,AMN,post_trips_rating,Trips,False
+,GET,/api/amn/trips/{trip_id}/receipt,AMN,Get trips {trip_id} receipt,AMN,get_trips_receipt,Trips,False
+,POST,/api/amn/trips/{trip_id}/sos,AMN,Create trips {trip_id} sos,AMN,post_trips_sos,Trips,False
+,POST,/api/amn/trips/{trip_id}/start,AMN,Create trips {trip_id} start,AMN,post_trips_start,Trips,False
+,GET,/api/amn/trips/{trip_id}/status,AMN,Get trips {trip_id} status,AMN,get_trips_status,Trips,False
+,GET,/api/amn/trips/{trip_id}/tracking,AMN,Get trips {trip_id} tracking,AMN,get_trips_tracking,Trips,False
+,GET,/api/captain/announcements,AMN,Get captain announcements,AMN,get_captain_announcements,Captain,False
+,GET,/api/captain/announcements/{announcement_id},AMN,Get captain announcements {announcement_id},AMN,get_captain_announcements,Captain,False
+,PATCH,/api/captain/announcements/{announcement_id}/read,AMN,Update captain announcements {announcement_id} read,AMN,patch_captain_announcements_read,Captain,False
+,GET,/api/captain/app/updates,AMN,Get captain app updates,AMN,get_captain_app_updates,Captain,False
+,POST,/api/captain/app/updates/download,AMN,Create captain app updates download,AMN,post_captain_app_updates_download,Captain,False
+,PATCH,/api/captain/availability,AMN,Update captain availability,AMN,patch_captain_availability,Captain,False
+,PATCH,/api/captain/availability/schedule,AMN,Update captain availability schedule,AMN,patch_captain_availability_schedule,Captain,False
+,PATCH,/api/captain/availability/services,AMN,Update captain availability services,AMN,patch_captain_availability_services,Captain,False
+,GET,/api/captain/availability/settings,AMN,Get captain availability settings,AMN,get_captain_availability_settings,Captain,False
+,PATCH,/api/captain/availability/zones,AMN,Update captain availability zones,AMN,patch_captain_availability_zones,Captain,False
+,GET,/api/captain/challenges/active,AMN,Get captain challenges active,AMN,get_captain_challenges_active,Captain,False
+,POST,/api/captain/challenges/{challenge_id}/join,AMN,Create captain challenges {challenge_id} join,AMN,post_captain_challenges_join,Captain,False
+,GET,/api/captain/challenges/{challenge_id}/progress,AMN,Get captain challenges {challenge_id} progress,AMN,get_captain_challenges_progress,Captain,False
+,GET,/api/captain/challenges/{challenge_id}/rewards,AMN,Get captain challenges {challenge_id} rewards,AMN,get_captain_challenges_rewards,Captain,False
+,GET,/api/captain/dashboard,AMN,Get captain dashboard,AMN,get_captain_dashboard,Captain,False
+,GET,/api/captain/dashboard/stats,AMN,Get captain dashboard stats,AMN,get_captain_dashboard_stats,Captain,False
+,GET,/api/captain/device/battery,AMN,Get captain device battery,AMN,get_captain_device_battery,Captain,False
+,GET,/api/captain/device/info,AMN,Get captain device info,AMN,get_captain_device_info,Captain,False
+,GET,/api/captain/device/network,AMN,Get captain device network,AMN,get_captain_device_network,Captain,False
+,GET,/api/captain/documents/expired,AMN,Get captain documents expired,AMN,get_captain_documents_expired,Captain,False
+,POST,/api/captain/documents/renewal,AMN,Create captain documents renewal,AMN,post_captain_documents_renewal,Captain,False
+,GET,/api/captain/documents/status,AMN,Get captain documents status,AMN,get_captain_documents_status,Captain,False
+,POST,/api/captain/documents/upload,AMN,Create captain documents upload,AMN,post_captain_documents_upload,Captain,False
+,POST,/api/captain/feedback,AMN,Create captain feedback,AMN,post_captain_feedback,Captain,False
+,GET,/api/captain/feedback/history,AMN,Get captain feedback history,AMN,get_captain_feedback_history,Captain,False
+,GET,/api/captain/heatmap,AMN,Get captain heatmap,AMN,get_captain_heatmap,Captain,False
+,GET,/api/captain/heatmap/filters,AMN,Get captain heatmap filters,AMN,get_captain_heatmap_filters,Captain,False
+,GET,/api/captain/jobs/amn/{job_id},AMN,Get captain jobs amn {job_id},AMN,get_captain_jobs_amn,Captain,False
+,POST,/api/captain/jobs/amn/{job_id}/accept,AMN,Create captain jobs amn {job_id} accept,AMN,post_captain_jobs_amn_accept,Captain,False
+,POST,/api/captain/jobs/amn/{job_id}/reject,AMN,Create captain jobs amn {job_id} reject,AMN,post_captain_jobs_amn_reject,Captain,False
+,GET,/api/captain/jobs/dsh/{job_id},AMN,Get captain jobs dsh {job_id},AMN,get_captain_jobs_dsh,Captain,False
+,POST,/api/captain/jobs/dsh/{job_id}/accept,AMN,Create captain jobs dsh {job_id} accept,AMN,post_captain_jobs_dsh_accept,Captain,False
+,POST,/api/captain/jobs/dsh/{job_id}/reject,AMN,Create captain jobs dsh {job_id} reject,AMN,post_captain_jobs_dsh_reject,Captain,False
+,GET,/api/captain/jobs/filters,AMN,Get captain jobs filters,AMN,get_captain_jobs_filters,Captain,False
+,GET,/api/captain/jobs/offers,AMN,Get captain jobs offers,AMN,get_captain_jobs_offers,Captain,False
+,GET,/api/captain/landing,AMN,Get captain landing,AMN,get_captain_landing,Captain,False
+,GET,/api/captain/navigation/directions,AMN,Get captain navigation directions,AMN,get_captain_navigation_directions,Captain,False
+,POST,/api/captain/navigation/external,AMN,Create captain navigation external,AMN,post_captain_navigation_external,Captain,False
+,GET,/api/captain/navigation/map,AMN,Get captain navigation map,AMN,get_captain_navigation_map,Captain,False
+,GET,/api/captain/onboarding,AMN,Get captain onboarding,AMN,get_captain_onboarding,Captain,False
+,GET,/api/captain/onboarding/splash,AMN,Get captain onboarding splash,AMN,get_captain_onboarding_splash,Captain,False
+,GET,/api/captain/onboarding/status,AMN,Get captain onboarding status,AMN,get_captain_onboarding_status,Captain,False
+,GET,/api/captain/performance,AMN,Get captain performance,AMN,get_captain_performance,Captain,False
+,GET,/api/captain/performance/goals,AMN,Get captain performance goals,AMN,get_captain_performance_goals,Captain,False
+,GET,/api/captain/performance/improvement,AMN,Get captain performance improvement,AMN,get_captain_performance_improvement,Captain,False
+,GET,/api/captain/performance/reports,AMN,Get captain performance reports,AMN,get_captain_performance_reports,Captain,False
+,GET,/api/captain/permissions/camera,AMN,Get captain permissions camera,AMN,get_captain_permissions_camera,Captain,False
+,GET,/api/captain/permissions/location,AMN,Get captain permissions location,AMN,get_captain_permissions_location,Captain,False
+,GET,/api/captain/permissions/storage,AMN,Get captain permissions storage,AMN,get_captain_permissions_storage,Captain,False
+,PATCH,/api/captain/profile,AMN,Update captain profile,AMN,patch_captain_profile,Captain,False
+,GET,/api/captain/profile,AMN,Get captain profile,AMN,get_captain_profile,Captain,False
+,GET,/api/captain/profile/rating,AMN,Get captain profile rating,AMN,get_captain_profile_rating,Captain,False
+,GET,/api/captain/promotions/active,AMN,Get captain promotions active,AMN,get_captain_promotions_active,Captain,False
+,GET,/api/captain/promotions/history,AMN,Get captain promotions history,AMN,get_captain_promotions_history,Captain,False
+,GET,/api/captain/rating/reviews,AMN,Get captain rating reviews,AMN,get_captain_rating_reviews,Captain,False
+,GET,/api/captain/rating/{rating_id},AMN,Get captain rating {rating_id},AMN,get_captain_rating,Captain,False
+,POST,/api/captain/rating/{rating_id}/response,AMN,Create captain rating {rating_id} response,AMN,post_captain_rating_response,Captain,False
+,GET,/api/captain/referral,AMN,Get captain referral,AMN,get_captain_referral,Captain,False
+,GET,/api/captain/referral/code,AMN,Get captain referral code,AMN,get_captain_referral_code,Captain,False
+,GET,/api/captain/referral/earnings,AMN,Get captain referral earnings,AMN,get_captain_referral_earnings,Captain,False
+,GET,/api/captain/referral/history,AMN,Get captain referral history,AMN,get_captain_referral_history,Captain,False
+,GET,/api/captain/safety/emergency,AMN,Get captain safety emergency,AMN,get_captain_safety_emergency,Captain,False
+,GET,/api/captain/safety/guide,AMN,Get captain safety guide,AMN,get_captain_safety_guide,Captain,False
+,POST,/api/captain/safety/report,AMN,Create captain safety report,AMN,post_captain_safety_report,Captain,False
+,GET,/api/captain/safety/training,AMN,Get captain safety training,AMN,get_captain_safety_training,Captain,False
+,GET,/api/captain/settings,AMN,Get captain settings,AMN,get_captain_settings,Captain,False
+,PATCH,/api/captain/settings,AMN,Update captain settings,AMN,patch_captain_settings,Captain,False
+,PATCH,/api/captain/settings/language,AMN,Update captain settings language,AMN,patch_captain_settings_language,Captain,False
+,PATCH,/api/captain/settings/privacy,AMN,Update captain settings privacy,AMN,patch_captain_settings_privacy,Captain,False
+,GET,/api/captain/support,AMN,Get captain support,AMN,get_captain_support,Captain,False
+,POST,/api/captain/support/contact,AMN,Create captain support contact,AMN,post_captain_support_contact,Captain,False
+,GET,/api/captain/support/faq,AMN,Get captain support faq,AMN,get_captain_support_faq,Captain,False
+,GET,/api/captain/support/tickets,AMN,Get captain support tickets,AMN,get_captain_support_tickets,Captain,False
+,GET,/api/captain/support/tickets/{ticket_id},AMN,Get captain support tickets {ticket_id},AMN,get_captain_support_tickets,Captain,False
+,PATCH,/api/captain/vehicle,AMN,Update captain vehicle,AMN,patch_captain_vehicle,Captain,False
+,GET,/api/captain/vehicle,AMN,Get captain vehicle,AMN,get_captain_vehicle,Captain,False
+,GET,/api/captain/vehicle/documents,AMN,Get captain vehicle documents,AMN,get_captain_vehicle_documents,Captain,False
+,POST,/api/captain/vehicle/maintenance,AMN,Create captain vehicle maintenance,AMN,post_captain_vehicle_maintenance,Captain,False
