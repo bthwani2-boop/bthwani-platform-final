@@ -139,17 +139,20 @@
 - ✅ Traces: 52% → 100% (+156)
 - ✅ Vars: 41 (100%)
 
-### Batch 3.2 - Dashboards General ✅ COMPLETE
-**Component:** Dashboards (All Hubs) - 📊  
-**Operations:** 440  
+### Batch 3.2 - Dashboards General ✅ COMPLETE (Enhanced)
+**Component:** Dashboards (All Hubs) + Partner Cleanup - 📊  
+**Operations:** 578  
 **Score:** 100/100
 
 **Completed:**
-- ✅ Dashboard Hubs: 10
-- ✅ Traces: 30% → 100% (+308)
+- ✅ Dashboard Hubs: 10 (6 perfect, 4 good)
+- ✅ Traces: 30% → 100% (+308 traces) 🚀
 - ✅ Vars: 68 (100%)
+- ✅ Partner Architecture: Cleaned and clarified
+- ✅ DASH-PARTNER: 50 → 94 (+44 points!)
+- ✅ Migrated: 53 partner ops to APP-PARTNER
 
-**Phase C Total:** 2 batches complete, 766 operations
+**Phase C Total:** 2 batches complete, 904 operations (Auth + Dashboards)
 
 ---
 
