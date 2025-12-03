@@ -1,0 +1,204 @@
+{
+  "orphan_ops": {
+    "total": 1527,
+    "top_20_usage": [
+      {
+        "op": "POST",
+        "count": 234
+      },
+      {
+        "op": "GET",
+        "count": 74
+      },
+      {
+        "op": "generic_api_call",
+        "count": 22
+      },
+      {
+        "op": "PUT",
+        "count": 10
+      },
+      {
+        "op": "PATCH",
+        "count": 9
+      },
+      {
+        "op": "dshOrderChatReadAck",
+        "count": 4
+      },
+      {
+        "op": "dshOrderCancel",
+        "count": 4
+      },
+      {
+        "op": "dshOrderChatSend",
+        "count": 4
+      },
+      {
+        "op": "fin_settlements_list",
+        "count": 4
+      },
+      {
+        "op": "assets_delete_asset",
+        "count": 4
+      },
+      {
+        "op": "dshOrdersList",
+        "count": 4
+      },
+      {
+        "op": "captainDocumentsUpload",
+        "count": 4
+      },
+      {
+        "op": "assets_update_asset",
+        "count": 4
+      },
+      {
+        "op": "gov_audit_logs_search",
+        "count": 4
+      },
+      {
+        "op": "dshOrderNotesAdd",
+        "count": 4
+      },
+      {
+        "op": "dshProductsList",
+        "count": 4
+      },
+      {
+        "op": "ops_dls_slots_update",
+        "count": 3
+      },
+      {
+        "op": "ops_dls_orders_list",
+        "count": 3
+      },
+      {
+        "op": "ops_dls_partner_notifications_dispatch",
+        "count": 3
+      },
+      {
+        "op": "ops_dls_sla_breaches_list",
+        "count": 3
+      }
+    ],
+    "single_use": 141,
+    "stats": {
+      "min": 1,
+      "max": 234,
+      "avg": 2.1532416502946954
+    }
+  },
+  "orphan_screens": {
+    "total": 321,
+    "top_20_usage": [
+      {
+        "screen": "unknown",
+        "count": 3
+      },
+      {
+        "screen": "amn_trip_accept",
+        "count": 2
+      },
+      {
+        "screen": "amn_trip_confirm_payment",
+        "count": 2
+      },
+      {
+        "screen": "fin_reconcile_run",
+        "count": 2
+      },
+      {
+        "screen": "amn_trip_offer_respond",
+        "count": 2
+      },
+      {
+        "screen": "fin_settlement_approve",
+        "count": 2
+      },
+      {
+        "screen": "knz_fund_escrow",
+        "count": 2
+      },
+      {
+        "screen": "amn_trip_sos_driver",
+        "count": 2
+      },
+      {
+        "screen": "knz_toggle_favorite",
+        "count": 2
+      },
+      {
+        "screen": "fin_reports_kpis",
+        "count": 2
+      },
+      {
+        "screen": "admin_user_role_assign",
+        "count": 1
+      },
+      {
+        "screen": "partner_portal_bookings_reject",
+        "count": 1
+      },
+      {
+        "screen": "dsh_partner_order_chat_read_ack",
+        "count": 1
+      },
+      {
+        "screen": "partner_portal_orders_accept",
+        "count": 1
+      },
+      {
+        "screen": "arb_amendments_accept",
+        "count": 1
+      },
+      {
+        "screen": "dls_partner_orders_handoff",
+        "count": 1
+      },
+      {
+        "screen": "kwd_application_status",
+        "count": 1
+      },
+      {
+        "screen": "privacy_session_revoke",
+        "count": 1
+      },
+      {
+        "screen": "dls_partner_slots_upsert",
+        "count": 1
+      },
+      {
+        "screen": "knz_cancel_order",
+        "count": 1
+      }
+    ],
+    "single_use": 311,
+    "stats": {
+      "min": 1,
+      "max": 3,
+      "avg": 1.0342679127725856
+    }
+  },
+  "patterns": {
+    "ops": {
+      "snake_case": 590,
+      "camelCase": 936,
+      "other": 1
+    },
+    "screens": {
+      "snake_case": 320,
+      "other": 1
+    }
+  },
+  "impact": {
+    "total_traces": 5101,
+    "traces_with_orphan_ops": 3288,
+    "traces_with_orphan_screens": 332,
+    "orphan_ops_percentage": 64.45794942168203,
+    "orphan_screens_percentage": 6.50852773965889
+  },
+  "timestamp": "2025-12-03T17:23:25.499060",
+  "recommendation": "Conservative approach - Keep as historical"
+}
