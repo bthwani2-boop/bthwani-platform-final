@@ -170,25 +170,25 @@ VAR_AUDIT_MAX_ENTRIES_PER_PAGE,Configuration variable: audit_max_entries_per_pag
 VAR_AUDIT_RETENTION_DAYS,Configuration variable: audit_retention_days,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DB_HOST,Configuration variable: db_host,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DB_NAME,Configuration variable: db_name,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_DB_PASSWORD,Configuration variable: db_password,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_DB_PASSWORD,Configuration variable: db_password,CONTROLPLANE,string,PLACEHOLDER_AUTH_SECURITY,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DB_PORT,Configuration variable: db_port,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DB_USER,Configuration variable: db_user,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DEFAULT_ROLLOUT_PERCENTAGE,Configuration variable: default_rollout_percentage,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DEFAULT_VAR_TTL_DAYS,Configuration variable: default_var_ttl_days,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_FEATURE_FLAG_CACHE_TTL_SEC,Configuration variable: feature_flag_cache_ttl_sec,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_HEALTH_CHECK_INTERVAL_SEC,Configuration variable: health_check_interval_sec,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_JWT_EXPIRY,Configuration variable: jwt_expiry,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_JWT_SECRET,Configuration variable: jwt_secret,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_JWT_EXPIRY,Configuration variable: jwt_expiry,CONTROLPLANE,string,3600,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_JWT_SECRET,Configuration variable: jwt_secret,CONTROLPLANE,string,PLACEHOLDER_JWT_SECRET_CHANGEME,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_METRICS_RETENTION_DAYS,Configuration variable: metrics_retention_days,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_PLACEHOLDER_JWT_SECRET,Configuration variable: placeholder_jwt_secret,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_PLACEHOLDER_JWT_SECRET,Configuration variable: placeholder_jwt_secret,CONTROLPLANE,string,PLACEHOLDER_JWT_SECRET_CHANGEME,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_REDIS_HOST,Configuration variable: redis_host,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_REDIS_PASSWORD,Configuration variable: redis_password,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_REDIS_PASSWORD,Configuration variable: redis_password,CONTROLPLANE,string,PLACEHOLDER_AUTH_SECURITY,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_REDIS_PORT,Configuration variable: redis_port,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_REDIS_TTL_SEC,Configuration variable: redis_ttl_sec,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_RUNTIME_VAR_CACHE_TTL_SEC,Configuration variable: runtime_var_cache_ttl_sec,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 DB_HOST,Config variable,DB,string,,False,config
 DB_NAME,Config variable,DB,string,,False,config
-DB_PASSWORD,Config variable,DB,string,,False,config
+DB_PASSWORD,Config variable,DB,string,PLACEHOLDER_AUTH_SECURITY,False,config
 DB_PORT,Config variable,DB,string,,False,config
 DB_USER,Config variable,DB,string,,False,config
 VAR_DEEPLINK_PARTNER_ORDER_BASE,Configuration variable: deeplink partner order base,DEEPLINK,string,,False,services/srv-deeplink/src/config/deeplink.config.ts
@@ -296,7 +296,7 @@ VAR_GOV_AUDIT_EXPORT_MAX_RECORDS,Configuration variable: gov audit export max re
 VAR_GOV_AUDIT_RETENTION_DAYS,Configuration variable: gov audit retention days,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_AUDIT_SENSITIVE_DATA_MASKING,Configuration variable: gov audit sensitive data masking,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_DECISIONS_AUTO_LOCK_PERIOD,Configuration variable: gov decisions auto lock period,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
-VAR_GOV_OVERVIEW_REFRESH_INTERVAL,Configuration variable: gov overview refresh interval,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
+VAR_GOV_OVERVIEW_REFRESH_INTERVAL,Configuration variable: gov overview refresh interval,GOV,string,300,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_PLATFORM_BACKGROUND_JOBS_ENABLED,Configuration variable: gov platform background jobs enabled,GOV,boolean,false,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_PLATFORM_DOMAIN_ADMIN,Configuration variable: gov platform domain admin,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_PLATFORM_DOMAIN_APP,Configuration variable: gov platform domain app,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
@@ -337,8 +337,8 @@ VAR_HEATMAP_MATERIALIZED_VIEW_REFRESH_MIN,Configuration variable: heatmap materi
 VAR_HEATMAP_MAX_TILES,Configuration variable: heatmap max tiles,HEATMAP,number,0,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_PRIVACY_MASK_RADIUS_M,Configuration variable: heatmap privacy mask radius m,HEATMAP,number,0,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_PRIVACY_MIN_POINTS,Configuration variable: heatmap privacy min points,HEATMAP,number,0,False,services/srv-heatmap/src/config/heatmap.config.ts
-VAR_HEATMAP_REFRESH_SEC,Configuration variable: heatmap refresh sec,HEATMAP,string,,False,services/srv-heatmap/src/config/heatmap.config.ts
-VAR_HEATMAP_REFRESH_SEC_PRO,Configuration variable: heatmap refresh sec pro,HEATMAP,string,,False,services/srv-heatmap/src/config/heatmap.config.ts
+VAR_HEATMAP_REFRESH_SEC,Configuration variable: heatmap refresh sec,HEATMAP,string,PLACEHOLDER_AUTH_SECURITY,False,services/srv-heatmap/src/config/heatmap.config.ts
+VAR_HEATMAP_REFRESH_SEC_PRO,Configuration variable: heatmap refresh sec pro,HEATMAP,string,PLACEHOLDER_AUTH_SECURITY,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_TILE_SIZE_M,Configuration variable: heatmap tile size m,HEATMAP,number,0,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HR_ATTENDANCE_ADJUST_REQUIRES_APPROVAL,Configuration variable: hr attendance adjust requires approval,HR,string,true,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_ATTENDANCE_BIOMETRIC_ENABLED,Configuration variable: hr attendance biometric enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
@@ -375,8 +375,8 @@ VAR_INFRA_API_BASE_URL_RENDER,Configuration variable: infra api base url render,
 VAR_INFRA_CDN_PROVIDER,Configuration variable: infra cdn provider,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
 VAR_INFRA_DB_CLUSTER_URI,Configuration variable: infra db cluster uri,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
 VAR_INFRA_MONITORING_PROVIDER,Configuration variable: infra monitoring provider,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
-JWT_EXPIRY,Config variable,JWT,string,,False,config
-JWT_SECRET,Config variable,JWT,string,,False,config
+JWT_EXPIRY,Config variable,JWT,string,3600,False,config
+JWT_SECRET,Config variable,JWT,string,PLACEHOLDER_JWT_SECRET_CHANGEME,False,config
 VAR_KNZ_FEE_FLAT_YER,Configuration variable: knz fee flat yer,KNZ,number,0,False,services/srv-knz/src/config/knz.config.ts
 VAR_KNZ_FEE_PCT,Configuration variable: knz fee pct,KNZ,number,0,False,services/srv-knz/src/config/knz.config.ts
 VAR_KNZ_FEE_TYPE,Configuration variable: knz fee type,KNZ,number,0,False,services/srv-knz/src/config/knz.config.ts
@@ -499,7 +499,7 @@ VAR_PRODUCTS_PRICE_DECIMAL_PLACES,Configuration variable: products price decimal
 VAR_PRODUCTS_SEO_DESCRIPTION_MAX_LENGTH,Configuration variable: products seo description max length,PRODUCTS,number,0,False,services/srv-products/src/config/products.config.ts
 VAR_PRODUCTS_SEO_TITLE_MAX_LENGTH,Configuration variable: products seo title max length,PRODUCTS,number,0,False,services/srv-products/src/config/products.config.ts
 REDIS_HOST,Config variable,REDIS,string,,False,config
-REDIS_PASSWORD,Config variable,REDIS,string,,False,config
+REDIS_PASSWORD,Config variable,REDIS,string,PLACEHOLDER_AUTH_SECURITY,False,config
 REDIS_PORT,Config variable,REDIS,string,,False,config
 REDIS_TTL_SEC,Config variable,REDIS,string,,False,config
 VAR_RIDER_COD_CAP,Configuration variable: rider cod cap,RIDER,string,,False,services/srv-rider/src/config/rider.config.ts
@@ -516,7 +516,7 @@ VAR_SENSITIVE_CATEGORIES_VIEW_ONLY,Configuration variable: sensitive categories 
 VAR_SEO_INDEXABLE_CATEGORIES,Configuration variable: seo indexable categories,SEO,string,,False,services/srv-seo/src/config/seo.config.ts
 VAR_SERVICES_ADMIN_STEP_UP_REQUIRED,Configuration variable: services admin step up required,SERVICES,boolean,false,False,services/srv-services/src/config/services.config.ts
 VAR_SERVICES_AUDIT_RETENTION_DAYS,Configuration variable: services audit retention days,SERVICES,string,,False,services/srv-services/src/config/services.config.ts
-VAR_SERVICES_CONSOLE_REFRESH_INTERVAL,Configuration variable: services console refresh interval,SERVICES,string,,False,services/srv-services/src/config/services.config.ts
+VAR_SERVICES_CONSOLE_REFRESH_INTERVAL,Configuration variable: services console refresh interval,SERVICES,string,300,False,services/srv-services/src/config/services.config.ts
 VAR_SHEIN_ALLOWED_DOMAINS,Configuration variable: shein allowed domains,SHEIN,string,,False,services/srv-shein/src/config/shein.config.ts
 VAR_SHEIN_ALLOW_COD_REMAINDER,Configuration variable: shein allow cod remainder,SHEIN,string,,False,services/srv-shein/src/config/shein.config.ts
 VAR_SHEIN_DEFAULT_LEAD_TIME_DAYS,Configuration variable: shein default lead time days,SHEIN,string,,False,services/srv-shein/src/config/shein.config.ts
@@ -528,7 +528,7 @@ VAR_SHEIN_MAX_ORDER_VALUE_YER,Configuration variable: shein max order value yer,
 VAR_SHEIN_MIN_ORDER_VALUE_YER,Configuration variable: shein min order value yer,SHEIN,number,0,False,services/srv-shein/src/config/shein.config.ts
 VAR_SHEIN_MIN_SERVICE_FEE_YER,Configuration variable: shein min service fee yer,SHEIN,number,0,False,services/srv-shein/src/config/shein.config.ts
 VAR_SITE_CANONICAL_HOST,Configuration variable: site canonical host,SITE,string,,False,services/srv-site/src/config/site.config.ts
-STEPUP_SESSION_EXPIRY_MIN,Config variable,STEPUP,string,,False,config
+STEPUP_SESSION_EXPIRY_MIN,Config variable,STEPUP,string,PLACEHOLDER_AUTH_SECURITY,False,config
 VAR_STEPUP_SESSION_EXPIRY_MIN,Configuration variable: stepup session expiry min,STEPUP,number,0,False,services/srv-stepup/src/config/stepup.config.ts
 VAR_SUPPORT_ATTACHMENT_ALLOWED_TYPES,Configuration variable: support attachment allowed types,SUPPORT,string,,False,services/srv-support/src/config/support.config.ts
 VAR_SUPPORT_ATTACHMENT_MAX_SIZE_MB,Configuration variable: support attachment max size mb,SUPPORT,number,0,False,services/srv-support/src/config/support.config.ts
@@ -556,7 +556,7 @@ VAR_SVC_SND_ENABLED,Configuration variable: svc snd enabled,SVC,boolean,false,Fa
 VAR_SVC_WLT_ENABLED,Configuration variable: svc wlt enabled,SVC,boolean,false,False,services/srv-svc/src/config/svc.config.ts
 VAR_TECH_ALERTS_ERROR_THRESHOLD,Configuration variable: tech alerts error threshold,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_ALERTS_LATENCY_THRESHOLD_MS,Configuration variable: tech alerts latency threshold ms,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
-VAR_TECH_CI_CD_STATUS_REFRESH,Configuration variable: tech ci cd status refresh,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
+VAR_TECH_CI_CD_STATUS_REFRESH,Configuration variable: tech ci cd status refresh,TECH,string,PLACEHOLDER_AUTH_SECURITY,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_CONTENT_AUTO_PUBLISH,Configuration variable: tech content auto publish,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_CONTENT_BACKUP_ENABLED,Configuration variable: tech content backup enabled,TECH,boolean,false,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_CONTENT_BACKUP_RETENTION,Configuration variable: tech content backup retention,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
@@ -588,7 +588,7 @@ VAR_TECH_LOGS_ENABLED,Configuration variable: tech logs enabled,TECH,boolean,fal
 VAR_TECH_LOGS_ERROR_MUTE_MAX_DURATION,Configuration variable: tech logs error mute max duration,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_LOGS_RETENTION_DAYS,Configuration variable: tech logs retention days,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_LOGS_SEARCH_MAX_RESULTS,Configuration variable: tech logs search max results,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
-VAR_TECH_MONITORING_METRICS_REFRESH,Configuration variable: tech monitoring metrics refresh,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
+VAR_TECH_MONITORING_METRICS_REFRESH,Configuration variable: tech monitoring metrics refresh,TECH,string,PLACEHOLDER_AUTH_SECURITY,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_PERFORMANCE_BUDGET_CLS_MAX,Configuration variable: tech performance budget cls max,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_PERFORMANCE_BUDGET_ENABLED,Configuration variable: tech performance budget enabled,TECH,boolean,false,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_PERFORMANCE_BUDGET_FID_MAX,Configuration variable: tech performance budget fid max,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
@@ -726,7 +726,7 @@ VAR_WEBSITE_IMAGE_COMPRESSION_QUALITY,Configuration variable: website image comp
 VAR_WEBSITE_INQUIRIES_RETENTION_DAYS,Configuration variable: website inquiries retention days,WEBSITE,string,,False,services/srv-website/src/config/website.config.ts
 VAR_WEBSITE_MAINTENANCE_MODE_ENABLED,Configuration variable: website maintenance mode enabled,WEBSITE,boolean,false,False,services/srv-website/src/config/website.config.ts
 VAR_WEBSITE_NEWSLETTER_MAX_SUBSCRIBERS,Configuration variable: website newsletter max subscribers,WEBSITE,number,0,False,services/srv-website/src/config/website.config.ts
-VAR_WEBSITE_NEWSLETTER_UNSUBSCRIBE_TOKEN_EXPIRY,Configuration variable: website newsletter unsubscribe token expiry,WEBSITE,string,,False,services/srv-website/src/config/website.config.ts
+VAR_WEBSITE_NEWSLETTER_UNSUBSCRIBE_TOKEN_EXPIRY,Configuration variable: website newsletter unsubscribe token expiry,WEBSITE,string,3600,False,services/srv-website/src/config/website.config.ts
 VAR_WEBSITE_NEWS_RETENTION_DAYS,Configuration variable: website news retention days,WEBSITE,string,,False,services/srv-website/src/config/website.config.ts
 VAR_WEBSITE_PERFORMANCE_MONITORING_ENABLED,Configuration variable: website performance monitoring enabled,WEBSITE,boolean,false,False,services/srv-website/src/config/website.config.ts
 VAR_WEBSITE_REDIRECT_MAX_CHAIN_LENGTH,Configuration variable: website redirect max chain length,WEBSITE,number,0,False,services/srv-website/src/config/website.config.ts
