@@ -1,0 +1,853 @@
+openapi: 3.0.3
+info:
+  title: BThwani SND Service API (Generated)
+  version: '2025-12-03'
+  description: Auto-generated OpenAPI specification for SND service operations
+servers:
+- url: https://api.bthwani.com
+  description: Production
+- url: https://api-stage.bthwani.com
+  description: Staging
+- url: https://api-dev.bthwani.com
+  description: Development
+tags:
+- name: APP-USER
+  description: User-facing endpoints
+- name: APP-PARTNER
+  description: Provider endpoints
+- name: APP-CAPTAIN
+  description: Captain endpoints (deprecated)
+- name: DASH-ADMIN
+  description: Admin dashboard endpoints
+- name: DASH-SUPPORT
+  description: Support console endpoints
+paths:
+  /api/snd/admin/config:
+    get:
+      operationId: SND_GET__api_snd_admin_config
+      summary: GET /api/snd/admin/config
+      description: 'SND operation: SND:GET:/api/snd/admin/config'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    patch:
+      operationId: SND_PATCH__api_snd_admin_config
+      summary: PATCH /api/snd/admin/config
+      description: 'SND operation: SND:PATCH:/api/snd/admin/config'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/admin/kpis:
+    get:
+      operationId: SND_GET__api_snd_admin_kpis
+      summary: GET /api/snd/admin/kpis
+      description: 'SND operation: SND:GET:/api/snd/admin/kpis'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/captain/requests:
+    get:
+      operationId: SND_GET__api_snd_captain_requests
+      summary: GET /api/snd/captain/requests
+      description: 'SND operation: SND:GET:/api/snd/captain/requests'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/captain/requests/{request_id}:
+    get:
+      operationId: SND_GET__api_snd_captain_requests_request_id
+      summary: GET /api/snd/captain/requests/{request_id}
+      description: 'SND operation: SND:GET:/api/snd/captain/requests/{request_id}'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/captain/requests/{request_id}/accept:
+    post:
+      operationId: SND_POST__api_snd_captain_requests_request_id_accept
+      summary: POST /api/snd/captain/requests/{request_id}/accept
+      description: 'SND operation: SND:POST:/api/snd/captain/requests/{request_id}/accept'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/captain/requests/{request_id}/close-code:
+    post:
+      operationId: SND_POST__api_snd_captain_requests_request_id_close-code
+      summary: POST /api/snd/captain/requests/{request_id}/close-code
+      description: 'SND operation: SND:POST:/api/snd/captain/requests/{request_id}/close-code'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/captain/requests/{request_id}/messages:
+    get:
+      operationId: SND_GET__api_snd_captain_requests_request_id_messages
+      summary: GET /api/snd/captain/requests/{request_id}/messages
+      description: 'SND operation: SND:GET:/api/snd/captain/requests/{request_id}/messages'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_captain_requests_request_id_messages
+      summary: POST /api/snd/captain/requests/{request_id}/messages
+      description: 'SND operation: SND:POST:/api/snd/captain/requests/{request_id}/messages'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/captain/requests/{request_id}/status:
+    post:
+      operationId: SND_POST__api_snd_captain_requests_request_id_status
+      summary: POST /api/snd/captain/requests/{request_id}/status
+      description: 'SND operation: SND:POST:/api/snd/captain/requests/{request_id}/status'
+      tags:
+      - APP-CAPTAIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/dashboard:
+    get:
+      operationId: SND_GET__api_snd_provider_dashboard
+      summary: GET /api/snd/provider/dashboard
+      description: 'SND operation: SND:GET:/api/snd/provider/dashboard'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/provider/earnings:
+    get:
+      operationId: SND_GET__api_snd_provider_earnings
+      summary: GET /api/snd/provider/earnings
+      description: 'SND operation: SND:GET:/api/snd/provider/earnings'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/provider/payouts:
+    post:
+      operationId: SND_POST__api_snd_provider_payouts
+      summary: POST /api/snd/provider/payouts
+      description: 'SND operation: SND:POST:/api/snd/provider/payouts'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests:
+    get:
+      operationId: SND_GET__api_snd_provider_requests
+      summary: GET /api/snd/provider/requests
+      description: 'SND operation: SND:GET:/api/snd/provider/requests'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/provider/requests/:request_id:
+    get:
+      operationId: SND_GET__api_snd_provider_requests__request_id
+      summary: GET /api/snd/provider/requests/:request_id
+      description: 'SND operation: SND:GET:/api/snd/provider/requests/:request_id'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/provider/requests/:request_id/accept:
+    post:
+      operationId: SND_POST__api_snd_provider_requests__request_id_accept
+      summary: POST /api/snd/provider/requests/:request_id/accept
+      description: 'SND operation: SND:POST:/api/snd/provider/requests/:request_id/accept'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/:request_id/complete:
+    post:
+      operationId: SND_POST__api_snd_provider_requests__request_id_complete
+      summary: POST /api/snd/provider/requests/:request_id/complete
+      description: 'SND operation: SND:POST:/api/snd/provider/requests/:request_id/complete'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/:request_id/messages:
+    get:
+      operationId: SND_GET__api_snd_provider_requests__request_id_messages
+      summary: GET /api/snd/provider/requests/:request_id/messages
+      description: 'SND operation: SND:GET:/api/snd/provider/requests/:request_id/messages'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_provider_requests__request_id_messages
+      summary: POST /api/snd/provider/requests/:request_id/messages
+      description: 'SND operation: SND:POST:/api/snd/provider/requests/:request_id/messages'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/:request_id/status:
+    patch:
+      operationId: SND_PATCH__api_snd_provider_requests__request_id_status
+      summary: PATCH /api/snd/provider/requests/:request_id/status
+      description: 'SND operation: SND:PATCH:/api/snd/provider/requests/:request_id/status'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/{request_id}:
+    get:
+      operationId: SND_GET__api_snd_provider_requests_request_id
+      summary: GET /api/snd/provider/requests/{request_id}
+      description: 'SND operation: SND:GET:/api/snd/provider/requests/{request_id}'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/provider/requests/{request_id}/accept:
+    post:
+      operationId: SND_POST__api_snd_provider_requests_request_id_accept
+      summary: POST /api/snd/provider/requests/{request_id}/accept
+      description: 'SND operation: SND:POST:/api/snd/provider/requests/{request_id}/accept'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/{request_id}/complete:
+    post:
+      operationId: SND_POST__api_snd_provider_requests_request_id_complete
+      summary: POST /api/snd/provider/requests/{request_id}/complete
+      description: 'SND operation: SND:POST:/api/snd/provider/requests/{request_id}/complete'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/{request_id}/messages:
+    get:
+      operationId: SND_GET__api_snd_provider_requests_request_id_messages
+      summary: GET /api/snd/provider/requests/{request_id}/messages
+      description: 'SND operation: SND:GET:/api/snd/provider/requests/{request_id}/messages'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_provider_requests_request_id_messages
+      summary: POST /api/snd/provider/requests/{request_id}/messages
+      description: 'SND operation: SND:POST:/api/snd/provider/requests/{request_id}/messages'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/provider/requests/{request_id}/status:
+    patch:
+      operationId: SND_PATCH__api_snd_provider_requests_request_id_status
+      summary: PATCH /api/snd/provider/requests/{request_id}/status
+      description: 'SND operation: SND:PATCH:/api/snd/provider/requests/{request_id}/status'
+      tags:
+      - APP-PARTNER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests:
+    post:
+      operationId: SND_POST__api_snd_requests
+      summary: POST /api/snd/requests
+      description: 'SND operation: SND:POST:/api/snd/requests'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+    get:
+      operationId: SND_GET__api_snd_requests
+      summary: GET /api/snd/requests
+      description: 'SND operation: SND:GET:/api/snd/requests'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/requests/:request_id:
+    get:
+      operationId: SND_GET__api_snd_requests__request_id
+      summary: GET /api/snd/requests/:request_id
+      description: 'SND operation: SND:GET:/api/snd/requests/:request_id'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_requests__request_id
+      summary: POST /api/snd/requests/:request_id
+      description: 'SND operation: SND:POST:/api/snd/requests/:request_id'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/:request_id/messages:
+    get:
+      operationId: SND_GET__api_snd_requests__request_id_messages
+      summary: GET /api/snd/requests/:request_id/messages
+      description: 'SND operation: SND:GET:/api/snd/requests/:request_id/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_requests__request_id_messages
+      summary: POST /api/snd/requests/:request_id/messages
+      description: 'SND operation: SND:POST:/api/snd/requests/:request_id/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/{request_id}:
+    get:
+      operationId: SND_GET__api_snd_requests_request_id
+      summary: GET /api/snd/requests/{request_id}
+      description: 'SND operation: SND:GET:/api/snd/requests/{request_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_requests_request_id
+      summary: POST /api/snd/requests/{request_id}
+      description: 'SND operation: SND:POST:/api/snd/requests/{request_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/{request_id}/assign:
+    post:
+      operationId: SND_POST__api_snd_requests_request_id_assign
+      summary: POST /api/snd/requests/{request_id}/assign
+      description: 'SND operation: SND:POST:/api/snd/requests/{request_id}/assign'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/{request_id}/cancel:
+    post:
+      operationId: SND_POST__api_snd_requests_request_id_cancel
+      summary: POST /api/snd/requests/{request_id}/cancel
+      description: 'SND operation: SND:POST:/api/snd/requests/{request_id}/cancel'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/{request_id}/close:
+    post:
+      operationId: SND_POST__api_snd_requests_request_id_close
+      summary: POST /api/snd/requests/{request_id}/close
+      description: 'SND operation: SND:POST:/api/snd/requests/{request_id}/close'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/{request_id}/complete:
+    post:
+      operationId: SND_POST__api_snd_requests_request_id_complete
+      summary: POST /api/snd/requests/{request_id}/complete
+      description: 'SND operation: SND:POST:/api/snd/requests/{request_id}/complete'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/requests/{request_id}/messages:
+    get:
+      operationId: SND_GET__api_snd_requests_request_id_messages
+      summary: GET /api/snd/requests/{request_id}/messages
+      description: 'SND operation: SND:GET:/api/snd/requests/{request_id}/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: SND_POST__api_snd_requests_request_id_messages
+      summary: POST /api/snd/requests/{request_id}/messages
+      description: 'SND operation: SND:POST:/api/snd/requests/{request_id}/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/support/actions:
+    post:
+      operationId: SND_POST__api_snd_support_actions
+      summary: POST /api/snd/support/actions
+      description: 'SND operation: SND:POST:/api/snd/support/actions'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/snd/support/cases:
+    get:
+      operationId: SND_GET__api_snd_support_cases
+      summary: GET /api/snd/support/cases
+      description: 'SND operation: SND:GET:/api/snd/support/cases'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/snd/support/cases/:case_id:
+    get:
+      operationId: SND_GET__api_snd_support_cases__case_id
+      summary: GET /api/snd/support/cases/:case_id
+      description: 'SND operation: SND:GET:/api/snd/support/cases/:case_id'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
