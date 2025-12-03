@@ -1,0 +1,96 @@
+================================================================================
+≡ƒöì REMAINING ISSUES - DEEP ANALYSIS
+================================================================================
+
+≡ƒôé Loading Master files...
+Γ£à Master_OPERATIONS: 3,030 rows
+Γ£à Master_SCREENS: 1,670 rows
+Γ£à Master_TRACEABILITY: 56,455 rows
+Γ£à Master_OAS_OPERATIONS: 2,261 rows
+
+================================================================================
+≡ƒôè ISSUE 1: Empty/Missing Data in Master Files
+================================================================================
+
+≡ƒöì Master_OPERATIONS_UNIVERSE_normalized.csv:
+   http_method                    :   519 empty ( 17.1%)
+   dashboard_tab_id               : 2,782 empty ( 91.8%)
+   duplicate_group                : 3,006 empty ( 99.2%)
+   service_domain                 :   519 empty ( 17.1%)
+   oas_key                        :   519 empty ( 17.1%)
+   trace_key                      :   519 empty ( 17.1%)
+
+≡ƒöì Master_SCREENS_CATALOG.csv:
+   SourceFile                     :   191 empty ( 11.4%)
+   SurfaceId                      :   204 empty ( 12.2%)
+   RelatedService                 : 1,088 empty ( 65.1%)
+   MainEndpoint                   :   243 empty ( 14.6%)
+   Role                           : 1,109 empty ( 66.4%)
+   SourceFile.1                   : 1,479 empty ( 88.6%)
+
+≡ƒöì Master_TRACEABILITY.csv:
+   ∩╗┐"SourceFile                   : 55,054 empty ( 97.5%)
+   Surface                        : 25,541 empty ( 45.2%)
+   ScreenId                       : 47,006 empty ( 83.3%)
+   OperationId                    : 47,218 empty ( 83.6%)
+   Method                         : 39,585 empty ( 70.1%)
+   Path                           : 38,781 empty ( 68.7%)
+   Interaction                    : 49,791 empty ( 88.2%)
+   surfaceId                      : 49,801 empty ( 88.2%)
+
+================================================================================
+≡ƒôè ISSUE 2: UNKNOWN/GENERAL Values Requiring Classification
+================================================================================
+
+≡ƒö┤ Operations with UNKNOWN/GENERAL surface_id: 1,560
+   By service:
+      AMN        :  401 operations
+      CONTROLPLANE :  333 operations
+      DSH        :  260 operations
+      KNZ        :   78 operations
+      WLT        :   70 operations
+      ARB        :   55 operations
+      ESF        :   44 operations
+      SND        :   43 operations
+      APP-USER   :   37 operations
+      MRF        :   34 operations
+
+================================================================================
+≡ƒôè ISSUE 3: Orphan Operations (No Traces)
+================================================================================
+
+Total user-facing operations: 1,882
+≡ƒö┤ Orphan operations (no traces): 46
+   By service:
+      DSH        :   46 operations
+
+================================================================================
+≡ƒôè ISSUE 4: Orphan Screens (No Traces)
+================================================================================
+
+Total screens: 1,635
+Screens with traces: 2,521
+≡ƒö┤ Orphan screens (no traces): 213
+   By surface:
+      APP-USER             :   84 screens
+      APP-PARTNER          :   50 screens
+      APP-CAPTAIN          :   47 screens
+      UNKNOWN              :   37 screens
+      APP-FIELD            :   27 screens
+      DASH-TECH-XP         :    2 screens
+
+================================================================================
+≡ƒôè ISSUE 5: Traceability Coverage Gaps
+================================================================================
+
+≡ƒƒí Traces still missing Method/Path: 3,423
+   (These have OperationId but couldn't be matched to OPERATIONS)
+
+≡ƒö┤ Traces missing OperationId: 47,218 (83.6%)
+
+≡ƒö┤ Traces missing ScreenId: 47,006 (83.3%)
+
+================================================================================
+≡ƒôè ISSUE 6: OAS Γåö Backend Parity Gaps
+================================================================================
+
