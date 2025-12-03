@@ -1,0 +1,97 @@
+{
+  "timestamp": "2025-12-03T17:39:33.610299",
+  "validation_type": "ultimate_comprehensive",
+  "dimension1_operations": {
+    "total": 411,
+    "by_surface": {
+      "APP-FIELD": 134,
+      "APP-USER": 101,
+      "APP-PARTNER": 91,
+      "APP-CAPTAIN": 45,
+      "DASH-FLEET": 24,
+      "SYSTEM": 6,
+      "DASH-FIN": 4,
+      "SHARED": 3,
+      "DASH-ADMIN": 3
+    },
+    "by_method": {
+      "GET": 160,
+      "POST": 156,
+      "PATCH": 40,
+      "ROUTE": 35,
+      "PUT": 13,
+      "DELETE": 7
+    },
+    "missing_surface": 0,
+    "missing_method": 0,
+    "missing_path": 0
+  },
+  "dimension2_screens": {
+    "total": 541,
+    "by_surface": {
+      "WEB-PARTNER": 125,
+      "APP-PARTNER": 124,
+      "APP-USER": 100,
+      "APP-FIELD": 65,
+      "WEBAPP": 46,
+      "DASH-PARTNER": 29,
+      "APP-CAPTAIN": 20,
+      "DASH-OPS": 13,
+      "WEBSITE": 5,
+      "DASH-MKT": 2,
+      "DASH-BI": 1,
+      "DASH-FLEET": 1,
+      "DASH-SUPPORT": 1
+    }
+  },
+  "dimension3_traces": {
+    "total_traces": 554,
+    "ops_in_traces": 411,
+    "ops_not_in_traces": 0,
+    "coverage_percentage": 100.0
+  },
+  "dimension4_openapi": {
+    "dsh_in_oas": 0,
+    "parity_ratio": 0.0,
+    "gap": 411
+  },
+  "dimension5_consistency": {
+    "orphan_screens_in_traces": 1,
+    "screens_without_traces": 498,
+    "ops_without_traces": 0
+  },
+  "dimension6_technical": {
+    "duplicate_op_uids": 0,
+    "duplicate_path_method": 0,
+    "inconsistent_surfaces": 0
+  },
+  "dimension7_reverse": {
+    "valid_trace_ops": 411,
+    "invalid_trace_ops": 0,
+    "valid_trace_screens": 43,
+    "invalid_trace_screens": 1
+  },
+  "gaps": [
+    {
+      "id": "GAP-DSH-001",
+      "type": "OpenAPI Parity",
+      "severity": "CRITICAL",
+      "description": "Only 0/411 DSH ops in OpenAPI (0.0%)",
+      "impact": "411 operations missing from OAS"
+    },
+    {
+      "id": "GAP-DSH-003",
+      "type": "Screens without Traces",
+      "severity": "LOW",
+      "description": "498 DSH screens have no traces",
+      "impact": "92.1% screens not linked to ops"
+    },
+    {
+      "id": "GAP-DSH-005",
+      "type": "Invalid Trace Screens",
+      "severity": "HIGH",
+      "description": "1 trace screens don't exist in catalog",
+      "impact": "Broken references in traceability"
+    }
+  ]
+}
