@@ -1,0 +1,641 @@
+{
+  "service_code": "WLT",
+  "service_name": "Wallet / Ledger (المحفظة والدفتر)",
+  "analysis_timestamp": "2025-12-03T20:44:32.189689",
+  "is_financial_service": true,
+  "step1_universe": {
+    "total_operations": 90,
+    "complete_operations": 90,
+    "incomplete_operations": 0,
+    "with_wlt_prefix": 47,
+    "with_wlt_path": 79,
+    "by_method": {
+      "GET": 56,
+      "POST": 31,
+      "PATCH": 2,
+      "DELETE": 1
+    },
+    "by_surface": {
+      "USER": 64,
+      "APP-CAPTAIN": 12,
+      "APP-USER": 10,
+      "APP-PARTNER": 1
+    },
+    "operations_list": [
+      {
+        "op_uid": "GENERAL:GET:/fin/ledger/accounts/{id}",
+        "http_method": "GET",
+        "path_or_route": "/fin/ledger/accounts/{id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/fin/ledger/entries",
+        "http_method": "GET",
+        "path_or_route": "/fin/ledger/entries",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/fin/ledger/journal",
+        "http_method": "POST",
+        "path_or_route": "/fin/ledger/journal",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/partner/wallet/exports",
+        "http_method": "POST",
+        "path_or_route": "/partner/wallet/exports",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/partner/wallet/finance/overview",
+        "http_method": "GET",
+        "path_or_route": "/partner/wallet/finance/overview",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/partner/wallet/ledger",
+        "http_method": "GET",
+        "path_or_route": "/partner/wallet/ledger",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/partner/wallet/settlements",
+        "http_method": "GET",
+        "path_or_route": "/partner/wallet/settlements",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/partner/wallet/settlements/{settlement_id}",
+        "http_method": "GET",
+        "path_or_route": "/partner/wallet/settlements/{settlement_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/accounts/{account_id}/balance",
+        "http_method": "GET",
+        "path_or_route": "/wallet/accounts/{account_id}/balance",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/accounts/{account_id}/transactions",
+        "http_method": "GET",
+        "path_or_route": "/wallet/accounts/{account_id}/transactions",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/captures/adjust",
+        "http_method": "POST",
+        "path_or_route": "/wallet/captures/adjust",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/cod/captains/{captain_id}/limits",
+        "http_method": "GET",
+        "path_or_route": "/wallet/cod/captains/{captain_id}/limits",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/holds/{hold_id}/release",
+        "http_method": "POST",
+        "path_or_route": "/wallet/holds/{hold_id}/release",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/intents",
+        "http_method": "POST",
+        "path_or_route": "/wallet/intents",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/intents/{id}",
+        "http_method": "GET",
+        "path_or_route": "/wallet/intents/{id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/partner/settlements/{settlement_id}",
+        "http_method": "GET",
+        "path_or_route": "/wallet/partner/settlements/{settlement_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/settlements/{batch_id}/approve",
+        "http_method": "POST",
+        "path_or_route": "/wallet/settlements/{batch_id}/approve",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/support/accounts/{account_id}/snapshot",
+        "http_method": "GET",
+        "path_or_route": "/wallet/support/accounts/{account_id}/snapshot",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/accounts",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/accounts",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/accounts",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/accounts",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/accounts/{account_id}/balance",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/accounts/{account_id}/balance",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/accounts/{account_id}/limits",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/accounts/{account_id}/limits",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/accounts/{account_id}/statements",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/accounts/{account_id}/statements",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/accounts/{account_id}/status",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/accounts/{account_id}/status",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/accounts/{account_id}/transactions",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/accounts/{account_id}/transactions",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/earnings",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/earnings",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/earnings/breakdown",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/earnings/breakdown",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/earnings/monthly",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/earnings/monthly",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/earnings/today",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/earnings/today",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/earnings/weekly",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/earnings/weekly",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/inbound/refunds",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/inbound/refunds",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/intents",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/intents",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/intents/:intent_id",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/intents/:intent_id",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/intents/:intent_id/capture-adjust",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/intents/:intent_id/capture-adjust",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/intents/:intent_id/confirm",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/intents/:intent_id/confirm",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/intents/{intent_id}/cancel",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/intents/{intent_id}/cancel",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/kyc",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/kyc",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/payout/history",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/payout/history",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/payout/request",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/payout/request",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/payout/{payout_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/payout/{payout_id}",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/settlements",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/settlements",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/settlements/{settlement_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/settlements/{settlement_id}",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/shortcuts",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/shortcuts",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/transactions",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/transactions",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/transactions/{transaction_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/transactions/{transaction_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/transfers",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/transfers",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/transfers/fees",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/transfers/fees",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/transfers/{transfer_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/transfers/{transfer_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/vouchers",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/vouchers",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/vouchers/{voucher_id}/claim",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/vouchers/{voucher_id}/claim",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet/balance",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet/balance",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/wallet/payment-methods",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/wallet/payment-methods",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet/payment-methods",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet/payment-methods",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:PATCH:/api/wlt/wallet/payment-methods/{method_id}",
+        "http_method": "PATCH",
+        "path_or_route": "/api/wlt/wallet/payment-methods/{method_id}",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:DELETE:/api/wlt/wallet/payment-methods/{method_id}",
+        "http_method": "DELETE",
+        "path_or_route": "/api/wlt/wallet/payment-methods/{method_id}",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet/summary",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet/summary",
+        "surface_id": "APP-PARTNER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/wallet/topup",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/wallet/topup",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet/transactions",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet/transactions",
+        "surface_id": "APP-CAPTAIN"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet/transactions/{transaction_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet/transactions/{transaction_id}",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:POST:/api/wlt/wallet/withdraw",
+        "http_method": "POST",
+        "path_or_route": "/api/wlt/wallet/withdraw",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "WLT:GET:/api/wlt/wallet/withdrawals",
+        "http_method": "GET",
+        "path_or_route": "/api/wlt/wallet/withdrawals",
+        "surface_id": "APP-USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/pay/providers/:provider_code/charge",
+        "http_method": "POST",
+        "path_or_route": "/pay/providers/:provider_code/charge",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/pay/providers/:provider_code/webhook",
+        "http_method": "POST",
+        "path_or_route": "/pay/providers/:provider_code/webhook",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:POST:/subscriptions/cancel",
+        "http_method": "POST",
+        "path_or_route": "/subscriptions/cancel",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "GENERAL:POST:/subscriptions/checkout",
+        "http_method": "POST",
+        "path_or_route": "/subscriptions/checkout",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "WLT:GET:/subscriptions/invoices",
+        "http_method": "GET",
+        "path_or_route": "/subscriptions/invoices",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "WLT:GET:/subscriptions/invoices/:invoice_id",
+        "http_method": "GET",
+        "path_or_route": "/subscriptions/invoices/:invoice_id",
+        "surface_id": NaN
+      },
+      {
+        "op_uid": "GENERAL:GET:/subscriptions/plans",
+        "http_method": "GET",
+        "path_or_route": "/subscriptions/plans",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/subscriptions/status",
+        "http_method": "GET",
+        "path_or_route": "/subscriptions/status",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/accounts/:account_id/balance",
+        "http_method": "GET",
+        "path_or_route": "/wallet/accounts/:account_id/balance",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/accounts/:account_id/transactions",
+        "http_method": "GET",
+        "path_or_route": "/wallet/accounts/:account_id/transactions",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/admin/config",
+        "http_method": "GET",
+        "path_or_route": "/wallet/admin/config",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:PATCH:/wallet/admin/config",
+        "http_method": "PATCH",
+        "path_or_route": "/wallet/admin/config",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/admin/config/publish",
+        "http_method": "POST",
+        "path_or_route": "/wallet/admin/config/publish",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/admin/config/rollback",
+        "http_method": "POST",
+        "path_or_route": "/wallet/admin/config/rollback",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/cod/captains/:captain_id/limits",
+        "http_method": "GET",
+        "path_or_route": "/wallet/cod/captains/:captain_id/limits",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/exports/statements",
+        "http_method": "POST",
+        "path_or_route": "/wallet/exports/statements",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/holds",
+        "http_method": "POST",
+        "path_or_route": "/wallet/holds",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/holds/:hold_id/release",
+        "http_method": "POST",
+        "path_or_route": "/wallet/holds/:hold_id/release",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/partner/exports",
+        "http_method": "POST",
+        "path_or_route": "/wallet/partner/exports",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/partner/finance/overview",
+        "http_method": "GET",
+        "path_or_route": "/wallet/partner/finance/overview",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/partner/ledger",
+        "http_method": "GET",
+        "path_or_route": "/wallet/partner/ledger",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/partner/settlements",
+        "http_method": "GET",
+        "path_or_route": "/wallet/partner/settlements",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/partner/settlements/:settlement_id",
+        "http_method": "GET",
+        "path_or_route": "/wallet/partner/settlements/:settlement_id",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/settlements",
+        "http_method": "GET",
+        "path_or_route": "/wallet/settlements",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/settlements",
+        "http_method": "POST",
+        "path_or_route": "/wallet/settlements",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/settlements/:batch_id/approve",
+        "http_method": "POST",
+        "path_or_route": "/wallet/settlements/:batch_id/approve",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/wallet/support/accounts/:account_id/snapshot",
+        "http_method": "GET",
+        "path_or_route": "/wallet/support/accounts/:account_id/snapshot",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/wallet/transfers",
+        "http_method": "POST",
+        "path_or_route": "/wallet/transfers",
+        "surface_id": "USER"
+      }
+    ]
+  },
+  "step2_openapi": {
+    "oas_operations": 0,
+    "universe_only": 85,
+    "oas_only": 0,
+    "matched": 0,
+    "parity_rate": 0.0,
+    "universe_only_list": [
+      "/fin/ledger/entries",
+      "/pay/providers/:provider_code/webhook",
+      "/api/wlt/transfers/fees",
+      "/subscriptions/invoices/:invoice_id",
+      "/wallet/holds",
+      "/api/wlt/transfers/{transfer_id}",
+      "/api/wlt/earnings/weekly",
+      "/api/wlt/transactions/{transaction_id}",
+      "/api/wlt/intents/{intent_id}/cancel",
+      "/api/wlt/intents/:intent_id/confirm",
+      "/api/wlt/shortcuts",
+      "/partner/wallet/ledger",
+      "/wallet/support/accounts/:account_id/snapshot",
+      "/api/wlt/earnings/monthly",
+      "/api/wlt/wallet/withdrawals",
+      "/wallet/admin/config/rollback",
+      "/wallet/partner/exports",
+      "/wallet/intents",
+      "/api/wlt/earnings/today",
+      "/api/wlt/inbound/refunds"
+    ]
+  },
+  "step4_frontend": {
+    "total_screens": 112,
+    "total_traces": 5,
+    "traced_operations": 5,
+    "untraced_operations": 85,
+    "trace_coverage": 5.555555555555555
+  },
+  "scores": {
+    "surface_coverage": 100.0,
+    "openapi_parity": 0.0,
+    "trace_coverage": 5.6,
+    "overall_score": 31.7
+  },
+  "worklist": [
+    {
+      "id": "WLT-OPS-REFINE-001",
+      "type": "REFINE",
+      "risk": "Medium",
+      "description": "Fix misclassified operations: Change prefix to WLT:",
+      "target_file": "registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "affected_count": 43,
+      "safe_for_auto": false,
+      "note": "[FINANCIAL] Manual review recommended"
+    },
+    {
+      "id": "WLT-OAS-ADD-002",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Add Universe operations to OpenAPI",
+      "target_file": "oas/services/wlt/openapi_generated.yaml",
+      "affected_count": 85,
+      "safe_for_auto": true,
+      "note": "Safe - Documentation only"
+    },
+    {
+      "id": "WLT-TRACE-ADD-003",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create traces for untraced operations",
+      "target_file": "registry/master-ops/Master_TRACEABILITY.csv",
+      "affected_count": 85,
+      "safe_for_auto": true,
+      "note": "Safe - Traceability only"
+    }
+  ]
+}
