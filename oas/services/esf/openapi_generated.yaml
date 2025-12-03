@@ -1,0 +1,598 @@
+openapi: 3.0.3
+info:
+  title: BThwani ESF Service API (Generated)
+  version: '2025-12-03'
+  description: Auto-generated OpenAPI specification for ESF service operations
+servers:
+- url: https://api.bthwani.com
+  description: Production
+- url: https://api-stage.bthwani.com
+  description: Staging
+- url: https://api-dev.bthwani.com
+  description: Development
+tags:
+- name: APP-USER
+  description: User-facing endpoints
+- name: DASH-ADMIN
+  description: Admin dashboard endpoints
+- name: DASH-SUPPORT
+  description: Support console endpoints
+- name: SYSTEM
+  description: System endpoints
+paths:
+  /api/esf/home:
+    get:
+      operationId: ESF_GET__api_esf_home
+      summary: GET /api/esf/home
+      description: 'ESF operation: ESF:GET:/api/esf/home'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/matches/inbox:
+    get:
+      operationId: ESF_GET__api_esf_matches_inbox
+      summary: GET /api/esf/matches/inbox
+      description: 'ESF operation: ESF:GET:/api/esf/matches/inbox'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/matches/{match_id}:
+    get:
+      operationId: ESF_GET__api_esf_matches_match_id
+      summary: GET /api/esf/matches/{match_id}
+      description: 'ESF operation: ESF:GET:/api/esf/matches/{match_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/matches/{match_id}/messages:
+    post:
+      operationId: ESF_POST__api_esf_matches_match_id_messages
+      summary: POST /api/esf/matches/{match_id}/messages
+      description: 'ESF operation: ESF:POST:/api/esf/matches/{match_id}/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    get:
+      operationId: ESF_GET__api_esf_matches_match_id_messages
+      summary: GET /api/esf/matches/{match_id}/messages
+      description: 'ESF operation: ESF:GET:/api/esf/matches/{match_id}/messages'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/me/availability:
+    patch:
+      operationId: ESF_PATCH__api_esf_me_availability
+      summary: PATCH /api/esf/me/availability
+      description: 'ESF operation: ESF:PATCH:/api/esf/me/availability'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/me/history:
+    get:
+      operationId: ESF_GET__api_esf_me_history
+      summary: GET /api/esf/me/history
+      description: 'ESF operation: ESF:GET:/api/esf/me/history'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/requests:
+    get:
+      operationId: ESF_GET__api_esf_requests
+      summary: GET /api/esf/requests
+      description: 'ESF operation: ESF:GET:/api/esf/requests'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ESF_POST__api_esf_requests
+      summary: POST /api/esf/requests
+      description: 'ESF operation: ESF:POST:/api/esf/requests'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /api/esf/requests/{request_id}:
+    get:
+      operationId: ESF_GET__api_esf_requests_request_id
+      summary: GET /api/esf/requests/{request_id}
+      description: 'ESF operation: ESF:GET:/api/esf/requests/{request_id}'
+      tags:
+      - APP-USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/admin/alerts:
+    get:
+      operationId: ESF_GET__esf_admin_alerts
+      summary: GET /esf/admin/alerts
+      description: 'ESF operation: ESF:GET:/esf/admin/alerts'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/admin/config:
+    get:
+      operationId: ESF_GET__esf_admin_config
+      summary: GET /esf/admin/config
+      description: 'ESF operation: ESF:GET:/esf/admin/config'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    patch:
+      operationId: ESF_PATCH__esf_admin_config
+      summary: PATCH /esf/admin/config
+      description: 'ESF operation: ESF:PATCH:/esf/admin/config'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/admin/metrics:
+    get:
+      operationId: ESF_GET__esf_admin_metrics
+      summary: GET /esf/admin/metrics
+      description: 'ESF operation: ESF:GET:/esf/admin/metrics'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/admin/requests:
+    get:
+      operationId: ESF_GET__esf_admin_requests
+      summary: GET /esf/admin/requests
+      description: 'ESF operation: ESF:GET:/esf/admin/requests'
+      tags:
+      - DASH-ADMIN
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/health:
+    get:
+      operationId: ESF_GET__esf_health
+      summary: GET /esf/health
+      description: 'ESF operation: ESF:GET:/esf/health'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/matches/:match_id/accept:
+    patch:
+      operationId: ESF_PATCH__esf_matches__match_id_accept
+      summary: PATCH /esf/matches/:match_id/accept
+      description: 'ESF operation: ESF:PATCH:/esf/matches/:match_id/accept'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/matches/:match_id/decline:
+    patch:
+      operationId: ESF_PATCH__esf_matches__match_id_decline
+      summary: PATCH /esf/matches/:match_id/decline
+      description: 'ESF operation: ESF:PATCH:/esf/matches/:match_id/decline'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/matches/inbox:
+    get:
+      operationId: ESF_GET__esf_matches_inbox
+      summary: GET /esf/matches/inbox
+      description: 'ESF operation: ESF:GET:/esf/matches/inbox'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/matches/{match_id}/accept:
+    patch:
+      operationId: ESF_PATCH__esf_matches_match_id_accept
+      summary: PATCH /esf/matches/{match_id}/accept
+      description: 'ESF operation: ESF:PATCH:/esf/matches/{match_id}/accept'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/matches/{match_id}/decline:
+    patch:
+      operationId: ESF_PATCH__esf_matches_match_id_decline
+      summary: PATCH /esf/matches/{match_id}/decline
+      description: 'ESF operation: ESF:PATCH:/esf/matches/{match_id}/decline'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/me/availability:
+    patch:
+      operationId: ESF_PATCH__esf_me_availability
+      summary: PATCH /esf/me/availability
+      description: 'ESF operation: ESF:PATCH:/esf/me/availability'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/me/profile:
+    get:
+      operationId: ESF_GET__esf_me_profile
+      summary: GET /esf/me/profile
+      description: 'ESF operation: ESF:GET:/esf/me/profile'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/requests:
+    post:
+      operationId: ESF_POST__esf_requests
+      summary: POST /esf/requests
+      description: 'ESF operation: ESF:POST:/esf/requests'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    get:
+      operationId: ESF_GET__esf_requests
+      summary: GET /esf/requests
+      description: 'ESF operation: ESF:GET:/esf/requests'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/requests/:request_id:
+    get:
+      operationId: ESF_GET__esf_requests__request_id
+      summary: GET /esf/requests/:request_id
+      description: 'ESF operation: ESF:GET:/esf/requests/:request_id'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/requests/:request_id/messages:
+    get:
+      operationId: ESF_GET__esf_requests__request_id_messages
+      summary: GET /esf/requests/:request_id/messages
+      description: 'ESF operation: ESF:GET:/esf/requests/:request_id/messages'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ESF_POST__esf_requests__request_id_messages
+      summary: POST /esf/requests/:request_id/messages
+      description: 'ESF operation: ESF:POST:/esf/requests/:request_id/messages'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/requests/{request_id}:
+    get:
+      operationId: ESF_GET__esf_requests_request_id
+      summary: GET /esf/requests/{request_id}
+      description: 'ESF operation: ESF:GET:/esf/requests/{request_id}'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/requests/{request_id}/messages:
+    get:
+      operationId: ESF_GET__esf_requests_request_id_messages
+      summary: GET /esf/requests/{request_id}/messages
+      description: 'ESF operation: ESF:GET:/esf/requests/{request_id}/messages'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+    post:
+      operationId: ESF_POST__esf_requests_request_id_messages
+      summary: POST /esf/requests/{request_id}/messages
+      description: 'ESF operation: ESF:POST:/esf/requests/{request_id}/messages'
+      tags:
+      - USER
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/support/actions:
+    post:
+      operationId: ESF_POST__esf_support_actions
+      summary: POST /esf/support/actions
+      description: 'ESF operation: ESF:POST:/esf/support/actions'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/support/requests/:request_id:
+    get:
+      operationId: ESF_GET__esf_support_requests__request_id
+      summary: GET /esf/support/requests/:request_id
+      description: 'ESF operation: ESF:GET:/esf/support/requests/:request_id'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/support/requests/:request_id/messages:
+    get:
+      operationId: ESF_GET__esf_support_requests__request_id_messages
+      summary: GET /esf/support/requests/:request_id/messages
+      description: 'ESF operation: ESF:GET:/esf/support/requests/:request_id/messages'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/support/requests/{request_id}:
+    get:
+      operationId: ESF_GET__esf_support_requests_request_id
+      summary: GET /esf/support/requests/{request_id}
+      description: 'ESF operation: ESF:GET:/esf/support/requests/{request_id}'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+  /esf/support/requests/{request_id}/messages:
+    get:
+      operationId: ESF_GET__esf_support_requests_request_id_messages
+      summary: GET /esf/support/requests/{request_id}/messages
+      description: 'ESF operation: ESF:GET:/esf/support/requests/{request_id}/messages'
+      tags:
+      - DASH-SUPPORT
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
