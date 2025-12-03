@@ -1,0 +1,344 @@
+{
+  "service_code": "SND",
+  "service_name": "On-demand Services",
+  "analysis_timestamp": "2025-12-03T20:32:15.477144",
+  "step1_universe": {
+    "total_operations": 43,
+    "complete_operations": 43,
+    "incomplete_operations": 0,
+    "with_snd_prefix": 43,
+    "with_snd_path": 43,
+    "by_method": {
+      "POST": 21,
+      "GET": 19,
+      "PATCH": 3
+    },
+    "by_surface": {
+      "USER": 43
+    },
+    "operations_list": [
+      {
+        "op_uid": "SND:GET:/api/snd/admin/config",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/admin/config",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:PATCH:/api/snd/admin/config",
+        "http_method": "PATCH",
+        "path_or_route": "/api/snd/admin/config",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/admin/kpis",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/admin/kpis",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/captain/requests",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/captain/requests",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/captain/requests/{request_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/captain/requests/{request_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/captain/requests/{request_id}/accept",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/captain/requests/{request_id}/accept",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/captain/requests/{request_id}/close-code",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/captain/requests/{request_id}/close-code",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/captain/requests/{request_id}/messages",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/captain/requests/{request_id}/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/captain/requests/{request_id}/messages",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/captain/requests/{request_id}/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/captain/requests/{request_id}/status",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/captain/requests/{request_id}/status",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/dashboard",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/dashboard",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/earnings",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/earnings",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/payouts",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/payouts",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/requests",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/requests",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/requests/:request_id",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/requests/:request_id",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/requests/:request_id/accept",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/requests/:request_id/accept",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/requests/:request_id/complete",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/requests/:request_id/complete",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/requests/:request_id/messages",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/requests/:request_id/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/requests/:request_id/messages",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/requests/:request_id/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:PATCH:/api/snd/provider/requests/:request_id/status",
+        "http_method": "PATCH",
+        "path_or_route": "/api/snd/provider/requests/:request_id/status",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/requests/{request_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/requests/{request_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/requests/{request_id}/accept",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/requests/{request_id}/accept",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/requests/{request_id}/complete",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/requests/{request_id}/complete",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/provider/requests/{request_id}/messages",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/provider/requests/{request_id}/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/provider/requests/{request_id}/messages",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/provider/requests/{request_id}/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:PATCH:/api/snd/provider/requests/{request_id}/status",
+        "http_method": "PATCH",
+        "path_or_route": "/api/snd/provider/requests/{request_id}/status",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/requests",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/requests",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/requests/:request_id",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/requests/:request_id",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/:request_id",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/:request_id",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/requests/:request_id/messages",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/requests/:request_id/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/:request_id/messages",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/:request_id/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/requests/{request_id}",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/requests/{request_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/{request_id}",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/{request_id}",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/{request_id}/assign",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/{request_id}/assign",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/{request_id}/cancel",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/{request_id}/cancel",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/{request_id}/close",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/{request_id}/close",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/{request_id}/complete",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/{request_id}/complete",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/requests/{request_id}/messages",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/requests/{request_id}/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/requests/{request_id}/messages",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/requests/{request_id}/messages",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:POST:/api/snd/support/actions",
+        "http_method": "POST",
+        "path_or_route": "/api/snd/support/actions",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/support/cases",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/support/cases",
+        "surface_id": "USER"
+      },
+      {
+        "op_uid": "SND:GET:/api/snd/support/cases/:case_id",
+        "http_method": "GET",
+        "path_or_route": "/api/snd/support/cases/:case_id",
+        "surface_id": "USER"
+      }
+    ]
+  },
+  "step2_openapi": {
+    "oas_operations": 0,
+    "universe_only": 34,
+    "oas_only": 0,
+    "matched": 0,
+    "parity_rate": 0.0,
+    "dup_path_method": 0,
+    "universe_only_list": [
+      "/api/snd/provider/requests/{request_id}",
+      "/api/snd/captain/requests",
+      "/api/snd/provider/requests/{request_id}/complete",
+      "/api/snd/requests/:request_id",
+      "/api/snd/support/actions",
+      "/api/snd/support/cases",
+      "/api/snd/provider/requests/:request_id/status",
+      "/api/snd/admin/kpis",
+      "/api/snd/provider/earnings",
+      "/api/snd/support/cases/:case_id",
+      "/api/snd/provider/requests/:request_id/messages",
+      "/api/snd/provider/requests/:request_id/complete",
+      "/api/snd/provider/requests/{request_id}/accept",
+      "/api/snd/provider/dashboard",
+      "/api/snd/captain/requests/{request_id}/messages",
+      "/api/snd/provider/payouts",
+      "/api/snd/captain/requests/{request_id}/status",
+      "/api/snd/provider/requests/{request_id}/messages",
+      "/api/snd/requests/{request_id}",
+      "/api/snd/captain/requests/{request_id}/close-code"
+    ],
+    "oas_only_list": []
+  },
+  "step4_frontend": {
+    "total_screens": 16,
+    "total_traces": 21,
+    "traced_operations": 19,
+    "untraced_operations": 24,
+    "trace_coverage": 44.18604651162791
+  },
+  "scores": {
+    "surface_coverage": 100.0,
+    "openapi_parity": 0.0,
+    "trace_coverage": 44.2,
+    "overall_score": 43.3
+  },
+  "worklist": [
+    {
+      "id": "SND-OAS-ADD-001",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Add Universe operations to OpenAPI",
+      "target_file": "oas/services/snd/openapi_generated.yaml",
+      "affected_count": 34,
+      "safe_for_auto": true
+    },
+    {
+      "id": "SND-TRACE-ADD-002",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create traces for untraced operations",
+      "target_file": "registry/master-ops/Master_TRACEABILITY.csv",
+      "affected_count": 24,
+      "safe_for_auto": true
+    }
+  ]
+}
