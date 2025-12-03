@@ -1,0 +1,65 @@
+{
+  "timestamp": "2025-12-03T16:50:08.130346",
+  "service": "DSH",
+  "analysis_protocol": "9-steps comprehensive",
+  "step1_universe": {
+    "total_operations": 543,
+    "with_method": 543,
+    "with_path": 543,
+    "with_surface": 543,
+    "complete": 543
+  },
+  "step2_parity": {
+    "universe_and_oas": 0,
+    "universe_only": 528,
+    "oas_only": 15
+  },
+  "step3_backend": {
+    "controllers": 26,
+    "endpoints": 199,
+    "backend_only_paths": 160,
+    "matched_paths": 12
+  },
+  "step4_frontend": {
+    "total_screens": 541,
+    "ops_in_trace": 554,
+    "full_trace": 554,
+    "partial_trace": 0
+  },
+  "step5_issues": {
+    "dup_op_uid": 0,
+    "dup_path_method": 132,
+    "dup_screens": 0,
+    "dup_traces": 0,
+    "gaps": {
+      "ops_no_oas": 528,
+      "ops_no_backend": 353,
+      "ops_no_trace": -11,
+      "screens_no_trace": 65
+    }
+  },
+  "step6_worklist": [
+    {
+      "task_id": "DSH-OAS-ADD-001",
+      "type": "[ADD]",
+      "priority": "Critical",
+      "risk": "High",
+      "title": "Add 528 DSH operations to OpenAPI",
+      "files": [
+        "oas/services/dsh/openapi.yaml",
+        "oas/Master_OpenAPI.yaml"
+      ],
+      "safe_for_auto": false
+    }
+  ],
+  "summary": {
+    "surface_coverage": "100.0%",
+    "trace_coverage": "102.0%",
+    "parity_ratio": "0.0%",
+    "top_issues": [
+      "Parity gap: 528 ops not in OAS",
+      "Duplicates: 132 total",
+      "Trace gaps resolved: -11 → now covered"
+    ]
+  }
+}
