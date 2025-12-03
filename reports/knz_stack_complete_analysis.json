@@ -1,0 +1,65 @@
+{
+  "batch": "Phase A - Batch 1.3 - KNZ Stack Complete",
+  "target_code": "KNZ",
+  "timestamp": "2025-12-04T00:01:06.504053",
+  "service": {
+    "operations": 114,
+    "oas_operations": 96,
+    "traced_operations": 96,
+    "with_prefix": 96,
+    "with_surface": 114,
+    "oas_parity": 84.2,
+    "trace_coverage": 84.2,
+    "surface_coverage": 100.0,
+    "overall_score": 88.9,
+    "by_surface": {
+      "USER": 61,
+      "APP-USER": 27,
+      "WEBAPP": 26
+    }
+  },
+  "apps_web": {
+    "APP-USER": {
+      "operations": 27,
+      "screens": 54
+    },
+    "WEBAPP": {
+      "operations": 26,
+      "screens": 22
+    }
+  },
+  "listing_lifecycle": {
+    "Create/Publish": 33,
+    "Edit/Update": 5,
+    "Delete/Remove": 5,
+    "Chat/Contact": 14,
+    "Report/Abuse": 14
+  },
+  "unknown_ops": {
+    "unknown_knz_related": 0,
+    "sample": []
+  },
+  "worklist": [
+    {
+      "id": "T-KNZ-OAS-ADD-001",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Add 18 operations to OpenAPI",
+      "affected_count": 18,
+      "safe_for_auto": true
+    },
+    {
+      "id": "T-KNZ-TRACE-ADD-002",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create 18 traces",
+      "affected_count": 18,
+      "safe_for_auto": true
+    }
+  ],
+  "exit_criteria": {
+    "lifecycle_documented": true,
+    "no_unknown_ops": true,
+    "all_metrics_perfect": false
+  }
+}
