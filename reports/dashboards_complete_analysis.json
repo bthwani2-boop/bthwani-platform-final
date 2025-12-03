@@ -1,0 +1,393 @@
+{
+  "batch": "Phase C - Batch 3.2 - Dashboards Complete",
+  "is_dashboards": true,
+  "timestamp": "2025-12-04T00:59:33.120579",
+  "all_dashboards": {
+    "DASH-ADMIN": {
+      "screens": 1,
+      "operations": 154,
+      "traces": 22,
+      "services": {
+        "CONTROLPLANE": 130,
+        "WLT": 9,
+        "KWD": 6,
+        "ARB": 3,
+        "DSH": 3,
+        "SND": 3
+      },
+      "screens_without_ops": 1,
+      "ops_without_traces": 132
+    },
+    "DASH-BI": {
+      "screens": 40,
+      "operations": 59,
+      "traces": 1,
+      "services": {
+        "CONTROLPLANE": 59
+      },
+      "screens_without_ops": 40,
+      "ops_without_traces": 58
+    },
+    "DASH-FLEET": {
+      "screens": 2,
+      "operations": 24,
+      "traces": 72,
+      "services": {
+        "DSH": 24
+      },
+      "screens_without_ops": 2,
+      "ops_without_traces": 0
+    },
+    "DASH-GOV-PLATFORM": {
+      "screens": 21,
+      "operations": 31,
+      "traces": 3,
+      "services": {
+        "CONTROLPLANE": 31
+      },
+      "screens_without_ops": 21,
+      "ops_without_traces": 28
+    },
+    "DASH-HR": {
+      "screens": 46,
+      "operations": 14,
+      "traces": 0,
+      "services": {
+        "HR": 14
+      },
+      "screens_without_ops": 46,
+      "ops_without_traces": 14
+    },
+    "DASH-MKT": {
+      "screens": 25,
+      "operations": 9,
+      "traces": 0,
+      "services": {
+        "CONTROLPLANE": 9
+      },
+      "screens_without_ops": 25,
+      "ops_without_traces": 9
+    },
+    "DASH-OPS": {
+      "screens": 13,
+      "operations": 1,
+      "traces": 0,
+      "services": {
+        "CONTROLPLANE": 1
+      },
+      "screens_without_ops": 13,
+      "ops_without_traces": 1
+    },
+    "DASH-PARTNER": {
+      "screens": 32,
+      "operations": 0,
+      "traces": 0,
+      "services": {},
+      "screens_without_ops": 32,
+      "ops_without_traces": 0
+    },
+    "DASH-SUPPORT": {
+      "screens": 1,
+      "operations": 10,
+      "traces": 0,
+      "services": {
+        "ARB": 4,
+        "KWD": 3,
+        "SND": 3
+      },
+      "screens_without_ops": 1,
+      "ops_without_traces": 10
+    },
+    "DASH-TECH-XP": {
+      "screens": 18,
+      "operations": 23,
+      "traces": 0,
+      "services": {
+        "CONTROLPLANE": 23
+      },
+      "screens_without_ops": 18,
+      "ops_without_traces": 23
+    }
+  },
+  "dashboard_surfaces": [
+    "DASH-ADMIN",
+    "DASH-BI",
+    "DASH-FLEET",
+    "DASH-GOV-PLATFORM",
+    "DASH-HR",
+    "DASH-MKT",
+    "DASH-OPS",
+    "DASH-PARTNER",
+    "DASH-SUPPORT",
+    "DASH-TECH-XP"
+  ],
+  "key_dashboards": {
+    "DASH-OPS": {
+      "screens": 13,
+      "operations": 1,
+      "traces": 0,
+      "services": {
+        "CONTROLPLANE": 1
+      },
+      "screens_without_ops": 13,
+      "ops_without_traces": 1,
+      "widget_ops": 0,
+      "completeness": "NEEDS_WORK"
+    },
+    "DASH-SUPPORT": {
+      "screens": 1,
+      "operations": 10,
+      "traces": 0,
+      "services": {
+        "ARB": 4,
+        "KWD": 3,
+        "SND": 3
+      },
+      "screens_without_ops": 1,
+      "ops_without_traces": 10,
+      "widget_ops": 2,
+      "completeness": "NEEDS_WORK"
+    },
+    "DASH-BI": {
+      "screens": 40,
+      "operations": 59,
+      "traces": 1,
+      "services": {
+        "CONTROLPLANE": 59
+      },
+      "screens_without_ops": 40,
+      "ops_without_traces": 58,
+      "widget_ops": 6,
+      "completeness": "NEEDS_WORK"
+    },
+    "DASH-MARKETING": {
+      "screens": 0,
+      "operations": 0,
+      "traces": 0,
+      "services": {},
+      "screens_without_ops": 0,
+      "ops_without_traces": 0,
+      "widget_ops": 0,
+      "completeness": "NOT_FOUND"
+    },
+    "DASH-FLEET": {
+      "screens": 2,
+      "operations": 24,
+      "traces": 72,
+      "services": {
+        "DSH": 24
+      },
+      "screens_without_ops": 2,
+      "ops_without_traces": 0,
+      "widget_ops": 0,
+      "completeness": "NEEDS_WORK"
+    }
+  },
+  "vars": {
+    "total_vars": 68,
+    "missing_default": 10,
+    "missing_service": 0
+  },
+  "issues": [
+    {
+      "dashboard": "DASH-ADMIN",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 1,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-ADMIN",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 132,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-BI",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 40,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-BI",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 58,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-FLEET",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 2,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-GOV-PLATFORM",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 21,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-GOV-PLATFORM",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 28,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-HR",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 46,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-HR",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 14,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-MKT",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 25,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-MKT",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 9,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-OPS",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 13,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-OPS",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 1,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-PARTNER",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 32,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-SUPPORT",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 1,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-SUPPORT",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 10,
+      "severity": "Low"
+    },
+    {
+      "dashboard": "DASH-TECH-XP",
+      "type": "SCREENS_WITHOUT_OPS",
+      "count": 18,
+      "severity": "Medium"
+    },
+    {
+      "dashboard": "DASH-TECH-XP",
+      "type": "OPS_WITHOUT_TRACES",
+      "count": 23,
+      "severity": "Low"
+    }
+  ],
+  "worklist": [
+    {
+      "id": "T-DASH-LINK-001",
+      "type": "ADD",
+      "risk": "Medium",
+      "dashboard": "DASH-OPS",
+      "description": "DASH-OPS: Link 13 screens to operations",
+      "affected_count": 13,
+      "safe_for_auto": false,
+      "needs_manual": true,
+      "note": "Requires dashboard logic review"
+    },
+    {
+      "id": "T-DASH-TRACE-002",
+      "type": "ADD",
+      "risk": "Low",
+      "dashboard": "DASH-OPS",
+      "description": "DASH-OPS: Create 1 traces",
+      "affected_count": 1,
+      "safe_for_auto": true
+    },
+    {
+      "id": "T-DASH-LINK-003",
+      "type": "ADD",
+      "risk": "Medium",
+      "dashboard": "DASH-SUPPORT",
+      "description": "DASH-SUPPORT: Link 1 screens to operations",
+      "affected_count": 1,
+      "safe_for_auto": false,
+      "needs_manual": true,
+      "note": "Requires dashboard logic review"
+    },
+    {
+      "id": "T-DASH-TRACE-004",
+      "type": "ADD",
+      "risk": "Low",
+      "dashboard": "DASH-SUPPORT",
+      "description": "DASH-SUPPORT: Create 10 traces",
+      "affected_count": 10,
+      "safe_for_auto": true
+    },
+    {
+      "id": "T-DASH-LINK-005",
+      "type": "ADD",
+      "risk": "Medium",
+      "dashboard": "DASH-BI",
+      "description": "DASH-BI: Link 40 screens to operations",
+      "affected_count": 40,
+      "safe_for_auto": false,
+      "needs_manual": true,
+      "note": "Requires dashboard logic review"
+    },
+    {
+      "id": "T-DASH-TRACE-006",
+      "type": "ADD",
+      "risk": "Low",
+      "dashboard": "DASH-BI",
+      "description": "DASH-BI: Create 58 traces",
+      "affected_count": 58,
+      "safe_for_auto": true
+    },
+    {
+      "id": "T-DASH-LINK-007",
+      "type": "ADD",
+      "risk": "Medium",
+      "dashboard": "DASH-FLEET",
+      "description": "DASH-FLEET: Link 2 screens to operations",
+      "affected_count": 2,
+      "safe_for_auto": false,
+      "needs_manual": true,
+      "note": "Requires dashboard logic review"
+    },
+    {
+      "id": "T-DASH-VARS-ENRICH-008",
+      "type": "ENRICH",
+      "risk": "Low",
+      "description": "Fill 10 missing dashboard var defaults",
+      "affected_count": 10,
+      "safe_for_auto": true
+    }
+  ],
+  "exit_criteria": {
+    "key_dashboards_complete": false,
+    "all_traced": false,
+    "no_unknown": false
+  },
+  "summary": {
+    "total_hubs": 10,
+    "total_screens": 199,
+    "total_operations": 325,
+    "total_traces": 98
+  }
+}

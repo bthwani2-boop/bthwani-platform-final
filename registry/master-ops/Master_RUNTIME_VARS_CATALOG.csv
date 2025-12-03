@@ -52,7 +52,7 @@ VAR_APP_CAPTAIN_NETWORK_RETRY_ATTEMPTS,Configuration variable: app captain netwo
 VAR_APP_CAPTAIN_OFFLINE_DATA_RETENTION_HOURS,Configuration variable: app captain offline data retention hours,APP,number,0,False,services/srv-app/src/config/app.config.ts
 VAR_APP_CAPTAIN_PAYOUT_MAXIMUM_AMOUNT,Configuration variable: app captain payout maximum amount,APP,number,0,False,services/srv-app/src/config/app.config.ts
 VAR_APP_CAPTAIN_PAYOUT_MINIMUM_AMOUNT,Configuration variable: app captain payout minimum amount,APP,number,0,False,services/srv-app/src/config/app.config.ts
-VAR_APP_CAPTAIN_PERFORMANCE_REVIEW_INTERVAL_DAYS,Configuration variable: app captain performance review interval days,APP,string,,False,services/srv-app/src/config/app.config.ts
+VAR_APP_CAPTAIN_PERFORMANCE_REVIEW_INTERVAL_DAYS,Configuration variable: app captain performance review interval days,APP,string,60,False,services/srv-app/src/config/app.config.ts
 VAR_APP_CAPTAIN_PHOTO_COMPRESSION_QUALITY,Configuration variable: app captain photo compression quality,APP,string,,False,services/srv-app/src/config/app.config.ts
 VAR_APP_CAPTAIN_RATING_MINIMUM_THRESHOLD,Configuration variable: app captain rating minimum threshold,APP,number,0,False,services/srv-app/src/config/app.config.ts
 VAR_APP_CAPTAIN_REFERRAL_BONUS_AMOUNT,Configuration variable: app captain referral bonus amount,APP,string,,False,services/srv-app/src/config/app.config.ts
@@ -74,7 +74,7 @@ VAR_APP_FIELD_MAX_PARTNERS_PER_AGENT,Configuration variable: app field max partn
 VAR_APP_FIELD_MAX_PHOTO_SIZE_MB,Configuration variable: app field max photo size mb,APP,number,0,False,services/srv-app/src/config/app.config.ts
 VAR_APP_FIELD_MAX_VOICE_DURATION_SECONDS,Configuration variable: app field max voice duration seconds,APP,number,0,False,services/srv-app/src/config/app.config.ts
 VAR_APP_FIELD_OFFLINE_DATA_RETENTION_DAYS,Configuration variable: app field offline data retention days,APP,string,,False,services/srv-app/src/config/app.config.ts
-VAR_APP_FIELD_PERFORMANCE_REVIEW_INTERVAL_DAYS,Configuration variable: app field performance review interval days,APP,string,,False,services/srv-app/src/config/app.config.ts
+VAR_APP_FIELD_PERFORMANCE_REVIEW_INTERVAL_DAYS,Configuration variable: app field performance review interval days,APP,string,60,False,services/srv-app/src/config/app.config.ts
 VAR_APP_FIELD_REPORT_SUBMISSION_DEADLINE,Configuration variable: app field report submission deadline,APP,string,,False,services/srv-app/src/config/app.config.ts
 VAR_APP_FIELD_SESSION_TIMEOUT_MINUTES,Configuration variable: app field session timeout minutes,APP,number,0,False,services/srv-app/src/config/app.config.ts
 VAR_APP_FIELD_STORAGE_LOW_THRESHOLD_MB,Configuration variable: app field storage low threshold mb,APP,number,0,False,services/srv-app/src/config/app.config.ts
@@ -176,10 +176,10 @@ VAR_DB_USER,Configuration variable: db_user,CONTROLPLANE,string,,False,services\
 VAR_DEFAULT_ROLLOUT_PERCENTAGE,Configuration variable: default_rollout_percentage,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_DEFAULT_VAR_TTL_DAYS,Configuration variable: default_var_ttl_days,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_FEATURE_FLAG_CACHE_TTL_SEC,Configuration variable: feature_flag_cache_ttl_sec,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_HEALTH_CHECK_INTERVAL_SEC,Configuration variable: health_check_interval_sec,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_HEALTH_CHECK_INTERVAL_SEC,Configuration variable: health_check_interval_sec,CONTROLPLANE,string,60,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_JWT_EXPIRY,Configuration variable: jwt_expiry,CONTROLPLANE,string,3600,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_JWT_SECRET,Configuration variable: jwt_secret,CONTROLPLANE,string,PLACEHOLDER_JWT_SECRET_CHANGEME,False,services\srv-controlplane\src\config\controlplane.config.ts
-VAR_METRICS_RETENTION_DAYS,Configuration variable: metrics_retention_days,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
+VAR_METRICS_RETENTION_DAYS,Configuration variable: metrics_retention_days,CONTROLPLANE,string,PLACEHOLDER_DASHBOARD,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_PLACEHOLDER_JWT_SECRET,Configuration variable: placeholder_jwt_secret,CONTROLPLANE,string,PLACEHOLDER_JWT_SECRET_CHANGEME,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_REDIS_HOST,Configuration variable: redis_host,CONTROLPLANE,string,,False,services\srv-controlplane\src\config\controlplane.config.ts
 VAR_REDIS_PASSWORD,Configuration variable: redis_password,CONTROLPLANE,string,PLACEHOLDER_AUTH_SECURITY,False,services\srv-controlplane\src\config\controlplane.config.ts
@@ -323,14 +323,14 @@ VAR_GOV_SECURITY_RATE_LIMIT_GLOBAL,Configuration variable: gov security rate lim
 VAR_GOV_SECURITY_WEBHOOK_MAX_FAILURES,Configuration variable: gov security webhook max failures,GOV,number,0,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_SECURITY_WEBHOOK_REPLAY_WINDOW,Configuration variable: gov security webhook replay window,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_SERVICES_AUTO_DISABLE_THRESHOLD,Configuration variable: gov services auto disable threshold,GOV,number,0,False,services/srv-gov/src/config/gov.config.ts
-VAR_GOV_SERVICES_HEALTH_CHECK_INTERVAL,Configuration variable: gov services health check interval,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
+VAR_GOV_SERVICES_HEALTH_CHECK_INTERVAL,Configuration variable: gov services health check interval,GOV,string,60,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_SSOT_AUTO_APPROVE_THRESHOLD,Configuration variable: gov ssot auto approve threshold,GOV,number,0,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_SSOT_DECISIONS_RETENTION_DAYS,Configuration variable: gov ssot decisions retention days,GOV,string,,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_SSOT_PROPAGATION_TIMEOUT,Configuration variable: gov ssot propagation timeout,GOV,number,0,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_USERS_MAX_CONCURRENT_SESSIONS,Configuration variable: gov users max concurrent sessions,GOV,number,0,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_USERS_MFA_REQUIRED,Configuration variable: gov users mfa required,GOV,boolean,false,False,services/srv-gov/src/config/gov.config.ts
 VAR_GOV_USERS_SESSION_TIMEOUT,Configuration variable: gov users session timeout,GOV,number,0,False,services/srv-gov/src/config/gov.config.ts
-HEALTH_CHECK_INTERVAL_SEC,Config variable,HEALTH,string,,False,config
+HEALTH_CHECK_INTERVAL_SEC,Config variable,HEALTH,string,60,False,config
 VAR_HEATMAP_CACHE_TTL_SEC,Configuration variable: heatmap cache ttl sec,HEATMAP,string,,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_ENABLED,Configuration variable: heatmap enabled,HEATMAP,boolean,false,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_MATERIALIZED_VIEW_REFRESH_MIN,Configuration variable: heatmap materialized view refresh min,HEATMAP,number,0,False,services/srv-heatmap/src/config/heatmap.config.ts
@@ -374,7 +374,7 @@ VAR_IDEMPOTENCY_TTL_HOURS,Configuration variable: idempotency ttl hours,IDEMPOTE
 VAR_INFRA_API_BASE_URL_RENDER,Configuration variable: infra api base url render,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
 VAR_INFRA_CDN_PROVIDER,Configuration variable: infra cdn provider,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
 VAR_INFRA_DB_CLUSTER_URI,Configuration variable: infra db cluster uri,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
-VAR_INFRA_MONITORING_PROVIDER,Configuration variable: infra monitoring provider,INFRA,string,,False,services/srv-infra/src/config/infra.config.ts
+VAR_INFRA_MONITORING_PROVIDER,Configuration variable: infra monitoring provider,INFRA,string,PLACEHOLDER_DASHBOARD,False,services/srv-infra/src/config/infra.config.ts
 JWT_EXPIRY,Config variable,JWT,string,3600,False,config
 JWT_SECRET,Config variable,JWT,string,PLACEHOLDER_JWT_SECRET_CHANGEME,False,config
 VAR_KNZ_FEE_FLAT_YER,Configuration variable: knz fee flat yer,KNZ,number,0,False,services/srv-knz/src/config/knz.config.ts
@@ -387,7 +387,7 @@ VAR_LEDGER_STEPUP_REQUIRED,Configuration variable: ledger stepup required,LEDGER
 VAR_LINK_PARTNER_ORDER_BASE,Configuration variable: link partner order base,LINK,string,,False,services/srv-link/src/config/link.config.ts
 VAR_LISTING_LIMITS_BY_LEVEL,Configuration variable: listing limits by level,LISTING,number,0,False,services/srv-listing/src/config/listing.config.ts
 VAR_MASTER_OAS_VERSION,Configuration variable: master oas version,MASTER,string,,False,services/srv-master/src/config/master.config.ts
-METRICS_RETENTION_DAYS,Config variable,METRICS,string,,False,config
+METRICS_RETENTION_DAYS,Config variable,METRICS,string,PLACEHOLDER_DASHBOARD,False,config
 VAR_MKT_ANALYTICS_RETENTION_MONTHS,Configuration variable: mkt analytics retention months,MKT,string,,False,services/srv-mkt/src/config/mkt.config.ts
 VAR_MKT_BULK_IMPORT_BATCH_SIZE,Configuration variable: mkt bulk import batch size,MKT,number,0,False,services/srv-mkt/src/config/mkt.config.ts
 VAR_MKT_CAMPAIGN_DRAFT_TIMEOUT_MINUTES,Configuration variable: mkt campaign draft timeout minutes,MKT,number,0,False,services/srv-mkt/src/config/mkt.config.ts
@@ -580,8 +580,8 @@ VAR_TECH_EXPERIMENTS_SAMPLE_SIZE_MIN,Configuration variable: tech experiments sa
 VAR_TECH_EXPERIMENTS_SIGNIFICANCE_THRESHOLD,Configuration variable: tech experiments significance threshold,TECH,number,0,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_FEATURE_FLAGS_GRADUAL_ROLLOUT,Configuration variable: tech feature flags gradual rollout,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_FEATURE_FLAGS_ROLLOUT_STEP,Configuration variable: tech feature flags rollout step,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
-VAR_TECH_HEALTH_CHECK_INTERVAL,Configuration variable: tech health check interval,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
-VAR_TECH_HEALTH_METRICS_RETENTION,Configuration variable: tech health metrics retention,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
+VAR_TECH_HEALTH_CHECK_INTERVAL,Configuration variable: tech health check interval,TECH,string,60,False,services/srv-tech/src/config/tech.config.ts
+VAR_TECH_HEALTH_METRICS_RETENTION,Configuration variable: tech health metrics retention,TECH,string,PLACEHOLDER_DASHBOARD,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_HEALTH_MONITORING_ENABLED,Configuration variable: tech health monitoring enabled,TECH,boolean,false,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_INTEGRATIONS_HEALTH_CHECK,Configuration variable: tech integrations health check,TECH,string,,False,services/srv-tech/src/config/tech.config.ts
 VAR_TECH_LOGS_ENABLED,Configuration variable: tech logs enabled,TECH,boolean,false,False,services/srv-tech/src/config/tech.config.ts
