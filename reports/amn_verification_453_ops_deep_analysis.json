@@ -1,0 +1,3309 @@
+{
+  "total_analyzed": 453,
+  "truly_amn": 100,
+  "misclassified": 353,
+  "misclassification_rate": 77.9,
+  "confidence_breakdown": {
+    "high": 199,
+    "medium": 0,
+    "low": 254
+  },
+  "consensus_distribution": {
+    "UNKNOWN": 254,
+    "AMN": 100,
+    "FIN": 43,
+    "HR": 18,
+    "WLT": 18,
+    "KNZ": 18,
+    "AUTH": 2
+  },
+  "misclassified_by_service": {
+    "UNKNOWN": 254,
+    "FIN": 43,
+    "HR": 18,
+    "WLT": 18,
+    "KNZ": 18,
+    "AUTH": 2
+  },
+  "truly_amn_list": [
+    "CAPTAIN:GET:/api/captain/announcements",
+    "CAPTAIN:GET:/api/captain/announcements/{announcement_id}",
+    "CAPTAIN:PATCH:/api/captain/announcements/{announcement_id}/read",
+    "CAPTAIN:GET:/api/captain/app/updates",
+    "CAPTAIN:POST:/api/captain/app/updates/download",
+    "CAPTAIN:PATCH:/api/captain/availability",
+    "CAPTAIN:PATCH:/api/captain/availability/schedule",
+    "CAPTAIN:PATCH:/api/captain/availability/services",
+    "CAPTAIN:GET:/api/captain/availability/settings",
+    "CAPTAIN:PATCH:/api/captain/availability/zones",
+    "CAPTAIN:GET:/api/captain/challenges/active",
+    "CAPTAIN:POST:/api/captain/challenges/{challenge_id}/join",
+    "CAPTAIN:GET:/api/captain/challenges/{challenge_id}/progress",
+    "CAPTAIN:GET:/api/captain/challenges/{challenge_id}/rewards",
+    "CAPTAIN:GET:/api/captain/dashboard",
+    "CAPTAIN:GET:/api/captain/dashboard/stats",
+    "CAPTAIN:GET:/api/captain/device/battery",
+    "CAPTAIN:GET:/api/captain/device/info",
+    "CAPTAIN:GET:/api/captain/device/network",
+    "CAPTAIN:GET:/api/captain/documents/expired",
+    "CAPTAIN:POST:/api/captain/documents/renewal",
+    "CAPTAIN:GET:/api/captain/documents/status",
+    "CAPTAIN:POST:/api/captain/documents/upload",
+    "CAPTAIN:POST:/api/captain/feedback",
+    "CAPTAIN:GET:/api/captain/feedback/history",
+    "CAPTAIN:GET:/api/captain/heatmap",
+    "CAPTAIN:GET:/api/captain/heatmap/filters",
+    "CAPTAIN:GET:/api/captain/jobs/dsh/{job_id}",
+    "CAPTAIN:POST:/api/captain/jobs/dsh/{job_id}/accept",
+    "CAPTAIN:POST:/api/captain/jobs/dsh/{job_id}/reject",
+    "CAPTAIN:GET:/api/captain/jobs/filters",
+    "CAPTAIN:GET:/api/captain/jobs/offers",
+    "CAPTAIN:GET:/api/captain/landing",
+    "CAPTAIN:GET:/api/captain/navigation/directions",
+    "CAPTAIN:POST:/api/captain/navigation/external",
+    "CAPTAIN:GET:/api/captain/navigation/map",
+    "CAPTAIN:GET:/api/captain/onboarding",
+    "CAPTAIN:GET:/api/captain/onboarding/splash",
+    "CAPTAIN:GET:/api/captain/onboarding/status",
+    "CAPTAIN:GET:/api/captain/performance",
+    "CAPTAIN:GET:/api/captain/performance/goals",
+    "CAPTAIN:GET:/api/captain/performance/improvement",
+    "CAPTAIN:GET:/api/captain/performance/reports",
+    "CAPTAIN:GET:/api/captain/permissions/camera",
+    "CAPTAIN:GET:/api/captain/permissions/location",
+    "CAPTAIN:GET:/api/captain/permissions/storage",
+    "CAPTAIN:PATCH:/api/captain/profile",
+    "CAPTAIN:GET:/api/captain/profile",
+    "CAPTAIN:GET:/api/captain/profile/rating",
+    "CAPTAIN:GET:/api/captain/promotions/active",
+    "CAPTAIN:GET:/api/captain/promotions/history",
+    "CAPTAIN:GET:/api/captain/rating/reviews",
+    "CAPTAIN:GET:/api/captain/rating/{rating_id}",
+    "CAPTAIN:POST:/api/captain/rating/{rating_id}/response",
+    "CAPTAIN:GET:/api/captain/referral",
+    "CAPTAIN:GET:/api/captain/referral/code",
+    "CAPTAIN:GET:/api/captain/referral/earnings",
+    "CAPTAIN:GET:/api/captain/referral/history",
+    "CAPTAIN:GET:/api/captain/safety/emergency",
+    "CAPTAIN:GET:/api/captain/safety/guide",
+    "CAPTAIN:POST:/api/captain/safety/report",
+    "CAPTAIN:GET:/api/captain/safety/training",
+    "CAPTAIN:GET:/api/captain/settings",
+    "CAPTAIN:PATCH:/api/captain/settings",
+    "CAPTAIN:PATCH:/api/captain/settings/language",
+    "CAPTAIN:PATCH:/api/captain/settings/privacy",
+    "CAPTAIN:GET:/api/captain/support",
+    "CAPTAIN:POST:/api/captain/support/contact",
+    "CAPTAIN:GET:/api/captain/support/faq",
+    "CAPTAIN:GET:/api/captain/support/tickets",
+    "CAPTAIN:GET:/api/captain/support/tickets/{ticket_id}",
+    "CAPTAIN:PATCH:/api/captain/vehicle",
+    "CAPTAIN:GET:/api/captain/vehicle",
+    "CAPTAIN:GET:/api/captain/vehicle/documents",
+    "CAPTAIN:POST:/api/captain/vehicle/maintenance",
+    "CAPTAIN:ROUTE:Main",
+    "CAPTAIN:ROUTE:OrderDetails",
+    "CAPTAIN:ROUTE:OrderTracking",
+    "CAPTAIN:ROUTE:TripDetails",
+    "CAPTAIN:ROUTE:TripSOS",
+    "CAPTAIN:ROUTE:Vehicle",
+    "CAPTAIN:ROUTE:export const AvailabilityScreen",
+    "CAPTAIN:ROUTE:export const DashboardScreen",
+    "CAPTAIN:ROUTE:export const EarningsHomeScreen",
+    "CAPTAIN:ROUTE:export const OrderChatScreen",
+    "CAPTAIN:ROUTE:export const OrderDetailsScreen",
+    "CAPTAIN:ROUTE:export const OrderTrackingScreen",
+    "CAPTAIN:ROUTE:export const OrdersListScreen",
+    "CAPTAIN:ROUTE:export const SettlementDetailsScreen",
+    "CAPTAIN:ROUTE:export const SettlementsScreen",
+    "CAPTAIN:ROUTE:export const StatsScreen",
+    "CAPTAIN:ROUTE:export const TransactionsScreen",
+    "CAPTAIN:ROUTE:export const TripDetailsScreen",
+    "CAPTAIN:ROUTE:export const TripSOSScreen",
+    "CAPTAIN:ROUTE:export const TripTrackingScreen",
+    "CAPTAIN:ROUTE:export const TripsListScreen",
+    "CAPTAIN:ROUTE:export const VehicleScreen",
+    "CAPTAIN:ROUTE:orderId",
+    "CAPTAIN:ROUTE:phoneNumber",
+    "CAPTAIN:ROUTE:tripId"
+  ],
+  "misclassified_operations": [
+    {
+      "op_uid": "BI:GET:/api/bi/widgets/{widget_id}/chart",
+      "path": "/api/bi/widgets/{widget_id}/chart",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FIN:POST:/api/fin/payouts",
+      "path": "/api/fin/payouts",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FIN:POST:/api/fin/settlements",
+      "path": "/api/fin/settlements",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/budgets/user",
+      "path": "/api/finance/budgets/user",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:PATCH:/api/finance/budgets/user",
+      "path": "/api/finance/budgets/user",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/payment-methods",
+      "path": "/api/finance/payment-methods",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/payment-methods",
+      "path": "/api/finance/payment-methods",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/payments",
+      "path": "/api/finance/payments",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/payments",
+      "path": "/api/finance/payments",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/payments/{payment_id}",
+      "path": "/api/finance/payments/{payment_id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/payments/{payment_id}/cancel",
+      "path": "/api/finance/payments/{payment_id}/cancel",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/payouts",
+      "path": "/api/finance/payouts",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/payouts",
+      "path": "/api/finance/payouts",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/payouts/{payout_id}",
+      "path": "/api/finance/payouts/{payout_id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/refunds",
+      "path": "/api/finance/refunds",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/refunds",
+      "path": "/api/finance/refunds",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/refunds/{refund_id}",
+      "path": "/api/finance/refunds/{refund_id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/refunds/{refund_id}/cod",
+      "path": "/api/finance/refunds/{refund_id}/cod",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/settlements/requests",
+      "path": "/api/finance/settlements/requests",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/settlements/{settlement_id}/accept",
+      "path": "/api/finance/settlements/{settlement_id}/accept",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/settlements/{settlement_id}/cancel",
+      "path": "/api/finance/settlements/{settlement_id}/cancel",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/statements",
+      "path": "/api/finance/statements",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/statements/{statement_id}",
+      "path": "/api/finance/statements/{statement_id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/subscriptions/{subscription_id}",
+      "path": "/api/finance/subscriptions/{subscription_id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "FLEET:GET:/api/fleet/incidents",
+      "path": "/api/fleet/incidents",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/applications/{application_id}",
+      "path": "/api/hr/applications/{application_id}",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/attendance/checkin",
+      "path": "/api/hr/attendance/checkin",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/attendance/checkout",
+      "path": "/api/hr/attendance/checkout",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/attendance/{employee_id}",
+      "path": "/api/hr/attendance/{employee_id}",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/health/user",
+      "path": "/api/hr/health/user",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/health/user",
+      "path": "/api/hr/health/user",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/jobs",
+      "path": "/api/hr/jobs",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/jobs/{job_id}/apply",
+      "path": "/api/hr/jobs/{job_id}/apply",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/leaves",
+      "path": "/api/hr/leaves",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/leaves/requests",
+      "path": "/api/hr/leaves/requests",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/leaves/requests",
+      "path": "/api/hr/leaves/requests",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/leaves/requests/{request_id}",
+      "path": "/api/hr/leaves/requests/{request_id}",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/leaves/submit",
+      "path": "/api/hr/leaves/submit",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/leaves/{leave_id}/cancel",
+      "path": "/api/hr/leaves/{leave_id}/cancel",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/payroll/slips",
+      "path": "/api/hr/payroll/slips",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:POST:/api/hr/performance/feedback",
+      "path": "/api/hr/performance/feedback",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/performance/goals",
+      "path": "/api/hr/performance/goals",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "HR:GET:/api/hr/performance/user",
+      "path": "/api/hr/performance/user",
+      "current_service": "AMN",
+      "should_be": "HR",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:GET:/api/kawader/applications",
+      "path": "/api/kawader/applications",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:POST:/api/kawader/applications",
+      "path": "/api/kawader/applications",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:GET:/api/kawader/applications/{application_id}",
+      "path": "/api/kawader/applications/{application_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:GET:/api/kawader/favorites",
+      "path": "/api/kawader/favorites",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:PATCH:/api/kawader/{id}",
+      "path": "/api/kawader/{id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:DELETE:/api/kawader/{id}",
+      "path": "/api/kawader/{id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "KAWADER:POST:/api/kawader/{id}/favorite",
+      "path": "/api/kawader/{id}/favorite",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/campaigns",
+      "path": "/api/mkt/campaigns",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "MKT:PATCH:/api/mkt/campaigns/{campaign_id}",
+      "path": "/api/mkt/campaigns/{campaign_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "NOTIF:GET:/api/notif/preference",
+      "path": "/api/notif/preference",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "NOTIF:PATCH:/api/notif/preference",
+      "path": "/api/notif/preference",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/drivers",
+      "path": "/api/partner/drivers",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/finance/balance",
+      "path": "/api/partner/finance/balance",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/finance/payments",
+      "path": "/api/partner/finance/payments",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/kyc/user",
+      "path": "/api/partner/kyc/user",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/kyc/user",
+      "path": "/api/partner/kyc/user",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:PATCH:/api/partner/stores/{store_id}",
+      "path": "/api/partner/stores/{store_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/stores/{store_id}/coupons",
+      "path": "/api/partner/stores/{store_id}/coupons",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/stores/{store_id}/menus",
+      "path": "/api/partner/stores/{store_id}/menus",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/stores/{store_id}/promotions",
+      "path": "/api/partner/stores/{store_id}/promotions",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PRIVACY:GET:/api/privacy/consent",
+      "path": "/api/privacy/consent",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PRIVACY:PATCH:/api/privacy/consent",
+      "path": "/api/privacy/consent",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PRIVACY:GET:/api/privacy/sessions",
+      "path": "/api/privacy/sessions",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "PRIVACY:POST:/api/privacy/sessions/{session_id}/revoke",
+      "path": "/api/privacy/sessions/{session_id}/revoke",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/decisions",
+      "path": "/api/ssot/decisions",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SSOT:PUT:/api/ssot/index",
+      "path": "/api/ssot/index",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/calls",
+      "path": "/api/support/calls",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/calls/{call_id}",
+      "path": "/api/support/calls/{call_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/chats",
+      "path": "/api/support/chats",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/chats/{chat_id}/messages",
+      "path": "/api/support/chats/{chat_id}/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/chats/{chat_id}/messages",
+      "path": "/api/support/chats/{chat_id}/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/faqs",
+      "path": "/api/support/faqs",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/tickets",
+      "path": "/api/support/tickets",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/tickets/{ticket_id}",
+      "path": "/api/support/tickets/{ticket_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/export/masked",
+      "path": "/crm/support/export/masked",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/inbound/events",
+      "path": "/crm/support/inbound/events",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets",
+      "path": "/crm/support/tickets",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets/{ticket_id}",
+      "path": "/crm/support/tickets/{ticket_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/assign",
+      "path": "/crm/support/tickets/{ticket_id}/assign",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/attachments",
+      "path": "/crm/support/tickets/{ticket_id}/attachments",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/chat/redact",
+      "path": "/crm/support/tickets/{ticket_id}/chat/redact",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets/{ticket_id}/notes",
+      "path": "/crm/support/tickets/{ticket_id}/notes",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/notes",
+      "path": "/crm/support/tickets/{ticket_id}/notes",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/crm/support/tickets/{ticket_id}/status",
+      "path": "/crm/support/tickets/{ticket_id}/status",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dash/qa/policies",
+      "path": "/dash/qa/policies",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs",
+      "path": "/dash/qa/runs",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs",
+      "path": "/dash/qa/runs",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/history",
+      "path": "/dash/qa/runs/history",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/{run_id}",
+      "path": "/dash/qa/runs/{run_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/approve",
+      "path": "/dash/qa/runs/{run_id}/approve",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/execute",
+      "path": "/dash/qa/runs/{run_id}/execute",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/reject",
+      "path": "/dash/qa/runs/{run_id}/reject",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/webhooks/ci",
+      "path": "/dash/qa/webhooks/ci",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dls/captains/orders/{order_id}",
+      "path": "/dls/captains/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dls/captains/orders/{order_id}",
+      "path": "/dls/captains/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dls/captains/orders/{order_id}/accept",
+      "path": "/dls/captains/orders/{order_id}/accept",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dls/captains/orders/{order_id}/change-wallet",
+      "path": "/dls/captains/orders/{order_id}/change-wallet",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dls/captains/orders/{order_id}/deliver",
+      "path": "/dls/captains/orders/{order_id}/deliver",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dls/captains/orders/{order_id}/pickup",
+      "path": "/dls/captains/orders/{order_id}/pickup",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dls/orders/{order_id}",
+      "path": "/dls/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dls/partner/orders/{order_id}",
+      "path": "/dls/partner/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}",
+      "path": "/dls/partner/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/accept",
+      "path": "/dls/partner/orders/{order_id}/accept",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dls/partner/orders/{order_id}/chat/messages",
+      "path": "/dls/partner/orders/{order_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/chat/messages",
+      "path": "/dls/partner/orders/{order_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/chat/read-ack",
+      "path": "/dls/partner/orders/{order_id}/chat/read-ack",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/handoff",
+      "path": "/dls/partner/orders/{order_id}/handoff",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dls/partner/orders/{order_id}/notes",
+      "path": "/dls/partner/orders/{order_id}/notes",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/notes",
+      "path": "/dls/partner/orders/{order_id}/notes",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/prepare",
+      "path": "/dls/partner/orders/{order_id}/prepare",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/ready",
+      "path": "/dls/partner/orders/{order_id}/ready",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dls/partner/orders/{order_id}/reject",
+      "path": "/dls/partner/orders/{order_id}/reject",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/exports",
+      "path": "/fin/exports",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/exports/{id}",
+      "path": "/fin/exports/{id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/journal/{id}",
+      "path": "/fin/journal/{id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/journal/{id}",
+      "path": "/fin/journal/{id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/journal/{id}/reverse",
+      "path": "/fin/journal/{id}/reverse",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/ledger/accounts/{id}",
+      "path": "/fin/ledger/accounts/{id}",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/ledger/entries",
+      "path": "/fin/ledger/entries",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/ledger/journal",
+      "path": "/fin/ledger/journal",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/parties/{id}",
+      "path": "/fin/parties/{id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/payouts",
+      "path": "/fin/payouts",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/payouts",
+      "path": "/fin/payouts",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/payouts/{id}",
+      "path": "/fin/payouts/{id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/reconcile/run",
+      "path": "/fin/reconcile/run",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/settlements",
+      "path": "/fin/settlements",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/settlements",
+      "path": "/fin/settlements",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/settlements/{id}",
+      "path": "/fin/settlements/{id}",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/fin/settlements/{id}/approve",
+      "path": "/fin/settlements/{id}/approve",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/listings",
+      "path": "/knz/listings",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/listings/{listing_id}",
+      "path": "/knz/listings/{listing_id}",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/listings/{listing_id}",
+      "path": "/knz/listings/{listing_id}",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/knz/listings/{listing_id}",
+      "path": "/knz/listings/{listing_id}",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:DELETE:/knz/listings/{listing_id}",
+      "path": "/knz/listings/{listing_id}",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/listings/{listing_id}/chat/messages",
+      "path": "/knz/listings/{listing_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/listings/{listing_id}/chat/messages",
+      "path": "/knz/listings/{listing_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:PUT:/knz/listings/{listing_id}/chat/messages/read",
+      "path": "/knz/listings/{listing_id}/chat/messages/read",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/listings/{listing_id}/favorite",
+      "path": "/knz/listings/{listing_id}/favorite",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/listings/{listing_id}/reviews",
+      "path": "/knz/listings/{listing_id}/reviews",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/listings/{listing_id}/reviews",
+      "path": "/knz/listings/{listing_id}/reviews",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/orders/{id}",
+      "path": "/knz/orders/{id}",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/orders/{id}",
+      "path": "/knz/orders/{id}",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/orders/{id}/cancel",
+      "path": "/knz/orders/{id}/cancel",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/orders/{id}/dispatch-dls",
+      "path": "/knz/orders/{id}/dispatch-dls",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/knz/orders/{id}/pay",
+      "path": "/knz/orders/{id}/pay",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/orders/{id}/payment",
+      "path": "/knz/orders/{id}/payment",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/orders/{id}/receipt",
+      "path": "/knz/orders/{id}/receipt",
+      "current_service": "AMN",
+      "should_be": "KNZ",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/auth/login",
+      "path": "/partner/auth/login",
+      "current_service": "AMN",
+      "should_be": "AUTH",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/auth/refresh",
+      "path": "/partner/auth/refresh",
+      "current_service": "AMN",
+      "should_be": "AUTH",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings",
+      "path": "/partner/bookings",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings/{booking_id}",
+      "path": "/partner/bookings/{booking_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings/{booking_id}/chat/messages",
+      "path": "/partner/bookings/{booking_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/chat/messages",
+      "path": "/partner/bookings/{booking_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/confirm",
+      "path": "/partner/bookings/{booking_id}/confirm",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/reject",
+      "path": "/partner/bookings/{booking_id}/reject",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/branches",
+      "path": "/partner/branches",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders",
+      "path": "/partner/orders",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders/{order_id}",
+      "path": "/partner/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/accept",
+      "path": "/partner/orders/{order_id}/accept",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders/{order_id}/chat/messages",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/chat/messages",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/handoff",
+      "path": "/partner/orders/{order_id}/handoff",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/ready",
+      "path": "/partner/orders/{order_id}/ready",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/reject",
+      "path": "/partner/orders/{order_id}/reject",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/bookings",
+      "path": "/partner/portal/bookings",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/bookings/{booking_id}",
+      "path": "/partner/portal/bookings/{booking_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/bookings/{booking_id}/confirm",
+      "path": "/partner/portal/bookings/{booking_id}/confirm",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/bookings/{booking_id}/reject",
+      "path": "/partner/portal/bookings/{booking_id}/reject",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/branches",
+      "path": "/partner/portal/branches",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/finance/exports",
+      "path": "/partner/portal/finance/exports",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/finance/ledger",
+      "path": "/partner/portal/finance/ledger",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/finance/overview",
+      "path": "/partner/portal/finance/overview",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/finance/settlements",
+      "path": "/partner/portal/finance/settlements",
+      "current_service": "AMN",
+      "should_be": "FIN",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/orders",
+      "path": "/partner/portal/orders",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/orders/{order_id}",
+      "path": "/partner/portal/orders/{order_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/accept",
+      "path": "/partner/portal/orders/{order_id}/accept",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/handoff",
+      "path": "/partner/portal/orders/{order_id}/handoff",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/ready",
+      "path": "/partner/portal/orders/{order_id}/ready",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/reject",
+      "path": "/partner/portal/orders/{order_id}/reject",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/store/toggle",
+      "path": "/partner/portal/store/toggle",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/subscriptions/checkout",
+      "path": "/partner/portal/subscriptions/checkout",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/subscriptions/plans",
+      "path": "/partner/portal/subscriptions/plans",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/subscriptions/status",
+      "path": "/partner/portal/subscriptions/status",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/store/toggle",
+      "path": "/partner/store/toggle",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/subscriptions/checkout",
+      "path": "/partner/subscriptions/checkout",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/subscriptions/plans",
+      "path": "/partner/subscriptions/plans",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/subscriptions/status",
+      "path": "/partner/subscriptions/status",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/wallet/exports",
+      "path": "/partner/wallet/exports",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/wallet/finance/overview",
+      "path": "/partner/wallet/finance/overview",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/wallet/ledger",
+      "path": "/partner/wallet/ledger",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/wallet/settlements",
+      "path": "/partner/wallet/settlements",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/wallet/settlements/{settlement_id}",
+      "path": "/partner/wallet/settlements/{settlement_id}",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/confirm",
+      "path": "/pay/confirm",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/providers/{provider_code}/charge",
+      "path": "/pay/providers/{provider_code}/charge",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/providers/{provider_code}/webhook",
+      "path": "/pay/providers/{provider_code}/webhook",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/subscriptions/cancel",
+      "path": "/subscriptions/cancel",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/subscriptions/invoices",
+      "path": "/subscriptions/invoices",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/subscriptions/invoices/{invoice_id}",
+      "path": "/subscriptions/invoices/{invoice_id}",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/wallet/accounts/{account_id}/balance",
+      "path": "/wallet/accounts/{account_id}/balance",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/wallet/accounts/{account_id}/transactions",
+      "path": "/wallet/accounts/{account_id}/transactions",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/wallet/captures/adjust",
+      "path": "/wallet/captures/adjust",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/wallet/cod/captains/{captain_id}/limits",
+      "path": "/wallet/cod/captains/{captain_id}/limits",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/wallet/holds/{hold_id}/release",
+      "path": "/wallet/holds/{hold_id}/release",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/wallet/intents",
+      "path": "/wallet/intents",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/wallet/intents/{id}",
+      "path": "/wallet/intents/{id}",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/wallet/partner/settlements/{settlement_id}",
+      "path": "/wallet/partner/settlements/{settlement_id}",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:POST:/wallet/settlements/{batch_id}/approve",
+      "path": "/wallet/settlements/{batch_id}/approve",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "GENERAL:GET:/wallet/support/accounts/{account_id}/snapshot",
+      "path": "/wallet/support/accounts/{account_id}/snapshot",
+      "current_service": "AMN",
+      "should_be": "WLT",
+      "confidence": 1.0,
+      "surface_id": "USER",
+      "source_file": "registry/master/Master_OpenAPI.yaml"
+    },
+    {
+      "op_uid": "USER:ROUTE:Addresses",
+      "path": "Addresses",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/ProfileScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Amn",
+      "path": "Amn",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripDetails",
+      "path": "AmnTripDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnQuoteScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripRate",
+      "path": "AmnTripRate",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnTripDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripTracking",
+      "path": "AmnTripTracking",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnTripDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbBookingDetails",
+      "path": "ArbBookingDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbBookingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbChat",
+      "path": "ArbChat",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbBookingDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbEscrowStatus",
+      "path": "ArbEscrowStatus",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbBookingDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Auth",
+      "path": "Auth",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/onboarding/SplashScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Carrefour",
+      "path": "Carrefour",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Community",
+      "path": "Community",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Dsh",
+      "path": "Dsh",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshReorderScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCart",
+      "path": "DshCart",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshProductsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCategories",
+      "path": "DshCategories",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshCartScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshChat",
+      "path": "DshChat",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCheckout",
+      "path": "DshCheckout",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshQuoteScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshEta",
+      "path": "DshEta",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshFeedback",
+      "path": "DshFeedback",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshNotes",
+      "path": "DshNotes",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshOrderDetails",
+      "path": "DshOrderDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrdersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshOrderUpdate",
+      "path": "DshOrderUpdate",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshProductDetails",
+      "path": "DshProductDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshProductsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshProducts",
+      "path": "DshProducts",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshCategoriesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshQuickOrder",
+      "path": "DshQuickOrder",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshStoresListScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshQuote",
+      "path": "DshQuote",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshCartScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshReceipt",
+      "path": "DshReceipt",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshReorder",
+      "path": "DshReorder",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshStoreDetails",
+      "path": "DshStoreDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshStoresListScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshTimeline",
+      "path": "DshTimeline",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshTracking",
+      "path": "DshTracking",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:EsfChat",
+      "path": "EsfChat",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/esf/EsfMatchesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Fresh Market",
+      "path": "Fresh Market",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshStoresListScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Knz",
+      "path": "Knz",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCategories",
+      "path": "KnzCategories",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzHomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzChatThread",
+      "path": "KnzChatThread",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzMessagesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCreateListing",
+      "path": "KnzCreateListing",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzMyListingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCreateOrder",
+      "path": "KnzCreateOrder",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzListingDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzEditListing",
+      "path": "KnzEditListing",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzMyListingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzListingDetails",
+      "path": "KnzListingDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzFavoritesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzOrderDetails",
+      "path": "KnzOrderDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzOrdersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzOrders",
+      "path": "KnzOrders",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzCreateOrderScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzSearch",
+      "path": "KnzSearch",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzCategoriesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:KwdDetails",
+      "path": "KwdDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/kwd/KwdSearchScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfChat",
+      "path": "MrfChat",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfMatchDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfMatchDetails",
+      "path": "MrfMatchDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfMatchesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfMatches",
+      "path": "MrfMatches",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfReportDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfReportDetails",
+      "path": "MrfReportDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfReportsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:NotificationDetails",
+      "path": "NotificationDetails",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/notifications/NotificationsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Notifications",
+      "path": "Notifications",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:ProfileMain",
+      "path": "ProfileMain",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/SettingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Search",
+      "path": "Search",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Settings",
+      "path": "Settings",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/ProfileScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Store Name",
+      "path": "Store Name",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshPartnerDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Support",
+      "path": "Support",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/ProfileScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:Verify",
+      "path": "Verify",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/auth/LoginScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:WltPaymentMethods",
+      "path": "WltPaymentMethods",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/wallet/WalletScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:WltTransactions",
+      "path": "WltTransactions",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/wallet/WalletScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AddressesScreen",
+      "path": "export const AddressesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/AddressesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnQuoteScreen",
+      "path": "export const AmnQuoteScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnQuoteScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnRidesScreen",
+      "path": "export const AmnRidesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnRidesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripDetailsScreen",
+      "path": "export const AmnTripDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnTripDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripRateScreen",
+      "path": "export const AmnTripRateScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnTripRateScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripTrackingScreen",
+      "path": "export const AmnTripTrackingScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnTripTrackingScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripsScreen",
+      "path": "export const AmnTripsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/amn/AmnTripsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbBookingDetailsScreen",
+      "path": "export const ArbBookingDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbBookingDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbBookingsScreen",
+      "path": "export const ArbBookingsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbBookingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbChatScreen",
+      "path": "export const ArbChatScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbChatScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbEscrowStatusScreen",
+      "path": "export const ArbEscrowStatusScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbEscrowStatusScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbOffersScreen",
+      "path": "export const ArbOffersScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/arb/ArbOffersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCartScreen",
+      "path": "export const DshCartScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshCartScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCategoriesScreen",
+      "path": "export const DshCategoriesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshCategoriesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshChatScreen",
+      "path": "export const DshChatScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshChatScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCheckoutScreen",
+      "path": "export const DshCheckoutScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshCheckoutScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshEtaScreen",
+      "path": "export const DshEtaScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshEtaScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshFeedbackScreen",
+      "path": "export const DshFeedbackScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshFeedbackScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshNotesScreen",
+      "path": "export const DshNotesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshNotesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrderDetailsScreen",
+      "path": "export const DshOrderDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrderUpdateScreen",
+      "path": "export const DshOrderUpdateScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrderUpdateScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrdersScreen",
+      "path": "export const DshOrdersScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshOrdersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPartnerDetailsScreen",
+      "path": "export const DshPartnerDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshPartnerDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPaymentScreen",
+      "path": "export const DshPaymentScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshPaymentScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPickupCloseScreen",
+      "path": "export const DshPickupCloseScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshPickupCloseScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPodScreen",
+      "path": "export const DshPodScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshPodScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshProductsScreen",
+      "path": "export const DshProductsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshProductsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshQuickOrderScreen",
+      "path": "export const DshQuickOrderScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshQuickOrderScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshQuoteScreen",
+      "path": "export const DshQuoteScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshQuoteScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshReceiptScreen",
+      "path": "export const DshReceiptScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshReceiptScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshReorderScreen",
+      "path": "export const DshReorderScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshReorderScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshStoresListScreen",
+      "path": "export const DshStoresListScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshStoresListScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshTimelineScreen",
+      "path": "export const DshTimelineScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshTimelineScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshTrackingScreen",
+      "path": "export const DshTrackingScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshTrackingScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfAvailabilityScreen",
+      "path": "export const EsfAvailabilityScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/esf/EsfAvailabilityScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfChatScreen",
+      "path": "export const EsfChatScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/esf/EsfChatScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfMatchesScreen",
+      "path": "export const EsfMatchesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/esf/EsfMatchesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfRequestScreen",
+      "path": "export const EsfRequestScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/esf/EsfRequestScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const HomeScreen",
+      "path": "export const HomeScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzCategoriesScreen",
+      "path": "export const KnzCategoriesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzCategoriesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzChatThreadScreen",
+      "path": "export const KnzChatThreadScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzChatThreadScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzCreateListingScreen",
+      "path": "export const KnzCreateListingScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzCreateListingScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzCreateOrderScreen",
+      "path": "export const KnzCreateOrderScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzCreateOrderScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzEditListingScreen",
+      "path": "export const KnzEditListingScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzEditListingScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzFavoritesScreen",
+      "path": "export const KnzFavoritesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzFavoritesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzHomeScreen",
+      "path": "export const KnzHomeScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzHomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzListingDetailsScreen",
+      "path": "export const KnzListingDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzListingDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzMessagesScreen",
+      "path": "export const KnzMessagesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzMessagesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzMyListingsScreen",
+      "path": "export const KnzMyListingsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzMyListingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzOrdersScreen",
+      "path": "export const KnzOrdersScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzOrdersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSearchScreen",
+      "path": "export const KnzSearchScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzSearchScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSellerMessagesScreen",
+      "path": "export const KnzSellerMessagesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzSellerMessagesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSellerOrdersScreen",
+      "path": "export const KnzSellerOrdersScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzSellerOrdersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSellerPerformanceScreen",
+      "path": "export const KnzSellerPerformanceScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/knz/KnzSellerPerformanceScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KwdCreateScreen",
+      "path": "export const KwdCreateScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/kwd/KwdCreateScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KwdDetailsScreen",
+      "path": "export const KwdDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/kwd/KwdDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KwdSearchScreen",
+      "path": "export const KwdSearchScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/kwd/KwdSearchScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const LoginScreen",
+      "path": "export const LoginScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/auth/LoginScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfChatScreen",
+      "path": "export const MrfChatScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfChatScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfCreateReportScreen",
+      "path": "export const MrfCreateReportScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfCreateReportScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfMatchDetailsScreen",
+      "path": "export const MrfMatchDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfMatchDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfMatchesScreen",
+      "path": "export const MrfMatchesScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfMatchesScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfReportDetailsScreen",
+      "path": "export const MrfReportDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfReportDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfReportsScreen",
+      "path": "export const MrfReportsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/mrf/MrfReportsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const NotificationDetailsScreen",
+      "path": "export const NotificationDetailsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/notifications/NotificationDetailsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const NotificationsScreen",
+      "path": "export const NotificationsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/notifications/NotificationsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const OnboardingScreen",
+      "path": "export const OnboardingScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/onboarding/OnboardingScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const OrdersScreen",
+      "path": "export const OrdersScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/orders/OrdersScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ProfileScreen",
+      "path": "export const ProfileScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/ProfileScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SettingsScreen",
+      "path": "export const SettingsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/SettingsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SndRequestScreen",
+      "path": "export const SndRequestScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/snd/SndRequestScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SndTrackingScreen",
+      "path": "export const SndTrackingScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/snd/SndTrackingScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SplashScreen",
+      "path": "export const SplashScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/onboarding/SplashScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SupportScreen",
+      "path": "export const SupportScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/profile/SupportScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const VerifyScreen",
+      "path": "export const VerifyScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/auth/VerifyScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WalletScreen",
+      "path": "export const WalletScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/wallet/WalletScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WltPaymentIntentScreen",
+      "path": "export const WltPaymentIntentScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/wallet/WltPaymentIntentScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WltPaymentMethodsScreen",
+      "path": "export const WltPaymentMethodsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/wallet/WltPaymentMethodsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WltTransactionsScreen",
+      "path": "export const WltTransactionsScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/wallet/WltTransactionsScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export default DshQuickOrderScreen",
+      "path": "export default DshQuickOrderScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshQuickOrderScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export default DshStoresListScreen",
+      "path": "export default DshStoresListScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/dsh/DshStoresListScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:export default HomeScreen",
+      "path": "export default HomeScreen",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/home/HomeScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:{ name: 'Auth' }",
+      "path": "{ name: 'Auth' }",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/onboarding/SplashScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:{ name: 'Main' }",
+      "path": "{ name: 'Main' }",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/onboarding/SplashScreen.tsx"
+    },
+    {
+      "op_uid": "USER:ROUTE:{ name: 'Onboarding' }",
+      "path": "{ name: 'Onboarding' }",
+      "current_service": "AMN",
+      "should_be": "UNKNOWN",
+      "confidence": 0.0,
+      "surface_id": "USER",
+      "source_file": "apps/app-user/src/screens/onboarding/SplashScreen.tsx"
+    }
+  ]
+}
