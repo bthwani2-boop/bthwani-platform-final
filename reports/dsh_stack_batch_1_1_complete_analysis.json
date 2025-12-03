@@ -1,0 +1,117 @@
+{
+  "batch_id": "1.1",
+  "batch_name": "DSH Stack Complete",
+  "target_code": "DSH",
+  "timestamp": "2025-12-03T23:43:13.292013",
+  "service": {
+    "operations": 411,
+    "oas_operations": 411,
+    "traced_operations": 411,
+    "surface_coverage": 100.0,
+    "openapi_parity": 100.0,
+    "trace_coverage": 100.0
+  },
+  "apps": [
+    {
+      "surface_id": "APP-USER",
+      "app_name": "app-user",
+      "operations": 101,
+      "screens": 100,
+      "traced_operations": 101,
+      "trace_coverage": 100.0,
+      "app_directory_exists": true,
+      "status": "COMPLETE"
+    },
+    {
+      "surface_id": "APP-PARTNER",
+      "app_name": "app-partner",
+      "operations": 91,
+      "screens": 124,
+      "traced_operations": 91,
+      "trace_coverage": 100.0,
+      "app_directory_exists": true,
+      "status": "COMPLETE"
+    },
+    {
+      "surface_id": "APP-CAPTAIN",
+      "app_name": "app-captain",
+      "operations": 45,
+      "screens": 20,
+      "traced_operations": 45,
+      "trace_coverage": 100.0,
+      "app_directory_exists": true,
+      "status": "COMPLETE"
+    },
+    {
+      "surface_id": "APP-FIELD",
+      "app_name": "app-field",
+      "operations": 134,
+      "screens": 66,
+      "traced_operations": 134,
+      "trace_coverage": 100.0,
+      "app_directory_exists": true,
+      "status": "COMPLETE"
+    }
+  ],
+  "dashboards": [
+    {
+      "dashboard_id": "DASH-OPS",
+      "operations": 0,
+      "screens": 13,
+      "traced_operations": 0,
+      "trace_coverage": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "dashboard_id": "DASH-SUPPORT",
+      "operations": 0,
+      "screens": 1,
+      "traced_operations": 0,
+      "trace_coverage": 0,
+      "status": "COMPLETE"
+    },
+    {
+      "dashboard_id": "DASH-FLEET",
+      "operations": 24,
+      "screens": 1,
+      "traced_operations": 24,
+      "trace_coverage": 100.0,
+      "status": "COMPLETE"
+    }
+  ],
+  "unknown_ops": {
+    "total_unknown": 247,
+    "dsh_like_unknown": 19,
+    "sample_unknown": [
+      "GENERAL:GET:/dls/captains/orders/{order_id}",
+      "GENERAL:PATCH:/dls/captains/orders/{order_id}",
+      "GENERAL:PATCH:/dls/captains/orders/{order_id}/accept",
+      "GENERAL:PATCH:/dls/captains/orders/{order_id}/change-wallet",
+      "GENERAL:PATCH:/dls/captains/orders/{order_id}/deliver",
+      "GENERAL:PATCH:/dls/captains/orders/{order_id}/pickup",
+      "GENERAL:GET:/dls/orders/{order_id}",
+      "GENERAL:GET:/dls/partner/orders/{order_id}",
+      "GENERAL:POST:/dls/partner/orders/{order_id}",
+      "GENERAL:POST:/dls/partner/orders/{order_id}/accept"
+    ]
+  },
+  "worklist": [
+    {
+      "id": "T-DSH-UNKNOWN-CLASSIFY-001",
+      "type": "REFINE",
+      "risk": "Medium",
+      "description": "Classify 19 UNKNOWN ops with DSH-like paths",
+      "target_file": "registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "affected_count": 19,
+      "safe_for_auto": false,
+      "needs_manual": true
+    }
+  ],
+  "scores": {
+    "service_score": 100.0,
+    "apps_score": 100.0,
+    "dashboards_score": 100.0,
+    "unknown_score": 95.4,
+    "batch_overall_score": 99.5
+  }
+}
