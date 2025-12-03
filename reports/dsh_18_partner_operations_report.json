@@ -1,0 +1,133 @@
+{
+  "timestamp": "2025-12-03T08:19:14.201403",
+  "task": "DSH-003: Fill 18 Partner Operations",
+  "operations_enriched": 18,
+  "operations_details": [
+    {
+      "op_uid": "DSH:POST:/api/dls/partners/intake",
+      "method": "POST",
+      "path": "/api/dls/partners/intake",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:POST:/api/dls/partners/me/inventory/adjust",
+      "method": "POST",
+      "path": "/api/dls/partners/me/inventory/adjust",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/partners/me/policies",
+      "method": "GET",
+      "path": "/api/dls/partners/me/policies",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:PATCH:/api/dls/partners/me/policies",
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/policies",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/partners/me/slots",
+      "method": "GET",
+      "path": "/api/dls/partners/me/slots",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:POST:/api/dls/partners/me/slots",
+      "method": "POST",
+      "path": "/api/dls/partners/me/slots",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:DELETE:/api/dls/partners/me/slots/:slot_id",
+      "method": "DELETE",
+      "path": "/api/dls/partners/me/slots/:slot_id",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/partners/me/zones",
+      "method": "GET",
+      "path": "/api/dls/partners/me/zones",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:PATCH:/api/dls/partners/me/zones",
+      "method": "PATCH",
+      "path": "/api/dls/partners/me/zones",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/partners/pending",
+      "method": "GET",
+      "path": "/api/dls/partners/pending",
+      "reason": "Path contains /partners/ or /partner/",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/shein/requests/:request_id",
+      "method": "GET",
+      "path": "/api/dls/shein/requests/:request_id",
+      "reason": "Shein integration (partner feature)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:PATCH:/api/dls/shein/requests/:request_id/cancel",
+      "method": "PATCH",
+      "path": "/api/dls/shein/requests/:request_id/cancel",
+      "reason": "Shein integration (partner feature)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:PATCH:/api/dls/shein/requests/:request_id/confirm",
+      "method": "PATCH",
+      "path": "/api/dls/shein/requests/:request_id/confirm",
+      "reason": "Shein integration (partner feature)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:POST:/api/dls/subscriptions/cancel",
+      "method": "POST",
+      "path": "/api/dls/subscriptions/cancel",
+      "reason": "Partner-related (expanded criteria)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:POST:/api/dls/subscriptions/downgrade",
+      "method": "POST",
+      "path": "/api/dls/subscriptions/downgrade",
+      "reason": "Partner-related (expanded criteria)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/subscriptions/history",
+      "method": "GET",
+      "path": "/api/dls/subscriptions/history",
+      "reason": "Partner-related (expanded criteria)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/subscriptions/me",
+      "method": "GET",
+      "path": "/api/dls/subscriptions/me",
+      "reason": "Partner-related (expanded criteria)",
+      "surface_assigned": "APP-PARTNER"
+    },
+    {
+      "op_uid": "DSH:GET:/api/dls/subscriptions/plans",
+      "method": "GET",
+      "path": "/api/dls/subscriptions/plans",
+      "reason": "Partner-related (expanded criteria)",
+      "surface_assigned": "APP-PARTNER"
+    }
+  ]
+}
