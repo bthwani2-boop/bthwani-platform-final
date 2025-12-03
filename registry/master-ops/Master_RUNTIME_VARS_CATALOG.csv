@@ -340,34 +340,34 @@ VAR_HEATMAP_PRIVACY_MIN_POINTS,Configuration variable: heatmap privacy min point
 VAR_HEATMAP_REFRESH_SEC,Configuration variable: heatmap refresh sec,HEATMAP,string,,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_REFRESH_SEC_PRO,Configuration variable: heatmap refresh sec pro,HEATMAP,string,,False,services/srv-heatmap/src/config/heatmap.config.ts
 VAR_HEATMAP_TILE_SIZE_M,Configuration variable: heatmap tile size m,HEATMAP,number,0,False,services/srv-heatmap/src/config/heatmap.config.ts
-VAR_HR_ATTENDANCE_ADJUST_REQUIRES_APPROVAL,Configuration variable: hr attendance adjust requires approval,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_ATTENDANCE_ADJUST_REQUIRES_APPROVAL,Configuration variable: hr attendance adjust requires approval,HR,string,true,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_ATTENDANCE_BIOMETRIC_ENABLED,Configuration variable: hr attendance biometric enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_ATTENDANCE_MANUAL_ENABLED,Configuration variable: hr attendance manual enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_BENEFIT_AUTO_ENROLLMENT,Configuration variable: hr benefit auto enrollment,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_BENEFIT_AUTO_ENROLLMENT,Configuration variable: hr benefit auto enrollment,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_CONTRACT_AUTO_RENEWAL_ENABLED,Configuration variable: hr contract auto renewal enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_EMPLOYEE_DATA_RETENTION_YEARS,Configuration variable: hr employee data retention years,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_EMPLOYEE_DATA_RETENTION_YEARS,Configuration variable: hr employee data retention years,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_GOALS_AUTO_ASSIGN_ENABLED,Configuration variable: hr goals auto assign enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_GOALS_KPIS_DASHBOARD_REFRESH_MINUTES,Configuration variable: hr goals kpis dashboard refresh minutes,HR,number,0,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_GOALS_MAX_ACTIVE_PER_EMPLOYEE,Configuration variable: hr goals max active per employee,HR,number,0,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_GOALS_REMINDER_DAYS,Configuration variable: hr goals reminder days,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_GOALS_REMINDER_DAYS,Configuration variable: hr goals reminder days,HR,string,30,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_INCENTIVE_POOL_MAX_AMOUNT,Configuration variable: hr incentive pool max amount,HR,number,0,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_KPIS_AUTO_CALCULATION_ENABLED,Configuration variable: hr kpis auto calculation enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_KPIS_DEFAULT_PERIOD,Configuration variable: hr kpis default period,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_KPIS_DEFAULT_PERIOD,Configuration variable: hr kpis default period,HR,string,monthly,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_KPIS_PERFORMANCE_THRESHOLDS,Configuration variable: hr kpis performance thresholds,HR,number,0,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_LEAVE_AUTO_APPROVE_ENABLED,Configuration variable: hr leave auto approve enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_LEAVE_MAX_DAYS_PER_YEAR,Configuration variable: hr leave max days per year,HR,number,0,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_METRICS_REFRESH_INTERVAL_SEC,Configuration variable: hr metrics refresh interval sec,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_METRICS_REFRESH_INTERVAL_SEC,Configuration variable: hr metrics refresh interval sec,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_PAYROLL_APPROVAL_REQUIRED,Configuration variable: hr payroll approval required,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PAYROLL_AUTO_CALCULATE,Configuration variable: hr payroll auto calculate,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PAYROLL_AUTO_CALCULATE,Configuration variable: hr payroll auto calculate,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_PAYROLL_EXPORT_MASKING_ENABLED,Configuration variable: hr payroll export masking enabled,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PAYROLL_LOCK_REQUIRES_STEPUP,Configuration variable: hr payroll lock requires stepup,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PAYROLL_WEBHOOK_HMAC_SECRET,Configuration variable: hr payroll webhook hmac secret,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PAYROLL_WEBHOOK_REPLAY_WINDOW_SEC,Configuration variable: hr payroll webhook replay window sec,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PERFORMANCE_REVIEW_CYCLE_MONTHS,Configuration variable: hr performance review cycle months,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PERFORMANCE_WEIGHT_GOALS,Configuration variable: hr performance weight goals,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PERFORMANCE_WEIGHT_KPIS,Configuration variable: hr performance weight kpis,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_PERFORMANCE_WEIGHT_REVIEWS,Configuration variable: hr performance weight reviews,HR,string,,False,services/srv-hr/src/config/hr.config.ts
-VAR_HR_SHIFT_AUTO_ASSIGN,Configuration variable: hr shift auto assign,HR,string,,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PAYROLL_LOCK_REQUIRES_STEPUP,Configuration variable: hr payroll lock requires stepup,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PAYROLL_WEBHOOK_HMAC_SECRET,Configuration variable: hr payroll webhook hmac secret,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PAYROLL_WEBHOOK_REPLAY_WINDOW_SEC,Configuration variable: hr payroll webhook replay window sec,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PERFORMANCE_REVIEW_CYCLE_MONTHS,Configuration variable: hr performance review cycle months,HR,string,monthly,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PERFORMANCE_WEIGHT_GOALS,Configuration variable: hr performance weight goals,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PERFORMANCE_WEIGHT_KPIS,Configuration variable: hr performance weight kpis,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_PERFORMANCE_WEIGHT_REVIEWS,Configuration variable: hr performance weight reviews,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
+VAR_HR_SHIFT_AUTO_ASSIGN,Configuration variable: hr shift auto assign,HR,string,PLACEHOLDER_HR,False,services/srv-hr/src/config/hr.config.ts
 VAR_HR_TIMESHEET_APPROVAL_REQUIRED,Configuration variable: hr timesheet approval required,HR,boolean,false,False,services/srv-hr/src/config/hr.config.ts
 IDEMPOTENCY_TTL_HOURS,Config variable,IDEMPOTENCY,string,,False,config
 VAR_IDEMPOTENCY_TTL_HOURS,Configuration variable: idempotency ttl hours,IDEMPOTENCY,number,0,False,services/srv-idempotency/src/config/idempotency.config.ts
@@ -619,13 +619,13 @@ VAR_FIN_JOURNAL_REQUIRE_APPROVAL,Config variable,VAR,string,true,False,config
 VAR_FIN_RECONCILIATION_DAYS_BACK,Config variable,VAR,string,90,False,config
 VAR_FIN_RECONCILIATION_TOLERANCE,Config variable,VAR,string,0.01,False,config
 VAR_FIN_SUPPORTED_CURRENCIES,Config variable,VAR,string,PLACEHOLDER_FINANCIAL,False,config
-VAR_HR_ANNUAL_LEAVE_DAYS,Config variable,VAR,string,,False,config
-VAR_HR_ATTENDANCE_LATE_THRESHOLD_MINUTES,Config variable,VAR,string,,False,config
-VAR_HR_DEFAULT_CURRENCY,Config variable,VAR,string,,False,config
-VAR_HR_SICK_LEAVE_DAYS,Config variable,VAR,string,,False,config
-VAR_HR_WORK_HOURS_PER_DAY,Config variable,VAR,string,,False,config
+VAR_HR_ANNUAL_LEAVE_DAYS,Config variable,VAR,string,21,False,config
+VAR_HR_ATTENDANCE_LATE_THRESHOLD_MINUTES,Config variable,VAR,string,PLACEHOLDER_HR,False,config
+VAR_HR_DEFAULT_CURRENCY,Config variable,VAR,string,YER,False,config
+VAR_HR_SICK_LEAVE_DAYS,Config variable,VAR,string,30,False,config
+VAR_HR_WORK_HOURS_PER_DAY,Config variable,VAR,string,8,False,config
 VAR_INCENTIVE_POOL_PCT,Config variable,VAR,string,,False,config
-VAR_KNZ_ABUSE_REPORT_THRESHOLD,Config variable,VAR,string,,False,config
+VAR_KNZ_ABUSE_REPORT_THRESHOLD,Config variable,VAR,string,PLACEHOLDER_HR,False,config
 VAR_KNZ_CHAT_ENCRYPTION_KEY,Config variable,VAR,string,,False,config
 VAR_KNZ_CHAT_RETENTION_DAYS,Config variable,VAR,string,,False,config
 VAR_KNZ_DEFAULT_SEARCH_LIMIT,Config variable,VAR,string,,False,config
@@ -641,8 +641,8 @@ VAR_KWD_RANKING_FRESHNESS_WEIGHT,Config variable,VAR,string,,False,config
 VAR_KWD_RANKING_PROXIMITY_WEIGHT,Config variable,VAR,string,,False,config
 VAR_KWD_RANKING_SPONSORED_WEIGHT,Config variable,VAR,string,,False,config
 VAR_KWD_RANKING_TEXT_SCORE_WEIGHT,Config variable,VAR,string,,False,config
-VAR_PAYROLL_CYCLE,Config variable,VAR,string,,False,config
-VAR_PAYROLL_EXPORT_PRIVACY_LEVEL,Config variable,VAR,string,,False,config
+VAR_PAYROLL_CYCLE,Config variable,VAR,string,monthly,False,config
+VAR_PAYROLL_EXPORT_PRIVACY_LEVEL,Config variable,VAR,string,PLACEHOLDER_HR,False,config
 VAR_SND_CHAT_ENCRYPTION_KEY,Config variable,VAR,string,,False,config
 VAR_SND_CHAT_RETENTION_DAYS,Config variable,VAR,string,,False,config
 VAR_SND_DEFAULT_BASE_FARE_YER,Config variable,VAR,string,,False,config
