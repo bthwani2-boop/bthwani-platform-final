@@ -1,0 +1,1369 @@
+{
+  "total_untraced": 223,
+  "categories": {
+    "categories": 11,
+    "listings": 22,
+    "orders": 31,
+    "favorites": 2,
+    "chat": 11,
+    "admin": 14,
+    "reporting": 7,
+    "other": 125
+  },
+  "operations_by_category": {
+    "categories": [
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/categories",
+        "method": "GET",
+        "path": "/api/webapp/dsh/categories",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/categories/{category_id}/stores",
+        "method": "GET",
+        "path": "/api/webapp/dsh/categories/{category_id}/stores",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/categories",
+        "method": "GET",
+        "path": "/api/webapp/knz/categories",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/categories/{category_id}/listings",
+        "method": "GET",
+        "path": "/api/webapp/knz/categories/{category_id}/listings",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/admin/categories",
+        "method": "POST",
+        "path": "/knz/admin/categories",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/categories",
+        "method": "GET",
+        "path": "/knz/admin/categories",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:PUT:/knz/admin/categories/:category_id",
+        "method": "PUT",
+        "path": "/knz/admin/categories/:category_id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/categories/:category_id",
+        "method": "GET",
+        "path": "/knz/admin/categories/:category_id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/admin/categories/:category_id/disable",
+        "method": "POST",
+        "path": "/knz/admin/categories/:category_id/disable",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/admin/categories/:category_id/enable",
+        "method": "POST",
+        "path": "/knz/admin/categories/:category_id/enable",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/categories",
+        "method": "GET",
+        "path": "/knz/categories",
+        "surface": "USER"
+      }
+    ],
+    "listings": [
+      {
+        "op_uid": "webapp:POST:/api/webapp/knz/listings",
+        "method": "POST",
+        "path": "/api/webapp/knz/listings",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/listings/filters",
+        "method": "GET",
+        "path": "/api/webapp/knz/listings/filters",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/listings/my",
+        "method": "GET",
+        "path": "/api/webapp/knz/listings/my",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/listings/search",
+        "method": "GET",
+        "path": "/api/webapp/knz/listings/search",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/knz/listings/{listing_id}",
+        "method": "PATCH",
+        "path": "/api/webapp/knz/listings/{listing_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/listings/{listing_id}",
+        "method": "GET",
+        "path": "/api/webapp/knz/listings/{listing_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:DELETE:/api/webapp/knz/listings/{listing_id}",
+        "method": "DELETE",
+        "path": "/api/webapp/knz/listings/{listing_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/knz/listings/{listing_id}/contact",
+        "method": "POST",
+        "path": "/api/webapp/knz/listings/{listing_id}/contact",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:DELETE:/api/webapp/knz/listings/{listing_id}/favorite",
+        "method": "DELETE",
+        "path": "/api/webapp/knz/listings/{listing_id}/favorite",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/knz/listings/{listing_id}/favorite",
+        "method": "POST",
+        "path": "/api/webapp/knz/listings/{listing_id}/favorite",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/listings/{listing_id}/images",
+        "method": "GET",
+        "path": "/api/webapp/knz/listings/{listing_id}/images",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/knz/listings/{listing_id}/report",
+        "method": "POST",
+        "path": "/api/webapp/knz/listings/{listing_id}/report",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/listings/{listing_id}/stats",
+        "method": "GET",
+        "path": "/api/webapp/knz/listings/{listing_id}/stats",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/admin/abuse/listings/:id/moderate",
+        "method": "POST",
+        "path": "/knz/admin/abuse/listings/:id/moderate",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/listings/:listing_id",
+        "method": "GET",
+        "path": "/knz/listings/:listing_id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/listings/:listing_id/chat/messages",
+        "method": "GET",
+        "path": "/knz/listings/:listing_id/chat/messages",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/listings/:listing_id/chat/messages",
+        "method": "POST",
+        "path": "/knz/listings/:listing_id/chat/messages",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:PUT:/knz/listings/:listing_id/chat/messages/read",
+        "method": "PUT",
+        "path": "/knz/listings/:listing_id/chat/messages/read",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/listings/:listing_id/favorite",
+        "method": "POST",
+        "path": "/knz/listings/:listing_id/favorite",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/listings/favorites",
+        "method": "GET",
+        "path": "/knz/listings/favorites",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/listings",
+        "method": "GET",
+        "path": "/knz/reporting/listings",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/listings/:id",
+        "method": "GET",
+        "path": "/knz/reporting/listings/:id",
+        "surface": "USER"
+      }
+    ],
+    "orders": [
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/cancel",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/cancel",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/chat/messages",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/chat/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/chat/messages",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/chat/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/chat/read-ack",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/chat/read-ack",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/confirm",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/confirm",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/eta",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/eta",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/feedback",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/feedback",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/notes",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/notes",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/notes",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/notes",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/receipt",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/receipt",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/orders/{order_id}/reorder",
+        "method": "POST",
+        "path": "/api/webapp/dsh/orders/{order_id}/reorder",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/dsh/orders/{order_id}/slot",
+        "method": "PATCH",
+        "path": "/api/webapp/dsh/orders/{order_id}/slot",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/status",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/status",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/timeline",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/timeline",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/orders/{order_id}/tracking",
+        "method": "GET",
+        "path": "/api/webapp/dsh/orders/{order_id}/tracking",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/orders",
+        "method": "GET",
+        "path": "/api/webapp/knz/orders",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/orders/seller",
+        "method": "GET",
+        "path": "/api/webapp/knz/orders/seller",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/orders/{order_id}",
+        "method": "GET",
+        "path": "/api/webapp/knz/orders/{order_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/orders/{order_id}/seller",
+        "method": "GET",
+        "path": "/api/webapp/knz/orders/{order_id}/seller",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/orders/{order_id}/tracking",
+        "method": "GET",
+        "path": "/api/webapp/knz/orders/{order_id}/tracking",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/orders",
+        "method": "POST",
+        "path": "/knz/orders",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/orders",
+        "method": "GET",
+        "path": "/knz/orders",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/orders/:id",
+        "method": "GET",
+        "path": "/knz/orders/:id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/orders/:id/cancel",
+        "method": "POST",
+        "path": "/knz/orders/:id/cancel",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/orders/:id/dispatch-dls",
+        "method": "POST",
+        "path": "/knz/orders/:id/dispatch-dls",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/orders/:id/pay",
+        "method": "POST",
+        "path": "/knz/orders/:id/pay",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/orders",
+        "method": "GET",
+        "path": "/knz/reporting/orders",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/orders/:id",
+        "method": "GET",
+        "path": "/knz/reporting/orders/:id",
+        "surface": "USER"
+      }
+    ],
+    "favorites": [
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/favorites",
+        "method": "GET",
+        "path": "/api/webapp/dsh/favorites",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/favorites",
+        "method": "GET",
+        "path": "/api/webapp/knz/favorites",
+        "surface": "WEBAPP"
+      }
+    ],
+    "chat": [
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/trips/{trip_id}/chat/messages",
+        "method": "POST",
+        "path": "/api/webapp/amn/trips/{trip_id}/chat/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/trips/{trip_id}/chat/messages",
+        "method": "GET",
+        "path": "/api/webapp/amn/trips/{trip_id}/chat/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/arb/bookings/{booking_id}/chat/messages",
+        "method": "POST",
+        "path": "/api/webapp/arb/bookings/{booking_id}/chat/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/bookings/{booking_id}/chat/messages",
+        "method": "GET",
+        "path": "/api/webapp/arb/bookings/{booking_id}/chat/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/esf/matches/{match_id}/messages",
+        "method": "POST",
+        "path": "/api/webapp/esf/matches/{match_id}/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf/matches/{match_id}/messages",
+        "method": "GET",
+        "path": "/api/webapp/esf/matches/{match_id}/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/messages",
+        "method": "GET",
+        "path": "/api/webapp/knz/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/messages/{thread_id}",
+        "method": "GET",
+        "path": "/api/webapp/knz/messages/{thread_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/knz/messages/{thread_id}",
+        "method": "POST",
+        "path": "/api/webapp/knz/messages/{thread_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf/matches/{match_id}/messages",
+        "method": "GET",
+        "path": "/api/webapp/mrf/matches/{match_id}/messages",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/mrf/matches/{match_id}/messages",
+        "method": "POST",
+        "path": "/api/webapp/mrf/matches/{match_id}/messages",
+        "surface": "WEBAPP"
+      }
+    ],
+    "admin": [
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/abuse/reports",
+        "method": "GET",
+        "path": "/knz/admin/abuse/reports",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/abuse/reports/:id",
+        "method": "GET",
+        "path": "/knz/admin/abuse/reports/:id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:PUT:/knz/admin/abuse/reports/:id/resolve",
+        "method": "PUT",
+        "path": "/knz/admin/abuse/reports/:id/resolve",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/admin/fees",
+        "method": "POST",
+        "path": "/knz/admin/fees",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/fees",
+        "method": "GET",
+        "path": "/knz/admin/fees",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:PUT:/knz/admin/fees/:id",
+        "method": "PUT",
+        "path": "/knz/admin/fees/:id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/fees/:id",
+        "method": "GET",
+        "path": "/knz/admin/fees/:id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/fees/scope/:scope",
+        "method": "GET",
+        "path": "/knz/admin/fees/scope/:scope",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/ssot/decisions",
+        "method": "GET",
+        "path": "/knz/admin/ssot/decisions",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/admin/ssot/decisions/:id/approve",
+        "method": "POST",
+        "path": "/knz/admin/ssot/decisions/:id/approve",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/ssot/guards",
+        "method": "GET",
+        "path": "/knz/admin/ssot/guards",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/admin/ssot/parity/:artifact_type/:artifact_id",
+        "method": "GET",
+        "path": "/knz/admin/ssot/parity/:artifact_type/:artifact_id",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/abuse-reports",
+        "method": "GET",
+        "path": "/knz/reporting/abuse-reports",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/abuse-reports/:id",
+        "method": "GET",
+        "path": "/knz/reporting/abuse-reports/:id",
+        "surface": "USER"
+      }
+    ],
+    "reporting": [
+      {
+        "op_uid": "webapp:POST:/api/webapp/mrf/reports",
+        "method": "POST",
+        "path": "/api/webapp/mrf/reports",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf/reports",
+        "method": "GET",
+        "path": "/api/webapp/mrf/reports",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/mrf/reports/{report_id}",
+        "method": "PATCH",
+        "path": "/api/webapp/mrf/reports/{report_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf/reports/{report_id}",
+        "method": "GET",
+        "path": "/api/webapp/mrf/reports/{report_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf/reports/{report_id}/matches",
+        "method": "GET",
+        "path": "/api/webapp/mrf/reports/{report_id}/matches",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/reporting/metrics",
+        "method": "GET",
+        "path": "/knz/reporting/metrics",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/reports",
+        "method": "POST",
+        "path": "/knz/reports",
+        "surface": "USER"
+      }
+    ],
+    "other": [
+      {
+        "op_uid": "webapp:POST:/api/webapp/addresses",
+        "method": "POST",
+        "path": "/api/webapp/addresses",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/addresses",
+        "method": "GET",
+        "path": "/api/webapp/addresses",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:DELETE:/api/webapp/addresses/{address_id}",
+        "method": "DELETE",
+        "path": "/api/webapp/addresses/{address_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/addresses/{address_id}",
+        "method": "PATCH",
+        "path": "/api/webapp/addresses/{address_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn",
+        "method": "GET",
+        "path": "/api/webapp/amn",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/places/suggestions",
+        "method": "GET",
+        "path": "/api/webapp/amn/places/suggestions",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/quotes",
+        "method": "POST",
+        "path": "/api/webapp/amn/quotes",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/quotes",
+        "method": "GET",
+        "path": "/api/webapp/amn/quotes",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/quotes/{quote_id}",
+        "method": "GET",
+        "path": "/api/webapp/amn/quotes/{quote_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/quotes/{quote_id}/accept",
+        "method": "POST",
+        "path": "/api/webapp/amn/quotes/{quote_id}/accept",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/quotes/{quote_id}/negotiate",
+        "method": "POST",
+        "path": "/api/webapp/amn/quotes/{quote_id}/negotiate",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/rides",
+        "method": "GET",
+        "path": "/api/webapp/amn/rides",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/rides",
+        "method": "POST",
+        "path": "/api/webapp/amn/rides",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/trips/{trip_id}",
+        "method": "GET",
+        "path": "/api/webapp/amn/trips/{trip_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/trips/{trip_id}/cancel",
+        "method": "POST",
+        "path": "/api/webapp/amn/trips/{trip_id}/cancel",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/trips/{trip_id}/fare",
+        "method": "GET",
+        "path": "/api/webapp/amn/trips/{trip_id}/fare",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/trips/{trip_id}/rating",
+        "method": "POST",
+        "path": "/api/webapp/amn/trips/{trip_id}/rating",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/trips/{trip_id}/receipt",
+        "method": "GET",
+        "path": "/api/webapp/amn/trips/{trip_id}/receipt",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/amn/trips/{trip_id}/sos",
+        "method": "POST",
+        "path": "/api/webapp/amn/trips/{trip_id}/sos",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/trips/{trip_id}/status",
+        "method": "GET",
+        "path": "/api/webapp/amn/trips/{trip_id}/status",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/amn/trips/{trip_id}/tracking",
+        "method": "GET",
+        "path": "/api/webapp/amn/trips/{trip_id}/tracking",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/app/updates",
+        "method": "GET",
+        "path": "/api/webapp/app/updates",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/app/version",
+        "method": "GET",
+        "path": "/api/webapp/app/version",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb",
+        "method": "GET",
+        "path": "/api/webapp/arb",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/bookings",
+        "method": "GET",
+        "path": "/api/webapp/arb/bookings",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/bookings/{booking_id}",
+        "method": "GET",
+        "path": "/api/webapp/arb/bookings/{booking_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/bookings/{booking_id}/escrow",
+        "method": "GET",
+        "path": "/api/webapp/arb/bookings/{booking_id}/escrow",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/arb/bookings/{booking_id}/escrow/dispute",
+        "method": "POST",
+        "path": "/api/webapp/arb/bookings/{booking_id}/escrow/dispute",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/arb/bookings/{booking_id}/escrow/release",
+        "method": "POST",
+        "path": "/api/webapp/arb/bookings/{booking_id}/escrow/release",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/bookings/{booking_id}/status",
+        "method": "GET",
+        "path": "/api/webapp/arb/bookings/{booking_id}/status",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/offers",
+        "method": "GET",
+        "path": "/api/webapp/arb/offers",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/arb/offers/{offer_id}",
+        "method": "GET",
+        "path": "/api/webapp/arb/offers/{offer_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/auth/forgot-password",
+        "method": "POST",
+        "path": "/api/webapp/auth/forgot-password",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/auth/login",
+        "method": "POST",
+        "path": "/api/webapp/auth/login",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/auth/register",
+        "method": "POST",
+        "path": "/api/webapp/auth/register",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/auth/reset-password",
+        "method": "POST",
+        "path": "/api/webapp/auth/reset-password",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/auth/verify",
+        "method": "POST",
+        "path": "/api/webapp/auth/verify",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dashboard",
+        "method": "GET",
+        "path": "/api/webapp/dashboard",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh",
+        "method": "GET",
+        "path": "/api/webapp/dsh",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/cancel-reasons",
+        "method": "GET",
+        "path": "/api/webapp/dsh/cancel-reasons",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/cart",
+        "method": "GET",
+        "path": "/api/webapp/dsh/cart",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:DELETE:/api/webapp/dsh/cart",
+        "method": "DELETE",
+        "path": "/api/webapp/dsh/cart",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/cart/items",
+        "method": "POST",
+        "path": "/api/webapp/dsh/cart/items",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:DELETE:/api/webapp/dsh/cart/items/{item_id}",
+        "method": "DELETE",
+        "path": "/api/webapp/dsh/cart/items/{item_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/dsh/cart/items/{item_id}",
+        "method": "PATCH",
+        "path": "/api/webapp/dsh/cart/items/{item_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/checkout/address",
+        "method": "GET",
+        "path": "/api/webapp/dsh/checkout/address",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/checkout/payment",
+        "method": "GET",
+        "path": "/api/webapp/dsh/checkout/payment",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/partners/{partner_id}/policies",
+        "method": "GET",
+        "path": "/api/webapp/dsh/partners/{partner_id}/policies",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/partners/{partner_id}/zones",
+        "method": "GET",
+        "path": "/api/webapp/dsh/partners/{partner_id}/zones",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/products",
+        "method": "GET",
+        "path": "/api/webapp/dsh/products",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/products/search",
+        "method": "GET",
+        "path": "/api/webapp/dsh/products/search",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/products/{product_id}",
+        "method": "GET",
+        "path": "/api/webapp/dsh/products/{product_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/recent-orders",
+        "method": "GET",
+        "path": "/api/webapp/dsh/recent-orders",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/slots",
+        "method": "GET",
+        "path": "/api/webapp/dsh/slots",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/dsh/slots/{slot_id}/reserve",
+        "method": "POST",
+        "path": "/api/webapp/dsh/slots/{slot_id}/reserve",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/stores",
+        "method": "GET",
+        "path": "/api/webapp/dsh/stores",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/stores/search",
+        "method": "GET",
+        "path": "/api/webapp/dsh/stores/search",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/dsh/stores/{store_id}",
+        "method": "GET",
+        "path": "/api/webapp/dsh/stores/{store_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf",
+        "method": "GET",
+        "path": "/api/webapp/esf",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf/matches/inbox",
+        "method": "GET",
+        "path": "/api/webapp/esf/matches/inbox",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf/matches/{match_id}",
+        "method": "GET",
+        "path": "/api/webapp/esf/matches/{match_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/esf/me/availability",
+        "method": "PATCH",
+        "path": "/api/webapp/esf/me/availability",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf/me/history",
+        "method": "GET",
+        "path": "/api/webapp/esf/me/history",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf/requests",
+        "method": "GET",
+        "path": "/api/webapp/esf/requests",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/esf/requests",
+        "method": "POST",
+        "path": "/api/webapp/esf/requests",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/esf/requests/{request_id}",
+        "method": "GET",
+        "path": "/api/webapp/esf/requests/{request_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader",
+        "method": "GET",
+        "path": "/api/webapp/kawader",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/kawader",
+        "method": "POST",
+        "path": "/api/webapp/kawader",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader/applications",
+        "method": "GET",
+        "path": "/api/webapp/kawader/applications",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader/applications/{application_id}",
+        "method": "GET",
+        "path": "/api/webapp/kawader/applications/{application_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader/search",
+        "method": "GET",
+        "path": "/api/webapp/kawader/search",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/kawader/{job_id}",
+        "method": "PATCH",
+        "path": "/api/webapp/kawader/{job_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader/{job_id}",
+        "method": "GET",
+        "path": "/api/webapp/kawader/{job_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader/{job_id}/applications",
+        "method": "GET",
+        "path": "/api/webapp/kawader/{job_id}/applications",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/kawader/{job_id}/apply",
+        "method": "POST",
+        "path": "/api/webapp/kawader/{job_id}/apply",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/kawader/{job_id}/stats",
+        "method": "GET",
+        "path": "/api/webapp/kawader/{job_id}/stats",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz",
+        "method": "GET",
+        "path": "/api/webapp/knz",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/seller/dashboard",
+        "method": "GET",
+        "path": "/api/webapp/knz/seller/dashboard",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/knz/seller/performance",
+        "method": "GET",
+        "path": "/api/webapp/knz/seller/performance",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/language",
+        "method": "PATCH",
+        "path": "/api/webapp/language",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf",
+        "method": "GET",
+        "path": "/api/webapp/mrf",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf/claims/{claim_id}",
+        "method": "GET",
+        "path": "/api/webapp/mrf/claims/{claim_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/mrf/matches/{match_id}",
+        "method": "GET",
+        "path": "/api/webapp/mrf/matches/{match_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/mrf/matches/{match_id}/claims",
+        "method": "POST",
+        "path": "/api/webapp/mrf/matches/{match_id}/claims",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/notifications",
+        "method": "GET",
+        "path": "/api/webapp/notifications",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/notifications/settings",
+        "method": "PATCH",
+        "path": "/api/webapp/notifications/settings",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/notifications/settings",
+        "method": "GET",
+        "path": "/api/webapp/notifications/settings",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/notifications/{notification_id}",
+        "method": "GET",
+        "path": "/api/webapp/notifications/{notification_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/offline/status",
+        "method": "GET",
+        "path": "/api/webapp/offline/status",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/offline/sync",
+        "method": "POST",
+        "path": "/api/webapp/offline/sync",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/profile",
+        "method": "GET",
+        "path": "/api/webapp/profile",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/profile",
+        "method": "PATCH",
+        "path": "/api/webapp/profile",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/profile/settings",
+        "method": "GET",
+        "path": "/api/webapp/profile/settings",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/search",
+        "method": "GET",
+        "path": "/api/webapp/search",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/search/advanced",
+        "method": "GET",
+        "path": "/api/webapp/search/advanced",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/snd",
+        "method": "GET",
+        "path": "/api/webapp/snd",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/snd/offers",
+        "method": "GET",
+        "path": "/api/webapp/snd/offers",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/snd/requests",
+        "method": "GET",
+        "path": "/api/webapp/snd/requests",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/snd/requests",
+        "method": "POST",
+        "path": "/api/webapp/snd/requests",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/snd/requests/{request_id}",
+        "method": "GET",
+        "path": "/api/webapp/snd/requests/{request_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/snd/requests/{request_id}/offers",
+        "method": "POST",
+        "path": "/api/webapp/snd/requests/{request_id}/offers",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/support",
+        "method": "GET",
+        "path": "/api/webapp/support",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/support/contact",
+        "method": "POST",
+        "path": "/api/webapp/support/contact",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/support/faq",
+        "method": "GET",
+        "path": "/api/webapp/support/faq",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/support/tickets",
+        "method": "GET",
+        "path": "/api/webapp/support/tickets",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/support/tickets/{ticket_id}",
+        "method": "GET",
+        "path": "/api/webapp/support/tickets/{ticket_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/theme",
+        "method": "PATCH",
+        "path": "/api/webapp/theme",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/wlt/intents",
+        "method": "POST",
+        "path": "/api/webapp/wlt/intents",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/intents/{intent_id}",
+        "method": "GET",
+        "path": "/api/webapp/wlt/intents/{intent_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/wlt/intents/{intent_id}/cancel",
+        "method": "POST",
+        "path": "/api/webapp/wlt/intents/{intent_id}/cancel",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/wlt/intents/{intent_id}/confirm",
+        "method": "POST",
+        "path": "/api/webapp/wlt/intents/{intent_id}/confirm",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/wallet",
+        "method": "GET",
+        "path": "/api/webapp/wlt/wallet",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/wallet/balance",
+        "method": "GET",
+        "path": "/api/webapp/wlt/wallet/balance",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/wlt/wallet/payment-methods",
+        "method": "POST",
+        "path": "/api/webapp/wlt/wallet/payment-methods",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/wallet/payment-methods",
+        "method": "GET",
+        "path": "/api/webapp/wlt/wallet/payment-methods",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:DELETE:/api/webapp/wlt/wallet/payment-methods/{method_id}",
+        "method": "DELETE",
+        "path": "/api/webapp/wlt/wallet/payment-methods/{method_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:PATCH:/api/webapp/wlt/wallet/payment-methods/{method_id}",
+        "method": "PATCH",
+        "path": "/api/webapp/wlt/wallet/payment-methods/{method_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/wlt/wallet/topup",
+        "method": "POST",
+        "path": "/api/webapp/wlt/wallet/topup",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/wallet/transactions",
+        "method": "GET",
+        "path": "/api/webapp/wlt/wallet/transactions",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/wallet/transactions/{transaction_id}",
+        "method": "GET",
+        "path": "/api/webapp/wlt/wallet/transactions/{transaction_id}",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:POST:/api/webapp/wlt/wallet/withdraw",
+        "method": "POST",
+        "path": "/api/webapp/wlt/wallet/withdraw",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "webapp:GET:/api/webapp/wlt/wallet/withdrawals",
+        "method": "GET",
+        "path": "/api/webapp/wlt/wallet/withdrawals",
+        "surface": "WEBAPP"
+      },
+      {
+        "op_uid": "GENERAL:POST:/knz/export",
+        "method": "POST",
+        "path": "/knz/export",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/home-feed",
+        "method": "GET",
+        "path": "/knz/home-feed",
+        "surface": "USER"
+      },
+      {
+        "op_uid": "GENERAL:GET:/knz/search",
+        "method": "GET",
+        "path": "/knz/search",
+        "surface": "USER"
+      }
+    ]
+  }
+}
