@@ -650,14 +650,14 @@ VAR_SND_DEFAULT_PER_KM_RATE_YER,Config variable,VAR,string,,False,config
 VAR_SND_ROUTING_MAX_RADIUS_KM,Config variable,VAR,string,,False,config
 VAR_SND_SPECIALIZED_REQUEST_TIMEOUT_HOURS,Config variable,VAR,string,,False,config
 VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN_YER,Config variable,VAR,string,,False,config
-VAR_WLT_DEFAULT_CURRENCY,Config variable,VAR,string,,False,config
-VAR_WLT_DEFAULT_HOLD_DURATION_HOURS,Config variable,VAR,string,,False,config
-VAR_WLT_IDEMPOTENCY_TTL_HOURS,Config variable,VAR,string,,False,config
-VAR_WLT_MAX_HOLD_DURATION_HOURS,Config variable,VAR,string,,False,config
-VAR_WLT_MIN_BALANCE,Config variable,VAR,string,,False,config
-VAR_WLT_RECONCILIATION_TOLERANCE,Config variable,VAR,string,,False,config
-VAR_WLT_SETTLEMENT_BATCH_SIZE,Config variable,VAR,string,,False,config
-VAR_WLT_SETTLEMENT_FREQUENCY_HOURS,Config variable,VAR,string,,False,config
+VAR_WLT_DEFAULT_CURRENCY,Config variable,VAR,string,YER,False,config
+VAR_WLT_DEFAULT_HOLD_DURATION_HOURS,Config variable,VAR,string,24,False,config
+VAR_WLT_IDEMPOTENCY_TTL_HOURS,Config variable,VAR,string,24,False,config
+VAR_WLT_MAX_HOLD_DURATION_HOURS,Config variable,VAR,string,72,False,config
+VAR_WLT_MIN_BALANCE,Config variable,VAR,string,0,False,config
+VAR_WLT_RECONCILIATION_TOLERANCE,Config variable,VAR,string,0.01,False,config
+VAR_WLT_SETTLEMENT_BATCH_SIZE,Config variable,VAR,string,24,False,config
+VAR_WLT_SETTLEMENT_FREQUENCY_HOURS,Config variable,VAR,string,24,False,config
 VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN,Configuration variable: vendor settlement exception min,VENDOR,number,0,False,services/srv-vendor/src/config/vendor.config.ts
 VAR_WEBAPP_ACCOUNT_LOCKOUT_DURATION_MINUTES,Configuration variable: webapp account lockout duration minutes,WEBAPP,number,0,False,services/srv-webapp/src/config/webapp.config.ts
 VAR_WEBAPP_AD_PERSONALIZATION_ENABLED,Configuration variable: webapp ad personalization enabled,WEBAPP,boolean,false,False,services/srv-webapp/src/config/webapp.config.ts
@@ -681,7 +681,7 @@ VAR_WEBAPP_FEATURE_KNZ_MODE,Configuration variable: webapp feature knz mode,WEBA
 VAR_WEBAPP_FEATURE_KWD_MODE,Configuration variable: webapp feature kwd mode,WEBAPP,string,,False,services/srv-webapp/src/config/webapp.config.ts
 VAR_WEBAPP_FEATURE_MRF_MODE,Configuration variable: webapp feature mrf mode,WEBAPP,string,,False,services/srv-webapp/src/config/webapp.config.ts
 VAR_WEBAPP_FEATURE_SND_MODE,Configuration variable: webapp feature snd mode,WEBAPP,string,,False,services/srv-webapp/src/config/webapp.config.ts
-VAR_WEBAPP_FEATURE_WLT_MODE,Configuration variable: webapp feature wlt mode,WEBAPP,string,,False,services/srv-webapp/src/config/webapp.config.ts
+VAR_WEBAPP_FEATURE_WLT_MODE,Configuration variable: webapp feature wlt mode,WEBAPP,string,PLACEHOLDER_FINANCIAL,False,services/srv-webapp/src/config/webapp.config.ts
 VAR_WEBAPP_IMAGE_COMPRESSION_QUALITY,Configuration variable: webapp image compression quality,WEBAPP,string,,False,services/srv-webapp/src/config/webapp.config.ts
 VAR_WEBAPP_JOB_APPLICATION_DEADLINE_DAYS,Configuration variable: webapp job application deadline days,WEBAPP,string,,False,services/srv-webapp/src/config/webapp.config.ts
 VAR_WEBAPP_LISTING_EXPIRY_DAYS,Configuration variable: webapp listing expiry days,WEBAPP,array,[],False,services/srv-webapp/src/config/webapp.config.ts
@@ -740,6 +740,6 @@ VAR_WEBSITE_TESTIMONIALS_MAX_COUNT,Configuration variable: website testimonials 
 VAR_WLT_P2P_MAX_PER_DAY_YER,Configuration variable: wlt p2p max per day yer,WLT,number,0,False,services/srv-wlt/src/config/wlt.config.ts
 VAR_WLT_P2P_MAX_PER_TX_YER,Configuration variable: wlt p2p max per tx yer,WLT,number,0,False,services/srv-wlt/src/config/wlt.config.ts
 VAR_WLT_P2P_TRANSFERS_ENABLED,Configuration variable: wlt p2p transfers enabled,WLT,boolean,false,False,services/srv-wlt/src/config/wlt.config.ts
-VAR_WLT_PROVIDER_PRIMARY,Configuration variable: wlt provider primary,WLT,string,,False,services/srv-wlt/src/config/wlt.config.ts
+VAR_WLT_PROVIDER_PRIMARY,Configuration variable: wlt provider primary,WLT,string,PLACEHOLDER_FINANCIAL,False,services/srv-wlt/src/config/wlt.config.ts
 VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX,Configuration variable: wlt settlement batch size max,WLT,number,0,False,services/srv-wlt/src/config/wlt.config.ts
-VAR_WLT_SUPPORT_SNAPSHOT_RETENTION_DAYS,Configuration variable: wlt support snapshot retention days,WLT,string,,False,services/srv-wlt/src/config/wlt.config.ts
+VAR_WLT_SUPPORT_SNAPSHOT_RETENTION_DAYS,Configuration variable: wlt support snapshot retention days,WLT,string,PLACEHOLDER_FINANCIAL,False,services/srv-wlt/src/config/wlt.config.ts

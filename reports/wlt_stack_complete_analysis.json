@@ -1,0 +1,75 @@
+{
+  "batch": "Phase B - Batch 2.1 - WLT Stack Complete",
+  "target_code": "WLT",
+  "is_financial_service": true,
+  "timestamp": "2025-12-04T00:12:25.846132",
+  "service": {
+    "operations": 133,
+    "oas_operations": 133,
+    "traced_operations": 133,
+    "with_surface": 130,
+    "surface_coverage": 97.7,
+    "oas_parity": 100.0,
+    "trace_coverage": 100.0,
+    "overall_score": 99.3,
+    "by_surface": {
+      "APP-USER": 58,
+      "APP-CAPTAIN": 16,
+      "WEBAPP": 15,
+      "APP-PARTNER": 12,
+      "DASH-ADMIN": 9,
+      "DASH-SERVICES": 8,
+      "ADMIN": 6,
+      "DASH-FIN": 4,
+      "WEB-PARTNER": 2
+    }
+  },
+  "critical_operations": {
+    "Journal/Ledger": 18,
+    "Settlement": 19,
+    "Adjustments": 4,
+    "COD Controls": 4,
+    "Payment Intents": 23
+  },
+  "integrations": {
+    "DSH": 18,
+    "KNZ": 1,
+    "AMN": 5,
+    "ARB": 1
+  },
+  "dashboards": {
+    "total_wlt_screens": 112,
+    "financial_dashboards": {}
+  },
+  "vars": {
+    "total_vars": 17,
+    "missing_default": 11,
+    "missing_service": 0
+  },
+  "worklist": [
+    {
+      "id": "T-WLT-OPS-ENRICH-001",
+      "type": "ENRICH",
+      "risk": "Low",
+      "description": "Fill 3 missing surface_id",
+      "affected_count": 3,
+      "safe_for_auto": true,
+      "note": "Financial service - verify carefully"
+    },
+    {
+      "id": "T-WLT-VARS-ENRICH-002",
+      "type": "ENRICH",
+      "risk": "Medium",
+      "description": "Fill 11 missing default_value in financial vars",
+      "affected_count": 11,
+      "safe_for_auto": false,
+      "needs_manual": true,
+      "note": "⚠️ FINANCIAL VARS - Manual review required"
+    }
+  ],
+  "exit_criteria": {
+    "critical_ops_documented": true,
+    "vars_complete": false,
+    "metrics_near_perfect": true
+  }
+}
