@@ -1,0 +1,32 @@
+{
+  "timestamp": "2025-12-03T16:33:58.940903",
+  "task_a": {
+    "task": "A",
+    "description": "Complete DSH 100%",
+    "operations_filled": 4,
+    "dsh_coverage": "100.0%",
+    "status": "COMPLETE"
+  },
+  "task_b_preparation": {
+    "task": "B",
+    "description": "Create DSH Traces",
+    "total_orphan_ops": 393,
+    "orphan_by_surface": {
+      "APP-PARTNER": 88,
+      "APP-FIELD": 134,
+      "APP-USER": 73,
+      "SYSTEM": 11,
+      "SHARED": 7,
+      "APP-CAPTAIN": 49,
+      "DASH-ADMIN": 3,
+      "DASH-FLEET": 24,
+      "DASH-FIN": 4
+    },
+    "available_screens": 541,
+    "status": "READY_FOR_EXECUTION"
+  },
+  "next_steps": {
+    "task_b": "Execute DSH traces creation (393 ops)",
+    "task_c": "Move to AMN service analysis"
+  }
+}
