@@ -1,0 +1,63 @@
+{
+  "timestamp": "2025-12-03T17:55:50.696190",
+  "verification_type": "final_reality_check",
+  "checks": {
+    "operations_count": {
+      "dsh_operations": 411,
+      "total_operations": 2770,
+      "duplicates": 0,
+      "percentage_of_total": 14.83754512635379
+    },
+    "distribution_sanity": {
+      "get_post_ratio": 76.88564476885644,
+      "status": "normal"
+    },
+    "trace_cross_validation": {
+      "ops_in_traces": 411,
+      "coverage": 100.0,
+      "status": "consistent"
+    },
+    "screens_sanity": {
+      "dsh_screens": 542,
+      "ops_per_screen": 0.7583025830258303,
+      "status": "normal"
+    },
+    "traces_logic": {
+      "dsh_traces": 614,
+      "traces_per_op": 1.4939172749391727,
+      "status": "normal"
+    },
+    "openapi_physical": {
+      "file_exists": true,
+      "file_size_bytes": 366865,
+      "paths": 330,
+      "operations": 376,
+      "status": "valid"
+    },
+    "benchmark": {
+      "dsh_rank": 3,
+      "total_services": 32,
+      "status": "reasonable"
+    },
+    "data_consistency": {
+      "missing_path": 0,
+      "missing_method": 0,
+      "missing_surface": 0,
+      "consistency_score": 100.0,
+      "status": "high"
+    },
+    "growth_pattern": {
+      "original_count": 543,
+      "current_count": 411,
+      "reduction": 132,
+      "reduction_percentage": 24.3,
+      "status": "normal"
+    }
+  },
+  "final_verdict": {
+    "reality_score": 100.0,
+    "checks_passed": 8,
+    "checks_total": 8,
+    "verdict": "VERIFIED - Numbers are real and consistent"
+  }
+}
