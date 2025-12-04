@@ -1,0 +1,64 @@
+{
+  "batch": "Phase C - Batch 3.3 - Web Surfaces Complete",
+  "is_web_surfaces": true,
+  "timestamp": "2025-12-04T03:01:37.328489",
+  "website": {
+    "surface": "WEBSITE",
+    "classification": "DYNAMIC",
+    "operations": 136,
+    "screens": 143,
+    "traces": 1,
+    "has_auth": false,
+    "services": {
+      "CONTROLPLANE": 136
+    }
+  },
+  "webapp": {
+    "surface": "WEBAPP",
+    "classification": "DYNAMIC",
+    "operations": 180,
+    "screens": 181,
+    "traces": 15,
+    "services": {
+      "WEBAPP": 139,
+      "KNZ": 26,
+      "WLT": 15
+    }
+  },
+  "website_documentation": {
+    "fully_documented": false,
+    "trace_coverage": 0.7352941176470588
+  },
+  "webapp_documentation": {
+    "fully_documented": false,
+    "trace_coverage": 8.333333333333332
+  },
+  "worklist": [
+    {
+      "id": "T-WEBSITE-TRACE-001",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create 135 traces for WEBSITE operations",
+      "affected_count": 135,
+      "safe_for_auto": true
+    },
+    {
+      "id": "T-WEBAPP-TRACE-002",
+      "type": "ADD",
+      "risk": "Low",
+      "description": "Create 165 traces for WEBAPP operations",
+      "affected_count": 165,
+      "safe_for_auto": true
+    }
+  ],
+  "exit_criteria": {
+    "types_determined": true,
+    "all_documented": false
+  },
+  "summary": {
+    "total_operations": 316,
+    "total_screens": 324,
+    "static_surfaces": 0,
+    "dynamic_surfaces": 1
+  }
+}
