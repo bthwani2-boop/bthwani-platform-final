@@ -1,0 +1,40 @@
+surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
+APP-USER,APP_USER_AMN_QUOTE,create_quote,amn_quote_create,POST,/api/amn/quotes,user,TRUE,إنشاء عرض سعر للرحلة
+APP-USER,APP_USER_AMN_TRIPS,list_trips,amn_trips_list,GET,/api/amn/trips,user,TRUE,قائمة الرحلات للمسافر
+APP-USER,APP_USER_AMN_TRIP_CREATE,create_trip,amn_trip_create,POST,/api/amn/trips,user,TRUE,إنشاء رحلة جديدة من عرض مقبول
+APP-USER,APP_USER_AMN_TRIP_DETAILS,get_trip,amn_trip_get,GET,/api/amn/trips/{trip_id},user,TRUE,عرض تفاصيل الرحلة
+APP-USER,APP_USER_AMN_TRIP_CANCEL,cancel_trip,amn_trip_cancel,POST,/api/amn/trips/{trip_id}/cancel,user,TRUE,إلغاء الرحلة
+APP-USER,APP_USER_AMN_TRIP_RATE,rate_trip,amn_trip_rate,POST,/api/amn/trips/{trip_id}/rating,user,TRUE,تقييم الرحلة المكتملة
+APP-USER,APP_USER_AMN_SOS,trigger_sos,amn_trip_sos,POST,/api/amn/trips/{trip_id}/sos,user,TRUE,إرسال إشارة استغاثة
+APP-USER,APP_USER_AMN_TRIP_OFFER_CREATE,create_offer,amn_trip_offer_create,POST,/api/amn/trips/{trip_id}/offers,user,TRUE,إنشاء عرض مضاد للأسعار
+APP-USER,APP_USER_AMN_TRIP_OFFER_ACCEPT,accept_offer,amn_trip_offer_accept,POST,/api/amn/trips/{trip_id}/offers/{offer_id}/accept,user,TRUE,قبول عرض رحلة
+APP-USER,APP_USER_AMN_PLACES,autocomplete_places,amn_places_autocomplete,GET,/api/amn/places/suggestions,user,TRUE,الاقتراح التلقائي للأماكن
+APP-USER,APP_USER_AMN_NEGOTIATION,start_negotiation,amn_negotiation_start,POST,/api/amn/negotiations,user,TRUE,بدء عملية التفاوض على الأسعار
+APP-PARTNER,PARTNER_AUTH_LOGIN,login,partner_auth_login,POST,/partner/auth/login,partner,TRUE,تسجيل دخول الشريك
+APP-PARTNER,PARTNER_AUTH_REFRESH,refresh_token,partner_auth_refresh,POST,/partner/auth/refresh,partner,TRUE,تحديث رمز الدخول
+APP-PARTNER,PARTNER_PROFILE,get_profile,partner_profile_get,GET,/partner/profile,partner,TRUE,عرض ملف الشريك
+APP-PARTNER,PARTNER_ORDERS_LIST,list_orders,partner_orders_list,GET,/partner/orders,partner,TRUE,قائمة الطلبات للشريك
+APP-PARTNER,PARTNER_ORDER_DETAILS,get_order,partner_orders_get,GET,/partner/orders/{order_id},partner,TRUE,عرض تفاصيل الطلب للشريك
+APP-PARTNER,PARTNER_ORDER_ACCEPT,accept_order,partner_orders_accept,POST,/partner/orders/{order_id}/accept,partner,TRUE,قبول طلب
+APP-PARTNER,PARTNER_ORDER_REJECT,reject_order,partner_orders_reject,POST,/partner/orders/{order_id}/reject,partner,TRUE,رفض طلب
+APP-PARTNER,PARTNER_ORDER_READY,mark_ready,partner_orders_ready,POST,/partner/orders/{order_id}/ready,partner,TRUE,تحديد الطلب كجاهز
+APP-PARTNER,PARTNER_ORDER_HANDOFF,handoff_order,partner_orders_handoff,POST,/partner/orders/{order_id}/handoff,partner,TRUE,تسليم الطلب
+APP-PARTNER,PARTNER_CHAT_MESSAGES,list_messages,partner_chat_messages_list,GET,/partner/orders/{order_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة
+APP-PARTNER,PARTNER_CHAT_SEND,send_message,partner_chat_messages_create,POST,/partner/orders/{order_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة
+APP-PARTNER,PARTNER_ARB_BOOKINGS,list_bookings,partner_bookings_list,GET,/partner/bookings,partner,TRUE,قائمة الحجوزات للشريك
+APP-PARTNER,PARTNER_ARB_BOOKING_DETAILS,get_booking,partner_bookings_get,GET,/partner/bookings/{booking_id},partner,TRUE,عرض تفاصيل الحجز للشريك
+APP-PARTNER,PARTNER_ARB_BOOKING_CONFIRM,confirm_booking,partner_bookings_confirm,POST,/partner/bookings/{booking_id}/confirm,partner,TRUE,تأكيد الحجز
+APP-PARTNER,PARTNER_ARB_BOOKING_REJECT,reject_booking,partner_bookings_reject,POST,/partner/bookings/{booking_id}/reject,partner,TRUE,رفض الحجز
+APP-PARTNER,PARTNER_ARB_CHAT_MESSAGES,list_messages,partner_booking_chat_messages_list,GET,/partner/bookings/{booking_id}/chat/messages,partner,TRUE,استعراض رسائل الدردشة للحجز
+APP-PARTNER,PARTNER_ARB_CHAT_SEND,send_message,partner_booking_chat_messages_create,POST,/partner/bookings/{booking_id}/chat/messages,partner,TRUE,إرسال رسالة في الدردشة للحجز
+APP-PARTNER,PARTNER_WALLET_LEDGER,get_ledger,partner_wallet_ledger,GET,/partner/wallet/ledger,partner,TRUE,عرض سجل المحفظة
+APP-PARTNER,PARTNER_WALLET_SETTLEMENTS,list_settlements,partner_wallet_settlements,GET,/partner/wallet/settlements,partner,TRUE,قائمة التسويات
+APP-PARTNER,PARTNER_WALLET_SETTLEMENT_DETAILS,get_settlement,partner_wallet_settlement_get,GET,/partner/wallet/settlements/{settlement_id},partner,TRUE,عرض تفاصيل التسوية
+APP-PARTNER,PARTNER_WALLET_EXPORTS,export_data,partner_wallet_exports,POST,/partner/wallet/exports,partner,TRUE,تصدير بيانات المحفظة
+APP-PARTNER,PARTNER_WALLET_FINANCE_OVERVIEW,get_overview,partner_wallet_finance_overview,GET,/partner/wallet/finance/overview,partner,TRUE,نظرة عامة على المالية
+APP-PARTNER,PARTNER_SUBSCRIPTIONS_STATUS,get_status,partner_subscriptions_status,GET,/partner/subscriptions/status,partner,TRUE,حالة الاشتراكات
+APP-PARTNER,PARTNER_SUBSCRIPTIONS_PLANS,list_plans,partner_subscriptions_plans,GET,/partner/subscriptions/plans,partner,TRUE,قائمة خطط الاشتراك
+APP-PARTNER,PARTNER_SUBSCRIPTIONS_CHECKOUT,checkout,partner_subscriptions_checkout,POST,/partner/subscriptions/checkout,partner,TRUE,الدفع للاشتراك
+APP-PARTNER,PARTNER_STORE_TOGGLE,toggle_store,partner_store_toggle,POST,/partner/store/toggle,partner,TRUE,تفعيل/تعطيل المتجر
+APP-PARTNER,PARTNER_BRANCHES,list_branches,partner_branches_list,GET,/partner/branches,partner,TRUE,قائمة الفروع
+

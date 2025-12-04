@@ -1,0 +1,173 @@
+﻿
+dsh,oas,GET,/api/dls/cancel-reasons,/api/dls/cancel-reasons,documented_only,ope
+rationId: dls_cancel_reasons_list
+dsh,oas,POST,/api/dls/captain/availability,/api/dls/captain/availability,docume
+nted_only,operationId: dls_cap_availability_set
+dsh,oas,GET,/api/dls/captain/earnings,/api/dls/captain/earnings,documented_only
+,operationId: dls_cap_earnings_get
+dsh,oas,POST,/api/dls/captain/location,/api/dls/captain/location,documented_onl
+y,operationId: dls_cap_location_update
+dsh,oas,GET,/api/dls/captain/orders,/api/dls/captain/orders,documented_only,ope
+rationId: dls_cap_orders_list
+dsh,oas,GET,/api/dls/captain/orders/{order_id},/api/dls/captain/orders/*,docume
+nted_only,operationId: dls_cap_orders_get
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/accept,/api/dls/captain/orders/
+*/accept,documented_only,operationId: dls_cap_orders_accept
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/arrived-customer,/api/dls/capta
+in/orders/*/arrived-customer,documented_only,operationId: 
+dls_cap_orders_arrived_customer
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/arrived-store,/api/dls/captain/
+orders/*/arrived-store,documented_only,operationId: 
+dls_cap_orders_arrived_store
+dsh,oas,GET,/api/dls/captain/orders/{order_id}/chat/messages,/api/dls/captain/o
+rders/*/chat/messages,documented_only,operationId: dls_cap_chat_list
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/chat/messages,/api/dls/captain/
+orders/*/chat/messages,documented_only,operationId: dls_cap_chat_send
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/chat/read-ack,/api/dls/captain/
+orders/*/chat/read-ack,documented_only,operationId: dls_cap_chat_read_ack
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/delivered,/api/dls/captain/orde
+rs/*/delivered,documented_only,operationId: dls_cap_orders_delivered
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/picked-up,/api/dls/captain/orde
+rs/*/picked-up,documented_only,operationId: dls_cap_orders_picked_up
+dsh,oas,POST,/api/dls/captain/orders/{order_id}/reject,/api/dls/captain/orders/
+*/reject,documented_only,operationId: dls_cap_orders_reject
+dsh,oas,GET,/api/dls/captain/orders/{order_id}/timeline,/api/dls/captain/orders
+/*/timeline,documented_only,operationId: dls_cap_orders_timeline_get
+dsh,oas,POST,/api/dls/inbound/messages,/api/dls/inbound/messages,documented_onl
+y,operationId: dls_inbound_messages_webhook
+dsh,oas,GET,/api/dls/orders,/api/dls/orders,documented_only,operationId: 
+dls_orders_list
+dsh,oas,POST,/api/dls/orders,/api/dls/orders,documented_only,operationId: 
+dls_orders_create
+dsh,oas,GET,/api/dls/orders/{order_id},/api/dls/orders/*,documented_only,operat
+ionId: dls_orders_get
+dsh,oas,PATCH,/api/dls/orders/{order_id},/api/dls/orders/*,documented_only,oper
+ationId: dls_orders_update
+dsh,oas,POST,/api/dls/orders/{order_id}/cancel,/api/dls/orders/*/cancel,documen
+ted_only,operationId: dls_orders_cancel
+dsh,oas,GET,/api/dls/orders/{order_id}/chat/messages,/api/dls/orders/*/chat/mes
+sages,documented_only,operationId: dls_chat_list
+dsh,oas,POST,/api/dls/orders/{order_id}/chat/messages,/api/dls/orders/*/chat/me
+ssages,documented_only,operationId: dls_chat_send
+dsh,oas,POST,/api/dls/orders/{order_id}/chat/read-ack,/api/dls/orders/*/chat/re
+ad-ack,documented_only,operationId: dls_chat_read_ack
+dsh,oas,GET,/api/dls/orders/{order_id}/eta,/api/dls/orders/*/eta,documented_onl
+y,operationId: dls_orders_eta_get
+dsh,oas,POST,/api/dls/orders/{order_id}/feedback,/api/dls/orders/*/feedback,doc
+umented_only,operationId: dls_feedback_create
+dsh,oas,GET,/api/dls/orders/{order_id}/notes,/api/dls/orders/*/notes,documented
+_only,operationId: dls_order_notes_list
+dsh,oas,POST,/api/dls/orders/{order_id}/notes,/api/dls/orders/*/notes,documente
+d_only,operationId: dls_order_notes_create
+dsh,oas,POST,/api/dls/orders/{order_id}/pickup/close,/api/dls/orders/*/pickup/c
+lose,documented_only,operationId: dls_pickup_close
+dsh,oas,POST,/api/dls/orders/{order_id}/pod/verify,/api/dls/orders/*/pod/verify
+,documented_only,operationId: dls_pod_verify
+dsh,oas,GET,/api/dls/orders/{order_id}/receipt,/api/dls/orders/*/receipt,docume
+nted_only,operationId: dls_receipt_get
+dsh,oas,POST,/api/dls/orders/{order_id}/reorder,/api/dls/orders/*/reorder,docum
+ented_only,operationId: dls_orders_reorder
+dsh,oas,GET,/api/dls/orders/{order_id}/timeline,/api/dls/orders/*/timeline,docu
+mented_only,operationId: dls_orders_timeline_get
+dsh,oas,GET,/api/dls/orders/{order_id}/tracking,/api/dls/orders/*/tracking,docu
+mented_only,operationId: dls_tracking_get
+dsh,oas,POST,/api/dls/partner/inbound/status,/api/dls/partner/inbound/status,do
+cumented_only,operationId: dls_partner_inbound_status_webhook
+dsh,oas,GET,/api/dls/partner/orders,/api/dls/partner/orders,documented_only,ope
+rationId: dls_partner_orders_list
+dsh,oas,GET,/api/dls/partner/orders/{order_id},/api/dls/partner/orders/*,docume
+nted_only,operationId: dls_partner_orders_get
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/accept,/api/dls/partner/orders/
+*/accept,documented_only,operationId: dls_partner_orders_accept
+dsh,oas,GET,/api/dls/partner/orders/{order_id}/chat/messages,/api/dls/partner/o
+rders/*/chat/messages,documented_only,operationId: dls_partner_chat_list
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/chat/messages,/api/dls/partner/
+orders/*/chat/messages,documented_only,operationId: dls_partner_chat_send
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/chat/read-ack,/api/dls/partner/
+orders/*/chat/read-ack,documented_only,operationId: dls_partner_chat_read_ack
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/handoff,/api/dls/partner/orders
+/*/handoff,documented_only,operationId: dls_partner_orders_handoff
+dsh,oas,GET,/api/dls/partner/orders/{order_id}/notes,/api/dls/partner/orders/*/
+notes,documented_only,operationId: dls_partner_order_notes_list
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/notes,/api/dls/partner/orders/*
+/notes,documented_only,operationId: dls_partner_order_notes_create
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/pickup/close,/api/dls/partner/o
+rders/*/pickup/close,documented_only,operationId: dls_partner_pickup_close
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/ready,/api/dls/partner/orders/*
+/ready,documented_only,operationId: dls_partner_orders_ready
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/receipt/issue,/api/dls/partner/
+orders/*/receipt/issue,documented_only,operationId: dls_partner_receipt_issue
+dsh,oas,POST,/api/dls/partner/orders/{order_id}/reject,/api/dls/partner/orders/
+*/reject,documented_only,operationId: dls_partner_orders_reject
+dsh,oas,GET,/api/dls/partner/orders/{order_id}/timeline,/api/dls/partner/orders
+/*/timeline,documented_only,operationId: dls_partner_orders_timeline_get
+dsh,oas,POST,/api/dls/partners/intake,/api/dls/partners/intake,documented_only,
+operationId: dls_partner_intake_start
+dsh,oas,POST,/api/dls/partners/me/inventory/adjust,/api/dls/partners/me/invento
+ry/adjust,documented_only,operationId: dls_partner_inventory_adjust
+dsh,oas,GET,/api/dls/partners/me/policies,/api/dls/partners/me/policies,documen
+ted_only,operationId: dls_partner_policies_me_get
+dsh,oas,PATCH,/api/dls/partners/me/policies,/api/dls/partners/me/policies,docum
+ented_only,operationId: dls_partner_policies_update
+dsh,oas,GET,/api/dls/partners/me/slots,/api/dls/partners/me/slots,documented_on
+ly,operationId: dls_partner_slots_list
+dsh,oas,POST,/api/dls/partners/me/slots,/api/dls/partners/me/slots,documented_o
+nly,operationId: dls_partner_slots_upsert
+dsh,oas,DELETE,/api/dls/partners/me/slots/{slot_id},/api/dls/partners/me/slots/
+*,documented_only,operationId: dls_partner_slots_delete
+dsh,oas,GET,/api/dls/partners/me/zones,/api/dls/partners/me/zones,documented_on
+ly,operationId: dls_partner_zones_me_get
+dsh,oas,PATCH,/api/dls/partners/me/zones,/api/dls/partners/me/zones,documented_
+only,operationId: dls_partner_zones_update
+dsh,oas,GET,/api/dls/partners/pending,/api/dls/partners/pending,documented_only
+,operationId: dls_partner_pending_list
+dsh,oas,GET,/api/dls/partners/{partner_id},/api/dls/partners/*,documented_only,
+operationId: dls_partner_get
+dsh,oas,POST,/api/dls/partners/{partner_id}/approve,/api/dls/partners/*/approve
+,documented_only,operationId: dls_partner_approve
+dsh,oas,PUT,/api/dls/partners/{partner_id}/bank,/api/dls/partners/*/bank,docume
+nted_only,operationId: dls_partner_bank_set
+dsh,oas,POST,/api/dls/partners/{partner_id}/documents,/api/dls/partners/*/docum
+ents,documented_only,operationId: dls_partner_doc_upload
+dsh,oas,POST,/api/dls/partners/{partner_id}/identity,/api/dls/partners/*/identi
+ty,documented_only,operationId: dls_partner_identity_submit
+dsh,oas,POST,/api/dls/partners/{partner_id}/notifications,/api/dls/partners/*/n
+otifications,documented_only,operationId: dls_partner_notifications_dispatch
+dsh,oas,GET,/api/dls/partners/{partner_id}/policies,/api/dls/partners/*/policie
+s,documented_only,operationId: dls_partner_policies_get
+dsh,oas,POST,/api/dls/partners/{partner_id}/reject,/api/dls/partners/*/reject,d
+ocumented_only,operationId: dls_partner_reject
+dsh,oas,POST,/api/dls/partners/{partner_id}/stores,/api/dls/partners/*/stores,d
+ocumented_only,operationId: dls_store_create
+dsh,oas,POST,/api/dls/partners/{partner_id}/submit-review,/api/dls/partners/*/s
+ubmit-review,documented_only,operationId: dls_partner_submit_review
+dsh,oas,POST,/api/dls/partners/{partner_id}/users/invite,/api/dls/partners/*/us
+ers/invite,documented_only,operationId: dls_partner_manager_invite
+dsh,oas,GET,/api/dls/partners/{partner_id}/zones,/api/dls/partners/*/zones,docu
+mented_only,operationId: dls_partner_zones_get
+dsh,oas,POST,/api/dls/quotes,/api/dls/quotes,documented_only,operationId: 
+dls_quotes_create
+dsh,oas,GET,/api/dls/slots,/api/dls/slots,documented_only,operationId: 
+dls_slots_list
+dsh,oas,GET,/api/dls/stores/{store_id},/api/dls/stores/*,documented_only,operat
+ionId: dls_store_get
+dsh,oas,PATCH,/api/dls/stores/{store_id},/api/dls/stores/*,documented_only,oper
+ationId: dls_store_update
+dsh,oas,PUT,/api/dls/stores/{store_id}/commission,/api/dls/stores/*/commission,
+documented_only,operationId: dls_store_commission_set
+dsh,oas,PUT,/api/dls/stores/{store_id}/delivery-modes,/api/dls/stores/*/deliver
+y-modes,documented_only,operationId: dls_store_modes_set
+dsh,oas,PUT,/api/dls/stores/{store_id}/zones,/api/dls/stores/*/zones,documented
+_only,operationId: dls_store_zones_set
+dsh,oas,GET,/api/dsh/hr/employees,/api/dsh/hr/employees,documented_only,operati
+onId: hr_employees_list
+dsh,oas,POST,/api/dsh/hr/employees,/api/dsh/hr/employees,documented_only,operat
+ionId: hr_employee_create
+dsh,oas,GET,/api/dsh/hr/employees/{employee_id},/api/dsh/hr/employees/*,documen
+ted_only,operationId: hr_employee_get
+dsh,oas,PATCH,/api/dsh/hr/employees/{employee_id},/api/dsh/hr/employees/*,docum
+ented_only,operationId: hr_employee_update
+dsh,oas,POST,/api/dsh/hr/employees/{employee_id}/deactivate,/api/dsh/hr/employe
+es/*/deactivate,documented_only,operationId: hr_employee_deactivate
+
+
