@@ -1,0 +1,1663 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Partner Portal API
+  description: Complete Partner Portal Web API for BThwani Platform - Advanced Business Intelligence and Management
+  version: 1.0.0
+  contact:
+    name: BThwani Platform Support
+    email: support@bthwani.com
+servers:
+- url: https://portal.bthwani.com/api
+  description: Production Portal Server
+- url: https://staging-portal.bthwani.com/api
+  description: Staging Portal Server
+security:
+- bearerAuth: []
+paths:
+  /api/portal/auth/login:
+    post:
+      operationId: portalAuthLogin
+      description: Authenticate partner portal user with advanced security measures
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - AUTH
+      x-action-id: login
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,RateLimit,MultiFactor)
+      x-rbac-role: partner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PortalLoginRequest'
+  /api/portal/auth/verify:
+    post:
+      operationId: portalAuthVerifyOtp
+      description: Verify multi-factor authentication OTP for portal access
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - AUTH
+      x-action-id: verify_otp
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,RateLimit)
+      x-rbac-role: partner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequest'
+  /api/portal/dashboard/overview:
+    get:
+      operationId: portalDashboardOverview
+      description: Get comprehensive dashboard overview with KPIs and real-time metrics
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardOverviewResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: dashboard_overview
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: partner
+      parameters:
+      - name: timeframe
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - today
+          - week
+          - month
+          - quarter
+          - year
+          default: today
+  /api/portal/dashboard/revenue:
+    get:
+      operationId: portalDashboardRevenue
+      description: Get detailed revenue analytics and financial performance metrics
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevenueAnalyticsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: revenue_analytics
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: partner
+      parameters:
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: granularity
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - hourly
+          - daily
+          - weekly
+          - monthly
+          default: daily
+  /api/portal/dashboard/orders:
+    get:
+      operationId: portalDashboardOrders
+      description: Get comprehensive order analytics and performance metrics
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderAnalyticsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: orders_analytics
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: partner
+  /api/portal/dashboard/customers:
+    get:
+      operationId: portalDashboardCustomers
+      description: Get customer analytics, loyalty metrics, and retention data
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAnalyticsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: customers_analytics
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: partner
+  /api/portal/dashboard/inventory:
+    get:
+      operationId: portalDashboardInventory
+      description: Get inventory analytics, stock levels, and optimization insights
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryAnalyticsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASHBOARD
+      x-action-id: inventory_analytics
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Caching)
+      x-rbac-role: partner
+  /api/portal/orders/management:
+    get:
+      operationId: portalOrdersManagement
+      description: Advanced order management interface with comprehensive filtering and actions
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedOrdersResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - ORDERS
+      x-action-id: orders_management
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination,AdvancedFiltering)
+      x-rbac-role: partner
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - pending
+            - accepted
+            - preparing
+            - ready
+            - dispatched
+            - delivered
+            - cancelled
+      - name: priority
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - low
+          - normal
+          - high
+          - urgent
+      - name: payment_status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - paid
+          - failed
+          - refunded
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+  /api/portal/orders/bulk-actions:
+    post:
+      operationId: portalOrdersBulkActions
+      description: Perform bulk operations on multiple orders simultaneously
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkOperationResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - ORDERS
+      x-action-id: bulk_order_actions
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security,BulkLimits)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkOrderActionRequest'
+  /api/portal/orders/export:
+    post:
+      operationId: portalOrdersExport
+      description: Export orders data in various formats with advanced filtering
+      responses:
+        '202':
+          description: Export initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - ORDERS
+      x-action-id: export_orders
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security,ExportLimits)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportOrdersRequest'
+  /api/portal/products/catalog:
+    get:
+      operationId: portalProductsCatalog
+      description: Comprehensive product catalog management with advanced features
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCatalogResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PRODUCTS
+      x-action-id: products_catalog
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination,AdvancedFiltering)
+      x-rbac-role: partner
+      parameters:
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - active
+          - inactive
+          - draft
+          - discontinued
+      - name: stock_status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - in_stock
+          - low_stock
+          - out_of_stock
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+  /api/portal/products/bulk-update:
+    post:
+      operationId: portalProductsBulkUpdate
+      description: Bulk update multiple products with advanced options
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkOperationResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PRODUCTS
+      x-action-id: bulk_product_update
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security,BulkLimits)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkProductUpdateRequest'
+  /api/portal/finance/overview:
+    get:
+      operationId: portalFinanceOverview
+      description: Comprehensive financial overview with profit & loss analysis
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceOverviewResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - FINANCE
+      x-action-id: finance_overview
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Caching,FinancialAudit)
+      x-rbac-role: partner
+  /api/portal/reports/sales:
+    get:
+      operationId: portalReportsSales
+      description: Generate comprehensive sales reports with multiple dimensions
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesReportResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - REPORTS
+      x-action-id: sales_reports
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,ReportGenerationLimits)
+      x-rbac-role: partner
+      parameters:
+      - name: report_type
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - summary
+          - detailed
+          - comparative
+          - trend
+          default: summary
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - json
+          - csv
+          - pdf
+          - excel
+          default: json
+  /api/portal/reports/financial:
+    get:
+      operationId: portalReportsFinancial
+      description: Generate detailed financial reports and statements
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReportResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - REPORTS
+      x-action-id: financial_reports
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,ReportGenerationLimits,FinancialAudit)
+      x-rbac-role: partner
+      parameters:
+      - name: report_type
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - profit_loss
+          - balance_sheet
+          - cash_flow
+          - tax_report
+          - settlement_summary
+          default: profit_loss
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - quarterly
+          - yearly
+          default: monthly
+  /api/portal/team/management:
+    get:
+      operationId: portalTeamManagement
+      description: Comprehensive team management interface
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamManagementResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - TEAM
+      x-action-id: team_management
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: role
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - manager
+          - staff
+          - driver
+          - kitchen
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - active
+          - inactive
+          - suspended
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+  /api/portal/audit/logs:
+    get:
+      operationId: portalAuditLogs
+      description: Access comprehensive audit logs for compliance and security
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - AUDIT
+      x-action-id: audit_logs
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination,AuditAccess)
+      x-rbac-role: partner
+      parameters:
+      - name: action
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: user_id
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+  /api/portal/system/health:
+    get:
+      operationId: portalSystemHealth
+      description: System health monitoring and diagnostics
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemHealthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - SYSTEM
+      x-action-id: system_health
+      x-entity-code: PORTAL-PARTNER
+      x-guards: PASS(Allowlist,Problem,SystemMonitoring)
+      x-rbac-role: partner
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        status:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+    GenericSuccessResponse:
+      type: object
+      required:
+      - success
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+    AuthResponse:
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      - user
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        expires_in:
+          type: integer
+        token_type:
+          type: string
+          default: Bearer
+        user:
+          $ref: '#/components/schemas/PortalUser'
+        session_info:
+          type: object
+          properties:
+            mfa_required:
+              type: boolean
+            last_login:
+              type: string
+              format: date-time
+    PortalLoginRequest:
+      type: object
+      required:
+      - username
+      - password
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 50
+        password:
+          type: string
+          minLength: 8
+          maxLength: 100
+        remember_me:
+          type: boolean
+          default: false
+        device_info:
+          type: object
+          properties:
+            device_id:
+              type: string
+            device_type:
+              type: string
+            os_version:
+              type: string
+            app_version:
+              type: string
+    VerifyOtpRequest:
+      type: object
+      required:
+      - session_token
+      - otp_code
+      properties:
+        session_token:
+          type: string
+        otp_code:
+          type: string
+          pattern: '^\d{6}$'
+    PortalUser:
+      type: object
+      required:
+      - id
+      - username
+      - role
+      - partner_id
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+          - owner
+          - manager
+          - staff
+          - viewer
+        partner_id:
+          type: string
+          format: uuid
+        permissions:
+          type: array
+          items:
+            type: string
+        last_login:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+    DashboardOverviewResponse:
+      type: object
+      required:
+      - kpis
+      - charts
+      - alerts
+      properties:
+        kpis:
+          $ref: '#/components/schemas/KPIData'
+        charts:
+          type: object
+          properties:
+            revenue_trend:
+              type: array
+              items:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  value:
+                    type: number
+            orders_trend:
+              type: array
+              items:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  value:
+                    type: integer
+        alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemAlert'
+        timeframe:
+          type: string
+    KPIData:
+      type: object
+      properties:
+        total_revenue:
+          type: object
+          properties:
+            current:
+              type: number
+              format: decimal
+            previous:
+              type: number
+              format: decimal
+            change_percent:
+              type: number
+              format: float
+        total_orders:
+          type: object
+          properties:
+            current:
+              type: integer
+            previous:
+              type: integer
+            change_percent:
+              type: number
+              format: float
+        average_order_value:
+          type: object
+          properties:
+            current:
+              type: number
+              format: decimal
+            previous:
+              type: number
+              format: decimal
+            change_percent:
+              type: number
+              format: float
+        customer_satisfaction:
+          type: object
+          properties:
+            current:
+              type: number
+              format: float
+            previous:
+              type: number
+              format: float
+            change_percent:
+              type: number
+              format: float
+    SystemAlert:
+      type: object
+      required:
+      - id
+      - type
+      - severity
+      - message
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+          - inventory
+          - finance
+          - operations
+          - security
+          - system
+        severity:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+        message:
+          type: string
+        action_required:
+          type: boolean
+        action_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+    RevenueAnalyticsResponse:
+      type: object
+      required:
+      - revenue_data
+      - breakdown
+      properties:
+        revenue_data:
+          type: object
+          properties:
+            total_revenue:
+              type: number
+              format: decimal
+            net_revenue:
+              type: number
+              format: decimal
+            commission_fee:
+              type: number
+              format: decimal
+            platform_fee:
+              type: number
+              format: decimal
+        breakdown:
+          type: object
+          properties:
+            by_payment_method:
+              type: object
+              additionalProperties:
+                type: number
+                format: decimal
+            by_time_period:
+              type: array
+              items:
+                type: object
+                properties:
+                  period:
+                    type: string
+                  revenue:
+                    type: number
+                    format: decimal
+                  orders_count:
+                    type: integer
+        trends:
+          type: object
+          properties:
+            growth_rate:
+              type: number
+              format: float
+            forecast:
+              type: object
+              properties:
+                next_month:
+                  type: number
+                  format: decimal
+                next_quarter:
+                  type: number
+                  format: decimal
+    BulkOperationResponse:
+      type: object
+      required:
+      - success
+      - processed_count
+      - failed_count
+      properties:
+        success:
+          type: boolean
+        processed_count:
+          type: integer
+        failed_count:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              item_id:
+                type: string
+              error:
+                type: string
+        job_id:
+          type: string
+          format: uuid
+    ExportResponse:
+      type: object
+      required:
+      - export_id
+      - status
+      - estimated_completion
+      properties:
+        export_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - processing
+          - completed
+          - failed
+        estimated_completion:
+          type: string
+          format: date-time
+        download_url:
+          type: string
+          format: uri
+        file_size_bytes:
+          type: integer
+    BulkOrderActionRequest:
+      type: object
+      required:
+      - order_ids
+      - action
+      properties:
+        order_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          minItems: 1
+          maxItems: 100
+        action:
+          type: string
+          enum:
+          - accept
+          - reject
+          - cancel
+          - prioritize
+          - deprioritize
+        reason:
+          type: string
+          maxLength: 500
+        additional_data:
+          type: object
+    ExportOrdersRequest:
+      type: object
+      required:
+      - filters
+      - format
+      properties:
+        filters:
+          type: object
+          properties:
+            status:
+              type: array
+              items:
+                type: string
+            date_range:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+            payment_status:
+              type: array
+              items:
+                type: string
+        format:
+          type: string
+          enum:
+          - csv
+          - excel
+          - pdf
+          - json
+        include_fields:
+          type: array
+          items:
+            type: string
+        email_notification:
+          type: boolean
+          default: false
+    ProductCatalogResponse:
+      type: object
+      required:
+      - products
+      - metadata
+      properties:
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        metadata:
+          type: object
+          properties:
+            total_products:
+              type: integer
+            active_products:
+              type: integer
+            low_stock_products:
+              type: integer
+            categories_count:
+              type: integer
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    BulkProductUpdateRequest:
+      type: object
+      required:
+      - product_ids
+      - updates
+      properties:
+        product_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          minItems: 1
+          maxItems: 500
+        updates:
+          type: object
+          properties:
+            price:
+              type: object
+              properties:
+                operation:
+                  type: string
+                  enum:
+                  - set
+                  - increase_percent
+                  - decrease_percent
+                value:
+                  type: number
+            status:
+              type: string
+              enum:
+              - active
+              - inactive
+            category:
+              type: string
+              format: uuid
+            tags:
+              type: array
+              items:
+                type: string
+    FinanceOverviewResponse:
+      type: object
+      required:
+      - overview
+      - profit_loss
+      - cash_flow
+      properties:
+        overview:
+          type: object
+          properties:
+            total_revenue:
+              type: number
+              format: decimal
+            total_expenses:
+              type: number
+              format: decimal
+            net_profit:
+              type: number
+              format: decimal
+            profit_margin:
+              type: number
+              format: float
+        profit_loss:
+          type: object
+          properties:
+            revenue:
+              type: number
+              format: decimal
+            cost_of_goods:
+              type: number
+              format: decimal
+            gross_profit:
+              type: number
+              format: decimal
+            operating_expenses:
+              type: number
+              format: decimal
+            net_profit:
+              type: number
+              format: decimal
+        cash_flow:
+          type: object
+          properties:
+            operating_activities:
+              type: number
+              format: decimal
+            investing_activities:
+              type: number
+              format: decimal
+            financing_activities:
+              type: number
+              format: decimal
+            net_cash_flow:
+              type: number
+              format: decimal
+    SalesReportResponse:
+      type: object
+      required:
+      - report_data
+      - metadata
+      properties:
+        report_data:
+          type: object
+          properties:
+            summary:
+              type: object
+              properties:
+                total_sales:
+                  type: number
+                  format: decimal
+                total_orders:
+                  type: integer
+                average_order_value:
+                  type: number
+                  format: decimal
+                top_products:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: string
+                        format: uuid
+                      product_name:
+                        type: string
+                      sales_quantity:
+                        type: integer
+                      revenue:
+                        type: number
+                        format: decimal
+            detailed_data:
+              type: array
+              items:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  orders_count:
+                    type: integer
+                  revenue:
+                    type: number
+                    format: decimal
+                  average_order_value:
+                    type: number
+                    format: decimal
+        metadata:
+          type: object
+          properties:
+            report_type:
+              type: string
+            generated_at:
+              type: string
+              format: date-time
+            date_range:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+    TeamManagementResponse:
+      type: object
+      required:
+      - team_members
+      - roles
+      properties:
+        team_members:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamMember'
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+        statistics:
+          type: object
+          properties:
+            total_members:
+              type: integer
+            active_members:
+              type: integer
+            roles_distribution:
+              type: object
+              additionalProperties:
+                type: integer
+    AuditLogsResponse:
+      type: object
+      required:
+      - logs
+      - pagination
+      properties:
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogEntry'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+        summary:
+          type: object
+          properties:
+            total_actions:
+              type: integer
+            critical_actions:
+              type: integer
+            date_range:
+              type: object
+              properties:
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+    SystemHealthResponse:
+      type: object
+      required:
+      - overall_status
+      - components
+      properties:
+        overall_status:
+          type: string
+          enum:
+          - healthy
+          - warning
+          - critical
+        components:
+          type: object
+          properties:
+            api_gateway:
+              $ref: '#/components/schemas/ComponentHealth'
+            database:
+              $ref: '#/components/schemas/ComponentHealth'
+            cache:
+              $ref: '#/components/schemas/ComponentHealth'
+            storage:
+              $ref: '#/components/schemas/ComponentHealth'
+            integrations:
+              $ref: '#/components/schemas/ComponentHealth'
+        uptime:
+          type: object
+          properties:
+            total_seconds:
+              type: integer
+            percentage:
+              type: number
+              format: float
+        last_incident:
+          type: object
+          properties:
+            timestamp:
+              type: string
+              format: date-time
+            description:
+              type: string
+            resolved:
+              type: boolean
+    ComponentHealth:
+      type: object
+      required:
+      - status
+      - response_time_ms
+      properties:
+        status:
+          type: string
+          enum:
+          - healthy
+          - degraded
+          - unhealthy
+        response_time_ms:
+          type: number
+        error_rate:
+          type: number
+          format: float
+        last_check:
+          type: string
+          format: date-time
+        message:
+          type: string
+    Product:
+      type: object
+      required:
+      - id
+      - name
+      - price
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+          format: decimal
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+        category:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string
+        stock_quantity:
+          type: integer
+        min_stock_level:
+          type: integer
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - draft
+          - discontinued
+        tags:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    TeamMember:
+      type: object
+      required:
+      - id
+      - name
+      - role
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - suspended
+        join_date:
+          type: string
+          format: date
+        performance_score:
+          type: number
+          format: float
+    Role:
+      type: object
+      required:
+      - id
+      - name
+      - permissions
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        is_system_role:
+          type: boolean
+    AuditLogEntry:
+      type: object
+      required:
+      - id
+      - timestamp
+      - user_id
+      - action
+      - resource_type
+      - resource_id
+      properties:
+        id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        user_id:
+          type: string
+          format: uuid
+        user_name:
+          type: string
+        action:
+          type: string
+        resource_type:
+          type: string
+        resource_id:
+          type: string
+          format: uuid
+        ip_address:
+          type: string
+        user_agent:
+          type: string
+        details:
+          type: object
+        severity:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+    PaginationMeta:
+      type: object
+      required:
+      - page
+      - limit
+      - total
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer

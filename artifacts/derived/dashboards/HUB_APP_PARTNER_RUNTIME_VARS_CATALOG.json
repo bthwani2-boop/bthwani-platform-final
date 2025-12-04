@@ -1,0 +1,137 @@
+[
+  {
+    "var_key": "VAR_APP_PARTNER_SESSION_TIMEOUT_MINUTES",
+    "scope": "APP-PARTNER",
+    "default_value": "30",
+    "service_ref": "PARTNER",
+    "description": "مهلة انتهاء الجلسة في تطبيق الشريك (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SESSION-TIMEOUT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_ORDER_REFRESH_INTERVAL_SECONDS",
+    "scope": "APP-PARTNER",
+    "default_value": "30",
+    "service_ref": "DSH",
+    "description": "فترة تحديث قائمة الطلبات تلقائياً (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-AUTO-REFRESH"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_CHAT_POLLING_INTERVAL_SECONDS",
+    "scope": "APP-PARTNER",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "فترة التحقق من الرسائل الجديدة في الدردشة (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-REAL-TIME-CHAT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_MAX_ORDERS_PER_DAY",
+    "scope": "APP-PARTNER",
+    "default_value": "200",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لعدد الطلبات المسموح بها يومياً لكل شريك",
+    "status": "ACTIVE",
+    "notes": "Guard: G-DAILY-ORDER-LIMIT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_INVENTORY_LOW_THRESHOLD",
+    "scope": "APP-PARTNER",
+    "default_value": "10",
+    "service_ref": "DSH",
+    "description": "الحد الأدنى للمخزون قبل إرسال تنبيه (بالنسبة المئوية)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-INVENTORY-ALERT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_AUTO_ACCEPT_TIMEOUT_SECONDS",
+    "scope": "APP-PARTNER",
+    "default_value": "120",
+    "service_ref": "DSH",
+    "description": "مهلة قبول الطلب تلقائياً (بالثواني)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-AUTO-ACCEPT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_MAX_PRODUCT_IMAGES",
+    "scope": "APP-PARTNER",
+    "default_value": "5",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لعدد الصور المسموح بها لكل منتج",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PRODUCT-IMAGES-LIMIT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_WALLET_MIN_WITHDRAWAL_AMOUNT",
+    "scope": "APP-PARTNER",
+    "default_value": "100",
+    "service_ref": "WLT",
+    "description": "الحد الأدنى لمبلغ السحب من المحفظة (بالريال)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-MIN-WITHDRAWAL"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_NOTIFICATION_BATCH_SIZE",
+    "scope": "APP-PARTNER",
+    "default_value": "50",
+    "service_ref": "PARTNER",
+    "description": "حجم دفعة الإشعارات المرسلة للشريك",
+    "status": "ACTIVE",
+    "notes": "Guard: G-NOTIFICATION-BATCH"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_OFFLINE_DATA_RETENTION_DAYS",
+    "scope": "APP-PARTNER",
+    "default_value": "7",
+    "service_ref": "PARTNER",
+    "description": "مدة الاحتفاظ بالبيانات المحلية في وضع عدم الاتصال (بالأيام)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-OFFLINE-DATA"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_LOCATION_UPDATE_INTERVAL_MINUTES",
+    "scope": "APP-PARTNER",
+    "default_value": "5",
+    "service_ref": "PARTNER",
+    "description": "فترة تحديث الموقع الجغرافي (بالدقائق)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-LOCATION-UPDATE"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_MAX_SLOTS_PER_DAY",
+    "scope": "APP-PARTNER",
+    "default_value": "8",
+    "service_ref": "DSH",
+    "description": "الحد الأقصى لعدد فترات الاستلام/التوصيل يومياً",
+    "status": "ACTIVE",
+    "notes": "Guard: G-SLOTS-LIMIT"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_DOCUMENT_MAX_SIZE_MB",
+    "scope": "APP-PARTNER",
+    "default_value": "10",
+    "service_ref": "PARTNER",
+    "description": "الحد الأقصى لحجم المستند المرفوع (بالميجابايت)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-DOCUMENT-SIZE"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_ORDER_HISTORY_RETENTION_MONTHS",
+    "scope": "APP-PARTNER",
+    "default_value": "12",
+    "service_ref": "DSH",
+    "description": "مدة الاحتفاظ بتاريخ الطلبات في التطبيق (بالأشهر)",
+    "status": "ACTIVE",
+    "notes": "Guard: G-HISTORY-RETENTION"
+  },
+  {
+    "var_key": "VAR_APP_PARTNER_PUSH_NOTIFICATION_ENABLED",
+    "scope": "APP-PARTNER",
+    "default_value": "true",
+    "service_ref": "PARTNER",
+    "description": "تفعيل إشعارات الدفع للشريك",
+    "status": "ACTIVE",
+    "notes": "Guard: G-PUSH-NOTIFICATIONS"
+  }
+]

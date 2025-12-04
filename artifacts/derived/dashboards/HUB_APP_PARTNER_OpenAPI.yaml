@@ -1,0 +1,3719 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Partner App API
+  description: Complete Partner Mobile App API for BThwani Platform
+  version: 1.0.0
+  contact:
+    name: BThwani Platform Support
+    email: support@bthwani.com
+servers:
+- url: https://api.bthwani.com
+  description: Production Server
+- url: https://staging-api.bthwani.com
+  description: Staging Server
+security:
+- bearerAuth: []
+paths:
+  /api/auth/login:
+    post:
+      operationId: authLogin
+      description: Authenticate partner using phone number and password
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - AUTH
+      x-action-id: login
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,RateLimit)
+      x-rbac-role: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+  /api/auth/verify:
+    post:
+      operationId: authVerifyOtp
+      description: Verify OTP code sent to partner's phone
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - AUTH
+      x-action-id: verify_otp
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,RateLimit)
+      x-rbac-role: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequest'
+  /api/partner/dashboard:
+    get:
+      operationId: partnerDashboardView
+      description: Get partner's main dashboard data including stats and recent activity
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerDashboardResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: dashboard_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+  /api/partner/stats:
+    get:
+      operationId: partnerStatsView
+      description: Get detailed statistics for the partner
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerStatsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: stats_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+  /api/dls/analytics:
+    get:
+      operationId: dshAnalyticsView
+      description: Get analytics data for partner's performance and sales
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerAnalyticsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: analytics_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+  /api/dls/orders/partner:
+    get:
+      operationId: dshOrdersList
+      description: Get paginated list of orders for the partner with filtering
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: list_orders
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - preparing
+          - ready
+          - dispatched
+          - delivered
+          - cancelled
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+  /api/dls/orders/{order_id}:
+    get:
+      operationId: dshOrderDetailsView
+      description: Get detailed information about a specific order
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: view_order_details
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/orders/{order_id}/accept:
+    post:
+      operationId: dshOrderAccept
+      description: Accept an order for processing
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: accept_order
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderActionRequest'
+  /api/dls/orders/{order_id}/reject:
+    post:
+      operationId: dshOrderReject
+      description: Reject an order with reason
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: reject_order
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRejectRequest'
+  /api/dls/orders/{order_id}/prepare:
+    post:
+      operationId: dshOrderPrepare
+      description: Start preparing an order
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: prepare_order
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/orders/{order_id}/ready:
+    post:
+      operationId: dshOrderReady
+      description: Mark order as ready for pickup/delivery
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: mark_ready
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/orders/{order_id}/dispatch:
+    post:
+      operationId: dshOrderDispatch
+      description: Dispatch order for delivery
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: dispatch_order
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/orders/{order_id}/cancel:
+    post:
+      operationId: dshOrderCancel
+      description: Cancel an order
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: cancel_order
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+  /api/dls/orders/{order_id}/chat/messages:
+    get:
+      operationId: dshOrderChatView
+      description: Get chat messages for an order
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessagesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: view_chat
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+    post:
+      operationId: dshOrderChatSend
+      description: Send a message in order chat
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessageResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: send_message
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+  /api/dls/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: dshOrderChatReadAck
+      description: Mark chat messages as read
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: mark_read
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/orders/{order_id}/notes:
+    get:
+      operationId: dshOrderNotesView
+      description: Get notes for an order
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderNotesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: view_notes
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      operationId: dshOrderNotesAdd
+      description: Add a note to an order
+      responses:
+        '201':
+          description: Note added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderNoteResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: add_note
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddNoteRequest'
+  /api/dls/orders/{order_id}/timeline:
+    get:
+      operationId: dshOrderTimelineView
+      description: Get order timeline/events
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderTimelineResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: view_timeline
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/products/partner:
+    get:
+      operationId: dshProductsList
+      description: Get partner's products list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: list_products
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: category_id
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - active
+          - inactive
+          - draft
+    post:
+      operationId: dshProductCreate
+      description: Create a new product
+      responses:
+        '201':
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: create_product
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductRequest'
+  /api/dls/products/{product_id}:
+    get:
+      operationId: dshProductDetailsView
+      description: Get product details
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: view_product
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      operationId: dshProductUpdate
+      description: Update product information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: update_product
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductRequest'
+    delete:
+      operationId: dshProductDelete
+      description: Delete a product
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: delete_product
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: product_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/dls/inventory:
+    get:
+      operationId: dshInventoryList
+      description: Get inventory list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: list_inventory
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: low_stock_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+  /api/dls/inventory/{item_id}:
+    patch:
+      operationId: dshInventoryUpdate
+      description: Update inventory item
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryItemResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: update_inventory
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateInventoryRequest'
+  /api/dls/partners/me/inventory/adjust:
+    post:
+      operationId: dshInventoryAdjust
+      description: Bulk adjust inventory levels
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: adjust_inventory
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkInventoryAdjustRequest'
+  /api/dls/partners/me/zones:
+    get:
+      operationId: dshZonesList
+      description: Get partner's delivery zones
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonesListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: list_zones
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: dshZonesUpdate
+      description: Update partner's delivery zones
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: update_zones
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateZonesRequest'
+  /api/dls/partners/me/policies:
+    get:
+      operationId: dshPoliciesList
+      description: Get partner's delivery policies
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PoliciesListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: list_policies
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: dshPoliciesUpdate
+      description: Update partner's delivery policies
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PoliciesResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: update_policies
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePoliciesRequest'
+  /api/dls/partners/me/slots:
+    get:
+      operationId: dshSlotsList
+      description: Get partner's time slots
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlotsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: list_slots
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    post:
+      operationId: dshSlotCreate
+      description: Create a new time slot
+      responses:
+        '201':
+          description: Slot created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlotResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: create_slot
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSlotRequest'
+  /api/dls/partners/me/slots/{slot_id}:
+    patch:
+      operationId: dshSlotUpdate
+      description: Update a time slot
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlotResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: update_slot
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSlotRequest'
+    delete:
+      operationId: dshSlotDelete
+      description: Delete a time slot
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DSH
+      x-action-id: delete_slot
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/wlt/wallet:
+    get:
+      operationId: wltWalletView
+      description: Get wallet information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WLT
+      x-action-id: wallet_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+  /api/wlt/wallet/balance:
+    get:
+      operationId: wltWalletBalanceView
+      description: Get current wallet balance
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletBalanceResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WLT
+      x-action-id: balance_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+  /api/wlt/wallet/transactions:
+    get:
+      operationId: wltTransactionsList
+      description: Get wallet transactions history
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WLT
+      x-action-id: list_transactions
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+  /api/wlt/settlements:
+    get:
+      operationId: wltSettlementsList
+      description: Get settlements list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WLT
+      x-action-id: list_settlements
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - processed
+          - paid
+          - failed
+  /api/wlt/settlements/{settlement_id}:
+    get:
+      operationId: wltSettlementDetailsView
+      description: Get settlement details
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WLT
+      x-action-id: settlement_details
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: settlement_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/wlt/wallet/summary:
+    get:
+      operationId: wltFinanceHomeView
+      description: Get finance home summary
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceSummaryResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - WLT
+      x-action-id: finance_home
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+  /api/partner/profile:
+    get:
+      operationId: partnerProfileView
+      description: Get partner profile information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerProfileResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: profile_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: partnerProfileUpdate
+      description: Update partner profile
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerProfileResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: profile_update
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+  /api/partner/settings:
+    get:
+      operationId: partnerSettingsView
+      description: Get partner settings
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSettingsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: settings_view
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: partnerSettingsUpdate
+      description: Update partner settings
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSettingsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: settings_update
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSettingsRequest'
+  /api/partner/bank-accounts:
+    get:
+      operationId: partnerBankAccountsList
+      description: Get partner's bank accounts
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccountsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: list_bank_accounts
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    post:
+      operationId: partnerBankAccountAdd
+      description: Add a new bank account
+      responses:
+        '201':
+          description: Bank account added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccountResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: add_bank_account
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddBankAccountRequest'
+  /api/partner/bank-accounts/{account_id}:
+    patch:
+      operationId: partnerBankAccountUpdate
+      description: Update bank account information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccountResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: update_bank_account
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBankAccountRequest'
+    delete:
+      operationId: partnerBankAccountDelete
+      description: Delete a bank account
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: delete_bank_account
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/partner/documents:
+    get:
+      operationId: partnerDocumentsList
+      description: Get partner's documents
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: list_documents
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    post:
+      operationId: partnerDocumentUpload
+      description: Upload a new document
+      responses:
+        '201':
+          description: Document uploaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: upload_document
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadDocumentRequest'
+  /api/partner/documents/{document_id}:
+    patch:
+      operationId: partnerDocumentUpdate
+      description: Update document information
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: update_document
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDocumentRequest'
+    delete:
+      operationId: partnerDocumentDelete
+      description: Delete a document
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericSuccessResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - PARTNER
+      x-action-id: delete_document
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/notifications:
+    get:
+      operationId: partnerNotificationsList
+      description: Get partner's notifications
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationsListResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - NOTIFICATIONS
+      x-action-id: list_notifications
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+      - name: unread_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+  /api/notifications/{notification_id}:
+    get:
+      operationId: partnerNotificationDetailsView
+      description: Get notification details
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationDetailsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - NOTIFICATIONS
+      x-action-id: notification_details
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - name: notification_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /api/notifications/settings:
+    get:
+      operationId: partnerNotificationSettingsView
+      description: Get notification settings
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettingsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - NOTIFICATIONS
+      x-action-id: notification_settings
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: partnerNotificationSettingsUpdate
+      description: Update notification settings
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettingsResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - NOTIFICATIONS
+      x-action-id: update_notification_settings
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNotificationSettingsRequest'
+  /api/partner/onboarding/splash:
+    get:
+      operationId: partnerSplashView
+      description: Get splash screen data for onboarding
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SplashScreenResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - ONBOARDING
+      x-action-id: splash_screen
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+  /api/partner/onboarding:
+    get:
+      operationId: partnerOnboardingMain
+      description: Get main onboarding data
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - ONBOARDING
+      x-action-id: onboarding_main
+      x-entity-code: APP-PARTNER
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: public
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Idempotency-Key:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        status:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+    GenericSuccessResponse:
+      type: object
+      required:
+      - success
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+    AuthResponse:
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      - partner
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        expires_in:
+          type: integer
+        token_type:
+          type: string
+          default: Bearer
+        partner:
+          $ref: '#/components/schemas/Partner'
+    LoginRequest:
+      type: object
+      required:
+      - phone_number
+      - password
+      properties:
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        password:
+          type: string
+          minLength: 6
+          maxLength: 100
+    VerifyOtpRequest:
+      type: object
+      required:
+      - phone_number
+      - otp_code
+      properties:
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        otp_code:
+          type: string
+          pattern: '^\d{6}$'
+    PartnerDashboardResponse:
+      type: object
+      required:
+      - today_stats
+      - recent_orders
+      - alerts
+      properties:
+        today_stats:
+          $ref: '#/components/schemas/DashboardStats'
+        recent_orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderSummary'
+        alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/DashboardAlert'
+    PartnerStatsResponse:
+      type: object
+      required:
+      - stats
+      properties:
+        stats:
+          $ref: '#/components/schemas/DetailedStats'
+    PartnerAnalyticsResponse:
+      type: object
+      required:
+      - analytics
+      properties:
+        analytics:
+          type: object
+          properties:
+            sales_trend:
+              type: array
+              items:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  revenue:
+                    type: number
+                  orders_count:
+                    type: integer
+            top_products:
+              type: array
+              items:
+                type: object
+                properties:
+                  product_id:
+                    type: string
+                    format: uuid
+                  product_name:
+                    type: string
+                  sales_count:
+                    type: integer
+                  revenue:
+                    type: number
+            customer_satisfaction:
+              type: number
+              format: float
+              minimum: 0
+              maximum: 5
+    OrdersListResponse:
+      type: object
+      required:
+      - orders
+      - pagination
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderSummary'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    OrderDetailsResponse:
+      type: object
+      required:
+      - order
+      properties:
+        order:
+          $ref: '#/components/schemas/Order'
+    OrderActionResponse:
+      type: object
+      required:
+      - success
+      - order
+      properties:
+        success:
+          type: boolean
+        order:
+          $ref: '#/components/schemas/Order'
+        message:
+          type: string
+    OrderRejectRequest:
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          type: string
+          enum:
+          - restaurant_closed
+          - out_of_stock
+          - high_demand
+          - delivery_issue
+          - other
+        notes:
+          type: string
+          maxLength: 500
+    OrderCancelRequest:
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          type: string
+          enum:
+          - customer_request
+          - payment_issue
+          - technical_problem
+          - other
+        notes:
+          type: string
+          maxLength: 500
+    ChatMessagesResponse:
+      type: object
+      required:
+      - messages
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    ChatMessageResponse:
+      type: object
+      required:
+      - message
+      properties:
+        message:
+          $ref: '#/components/schemas/ChatMessage'
+    SendMessageRequest:
+      type: object
+      required:
+      - message
+      properties:
+        message:
+          type: string
+          maxLength: 1000
+        attachments:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+                - image
+                - document
+              url:
+                type: string
+                format: uri
+              filename:
+                type: string
+    OrderNotesResponse:
+      type: object
+      required:
+      - notes
+      properties:
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderNote'
+    AddNoteRequest:
+      type: object
+      required:
+      - content
+      properties:
+        content:
+          type: string
+          maxLength: 1000
+        is_private:
+          type: boolean
+          default: false
+    OrderNoteResponse:
+      type: object
+      required:
+      - note
+      properties:
+        note:
+          $ref: '#/components/schemas/OrderNote'
+    OrderTimelineResponse:
+      type: object
+      required:
+      - events
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimelineEvent'
+    ProductsListResponse:
+      type: object
+      required:
+      - products
+      properties:
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    ProductResponse:
+      type: object
+      required:
+      - product
+      properties:
+        product:
+          $ref: '#/components/schemas/Product'
+    CreateProductRequest:
+      type: object
+      required:
+      - name
+      - price
+      - category_id
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+        price:
+          type: number
+          format: decimal
+          minimum: 0
+        category_id:
+          type: string
+          format: uuid
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+          maxItems: 5
+        is_available:
+          type: boolean
+          default: true
+    UpdateProductRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+        price:
+          type: number
+          format: decimal
+          minimum: 0
+        category_id:
+          type: string
+          format: uuid
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+          maxItems: 5
+        is_available:
+          type: boolean
+    InventoryListResponse:
+      type: object
+      required:
+      - inventory
+      properties:
+        inventory:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    InventoryItemResponse:
+      type: object
+      required:
+      - item
+      properties:
+        item:
+          $ref: '#/components/schemas/InventoryItem'
+    UpdateInventoryRequest:
+      type: object
+      required:
+      - quantity
+      properties:
+        quantity:
+          type: integer
+          minimum: 0
+        minimum_threshold:
+          type: integer
+          minimum: 0
+        notes:
+          type: string
+          maxLength: 200
+    BulkInventoryAdjustRequest:
+      type: object
+      required:
+      - adjustments
+      properties:
+        adjustments:
+          type: array
+          items:
+            type: object
+            properties:
+              product_id:
+                type: string
+                format: uuid
+              quantity:
+                type: integer
+              operation:
+                type: string
+                enum:
+                - set
+                - add
+                - subtract
+    ZonesListResponse:
+      type: object
+      required:
+      - zones
+      properties:
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/Zone'
+    ZonesResponse:
+      type: object
+      required:
+      - zones
+      properties:
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/Zone'
+    UpdateZonesRequest:
+      type: object
+      required:
+      - zones
+      properties:
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/ZoneUpdate'
+    PoliciesListResponse:
+      type: object
+      required:
+      - policies
+      properties:
+        policies:
+          $ref: '#/components/schemas/Policies'
+    PoliciesResponse:
+      type: object
+      required:
+      - policies
+      properties:
+        policies:
+          $ref: '#/components/schemas/Policies'
+    UpdatePoliciesRequest:
+      type: object
+      properties:
+        delivery_fee:
+          type: number
+          format: decimal
+          minimum: 0
+        minimum_order:
+          type: number
+          format: decimal
+          minimum: 0
+        preparation_time_minutes:
+          type: integer
+          minimum: 1
+          maximum: 120
+        accepts_cash:
+          type: boolean
+        accepts_card:
+          type: boolean
+        accepts_wallet:
+          type: boolean
+        auto_accept_orders:
+          type: boolean
+        max_daily_orders:
+          type: integer
+          minimum: 1
+    SlotsListResponse:
+      type: object
+      required:
+      - slots
+      properties:
+        slots:
+          type: array
+          items:
+            $ref: '#/components/schemas/Slot'
+    SlotResponse:
+      type: object
+      required:
+      - slot
+      properties:
+        slot:
+          $ref: '#/components/schemas/Slot'
+    CreateSlotRequest:
+      type: object
+      required:
+      - day_of_week
+      - start_time
+      - end_time
+      properties:
+        day_of_week:
+          type: integer
+          minimum: 0
+          maximum: 6
+        start_time:
+          type: string
+          pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        end_time:
+          type: string
+          pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        is_available:
+          type: boolean
+          default: true
+    UpdateSlotRequest:
+      type: object
+      properties:
+        day_of_week:
+          type: integer
+          minimum: 0
+          maximum: 6
+        start_time:
+          type: string
+          pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        end_time:
+          type: string
+          pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        is_available:
+          type: boolean
+    WalletResponse:
+      type: object
+      required:
+      - wallet
+      properties:
+        wallet:
+          $ref: '#/components/schemas/Wallet'
+    WalletBalanceResponse:
+      type: object
+      required:
+      - balance
+      properties:
+        balance:
+          type: number
+          format: decimal
+        available_balance:
+          type: number
+          format: decimal
+        pending_balance:
+          type: number
+          format: decimal
+    TransactionsListResponse:
+      type: object
+      required:
+      - transactions
+      properties:
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    SettlementsListResponse:
+      type: object
+      required:
+      - settlements
+      properties:
+        settlements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Settlement'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    SettlementDetailsResponse:
+      type: object
+      required:
+      - settlement
+      properties:
+        settlement:
+          $ref: '#/components/schemas/Settlement'
+    FinanceSummaryResponse:
+      type: object
+      required:
+      - summary
+      properties:
+        summary:
+          type: object
+          properties:
+            current_balance:
+              type: number
+              format: decimal
+            total_earned_today:
+              type: number
+              format: decimal
+            total_earned_week:
+              type: number
+              format: decimal
+            pending_settlements:
+              type: number
+              format: decimal
+            next_settlement_date:
+              type: string
+              format: date
+    PartnerProfileResponse:
+      type: object
+      required:
+      - profile
+      properties:
+        profile:
+          $ref: '#/components/schemas/Partner'
+    UpdateProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        phone_number:
+          type: string
+          pattern: '^\+[1-9]\d{1,14}$'
+        address:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+          maxLength: 1000
+        logo_url:
+          type: string
+          format: uri
+        cover_image_url:
+          type: string
+          format: uri
+    PartnerSettingsResponse:
+      type: object
+      required:
+      - settings
+      properties:
+        settings:
+          $ref: '#/components/schemas/PartnerSettings'
+    UpdateSettingsRequest:
+      type: object
+      properties:
+        notifications:
+          type: object
+          properties:
+            order_notifications:
+              type: boolean
+            chat_notifications:
+              type: boolean
+            payment_notifications:
+              type: boolean
+        privacy:
+          type: object
+          properties:
+            profile_visibility:
+              type: string
+              enum:
+              - public
+              - private
+            contact_visibility:
+              type: boolean
+        operations:
+          type: object
+          properties:
+            auto_accept_orders:
+              type: boolean
+            preparation_time_minutes:
+              type: integer
+              minimum: 1
+              maximum: 120
+    BankAccountsListResponse:
+      type: object
+      required:
+      - accounts
+      properties:
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/BankAccount'
+    BankAccountResponse:
+      type: object
+      required:
+      - account
+      properties:
+        account:
+          $ref: '#/components/schemas/BankAccount'
+    AddBankAccountRequest:
+      type: object
+      required:
+      - account_holder_name
+      - account_number
+      - bank_name
+      - iban
+      properties:
+        account_holder_name:
+          type: string
+          maxLength: 100
+        account_number:
+          type: string
+          maxLength: 50
+        bank_name:
+          type: string
+          maxLength: 100
+        iban:
+          type: string
+          maxLength: 34
+        swift_code:
+          type: string
+          maxLength: 11
+        is_default:
+          type: boolean
+          default: false
+    UpdateBankAccountRequest:
+      type: object
+      properties:
+        account_holder_name:
+          type: string
+          maxLength: 100
+        account_number:
+          type: string
+          maxLength: 50
+        bank_name:
+          type: string
+          maxLength: 100
+        iban:
+          type: string
+          maxLength: 34
+        swift_code:
+          type: string
+          maxLength: 11
+        is_default:
+          type: boolean
+    DocumentsListResponse:
+      type: object
+      required:
+      - documents
+      properties:
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+    DocumentResponse:
+      type: object
+      required:
+      - document
+      properties:
+        document:
+          $ref: '#/components/schemas/Document'
+    UploadDocumentRequest:
+      type: object
+      required:
+      - file
+      - document_type
+      properties:
+        file:
+          type: string
+          format: binary
+        document_type:
+          type: string
+          enum:
+          - business_license
+          - tax_certificate
+          - bank_statement
+          - identity_proof
+          - food_safety_certificate
+          - other
+        title:
+          type: string
+          maxLength: 100
+        expiry_date:
+          type: string
+          format: date
+    UpdateDocumentRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 100
+        expiry_date:
+          type: string
+          format: date
+        is_verified:
+          type: boolean
+    NotificationsListResponse:
+      type: object
+      required:
+      - notifications
+      properties:
+        notifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    NotificationDetailsResponse:
+      type: object
+      required:
+      - notification
+      properties:
+        notification:
+          $ref: '#/components/schemas/Notification'
+    NotificationSettingsResponse:
+      type: object
+      required:
+      - settings
+      properties:
+        settings:
+          $ref: '#/components/schemas/NotificationSettings'
+    UpdateNotificationSettingsRequest:
+      type: object
+      properties:
+        push_notifications:
+          type: boolean
+        email_notifications:
+          type: boolean
+        sms_notifications:
+          type: boolean
+        order_updates:
+          type: boolean
+        payment_updates:
+          type: boolean
+        promotional_messages:
+          type: boolean
+    SplashScreenResponse:
+      type: object
+      required:
+      - app_version
+      - features
+      properties:
+        app_version:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        maintenance_mode:
+          type: boolean
+    OnboardingResponse:
+      type: object
+      required:
+      - steps
+      properties:
+        steps:
+          type: array
+          items:
+            type: object
+            properties:
+              step_id:
+                type: string
+              title:
+                type: string
+              description:
+                type: string
+              is_completed:
+                type: boolean
+    Partner:
+      type: object
+      required:
+      - id
+      - name
+      - phone_number
+      - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+        status:
+          type: string
+          enum:
+          - active
+          - inactive
+          - suspended
+          - pending_verification
+        business_type:
+          type: string
+          enum:
+          - restaurant
+          - cafe
+          - grocery
+          - pharmacy
+          - other
+        address:
+          type: object
+          properties:
+            street:
+              type: string
+            city:
+              type: string
+            state:
+              type: string
+            postal_code:
+              type: string
+            country:
+              type: string
+            coordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  format: double
+                lng:
+                  type: number
+                  format: double
+        rating:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 5
+        total_orders:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    DashboardStats:
+      type: object
+      required:
+      - today_orders
+      - today_revenue
+      - pending_orders
+      properties:
+        today_orders:
+          type: integer
+        today_revenue:
+          type: number
+          format: decimal
+        pending_orders:
+          type: integer
+        completed_orders:
+          type: integer
+        average_rating:
+          type: number
+          format: float
+    DetailedStats:
+      type: object
+      properties:
+        total_orders:
+          type: integer
+        total_revenue:
+          type: number
+          format: decimal
+        average_order_value:
+          type: number
+          format: decimal
+        customer_satisfaction:
+          type: number
+          format: float
+        popular_times:
+          type: array
+          items:
+            type: object
+            properties:
+              hour:
+                type: integer
+              orders_count:
+                type: integer
+    DashboardAlert:
+      type: object
+      required:
+      - type
+      - message
+      properties:
+        type:
+          type: string
+          enum:
+          - warning
+          - error
+          - info
+        message:
+          type: string
+        action_required:
+          type: boolean
+        action_url:
+          type: string
+          format: uri
+    OrderSummary:
+      type: object
+      required:
+      - id
+      - status
+      - total_amount
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        customer_name:
+          type: string
+        status:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - preparing
+          - ready
+          - dispatched
+          - delivered
+          - cancelled
+        total_amount:
+          type: number
+          format: decimal
+        items_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        estimated_delivery_time:
+          type: string
+          format: date-time
+    Order:
+      type: object
+      required:
+      - id
+      - status
+      - customer
+      - items
+      - total_amount
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - preparing
+          - ready
+          - dispatched
+          - delivered
+          - cancelled
+        customer:
+          type: object
+          properties:
+            name:
+              type: string
+            phone_number:
+              type: string
+            location:
+              type: object
+              properties:
+                address:
+                  type: string
+                coordinates:
+                  type: object
+                  properties:
+                    lat:
+                      type: number
+                      format: double
+                    lng:
+                      type: number
+                      format: double
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              product_id:
+                type: string
+                format: uuid
+              product_name:
+                type: string
+              quantity:
+                type: integer
+              unit_price:
+                type: number
+                format: decimal
+              total_price:
+                type: number
+                format: decimal
+              special_instructions:
+                type: string
+        delivery_address:
+          type: object
+          properties:
+            street:
+              type: string
+            building:
+              type: string
+            apartment:
+              type: string
+            instructions:
+              type: string
+        payment_method:
+          type: string
+          enum:
+          - cash
+          - card
+          - wallet
+        total_amount:
+          type: number
+          format: decimal
+        delivery_fee:
+          type: number
+          format: decimal
+        tax_amount:
+          type: number
+          format: decimal
+        discount_amount:
+          type: number
+          format: decimal
+        created_at:
+          type: string
+          format: date-time
+        accepted_at:
+          type: string
+          format: date-time
+        estimated_preparation_time:
+          type: integer
+        estimated_delivery_time:
+          type: string
+          format: date-time
+    OrderActionRequest:
+      type: object
+      properties:
+        estimated_preparation_time:
+          type: integer
+          minimum: 1
+          maximum: 120
+        notes:
+          type: string
+          maxLength: 500
+    ChatMessage:
+      type: object
+      required:
+      - id
+      - sender_type
+      - message
+      - sent_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        sender_type:
+          type: string
+          enum:
+          - partner
+          - customer
+          - system
+        sender_name:
+          type: string
+        message:
+          type: string
+        attachments:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+              - image
+              - document
+              url:
+                type: string
+                format: uri
+              filename:
+                type: string
+        sent_at:
+          type: string
+          format: date-time
+        is_read:
+          type: boolean
+    OrderNote:
+      type: object
+      required:
+      - id
+      - content
+      - created_by
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        content:
+          type: string
+        created_by:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        is_private:
+          type: boolean
+    TimelineEvent:
+      type: object
+      required:
+      - id
+      - event_type
+      - description
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        event_type:
+          type: string
+          enum:
+          - order_created
+          - order_accepted
+          - order_preparing
+          - order_ready
+          - order_dispatched
+          - order_delivered
+          - order_cancelled
+          - note_added
+          - chat_message
+        description:
+          type: string
+        actor:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    Product:
+      type: object
+      required:
+      - id
+      - name
+      - price
+      - category_id
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+          format: decimal
+        category_id:
+          type: string
+          format: uuid
+        category_name:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+        is_available:
+          type: boolean
+        inventory_quantity:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    InventoryItem:
+      type: object
+      required:
+      - product_id
+      - quantity
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        product_name:
+          type: string
+        quantity:
+          type: integer
+        minimum_threshold:
+          type: integer
+        last_updated:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - in_stock
+          - low_stock
+          - out_of_stock
+    Zone:
+      type: object
+      required:
+      - id
+      - name
+      - coordinates
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        coordinates:
+          type: array
+          items:
+            type: object
+            properties:
+              lat:
+                type: number
+                format: double
+              lng:
+                type: number
+                format: double
+        delivery_fee:
+          type: number
+          format: decimal
+        minimum_order:
+          type: number
+          format: decimal
+        estimated_delivery_time:
+          type: integer
+        is_active:
+          type: boolean
+    ZoneUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        coordinates:
+          type: array
+          items:
+            type: object
+            properties:
+              lat:
+                type: number
+                format: double
+              lng:
+                type: number
+                format: double
+        delivery_fee:
+          type: number
+          format: decimal
+        minimum_order:
+          type: number
+          format: decimal
+        estimated_delivery_time:
+          type: integer
+        is_active:
+          type: boolean
+    Policies:
+      type: object
+      properties:
+        delivery_fee:
+          type: number
+          format: decimal
+        minimum_order:
+          type: number
+          format: decimal
+        preparation_time_minutes:
+          type: integer
+        accepts_cash:
+          type: boolean
+        accepts_card:
+          type: boolean
+        accepts_wallet:
+          type: boolean
+        auto_accept_orders:
+          type: boolean
+        max_daily_orders:
+          type: integer
+        operating_hours:
+          type: object
+          properties:
+            monday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            tuesday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            wednesday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            thursday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            friday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            saturday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+            sunday:
+              type: object
+              properties:
+                open:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+                close:
+                  type: string
+                  pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+    Slot:
+      type: object
+      required:
+      - id
+      - day_of_week
+      - start_time
+      - end_time
+      properties:
+        id:
+          type: string
+          format: uuid
+        day_of_week:
+          type: integer
+          minimum: 0
+          maximum: 6
+        start_time:
+          type: string
+          pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        end_time:
+          type: string
+          pattern: '^([01]?[0-9]|2[0-3]):[0-5][0-9]$'
+        is_available:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    Wallet:
+      type: object
+      required:
+      - balance
+      - available_balance
+      properties:
+        balance:
+          type: number
+          format: decimal
+        available_balance:
+          type: number
+          format: decimal
+        pending_balance:
+          type: number
+          format: decimal
+        currency:
+          type: string
+          default: SAR
+        last_updated:
+          type: string
+          format: date-time
+    Transaction:
+      type: object
+      required:
+      - id
+      - type
+      - amount
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+          - credit
+          - debit
+          - transfer
+          - fee
+          - refund
+        amount:
+          type: number
+          format: decimal
+        description:
+          type: string
+        order_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - pending
+          - completed
+          - failed
+    Settlement:
+      type: object
+      required:
+      - id
+      - amount
+      - status
+      - period_start
+      - period_end
+      properties:
+        id:
+          type: string
+          format: uuid
+        amount:
+          type: number
+          format: decimal
+        fee_amount:
+          type: number
+          format: decimal
+        net_amount:
+          type: number
+          format: decimal
+        status:
+          type: string
+          enum:
+          - pending
+          - processed
+          - paid
+          - failed
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        orders_count:
+          type: integer
+        bank_account_id:
+          type: string
+          format: uuid
+        processed_at:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+    PartnerSettings:
+      type: object
+      properties:
+        notifications:
+          type: object
+          properties:
+            order_notifications:
+              type: boolean
+            chat_notifications:
+              type: boolean
+            payment_notifications:
+              type: boolean
+        privacy:
+          type: object
+          properties:
+            profile_visibility:
+              type: string
+              enum:
+              - public
+              - private
+            contact_visibility:
+              type: boolean
+        operations:
+          type: object
+          properties:
+            auto_accept_orders:
+              type: boolean
+            preparation_time_minutes:
+              type: integer
+    BankAccount:
+      type: object
+      required:
+      - id
+      - account_holder_name
+      - account_number
+      - bank_name
+      - iban
+      properties:
+        id:
+          type: string
+          format: uuid
+        account_holder_name:
+          type: string
+        account_number:
+          type: string
+        bank_name:
+          type: string
+        iban:
+          type: string
+        swift_code:
+          type: string
+        is_default:
+          type: boolean
+        is_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    Document:
+      type: object
+      required:
+      - id
+      - document_type
+      - file_url
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_type:
+          type: string
+          enum:
+          - business_license
+          - tax_certificate
+          - bank_statement
+          - identity_proof
+          - food_safety_certificate
+          - other
+        title:
+          type: string
+        file_url:
+          type: string
+          format: uri
+        expiry_date:
+          type: string
+          format: date
+        is_verified:
+          type: boolean
+        uploaded_at:
+          type: string
+          format: date-time
+    Notification:
+      type: object
+      required:
+      - id
+      - type
+      - title
+      - message
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+          - order
+          - payment
+          - system
+          - promotional
+        title:
+          type: string
+        message:
+          type: string
+        is_read:
+          type: boolean
+        action_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+    NotificationSettings:
+      type: object
+      properties:
+        push_notifications:
+          type: boolean
+        email_notifications:
+          type: boolean
+        sms_notifications:
+          type: boolean
+        order_updates:
+          type: boolean
+        payment_updates:
+          type: boolean
+        promotional_messages:
+          type: boolean
+    PaginationMeta:
+      type: object
+      required:
+      - page
+      - limit
+      - total
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer

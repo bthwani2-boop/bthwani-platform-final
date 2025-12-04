@@ -1,0 +1,118 @@
+surface_id,screen_id,action_id,operation_id,method,path,rbac_role,trace_link_ok,notes
+app-captain,CAPTAIN_AUTH_LANDING,landing_page,captainLandingView,GET,/api/captain/landing,public,TRUE,صفحة البداية للتطبيق - شاشة الترحيب
+app-captain,CAPTAIN_AUTH_LOGIN,login,captainAuthLogin,POST,/api/auth/login,captain,TRUE,شاشة تسجيل الدخول للكابتن
+app-captain,CAPTAIN_AUTH_VERIFY,verify_otp,captainAuthVerifyOtp,POST,/api/auth/verify,captain,TRUE,شاشة التحقق من رمز OTP
+app-captain,CAPTAIN_AUTH_REGISTER,register,captainAuthRegister,POST,/api/auth/register,captain,TRUE,شاشة إنشاء حساب جديد للكابتن
+app-captain,CAPTAIN_ONBOARDING_SPLASH,splash_screen,captainSplashView,GET,/api/captain/onboarding/splash,public,TRUE,شاشة البداية للتهيئة
+app-captain,CAPTAIN_ONBOARDING_MAIN,onboarding_main,captainOnboardingMain,GET,/api/captain/onboarding,captain,TRUE,عملية التهيئة الأساسية للكابتن
+app-captain,CAPTAIN_ONBOARDING_DOCUMENTS,documents_upload,captainDocumentsUpload,POST,/api/captain/documents/upload,captain,TRUE,رفع المستندات المطلوبة (هوية، رخصة، مركبة)
+app-captain,CAPTAIN_ONBOARDING_STATUS,onboarding_status,captainOnboardingStatus,GET,/api/captain/onboarding/status,captain,TRUE,حالة مراجعة طلب الالتحاق
+app-captain,CAPTAIN_DASHBOARD_HOME,dashboard_home,captainDashboardHome,GET,/api/captain/dashboard,captain,TRUE,الصفحة الرئيسية للوحة تحكم الكابتن
+app-captain,CAPTAIN_DASHBOARD_STATS,dashboard_stats,captainDashboardStats,GET,/api/captain/dashboard/stats,captain,TRUE,إحصائيات الأداء والإيرادات
+app-captain,CAPTAIN_AVAILABILITY_TOGGLE,toggle_availability,captainToggleAvailability,PATCH,/api/captain/availability,captain,TRUE,تبديل حالة التوفر (متاح/غير متاح)
+app-captain,CAPTAIN_AVAILABILITY_SETTINGS,availability_settings,captainAvailabilitySettings,GET,/api/captain/availability/settings,captain,TRUE,إعدادات التوفر والمناطق
+app-captain,CAPTAIN_AVAILABILITY_SCHEDULE,schedule_settings,captainScheduleSettings,PATCH,/api/captain/availability/schedule,captain,TRUE,تحديد أوقات العمل
+app-captain,CAPTAIN_AVAILABILITY_ZONES,zones_selection,captainZonesSelection,PATCH,/api/captain/availability/zones,captain,TRUE,اختيار مناطق العمل
+app-captain,CAPTAIN_AVAILABILITY_SERVICES,services_selection,captainServicesSelection,PATCH,/api/captain/availability/services,captain,TRUE,اختيار الخدمات (DSH/AMN)
+app-captain,CAPTAIN_JOBS_OFFERS_LIST,jobs_offers_list,captainJobsOffersList,GET,/api/captain/jobs/offers,captain,TRUE,قائمة عروض العمل المتاحة
+app-captain,CAPTAIN_JOBS_FILTERS,jobs_filters,captainJobsFilters,GET,/api/captain/jobs/filters,captain,TRUE,فلترة عروض العمل حسب النوع والمنطقة
+app-captain,CAPTAIN_JOBS_OFFER_DSH,dsh_job_offer,captainDshJobOffer,GET,/api/captain/jobs/dsh/{job_id},captain,TRUE,عرض تفاصيل وظيفة توصيل
+app-captain,CAPTAIN_JOBS_OFFER_AMN,amn_job_offer,captainAmnJobOffer,GET,/api/captain/jobs/amn/{job_id},captain,TRUE,عرض تفاصيل وظيفة أمانة
+app-captain,CAPTAIN_JOBS_ACCEPT_DSH,accept_dsh_job,captainAcceptDshJob,POST,/api/captain/jobs/dsh/{job_id}/accept,captain,TRUE,قبول وظيفة توصيل
+app-captain,CAPTAIN_JOBS_ACCEPT_AMN,accept_amn_job,captainAcceptAmnJob,POST,/api/captain/jobs/amn/{job_id}/accept,captain,TRUE,قبول وظيفة أمانة
+app-captain,CAPTAIN_JOBS_REJECT_DSH,reject_dsh_job,captainRejectDshJob,POST,/api/captain/jobs/dsh/{job_id}/reject,captain,TRUE,رفض وظيفة توصيل
+app-captain,CAPTAIN_JOBS_REJECT_AMN,reject_amn_job,captainRejectAmnJob,POST,/api/captain/jobs/amn/{job_id}/reject,captain,TRUE,رفض وظيفة أمانة
+app-captain,CAPTAIN_DSH_ORDER_DETAILS,dsh_order_details,captainDshOrderDetails,GET,/api/dls/orders/{order_id},captain,TRUE,تفاصيل الطلب المفصلة (DSH)
+app-captain,CAPTAIN_DSH_ORDER_PICKUP,pickup_order,captainDshOrderPickup,POST,/api/dls/orders/{order_id}/pickup,captain,TRUE,تأكيد استلام الطلب من المتجر
+app-captain,CAPTAIN_DSH_ORDER_DELIVER,deliver_order,captainDshOrderDeliver,POST,/api/dls/orders/{order_id}/deliver,captain,TRUE,تأكيد تسليم الطلب للعميل
+app-captain,CAPTAIN_DSH_ORDER_POD_CODE,pod_code_entry,captainDshOrderPodCode,POST,/api/dls/orders/{order_id}/pod/verify,captain,TRUE,إدخال رمز إثبات التسليم
+app-captain,CAPTAIN_DSH_ORDER_POD_PHOTO,pod_photo_capture,captainDshOrderPodPhoto,POST,/api/dls/orders/{order_id}/pod/photo,captain,TRUE,التقاط صورة إثبات التسليم
+app-captain,CAPTAIN_DSH_ORDER_TRACKING,order_tracking,captainDshOrderTracking,GET,/api/dls/orders/{order_id}/tracking,captain,TRUE,تتبع الطلب على الخريطة
+app-captain,CAPTAIN_DSH_ORDER_CHAT,order_chat,captainDshOrderChat,GET,/api/dls/orders/{order_id}/chat/messages,captain,TRUE,محادثة مع المتجر أو العميل
+app-captain,CAPTAIN_DSH_ORDER_CHAT_SEND,send_chat_message,captainDshOrderChatSend,POST,/api/dls/orders/{order_id}/chat/messages,captain,TRUE,إرسال رسالة في المحادثة
+app-captain,CAPTAIN_DSH_ORDER_ETA,update_eta,captainDshOrderEta,PATCH,/api/dls/orders/{order_id}/eta,captain,TRUE,تحديث وقت الوصول المقدر
+app-captain,CAPTAIN_AMN_TRIP_DETAILS,amn_trip_details,captainAmnTripDetails,GET,/api/amn/trips/{trip_id},captain,TRUE,تفاصيل رحلة الأمانة
+app-captain,CAPTAIN_AMN_TRIP_START,start_trip,captainAmnTripStart,POST,/api/amn/trips/{trip_id}/start,captain,TRUE,بدء الرحلة
+app-captain,CAPTAIN_AMN_TRIP_COMPLETE,complete_trip,captainAmnTripComplete,POST,/api/amn/trips/{trip_id}/complete,captain,TRUE,إكمال الرحلة
+app-captain,CAPTAIN_AMN_TRIP_TRACKING,trip_tracking,captainAmnTripTracking,GET,/api/amn/trips/{trip_id}/tracking,captain,TRUE,تتبع الرحلة على الخريطة
+app-captain,CAPTAIN_AMN_TRIP_SOS,trip_sos,captainAmnTripSos,POST,/api/amn/trips/{trip_id}/sos,captain,TRUE,إرسال إشارة الطوارئ
+app-captain,CAPTAIN_AMN_TRIP_FARE,fare_summary,captainAmnTripFare,GET,/api/amn/trips/{trip_id}/fare,captain,TRUE,ملخص الأجرة والتكلفة
+app-captain,CAPTAIN_AMN_QUOTES_LIST,quotes_list,captainAmnQuotesList,GET,/api/amn/quotes,captain,TRUE,قائمة عروض الأسعار للرحلات
+app-captain,CAPTAIN_AMN_QUOTE_SUBMIT,submit_quote,captainAmnQuoteSubmit,POST,/api/amn/quotes/{quote_id}/submit,captain,TRUE,تقديم عرض سعر لرحلة
+app-captain,CAPTAIN_AMN_QUOTE_NEGOTIATE,negotiate_quote,captainAmnQuoteNegotiate,POST,/api/amn/quotes/{quote_id}/negotiate,captain,TRUE,مفاوضة على السعر
+app-captain,CAPTAIN_NAVIGATION_MAP,map_navigation,captainNavigationMap,GET,/api/captain/navigation/map,captain,TRUE,عرض الخريطة والتنقل
+app-captain,CAPTAIN_NAVIGATION_DIRECTIONS,get_directions,captainNavigationDirections,GET,/api/captain/navigation/directions,captain,TRUE,الحصول على اتجاهات الطريق
+app-captain,CAPTAIN_NAVIGATION_EXTERNAL,external_maps,captainNavigationExternal,POST,/api/captain/navigation/external,captain,TRUE,فتح خرائط خارجية
+app-captain,CAPTAIN_HEATMAP_VIEW,view_heatmap,captainHeatmapView,GET,/api/captain/heatmap,captain,TRUE,عرض المناطق الحارة والفرص
+app-captain,CAPTAIN_HEATMAP_FILTERS,heatmap_filters,captainHeatmapFilters,GET,/api/captain/heatmap/filters,captain,TRUE,فلترة المناطق حسب الخدمة والوقت
+app-captain,CAPTAIN_EARNINGS_HOME,earnings_home,captainEarningsHome,GET,/api/wlt/earnings,captain,TRUE,الصفحة الرئيسية للأرباح
+app-captain,CAPTAIN_EARNINGS_BREAKDOWN,earnings_breakdown,captainEarningsBreakdown,GET,/api/wlt/earnings/breakdown,captain,TRUE,تفصيل الأرباح حسب الخدمة والفترة
+app-captain,CAPTAIN_EARNINGS_TODAY,today_earnings,captainEarningsToday,GET,/api/wlt/earnings/today,captain,TRUE,أرباح اليوم
+app-captain,CAPTAIN_EARNINGS_WEEKLY,weekly_earnings,captainEarningsWeekly,GET,/api/wlt/earnings/weekly,captain,TRUE,أرباح الأسبوع
+app-captain,CAPTAIN_EARNINGS_MONTHLY,monthly_earnings,captainEarningsMonthly,GET,/api/wlt/earnings/monthly,captain,TRUE,أرباح الشهر
+app-captain,CAPTAIN_WALLET_BALANCE,wallet_balance,captainWalletBalance,GET,/api/wlt/wallet/balance,captain,TRUE,عرض رصيد المحفظة
+app-captain,CAPTAIN_WALLET_TRANSACTIONS,wallet_transactions,captainWalletTransactions,GET,/api/wlt/wallet/transactions,captain,TRUE,سجل معاملات المحفظة
+app-captain,CAPTAIN_PAYOUT_REQUEST,payout_request,captainPayoutRequest,POST,/api/wlt/payout/request,captain,TRUE,طلب سحب رصيد
+app-captain,CAPTAIN_PAYOUT_HISTORY,payout_history,captainPayoutHistory,GET,/api/wlt/payout/history,captain,TRUE,سجل طلبات السحب
+app-captain,CAPTAIN_PAYOUT_DETAILS,payout_details,captainPayoutDetails,GET,/api/wlt/payout/{payout_id},captain,TRUE,تفاصيل طلب سحب
+app-captain,CAPTAIN_SETTLEMENTS_LIST,settlements_list,captainSettlementsList,GET,/api/wlt/settlements,captain,TRUE,قائمة التسويات المالية
+app-captain,CAPTAIN_SETTLEMENT_DETAILS,settlement_details,captainSettlementDetails,GET,/api/wlt/settlements/{settlement_id},captain,TRUE,تفاصيل التسوية المالية
+app-captain,CAPTAIN_PROFILE_VIEW,profile_view,captainProfileView,GET,/api/captain/profile,captain,TRUE,عرض الملف الشخصي
+app-captain,CAPTAIN_PROFILE_UPDATE,profile_update,captainProfileUpdate,PATCH,/api/captain/profile,captain,TRUE,تحديث الملف الشخصي
+app-captain,CAPTAIN_PROFILE_RATING,profile_rating,captainProfileRating,GET,/api/captain/profile/rating,captain,TRUE,عرض التقييم والمراجعات
+app-captain,CAPTAIN_VEHICLE_INFO,vehicle_info,captainVehicleInfo,GET,/api/captain/vehicle,captain,TRUE,معلومات المركبة
+app-captain,CAPTAIN_VEHICLE_UPDATE,vehicle_update,captainVehicleUpdate,PATCH,/api/captain/vehicle,captain,TRUE,تحديث معلومات المركبة
+app-captain,CAPTAIN_VEHICLE_DOCUMENTS,vehicle_documents,captainVehicleDocuments,GET,/api/captain/vehicle/documents,captain,TRUE,مستندات المركبة
+app-captain,CAPTAIN_VEHICLE_MAINTENANCE,vehicle_maintenance,captainVehicleMaintenance,POST,/api/captain/vehicle/maintenance,captain,TRUE,الإبلاغ عن صيانة المركبة
+app-captain,CAPTAIN_DOCUMENTS_STATUS,documents_status,captainDocumentsStatus,GET,/api/captain/documents/status,captain,TRUE,حالة جميع المستندات
+app-captain,CAPTAIN_DOCUMENTS_UPLOAD,upload_documents,captainDocumentsUpload,POST,/api/captain/documents/upload,captain,TRUE,رفع مستندات جديدة
+app-captain,CAPTAIN_DOCUMENTS_EXPIRED,expired_documents,captainExpiredDocuments,GET,/api/captain/documents/expired,captain,TRUE,المستندات المنتهية الصلاحية
+app-captain,CAPTAIN_DOCUMENTS_RENEWAL,renew_documents,captainDocumentsRenewal,POST,/api/captain/documents/renewal,captain,TRUE,طلب تجديد المستندات
+app-captain,CAPTAIN_SETTINGS_VIEW,settings_view,captainSettingsView,GET,/api/captain/settings,captain,TRUE,عرض الإعدادات
+app-captain,CAPTAIN_SETTINGS_UPDATE,settings_update,captainSettingsUpdate,PATCH,/api/captain/settings,captain,TRUE,تحديث الإعدادات
+app-captain,CAPTAIN_SETTINGS_NOTIFICATIONS,notification_settings,captainNotificationSettings,GET,/api/notifications/settings,captain,TRUE,إعدادات الإشعارات
+app-captain,CAPTAIN_SETTINGS_LANGUAGE,language_settings,captainLanguageSettings,PATCH,/api/captain/settings/language,captain,TRUE,إعدادات اللغة
+app-captain,CAPTAIN_SETTINGS_PRIVACY,privacy_settings,captainPrivacySettings,PATCH,/api/captain/settings/privacy,captain,TRUE,إعدادات الخصوصية
+app-captain,CAPTAIN_NOTIFICATIONS_LIST,notifications_list,captainNotificationsList,GET,/api/notifications,captain,TRUE,قائمة الإشعارات
+app-captain,CAPTAIN_NOTIFICATIONS_DETAILS,notification_details,captainNotificationDetails,GET,/api/notifications/{notification_id},captain,TRUE,تفاصيل الإشعار
+app-captain,CAPTAIN_NOTIFICATIONS_MARK_READ,mark_notification_read,captainMarkNotificationRead,PATCH,/api/notifications/{notification_id}/read,captain,TRUE,تأكيد قراءة الإشعار
+app-captain,CAPTAIN_SUPPORT_CENTER,support_center,captainSupportCenter,GET,/api/captain/support,captain,TRUE,مركز المساعدة والدعم
+app-captain,CAPTAIN_SUPPORT_FAQ,support_faq,captainSupportFaq,GET,/api/captain/support/faq,captain,TRUE,الأسئلة الشائعة
+app-captain,CAPTAIN_SUPPORT_CONTACT,contact_support,captainContactSupport,POST,/api/captain/support/contact,captain,TRUE,الاتصال بالدعم الفني
+app-captain,CAPTAIN_SUPPORT_TICKETS,support_tickets,captainSupportTickets,GET,/api/captain/support/tickets,captain,TRUE,تذاكر الدعم المفتوحة
+app-captain,CAPTAIN_SUPPORT_TICKET_DETAILS,ticket_details,captainSupportTicketDetails,GET,/api/captain/support/tickets/{ticket_id},captain,TRUE,تفاصيل تذكرة الدعم
+app-captain,CAPTAIN_SAFETY_GUIDE,safety_guide,captainSafetyGuide,GET,/api/captain/safety/guide,captain,TRUE,دليل السلامة والأمان
+app-captain,CAPTAIN_SAFETY_EMERGENCY,emergency_contacts,captainEmergencyContacts,GET,/api/captain/safety/emergency,captain,TRUE,جهات الاتصال الطارئة
+app-captain,CAPTAIN_SAFETY_REPORT,report_incident,captainReportIncident,POST,/api/captain/safety/report,captain,TRUE,الإبلاغ عن حادث
+app-captain,CAPTAIN_SAFETY_TRAINING,safety_training,captainSafetyTraining,GET,/api/captain/safety/training,captain,TRUE,تدريبات السلامة
+app-captain,CAPTAIN_PERFORMANCE_VIEW,performance_view,captainPerformanceView,GET,/api/captain/performance,captain,TRUE,عرض الأداء الشخصي
+app-captain,CAPTAIN_PERFORMANCE_REPORTS,performance_reports,captainPerformanceReports,GET,/api/captain/performance/reports,captain,TRUE,تقارير الأداء التفصيلية
+app-captain,CAPTAIN_PERFORMANCE_GOALS,performance_goals,captainPerformanceGoals,GET,/api/captain/performance/goals,captain,TRUE,الأهداف والمؤشرات
+app-captain,CAPTAIN_PERFORMANCE_IMPROVEMENT,performance_improvement,captainPerformanceImprovement,GET,/api/captain/performance/improvement,captain,TRUE,نصائح تحسين الأداء
+app-captain,CAPTAIN_RATING_REVIEWS,rating_reviews,captainRatingReviews,GET,/api/captain/rating/reviews,captain,TRUE,التقييمات والمراجعات
+app-captain,CAPTAIN_RATING_DETAILS,rating_details,captainRatingDetails,GET,/api/captain/rating/{rating_id},captain,TRUE,تفاصيل تقييم محدد
+app-captain,CAPTAIN_RATING_RESPONSE,respond_to_rating,captainRatingResponse,POST,/api/captain/rating/{rating_id}/response,captain,TRUE,الرد على تقييم
+app-captain,CAPTAIN_REFERRAL_PROGRAM,referral_program,captainReferralProgram,GET,/api/captain/referral,captain,TRUE,برنامج الإحالة
+app-captain,CAPTAIN_REFERRAL_CODE,referral_code,captainReferralCode,GET,/api/captain/referral/code,captain,TRUE,رمز الإحالة الشخصي
+app-captain,CAPTAIN_REFERRAL_EARNINGS,referral_earnings,captainReferralEarnings,GET,/api/captain/referral/earnings,captain,TRUE,أرباح الإحالة
+app-captain,CAPTAIN_REFERRAL_HISTORY,referral_history,captainReferralHistory,GET,/api/captain/referral/history,captain,TRUE,سجل الإحالات
+app-captain,CAPTAIN_PROMOTIONS_ACTIVE,active_promotions,captainActivePromotions,GET,/api/captain/promotions/active,captain,TRUE,العروض الترويجية النشطة
+app-captain,CAPTAIN_PROMOTIONS_HISTORY,promotions_history,captainPromotionsHistory,GET,/api/captain/promotions/history,captain,TRUE,سجل العروض الترويجية
+app-captain,CAPTAIN_CHALLENGES_ACTIVE,active_challenges,captainActiveChallenges,GET,/api/captain/challenges/active,captain,TRUE,التحديات النشطة
+app-captain,CAPTAIN_CHALLENGES_JOIN,join_challenge,captainJoinChallenge,POST,/api/captain/challenges/{challenge_id}/join,captain,TRUE,المشاركة في تحدي
+app-captain,CAPTAIN_CHALLENGES_PROGRESS,challenge_progress,captainChallengeProgress,GET,/api/captain/challenges/{challenge_id}/progress,captain,TRUE,تقدم التحدي
+app-captain,CAPTAIN_CHALLENGES_REWARDS,challenge_rewards,captainChallengeRewards,GET,/api/captain/challenges/{challenge_id}/rewards,captain,TRUE,مكافآت التحدي
+app-captain,CAPTAIN_ANNOUNCEMENTS_LIST,announcements_list,captainAnnouncementsList,GET,/api/captain/announcements,captain,TRUE,قائمة الإعلانات والتنبيهات
+app-captain,CAPTAIN_ANNOUNCEMENTS_DETAILS,announcement_details,captainAnnouncementDetails,GET,/api/captain/announcements/{announcement_id},captain,TRUE,تفاصيل الإعلان
+app-captain,CAPTAIN_ANNOUNCEMENTS_MARK_READ,mark_announcement_read,captainMarkAnnouncementRead,PATCH,/api/captain/announcements/{announcement_id}/read,captain,TRUE,تأكيد قراءة الإعلان
+app-captain,CAPTAIN_FEEDBACK_SUBMIT,submit_feedback,captainFeedbackSubmit,POST,/api/captain/feedback,captain,TRUE,تقديم ملاحظات ومقترحات
+app-captain,CAPTAIN_FEEDBACK_HISTORY,feedback_history,captainFeedbackHistory,GET,/api/captain/feedback/history,captain,TRUE,سجل الملاحظات المقدمة
+app-captain,CAPTAIN_LOGOUT,logout,captainLogout,POST,/api/auth/logout,captain,TRUE,تسجيل الخروج من التطبيق
+app-captain,CAPTAIN_APP_UPDATE,check_app_update,captainAppUpdateCheck,GET,/api/captain/app/updates,captain,TRUE,التحقق من تحديثات التطبيق
+app-captain,CAPTAIN_APP_UPDATE_DOWNLOAD,download_update,captainAppUpdateDownload,POST,/api/captain/app/updates/download,captain,TRUE,تحميل تحديث التطبيق
+app-captain,CAPTAIN_DEVICE_INFO,device_info,captainDeviceInfo,GET,/api/captain/device/info,captain,TRUE,معلومات الجهاز والتطبيق
+app-captain,CAPTAIN_BATTERY_STATUS,battery_status,captainBatteryStatus,GET,/api/captain/device/battery,captain,TRUE,حالة البطارية
+app-captain,CAPTAIN_NETWORK_STATUS,network_status,captainNetworkStatus,GET,/api/captain/device/network,captain,TRUE,حالة الشبكة والاتصال
+app-captain,CAPTAIN_LOCATION_PERMISSION,location_permission,captainLocationPermission,GET,/api/captain/permissions/location,captain,TRUE,حالة إذن الموقع الجغرافي
+app-captain,CAPTAIN_CAMERA_PERMISSION,camera_permission,captainCameraPermission,GET,/api/captain/permissions/camera,captain,TRUE,حالة إذن الكاميرا
+app-captain,CAPTAIN_STORAGE_PERMISSION,storage_permission,captainStoragePermission,GET,/api/captain/permissions/storage,captain,TRUE,حالة إذن التخزين

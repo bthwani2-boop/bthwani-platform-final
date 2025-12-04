@@ -1,0 +1,455 @@
+[
+    {
+        "var_key": "VAR_AMN_OPS_ADMIN_IDS",
+        "scope": "GLOBAL",
+        "default_value": "",
+        "service_ref": "GLOBAL",
+        "description": "قائمة معرفات المستخدمين للمدراء/العمليات الذين يجب إشعارهم عند SOS (مفصولة بفواصل)",
+        "status": "DRAFT",
+        "notes": "Format: comma-separated user IDs; Scope: City>Global"
+    },
+    {
+        "var_key": "VAR_AMN_SOS_EMERGENCY_CONTACTS_DEFAULT",
+        "scope": "GLOBAL",
+        "default_value": "[]",
+        "service_ref": "AMN",
+        "description": "قائمة جهات اتصال الطوارئ الافتراضية (JSON array)",
+        "status": "DRAFT",
+        "notes": "Format: [{\\type\\\":\\\"phone\\\"|\\\"whatsapp\\\"|\\\"email\\\"",
+        "null": [
+            "\\\"value\\\":\\\"...\\\"}]\""
+        ]
+    },
+    {
+        "var_key": "VAR_API_CLIENT_BASE_URL",
+        "scope": "GLOBAL",
+        "default_value": "https://api.bthwani.com",
+        "service_ref": "GLOBAL",
+        "description": "Base URL consumed by @bthwani/api-clients",
+        "status": "LOCKED",
+        "notes": "Changes require decision and oas:all"
+    },
+    {
+        "var_key": "VAR_CHAT_RETENTION_DAYS",
+        "scope": "GLOBAL",
+        "default_value": "30",
+        "service_ref": "GLOBAL",
+        "description": "عدد أيام الاحتفاظ بسجلات الدردشة",
+        "status": "DRAFT",
+        "notes": "Requires privacy approval"
+    },
+    {
+        "var_key": "VAR_HEATMAP_CACHE_TTL_SEC",
+        "scope": "GLOBAL",
+        "default_value": "30",
+        "service_ref": "GLOBAL",
+        "description": "مدة تخزين الكاش بالثواني لبيانات الخريطة الحرارية",
+        "status": "DRAFT",
+        "notes": "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل/تعطيل الخريطة الحرارية عالمياً",
+        "status": "DRAFT",
+        "notes": "Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_MATERIALIZED_VIEW_REFRESH_MIN",
+        "scope": "GLOBAL",
+        "default_value": "5",
+        "service_ref": "GLOBAL",
+        "description": "فترة تحديث Materialized View بالدقائق للخريطة الحرارية",
+        "status": "DRAFT",
+        "notes": "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_MAX_TILES",
+        "scope": "GLOBAL",
+        "default_value": "1000",
+        "service_ref": "GLOBAL",
+        "description": "الحد الأقصى لعدد المربعات في استعلام الخريطة الحرارية",
+        "status": "DRAFT",
+        "notes": "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_PRIVACY_MASK_RADIUS_M",
+        "scope": "GLOBAL",
+        "default_value": "100",
+        "service_ref": "GLOBAL",
+        "description": "نصف قطر الإخفاء بالأمتار (لا تظهر مواقع ضمن X متر من موقع دقيق)",
+        "status": "DRAFT",
+        "notes": "Guard: G-PRIVACY-EXPORT; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_PRIVACY_MIN_POINTS",
+        "scope": "GLOBAL",
+        "default_value": "5",
+        "service_ref": "GLOBAL",
+        "description": "الحد الأدنى لعدد النقاط (طلبات/كباتن) لإظهار المربع في الخريطة الحرارية",
+        "status": "DRAFT",
+        "notes": "Guard: G-PRIVACY-EXPORT; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_REFRESH_SEC",
+        "scope": "GLOBAL",
+        "default_value": "60",
+        "service_ref": "GLOBAL",
+        "description": "فترة التحديث بالثواني للخريطة الحرارية (DASH-OPS/FLEET/CAPTAIN)",
+        "status": "DRAFT",
+        "notes": "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_REFRESH_SEC_PRO",
+        "scope": "GLOBAL",
+        "default_value": "300",
+        "service_ref": "GLOBAL",
+        "description": "فترة التحديث بالثواني للخريطة الحرارية للشريك برو",
+        "status": "DRAFT",
+        "notes": "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key": "VAR_HEATMAP_TILE_SIZE_M",
+        "scope": "GLOBAL",
+        "default_value": "500",
+        "service_ref": "GLOBAL",
+        "description": "حجم المربع بالأمتار للخريطة الحرارية (500m × 500m)",
+        "status": "DRAFT",
+        "notes": "Guard: G-BAR-PERF≤150ms; Scope: Global"
+    },
+    {
+        "var_key": "VAR_IDEMPOTENCY_TTL_HOURS",
+        "scope": "GLOBAL",
+        "default_value": "24",
+        "service_ref": "GLOBAL",
+        "description": "مدة صلاحية مفاتيح Idempotency قبل السماح بإعادة الاستخدام (بالساعات)",
+        "status": "DRAFT",
+        "notes": "يُستخدم من حارس G-IDEMPOTENCY؛ التخزين في مخزن مركزي (مثلاً Redis)"
+    },
+    {
+        "var_key": "VAR_INFRA_API_BASE_URL_RENDER",
+        "scope": "GLOBAL",
+        "default_value": "PLACEHOLDER_RENDER_API_URL",
+        "service_ref": "GLOBAL",
+        "description": "Base URL لـ Render API",
+        "status": "DRAFT",
+        "notes": "Vault reference - لا تخزن في الكود"
+    },
+    {
+        "var_key": "VAR_INFRA_CDN_PROVIDER",
+        "scope": "GLOBAL",
+        "default_value": "bunny",
+        "service_ref": "GLOBAL",
+        "description": "مزوّد CDN",
+        "status": "DRAFT",
+        "notes": "قابل للتغيير من لوحة التحكم"
+    },
+    {
+        "var_key": "VAR_INFRA_DB_CLUSTER_URI",
+        "scope": "GLOBAL",
+        "default_value": "PLACEHOLDER_DB_CLUSTER_URI",
+        "service_ref": "GLOBAL",
+        "description": "Database cluster URI",
+        "status": "DRAFT",
+        "notes": "Vault reference - encrypted"
+    },
+    {
+        "var_key": "VAR_INFRA_MONITORING_PROVIDER",
+        "scope": "GLOBAL",
+        "default_value": "grafana",
+        "service_ref": "GLOBAL",
+        "description": "مزوّد Monitoring",
+        "status": "DRAFT",
+        "notes": "Grafana/Prometheus/OpenTelemetry"
+    },
+    {
+        "var_key": "VAR_LEDGER_STEPUP_REQUIRED",
+        "scope": "GLOBAL",
+        "default_value": "ENABLED",
+        "service_ref": "WLT",
+        "description": "تفعيل خطوة التحقق الإضافية للعمليات المالية الحساسة",
+        "status": "DRAFT",
+        "notes": "[TBD] confirmation from finance"
+    },
+    {
+        "var_key": "VAR_MASTER_OAS_VERSION",
+        "scope": "GLOBAL",
+        "default_value": "2.0.0",
+        "service_ref": "MASTER-OAS",
+        "description": "Head version of oas/Master_OpenAPI.yaml",
+        "status": "LOCKED",
+        "notes": "Governed by DEC-OAS-BRIDGE-2025-11-20"
+    },
+    {
+        "var_key": "VAR_OAS_OPENAPI_PURITY_THRESHOLD",
+        "scope": "GLOBAL",
+        "default_value": "0.98",
+        "service_ref": "GLOBAL",
+        "description": "Target parity ratio for SSoT services (KWD/MRF/KNZ/ESF/AMN)",
+        "status": "LOCKED",
+        "notes": "G-PARITY-OPENAPI guard fail mode threshold"
+    },
+    {
+        "var_key": "VAR_PARTNER_DASHBOARD_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "DSH",
+        "description": "تفعيل لوحة تحكم الشركاء",
+        "status": "READY",
+        "notes": "Scope: Global; Controls partner dashboard access"
+    },
+    {
+        "var_key": "VAR_PARTNER_MEDIA_MAX_SIZE_MB",
+        "scope": "GLOBAL",
+        "default_value": "10",
+        "service_ref": "DSH",
+        "description": "الحد الأقصى لحجم ملف الوسائط بالميجابايت",
+        "status": "READY",
+        "notes": "Scope: Global; Maximum media file size"
+    },
+    {
+        "var_key": "VAR_PARTNER_PAYMENT_METHODS_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "cash,card,wallet",
+        "service_ref": "DSH",
+        "description": "طرق الدفع المفعلة للشركاء",
+        "status": "READY",
+        "notes": "Scope: Global; Comma-separated payment methods"
+    },
+    {
+        "var_key": "VAR_PARTNER_SETTLEMENT_AUTO_PROCESS",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "FIN",
+        "description": "معالجة التسويات تلقائياً",
+        "status": "READY",
+        "notes": "Scope: Global; Auto-process settlements"
+    },
+    {
+        "var_key": "VAR_PARTNER_SUPPORT_HOURS",
+        "scope": "GLOBAL",
+        "default_value": "24/7",
+        "service_ref": "DSH",
+        "description": "ساعات دعم الشركاء",
+        "status": "READY",
+        "notes": "Scope: Global; Partner support hours"
+    },
+    {
+        "var_key": "VAR_RUNTIME_TIMEZONE",
+        "scope": "GLOBAL",
+        "default_value": "Asia/Aden",
+        "service_ref": "GLOBAL",
+        "description": "المنطقة الزمنية الافتراضية لجميع الخدمات",
+        "status": "LOCKED",
+        "notes": "مذكور في AI GUIDE"
+    },
+    {
+        "var_key": "VAR_SEARCH_AUTOSUGGEST_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل ميزة الاقتراحات الفورية في البحث (Typeahead)",
+        "status": "DRAFT",
+        "notes": "Scope: Global; يمكن تخصيص السلوك عبر محرك البحث الموحد"
+    },
+    {
+        "var_key": "VAR_SEARCH_AUTOSUGGEST_MIN_CHARS",
+        "scope": "GLOBAL",
+        "default_value": "2",
+        "service_ref": "GLOBAL",
+        "description": "أدنى عدد حروف لتفعيل الاقتراحات الفورية",
+        "status": "DRAFT",
+        "notes": "Default: 2; يجب موازنته مع الأداء وتجربة المستخدم"
+    },
+    {
+        "var_key": "VAR_SEARCH_IMAGE_PROVIDER",
+        "scope": "GLOBAL",
+        "default_value": "google",
+        "service_ref": "GLOBAL",
+        "description": "مزوّد Image Search",
+        "status": "DRAFT",
+        "notes": "google/azure/aws - Default: DISABLED"
+    },
+    {
+        "var_key": "VAR_SEARCH_VOICE_ENABLED_GLOBAL",
+        "scope": "GLOBAL",
+        "default_value": "false",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل Voice Search عالمياً",
+        "status": "DRAFT",
+        "notes": "يتطلب قرار تفعيل - حالياً معطل"
+    },
+    {
+        "var_key": "VAR_SEARCH_VOICE_PROVIDER",
+        "scope": "GLOBAL",
+        "default_value": "google",
+        "service_ref": "GLOBAL",
+        "description": "مزوّد Voice Search",
+        "status": "DRAFT",
+        "notes": "google/azure/aws - Default: DISABLED"
+    },
+    {
+        "var_key": "VAR_SITE_CANONICAL_HOST",
+        "scope": "GLOBAL",
+        "default_value": "bthwani.com",
+        "service_ref": "GLOBAL",
+        "description": "الموقع الأساسي للموقع التسويقي",
+        "status": "DRAFT",
+        "notes": "Default: bthwani.com; Scope: Global"
+    },
+    {
+        "var_key": "VAR_STEPUP_SESSION_EXPIRY_MIN",
+        "scope": "GLOBAL",
+        "default_value": "5",
+        "service_ref": "GLOBAL",
+        "description": "مدة صلاحية جلسة Step-Up (بالدقائق)",
+        "status": "DRAFT",
+        "notes": "بعدها يلزم إعادة التحقق قبل أي فعل حساس جديد"
+    },
+    {
+        "var_key": "VAR_SVC_ESF_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "ESF",
+        "description": "تفعيل/تعطيل خدمة اسعِفني (ESF) عالمياً",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Service>Global"
+    },
+    {
+        "var_key": "VAR_SVC_MRF_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "MRF",
+        "description": "تفعيل/تعطيل خدمة معروف (MRF) عالمياً",
+        "status": "DRAFT",
+        "notes": "Scope: Zone>City>Service>Global"
+    },
+    {
+        "var_key": "VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN",
+        "scope": "GLOBAL",
+        "default_value": "10000",
+        "service_ref": "WLT",
+        "description": "عتبة المبالغ الصغيرة التي يمكن تسويتها في أي وقت مع تحمل الشريك لرسوم الإيداع",
+        "status": "DRAFT",
+        "notes": "Guard: G-LEDGER-INVARIANTS; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_DEEPLINKS_ENABLED",
+        "scope": "GLOBAL",
+        "default_value": "true",
+        "service_ref": "GLOBAL",
+        "description": "تفعيل Deep Links في الويب-آب",
+        "status": "DRAFT",
+        "notes": "Default: true; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_AMN_MODE",
+        "scope": "GLOBAL",
+        "default_value": "info_only",
+        "service_ref": "AMN",
+        "description": "وضع خدمة AMN في الويب (full/info_only/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: info_only; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_ARB_MODE",
+        "scope": "GLOBAL",
+        "default_value": "full",
+        "service_ref": "ARB",
+        "description": "وضع خدمة ARB في الويب (full/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: full; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_ESF_MODE",
+        "scope": "GLOBAL",
+        "default_value": "full",
+        "service_ref": "ESF",
+        "description": "وضع خدمة ESF في الويب (full/browse_only/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: full; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_KNZ_MODE",
+        "scope": "GLOBAL",
+        "default_value": "browse_only",
+        "service_ref": "KNZ",
+        "description": "وضع خدمة KNZ في الويب (full/browse_only/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: browse_only; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_KWD_MODE",
+        "scope": "GLOBAL",
+        "default_value": "search_details_only",
+        "service_ref": "KWD",
+        "description": "وضع خدمة KWD في الويب (full/search_details_only/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: search_details_only; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_MRF_MODE",
+        "scope": "GLOBAL",
+        "default_value": "full",
+        "service_ref": "MRF",
+        "description": "وضع خدمة MRF في الويب (full/browse_only/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: full; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_SND_MODE",
+        "scope": "GLOBAL",
+        "default_value": "full",
+        "service_ref": "SND",
+        "description": "وضع خدمة SND في الويب (full/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: full; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_FEATURE_WLT_MODE",
+        "scope": "GLOBAL",
+        "default_value": "embedded_only",
+        "service_ref": "WLT",
+        "description": "وضع خدمة WLT في الويب (embedded_only/hidden)",
+        "status": "DRAFT",
+        "notes": "Default: embedded_only; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBAPP_ROBOTS_INDEX",
+        "scope": "GLOBAL",
+        "default_value": "noindex",
+        "service_ref": "GLOBAL",
+        "description": "سياسة فهرسة محركات البحث للويب-آب (noindex/index)",
+        "status": "DRAFT",
+        "notes": "Default: noindex; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WEBHOOK_REPLAY_WINDOW_SEC",
+        "scope": "GLOBAL",
+        "default_value": "300",
+        "service_ref": "GLOBAL",
+        "description": "نافذة منع إعادة تشغيل Webhook (بالثواني)",
+        "status": "DRAFT",
+        "notes": "يُستخدم مع حارس G-WEBHOOK-HMAC≤300s; يتطلب تخزين nonces/معرفات الطلبات"
+    },
+    {
+        "var_key": "VAR_WLT_PROVIDER_PRIMARY",
+        "scope": "GLOBAL",
+        "default_value": "kuraimi_epay",
+        "service_ref": "WLT",
+        "description": "مزوّد المحفظة/الدفع الأساسي",
+        "status": "DRAFT",
+        "notes": "Guard: G-LEDGER-INVARIANTS; Scope: Global"
+    },
+    {
+        "var_key": "VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX",
+        "scope": "GLOBAL",
+        "default_value": "500",
+        "service_ref": "WLT",
+        "description": "أقصى عدد قيود لكل دفعة تسوية في WLT",
+        "status": "DRAFT",
+        "notes": "للتحكم في حجم دفعات التسوية والأداء"
+    }
+]
