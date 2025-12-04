@@ -1,0 +1,412 @@
+{
+  "scan_timestamp": "2025-12-04T20:39:11.846635",
+  "repository_statistics": {
+    "total_files": 4875,
+    "total_directories": 1005,
+    "total_size_mb": 200.25,
+    "by_extension": {
+      ".ts": 1485,
+      ".md": 1021,
+      ".tsx": 408,
+      ".csv": 349,
+      ".json": 348,
+      ".py": 339,
+      ".js": 248,
+      ".ps1": 206,
+      ".map": 118,
+      ".txt": 96,
+      ".yaml": 61,
+      "no_extension": 28,
+      ".yml": 20,
+      ".backup2": 16,
+      ".sh": 16,
+      ".png": 10,
+      ".css": 10,
+      ".Dockerfile": 8,
+      ".rego": 8,
+      ".xml": 7
+    },
+    "by_directory": {
+      "web": {
+        "files": 648,
+        "size_mb": 47.3
+      },
+      "registry": {
+        "files": 87,
+        "size_mb": 38.52
+      },
+      "reports": {
+        "files": 911,
+        "size_mb": 37.26
+      },
+      "tools": {
+        "files": 16,
+        "size_mb": 20.41
+      },
+      "artifacts": {
+        "files": 168,
+        "size_mb": 14.35
+      },
+      "backups": {
+        "files": 22,
+        "size_mb": 14.34
+      },
+      "legacy": {
+        "files": 198,
+        "size_mb": 7.75
+      },
+      "scripts": {
+        "files": 648,
+        "size_mb": 4.42
+      },
+      "services": {
+        "files": 935,
+        "size_mb": 3.3
+      },
+      "oas": {
+        "files": 31,
+        "size_mb": 2.92
+      },
+      "guards": {
+        "files": 37,
+        "size_mb": 2.66
+      },
+      "docs": {
+        "files": 193,
+        "size_mb": 2.14
+      },
+      "apps": {
+        "files": 404,
+        "size_mb": 1.28
+      },
+      "src": {
+        "files": 269,
+        "size_mb": 0.8
+      },
+      "libs": {
+        "files": 28,
+        "size_mb": 0.7
+      },
+      "root": {
+        "files": 22,
+        "size_mb": 0.64
+      },
+      "traces": {
+        "files": 18,
+        "size_mb": 0.31
+      },
+      "ops": {
+        "files": 1,
+        "size_mb": 0.25
+      },
+      "shared": {
+        "files": 78,
+        "size_mb": 0.21
+      },
+      "infra": {
+        "files": 42,
+        "size_mb": 0.18
+      }
+    }
+  },
+  "ssot_verification": {
+    "all_files_ok": true,
+    "files": {
+      "oas/Master_OpenAPI.yaml": {
+        "status": "OK",
+        "size_kb": 873.6,
+        "exists": true
+      },
+      "registry/SSOT_INDEX.json": {
+        "status": "OK",
+        "size_kb": 19.96,
+        "exists": true
+      },
+      "traces/TRACE_TABLE.csv": {
+        "status": "OK",
+        "size_kb": 186.03,
+        "exists": true
+      },
+      "traces/TRACE_EXCEPTIONS.yaml": {
+        "status": "OK",
+        "size_kb": 29.0,
+        "exists": true
+      },
+      "runtime/RUNTIME_VARS_CATALOG.csv": {
+        "status": "OK",
+        "size_kb": 102.27,
+        "exists": true
+      },
+      "config/STRUCT_REPO_TREE_TARGET.json": {
+        "status": "OK",
+        "size_kb": 10.18,
+        "exists": true
+      }
+    }
+  },
+  "master_registry_verification": {
+    "total_expected": 9,
+    "missing_count": 9,
+    "missing_files": [
+      "registry/master/Master_ALL_OPERATIONS.json",
+      "registry/master/Master_ALL_SCREENS.json",
+      "registry/master/Master_ALL_TRACES.json",
+      "registry/master/Master_ALL_VARS.json",
+      "registry/master/Master_DASHBOARDS.json",
+      "registry/master/Master_IA_MAP.json",
+      "registry/master/Master_SERVICES.json",
+      "registry/master/Master_OPERATIONS_CATALOG.csv",
+      "registry/master/Master_SCREENS_CATALOG.csv"
+    ],
+    "files": {
+      "registry/master/Master_ALL_OPERATIONS.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_ALL_SCREENS.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_ALL_TRACES.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_ALL_VARS.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_DASHBOARDS.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_IA_MAP.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_SERVICES.json": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_OPERATIONS_CATALOG.csv": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      },
+      "registry/master/Master_SCREENS_CATALOG.csv": {
+        "status": "MISSING",
+        "size_kb": 0,
+        "exists": false
+      }
+    }
+  },
+  "structure_compliance": {},
+  "duplicates_summary": {
+    "total_duplicate_names": 314,
+    "top_10_duplicates": [
+      {
+        "name": "index.ts",
+        "count": 145
+      },
+      {
+        "name": "README.md",
+        "count": 95
+      },
+      {
+        "name": "page.tsx",
+        "count": 39
+      },
+      {
+        "name": "package.json",
+        "count": 33
+      },
+      {
+        "name": "tsconfig.json",
+        "count": 26
+      },
+      {
+        "name": "openapi.yaml",
+        "count": 17
+      },
+      {
+        "name": "SCREENS_CATALOG.csv",
+        "count": 16
+      },
+      {
+        "name": "route.ts",
+        "count": 13
+      },
+      {
+        "name": "layout.tsx",
+        "count": 12
+      },
+      {
+        "name": "app.module.ts",
+        "count": 12
+      }
+    ]
+  },
+  "gaps_analysis": {
+    "missing_readmes": [
+      "services",
+      "libs",
+      "infra"
+    ],
+    "incomplete_services": [
+      {
+        "service": "srv-amn",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-arb",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-assets",
+        "missing": [
+          "project.json",
+          "tsconfig.json"
+        ]
+      },
+      {
+        "service": "srv-controlplane",
+        "missing": [
+          "project.json",
+          "tsconfig.json"
+        ]
+      },
+      {
+        "service": "srv-dsh",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-esf",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-fin",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-hr",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-knz",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-kwd",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-mrf",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-shared",
+        "missing": [
+          "package.json",
+          "project.json",
+          "tsconfig.json"
+        ]
+      },
+      {
+        "service": "srv-snd",
+        "missing": [
+          "project.json"
+        ]
+      },
+      {
+        "service": "srv-wlt",
+        "missing": [
+          "project.json"
+        ]
+      }
+    ],
+    "missing_tests": [],
+    "outdated_reports": []
+  },
+  "directory_metrics": {
+    "apps": {
+      "files": 404,
+      "size_mb": 1.28
+    },
+    "services": {
+      "files": 935,
+      "size_mb": 3.3
+    },
+    "libs": {
+      "files": 28,
+      "size_mb": 0.7
+    },
+    "web": {
+      "files": 35303,
+      "size_mb": 596.11
+    },
+    "dashboards": {
+      "files": 6,
+      "size_mb": 0.03
+    },
+    "docs": {
+      "files": 193,
+      "size_mb": 2.14
+    },
+    "oas": {
+      "files": 31,
+      "size_mb": 2.92
+    },
+    "traces": {
+      "files": 18,
+      "size_mb": 0.31
+    },
+    "registry": {
+      "files": 87,
+      "size_mb": 38.52
+    },
+    "guards": {
+      "files": 37,
+      "size_mb": 2.66
+    },
+    "legacy": {
+      "files": 198,
+      "size_mb": 7.75
+    }
+  },
+  "cleanup_opportunities": {
+    "empty_files": 1,
+    "empty_files_list": [
+      ".github\\workflows\\knz-wave-02.yml"
+    ],
+    "large_files": [
+      {
+        "path": "tools\\oasdiff.exe",
+        "size_mb": 13.51
+      }
+    ]
+  }
+}

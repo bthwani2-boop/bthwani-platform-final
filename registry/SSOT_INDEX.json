@@ -1,6 +1,6 @@
 {
-  "version": "v2.1.0",
-  "updated_at": "2025-12-03T20:00:00.000Z",
+  "version": "v2.2.0",
+  "updated_at": "2025-12-04T12:00:00.000Z",
   "services": [
     {
       "code": "MASTER-OAS",
@@ -451,6 +451,99 @@
         "MRF",
         "ARB"
       ]
+    },
+    {
+      "code": "hr",
+      "status": "DRAFT",
+      "services": [
+        "HR"
+      ],
+      "component": "HRDashboard.tsx",
+      "screens_count": 60,
+      "notes": [
+        "Human Resources: employees, payroll, attendance, performance, leaves"
+      ]
+    },
+    {
+      "code": "tech-xp",
+      "status": "DRAFT",
+      "services": [
+        "GLOBAL"
+      ],
+      "component": "DeveloperDashboard.tsx",
+      "screens_count": 18,
+      "notes": [
+        "Tech/Developer Experience: API specs, keys, test environments"
+      ]
+    },
+    {
+      "code": "platform",
+      "status": "DRAFT",
+      "services": [
+        "GLOBAL"
+      ],
+      "component": "PlatformDashboard.tsx",
+      "screens_count": 21,
+      "notes": [
+        "Platform & Governance: SSOT, policies, security, audit (composite hub)"
+      ]
+    },
+    {
+      "code": "observability",
+      "status": "DRAFT",
+      "services": [
+        "GLOBAL"
+      ],
+      "component": "ObservabilityDashboard.tsx",
+      "screens_count": 4,
+      "notes": [
+        "System monitoring, health, alerts, traces"
+      ]
+    },
+    {
+      "code": "services",
+      "status": "DRAFT",
+      "services": [
+        "DSH",
+        "KNZ",
+        "AMN",
+        "KWD",
+        "SND",
+        "MRF",
+        "ESF",
+        "ARB",
+        "WLT"
+      ],
+      "component": "ServicesDashboard.tsx",
+      "screens_count": 10,
+      "notes": [
+        "Service registry, health, configuration for all services"
+      ]
+    },
+    {
+      "code": "products",
+      "status": "DRAFT",
+      "services": [
+        "DSH",
+        "KNZ"
+      ],
+      "component": "ProductsDashboard.tsx",
+      "screens_count": 8,
+      "notes": [
+        "Products & Catalog management, inventory oversight"
+      ]
+    },
+    {
+      "code": "repository",
+      "status": "DRAFT",
+      "services": [
+        "GLOBAL"
+      ],
+      "component": "RepositoryDashboard.tsx",
+      "screens_count": 3,
+      "notes": [
+        "Code repository management, dashboards inventory (sub-hub of platform)"
+      ]
     }
   ],
   "version_matrix": {
@@ -578,6 +671,41 @@
         "code": "security",
         "version": "0.1.0",
         "state": "DRAFT"
+      },
+      {
+        "code": "hr",
+        "version": "0.1.0",
+        "state": "DRAFT"
+      },
+      {
+        "code": "tech-xp",
+        "version": "0.1.0",
+        "state": "DRAFT"
+      },
+      {
+        "code": "platform",
+        "version": "0.1.0",
+        "state": "DRAFT"
+      },
+      {
+        "code": "observability",
+        "version": "0.1.0",
+        "state": "DRAFT"
+      },
+      {
+        "code": "services",
+        "version": "0.1.0",
+        "state": "DRAFT"
+      },
+      {
+        "code": "products",
+        "version": "0.1.0",
+        "state": "DRAFT"
+      },
+      {
+        "code": "repository",
+        "version": "0.1.0",
+        "state": "DRAFT"
       }
     ],
     "notes": "Local snapshot derived from repo data (registry, runtime vars, OAS, screens catalogs)"
@@ -585,9 +713,11 @@
   "notes": [
     "تُحدث هذا الملف مع Wave جديدة بإذن من Platform Guild حتى تتم تحديد فريق متخصصة.",
     "تُقبل الخدمة الجديدة افتراضياً من Platform Guild حتى تتم تحديد فريق متخصصة.",
-    "تُستخدم هذا الملف مصدر رئيسي للتحديث الآلي للأدوات الحراسة والمحافظة."
+    "تُستخدم هذا الملف مصدر رئيسي للتحديث الآلي للأدوات الحراسة والمحافظة.",
+    "✅ v2.2.0: Added 7 missing dashboards (hr, tech-xp, platform, observability, services, products, repository) to match actual codebase implementation (2025-12-04)",
+    "✅ v2.2.0: Extracted and documented 25 screens from 4 dashboards (observability: 4, services: 10, products: 8, repository: 3) - Added to Master_SCREENS_CATALOG.csv (2025-12-04)"
   ],
-  "last_updated": "2025-12-04T06:48:40.245918",
+  "last_updated": "2025-12-04T12:00:00.000Z",
   "metadata": {
     "enrichment_session": "DSH-COMPLETE-KNZ-ANALYZED-20251203",
     "enrichment_timestamp": "2025-12-03T18:15:00.000Z",
