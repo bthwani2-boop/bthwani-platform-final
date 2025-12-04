@@ -147,3 +147,63 @@ See `docs/Guidancefiles/ReposiGOV.mdc` for governance rules and `docs/explainar/
 ## License
 
 ISC
+
+
+## Repository Structure
+
+```
+bthwani-platform/
+├─ apps/                  Mobile applications (React Native + Expo)
+│  ├─ app-user/          Customer app
+│  ├─ app-partner/       Partner/merchant app
+│  ├─ app-captain/       Driver/captain app
+│  └─ app-field/         Field agent app
+│
+├─ web/                   Web applications
+│  ├─ website/           Marketing website
+│  ├─ webapp/            Customer web app
+│  └─ dashboards/        Admin dashboards
+│
+├─ services/              Backend services (NestJS + Prisma)
+│  ├─ srv-dsh/           Delivery & Shopping
+│  ├─ srv-amn/           Safe Taxi
+│  ├─ srv-knz/           Marketplace
+│  ├─ srv-wlt/           Wallet
+│  ├─ srv-fin/           Finance
+│  └─ ...                Other services
+│
+├─ libs/                  Shared libraries
+│
+├─ oas/                   OpenAPI contracts (SSoT)
+│  ├─ Master_OpenAPI.yaml
+│  └─ services/          Per-service contracts
+│
+├─ registry/              Platform metadata (SSoT)
+│  └─ master-ops/        Master operation tables
+│
+├─ scripts/               Automation scripts
+│  ├─ analysis/          Analysis tools
+│  └─ execution/         Execution tools
+│
+├─ reports/               Generated reports
+│  └─ archive/           Archived reports
+│
+├─ artifacts/             Build artifacts
+│  ├─ final-build/       Release snapshots
+│  └─ derived/           Regeneratable artifacts
+│
+└─ docs/                  Documentation
+   ├─ architecture/      Architecture docs
+   └─ roadmap/           Project roadmap
+
+```
+
+### Key Directories
+
+- **`registry/`**: Single Source of Truth (SSoT) for all platform metadata
+- **`oas/`**: OpenAPI contracts defining all HTTP APIs
+- **`scripts/`**: Analysis and execution automation
+- **`reports/`**: Analysis reports and execution summaries
+- **`artifacts/`**: Final build snapshots and derived data
+
+For detailed information about each directory, see its README.md file.
