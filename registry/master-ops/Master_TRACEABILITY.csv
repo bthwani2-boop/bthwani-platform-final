@@ -8230,3 +8230,23 @@ synchronized_from_oas,SYNCHRONIZATION,APP-CAPTAIN,screen.captain_auth_landing,UI
 ,api,USER,SCREEN_USER_GENERAL,OPS:POST:/api/ops/backup,POST,/api/ops/backup,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
 ,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/heatmap,GET,/api/ops/heatmap,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
 ,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/logs,GET,/api/ops/logs,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
+,api,USER,SCREEN_INTERNAL_BACKEND,GENERAL:POST:/dash/qa/webhooks/ci,POST,/dash/qa/webhooks/ci,api_call,USER,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_INTERNAL_BACKEND,GENERAL:POST:/pay/providers/{provider_code}/webhook,POST,/pay/providers/{provider_code}/webhook,api_call,USER,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/feature-flags/:id,GET,/api/control-plane/feature-flags/:id,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:PUT:/api/control-plane/feature-flags/:id,PUT,/api/control-plane/feature-flags/:id,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:PATCH:/api/control-plane/feature-flags/:id/rollout,PATCH,/api/control-plane/feature-flags/:id/rollout,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:PATCH:/api/control-plane/feature-flags/:id/toggle,PATCH,/api/control-plane/feature-flags/:id/toggle,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/feature-flags/:key/history,GET,/api/control-plane/feature-flags/:key/history,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/feature-flags/key/:key,GET,/api/control-plane/feature-flags/key/:key,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/feature-flags/key/:key/check,GET,/api/control-plane/feature-flags/key/:key/check,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/runtime-vars/:id,GET,/api/control-plane/runtime-vars/:id,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:PUT:/api/control-plane/runtime-vars/:id,PUT,/api/control-plane/runtime-vars/:id,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:DELETE:/api/control-plane/runtime-vars/:id/deprecate,DELETE,/api/control-plane/runtime-vars/:id/deprecate,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/runtime-vars/:key/history,GET,/api/control-plane/runtime-vars/:key/history,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/runtime-vars/:key/resolve,GET,/api/control-plane/runtime-vars/:key/resolve,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,,SCREEN_nan_GENERAL,CONTROLPLANE:GET:/api/control-plane/runtime-vars/key/:key,GET,/api/control-plane/runtime-vars/key/:key,api_call,,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_INTERNAL_BACKEND,DASH:APP-USER:ACTION: => handleJobPress(item,ACTION,,api_call,USER,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_INTERNAL_BACKEND,DASH:APP-USER:ACTION: => setRequestType('scheduled,ACTION,,api_call,USER,auto_final_20,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_INTERNAL_BACKEND,BI:GET:/api/bi/exports/{job_id},GET,/api/bi/exports/{job_id},api_call,USER,auto_final_20,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_INTERNAL_BACKEND,MKT:POST:/api/mkt/webhooks/inbound/whatsapp,POST,/api/mkt/webhooks/inbound/whatsapp,api_call,USER,auto_final_20,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_INTERNAL_BACKEND,HEALTH:GET:/api/health,GET,/api/health,api_call,USER,auto_final_20,,,,,,,,,,,,PLATFORM
