@@ -1,0 +1,215 @@
+{
+  "plan_metadata": {
+    "created_date": "2025-12-02",
+    "status": "deferred",
+    "total_tasks": 7,
+    "medium_risk": 5,
+    "high_risk": 2,
+    "estimated_completion": "2-3 weeks after review"
+  },
+  "tasks": {
+    "medium_risk": [
+      {
+        "id": "HUB_DASH_FINANCE",
+        "priority": "high",
+        "complexity": "very_high",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_FINANCE_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_FINANCE_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_FINANCE_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_FINANCE_RUNTIME_VARS_CATALOG.json"
+        },
+        "stats": {
+          "openapi_paths": 43,
+          "screens": 58,
+          "traces": 149
+        },
+        "risk_factors": [
+          "handles_sensitive_financial_operations",
+          "largest_data_volume",
+          "direct_impact_on_financial_reports"
+        ],
+        "assigned_to": "finance_team",
+        "status": "pending_review"
+      },
+      {
+        "id": "HUB_DASH_MARKETING",
+        "priority": "medium",
+        "complexity": "medium",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_MARKETING_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_MARKETING_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_MARKETING_RUNTIME_VARS_CATALOG.json"
+        },
+        "risk_factors": [
+          "contains_marketing_campaign_data",
+          "impact_on_marketing_strategies",
+          "may_contain_sensitive_customer_data"
+        ],
+        "assigned_to": "marketing_team",
+        "status": "pending_review"
+      },
+      {
+        "id": "HUB_DASH_GOV_PLATFORM",
+        "priority": "medium",
+        "complexity": "medium",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_GOV_PLATFORM_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_GOV_PLATFORM_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_GOV_PLATFORM_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_GOV_PLATFORM_RUNTIME_VARS_CATALOG.json"
+        },
+        "risk_factors": [
+          "handles_government_platform",
+          "may_contain_government_compliance_requirements",
+          "impact_on_government_services"
+        ],
+        "assigned_to": "government_team",
+        "status": "pending_review"
+      },
+      {
+        "id": "HUB_DASH_TECH_XP",
+        "priority": "low",
+        "complexity": "medium",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_TECH_XP_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_TECH_XP_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_TECH_XP_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_TECH_XP_RUNTIME_VARS_CATALOG.json"
+        },
+        "risk_factors": [
+          "specialized_technical_dashboard",
+          "may_contain_advanced_technical_settings",
+          "impact_on_technical_performance"
+        ],
+        "assigned_to": "technical_team",
+        "status": "pending_review"
+      },
+      {
+        "id": "HUB_DASH_OBSERVABILITY",
+        "priority": "medium",
+        "complexity": "high",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_OBSERVABILITY_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_OBSERVABILITY_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_OBSERVABILITY_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_OBSERVABILITY_RUNTIME_VARS_CATALOG.json"
+        },
+        "risk_factors": [
+          "handles_system_monitoring_and_performance",
+          "impact_on_system_monitoring",
+          "may_contain_security_sensitive_data"
+        ],
+        "assigned_to": "operations_team",
+        "status": "pending_review"
+      }
+    ],
+    "high_risk": [
+      {
+        "id": "HUB_DASH_ADMIN",
+        "priority": "very_high",
+        "complexity": "very_high",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_ADMIN_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_ADMIN_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_ADMIN_RUNTIME_VARS_CATALOG.json"
+        },
+        "risk_factors": [
+          "comprehensive_administrative_dashboard",
+          "contains_all_sensitive_administrative_operations",
+          "any_error_can_affect_system_stability",
+          "includes_high_level_administrative_privileges"
+        ],
+        "special_requirements": [
+          "review_by_technical_administration_team",
+          "comprehensive_security_testing",
+          "security_compliance_review"
+        ],
+        "assigned_to": "administration_team",
+        "status": "pending_review"
+      },
+      {
+        "id": "HUB_DASH_DATA",
+        "priority": "high",
+        "complexity": "very_high",
+        "files": {
+          "openapi": "dashboards/HUB_DASH_DATA_OpenAPI.yaml",
+          "screens": "dashboards/HUB_DASH_DATA_SCREENS_CATALOG.csv",
+          "traceability": "dashboards/HUB_DASH_DATA_TRACEABILITY.csv",
+          "runtime_vars": "dashboards/HUB_DASH_DATA_RUNTIME_VARS_CATALOG.json"
+        },
+        "risk_factors": [
+          "advanced_data_and_analytics_dashboard",
+          "contains_all_operational_data",
+          "any_data_error_can_affect_decisions",
+          "includes_sensitive_data_export_and_analysis"
+        ],
+        "special_requirements": [
+          "review_by_data_team",
+          "data_privacy_verification",
+          "data_accuracy_testing"
+        ],
+        "assigned_to": "data_team",
+        "status": "pending_review"
+      }
+    ]
+  },
+  "execution_plan": {
+    "phases": [
+      {
+        "name": "preparation",
+        "duration": "1-2 days",
+        "tasks": [
+          "form_review_team_for_each_task",
+          "comprehensive_review_of_technical_documentation",
+          "identify_security_and_compliance_requirements",
+          "prepare_detailed_testing_plan"
+        ]
+      },
+      {
+        "name": "gradual_execution",
+        "duration": "1-2 weeks",
+        "order": [
+          "HUB_DASH_FINANCE",
+          "HUB_DASH_ADMIN",
+          "HUB_DASH_DATA",
+          "HUB_DASH_OBSERVABILITY",
+          "HUB_DASH_MARKETING",
+          "HUB_DASH_GOV_PLATFORM",
+          "HUB_DASH_TECH_XP"
+        ]
+      },
+      {
+        "name": "testing_and_verification",
+        "duration": "3-5 days",
+        "tasks": [
+          "unit_tests_for_each_task",
+          "comprehensive_integration_tests",
+          "security_and_performance_tests",
+          "compliance_review"
+        ]
+      }
+    ]
+  },
+  "success_criteria": {
+    "per_task": [
+      "integration_without_errors",
+      "100%_test_pass_rate",
+      "no_negative_performance_impact",
+      "successful_security_review"
+    ],
+    "overall": [
+      "all_tasks_completed",
+      "parity_cycle_shows_improvement",
+      "no_security_or_performance_issues"
+    ]
+  },
+  "current_status": {
+    "low_risk_completed": 2,
+    "medium_risk_pending": 5,
+    "high_risk_pending": 2,
+    "next_action": "assign_responsible_person_for_each_task"
+  }
+}
