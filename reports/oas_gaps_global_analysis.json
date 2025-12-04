@@ -1,0 +1,45 @@
+{
+  "batch": "Phase D - Batch 4.4 - OAS Gaps Global",
+  "is_oas_gaps": true,
+  "timestamp": "2025-12-04T03:30:10.325477",
+  "classification": {
+    "total_ops": 2764,
+    "http_ops": 2764,
+    "non_http_ops": 0,
+    "routes": 0,
+    "jobs": 0,
+    "internal": 0,
+    "other_non_http": 0
+  },
+  "oas_coverage": {
+    "oas_key_coverage": 83.0,
+    "oas_doc_coverage": 0.0,
+    "with_oas_key": 2295,
+    "without_oas_key": 469,
+    "in_oas": 0,
+    "not_in_oas": 2764
+  },
+  "worklist": [
+    {
+      "id": "T-OAS-KEY-FILL-001",
+      "type": "ENRICH",
+      "risk": "Low",
+      "description": "Fill 469 missing oas_key values",
+      "affected_count": 469,
+      "safe_for_auto": true
+    },
+    {
+      "id": "T-OAS-DOC-ADD-002",
+      "type": "ADD",
+      "risk": "Medium",
+      "description": "Add 2764 operations to Master_OAS",
+      "affected_count": 2764,
+      "safe_for_auto": true,
+      "note": "Generate OAS entries from Universe"
+    }
+  ],
+  "exit_criteria": {
+    "oas_key_high": false,
+    "oas_doc_high": false
+  }
+}
