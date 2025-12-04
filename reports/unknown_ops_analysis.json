@@ -1,0 +1,1176 @@
+{
+  "batch": "Phase D - Batch 4.1 - UNKNOWN OPS Zero",
+  "timestamp": "2025-12-04T03:09:07.469615",
+  "unknown_count": 228,
+  "target_achieved": false,
+  "analysis": {
+    "total_unknown": 228,
+    "by_surface": {
+      "USER": 224,
+      "DASH-PARTNER": 4
+    },
+    "by_prefix": {
+      "BI": 1,
+      "FLEET": 1,
+      "MKT": 2,
+      "NOTIF": 2,
+      "PARTNER": 7,
+      "PRIVACY": 4,
+      "SSOT": 2,
+      "SUPPORT": 8,
+      "GENERAL": 59,
+      "USER": 142
+    }
+  },
+  "classifications": [
+    {
+      "op_uid": "BI:GET:/api/bi/widgets/{widget_id}/chart",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/bi/widgets/{widget_id}/chart",
+      "surface": "USER",
+      "uid_prefix": "BI"
+    },
+    {
+      "op_uid": "FLEET:GET:/api/fleet/incidents",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/fleet/incidents",
+      "surface": "USER",
+      "uid_prefix": "FLEET"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/campaigns",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/mkt/campaigns",
+      "surface": "USER",
+      "uid_prefix": "MKT"
+    },
+    {
+      "op_uid": "MKT:PATCH:/api/mkt/campaigns/{campaign_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/mkt/campaigns/{campaign_id}",
+      "surface": "USER",
+      "uid_prefix": "MKT"
+    },
+    {
+      "op_uid": "NOTIF:GET:/api/notif/preference",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/notif/preference",
+      "surface": "USER",
+      "uid_prefix": "NOTIF"
+    },
+    {
+      "op_uid": "NOTIF:PATCH:/api/notif/preference",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/notif/preference",
+      "surface": "USER",
+      "uid_prefix": "NOTIF"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/drivers",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/drivers",
+      "surface": "USER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/kyc/user",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/kyc/user",
+      "surface": "USER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/kyc/user",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/kyc/user",
+      "surface": "USER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PARTNER:PATCH:/api/partner/stores/{store_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/stores/{store_id}",
+      "surface": "DASH-PARTNER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/stores/{store_id}/coupons",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/stores/{store_id}/coupons",
+      "surface": "DASH-PARTNER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/stores/{store_id}/menus",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/stores/{store_id}/menus",
+      "surface": "DASH-PARTNER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/stores/{store_id}/promotions",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/partner/stores/{store_id}/promotions",
+      "surface": "DASH-PARTNER",
+      "uid_prefix": "PARTNER"
+    },
+    {
+      "op_uid": "PRIVACY:GET:/api/privacy/consent",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/privacy/consent",
+      "surface": "USER",
+      "uid_prefix": "PRIVACY"
+    },
+    {
+      "op_uid": "PRIVACY:PATCH:/api/privacy/consent",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/privacy/consent",
+      "surface": "USER",
+      "uid_prefix": "PRIVACY"
+    },
+    {
+      "op_uid": "PRIVACY:GET:/api/privacy/sessions",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Auth/Identity operation",
+      "path": "/api/privacy/sessions",
+      "surface": "USER",
+      "uid_prefix": "PRIVACY"
+    },
+    {
+      "op_uid": "PRIVACY:POST:/api/privacy/sessions/{session_id}/revoke",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Auth/Identity operation",
+      "path": "/api/privacy/sessions/{session_id}/revoke",
+      "surface": "USER",
+      "uid_prefix": "PRIVACY"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/decisions",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/ssot/decisions",
+      "surface": "USER",
+      "uid_prefix": "SSOT"
+    },
+    {
+      "op_uid": "SSOT:PUT:/api/ssot/index",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/ssot/index",
+      "surface": "USER",
+      "uid_prefix": "SSOT"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/calls",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/calls",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/calls/{call_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/calls/{call_id}",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/chats",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/chats",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/chats/{chat_id}/messages",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/chats/{chat_id}/messages",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/chats/{chat_id}/messages",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/chats/{chat_id}/messages",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/faqs",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/faqs",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/tickets",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/tickets",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/tickets/{ticket_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Admin/Dashboard operation",
+      "path": "/api/support/tickets/{ticket_id}",
+      "surface": "USER",
+      "uid_prefix": "SUPPORT"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/export/masked",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/export/masked",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/inbound/events",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/inbound/events",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets/{ticket_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets/{ticket_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/assign",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets/{ticket_id}/assign",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/attachments",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets/{ticket_id}/attachments",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/chat/redact",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets/{ticket_id}/chat/redact",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets/{ticket_id}/notes",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets/{ticket_id}/notes",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/notes",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/crm/support/tickets/{ticket_id}/notes",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/crm/support/tickets/{ticket_id}/status",
+      "current_service": "UNKNOWN",
+      "suggested_service": "PLATFORM",
+      "confidence": "MEDIUM",
+      "reason": "Platform-level operation",
+      "path": "/crm/support/tickets/{ticket_id}/status",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dash/qa/policies",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/policies",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/history",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs/history",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/{run_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs/{run_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/approve",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs/{run_id}/approve",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/execute",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs/{run_id}/execute",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/reject",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/runs/{run_id}/reject",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/webhooks/ci",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/dash/qa/webhooks/ci",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/bookings",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings/{booking_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/bookings/{booking_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings/{booking_id}/chat/messages",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/bookings/{booking_id}/chat/messages",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/chat/messages",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/bookings/{booking_id}/chat/messages",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/confirm",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/bookings/{booking_id}/confirm",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/reject",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/bookings/{booking_id}/reject",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/branches",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/branches",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders/{order_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/accept",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}/accept",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders/{order_id}/chat/messages",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/chat/messages",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}/chat/messages",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/handoff",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}/handoff",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/ready",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}/ready",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/reject",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/orders/{order_id}/reject",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/bookings",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/bookings",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/bookings/{booking_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/bookings/{booking_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/bookings/{booking_id}/confirm",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/bookings/{booking_id}/confirm",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/bookings/{booking_id}/reject",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/bookings/{booking_id}/reject",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/branches",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/branches",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/orders",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/orders",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/orders/{order_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/orders/{order_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/accept",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/orders/{order_id}/accept",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/handoff",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/orders/{order_id}/handoff",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/ready",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/orders/{order_id}/ready",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/reject",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/orders/{order_id}/reject",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/store/toggle",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/store/toggle",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/subscriptions/checkout",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/subscriptions/checkout",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/subscriptions/plans",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/portal/subscriptions/plans",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/subscriptions/status",
+      "current_service": "UNKNOWN",
+      "suggested_service": "PLATFORM",
+      "confidence": "MEDIUM",
+      "reason": "Platform-level operation",
+      "path": "/partner/portal/subscriptions/status",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/store/toggle",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/store/toggle",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/subscriptions/checkout",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/subscriptions/checkout",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/subscriptions/plans",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/partner/subscriptions/plans",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/subscriptions/status",
+      "current_service": "UNKNOWN",
+      "suggested_service": "PLATFORM",
+      "confidence": "MEDIUM",
+      "reason": "Platform-level operation",
+      "path": "/partner/subscriptions/status",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/confirm",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/pay/confirm",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/providers/{provider_code}/charge",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/pay/providers/{provider_code}/charge",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/providers/{provider_code}/webhook",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/pay/providers/{provider_code}/webhook",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:POST:/subscriptions/cancel",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/subscriptions/cancel",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/subscriptions/invoices",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/subscriptions/invoices",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "GENERAL:GET:/subscriptions/invoices/{invoice_id}",
+      "current_service": "UNKNOWN",
+      "suggested_service": "UNKNOWN",
+      "confidence": "LOW",
+      "reason": "",
+      "path": "/subscriptions/invoices/{invoice_id}",
+      "surface": "USER",
+      "uid_prefix": "GENERAL"
+    },
+    {
+      "op_uid": "USER:ROUTE:Addresses",
+      "current_service": "UNKNOWN",
+      "suggested_service": "PLATFORM",
+      "confidence": "LOW",
+      "reason": "Generic route - platform level",
+      "path": "Addresses",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:Amn",
+      "current_service": "UNKNOWN",
+      "suggested_service": "AMN",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: AMN",
+      "path": "Amn",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripDetails",
+      "current_service": "UNKNOWN",
+      "suggested_service": "AMN",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: AMN",
+      "path": "AmnTripDetails",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripRate",
+      "current_service": "UNKNOWN",
+      "suggested_service": "AMN",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: AMN",
+      "path": "AmnTripRate",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripTracking",
+      "current_service": "UNKNOWN",
+      "suggested_service": "AMN",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: AMN",
+      "path": "AmnTripTracking",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbBookingDetails",
+      "current_service": "UNKNOWN",
+      "suggested_service": "ARB",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: ARB",
+      "path": "ArbBookingDetails",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbChat",
+      "current_service": "UNKNOWN",
+      "suggested_service": "ARB",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: ARB",
+      "path": "ArbChat",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbEscrowStatus",
+      "current_service": "UNKNOWN",
+      "suggested_service": "ARB",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: ARB",
+      "path": "ArbEscrowStatus",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:Auth",
+      "current_service": "UNKNOWN",
+      "suggested_service": "CONTROLPLANE",
+      "confidence": "MEDIUM",
+      "reason": "Auth/Identity operation",
+      "path": "Auth",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:Carrefour",
+      "current_service": "UNKNOWN",
+      "suggested_service": "PLATFORM",
+      "confidence": "LOW",
+      "reason": "Generic route - platform level",
+      "path": "Carrefour",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:Community",
+      "current_service": "UNKNOWN",
+      "suggested_service": "PLATFORM",
+      "confidence": "LOW",
+      "reason": "Generic route - platform level",
+      "path": "Community",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:Dsh",
+      "current_service": "UNKNOWN",
+      "suggested_service": "DSH",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: DSH",
+      "path": "Dsh",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCart",
+      "current_service": "UNKNOWN",
+      "suggested_service": "DSH",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: DSH",
+      "path": "DshCart",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCategories",
+      "current_service": "UNKNOWN",
+      "suggested_service": "DSH",
+      "confidence": "MEDIUM",
+      "reason": "Path contains service: DSH",
+      "path": "DshCategories",
+      "surface": "USER",
+      "uid_prefix": "USER"
+    }
+  ],
+  "worklist": [
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-001",
+      "type": "RECLASSIFY",
+      "risk": "High",
+      "target_service": "UNKNOWN",
+      "operation_count": 56,
+      "high_confidence": 0,
+      "medium_confidence": 0,
+      "low_confidence": 56,
+      "safe_for_auto": false,
+      "description": "Reclassify 56 UNKNOWN ops to UNKNOWN"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-002",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "DSH",
+      "operation_count": 43,
+      "high_confidence": 0,
+      "medium_confidence": 43,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 43 UNKNOWN ops to DSH"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-003",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "CONTROLPLANE",
+      "operation_count": 32,
+      "high_confidence": 0,
+      "medium_confidence": 32,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 32 UNKNOWN ops to CONTROLPLANE"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-004",
+      "type": "RECLASSIFY",
+      "risk": "High",
+      "target_service": "PLATFORM",
+      "operation_count": 28,
+      "high_confidence": 0,
+      "medium_confidence": 3,
+      "low_confidence": 25,
+      "safe_for_auto": false,
+      "description": "Reclassify 28 UNKNOWN ops to PLATFORM"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-005",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "KNZ",
+      "operation_count": 25,
+      "high_confidence": 0,
+      "medium_confidence": 25,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 25 UNKNOWN ops to KNZ"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-006",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "AMN",
+      "operation_count": 10,
+      "high_confidence": 0,
+      "medium_confidence": 10,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 10 UNKNOWN ops to AMN"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-007",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "MRF",
+      "operation_count": 10,
+      "high_confidence": 0,
+      "medium_confidence": 10,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 10 UNKNOWN ops to MRF"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-008",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "ARB",
+      "operation_count": 8,
+      "high_confidence": 0,
+      "medium_confidence": 8,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 8 UNKNOWN ops to ARB"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-009",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "ESF",
+      "operation_count": 5,
+      "high_confidence": 0,
+      "medium_confidence": 5,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 5 UNKNOWN ops to ESF"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-010",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "WLT",
+      "operation_count": 5,
+      "high_confidence": 0,
+      "medium_confidence": 5,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 5 UNKNOWN ops to WLT"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-011",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "KWD",
+      "operation_count": 4,
+      "high_confidence": 0,
+      "medium_confidence": 4,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 4 UNKNOWN ops to KWD"
+    },
+    {
+      "id": "T-UNKNOWN-RECLASSIFY-012",
+      "type": "RECLASSIFY",
+      "risk": "Medium",
+      "target_service": "SND",
+      "operation_count": 2,
+      "high_confidence": 0,
+      "medium_confidence": 2,
+      "low_confidence": 0,
+      "safe_for_auto": true,
+      "description": "Reclassify 2 UNKNOWN ops to SND"
+    }
+  ],
+  "exit_criteria": {
+    "zero_unknown": false
+  }
+}
