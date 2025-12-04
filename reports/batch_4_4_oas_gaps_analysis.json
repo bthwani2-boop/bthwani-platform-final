@@ -1,0 +1,712 @@
+{
+  "timestamp": "2025-12-04T03:57:21.810496",
+  "total_operations": 2764,
+  "http_operations": 2516,
+  "non_http_operations": 248,
+  "with_oas": 2295,
+  "without_oas": 221,
+  "coverage_percent": 91.22,
+  "gaps": [
+    {
+      "op_uid": "USER:ROUTE:Addresses",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Addresses",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Amn",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "Amn",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripDetails",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "AmnTripDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripRate",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "AmnTripRate",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripTracking",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "AmnTripTracking",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbBookingDetails",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "ArbBookingDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbChat",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "ArbChat",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbEscrowStatus",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "ArbEscrowStatus",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Auth",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Auth",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Carrefour",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Carrefour",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Community",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Community",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Dsh",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "Dsh",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCart",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshCart",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCategories",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshCategories",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshChat",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshChat",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCheckout",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshCheckout",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshEta",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshEta",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshFeedback",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshFeedback",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshNotes",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshNotes",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshOrderDetails",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshOrderDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshOrderUpdate",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshOrderUpdate",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshProductDetails",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshProductDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshProducts",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshProducts",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshQuickOrder",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshQuickOrder",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshQuote",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshQuote",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshReceipt",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshReceipt",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshReorder",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshReorder",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshStoreDetails",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshStoreDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshTimeline",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshTimeline",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshTracking",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "DshTracking",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:EsfChat",
+      "service_code": "ESF",
+      "method": "ROUTE",
+      "path": "EsfChat",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Fresh Market",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Fresh Market",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Knz",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "Knz",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCategories",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzCategories",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzChatThread",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzChatThread",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCreateListing",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzCreateListing",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCreateOrder",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzCreateOrder",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzEditListing",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzEditListing",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzListingDetails",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzListingDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzOrderDetails",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzOrderDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzOrders",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzOrders",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzSearch",
+      "service_code": "KNZ",
+      "method": "ROUTE",
+      "path": "KnzSearch",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:KwdDetails",
+      "service_code": "KWD",
+      "method": "ROUTE",
+      "path": "KwdDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:Main",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "Main",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfChat",
+      "service_code": "MRF",
+      "method": "ROUTE",
+      "path": "MrfChat",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfMatchDetails",
+      "service_code": "MRF",
+      "method": "ROUTE",
+      "path": "MrfMatchDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfMatches",
+      "service_code": "MRF",
+      "method": "ROUTE",
+      "path": "MrfMatches",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfReportDetails",
+      "service_code": "MRF",
+      "method": "ROUTE",
+      "path": "MrfReportDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:NotificationDetails",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "NotificationDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Notifications",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Notifications",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:OrderDetails",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "OrderDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:OrderTracking",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "OrderTracking",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:ProfileMain",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "ProfileMain",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Search",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Search",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Settings",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Settings",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Store Name",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Store Name",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Support",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Support",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:TripDetails",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "TripDetails",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:TripSOS",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "TripSOS",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:Vehicle",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "Vehicle",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:Verify",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "Verify",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:WltPaymentMethods",
+      "service_code": "WLT",
+      "method": "ROUTE",
+      "path": "WltPaymentMethods",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:WltTransactions",
+      "service_code": "WLT",
+      "method": "ROUTE",
+      "path": "WltTransactions",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AddressesScreen",
+      "service_code": "CONTROLPLANE",
+      "method": "ROUTE",
+      "path": "export const AddressesScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnQuoteScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AmnQuoteScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnRidesScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AmnRidesScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripDetailsScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AmnTripDetailsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripRateScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AmnTripRateScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripTrackingScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AmnTripTrackingScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripsScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AmnTripsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbBookingDetailsScreen",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "export const ArbBookingDetailsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbBookingsScreen",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "export const ArbBookingsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbChatScreen",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "export const ArbChatScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbEscrowStatusScreen",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "export const ArbEscrowStatusScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbOffersScreen",
+      "service_code": "ARB",
+      "method": "ROUTE",
+      "path": "export const ArbOffersScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:export const AvailabilityScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const AvailabilityScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:export const DashboardScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const DashboardScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCartScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshCartScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCategoriesScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshCategoriesScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshChatScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshChatScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCheckoutScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshCheckoutScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshEtaScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshEtaScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshFeedbackScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshFeedbackScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshNotesScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshNotesScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrderDetailsScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshOrderDetailsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrderUpdateScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshOrderUpdateScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrdersScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshOrdersScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPartnerDetailsScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshPartnerDetailsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPaymentScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshPaymentScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPickupCloseScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshPickupCloseScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPodScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshPodScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshProductsScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshProductsScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshQuickOrderScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshQuickOrderScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshQuoteScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshQuoteScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshReceiptScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshReceiptScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshReorderScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshReorderScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshStoresListScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshStoresListScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshTimelineScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshTimelineScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshTrackingScreen",
+      "service_code": "DSH",
+      "method": "ROUTE",
+      "path": "export const DshTrackingScreen",
+      "status": "MISSING_OAS"
+    },
+    {
+      "op_uid": "AMN:ROUTE:export const EarningsHomeScreen",
+      "service_code": "AMN",
+      "method": "ROUTE",
+      "path": "export const EarningsHomeScreen",
+      "status": "MISSING_OAS"
+    }
+  ],
+  "status": "GAPS_FOUND"
+}
