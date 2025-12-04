@@ -1578,18 +1578,18 @@ dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-ADMIN,admin.params.finance,Ù
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-HR,admin.params.hr,Ù…ØªØºÙŠØ±Ø§Øª Ø§Ù„Ù…ÙˆØ§Ø±Ø¯ Ø§Ù„Ø¨Ø´Ø±ÙŠØ©,HR,/api/hr/config,admin,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-ADMIN,admin.runtime.vars,Ù…ØªØºÙŠØ±Ø§Øª Runtime,ALL,/runtime/RUNTIME_VARS_CATALOG.csv,admin,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-ADMIN,admin.ssot.viewer,Ø¹Ø§Ø±Ø¶ SSOT,ALL,/registry/SSOT_INDEX.json,admin,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.assets.depreciation_schedule,Ø¬Ø¯ÙˆÙ„ Ø§Ù„Ø¥Ù‡Ù„Ø§Ùƒ,ASSETS,/api/assets/depreciation,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.assets.registry,Ø³Ø¬Ù„ Ø§Ù„Ø£ØµÙˆÙ„,ASSETS,/api/assets,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.assets.depreciation_schedule,Ø¬Ø¯ÙˆÙ„ Ø§Ù„Ø¥Ù‡Ù„Ø§Ùƒ,ASSETS,/api/assets/depreciation,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.assets.registry,Ø³Ø¬Ù„ Ø§Ù„Ø£ØµÙˆÙ„,ASSETS,/api/assets,finance,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-PAYROLL,fin.export.payroll,ØªØµØ¯ÙŠØ± Ø§Ù„Ø±ÙˆØ§ØªØ¨,HR,/api/fin/export/payroll,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.export.settlement,ØªØµØ¯ÙŠØ± Ø§Ù„ØªØ³ÙˆÙŠØ§Øª,FIN,/api/fin/export/settlement,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.ledger.chart_of_accounts,Ø´Ø¬Ø±Ø© Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª,FIN,/api/fin/ledger/accounts/tree,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.ledger.journal_detail,ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ù‚ÙŠØ¯,FIN,/api/fin/journal/:id,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.ledger.journals,Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù‚ÙŠÙˆØ¯,FIN,/api/fin/journal,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.export.settlement,ØªØµØ¯ÙŠØ± Ø§Ù„ØªØ³ÙˆÙŠØ§Øª,FIN,/api/fin/export/settlement,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.ledger.chart_of_accounts,Ø´Ø¬Ø±Ø© Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª,FIN,/api/fin/ledger/accounts/tree,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.ledger.journal_detail,ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ù‚ÙŠØ¯,FIN,/api/fin/journal/:id,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.ledger.journals,Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù‚ÙŠÙˆØ¯,FIN,/api/fin/journal,finance,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-OPS,fin.overview.dashboard,Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ… Ø§Ù„Ù…Ø§Ù„ÙŠØ©,FIN,/api/fin/ledger,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.reconcile.bank,Ø§Ù„Ù…Ø·Ø§Ø¨Ù‚Ø© Ø§Ù„Ø¨Ù†ÙƒÙŠØ©,FIN,/api/fin/reconcile/bank,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.reconcile.cod,Ù…Ø·Ø§Ø¨Ù‚Ø© COD,WLT,/api/wlt/cod,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.settlements.batch_approval,Ù…ÙˆØ§ÙÙ‚Ø© Ø¯ÙØ¹Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠØ©,WLT,/api/wlt/settlements/:id/approve,finance,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,,fin.settlements.batch_review,Ù…Ø±Ø§Ø¬Ø¹Ø© Ø¯ÙØ¹Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠØ©,WLT,/api/wlt/settlements,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.reconcile.bank,Ø§Ù„Ù…Ø·Ø§Ø¨Ù‚Ø© Ø§Ù„Ø¨Ù†ÙƒÙŠØ©,FIN,/api/fin/reconcile/bank,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.reconcile.cod,Ù…Ø·Ø§Ø¨Ù‚Ø© COD,WLT,/api/wlt/cod,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.settlements.batch_approval,Ù…ÙˆØ§ÙÙ‚Ø© Ø¯ÙØ¹Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠØ©,WLT,/api/wlt/settlements/:id/approve,finance,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-FIN,fin.settlements.batch_review,Ù…Ø±Ø§Ø¬Ø¹Ø© Ø¯ÙØ¹Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠØ©,WLT,/api/wlt/settlements,finance,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,APP-PARTNER,fin.settlements.vendor_list,Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø´Ø±ÙƒØ§Ø¡,FIN,/api/fin/parties?type=vendor,finance,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,APP-USER,fin.wallet.accounts,Ø­Ø³Ø§Ø¨Ø§Øª Wallet,WLT,/api/wlt/accounts,finance,ACTIVE,,,,ACTIVE
 dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,APP-USER,fin.wallet.movements,Ø­Ø±ÙƒØ§Øª Wallet,WLT,/api/wlt/accounts/:id/statement,finance,ACTIVE,,,,ACTIVE
@@ -1618,19 +1618,19 @@ apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.captain_profile,Screen.C
 apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.captain_signup,Screen.Captain Signup,AMN,/auth/login,captain,ACTIVE,,,,ACTIVE
 apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.captain_support_center,Screen.Captain Support Center,AMN,support_ticket_open,DRAFT,ACTIVE,,,,ACTIVE
 apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.captain_vehicle,Screen.Captain Vehicle,AMN,/identity/captains/me,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.earnings_breakdown,Screen.Earnings Breakdown,WLT,admin_screen_earnings_breakdown_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.earnings_home,Screen.Earnings Home,SHARED,admin_screen_earnings_home_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.earnings_breakdown,Screen.Earnings Breakdown,WLT,admin_screen_earnings_breakdown_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.earnings_home,Screen.Earnings Home,SHARED,admin_screen_earnings_home_manage,captain,ACTIVE,,,,ACTIVE
 apps/app-captain/SCREENS_CATALOG.csv,,screen.home_status,Screen.Home Status,SHARED,admin_screen_home_status_manage,captain,ACTIVE,,,,ACTIVE
 apps/app-captain/SCREENS_CATALOG.csv,APP-USER,screen.job_detail_amn,Screen.Job Detail Amn,AMN,admin_screen_job_detail_amn_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_detail_dsh,Screen.Job Detail Dsh,DSH,admin_screen_job_detail_dsh_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_fare_summary,Screen.Job Fare Summary,KWD,admin_screen_job_fare_summary_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_navigation,Screen.Job Navigation,KWD,admin_screen_job_navigation_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_detail_dsh,Screen.Job Detail Dsh,DSH,admin_screen_job_detail_dsh_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_fare_summary,Screen.Job Fare Summary,KWD,admin_screen_job_fare_summary_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_navigation,Screen.Job Navigation,KWD,admin_screen_job_navigation_manage,captain,ACTIVE,,,,ACTIVE
 apps/app-captain/SCREENS_CATALOG.csv,APP-USER,screen.job_offer_amn,Screen.Job Offer Amn,AMN,admin_screen_job_offer_amn_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_offer_dsh,Screen.Job Offer Dsh,DSH,admin_screen_job_offer_dsh_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_pod_code,Screen.Job Pod Code,KWD,admin_screen_job_pod_code_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_pod_photo,Screen.Job Pod Photo,KWD,admin_screen_job_pod_photo_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.job_sos_panel,Screen.Job Sos Panel,KWD,admin_screen_job_sos_panel_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.jobs_offers_list,Screen.Jobs Offers List,KWD,admin_screen_jobs_offers_list_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.payout_history,Screen.Payout History,WLT,admin_screen_payout_history_manage,captain,ACTIVE,,,,ACTIVE
-apps/app-captain/SCREENS_CATALOG.csv,,screen.payout_request,Screen.Payout Request,ESF,admin_screen_payout_request_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_offer_dsh,Screen.Job Offer Dsh,DSH,admin_screen_job_offer_dsh_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_pod_code,Screen.Job Pod Code,KWD,admin_screen_job_pod_code_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_pod_photo,Screen.Job Pod Photo,KWD,admin_screen_job_pod_photo_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.job_sos_panel,Screen.Job Sos Panel,KWD,admin_screen_job_sos_panel_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.jobs_offers_list,Screen.Jobs Offers List,KWD,admin_screen_jobs_offers_list_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.payout_history,Screen.Payout History,WLT,admin_screen_payout_history_manage,captain,ACTIVE,,,,ACTIVE
+apps/app-captain/SCREENS_CATALOG.csv,APP-CAPTAIN,screen.payout_request,Screen.Payout Request,ESF,admin_screen_payout_request_manage,captain,ACTIVE,,,,ACTIVE
 ,APP-FIELD,APP_FIELD_DASHBOARDSCREEN,,DSH,/api/dls/dashboard,field,,,dashboard,Field dashboard screen (auto-added from traces),ACTIVE
