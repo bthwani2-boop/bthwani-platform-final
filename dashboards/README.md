@@ -1,56 +1,204 @@
-# Dashboards Directory
+# Dashboards - BThwani Platform Admin
 
-## 🎯 اللوحات الرئيسية المدمجة
-
-تم دمج جميع اللوحات في **لوحتين رئيسيتين** لتبسيط الهيكل والحوكمة:
-
-### 1. **HUB_DASH_GOV_PLATFORM** - لوحة الحوكمة والمنصة
-تدمج: إدارة المنصة + SSoT + الصلاحيات + الأمان + التدقيق + إعدادات عامة
-
-**الملفات:**
-- `HUB_DASH_GOV_PLATFORM_OpenAPI.yaml` (58 مسار، 62 عملية)
-- `HUB_DASH_GOV_PLATFORM_SCREENS_CATALOG.csv` (22 شاشة)
-- `HUB_DASH_GOV_PLATFORM_TRACEABILITY.csv` (62 تتبع)
-- `HUB_DASH_GOV_PLATFORM_RUNTIME_VARS_CATALOG.json` (35 متغير)
-- `HUB_DASH_GOV_PLATFORM_README.md`
-
-### 2. **HUB_DASH_TECH_XP** - لوحة التقنية والتجربة
-تدمج: إدارة الصفحة + المطورين + التقنية + تجارب المستخدم
-
-**الملفات:**
-- `HUB_DASH_TECH_XP_OpenAPI.yaml` (52 مسار، 56 عملية)
-- `HUB_DASH_TECH_XP_SCREENS_CATALOG.csv` (18 شاشة)
-- `HUB_DASH_TECH_XP_TRACEABILITY.csv` (56 تتبع)
-- `HUB_DASH_TECH_XP_RUNTIME_VARS_CATALOG.json` (28 متغير)
-- `HUB_DASH_TECH_XP_README.md`
+**Version:** 1.0.0  
+**Last Updated:** 4 December 2025  
+**Purpose:** Official dashboard hubs documentation
 
 ---
 
-Each subfolder (`admin/`, `bi/`, `finance/`, etc.) contains a `SCREENS_CATALOG.csv` describing widgets, tabs, and flows for that board. The `guards/` folder stores YAML guard definitions enforced by CI.
+## 🏗️ Architecture Overview
 
-## 📚 Documentation
+### Main Admin Shell
+Central administrative platform providing access to all dashboard hubs.
 
-- **[DASHBOARD_ARCHITECTURE_DETAILED.md](./DASHBOARD_ARCHITECTURE_DETAILED.md)** - ✅ **الوثيقة المعتمدة** - شرح شامل ومفصل لجميع مكونات لوحة التحكم الرئيسية (845 سطر)
-- **[dashboards/_shared/README.md](./_shared/README.md)** - المكونات المشتركة والقضبان
-- **[dashboards/_lofi/optionC/README.md](./_lofi/optionC/README.md)** - Hub Grid Implementation
+**Layout:**
+- Sidebar navigation (grouped by section)
+- Header with user info & preferences
+- Content area for active hub
+- RBAC-controlled access
 
-## Screen Catalog Fields
+---
 
-- `surface_id` / `screen_id`: unique identifiers used in traces and explainar outputs.
-- `service_code`: ties the dashboard view to backend services and OAS operations.
-- `rbac_role`: required role/capability for viewing or acting on the data.
-- `kpi`, `notes`, or other custom columns capture metrics and governance context.
+## 📊 Dashboard Hubs (13 Main + 4 Sub)
 
-## Guard Files
+### 🏢 Governance & Platform (1 Hub)
 
-- `dashboards/guards/guards.yml`: declarative guard settings referenced by `.github/workflows/gates.yml`.
-- `dashboards/guards/hard_gates.yml`: non-negotiable guard thresholds.
+#### Platform & Governance (Composite)
+**Hub:** `HUB_DASH_PLATFORM_GOV`  
+**Surface:** `DASH-GOV-PLATFORM`  
+**Component:** `PlatformDashboard.tsx`
 
-## Workflow
+**Sub-Hubs:**
+- Security
+- SSOT Registry
+- Repository
+- Observability
 
-1. Update the relevant `SCREENS_CATALOG.csv` when adding or modifying dashboards.
-2. Sync traces (`traces/TRACE_TABLE.csv`) for any new surface actions.
-3. Refresh explainar docs (`python scripts/generate_explainar.py`) to keep OAS ↔ dashboard linkage.
-4. Adjust guard files when KPIs or enforcement levels change.
+---
 
-For the global view of how dashboards link to services and guards, see `docs/ARCHITECTURE.md` and `docs/Guidancefiles/DASHBOARDS_OVERVIEW.mdc`.
+### ⚙️ Operations (4 Hubs)
+
+#### 1. Operations Hub
+**Hub:** `HUB_DASH_OPS`  
+**Surface:** `DASH-OPS`  
+**Ops:** 1 | **Screens:** 13-18
+
+#### 2. Fleet Management
+**Hub:** `HUB_DASH_FLEET`  
+**Surface:** `DASH-FLEET`  
+**Ops:** 24 | **Screens:** 2
+
+#### 3. Services Registry
+**Hub:** `HUB_DASH_SERVICES`  
+**Surface:** `DASH-SERVICES`  
+**Ops:** 56 | **Screens:** 83
+
+#### 4. Support & CRM
+**Hub:** `HUB_DASH_SUPPORT_CRM`  
+**Surface:** `DASH-SUPPORT`  
+**Ops:** 10 | **Screens:** 44
+
+---
+
+### 💼 Business (5 Hubs)
+
+#### 1. Finance & Ledger ⚠️
+**Hub:** `HUB_DASH_FINANCE`  
+**Surface:** `DASH-FIN`  
+**Ops:** 25+ | **Screens:** 58  
+**Services:** FIN, WLT, DSH
+
+**Invariants:**
+- Wallet = Ledger
+- Dual-Sign required
+- Idempotency-Key mandatory
+
+#### 2. Human Resources
+**Hub:** `HUB_DASH_HR`  
+**Surface:** `DASH-HR`  
+**Ops:** 14 | **Screens:** 46
+
+#### 3. Partner Management 🔐
+**Hub:** `HUB_DASH_PARTNER`  
+**Surface:** `DASH-PARTNER`  
+**Ops:** 146 | **Screens:** 35-140
+
+**CRITICAL:**
+- ✅ INTERNAL admin dashboard
+- ✅ For admins to manage partners
+- ❌ NOT partner-facing
+- Partners use: **APP-PARTNER** (mobile app)
+
+#### 4. Products & Catalog
+**Hub:** `HUB_DASH_PRODUCTS`  
+**Surface:** `DASH-PRODUCTS`  
+**Ops:** 26
+
+#### 5. Marketing
+**Hub:** `HUB_DASH_MARKETING`  
+**Surface:** `DASH-MKT`  
+**Ops:** 9 | **Screens:** 25
+
+---
+
+### 📊 Data & Technology (2 Hubs)
+
+#### 1. Data & Analytics
+**Hub:** `HUB_DASH_DATA_BI`  
+**Surface:** `DASH-BI`  
+**Ops:** 59 | **Screens:** 84  
+**Note:** Merged Data + BI hubs
+
+#### 2. Tech/Developer Experience
+**Hub:** `HUB_DASH_TECH_XP`  
+**Surface:** `DASH-TECH-XP`  
+**Ops:** 23 | **Screens:** 18
+
+---
+
+### 🔧 System (1 Hub)
+
+#### Admin Console
+**Hub:** `HUB_DASH_ADMIN`  
+**Surface:** `DASH-ADMIN`  
+**Ops:** 154 | **Screens:** 149
+
+---
+
+## 📁 File Structure
+
+```
+dashboards/
+├─ DASHBOARDS_IA_MAP.json (master IA)
+├─ README.md (this file)
+│
+├─ hub-admin/
+│  ├─ HUB_DASH_ADMIN_SCREENS_CATALOG.csv
+│  ├─ HUB_DASH_ADMIN_TRACEABILITY.csv
+│  └─ README.md
+│
+├─ hub-ops/
+├─ hub-finance/
+├─ hub-fleet/
+├─ hub-hr/
+├─ hub-partner/
+├─ hub-marketing/
+├─ hub-data-bi/
+├─ hub-tech-xp/
+├─ hub-products/
+├─ hub-services/
+├─ hub-support-crm/
+│
+└─ hub-platform-gov/ (composite)
+   ├─ sub-security/
+   ├─ sub-ssot/
+   ├─ sub-repository/
+   └─ sub-observability/
+```
+
+---
+
+## 🎯 Naming Standards
+
+### Pattern:
+```
+Code:     {lowercase}Dashboard.tsx
+CSV:      HUB_DASH_{UPPERCASE}
+Surface:  DASH-{UPPERCASE-HYPHEN}
+Hook:     use{PascalCase}
+```
+
+### Examples:
+```
+Hub:      Partner Management
+Code:     partner/PartnerDashboard.tsx
+CSV:      HUB_DASH_PARTNER
+Surface:  DASH-PARTNER
+Hook:     usePartner
+```
+
+---
+
+## ⚠️ Critical Rules
+
+### Partner Hub:
+✅ DASH-PARTNER = Internal admin dashboard  
+❌ NOT "Partner Portal"  
+❌ NOT partner-facing  
+✅ Partners use APP-PARTNER mobile app
+
+### Financial Hub:
+⚠️ Must respect invariants:
+- Wallet = Ledger
+- Dual-Sign for transfers
+- Idempotency-Key on POSTs
+
+### Platform Hub:
+ℹ️ Composite hub containing:
+- Security, SSOT, Repository, Observability
+
+---
+
+**Status:** ✅ OFFICIAL ARCHITECTURE  
+**Version:** 1.0.0  
+**Date:** 4 December 2025
