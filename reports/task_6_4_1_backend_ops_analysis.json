@@ -1,0 +1,5252 @@
+{
+  "timestamp": "2025-12-04T06:13:19.383967",
+  "total_without_trace": 582,
+  "classifications": [
+    {
+      "op_uid": "FLEET:GET:/api/fleet/incidents",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/fleet/incidents"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/campaigns",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/mkt/campaigns"
+    },
+    {
+      "op_uid": "MKT:PATCH:/api/mkt/campaigns/{campaign_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/mkt/campaigns/{campaign_id}"
+    },
+    {
+      "op_uid": "NOTIF:GET:/api/notif/preference",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/notif/preference"
+    },
+    {
+      "op_uid": "NOTIF:PATCH:/api/notif/preference",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/notif/preference"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/drivers",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/partner/drivers"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/kyc/user",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/partner/kyc/user"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/kyc/user",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/partner/kyc/user"
+    },
+    {
+      "op_uid": "PRIVACY:GET:/api/privacy/consent",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/privacy/consent"
+    },
+    {
+      "op_uid": "PRIVACY:PATCH:/api/privacy/consent",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/privacy/consent"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/decisions",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ssot/decisions"
+    },
+    {
+      "op_uid": "SSOT:PUT:/api/ssot/index",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PUT",
+      "path": "/api/ssot/index"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/calls",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/support/calls"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/calls/{call_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/support/calls/{call_id}"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/chats",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/support/chats"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/faqs",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/support/faqs"
+    },
+    {
+      "op_uid": "SUPPORT:POST:/api/support/tickets",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/support/tickets"
+    },
+    {
+      "op_uid": "SUPPORT:GET:/api/support/tickets/{ticket_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/support/tickets/{ticket_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/export/masked",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/crm/support/export/masked"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/inbound/events",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/crm/support/inbound/events"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/crm/support/tickets"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets/{ticket_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/crm/support/tickets/{ticket_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/assign",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/crm/support/tickets/{ticket_id}/assign"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/attachments",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/crm/support/tickets/{ticket_id}/attachments"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/chat/redact",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/crm/support/tickets/{ticket_id}/chat/redact"
+    },
+    {
+      "op_uid": "GENERAL:GET:/crm/support/tickets/{ticket_id}/notes",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/crm/support/tickets/{ticket_id}/notes"
+    },
+    {
+      "op_uid": "GENERAL:POST:/crm/support/tickets/{ticket_id}/notes",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/crm/support/tickets/{ticket_id}/notes"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/crm/support/tickets/{ticket_id}/status",
+      "service_code": "PLATFORM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/crm/support/tickets/{ticket_id}/status"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/dash/qa/policies",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/dash/qa/policies"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/dash/qa/runs"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/dash/qa/runs"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/history",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/dash/qa/runs/history"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/{run_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/dash/qa/runs/{run_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/approve",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/dash/qa/runs/{run_id}/approve"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/execute",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/dash/qa/runs/{run_id}/execute"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/runs/{run_id}/reject",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/dash/qa/runs/{run_id}/reject"
+    },
+    {
+      "op_uid": "GENERAL:POST:/dash/qa/webhooks/ci",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "POST",
+      "path": "/dash/qa/webhooks/ci"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/bookings"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/bookings/{booking_id}",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/bookings/{booking_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/confirm",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/bookings/{booking_id}/confirm"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/bookings/{booking_id}/reject",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/bookings/{booking_id}/reject"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/branches",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/branches"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/orders"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/orders/{order_id}",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/orders/{order_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/accept",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/orders/{order_id}/accept"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/handoff",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/orders/{order_id}/handoff"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/ready",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/orders/{order_id}/ready"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/orders/{order_id}/reject",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/orders/{order_id}/reject"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/bookings",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/bookings"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/bookings/{booking_id}",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/bookings/{booking_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/bookings/{booking_id}/confirm",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/bookings/{booking_id}/confirm"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/bookings/{booking_id}/reject",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/bookings/{booking_id}/reject"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/branches",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/branches"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/orders",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/orders"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/orders/{order_id}",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/orders/{order_id}"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/accept",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/orders/{order_id}/accept"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/handoff",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/orders/{order_id}/handoff"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/ready",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/orders/{order_id}/ready"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/orders/{order_id}/reject",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/orders/{order_id}/reject"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/store/toggle",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/store/toggle"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/portal/subscriptions/checkout",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/portal/subscriptions/checkout"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/subscriptions/plans",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/subscriptions/plans"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/subscriptions/status",
+      "service_code": "PLATFORM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/subscriptions/status"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/store/toggle",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/store/toggle"
+    },
+    {
+      "op_uid": "GENERAL:POST:/partner/subscriptions/checkout",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/partner/subscriptions/checkout"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/subscriptions/plans",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/subscriptions/plans"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/subscriptions/status",
+      "service_code": "PLATFORM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/subscriptions/status"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/confirm",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/pay/confirm"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/providers/{provider_code}/charge",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/pay/providers/{provider_code}/charge"
+    },
+    {
+      "op_uid": "GENERAL:POST:/pay/providers/{provider_code}/webhook",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "POST",
+      "path": "/pay/providers/{provider_code}/webhook"
+    },
+    {
+      "op_uid": "GENERAL:POST:/subscriptions/cancel",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/subscriptions/cancel"
+    },
+    {
+      "op_uid": "GENERAL:GET:/subscriptions/invoices",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/subscriptions/invoices"
+    },
+    {
+      "op_uid": "GENERAL:GET:/subscriptions/invoices/{invoice_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/subscriptions/invoices/{invoice_id}"
+    },
+    {
+      "op_uid": "USER:ROUTE:Addresses",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Addresses"
+    },
+    {
+      "op_uid": "USER:ROUTE:Amn",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Amn"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripDetails",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "AmnTripDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripRate",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "AmnTripRate"
+    },
+    {
+      "op_uid": "USER:ROUTE:AmnTripTracking",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "AmnTripTracking"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbBookingDetails",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "ArbBookingDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbChat",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "ArbChat"
+    },
+    {
+      "op_uid": "USER:ROUTE:ArbEscrowStatus",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "ArbEscrowStatus"
+    },
+    {
+      "op_uid": "USER:ROUTE:Carrefour",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Carrefour"
+    },
+    {
+      "op_uid": "USER:ROUTE:Community",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Community"
+    },
+    {
+      "op_uid": "USER:ROUTE:Dsh",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Dsh"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCart",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshCart"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCategories",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshCategories"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshChat",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshChat"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshCheckout",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshCheckout"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshEta",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshEta"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshFeedback",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshFeedback"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshNotes",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshNotes"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshOrderDetails",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshOrderDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshOrderUpdate",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshOrderUpdate"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshProductDetails",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshProductDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshProducts",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshProducts"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshQuickOrder",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshQuickOrder"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshQuote",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshQuote"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshReceipt",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshReceipt"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshReorder",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshReorder"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshStoreDetails",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshStoreDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshTimeline",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshTimeline"
+    },
+    {
+      "op_uid": "USER:ROUTE:DshTracking",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "DshTracking"
+    },
+    {
+      "op_uid": "USER:ROUTE:EsfChat",
+      "service_code": "ESF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "EsfChat"
+    },
+    {
+      "op_uid": "USER:ROUTE:Fresh Market",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Fresh Market"
+    },
+    {
+      "op_uid": "USER:ROUTE:Knz",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Knz"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCategories",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzCategories"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzChatThread",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzChatThread"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCreateListing",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzCreateListing"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzCreateOrder",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzCreateOrder"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzEditListing",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzEditListing"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzListingDetails",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzListingDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzOrderDetails",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzOrderDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzOrders",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzOrders"
+    },
+    {
+      "op_uid": "USER:ROUTE:KnzSearch",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KnzSearch"
+    },
+    {
+      "op_uid": "USER:ROUTE:KwdDetails",
+      "service_code": "KWD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "KwdDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfChat",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "MrfChat"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfMatchDetails",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "MrfMatchDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfMatches",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "MrfMatches"
+    },
+    {
+      "op_uid": "USER:ROUTE:MrfReportDetails",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "MrfReportDetails"
+    },
+    {
+      "op_uid": "USER:ROUTE:Search",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Search"
+    },
+    {
+      "op_uid": "USER:ROUTE:Store Name",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Store Name"
+    },
+    {
+      "op_uid": "USER:ROUTE:Support",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "Support"
+    },
+    {
+      "op_uid": "USER:ROUTE:WltPaymentMethods",
+      "service_code": "WLT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "WltPaymentMethods"
+    },
+    {
+      "op_uid": "USER:ROUTE:WltTransactions",
+      "service_code": "WLT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "WltTransactions"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AddressesScreen",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AddressesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnQuoteScreen",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AmnQuoteScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnRidesScreen",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AmnRidesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripDetailsScreen",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AmnTripDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripRateScreen",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AmnTripRateScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripTrackingScreen",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AmnTripTrackingScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const AmnTripsScreen",
+      "service_code": "AMN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const AmnTripsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbBookingDetailsScreen",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const ArbBookingDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbBookingsScreen",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const ArbBookingsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbChatScreen",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const ArbChatScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbEscrowStatusScreen",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const ArbEscrowStatusScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const ArbOffersScreen",
+      "service_code": "ARB",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const ArbOffersScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCartScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshCartScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCategoriesScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshCategoriesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshChatScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshChatScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshCheckoutScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshCheckoutScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshEtaScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshEtaScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshFeedbackScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshFeedbackScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshNotesScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshNotesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrderDetailsScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshOrderDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrderUpdateScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshOrderUpdateScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshOrdersScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshOrdersScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPartnerDetailsScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshPartnerDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPaymentScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshPaymentScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPickupCloseScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshPickupCloseScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshPodScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshPodScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshProductsScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshProductsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshQuickOrderScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshQuickOrderScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshQuoteScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshQuoteScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshReceiptScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshReceiptScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshReorderScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshReorderScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshStoresListScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshStoresListScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshTimelineScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshTimelineScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const DshTrackingScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const DshTrackingScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfAvailabilityScreen",
+      "service_code": "ESF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const EsfAvailabilityScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfChatScreen",
+      "service_code": "ESF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const EsfChatScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfMatchesScreen",
+      "service_code": "ESF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const EsfMatchesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const EsfRequestScreen",
+      "service_code": "ESF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const EsfRequestScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const HomeScreen",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const HomeScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzCategoriesScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzCategoriesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzChatThreadScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzChatThreadScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzCreateListingScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzCreateListingScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzCreateOrderScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzCreateOrderScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzEditListingScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzEditListingScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzFavoritesScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzFavoritesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzHomeScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzHomeScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzListingDetailsScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzListingDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzMessagesScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzMessagesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzMyListingsScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzMyListingsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzOrdersScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzOrdersScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSearchScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzSearchScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSellerMessagesScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzSellerMessagesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSellerOrdersScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzSellerOrdersScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KnzSellerPerformanceScreen",
+      "service_code": "KNZ",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KnzSellerPerformanceScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KwdCreateScreen",
+      "service_code": "KWD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KwdCreateScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KwdDetailsScreen",
+      "service_code": "KWD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KwdDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const KwdSearchScreen",
+      "service_code": "KWD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const KwdSearchScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfChatScreen",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const MrfChatScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfCreateReportScreen",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const MrfCreateReportScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfMatchDetailsScreen",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const MrfMatchDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfMatchesScreen",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const MrfMatchesScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfReportDetailsScreen",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const MrfReportDetailsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const MrfReportsScreen",
+      "service_code": "MRF",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const MrfReportsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const OnboardingScreen",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const OnboardingScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const OrdersScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const OrdersScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SndRequestScreen",
+      "service_code": "SND",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const SndRequestScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SndTrackingScreen",
+      "service_code": "SND",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const SndTrackingScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SplashScreen",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const SplashScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const SupportScreen",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const SupportScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WalletScreen",
+      "service_code": "WLT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const WalletScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WltPaymentIntentScreen",
+      "service_code": "WLT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const WltPaymentIntentScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WltPaymentMethodsScreen",
+      "service_code": "WLT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const WltPaymentMethodsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export const WltTransactionsScreen",
+      "service_code": "WLT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export const WltTransactionsScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export default DshQuickOrderScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export default DshQuickOrderScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export default DshStoresListScreen",
+      "service_code": "DSH",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export default DshStoresListScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:export default HomeScreen",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "export default HomeScreen"
+    },
+    {
+      "op_uid": "USER:ROUTE:{ name: 'Main' }",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "{ name: 'Main' }"
+    },
+    {
+      "op_uid": "USER:ROUTE:{ name: 'Onboarding' }",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": NaN,
+      "path": "{ name: 'Onboarding' }"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/captain/cod-balance",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/captain/cod-balance"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/captain/orders/{order_id}",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/accept",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/accept"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/arrived-customer",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-customer"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/arrived-store",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/arrived-store"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/chat/read-ack",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/chat/read-ack"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/delivered",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/delivered"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/picked-up",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/picked-up"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/orders/{order_id}/reject",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/orders/{order_id}/reject"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/captain/orders/{order_id}/timeline",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/captain/orders/{order_id}/timeline"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/captain/status",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/captain/status"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/thwani/captain/requests/{request_id}",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/thwani/captain/requests/{request_id}"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/thwani/captain/requests/{request_id}/accept",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/thwani/captain/requests/{request_id}/accept"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/thwani/captain/requests/{request_id}/close-code",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/thwani/captain/requests/{request_id}/close-code"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/thwani/captain/requests/{request_id}/status",
+      "service_code": "APP-CAPTAIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/thwani/captain/requests/{request_id}/status"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/field/stores/prospects",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/field/stores/prospects"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/field/stores/{storeId}/activation-request",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/field/stores/{storeId}/activation-request"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/field/stores/{storeId}/geo",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/field/stores/{storeId}/geo"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/field/stores/{storeId}/visits",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/field/stores/{storeId}/visits"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/partners/{partner_id}",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/partners/{partner_id}"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/approve",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/approve"
+    },
+    {
+      "op_uid": "DLS:PUT:/api/dls/partners/{partner_id}/bank",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PUT",
+      "path": "/api/dls/partners/{partner_id}/bank"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/documents",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/documents"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/identity",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/identity"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/reject",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/reject"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/stores",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/stores"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/submit-review",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/submit-review"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partners/{partner_id}/users/invite",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partners/{partner_id}/users/invite"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/stores/{store_id}",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/stores/{store_id}"
+    },
+    {
+      "op_uid": "DLS:PUT:/api/dls/stores/{store_id}/commission",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PUT",
+      "path": "/api/dls/stores/{store_id}/commission"
+    },
+    {
+      "op_uid": "DLS:PUT:/api/dls/stores/{store_id}/delivery-modes",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PUT",
+      "path": "/api/dls/stores/{store_id}/delivery-modes"
+    },
+    {
+      "op_uid": "DLS:PUT:/api/dls/stores/{store_id}/zones",
+      "service_code": "APP-FIELD",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PUT",
+      "path": "/api/dls/stores/{store_id}/zones"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/partner/finance/summary",
+      "service_code": "APP-PARTNER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/partner/finance/summary"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/partner/store",
+      "service_code": "APP-PARTNER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/partner/store"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/partner/store/toggle-open",
+      "service_code": "APP-PARTNER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/partner/store/toggle-open"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/cart/init",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/cart/init"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/cart/{cart_id}/coupon/apply",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/cart/{cart_id}/coupon/apply"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/cart/{cart_id}/items",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/cart/{cart_id}/items"
+    },
+    {
+      "op_uid": "DLS:PATCH:/api/dls/cart/{cart_id}/items/{item_id}",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/dls/cart/{cart_id}/items/{item_id}"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/cart/{cart_id}/pricing",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/cart/{cart_id}/pricing"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/categories/{code}",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/categories/{code}"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/checkout/payment-method",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/checkout/payment-method"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/home",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/home"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/home/banners",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/home/banners"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/orders/{order_id}/cancel",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/orders/{order_id}/cancel"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}/chat",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}/chat"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/orders/{order_id}/chat/read-ack",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/orders/{order_id}/chat/read-ack"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/orders/{order_id}/disputes",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/orders/{order_id}/disputes"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}/eta",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}/eta"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/orders/{order_id}/feedback",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/orders/{order_id}/feedback"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}/notes",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}/notes"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/orders/{order_id}/pickup/close",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/orders/{order_id}/pickup/close"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}/receipt",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}/receipt"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/orders/{order_id}/reorder",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/orders/{order_id}/reorder"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}/timeline",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}/timeline"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/orders/{order_id}/tracking",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/orders/{order_id}/tracking"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/partners/{partner_id}/policies",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/partners/{partner_id}/policies"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/partners/{partner_id}/zones",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/partners/{partner_id}/zones"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/search",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/search"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/shein/requests/{request_id}",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/shein/requests/{request_id}"
+    },
+    {
+      "op_uid": "DLS:PATCH:/api/dls/shein/requests/{request_id}/cancel",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/dls/shein/requests/{request_id}/cancel"
+    },
+    {
+      "op_uid": "DLS:PATCH:/api/dls/shein/requests/{request_id}/confirm",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/dls/shein/requests/{request_id}/confirm"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/stores",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/stores"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/stores/{store_id}/items",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/stores/{store_id}/items"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/thwani/requests/{request_id}",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/thwani/requests/{request_id}"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/thwani/requests/{request_id}/close",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/thwani/requests/{request_id}/close"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/thwani/requests/{request_id}/status",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/thwani/requests/{request_id}/status"
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/zone/select",
+      "service_code": "APP-USER",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/zone/select"
+    },
+    {
+      "op_uid": "BI:POST:/api/bi/alerts",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/bi/alerts"
+    },
+    {
+      "op_uid": "BI:POST:/api/bi/reports",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/bi/reports"
+    },
+    {
+      "op_uid": "CONTROL-PLANE:POST:/api/control-plane/feature-flags",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/control-plane/feature-flags"
+    },
+    {
+      "op_uid": "CONTROL-PLANE:GET:/api/control-plane/feature-flags",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/control-plane/feature-flags"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/feature-flags/:id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/feature-flags/:id"
+    },
+    {
+      "op_uid": "CONTROLPLANE:PUT:/api/control-plane/feature-flags/:id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "PUT",
+      "path": "/api/control-plane/feature-flags/:id"
+    },
+    {
+      "op_uid": "CONTROLPLANE:PATCH:/api/control-plane/feature-flags/:id/rollout",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "PATCH",
+      "path": "/api/control-plane/feature-flags/:id/rollout"
+    },
+    {
+      "op_uid": "CONTROLPLANE:PATCH:/api/control-plane/feature-flags/:id/toggle",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "PATCH",
+      "path": "/api/control-plane/feature-flags/:id/toggle"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/feature-flags/:key/history",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/feature-flags/:key/history"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/feature-flags/key/:key",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/feature-flags/key/:key"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/feature-flags/key/:key/check",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/feature-flags/key/:key/check"
+    },
+    {
+      "op_uid": "CONTROL-PLANE:POST:/api/control-plane/runtime-vars",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/control-plane/runtime-vars"
+    },
+    {
+      "op_uid": "CONTROL-PLANE:GET:/api/control-plane/runtime-vars",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/control-plane/runtime-vars"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/runtime-vars/:id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/runtime-vars/:id"
+    },
+    {
+      "op_uid": "CONTROLPLANE:PUT:/api/control-plane/runtime-vars/:id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "PUT",
+      "path": "/api/control-plane/runtime-vars/:id"
+    },
+    {
+      "op_uid": "CONTROLPLANE:DELETE:/api/control-plane/runtime-vars/:id/deprecate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "DELETE",
+      "path": "/api/control-plane/runtime-vars/:id/deprecate"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/runtime-vars/:key/history",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/runtime-vars/:key/history"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/runtime-vars/:key/resolve",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/runtime-vars/:key/resolve"
+    },
+    {
+      "op_uid": "CONTROLPLANE:GET:/api/control-plane/runtime-vars/key/:key",
+      "service_code": "CONTROLPLANE",
+      "surface_id": NaN,
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/control-plane/runtime-vars/key/:key"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/reports",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/reports"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/reports",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/finance/reports"
+    },
+    {
+      "op_uid": "FINANCE:POST:/api/finance/reports",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/finance/reports"
+    },
+    {
+      "op_uid": "FINANCE:GET:/api/finance/reports/{report_id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/finance/reports/{report_id}"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/finance/reports",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/partner/finance/reports"
+    },
+    {
+      "op_uid": "PARTNER:GET:/api/partner/operations/alerts",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/partner/operations/alerts"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/operations/alerts",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/partner/operations/alerts"
+    },
+    {
+      "op_uid": "PARTNER:POST:/api/partner/operations/alerts/{alert_id}/ack",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/partner/operations/alerts/{alert_id}/ack"
+    },
+    {
+      "op_uid": "GENERAL:GET:/dash/qa/runs/{run_id}/report",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/dash/qa/runs/{run_id}/report"
+    },
+    {
+      "op_uid": "GENERAL:PATCH:/fin/cod/controls",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/fin/cod/controls"
+    },
+    {
+      "op_uid": "GENERAL:GET:/fin/reports/kpis",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/fin/reports/kpis"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/reporting/abuse-reports/{id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/knz/reporting/abuse-reports/{id}"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/reporting/listings/{id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/knz/reporting/listings/{id}"
+    },
+    {
+      "op_uid": "GENERAL:GET:/knz/reporting/orders/{id}",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/knz/reporting/orders/{id}"
+    },
+    {
+      "op_uid": "GENERAL:GET:/partner/portal/dashboard",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/partner/portal/dashboard"
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:renderIcon",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:action.onPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:secondaryAction.onPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:this.handleRetry",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:WithErrorBoundaryWrapper",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:onRetry",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handlePress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleLongPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:getPositionStyle",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setIsExpanded(false",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleActionPress(action",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:getTypeStyles",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:onDismiss",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:onClose",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleClose",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setSelectedReason(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleConfirm",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleTrackOrder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:navigate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:onSeeAll",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleListingPress(listing",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('Knz', { screen: 'KnzCreateListing' ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleStorePress(store",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:getItemsSummary",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleQuickReorder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:onPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleEscape",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleBackdropPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useOnlineAction",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useCreateDshOrder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useUpdateDshOrder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useCancelDshOrder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useReorderDsh",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useSubmitDshFeedback",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useMyKnzListings",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useKnzCategories",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useKnzFavorites",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useKnzOrders",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useKnzMessages",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useCreateKnzListing",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useUpdateKnzListing",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useDeleteKnzListing",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useToggleKnzFavorite",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useSendKnzMessage",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useCreateKnzOrder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useWltBalance",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useWltPaymentMethods",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useAddWltPaymentMethod",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useRemoveWltPaymentMethod",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:useSetDefaultWltPaymentMethod",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:getHttpClient",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleCreateQuote",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleRidePress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleTrack",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleCancel",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:goBack",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleSOS",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleRate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setRating(star",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleSubmit",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleTripPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleChat",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleEscrowStatus",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleBookingPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleSend",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleSearch",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleOfferPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:onSubmit",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleUpdateQuantity(item.id, item.quantity - 1",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleUpdateQuantity(item.id, item.quantity + 1",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleRemoveItem(item.id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('DshCategories",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleCheckout",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleCategoryPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => onRatingChange(star",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setModalVisible(true",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleCreateNote",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewETA",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleUpdate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleReorder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewReceipt",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewTimeline",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewNotes",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewFeedback",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleOrderPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => slot.available && setSelectedSlotId(slot.id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewProducts",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewPolicies",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewZones",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handlePayment('wallet",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handlePayment('cash",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handlePayment('card",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleProductPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleAddToCart(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setOrderType(type.key",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleProceedToCheckout",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleRequestQuote",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleShare",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:applyFilters",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleStorePress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setSearchQuery",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setActiveFilter(item.key",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setStatus('available",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setStatus('unavailable",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setStatus('busy",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleMatchPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setFormData({ ...formData, bloodType: type ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setFormData({ ...formData, urgency ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('Search",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleServicePress(service.code",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('Community",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setFormData({ ...formData, condition ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setQuantity(Math.max(1, quantity - 1",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setQuantity(quantity + 1",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleCreateOrder",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleListingPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('KnzSearch",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('KnzCategories",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleContactSeller",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleReportAbuse",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleFavorite",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleThreadPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleEditListing(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('KnzCreateListing",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleJobPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setReportType('lost",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setReportType('found",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleCreateClaim",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleViewMatches",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleReportPress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.goBack",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleNext",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleSkip",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleAddAddress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleEditAddress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleDeleteAddress(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('Addresses' as never",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('Support' as never",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleLanguageChange",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleContact('phone', '+967123456789",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleContact('whatsapp', '967123456789",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleContact('email', 'support@bthwani.com",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setRequestType('instant",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => setRequestType('scheduled",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('WltTransactions",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => navigation.navigate('WltPaymentMethods",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:startPolling",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleAction",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleSetDefault(item.id",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION: => handleRemove(item",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:handleLoadMore",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-USER:ACTION:push",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:onPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:onClose",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:handleEscape",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:handleBackdropPress",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:navigate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Orders', { screen: 'OrdersList' ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Finance', { screen: 'FinanceHome' ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:handleGetStarted",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION:handleAccept",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('OrderChat', { orderId: order.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('OrderDetails', { orderId: item.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Documents",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Products",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Inventory",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Zones",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Policies",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-PARTNER:ACTION: => navigation.navigate('Slots",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION:navigate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION:handleGetStarted",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION:handleAccept",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION: => navigation.navigate('OrderTracking', { orderId: order.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION: => navigation.navigate('OrderDetails', { orderId: item.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION: => navigation.navigate('Vehicle",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION: => navigation.navigate('TripSOS', { tripId: trip.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION: => navigation.navigate('TripDetails', { tripId: item.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-CAPTAIN:ACTION:handleSOS",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION:navigate",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('Partners', { screen: 'PartnersList' ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('Partners', { screen: 'PartnerIntake' ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('Tasks', { screen: 'TasksList' ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION:handleGetStarted",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION:goBack",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION:handleApprove",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION:handleReject",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerKYC', { partnerId: partner.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerDocuments', { partnerId: partner.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerApprove', { partnerId: partner.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION:handleSubmit",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerDetails', { partnerId: item.id ",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerIntake",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:DASH-FIN:ACTION:FinOverviewDashboard",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:DASH-HR:ACTION:HROverviewDashboard",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:RuntimeVariablesPage",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:FeatureFlagsPage",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:toggleSidebar",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:toggleSidebarCollapse",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:handleResize",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:handleClick",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:push",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:DashboardExample",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:DashboardContent",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:checkAccessExample",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:DashboardsLayout",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:onCancel",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:onFilter",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:onSort",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:onClose",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DASH:GENERAL:ACTION:handleDragEnd",
+      "service_code": "CONTROLPLANE",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "ACTION",
+      "path": NaN
+    },
+    {
+      "op_uid": "DLS:POST:/api/dls/admin/orders/{orderId}/force-reassign",
+      "service_code": "DASH-ADMIN",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/dls/admin/orders/{orderId}/force-reassign"
+    },
+    {
+      "op_uid": "BI:GET:/api/bi/alerts",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/bi/alerts"
+    },
+    {
+      "op_uid": "BI:PATCH:/api/bi/alerts/{id}",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/bi/alerts/{id}"
+    },
+    {
+      "op_uid": "BI:GET:/api/bi/dashboards",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/bi/dashboards"
+    },
+    {
+      "op_uid": "BI:GET:/api/bi/dashboards/{id}",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/bi/dashboards/{id}"
+    },
+    {
+      "op_uid": "BI:POST:/api/bi/exports",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/bi/exports"
+    },
+    {
+      "op_uid": "BI:GET:/api/bi/exports/{job_id}",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/bi/exports/{job_id}"
+    },
+    {
+      "op_uid": "BI:GET:/api/bi/queries",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/bi/queries"
+    },
+    {
+      "op_uid": "BI:POST:/api/bi/queries/run",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/bi/queries/run"
+    },
+    {
+      "op_uid": "BI:GET:/api/bi/reports",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/bi/reports"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/bi/kpis",
+      "service_code": "DASH-BI",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/bi/kpis"
+    },
+    {
+      "op_uid": "CRM:GET:/api/crm/customers",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/crm/customers"
+    },
+    {
+      "op_uid": "CRM:GET:/api/crm/customers/{customer_id}",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/crm/customers/{customer_id}"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/customers/{customer_id}/unmask-request",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/customers/{customer_id}/unmask-request"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/exports/masked",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/exports/masked"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/exports/unmasked/dry-run",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/exports/unmasked/dry-run"
+    },
+    {
+      "op_uid": "CRM:GET:/api/crm/reports",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/crm/reports"
+    },
+    {
+      "op_uid": "CRM:GET:/api/crm/tickets",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/crm/tickets"
+    },
+    {
+      "op_uid": "CRM:GET:/api/crm/tickets/{ticket_id}",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/crm/tickets/{ticket_id}"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/tickets/{ticket_id}/assign",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/tickets/{ticket_id}/assign"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/tickets/{ticket_id}/read-ack",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/tickets/{ticket_id}/read-ack"
+    },
+    {
+      "op_uid": "CRM:PATCH:/api/crm/tickets/{ticket_id}/tags",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/crm/tickets/{ticket_id}/tags"
+    },
+    {
+      "op_uid": "CRM:POST:/api/crm/unmask/{request_id}/approve",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/crm/unmask/{request_id}/approve"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/crm/cases/{caseId}",
+      "service_code": "DASH-CRM",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/crm/cases/{caseId}"
+    },
+    {
+      "op_uid": "DLS:GET:/api/dls/fleet/captains/map",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/dls/fleet/captains/map"
+    },
+    {
+      "op_uid": "FLEET:GET:/api/fleet/captains/{captain_id}",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/fleet/captains/{captain_id}"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/captains/{captain_id}/approve",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/captains/{captain_id}/approve"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/captains/{captain_id}/force-offline",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/captains/{captain_id}/force-offline"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/captains/{captain_id}/reject",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/captains/{captain_id}/reject"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/dispatch/orders/{order_id}/assign",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/dispatch/orders/{order_id}/assign"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/dispatch/orders/{order_id}/reassign",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/dispatch/orders/{order_id}/reassign"
+    },
+    {
+      "op_uid": "FLEET:GET:/api/fleet/dispatch/unassigned",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/fleet/dispatch/unassigned"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/inbound/location",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/inbound/location"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/incidents",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/incidents"
+    },
+    {
+      "op_uid": "FLEET:GET:/api/fleet/live/locations",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/fleet/live/locations"
+    },
+    {
+      "op_uid": "FLEET:GET:/api/fleet/shifts",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/fleet/shifts"
+    },
+    {
+      "op_uid": "FLEET:POST:/api/fleet/shifts/{shift_id}/assign",
+      "service_code": "DASH-FLEET",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/fleet/shifts/{shift_id}/assign"
+    },
+    {
+      "op_uid": "MKT:GET:/api/mkt/campaigns",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/mkt/campaigns"
+    },
+    {
+      "op_uid": "MKT:GET:/api/mkt/campaigns/{campaign_id}",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/mkt/campaigns/{campaign_id}"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/campaigns/{campaign_id}/send",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/mkt/campaigns/{campaign_id}/send"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/channels/whatsapp/test",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/mkt/channels/whatsapp/test"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/consent/opt-in",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/mkt/consent/opt-in"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/consent/opt-out",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/mkt/consent/opt-out"
+    },
+    {
+      "op_uid": "MKT:GET:/api/mkt/subscribers",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/mkt/subscribers"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/subscribers/import",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/mkt/subscribers/import"
+    },
+    {
+      "op_uid": "MKT:POST:/api/mkt/webhooks/inbound/whatsapp",
+      "service_code": "DASH-MKT",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "POST",
+      "path": "/api/mkt/webhooks/inbound/whatsapp"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/dls/audit/logs",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/dls/audit/logs"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/dls/disputes",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/dls/disputes"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/dls/orders",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/dls/orders"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/dls/orders/{order_id}",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/dls/orders/{order_id}"
+    },
+    {
+      "op_uid": "OPS:POST:/api/ops/dls/orders/{order_id}/dispatch/assign",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ops/dls/orders/{order_id}/dispatch/assign"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/dls/partners/onboarding",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/dls/partners/onboarding"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/dls/sla/breaches",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/dls/sla/breaches"
+    },
+    {
+      "op_uid": "OPS:PATCH:/api/ops/dls/slots/{slot_id}",
+      "service_code": "DASH-OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "PATCH",
+      "path": "/api/ops/dls/slots/{slot_id}"
+    },
+    {
+      "op_uid": "SSOT:GET:/api/ssot/decisions",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ssot/decisions"
+    },
+    {
+      "op_uid": "SSOT:GET:/api/ssot/guards/report",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ssot/guards/report"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/guards/run",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ssot/guards/run"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/inbound",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ssot/inbound"
+    },
+    {
+      "op_uid": "SSOT:GET:/api/ssot/index",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ssot/index"
+    },
+    {
+      "op_uid": "SSOT:GET:/api/ssot/registry/chats",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ssot/registry/chats"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/registry/patch",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ssot/registry/patch"
+    },
+    {
+      "op_uid": "SSOT:POST:/api/ssot/snapshots",
+      "service_code": "DASH-SSOT",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ssot/snapshots"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/backup",
+      "service_code": "OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/backup"
+    },
+    {
+      "op_uid": "OPS:POST:/api/ops/backup",
+      "service_code": "OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "POST",
+      "path": "/api/ops/backup"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/heatmap",
+      "service_code": "OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/heatmap"
+    },
+    {
+      "op_uid": "OPS:GET:/api/ops/logs",
+      "service_code": "OPS",
+      "surface_id": "USER",
+      "category": "NEEDS_TRACE",
+      "reason": "Has surface but no trace",
+      "http_method": "GET",
+      "path": "/api/ops/logs"
+    },
+    {
+      "op_uid": "HEALTH:GET:/api/health",
+      "service_code": "PLATFORM",
+      "surface_id": "USER",
+      "category": "INTERNAL_ONLY",
+      "reason": "Marked as internal-only",
+      "http_method": "GET",
+      "path": "/api/health"
+    }
+  ],
+  "category_counts": {
+    "NEEDS_TRACE": 562,
+    "INTERNAL_ONLY": 20
+  },
+  "needs_trace_count": 562,
+  "backend_only_count": 0,
+  "internal_only_count": 20,
+  "jobs_webhooks_count": 0
+}

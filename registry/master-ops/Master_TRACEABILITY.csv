@@ -7668,3 +7668,565 @@ synchronized_from_oas,SYNCHRONIZATION,APP-CAPTAIN,screen.captain_auth_landing,UI
 ,api,USER,SCREEN_DASH_ADMIN_OVERVIEW,DASH:DASH-ADMIN:ACTION:ParamsHRPage,ACTION,,api_call,USER,auto_generated_admin,,,,,,,,,,,,CONTROLPLANE
 ,api,USER,SCREEN_DASH_ADMIN_OVERVIEW,DASH:DASH-ADMIN:ACTION:RootLayout,ACTION,,api_call,USER,auto_generated_admin,,,,,,,,,,,,CONTROLPLANE
 ,api,USER,SCREEN_DASH_ADMIN_OVERVIEW,DASH:DASH-ADMIN:ACTION:AdminDashboardHome,ACTION,,api_call,USER,auto_generated_admin,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,FLEET:GET:/api/fleet/incidents,GET,/api/fleet/incidents,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,MKT:POST:/api/mkt/campaigns,POST,/api/mkt/campaigns,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,MKT:PATCH:/api/mkt/campaigns/{campaign_id},PATCH,/api/mkt/campaigns/{campaign_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,NOTIF:GET:/api/notif/preference,GET,/api/notif/preference,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,NOTIF:PATCH:/api/notif/preference,PATCH,/api/notif/preference,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:GET:/api/partner/drivers,GET,/api/partner/drivers,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:GET:/api/partner/kyc/user,GET,/api/partner/kyc/user,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:POST:/api/partner/kyc/user,POST,/api/partner/kyc/user,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PRIVACY:GET:/api/privacy/consent,GET,/api/privacy/consent,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PRIVACY:PATCH:/api/privacy/consent,PATCH,/api/privacy/consent,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SSOT:POST:/api/ssot/decisions,POST,/api/ssot/decisions,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SSOT:PUT:/api/ssot/index,PUT,/api/ssot/index,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SUPPORT:GET:/api/support/calls,GET,/api/support/calls,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SUPPORT:GET:/api/support/calls/{call_id},GET,/api/support/calls/{call_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SUPPORT:POST:/api/support/chats,POST,/api/support/chats,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SUPPORT:GET:/api/support/faqs,GET,/api/support/faqs,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SUPPORT:POST:/api/support/tickets,POST,/api/support/tickets,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,SUPPORT:GET:/api/support/tickets/{ticket_id},GET,/api/support/tickets/{ticket_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/crm/support/export/masked,POST,/crm/support/export/masked,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/crm/support/inbound/events,POST,/crm/support/inbound/events,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/crm/support/tickets,GET,/crm/support/tickets,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/crm/support/tickets/{ticket_id},GET,/crm/support/tickets/{ticket_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/crm/support/tickets/{ticket_id}/assign,POST,/crm/support/tickets/{ticket_id}/assign,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/crm/support/tickets/{ticket_id}/attachments,POST,/crm/support/tickets/{ticket_id}/attachments,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/crm/support/tickets/{ticket_id}/chat/redact,POST,/crm/support/tickets/{ticket_id}/chat/redact,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/crm/support/tickets/{ticket_id}/notes,GET,/crm/support/tickets/{ticket_id}/notes,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/crm/support/tickets/{ticket_id}/notes,POST,/crm/support/tickets/{ticket_id}/notes,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:PATCH:/crm/support/tickets/{ticket_id}/status,PATCH,/crm/support/tickets/{ticket_id}/status,api_call,USER,auto_generated_backend,,,,,,,,,,,,PLATFORM
+,api,USER,SCREEN_USER_GENERAL,GENERAL:PATCH:/dash/qa/policies,PATCH,/dash/qa/policies,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/dash/qa/runs,GET,/dash/qa/runs,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/dash/qa/runs,POST,/dash/qa/runs,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/dash/qa/runs/history,GET,/dash/qa/runs/history,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/dash/qa/runs/{run_id},GET,/dash/qa/runs/{run_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/dash/qa/runs/{run_id}/approve,POST,/dash/qa/runs/{run_id}/approve,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/dash/qa/runs/{run_id}/execute,POST,/dash/qa/runs/{run_id}/execute,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/dash/qa/runs/{run_id}/reject,POST,/dash/qa/runs/{run_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/bookings,GET,/partner/bookings,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/bookings/{booking_id},GET,/partner/bookings/{booking_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/bookings/{booking_id}/confirm,POST,/partner/bookings/{booking_id}/confirm,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/bookings/{booking_id}/reject,POST,/partner/bookings/{booking_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/branches,GET,/partner/branches,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/orders,GET,/partner/orders,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/orders/{order_id},GET,/partner/orders/{order_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/orders/{order_id}/accept,POST,/partner/orders/{order_id}/accept,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/orders/{order_id}/handoff,POST,/partner/orders/{order_id}/handoff,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/orders/{order_id}/ready,POST,/partner/orders/{order_id}/ready,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/orders/{order_id}/reject,POST,/partner/orders/{order_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/bookings,GET,/partner/portal/bookings,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/bookings/{booking_id},GET,/partner/portal/bookings/{booking_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/bookings/{booking_id}/confirm,POST,/partner/portal/bookings/{booking_id}/confirm,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/bookings/{booking_id}/reject,POST,/partner/portal/bookings/{booking_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/branches,GET,/partner/portal/branches,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/orders,GET,/partner/portal/orders,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/orders/{order_id},GET,/partner/portal/orders/{order_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/orders/{order_id}/accept,POST,/partner/portal/orders/{order_id}/accept,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/orders/{order_id}/handoff,POST,/partner/portal/orders/{order_id}/handoff,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/orders/{order_id}/ready,POST,/partner/portal/orders/{order_id}/ready,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/orders/{order_id}/reject,POST,/partner/portal/orders/{order_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/store/toggle,POST,/partner/portal/store/toggle,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/portal/subscriptions/checkout,POST,/partner/portal/subscriptions/checkout,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/subscriptions/plans,GET,/partner/portal/subscriptions/plans,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/subscriptions/status,GET,/partner/portal/subscriptions/status,api_call,USER,auto_generated_backend,,,,,,,,,,,,PLATFORM
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/store/toggle,POST,/partner/store/toggle,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/partner/subscriptions/checkout,POST,/partner/subscriptions/checkout,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/subscriptions/plans,GET,/partner/subscriptions/plans,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/subscriptions/status,GET,/partner/subscriptions/status,api_call,USER,auto_generated_backend,,,,,,,,,,,,PLATFORM
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/pay/confirm,POST,/pay/confirm,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/pay/providers/{provider_code}/charge,POST,/pay/providers/{provider_code}/charge,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:POST:/subscriptions/cancel,POST,/subscriptions/cancel,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/subscriptions/invoices,GET,/subscriptions/invoices,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/subscriptions/invoices/{invoice_id},GET,/subscriptions/invoices/{invoice_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Addresses,,Addresses,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Amn,,Amn,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:AmnTripDetails,,AmnTripDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:AmnTripRate,,AmnTripRate,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:AmnTripTracking,,AmnTripTracking,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:ArbBookingDetails,,ArbBookingDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:ArbChat,,ArbChat,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:ArbEscrowStatus,,ArbEscrowStatus,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Carrefour,,Carrefour,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Community,,Community,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Dsh,,Dsh,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshCart,,DshCart,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshCategories,,DshCategories,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshChat,,DshChat,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshCheckout,,DshCheckout,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshEta,,DshEta,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshFeedback,,DshFeedback,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshNotes,,DshNotes,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshOrderDetails,,DshOrderDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshOrderUpdate,,DshOrderUpdate,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshProductDetails,,DshProductDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshProducts,,DshProducts,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshQuickOrder,,DshQuickOrder,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshQuote,,DshQuote,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshReceipt,,DshReceipt,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshReorder,,DshReorder,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshStoreDetails,,DshStoreDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshTimeline,,DshTimeline,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:DshTracking,,DshTracking,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:EsfChat,,EsfChat,api_call,USER,auto_generated_backend,,,,,,,,,,,,ESF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Fresh Market,,Fresh Market,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Knz,,Knz,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzCategories,,KnzCategories,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzChatThread,,KnzChatThread,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzCreateListing,,KnzCreateListing,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzCreateOrder,,KnzCreateOrder,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzEditListing,,KnzEditListing,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzListingDetails,,KnzListingDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzOrderDetails,,KnzOrderDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzOrders,,KnzOrders,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KnzSearch,,KnzSearch,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:KwdDetails,,KwdDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,KWD
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:MrfChat,,MrfChat,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:MrfMatchDetails,,MrfMatchDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:MrfMatches,,MrfMatches,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:MrfReportDetails,,MrfReportDetails,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Search,,Search,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Store Name,,Store Name,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:Support,,Support,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:WltPaymentMethods,,WltPaymentMethods,api_call,USER,auto_generated_backend,,,,,,,,,,,,WLT
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:WltTransactions,,WltTransactions,api_call,USER,auto_generated_backend,,,,,,,,,,,,WLT
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AddressesScreen,,export const AddressesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AmnQuoteScreen,,export const AmnQuoteScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AmnRidesScreen,,export const AmnRidesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AmnTripDetailsScreen,,export const AmnTripDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AmnTripRateScreen,,export const AmnTripRateScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AmnTripTrackingScreen,,export const AmnTripTrackingScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const AmnTripsScreen,,export const AmnTripsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,AMN
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const ArbBookingDetailsScreen,,export const ArbBookingDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const ArbBookingsScreen,,export const ArbBookingsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const ArbChatScreen,,export const ArbChatScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const ArbEscrowStatusScreen,,export const ArbEscrowStatusScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const ArbOffersScreen,,export const ArbOffersScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ARB
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshCartScreen,,export const DshCartScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshCategoriesScreen,,export const DshCategoriesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshChatScreen,,export const DshChatScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshCheckoutScreen,,export const DshCheckoutScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshEtaScreen,,export const DshEtaScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshFeedbackScreen,,export const DshFeedbackScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshNotesScreen,,export const DshNotesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshOrderDetailsScreen,,export const DshOrderDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshOrderUpdateScreen,,export const DshOrderUpdateScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshOrdersScreen,,export const DshOrdersScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshPartnerDetailsScreen,,export const DshPartnerDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshPaymentScreen,,export const DshPaymentScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshPickupCloseScreen,,export const DshPickupCloseScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshPodScreen,,export const DshPodScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshProductsScreen,,export const DshProductsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshQuickOrderScreen,,export const DshQuickOrderScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshQuoteScreen,,export const DshQuoteScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshReceiptScreen,,export const DshReceiptScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshReorderScreen,,export const DshReorderScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshStoresListScreen,,export const DshStoresListScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshTimelineScreen,,export const DshTimelineScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const DshTrackingScreen,,export const DshTrackingScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const EsfAvailabilityScreen,,export const EsfAvailabilityScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ESF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const EsfChatScreen,,export const EsfChatScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ESF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const EsfMatchesScreen,,export const EsfMatchesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ESF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const EsfRequestScreen,,export const EsfRequestScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,ESF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const HomeScreen,,export const HomeScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzCategoriesScreen,,export const KnzCategoriesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzChatThreadScreen,,export const KnzChatThreadScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzCreateListingScreen,,export const KnzCreateListingScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzCreateOrderScreen,,export const KnzCreateOrderScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzEditListingScreen,,export const KnzEditListingScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzFavoritesScreen,,export const KnzFavoritesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzHomeScreen,,export const KnzHomeScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzListingDetailsScreen,,export const KnzListingDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzMessagesScreen,,export const KnzMessagesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzMyListingsScreen,,export const KnzMyListingsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzOrdersScreen,,export const KnzOrdersScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzSearchScreen,,export const KnzSearchScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzSellerMessagesScreen,,export const KnzSellerMessagesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzSellerOrdersScreen,,export const KnzSellerOrdersScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KnzSellerPerformanceScreen,,export const KnzSellerPerformanceScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KNZ
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KwdCreateScreen,,export const KwdCreateScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KWD
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KwdDetailsScreen,,export const KwdDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KWD
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const KwdSearchScreen,,export const KwdSearchScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,KWD
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const MrfChatScreen,,export const MrfChatScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const MrfCreateReportScreen,,export const MrfCreateReportScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const MrfMatchDetailsScreen,,export const MrfMatchDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const MrfMatchesScreen,,export const MrfMatchesScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const MrfReportDetailsScreen,,export const MrfReportDetailsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const MrfReportsScreen,,export const MrfReportsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,MRF
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const OnboardingScreen,,export const OnboardingScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const OrdersScreen,,export const OrdersScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const SndRequestScreen,,export const SndRequestScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,SND
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const SndTrackingScreen,,export const SndTrackingScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,SND
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const SplashScreen,,export const SplashScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const SupportScreen,,export const SupportScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const WalletScreen,,export const WalletScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,WLT
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const WltPaymentIntentScreen,,export const WltPaymentIntentScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,WLT
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const WltPaymentMethodsScreen,,export const WltPaymentMethodsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,WLT
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export const WltTransactionsScreen,,export const WltTransactionsScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,WLT
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export default DshQuickOrderScreen,,export default DshQuickOrderScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export default DshStoresListScreen,,export default DshStoresListScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,DSH
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:export default HomeScreen,,export default HomeScreen,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:{ name: 'Main' },,{ name: 'Main' },api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,USER:ROUTE:{ name: 'Onboarding' },,{ name: 'Onboarding' },api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/captain/cod-balance,GET,/api/dls/captain/cod-balance,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/captain/orders/{order_id},GET,/api/dls/captain/orders/{order_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/accept,POST,/api/dls/captain/orders/{order_id}/accept,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/arrived-customer,POST,/api/dls/captain/orders/{order_id}/arrived-customer,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/arrived-store,POST,/api/dls/captain/orders/{order_id}/arrived-store,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/chat/read-ack,POST,/api/dls/captain/orders/{order_id}/chat/read-ack,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/delivered,POST,/api/dls/captain/orders/{order_id}/delivered,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/picked-up,POST,/api/dls/captain/orders/{order_id}/picked-up,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/orders/{order_id}/reject,POST,/api/dls/captain/orders/{order_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/captain/orders/{order_id}/timeline,GET,/api/dls/captain/orders/{order_id}/timeline,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/captain/status,POST,/api/dls/captain/status,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/thwani/captain/requests/{request_id},GET,/api/dls/thwani/captain/requests/{request_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/thwani/captain/requests/{request_id}/accept,POST,/api/dls/thwani/captain/requests/{request_id}/accept,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/thwani/captain/requests/{request_id}/close-code,POST,/api/dls/thwani/captain/requests/{request_id}/close-code,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/thwani/captain/requests/{request_id}/status,POST,/api/dls/thwani/captain/requests/{request_id}/status,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-CAPTAIN
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/field/stores/prospects,POST,/api/dls/field/stores/prospects,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/field/stores/{storeId}/activation-request,POST,/api/dls/field/stores/{storeId}/activation-request,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/field/stores/{storeId}/geo,POST,/api/dls/field/stores/{storeId}/geo,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/field/stores/{storeId}/visits,POST,/api/dls/field/stores/{storeId}/visits,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/partners/{partner_id},GET,/api/dls/partners/{partner_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/approve,POST,/api/dls/partners/{partner_id}/approve,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:PUT:/api/dls/partners/{partner_id}/bank,PUT,/api/dls/partners/{partner_id}/bank,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/documents,POST,/api/dls/partners/{partner_id}/documents,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/identity,POST,/api/dls/partners/{partner_id}/identity,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/reject,POST,/api/dls/partners/{partner_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/stores,POST,/api/dls/partners/{partner_id}/stores,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/submit-review,POST,/api/dls/partners/{partner_id}/submit-review,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partners/{partner_id}/users/invite,POST,/api/dls/partners/{partner_id}/users/invite,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/stores/{store_id},GET,/api/dls/stores/{store_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:PUT:/api/dls/stores/{store_id}/commission,PUT,/api/dls/stores/{store_id}/commission,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:PUT:/api/dls/stores/{store_id}/delivery-modes,PUT,/api/dls/stores/{store_id}/delivery-modes,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:PUT:/api/dls/stores/{store_id}/zones,PUT,/api/dls/stores/{store_id}/zones,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-FIELD
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/partner/finance/summary,GET,/api/dls/partner/finance/summary,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-PARTNER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/partner/store,GET,/api/dls/partner/store,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-PARTNER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/partner/store/toggle-open,POST,/api/dls/partner/store/toggle-open,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-PARTNER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/cart/init,POST,/api/dls/cart/init,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/cart/{cart_id}/coupon/apply,POST,/api/dls/cart/{cart_id}/coupon/apply,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/cart/{cart_id}/items,POST,/api/dls/cart/{cart_id}/items,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:PATCH:/api/dls/cart/{cart_id}/items/{item_id},PATCH,/api/dls/cart/{cart_id}/items/{item_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/cart/{cart_id}/pricing,GET,/api/dls/cart/{cart_id}/pricing,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/categories/{code},GET,/api/dls/categories/{code},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/checkout/payment-method,POST,/api/dls/checkout/payment-method,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/home,GET,/api/dls/home,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/home/banners,GET,/api/dls/home/banners,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id},GET,/api/dls/orders/{order_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/orders/{order_id}/cancel,POST,/api/dls/orders/{order_id}/cancel,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id}/chat,GET,/api/dls/orders/{order_id}/chat,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/orders/{order_id}/chat/read-ack,POST,/api/dls/orders/{order_id}/chat/read-ack,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/orders/{order_id}/disputes,POST,/api/dls/orders/{order_id}/disputes,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id}/eta,GET,/api/dls/orders/{order_id}/eta,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/orders/{order_id}/feedback,POST,/api/dls/orders/{order_id}/feedback,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id}/notes,GET,/api/dls/orders/{order_id}/notes,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/orders/{order_id}/pickup/close,POST,/api/dls/orders/{order_id}/pickup/close,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id}/receipt,GET,/api/dls/orders/{order_id}/receipt,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/orders/{order_id}/reorder,POST,/api/dls/orders/{order_id}/reorder,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id}/timeline,GET,/api/dls/orders/{order_id}/timeline,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/orders/{order_id}/tracking,GET,/api/dls/orders/{order_id}/tracking,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/partners/{partner_id}/policies,GET,/api/dls/partners/{partner_id}/policies,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/partners/{partner_id}/zones,GET,/api/dls/partners/{partner_id}/zones,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/search,GET,/api/dls/search,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/shein/requests/{request_id},GET,/api/dls/shein/requests/{request_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:PATCH:/api/dls/shein/requests/{request_id}/cancel,PATCH,/api/dls/shein/requests/{request_id}/cancel,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:PATCH:/api/dls/shein/requests/{request_id}/confirm,PATCH,/api/dls/shein/requests/{request_id}/confirm,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/stores,GET,/api/dls/stores,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/stores/{store_id}/items,GET,/api/dls/stores/{store_id}/items,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/thwani/requests/{request_id},GET,/api/dls/thwani/requests/{request_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/thwani/requests/{request_id}/close,POST,/api/dls/thwani/requests/{request_id}/close,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/thwani/requests/{request_id}/status,POST,/api/dls/thwani/requests/{request_id}/status,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/zone/select,POST,/api/dls/zone/select,api_call,USER,auto_generated_backend,,,,,,,,,,,,APP-USER
+,api,USER,SCREEN_USER_GENERAL,BI:POST:/api/bi/alerts,POST,/api/bi/alerts,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,BI:POST:/api/bi/reports,POST,/api/bi/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,CONTROL-PLANE:POST:/api/control-plane/feature-flags,POST,/api/control-plane/feature-flags,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,CONTROL-PLANE:GET:/api/control-plane/feature-flags,GET,/api/control-plane/feature-flags,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,CONTROL-PLANE:POST:/api/control-plane/runtime-vars,POST,/api/control-plane/runtime-vars,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,CONTROL-PLANE:GET:/api/control-plane/runtime-vars,GET,/api/control-plane/runtime-vars,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/reports,POST,/api/crm/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,FINANCE:GET:/api/finance/reports,GET,/api/finance/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,FINANCE:POST:/api/finance/reports,POST,/api/finance/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,FINANCE:GET:/api/finance/reports/{report_id},GET,/api/finance/reports/{report_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:GET:/api/partner/finance/reports,GET,/api/partner/finance/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:GET:/api/partner/operations/alerts,GET,/api/partner/operations/alerts,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:POST:/api/partner/operations/alerts,POST,/api/partner/operations/alerts,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,PARTNER:POST:/api/partner/operations/alerts/{alert_id}/ack,POST,/api/partner/operations/alerts/{alert_id}/ack,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/dash/qa/runs/{run_id}/report,GET,/dash/qa/runs/{run_id}/report,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:PATCH:/fin/cod/controls,PATCH,/fin/cod/controls,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/fin/reports/kpis,GET,/fin/reports/kpis,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/knz/reporting/abuse-reports/{id},GET,/knz/reporting/abuse-reports/{id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/knz/reporting/listings/{id},GET,/knz/reporting/listings/{id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/knz/reporting/orders/{id},GET,/knz/reporting/orders/{id},api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,GENERAL:GET:/partner/portal/dashboard,GET,/partner/portal/dashboard,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:renderIcon,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:action.onPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:secondaryAction.onPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:this.handleRetry,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:WithErrorBoundaryWrapper,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:onRetry,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handlePress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleLongPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:getPositionStyle,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setIsExpanded(false,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleActionPress(action,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:getTypeStyles,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:onDismiss,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:onClose,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleClose,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setSelectedReason(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleConfirm,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleTrackOrder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:navigate,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:onSeeAll,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleListingPress(listing,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => navigation.navigate('Knz', { screen: 'KnzCreateListing' ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleStorePress(store,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:getItemsSummary,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleQuickReorder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:onPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleEscape,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleBackdropPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useOnlineAction,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useCreateDshOrder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useUpdateDshOrder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useCancelDshOrder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useReorderDsh,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useSubmitDshFeedback,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useMyKnzListings,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useKnzCategories,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useKnzFavorites,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useKnzOrders,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useKnzMessages,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useCreateKnzListing,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useUpdateKnzListing,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useDeleteKnzListing,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useToggleKnzFavorite,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useSendKnzMessage,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useCreateKnzOrder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useWltBalance,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useWltPaymentMethods,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useAddWltPaymentMethod,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useRemoveWltPaymentMethod,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:useSetDefaultWltPaymentMethod,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:getHttpClient,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleCreateQuote,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleRidePress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleTrack,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleCancel,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:goBack,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleSOS,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleRate,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setRating(star,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleSubmit,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleTripPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleChat,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleEscrowStatus,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleBookingPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleSend,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleSearch,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleOfferPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:onSubmit,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => handleUpdateQuantity(item.id, item.quantity - 1",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => handleUpdateQuantity(item.id, item.quantity + 1",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleRemoveItem(item.id,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('DshCategories,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleCheckout,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleCategoryPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => onRatingChange(star,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setModalVisible(true,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleCreateNote,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewETA,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleUpdate,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleReorder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewReceipt,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewTimeline,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewNotes,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewFeedback,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleOrderPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => slot.available && setSelectedSlotId(slot.id,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewProducts,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewPolicies,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewZones,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handlePayment('wallet,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handlePayment('cash,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handlePayment('card,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleProductPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleAddToCart(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setOrderType(type.key,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleProceedToCheckout,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleRequestQuote,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleShare,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:applyFilters,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleStorePress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setSearchQuery,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setActiveFilter(item.key,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setStatus('available,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setStatus('unavailable,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setStatus('busy,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleMatchPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => setFormData({ ...formData, bloodType: type ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => setFormData({ ...formData, urgency ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('Search,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleServicePress(service.code,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('Community,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => setFormData({ ...formData, condition ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => setQuantity(Math.max(1, quantity - 1",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setQuantity(quantity + 1,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleCreateOrder,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleListingPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('KnzSearch,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('KnzCategories,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleContactSeller,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleReportAbuse,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleFavorite,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleThreadPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleEditListing(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('KnzCreateListing,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setReportType('lost,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setReportType('found,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleCreateClaim,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleViewMatches,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleReportPress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.goBack,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleNext,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleSkip,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleAddAddress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleEditAddress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleDeleteAddress(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('Addresses' as never,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('Support' as never,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleLanguageChange,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => handleContact('phone', '+967123456789",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => handleContact('whatsapp', '967123456789",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-USER:ACTION: => handleContact('email', 'support@bthwani.com",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => setRequestType('instant,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('WltTransactions,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => navigation.navigate('WltPaymentMethods,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:startPolling,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleAction,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleSetDefault(item.id,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION: => handleRemove(item,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:handleLoadMore,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-USER:ACTION:push,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:onPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:onClose,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:handleEscape,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:handleBackdropPress,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:navigate,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-PARTNER:ACTION: => navigation.navigate('Orders', { screen: 'OrdersList' ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-PARTNER:ACTION: => navigation.navigate('Finance', { screen: 'FinanceHome' ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:handleGetStarted,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION:handleAccept,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-PARTNER:ACTION: => navigation.navigate('OrderChat', { orderId: order.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-PARTNER:ACTION: => navigation.navigate('OrderDetails', { orderId: item.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION: => navigation.navigate('Documents,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION: => navigation.navigate('Products,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION: => navigation.navigate('Inventory,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION: => navigation.navigate('Zones,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION: => navigation.navigate('Policies,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-PARTNER:ACTION: => navigation.navigate('Slots,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-CAPTAIN:ACTION:navigate,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-CAPTAIN:ACTION:handleGetStarted,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-CAPTAIN:ACTION:handleAccept,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-CAPTAIN:ACTION: => navigation.navigate('OrderTracking', { orderId: order.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-CAPTAIN:ACTION: => navigation.navigate('OrderDetails', { orderId: item.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-CAPTAIN:ACTION: => navigation.navigate('Vehicle,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-CAPTAIN:ACTION: => navigation.navigate('TripSOS', { tripId: trip.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-CAPTAIN:ACTION: => navigation.navigate('TripDetails', { tripId: item.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-CAPTAIN:ACTION:handleSOS,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION:navigate,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('Partners', { screen: 'PartnersList' ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('Partners', { screen: 'PartnerIntake' ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('Tasks', { screen: 'TasksList' ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION:handleGetStarted,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION:goBack,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION:handleApprove,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION:handleReject,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerKYC', { partnerId: partner.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerDocuments', { partnerId: partner.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerApprove', { partnerId: partner.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION:handleSubmit,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,"DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerDetails', { partnerId: item.id ",ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:APP-FIELD:ACTION: => navigation.navigate('PartnerIntake,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:DASH-FIN:ACTION:FinOverviewDashboard,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:DASH-HR:ACTION:HROverviewDashboard,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:RuntimeVariablesPage,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:FeatureFlagsPage,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:toggleSidebar,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:toggleSidebarCollapse,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:handleResize,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:handleClick,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:push,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:DashboardExample,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:DashboardContent,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:checkAccessExample,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:DashboardsLayout,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:onCancel,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:onFilter,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:onSort,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:onClose,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DASH:GENERAL:ACTION:handleDragEnd,ACTION,,api_call,USER,auto_generated_backend,,,,,,,,,,,,CONTROLPLANE
+,api,USER,SCREEN_USER_GENERAL,DLS:POST:/api/dls/admin/orders/{orderId}/force-reassign,POST,/api/dls/admin/orders/{orderId}/force-reassign,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-ADMIN
+,api,USER,SCREEN_USER_GENERAL,BI:GET:/api/bi/alerts,GET,/api/bi/alerts,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:PATCH:/api/bi/alerts/{id},PATCH,/api/bi/alerts/{id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:GET:/api/bi/dashboards,GET,/api/bi/dashboards,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:GET:/api/bi/dashboards/{id},GET,/api/bi/dashboards/{id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:POST:/api/bi/exports,POST,/api/bi/exports,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:GET:/api/bi/queries,GET,/api/bi/queries,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:POST:/api/bi/queries/run,POST,/api/bi/queries/run,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,BI:GET:/api/bi/reports,GET,/api/bi/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/bi/kpis,GET,/api/dls/bi/kpis,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-BI
+,api,USER,SCREEN_USER_GENERAL,CRM:GET:/api/crm/customers,GET,/api/crm/customers,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:GET:/api/crm/customers/{customer_id},GET,/api/crm/customers/{customer_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/customers/{customer_id}/unmask-request,POST,/api/crm/customers/{customer_id}/unmask-request,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/exports/masked,POST,/api/crm/exports/masked,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/exports/unmasked/dry-run,POST,/api/crm/exports/unmasked/dry-run,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:GET:/api/crm/reports,GET,/api/crm/reports,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:GET:/api/crm/tickets,GET,/api/crm/tickets,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:GET:/api/crm/tickets/{ticket_id},GET,/api/crm/tickets/{ticket_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/tickets/{ticket_id}/assign,POST,/api/crm/tickets/{ticket_id}/assign,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/tickets/{ticket_id}/read-ack,POST,/api/crm/tickets/{ticket_id}/read-ack,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:PATCH:/api/crm/tickets/{ticket_id}/tags,PATCH,/api/crm/tickets/{ticket_id}/tags,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,CRM:POST:/api/crm/unmask/{request_id}/approve,POST,/api/crm/unmask/{request_id}/approve,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/crm/cases/{caseId},GET,/api/dls/crm/cases/{caseId},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-CRM
+,api,USER,SCREEN_USER_GENERAL,DLS:GET:/api/dls/fleet/captains/map,GET,/api/dls/fleet/captains/map,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:GET:/api/fleet/captains/{captain_id},GET,/api/fleet/captains/{captain_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/captains/{captain_id}/approve,POST,/api/fleet/captains/{captain_id}/approve,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/captains/{captain_id}/force-offline,POST,/api/fleet/captains/{captain_id}/force-offline,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/captains/{captain_id}/reject,POST,/api/fleet/captains/{captain_id}/reject,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/dispatch/orders/{order_id}/assign,POST,/api/fleet/dispatch/orders/{order_id}/assign,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/dispatch/orders/{order_id}/reassign,POST,/api/fleet/dispatch/orders/{order_id}/reassign,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:GET:/api/fleet/dispatch/unassigned,GET,/api/fleet/dispatch/unassigned,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/inbound/location,POST,/api/fleet/inbound/location,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/incidents,POST,/api/fleet/incidents,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:GET:/api/fleet/live/locations,GET,/api/fleet/live/locations,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:GET:/api/fleet/shifts,GET,/api/fleet/shifts,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,FLEET:POST:/api/fleet/shifts/{shift_id}/assign,POST,/api/fleet/shifts/{shift_id}/assign,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-FLEET
+,api,USER,SCREEN_USER_GENERAL,MKT:GET:/api/mkt/campaigns,GET,/api/mkt/campaigns,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:GET:/api/mkt/campaigns/{campaign_id},GET,/api/mkt/campaigns/{campaign_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:POST:/api/mkt/campaigns/{campaign_id}/send,POST,/api/mkt/campaigns/{campaign_id}/send,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:POST:/api/mkt/channels/whatsapp/test,POST,/api/mkt/channels/whatsapp/test,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:POST:/api/mkt/consent/opt-in,POST,/api/mkt/consent/opt-in,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:POST:/api/mkt/consent/opt-out,POST,/api/mkt/consent/opt-out,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:GET:/api/mkt/subscribers,GET,/api/mkt/subscribers,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,MKT:POST:/api/mkt/subscribers/import,POST,/api/mkt/subscribers/import,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-MKT
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/dls/audit/logs,GET,/api/ops/dls/audit/logs,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/dls/disputes,GET,/api/ops/dls/disputes,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/dls/orders,GET,/api/ops/dls/orders,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/dls/orders/{order_id},GET,/api/ops/dls/orders/{order_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:POST:/api/ops/dls/orders/{order_id}/dispatch/assign,POST,/api/ops/dls/orders/{order_id}/dispatch/assign,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/dls/partners/onboarding,GET,/api/ops/dls/partners/onboarding,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/dls/sla/breaches,GET,/api/ops/dls/sla/breaches,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:PATCH:/api/ops/dls/slots/{slot_id},PATCH,/api/ops/dls/slots/{slot_id},api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-OPS
+,api,USER,SCREEN_USER_GENERAL,SSOT:GET:/api/ssot/decisions,GET,/api/ssot/decisions,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:GET:/api/ssot/guards/report,GET,/api/ssot/guards/report,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:POST:/api/ssot/guards/run,POST,/api/ssot/guards/run,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:POST:/api/ssot/inbound,POST,/api/ssot/inbound,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:GET:/api/ssot/index,GET,/api/ssot/index,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:GET:/api/ssot/registry/chats,GET,/api/ssot/registry/chats,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:POST:/api/ssot/registry/patch,POST,/api/ssot/registry/patch,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,SSOT:POST:/api/ssot/snapshots,POST,/api/ssot/snapshots,api_call,USER,auto_generated_backend,,,,,,,,,,,,DASH-SSOT
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/backup,GET,/api/ops/backup,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:POST:/api/ops/backup,POST,/api/ops/backup,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/heatmap,GET,/api/ops/heatmap,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
+,api,USER,SCREEN_USER_GENERAL,OPS:GET:/api/ops/logs,GET,/api/ops/logs,api_call,USER,auto_generated_backend,,,,,,,,,,,,OPS
