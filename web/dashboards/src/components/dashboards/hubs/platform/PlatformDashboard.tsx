@@ -9,7 +9,7 @@ import React from 'react';
 import { AdminDashboard } from '../admin/AdminDashboard';
 import { SecurityDashboard } from '../security/SecurityDashboard';
 import { ObservabilityDashboard } from '../observability/ObservabilityDashboard';
-import { DeveloperDashboard } from '../developer/DeveloperDashboard';
+import { TechXPDashboard } from '../tech-xp/TechXPDashboard';
 import { SSOTDashboard } from '../ssot/SSOTDashboard';
 import { useIntegrations, useReleases } from '@/hooks/usePlatform';
 
@@ -34,7 +34,7 @@ export function PlatformDashboard({ locale, activeTab }: PlatformDashboardProps)
       return <ObservabilityDashboard locale={locale} activeTab="TAB_OBS_HEALTH" />;
     }
     if (activeTab === 'TAB_PLATFORM_DEVELOPER') {
-      return <DeveloperDashboard locale={locale} activeTab="TAB_DEV_API_SPECS" />;
+      return <TechXPDashboard locale={locale} activeTab="TAB_DEV_API_SPECS" />;
     }
     if (activeTab === 'TAB_PLATFORM_SSOT') {
       return <SSOTDashboard locale={locale} activeTab="TAB_SSOT_REGISTRY" />;

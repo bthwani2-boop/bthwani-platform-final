@@ -184,7 +184,7 @@ export default function DashboardsListPage() {
       'HUB_DASH_ADMIN',
       'HUB_DASH_SECURITY',
       'HUB_DASH_OBSERVABILITY',
-      'HUB_DASH_DEVELOPER',
+      'HUB_DASH_TECH_XP',
       'HUB_DASH_SSOT',
     ];
 

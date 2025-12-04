@@ -27,11 +27,11 @@ export { ObservabilityDashboard } from './observability/ObservabilityDashboard';
 // Security Dashboard
 export { SecurityDashboard } from './security/SecurityDashboard';
 
-// Data & Analytics Dashboard
-export { DataDashboard } from './data/DataDashboard';
+// Business Intelligence & Analytics Dashboard
+export { BIDashboard } from './bi/BIDashboard';
 
-// Developer Dashboard
-export { DeveloperDashboard } from './developer/DeveloperDashboard';
+// Tech/Developer Experience Dashboard
+export { TechXPDashboard } from './tech-xp/TechXPDashboard';
 
 // Fleet Dashboard
 export { FleetDashboard } from './fleet/FleetDashboard';

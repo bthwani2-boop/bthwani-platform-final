@@ -20,8 +20,8 @@ import { MarketingDashboard } from '../hubs/marketing/MarketingDashboard';
 import { HRDashboard } from '../hubs/hr/HRDashboard';
 import { ObservabilityDashboard } from '../hubs/observability/ObservabilityDashboard';
 import { SecurityDashboard } from '../hubs/security/SecurityDashboard';
-import { DataDashboard } from '../hubs/data/DataDashboard';
-import { DeveloperDashboard } from '../hubs/developer/DeveloperDashboard';
+import { BIDashboard } from '../hubs/bi/BIDashboard';
+import { TechXPDashboard } from '../hubs/tech-xp/TechXPDashboard';
 import { FleetDashboard } from '../hubs/fleet/FleetDashboard';
 import { PartnerDashboard } from '../hubs/partner/PartnerDashboard';
 import { SSOTDashboard } from '../hubs/ssot/SSOTDashboard';
@@ -232,8 +232,8 @@ export default function DashboardPage({
       'HUB_DASH_HR': <HRDashboard locale={locale} activeTab={activeTab} />,
       'HUB_DASH_OBSERVABILITY': <ObservabilityDashboard locale={locale} activeTab={activeTab} />,
       'HUB_DASH_SECURITY': <SecurityDashboard locale={locale} activeTab={activeTab} />,
-      'HUB_DASH_DATA': <DataDashboard locale={locale} activeTab={activeTab} />,
-      'HUB_DASH_DEVELOPER': <DeveloperDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_BI': <BIDashboard locale={locale} activeTab={activeTab} />,
+      'HUB_DASH_TECH_XP': <TechXPDashboard locale={locale} activeTab={activeTab} />,
       'HUB_DASH_FLEET': <FleetDashboard locale={locale} activeTab={activeTab} />,
       'HUB_DASH_PARTNER': <PartnerDashboard locale={locale} activeTab={activeTab} />,
       'HUB_DASH_SSOT': <SSOTDashboard locale={locale} activeTab={activeTab} />,

@@ -1,6 +1,7 @@
 /**
- * لوحة البيانات والتحليلات - Data & Analytics Dashboard
+ * لوحة التحليلات والبيانات - Business Intelligence & Analytics Dashboard
  * كيانات ومستودعات واستعلامات وتقارير وذكاء الأعمال
+ * Renamed from DataDashboard to BIDashboard on 2025-12-04 for SSOT standardization
  */
 
 'use client';
@@ -16,12 +17,12 @@ import {
   useDataGovernance,
 } from '@/hooks/useBI';
 
-interface DataDashboardProps {
+interface BIDashboardProps {
   locale: string;
   activeTab: string;
 }
 
-export function DataDashboard({ locale, activeTab }: DataDashboardProps) {
+export function BIDashboard({ locale, activeTab }: BIDashboardProps) {
   const isRTL = locale === 'ar';
 
   const renderTabContent = () => {
@@ -444,4 +445,4 @@ function GovernanceTab({ locale, isRTL }: { locale: string; isRTL: boolean }) {
   );
 }
 
-export default DataDashboard;
+export default BIDashboard;

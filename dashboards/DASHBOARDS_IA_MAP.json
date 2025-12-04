@@ -151,12 +151,11 @@
       "status": "ACTIVE"
     },
     {
-      "hub_code": "HUB_DASH_DATA_BI",
-      "code_name": "data",
-      "code_name_alt": "bi",
+      "hub_code": "HUB_DASH_BI",
+      "code_name": "bi",
       "ssot_surface": "DASH-BI",
-      "display_name": "Data & Analytics",
-      "component": "DataDashboard.tsx",
+      "display_name": "Business Intelligence & Analytics",
+      "component": "BIDashboard.tsx",
       "purpose": "BI, analytics, reports, data governance",
       "section": "SEC_DATA",
       "operations_count": 59,
@@ -164,16 +163,15 @@
       "screens_count_ssot": 40,
       "primary_services": ["CONTROLPLANE"],
       "status": "ACTIVE",
-      "merge_note": "Combines DATA + BI hubs (overlapping purpose)",
+      "notes": "Standardized from 'data' to 'bi' on 2025-12-04",
       "tabs": ["Business Intelligence", "Reports", "Entities", "Governance", "Queries"]
     },
     {
       "hub_code": "HUB_DASH_TECH_XP",
-      "code_name": "developer",
-      "code_name_official": "tech-xp",
+      "code_name": "tech-xp",
       "ssot_surface": "DASH-TECH-XP",
       "display_name": "Tech/Developer Experience",
-      "component": "DeveloperDashboard.tsx",
+      "component": "TechXPDashboard.tsx",
       "purpose": "API specs, developer tools, tech docs",
       "section": "SEC_DATA",
       "operations_count": 23,
@@ -181,7 +179,7 @@
       "screens_count_ssot": 18,
       "primary_services": ["CONTROLPLANE"],
       "status": "ACTIVE",
-      "naming_note": "Code uses 'developer', CSV/SSOT use 'tech-xp'"
+      "notes": "Standardized to 'tech-xp' on 2025-12-04"
     },
     {
       "hub_code": "HUB_DASH_PRODUCTS",

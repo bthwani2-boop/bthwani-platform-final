@@ -1,4 +1,4 @@
-﻿SourceFile,SurfaceId,ScreenId,ScreenTitle,RelatedService,MainEndpoint,Role,Status,SourceFile.1,ScreenType,Description,screen_type
+SourceFile,SurfaceId,ScreenId,ScreenTitle,RelatedService,MainEndpoint,Role,Status,SourceFile.1,ScreenType,Description,screen_type
 ,APP-CAPTAIN,APP_CAPTAIN_AVAILABILITYSCREEN,Availability,AMN,PATCH:/api/captain/availability,captain,ACTIVE,apps\app-captain\src\screens\dashboard\AvailabilityScreen.tsx,,,ACTIVE
 ,APP-CAPTAIN,APP_CAPTAIN_DASHBOARDSCREEN,Dashboard,AMN,POST:/api/amn/quotes/{quote_id}/submit,captain,ACTIVE,apps\app-captain\src\screens\dashboard\DashboardScreen.tsx,,,ACTIVE
 ,APP-CAPTAIN,APP_CAPTAIN_EARNINGSHOMESCREEN,EarningsHome,WLT,GET:/fin/ledger/accounts/{id},captain,ACTIVE,apps\app-captain\src\screens\earnings\EarningsHomeScreen.tsx,,,ACTIVE
@@ -446,30 +446,30 @@ dashboards/dash-hr/HUB_DASH_HR_SCREENS_CATALOG.csv,DASH-HR,DASH_HR_PERFORMANCE_R
 dashboards/dash-hr/HUB_DASH_HR_SCREENS_CATALOG.csv,DASH-HR,DASH_HR_PERFORMANCE_REVIEW_CREATE,Ø¥Ù†Ø´Ø§Ø¡ ØªÙ‚ÙŠÙŠÙ… Ø£Ø¯Ø§Ø¡ Ø¬Ø¯ÙŠØ¯,HR,ReviewEditor,hr_manager,ACTIVE,,,,ACTIVE
 dashboards/dash-hr/HUB_DASH_HR_SCREENS_CATALOG.csv,DASH-HR,DASH_HR_PERFORMANCE_REVIEW_DETAIL,Ø¹Ø±Ø¶ ØªÙØ§ØµÙŠÙ„ ØªÙ‚ÙŠÙŠÙ… Ø£Ø¯Ø§Ø¡,HR,Timeline,hr_manager,ACTIVE,,,,ACTIVE
 dashboards/dash-hr/HUB_DASH_HR_SCREENS_CATALOG.csv,DASH-HR,DASH_HR_PERFORMANCE_REVIEW_UPDATE,ØªØ­Ø¯ÙŠØ« ØªÙ‚ÙŠÙŠÙ… Ø£Ø¯Ø§Ø¡,HR,ReviewEditor,hr_manager,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-MKT,DASH_MARKETING_ANALYTICS,Ù…Ø¤Ø´Ø±Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠÙ‚,GLOBAL,[TBD],marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-MKT,DASH_MARKETING_CAMPAIGNS,Ø§Ù„Ø­Ù…Ù„Ø§Øª,KNZ,/api/knz/campaigns,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_APP_CONTENT_ANALYTICS,Mkt App Content Analytics,MULTIPLE,mktAppContentAnalyticsView,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_APP_CONTENT_COLORS_THEMES,Mkt App Content Colors Themes,MULTIPLE,mktAppContentColorsThemesManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_APP_CONTENT_GENERAL,Mkt App Content General,MULTIPLE,mktAppContentGeneralManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_APP_CONTENT_OFFERS_PRICING,Mkt App Content Offers Pricing,MULTIPLE,mktAppContentOffersPricingManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_APP_CONTENT_PRODUCTS_IMAGES,Mkt App Content Products Images,DSH,mktAppContentProductsImagesManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_APP_PROMOTIONS_MANAGEMENT,Mkt App Promotions Management,MULTIPLE,mktAppPromotionsManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CAMPAIGNS_CREATE,Mkt Campaigns Create,MULTIPLE,mktCampaignsCreate,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CAMPAIGNS_GET,Mkt Campaigns Get,MULTIPLE,mktCampaignsGet,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CAMPAIGNS_LIST,Mkt Campaigns List,MULTIPLE,mktCampaignsList,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CAMPAIGNS_SEND,Mkt Campaigns Send,MULTIPLE,mktCampaignsSend,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CAMPAIGNS_UPDATE,Mkt Campaigns Update,MULTIPLE,mktCampaignsUpdate,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CHANNELS_SMS_TEST,Mkt Channels Sms Test,MULTIPLE,mktChannelsSmsTest,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CHANNELS_WA_TEST,Mkt Channels Wa Test,MULTIPLE,mktChannelsWaTest,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CONSENT_OPT_IN,Mkt Consent Opt In,MULTIPLE,mktConsentOptIn,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_CONSENT_OPT_OUT,Mkt Consent Opt Out,MULTIPLE,mktConsentOptOut,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_FACEBOOK_INTEGRATION,Mkt Facebook Integration,MULTIPLE,mktFacebookIntegrationManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_INBOUND_SMS_WEBHOOK,Mkt Inbound Sms Webhook,MULTIPLE,mktInboundSmsWebhook,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_INBOUND_WA_WEBHOOK,Mkt Inbound Wa Webhook,MULTIPLE,mktInboundWaWebhook,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_LANDING_PAGE_MANAGEMENT,Mkt Landing Page Management,MULTIPLE,mktLandingPageManage,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_SUBSCRIBERS_IMPORT,Mkt Subscribers Import,MULTIPLE,mktSubscribersImport,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_SUBSCRIBERS_LIST,Mkt Subscribers List,MULTIPLE,mktSubscribersList,marketing,ACTIVE,,,,ACTIVE
-dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MKT,MKT_USER_ENGAGEMENT_CAMPAIGNS,Mkt User Engagement Campaigns,MULTIPLE,mktUserEngagementCampaignsManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-MARKETING,DASH_MARKETING_ANALYTICS,Ù…Ø¤Ø´Ø±Ø§Øª Ø§Ù„ØªØ³ÙˆÙŠÙ‚,GLOBAL,[TBD],marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_ADMIN_SCREENS_CATALOG.csv,DASH-MARKETING,DASH_MARKETING_CAMPAIGNS,Ø§Ù„Ø­Ù…Ù„Ø§Øª,KNZ,/api/knz/campaigns,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_APP_CONTENT_ANALYTICS,Mkt App Content Analytics,MULTIPLE,mktAppContentAnalyticsView,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_APP_CONTENT_COLORS_THEMES,Mkt App Content Colors Themes,MULTIPLE,mktAppContentColorsThemesManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_APP_CONTENT_GENERAL,Mkt App Content General,MULTIPLE,mktAppContentGeneralManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_APP_CONTENT_OFFERS_PRICING,Mkt App Content Offers Pricing,MULTIPLE,mktAppContentOffersPricingManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_APP_CONTENT_PRODUCTS_IMAGES,Mkt App Content Products Images,DSH,mktAppContentProductsImagesManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_APP_PROMOTIONS_MANAGEMENT,Mkt App Promotions Management,MULTIPLE,mktAppPromotionsManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CAMPAIGNS_CREATE,Mkt Campaigns Create,MULTIPLE,mktCampaignsCreate,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CAMPAIGNS_GET,Mkt Campaigns Get,MULTIPLE,mktCampaignsGet,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CAMPAIGNS_LIST,Mkt Campaigns List,MULTIPLE,mktCampaignsList,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CAMPAIGNS_SEND,Mkt Campaigns Send,MULTIPLE,mktCampaignsSend,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CAMPAIGNS_UPDATE,Mkt Campaigns Update,MULTIPLE,mktCampaignsUpdate,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CHANNELS_SMS_TEST,Mkt Channels Sms Test,MULTIPLE,mktChannelsSmsTest,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CHANNELS_WA_TEST,Mkt Channels Wa Test,MULTIPLE,mktChannelsWaTest,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CONSENT_OPT_IN,Mkt Consent Opt In,MULTIPLE,mktConsentOptIn,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_CONSENT_OPT_OUT,Mkt Consent Opt Out,MULTIPLE,mktConsentOptOut,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_FACEBOOK_INTEGRATION,Mkt Facebook Integration,MULTIPLE,mktFacebookIntegrationManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_INBOUND_SMS_WEBHOOK,Mkt Inbound Sms Webhook,MULTIPLE,mktInboundSmsWebhook,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_INBOUND_WA_WEBHOOK,Mkt Inbound Wa Webhook,MULTIPLE,mktInboundWaWebhook,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_LANDING_PAGE_MANAGEMENT,Mkt Landing Page Management,MULTIPLE,mktLandingPageManage,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_SUBSCRIBERS_IMPORT,Mkt Subscribers Import,MULTIPLE,mktSubscribersImport,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_SUBSCRIBERS_LIST,Mkt Subscribers List,MULTIPLE,mktSubscribersList,marketing,ACTIVE,,,,ACTIVE
+dashboards/HUB_DASH_MARKETING_SCREENS_CATALOG.csv,DASH-MARKETING,MKT_USER_ENGAGEMENT_CAMPAIGNS,Mkt User Engagement Campaigns,MULTIPLE,mktUserEngagementCampaignsManage,marketing,ACTIVE,,,,ACTIVE
 dashboards/DSH_Service_SCREENS_CATALOG.csv,DASH-OPS,DASH_OPS_DSH_AUDIT_LOGS,Ø³Ø¬Ù„ Ø¹Ù…Ù„ÙŠØ§Øª DSH,DSH,/api/ops/dls/audit/logs,ops,ACTIVE,,,,ACTIVE
 dashboards/DSH_Service_SCREENS_CATALOG.csv,DASH-OPS,DASH_OPS_DSH_DISPATCH_ASSIGN,Ø¥Ø¹Ø§Ø¯Ø© ØªØ¹ÙŠÙŠÙ† Ø§Ù„Ø·Ù„Ø¨,DSH,/api/ops/dls/orders/{order_id}/dispatch/assign,ops,ACTIVE,,,,ACTIVE
 dashboards/DSH_Service_SCREENS_CATALOG.csv,DASH-OPS,DASH_OPS_DSH_DISPUTES,Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù†Ø²Ø§Ø¹Ø§Øª,DSH,/api/ops/dls/disputes,ops,ACTIVE,,,,ACTIVE
@@ -979,7 +979,7 @@ dashboards/HUB_APP_USER_SCREENS_CATALOG.csv,APP-USER,APP_USER_WLT_TRANSACTION_DE
 apps/app-user/SCREENS_CATALOG.csv,APP-USER,APP_USER_WLT_WALLET,Ø§Ù„Ù…Ø­ÙØ¸Ø© ÙˆØ§Ù„Ù…Ø¯ÙÙˆØ¹Ø§Øª,WLT,/api/wlt/wallet,user,ACTIVE,,,,ACTIVE
 dashboards/HUB_APP_USER_SCREENS_CATALOG.csv,APP-USER,APP_USER_WLT_WITHDRAWAL,App User Wlt Withdrawal,WLT,wltWalletWithdraw,user,ACTIVE,,,,ACTIVE
 dashboards/HUB_APP_USER_SCREENS_CATALOG.csv,APP-USER,APP_USER_WLT_WITHDRAWAL_HISTORY,App User Wlt Withdrawal History,WLT,wltWithdrawalHistory,user,ACTIVE,,,,ACTIVE
-dashboards/DSH_Service_SCREENS_CATALOG.csv,DASH-MKT,DASH_MARKETING_DSHPARTNERS,Ø´Ø±ÙƒØ§Ø¡ DSH,DSH,/api/dls/partners/pending,marketing,ACTIVE,,,,ACTIVE
+dashboards/DSH_Service_SCREENS_CATALOG.csv,DASH-MARKETING,DASH_MARKETING_DSHPARTNERS,Ø´Ø±ÙƒØ§Ø¡ DSH,DSH,/api/dls/partners/pending,marketing,ACTIVE,,,,ACTIVE
 dashboards/HUB_PORTAL_PARTNER_SCREENS_CATALOG.csv,DASH-PARTNER,PARTNER_PORTAL_AUDIT_LOGS,Partner Portal Audit Logs,DSH,portalAuditLogs,partner,ACTIVE,,,,ACTIVE
 dashboards/HUB_PORTAL_PARTNER_SCREENS_CATALOG.csv,DASH-PARTNER,PARTNER_PORTAL_AUDIT_REPORTS,Partner Portal Audit Reports,DSH,portalAuditReports,partner,ACTIVE,,,,ACTIVE
 dashboards/HUB_PORTAL_PARTNER_SCREENS_CATALOG.csv,DASH-PARTNER,PARTNER_PORTAL_AUTH_LOGIN,Partner Portal Auth Login,DSH,portalAuthLogin,partner,ACTIVE,,,,ACTIVE

@@ -1,0 +1,329 @@
+أنت الآن تعمل داخل ريبو منصة "بثواني":
+
+- اسم الريبو: bthwani-platform
+- المسار الحالي في التيرمنال: جذر الريبو (حيث يوجد package.json و nx.json)
+- الشجرة التالية هي شجرة المستودع المعتمدة والنهائية ويجب الالتزام بها حرفيًا بدون أي اختصار أو ابتكار مسارات جديدة:
+
+/                          # Root repo
+├─ apps/                   # Mobile Apps (Expo/React Native)
+│  ├─ app-user/            # User app
+│  ├─ app-partner/         # Partner app
+│  ├─ app-captain/         # Captain app
+│  └─ app-field/           # Field/Operations app
+│
+├─ web/                    # Web surfaces
+│  ├─ website/             # Public site (bthwani.com)
+│  ├─ webapp/              # User web app (app.bthwani.com)
+│  └─ dashboards/          # Dashboards web app (Admin/Ops/Fin/HR/...)
+│
+├─ services/               # Backend services (NestJS)
+│  ├─ srv-dsh/             # Delivery & Shopping
+│  ├─ srv-knz/             # Marketplace
+│  ├─ srv-amn/             # Safe Taxi
+│  ├─ srv-wlt/             # Wallet/Ledger
+│  ├─ srv-arb/             # Escrow/Booking (Arboun)
+│  ├─ srv-snd/             # Specialized services (no in-app payments)
+│  ├─ srv-esf/             # Es3afni (Blood Donation)
+│  ├─ srv-mrf/             # Lost & Found
+│  ├─ srv-kwd/             # KoWADER Jobs
+│  ├─ srv-fin/             # Finance (UFS)
+│  └─ srv-hr/              # HRMS
+│
+├─ src/                    # Core NestJS host app
+│  ├─ app.module.ts        # Wires all services modules
+│  ├─ core/                # Core guards/filters/interceptors/controllers
+│  └─ config/              # Runtime config + env schema + config controller
+│
+├─ libs/                   # Shared libraries
+│  ├─ api-types/           # Types generated from Master_OpenAPI
+│  ├─ api-clients/         # HTTP clients generated from OpenAPI
+│  ├─ core/                # Shared core utils (non-HTTP guards/helpers)
+│  ├─ design-system/       # Design system tokens and themes
+│  ├─ ui-kit/              # Shared UI components (RN/React)
+│  └─ shared/              # Shared helpers and domain utilities
+│
+├─ contracts/              # Platform contracts and catalogs
+│  ├─ master/
+│  │  └─ Master_OpenAPI.yaml                # Single global API contract
+│  ├─ services/            # Per-service contracts
+│  │  ├─ dsh.openapi.yaml
+│  │  ├─ knz.openapi.yaml
+│  │  ├─ amn.openapi.yaml
+│  │  ├─ arb.openapi.yaml
+│  │  ├─ wlt.openapi.yaml
+│  │  ├─ snd.openapi.yaml
+│  │  ├─ esf.openapi.yaml
+│  │  ├─ mrf.openapi.yaml
+│  │  ├─ kwd.openapi.yaml
+│  │  ├─ fin.openapi.yaml
+│  │  └─ hr.openapi.yaml
+│  ├─ ui/
+│  │  └─ Master_SCREENS_CATALOG.csv        # All screens and surfaces
+│  ├─ trace/
+│  │  └─ Master_TRACEABILITY.csv           # API ↔ Screen ↔ Flow mapping
+│  ├─ runtime/
+│  │  └─ Master_RUNTIME_VARS_CATALOG.csv   # Unified runtime variables catalog
+│  └─ ia/
+│     └─ IA_MAP.json                       # IA for hubs, tabs, and screens
+│
+├─ runtime/                # Environment-specific runtime configs
+│  # Files per environment derived from contracts/runtime/*
+│
+├─ TRACEABILITY/           # Per-surface and per-service trace tables
+│  ├─ apps/
+│  ├─ web/
+│  └─ services/
+│
+├─ traces/                 # Runtime traces and logs
+│
+├─ dashboards/             # Dashboards CSV/JSON configuration
+│  # e.g. HUB_DASH_*_SCREENS_CATALOG.csv, HUB_DASH_*_TRACE.csv, ...
+│
+├─ immutable/              # Locked snapshots and final approved bundles
+│  # e.g. C4 packages, closed OpenAPI exports, final acceptance bundles
+│
+├─ registry/               # Governance and operations universe
+│  ├─ SSoT_INDEX.json
+│  ├─ CHAT_REGISTRY.csv
+│  ├─ APPROVALS_LOG.md
+│  ├─ GUARDS_REGISTRY.json
+│  ├─ Master_SERVICES_CLASSIFICATION_MATRIX.json
+│  ├─ ia/                  # Mirror or alias to contracts/ia when needed
+│  └─ master-ops/
+│     ├─ Master_OPERATIONS_UNIVERSE_normalized.csv
+│     ├─ Master_OAS_OPERATIONS.csv
+│     └─ OPS_MASTER_METADATA.md
+│
+├─ artifacts/              # Build and export artifacts
+│  └─ final-build/
+│     ├─ Master_OpenAPI.yaml
+│     ├─ Master_SCREENS_CATALOG.csv
+│     ├─ Master_TRACEABILITY.csv
+│     ├─ Master_RUNTIME_VARS_CATALOG.csv
+│     ├─ PARITY_REPORT.csv
+│     ├─ COVERAGE_REPORT.csv
+│     └─ FINAL_SUMMARY.md
+│
+├─ reports/                # Analysis, parity, and coverage reports
+│
+├─ scripts/                # Scripts for checks, guards, and generators
+│  ├─ guards/              # Meta guards and verification scripts
+│  ├─ checks/              # Deep scans, repo validation, parity checks
+│  ├─ generators/          # Orval and code generation wrappers
+│  └─ ops/                 # Operational helper scripts
+│
+├─ config/                 # Meta repository configuration
+│  ├─ STRUCT_REPO_TREE_TARGET.json          # Structural SSoT for the tree
+│  ├─ env/                                 # .env templates and docs
+│  ├─ security_headers/                    # Security headers configurations
+│  ├─ cursor/                              # Extra Cursor configuration
+│  └─ ci/                                  # Extra CI configuration
+│
+├─ docs/                   # Official documentation
+│  ├─ brd/                 # Business Requirements Documents
+│  ├─ c4/                  # C4 models
+│  ├─ adr/                 # Architecture Decision Records
+│  ├─ dec/                 # Governance decisions
+│  ├─ governance/          # Governance model and policies
+│  └─ guides/              # Developer and ops guides
+│
+├─ security/               # Security policies as code
+│  ├─ OPA/                 # Rego policies and tests
+│  └─ PRIVACY_CATALOG.csv
+│
+├─ n8n/                    # n8n workflows and integration configs
+│
+├─ infra/                  # Infrastructure and deployment
+│  ├─ docker/              # Dockerfiles and docker-compose
+│  ├─ k8s/                 # Kubernetes manifests
+│  └─ migrations/          # Database migrations
+│
+├─ legacy/                 # Archived old/duplicate/backup content
+│  ├─ registry/            # Old registry snapshots and backups
+│  ├─ backups/             # Moved from /backups
+│  ├─ snapshots/           # Moved from /snapshots
+│  ├─ experiments/         # Experimental code and files
+│  └─ tmp/                 # Temporary dumps
+│
+├─ tools/                  # Extra development tools
+│  ├─ meta-guards/         # High-level orchestration tools
+│  └─ dev-scripts/         # Small utility scripts and generators
+│
+├─ .github/                # CI/CD (GitHub Actions)
+├─ .cursor/                # Cursor configuration (rules and tasks)
+├─ .vscode/                # Editor configuration
+├─ app.json
+├─ package.json
+├─ pnpm-lock.yaml
+├─ nx.json
+├─ tsconfig*.json
+└─ README.md
+
+المطلوب منك الآن (كتشات كرسر / ChatGPT داخل Cursor):
+
+1) تحليل وفحص عميق شامل 100%:
+   - افحص فعليًا كل شيء داخل الريبو من الجذر:
+     - كل المجلدات والملفات في apps، web، services، src، libs، contracts (أو oas الحالي)، registry، dashboards، artifacts، docs، security، infra، legacy، tools، scripts، n8n، إلخ.
+   - اكتشف:
+     - أي مجلدات أو ملفات موجودة في الريبو ولا تنتمي لهذه الشجرة المعتمدة.
+     - أي مجلدات/ملفات يجب أن تكون موجودة وفق الشجرة لكنها غير موجودة حاليًا.
+     - أي تعدد أو تكرار في:
+       - Master_OpenAPI (نسخ متعددة).
+       - Master_SCREENS_CATALOG, Master_TRACEABILITY, Master_RUNTIME_VARS_CATALOG.
+       - IA_MAP و ملفات IA الأخرى.
+       - ملفات TRACEABILITY المنتشرة بين apps/web/services و folders أخرى.
+   - قدّم تقريرًا نصيًا منظمًا (بدون تعديل شيء) يبيّن:
+     - الاختلافات بين الشجرة الفعلية والشجرة المعتمدة.
+     - أماكن الملفات المهمة (العقود، الماسترز، IA، التقارير).
+     - أي تعارضات أو ازدواجيات أو محتوى قديم يمكن نقله إلى legacy أو ترشيحه إلى delete.
+
+2) تصميم خطة تنفيذ (Plan) قبل أي تعديل:
+   - استخدم وضع "Plan" في كرسر لوضع خطة مفصّلة بخطوات مرقّمة.
+   - الخطة يجب أن تغطي على الأقل المحاور التالية:
+     أ) تنظيم العقود:
+        - نقل أو إعادة تنظيم oas/* إلى contracts/* وفق الشجرة.
+        - تحديد نسخة واحدة فقط من Master_OpenAPI.yaml والعقود لكل خدمة.
+     ب) تنظيم Master_* و IA:
+        - تحديد نسخة واحدة فقط معتمدة من:
+          - Master_SCREENS_CATALOG.csv
+          - Master_TRACEABILITY.csv
+          - Master_RUNTIME_VARS_CATALOG.csv
+          - IA_MAP.json
+        - نقلها إلى المسارات المحددة داخل contracts/* كما في الشجرة.
+        - التعامل مع النسخ الأخرى كـ artifacts أو نقلها إلى legacy أو delete حسب السياسة أدناه.
+     ج) تنظيم TRACEABILITY و dashboards:
+        - توحيد مكان جداول TRACEABILITY التشغيلية تحت TRACEABILITY/apps|web|services.
+        - توحيد إعدادات اللوحات تحت dashboards/ مع الاعتماد على IA + Master_TRACEABILITY + Master_SCREENS_CATALOG.
+     د) تنظيم registry و immutable و artifacts:
+        - الحفاظ على registry كسجل حوكمة وحيد.
+        - جعل immutable/ و artifacts/ أماكن واضحة للـ Snapshots و final-build بدون اعتبارها SSoT.
+     هـ) تنظيف الجذر:
+        - نقل أي مجلدات مثل backups، snapshots، أي ملفات قديمة أو مكررة إلى legacy/ أو delete/ ضمن الهيكل المنظم.
+   - في نهاية الخطة، وضّح بوضوح:
+     - ما الذي سيتم نقله (git mv) بالضبط.
+     - ما الذي سيتم إنشاؤه (ملفات/مجلدات جديدة).
+     - ما الذي سيتم اعتباره legacy فقط، وما الذي سيتم ترشيحه إلى delete.
+   - ممنوع حذف أي ملف أو مجلد حالي في هذه المرحلة بأوامر rm/Remove-Item. فقط نقل/إعادة تنظيم ونسخ عند الحاجة.
+
+3) التنفيذ التدريجي الآمن وفق الخطة:
+   - بعد الموافقة على الخطة، نفّذها على مراحل، مع القواعد التالية:
+     - استخدم git mv و git add بدل أي أوامر حذف/نقل عادية، للحفاظ على التاريخ.
+     - لا تقم بأي تعديل في كود TypeScript/JavaScript/TSX يؤثر على منطق العمل إلا إذا كان مطلوبًا فقط لتعديل المسارات بعد النقل (import paths).
+     - بعد كل مجموعة تغييرات كبيرة:
+       - حدّث المسارات في الأكواد التي تعتمد على الملفات المنقولة (imports, paths, config).
+       - شغّل أوامر التحقق الأساسية مثل:
+         - pnpm install (إن لزم)
+         - pnpm lint (إن وُجد)
+         - pnpm test (إن وُجد)
+         - pnpm build أو nx build (حسب إعدادات الريبو)
+       - تأكّد من عدم ظهور أخطاء build أو كسر في imports.
+   - أي عملية قد تكون مدمّرة (مثل الكتابة فوق ملف Master أو عقد OpenAPI أو IA_MAP أو Master_*) يجب أن:
+     - توضّحها أولًا في الدردشة.
+     - تطلب تأكيدًا صريحًا قبل التنفيذ.
+
+4) احترام الحوكمة والـ SSoT:
+   - اعتبر أن:
+     - contracts/* + registry/* هم المصدر الرسمي للحقيقة (SSoT) للعقود والماستر والحوكمة.
+     - legacy/* لا يُستخدم في الإنتاج، فقط أرشيف منظّم.
+     - delete/* هو سلة تجميع للملفات المرشحة للحذف اليدوي لاحقًا.
+     - artifacts/* و reports/* هي مخرجات توليد/تحليل وليست SSoT.
+   - لا تنشئ مسارات جديدة خارج الشجرة المعطاة.
+   - لا تغيّر أسماء المجلدات العليا (apps, web, services, src, libs, contracts, runtime, TRACEABILITY, traces, dashboards, immutable, registry, artifacts, reports, scripts, config, docs, security, infra, legacy, tools, n8n).
+
+5) هدف نهائي واضح:
+   - بعد انتهاء التحليل والتنفيذ:
+     - يكون هيكل الريبو الفعلي متطابقًا مع الشجرة المعتمدة أعلاه.
+     - لا توجد ملفات Master_* أو IA أو OpenAPI أو TRACEABILITY أو dashboards خارج المسارات المحددة.
+     - لا يوجد أي ضرر للكود:
+       - لا imports مكسورة.
+       - لا أخطاء build.
+       - لا فقدان لملفات مهمة.
+   - قدّم في النهاية تقريرًا مختصرًا يوضّح:
+     - ما الذي تم نقله وأين.
+     - ما الذي بقي في legacy.
+     - ما الذي تم ترشيحه إلى delete.
+     - ما الذي ما زال يحتاج إلى قرار يدوي إن وُجد.
+
+ملحق مهم لسياسة legacy و delete (مطلوب الالتزام الحرفي):
+
+6) سياسة التعامل مع الملفات القديمة/المتناقضة (legacy vs delete):
+
+- ممنوع حذف أي ملف نهائيًا (rm / delete) بشكل تلقائي في هذه المرحلة.
+- يُسمح فقط بـ git mv لنقل الملفات إلى أحد مجلدين: legacy أو delete، حسب القواعد التالية:
+
+أ) مجلد legacy/ (أرشيف نحتاجه أو قد نحتاجه مستقبلًا):
+   - انقل إلى legacy/ فقط الملفات أو المجلدات التي:
+     1) لا تسبب أي تناقض أو تعارض مع الـ SSoT الحالي (العقود، Master_*، IA، الحوكمة).
+     2) قد نحتاجها مستقبلًا كمرجع (تحليلات قديمة، تقارير مهمة، نسخ سابقة معقولة).
+   - عند نقل الملفات إلى legacy/ يجب:
+     - تجنّب تضخّم المجلد قدر الإمكان:
+       - إذا وجدت عدة نسخ متشابهة لنفس الملف (مثلاً 10 تقارير لنفس اليوم):
+         - اختر أفضل/أوضح نسخة وادمج المعلومات المهمة في نسخة واحدة إن لزم.
+         - أعد تسمية الملف في legacy/ باسم واضح يعكس محتواه (بدون تكرار زائد).
+     - تنظيم legacy/ داخليًا (legacy/registry, legacy/dashboards, legacy/docs, …) بدون إنشاء فوضى جديدة.
+
+ب) مجلد delete/ (ملفات متناقضة أو غير مفيدة):
+   - أي ملف أو مجلد يحقّق واحدًا أو أكثر من الشروط التالية يجب نقله إلى مجلد delete/:
+     1) متناقض صراحةً مع الـ SSoT (مثلاً Master_* قديم بمحتوى مخالف للوضع الحالي).
+     2) نسخة مكرّرة لا نحتاجها بعد اعتماد نسخة أوضح/أحدث.
+     3) تقارير/ملفات وصفية لا تضيف أي قيمة مستقبلية واضحة، أو تسبب لبسًا وتشويشًا.
+   - الهدف من مجلد delete/:
+     - تجميع كل ما يُرشّح للحذف النهائي لاحقًا يدويًا بعد المراجعة البشرية.
+     - لا يُستخدم أي شيء داخل delete/ في الكود أو السكربتات أو الحوكمة.
+
+ج) قواعد أمان إضافية:
+   - في حال الشك حول ملف معيّن (هل يذهب إلى legacy أم delete؟):
+     - اختر دائمًا الحل الآمن أولاً:
+       - إمّا: ضع الملف مؤقتًا في legacy/ مع كتابة تعليق/ملاحظة في تقريرك عن سبب التردّد.
+       - أو: اترك الملف في مكانه الحالي واذكر سبب التجميد في التقرير، حتى يُتخذ قرار يدوي.
+   - لا يُسمح للـ AI بإنشاء أوامر حذف فعلية (rm, Remove-Item) في هذه المرحلة.
+   - جميع عمليات النقل إلى legacy/ أو delete/ يجب أن تُوثّق في التقرير النهائي:
+     - ما الذي نُقل، من أين إلى أين، ولماذا.
+
+7) سياسة إضافية للملفات الكبيرة والتكرار الصفّي:
+
+- أي مجلدات ضخمة (reports كبيرة، traces، exports، إلخ) يجب أن تُراجع بعناية:
+  - لا نريد نقلًا أعمى ولا خلق أعداد هائلة من الملفات في legacy أو delete.
+  - يجب تقليل أي تشتت أو التباس وضمان صفر تناقض أو فجوات.
+- قم بعمل مراجعة دقيقة لكل مجلد وملف، ثم:
+  - تحليل دقيق وعميق لكل ملف.
+  - وعند الحاجة، تحليل دقيق جدًا لكل صف في كل ملف CSV/JSON/TSV مهم، لاكتشاف التكرار أو التعارض بين الملفات المختلفة.
+- لا يجب أن يكون هناك تكرار أو ازدواجية أو تناقض حتى في صف واحد فقط في ملفين مختلفين:
+  - إذا كان هناك صف مكرر أو متعارض بين ملفين:
+    - حدّد مصدر الحقيقة (SSoT) بوضوح.
+    - عدّل أو نظم الملفات الأخرى (بنقلها إلى legacy/delete أو بتوحيدها) بحيث يبقى سجل واحد معتمد فقط.
+- أي نقل أو تغيير في المسميات أو تجميع ملفات (merge) يجب أن:
+  - يكون منظمًا للغاية.
+  - يُذكر في سجلات الـ SSoT (مثل SSoT_INDEX و CHAT_REGISTRY و APPROVALS_LOG) بدقة 100%.
+  - لا يخلق مسارات أو ملفات جديدة خارج الشجرة المعتمدة.
+
+8) سياسة الكود النظيف وتقليل الضوضاء:
+
+- الهدف النهائي هو الحصول على كود سليم ودقيق، وشجرة قوية وعملية 100%، بدون تخبط أو أعداد كبيرة من الملفات غير المناسبة والمشتتة.
+- قم بعمل تحليل دقيق وفحص عميق جدًا لكل شيء داخل الريبو:
+  - إذا كانت هناك ملفات أو مجلدات تم بناؤها آليًا ولا نحتاجها في هذه المرحلة (مثل node_modules أو مخرجات build أو توليدات يمكن إعادة توليدها لاحقًا):
+    - لا تحذفها تلقائيًا بأوامر rm.
+    - بدلاً من ذلك:
+      - إذا كانت من النوع الذي يُعاد توليده بسهولة (node_modules, dist, .next, .turbo, coverage, إلخ) فيمكنك:
+        - توثيق أنها مرشحة للحذف اليدوي الآمن (ولا تنقلها إلى legacy).
+        - أو، إذا كان ذلك ضمن سياسة المشروع، تجاهلها من إعادة الهيكلة والاعتماد على .gitignore.
+  - نريد في النهاية ريبو نظيف وعملي 100%، مع تجنب أي ضرر على الكود الحي.
+
+9) حراس المسميات والتنظيم المستقبلي:
+
+- يجب أن يكون لديك أقوى آلية ممكنة لضبط المسميات وتنظيم الملفات داخل الشجرة:
+  - لا نريد أي نقل غير منظم أو أسماء غامضة.
+  - أي نقل أو تغيير في المسميات يجب أن يكون مذكورًا في الـ SSoT وكل السجلات ذات العلاقة بدقة 100%.
+- لا يجب أن يكون هناك تكرار أو ازدواجية أو تناقض في:
+  - أسماء الملفات.
+  - محتوى الملفات الحرجة (خصوصًا Master_*, IA, OpenAPI, TRACEABILITY, dashboards).
+- يجب الالتزام بهذه الشجرة لأي إضافات مستقبلية، لتجنب تخريب أو تشويش الشجرة:
+  - أي إضافة جديدة يجب أن توضع في المسار الصحيح وفق هذه الشجرة.
+  - يفضّل تفعيل حراس (Checks/Guards) للتأكد من عدم إنشاء مجلدات أو ملفات خارج الهيكل المعتمد.
+
+الهدف النهائي من هذه السياسة:
+- legacy/ = أرشيف منظّم يحتوي فقط على الملفات السليمة أو المفيدة التي لا تصنع تناقضًا.
+- delete/ = سلة تجميع لكل المتناقض/المكرر/غير المفيد ليتم حذفه يدويًا لاحقًا بعد مراجعة الإنسان.
+- الريبو الفعلي = متطابق مع الشجرة المعتمدة، بدون فجوات، وبدون ضرر على الكود.
+
+ابدأ الآن بالخطوة (1): تحليل دقيق وعميق 100% بدون أي تعديل، ثم اعرض النتيجة والخطة قبل أن تبدأ في أي تنفيذ فعلي.
