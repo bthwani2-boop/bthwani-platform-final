@@ -1,0 +1,121 @@
+{
+  "batch": "Phase D - Batch 4.2 - Runtime Vars Global",
+  "is_runtime_vars": true,
+  "timestamp": "2025-12-04T03:16:35.465439",
+  "completeness": {
+    "total_vars": 744,
+    "default_value": {
+      "with": 514,
+      "missing": 230,
+      "percentage": 69.1
+    },
+    "service": {
+      "with": 744,
+      "missing": 0,
+      "percentage": 100.0
+    },
+    "domain": {
+      "with": 0,
+      "missing": 0,
+      "percentage": 0
+    },
+    "owner": {
+      "with": 0,
+      "missing": 0,
+      "percentage": 0
+    }
+  },
+  "placeholder_analysis": {
+    "placeholder_count": 49,
+    "placeholder_percentage": 6.6
+  },
+  "service_categorization": {
+    "by_service": {
+      "APP": 94,
+      "VAR": 63,
+      "DSH": 58,
+      "WEBAPP": 49,
+      "TECH": 41,
+      "GOV": 38,
+      "PARTNER": 34,
+      "AMN": 31,
+      "HR": 29,
+      "PRODUCTS": 29,
+      "WEBSITE": 27,
+      "FLEET": 26,
+      "CONTROLPLANE": 23,
+      "PORTAL": 20,
+      "BI": 17,
+      "SUPPORT": 15,
+      "ARB": 12,
+      "ESF": 12,
+      "SHEIN": 10,
+      "SVC": 9,
+      "HEATMAP": 9,
+      "MRF": 8,
+      "MKT": 8,
+      "KNZ": 6,
+      "WLT": 6,
+      "NOTIF": 6,
+      "SEARCH": 6,
+      "DB": 5,
+      "API": 4,
+      "INFRA": 4,
+      "REDIS": 4,
+      "MPC": 3,
+      "SERVICES": 3,
+      "WEBHOOK": 2,
+      "STEPUP": 2,
+      "COD": 2,
+      "AUDIT": 2,
+      "IDEMPOTENCY": 2,
+      "JWT": 2,
+      "RUNTIME": 2,
+      "RIDER": 2,
+      "DEFAULT": 2,
+      "AUC": 1,
+      "LEDGER": 1,
+      "HEALTH": 1,
+      "DLS": 1,
+      "FEATURE": 1,
+      "DEEPLINK": 1,
+      "CHAT": 1,
+      "METRICS": 1,
+      "MASTER": 1,
+      "OAS": 1,
+      "POD": 1,
+      "LISTING": 1,
+      "LINK": 1,
+      "SITE": 1,
+      "SEO": 1,
+      "SENSITIVE": 1,
+      "VENDOR": 1
+    }
+  },
+  "worklist": [
+    {
+      "id": "T-VARS-DEFAULT-ENRICH-001",
+      "type": "ENRICH",
+      "risk": "Medium",
+      "description": "Fill 230 missing default_value",
+      "affected_count": 230,
+      "safe_for_auto": true,
+      "note": "Auto-fill with PLACEHOLDER where needed"
+    },
+    {
+      "id": "T-VARS-PLACEHOLDER-REVIEW-002",
+      "type": "REVIEW",
+      "risk": "Low",
+      "description": "Review 49 PLACEHOLDER vars for actual values",
+      "affected_count": 49,
+      "safe_for_auto": false,
+      "needs_manual": true,
+      "note": "Business decision needed for each PLACEHOLDER"
+    }
+  ],
+  "exit_criteria": {
+    "default_value_high": false,
+    "service_high": true,
+    "minimal_tbd": true
+  }
+}
