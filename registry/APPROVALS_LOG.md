@@ -18,6 +18,46 @@
 ---
 # Approvals Log
 
+## DEC-PARTNER-PORTAL-CANCELLATION-2025-12-04 — Cancellation of Web Partner Portal
+
+- **Date**: 2025-12-04
+- **Session**: 20251204-PARTNER-PORTAL-CANCELLATION
+- **Actor**: Platform Governance Committee
+- **Status**: ✅ **APPROVED**
+- **Entity**: WEB-PARTNER-PORTAL
+- **Action**: CANCELLATION_AND_ARCHIVAL
+- **Scope**: Cancel web/partner-portal and move to legacy
+- **Description**:
+  - ✅ Cancelled `web/partner-portal/` web application
+  - ✅ Moved to `legacy/web/partner-portal-cancelled-20251204/`
+  - ✅ Updated repository structure documentation
+  - ✅ Created official decision document
+  - ✅ Removed references from SSoT and documentation
+- **Rationale**:
+  - Platform already provides two complete Partner channels:
+    - **APP-PARTNER**: Mobile app (React Native) - 25+ screens, fully functional
+    - **DASH-PARTNER**: Internal dashboard - 100+ screens, monitoring & operations
+  - WEB-PARTNER-PORTAL was nearly empty (0 screens in SSoT, empty TRACEABILITY)
+  - Removing unnecessary duplication, focusing on mobile-first strategy
+  - Simplifies architecture and reduces maintenance burden
+- **Final Structure**:
+  - ✅ **APP-PARTNER** (`apps/app-partner/`) - External partners
+  - ✅ **DASH-PARTNER** (`web/dashboards/.../partner/`) - Internal staff
+  - ❌ ~~WEB-PARTNER-PORTAL~~ - Cancelled
+- **Artifacts**:
+  - `decisions/DEC-PARTNER-PORTAL-CANCELLATION-2025-12-04.md` — Official decision
+  - `legacy/web/partner-portal-cancelled-20251204/` — Archived codebase
+- **References**:
+  - Decision: `decisions/DEC-PARTNER-PORTAL-CANCELLATION-2025-12-04.md`
+  - Repository Structure: `docs/REPO_STRUCTURE_AND_SSOT.md`
+  - SSoT Index: `registry/SSOT_INDEX.json`
+- **Notes**:
+  - This aligns with platform strategy: Mobile-First, avoiding duplication, focus on effective channels
+  - Partners now have: Mobile app (APP-PARTNER) + Internal support dashboard (DASH-PARTNER)
+  - Zero negative impact as WEB-PARTNER-PORTAL was not in use
+
+---
+
 ## WAVE-ESF/02 — Build, Privacy Guards, Tests, Containers, Contracts & Runtime Smoke
 
 - **Date**: 2025-01-15

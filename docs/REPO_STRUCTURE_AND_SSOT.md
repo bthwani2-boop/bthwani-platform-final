@@ -46,7 +46,6 @@ The repository is organized into **5 main categories**:
   - `website/` - Public website (bthwani.com)
   - `webapp/` - Web application (app.bthwani.com)
   - `dashboards/` - Admin/Ops/Finance dashboards
-  - `partner-portal/` - Partner portal (partner.bthwani.com)
 
 - `services/` - Backend services (NestJS)
   - `srv-dsh/` - Delivery & Shopping

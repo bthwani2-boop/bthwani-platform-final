@@ -11,10 +11,10 @@ import {
   useDataEntities,
   useDataWarehouses,
   useDataQueries,
-  useReports,
+  useBIReports as useReports,
   useBIAnalytics,
   useDataGovernance,
-} from '@/hooks/useData';
+} from '@/hooks/useBI';
 
 interface DataDashboardProps {
   locale: string;
