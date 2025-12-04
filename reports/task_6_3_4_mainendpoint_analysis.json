@@ -1,0 +1,1214 @@
+{
+  "timestamp": "2025-12-04T06:10:57.045582",
+  "screens_without_endpoint": 209,
+  "linkable": 53,
+  "no_link_needed": 156,
+  "linkable_screens": [
+    {
+      "screen_id": "APP_CAPTAIN_AVAILABILITYSCREEN",
+      "screen_title": "Availability",
+      "suggested_endpoint": "PATCH:/api/captain/availability",
+      "operation_id": "AMN:PATCH:/api/captain/availability",
+      "trace_count": 5,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_DASHBOARDSCREEN",
+      "screen_title": "Dashboard",
+      "suggested_endpoint": "POST:/api/amn/quotes/{quote_id}/submit",
+      "operation_id": "AMN:POST:/api/amn/quotes/{quote_id}/submit",
+      "trace_count": 89,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_EARNINGSHOMESCREEN",
+      "screen_title": "EarningsHome",
+      "suggested_endpoint": "GET:/fin/ledger/accounts/{id}",
+      "operation_id": "WLT:GET:/fin/ledger/accounts/{id}",
+      "trace_count": 128,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_ORDERCHATSCREEN",
+      "screen_title": "OrderChat",
+      "suggested_endpoint": "POST:/api/dls/thwani/captain/requests/:request_id/messages",
+      "operation_id": "DSH:POST:/api/dls/thwani/captain/requests/:request_id/messages",
+      "trace_count": 41,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_ORDERDETAILSSCREEN",
+      "screen_title": "OrderDetails",
+      "suggested_endpoint": "PATCH:/dls/captains/orders/:order_id/change-wallet",
+      "operation_id": "GENERAL:PATCH:/dls/captains/orders/:order_id/change-wallet",
+      "trace_count": 22,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_ORDERSLISTSCREEN",
+      "screen_title": "OrdersList",
+      "suggested_endpoint": "GET:/api/dls/captain/orders",
+      "operation_id": "DSH:GET:/api/dls/captain/orders",
+      "trace_count": 2,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_PROFILESCREEN",
+      "screen_title": "Profile",
+      "suggested_endpoint": "PATCH:/api/captain/profile",
+      "operation_id": "AMN:PATCH:/api/captain/profile",
+      "trace_count": 3,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "ORDERDETAILS",
+      "screen_title": "Orderdetails",
+      "suggested_endpoint": "GET:/api/dls/captain/orders",
+      "operation_id": "DSH:GET:/api/dls/captain/orders",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "ORDERSLIST",
+      "screen_title": "Orderslist",
+      "suggested_endpoint": "GET:/api/dls/captain/orders",
+      "operation_id": "DSH:GET:/api/dls/captain/orders",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_FIELD_DASHBOARDSCREEN",
+      "screen_title": "Dashboard",
+      "suggested_endpoint": "POST:/api/field/app/updates/download",
+      "operation_id": "FIELD:POST:/api/field/app/updates/download",
+      "trace_count": 40,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERAPPROVESCREEN",
+      "screen_title": "PartnerApprove",
+      "suggested_endpoint": "GET:/api/field/partners",
+      "operation_id": "FIELD:GET:/api/field/partners",
+      "trace_count": 198,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERDETAILSSCREEN",
+      "screen_title": "PartnerDetails",
+      "suggested_endpoint": "PUT:/api/field/partners/{partner_id}/bank",
+      "operation_id": "FIELD:PUT:/api/field/partners/{partner_id}/bank",
+      "trace_count": 17,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERSLISTSCREEN",
+      "screen_title": "PartnersList",
+      "suggested_endpoint": "POST:/api/field/partners/{partner_id}/documents/upload",
+      "operation_id": "FIELD:POST:/api/field/partners/{partner_id}/documents/upload",
+      "trace_count": 7,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_FIELD_TASKDETAILSSCREEN",
+      "screen_title": "TaskDetails",
+      "suggested_endpoint": "GET:/api/field/tasks/{task_id}",
+      "operation_id": "FIELD:GET:/api/field/tasks/{task_id}",
+      "trace_count": 2,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_FIELD_TASKSLISTSCREEN",
+      "screen_title": "TasksList",
+      "suggested_endpoint": "POST:/api/field/tasks/{task_id}/notes",
+      "operation_id": "FIELD:POST:/api/field/tasks/{task_id}/notes",
+      "trace_count": 4,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "PARTNERDETAILS",
+      "screen_title": "Partnerdetails",
+      "suggested_endpoint": "GET:/api/dls/orders/partner",
+      "operation_id": "DLS:GET:/api/dls/orders/partner",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "PARTNERSLIST",
+      "screen_title": "Partnerslist",
+      "suggested_endpoint": "GET:/api/dls/orders/partner",
+      "operation_id": "DLS:GET:/api/dls/orders/partner",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "TASKDETAILS",
+      "screen_title": "Taskdetails",
+      "suggested_endpoint": "GET:/api/field/tasks",
+      "operation_id": "FIELD:GET:/api/field/tasks",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "TASKSLIST",
+      "screen_title": "Taskslist",
+      "suggested_endpoint": "GET:/api/field/tasks",
+      "operation_id": "FIELD:GET:/api/field/tasks",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "ANALYTICS",
+      "screen_title": "Analytics",
+      "suggested_endpoint": "GET:/api/dls/subscriptions/admin/stats",
+      "operation_id": "DSH:GET:/api/dls/subscriptions/admin/stats",
+      "trace_count": 31,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_ANALYTICSSCREEN",
+      "screen_title": "Analytics",
+      "suggested_endpoint": "POST:/api/dls/partner/orders/:order_id/ready",
+      "operation_id": "DSH:POST:/api/dls/partner/orders/:order_id/ready",
+      "trace_count": 41,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_BOOKINGDETAILSSCREEN",
+      "screen_title": "BookingDetails",
+      "suggested_endpoint": "DELETE:/api/dls/partners/me/slots/:slot_id",
+      "operation_id": "DSH:DELETE:/api/dls/partners/me/slots/:slot_id",
+      "trace_count": 14,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_BOOKINGSLISTSCREEN",
+      "screen_title": "BookingsList",
+      "suggested_endpoint": "PATCH:/api/dls/partners/me/zones",
+      "operation_id": "DSH:PATCH:/api/dls/partners/me/zones",
+      "trace_count": 9,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_FINANCEHOMESCREEN",
+      "screen_title": "FinanceHome",
+      "suggested_endpoint": "GET:/api/dls/shein/requests/:request_id",
+      "operation_id": "DSH:GET:/api/dls/shein/requests/:request_id",
+      "trace_count": 23,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_ORDERDETAILSSCREEN",
+      "screen_title": "OrderDetails",
+      "suggested_endpoint": "POST:/api/dls/orders/{order_id}/prepare",
+      "operation_id": "DLS:POST:/api/dls/orders/{order_id}/prepare",
+      "trace_count": 5,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_PRODUCTCREATESCREEN",
+      "screen_title": "ProductCreate",
+      "suggested_endpoint": "GET:/api/dls/stores/:store_id",
+      "operation_id": "DSH:GET:/api/dls/stores/:store_id",
+      "trace_count": 8,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_PARTNER_PRODUCTEDITSCREEN",
+      "screen_title": "ProductEdit",
+      "suggested_endpoint": "GET:/api/dls/products",
+      "operation_id": "DLS:GET:/api/dls/products",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "PRODUCTCREATE",
+      "screen_title": "Productcreate",
+      "suggested_endpoint": "POST:/api/captain/ratings",
+      "operation_id": "DSH:POST:/api/captain/ratings",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "PRODUCTDETAILS",
+      "screen_title": "Productdetails",
+      "suggested_endpoint": "GET:/api/dls/products",
+      "operation_id": "DLS:GET:/api/dls/products",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "PRODUCTEDIT",
+      "screen_title": "Productedit",
+      "suggested_endpoint": "PATCH:/api/dls/cart/items/{item_id}",
+      "operation_id": "DLS:PATCH:/api/dls/cart/items/{item_id}",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_AMNTRIPSSCREEN",
+      "screen_title": "AmnTrips",
+      "suggested_endpoint": "GET:/api/amn/driver/trips/:id",
+      "operation_id": "AMN:GET:/api/amn/driver/trips/:id",
+      "trace_count": 32,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_DSHCARTSCREEN",
+      "screen_title": "DshCart",
+      "suggested_endpoint": "POST:/api/dls/orders",
+      "operation_id": "DLS:POST:/api/dls/orders",
+      "trace_count": 57,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_DSHORDERDETAILSSCREEN",
+      "screen_title": "DshOrderDetails",
+      "suggested_endpoint": "POST:/api/dls/orders/{order_id}/notes",
+      "operation_id": "DLS:POST:/api/dls/orders/{order_id}/notes",
+      "trace_count": 25,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_DSHPARTNERDETAILSSCREEN",
+      "screen_title": "DshPartnerDetails",
+      "suggested_endpoint": "POST:/api/dls/partner/menu/items",
+      "operation_id": "DLS:POST:/api/dls/partner/menu/items",
+      "trace_count": 5,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_DSHPRODUCTSSCREEN",
+      "screen_title": "DshProducts",
+      "suggested_endpoint": "GET:/api/dls/stores/search",
+      "operation_id": "DLS:GET:/api/dls/stores/search",
+      "trace_count": 8,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_ESFAVAILABILITYSCREEN",
+      "screen_title": "EsfAvailability",
+      "suggested_endpoint": "GET:/api/esf/home",
+      "operation_id": "ESF:GET:/api/esf/home",
+      "trace_count": 36,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_HOMESCREEN",
+      "screen_title": "Home",
+      "suggested_endpoint": "POST:/api/dls/thwani/captain/requests/{request_id}/messages",
+      "operation_id": "DLS:POST:/api/dls/thwani/captain/requests/{request_id}/messages",
+      "trace_count": 35,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_KNZCATEGORIESSCREEN",
+      "screen_title": "KnzCategories",
+      "suggested_endpoint": "GET:/api/knz/categories",
+      "operation_id": "KNZ:GET:/api/knz/categories",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_KNZCREATELISTINGSCREEN",
+      "screen_title": "KnzCreateListing",
+      "suggested_endpoint": "POST:/api/knz/listings",
+      "operation_id": "KNZ:POST:/api/knz/listings",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_KNZEDITLISTINGSCREEN",
+      "screen_title": "KnzEditListing",
+      "suggested_endpoint": "GET:/api/knz/listings/{listing_id}/images",
+      "operation_id": "KNZ:GET:/api/knz/listings/{listing_id}/images",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_KNZFAVORITESSCREEN",
+      "screen_title": "KnzFavorites",
+      "suggested_endpoint": "GET:/api/knz/favorites",
+      "operation_id": "KNZ:GET:/api/knz/favorites",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_KNZHOMESCREEN",
+      "screen_title": "KnzHome",
+      "suggested_endpoint": "GET:/api/knz/categories/{category_id}/listings",
+      "operation_id": "KNZ:GET:/api/knz/categories/{category_id}/listings",
+      "trace_count": 50,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_KNZLISTINGDETAILSSCREEN",
+      "screen_title": "KnzListingDetails",
+      "suggested_endpoint": "GET:/api/knz/listings/{listing_id}",
+      "operation_id": "KNZ:GET:/api/knz/listings/{listing_id}",
+      "trace_count": 8,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_KNZMESSAGESSCREEN",
+      "screen_title": "KnzMessages",
+      "suggested_endpoint": "GET:/api/knz/messages",
+      "operation_id": "KNZ:GET:/api/knz/messages",
+      "trace_count": 3,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_KNZMYLISTINGSSCREEN",
+      "screen_title": "KnzMyListings",
+      "suggested_endpoint": "GET:/api/knz/listings/my",
+      "operation_id": "KNZ:GET:/api/knz/listings/my",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_KNZORDERSSCREEN",
+      "screen_title": "KnzOrders",
+      "suggested_endpoint": "GET:/api/knz/orders",
+      "operation_id": "KNZ:GET:/api/knz/orders",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_KWDCREATESCREEN",
+      "screen_title": "KwdCreate",
+      "suggested_endpoint": "GET:/api/kawader/favorites",
+      "operation_id": "KWD:GET:/api/kawader/favorites",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_MRFCREATEREPORTSCREEN",
+      "screen_title": "MrfCreateReport",
+      "suggested_endpoint": "POST:/api/mrf/reports",
+      "operation_id": "MRF:POST:/api/mrf/reports",
+      "trace_count": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "screen_id": "APP_USER_MRFMATCHDETAILSSCREEN",
+      "screen_title": "MrfMatchDetails",
+      "suggested_endpoint": "POST:/api/mrf/matches/{id}/claims",
+      "operation_id": "MRF:POST:/api/mrf/matches/{id}/claims",
+      "trace_count": 9,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_MRFMATCHESSCREEN",
+      "screen_title": "MrfMatches",
+      "suggested_endpoint": "POST:/api/mrf/matches/:id/claims",
+      "operation_id": "MRF:POST:/api/mrf/matches/:id/claims",
+      "trace_count": 6,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_MRFREPORTDETAILSSCREEN",
+      "screen_title": "MrfReportDetails",
+      "suggested_endpoint": "GET:/api/mrf/admin/reports/{id}",
+      "operation_id": "MRF:GET:/api/mrf/admin/reports/{id}",
+      "trace_count": 8,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_MRFREPORTSSCREEN",
+      "screen_title": "MrfReports",
+      "suggested_endpoint": "GET:/api/mrf/admin/reports",
+      "operation_id": "MRF:GET:/api/mrf/admin/reports",
+      "trace_count": 7,
+      "confidence": "MEDIUM"
+    },
+    {
+      "screen_id": "APP_USER_SNDREQUESTSCREEN",
+      "screen_title": "SndRequest",
+      "suggested_endpoint": "POST:/api/snd/provider/payouts",
+      "operation_id": "SND:POST:/api/snd/provider/payouts",
+      "trace_count": 24,
+      "confidence": "MEDIUM"
+    }
+  ],
+  "no_link_screens": [
+    {
+      "screen_id": "APP_CAPTAIN_LOGINSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_NOTIFICATIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_ONBOARDINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_ORDERTRACKINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_SETTINGSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_SETTLEMENTDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_SETTLEMENTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_SPLASHSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_STATSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_TRANSACTIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_TRIPDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_TRIPSLISTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_TRIPSOSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_TRIPTRACKINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_VEHICLESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_VERIFYSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_CAPTAIN_WALLETSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "AVAILABILITY",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "DASHBOARD",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "EARNINGSHOME",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "LOGIN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "NOTIFICATIONS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ONBOARDING",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ORDERCHAT",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ORDERTRACKING",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PROFILE",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "SETTINGS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "SETTLEMENTDETAILS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "SETTLEMENTS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "SPLASH",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "STATS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "TRANSACTIONS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "TRIPDETAILS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "TRIPSLIST",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "TRIPSOS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "TRIPTRACKING",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "VEHICLE",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "VERIFY",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_LOGINSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_NOTIFICATIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_ONBOARDINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERDOCUMENTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERINTAKESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERKYCSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_PARTNERSTORESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_PROFILESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_SETTINGSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_SPLASHSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_STATSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_FIELD_VERIFYSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PARTNERAPPROVE",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PARTNERDOCUMENTS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PARTNERINTAKE",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PARTNERKYC",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PARTNERSTORE",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_BANKACCOUNTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_BOOKINGCHATSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_DASHBOARDSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_DOCUMENTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_INVENTORYSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_LOGINSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_NOTIFICATIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_ONBOARDINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_ORDERCHATSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_ORDERNOTESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_ORDERSLISTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_POLICIESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_PRODUCTDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_PRODUCTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_PROFILESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_SETTINGSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_SETTLEMENTDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_SETTLEMENTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_SLOTSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_SPLASHSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_STATSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_STOREHOMESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_TRANSACTIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_VERIFYSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_WALLETSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_PARTNER_ZONESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "BANKACCOUNTS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "BOOKINGCHAT",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "BOOKINGDETAILS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "BOOKINGSLIST",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "DOCUMENTS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "FINANCEHOME",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "INVENTORY",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ORDERNOTES",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "POLICIES",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "PRODUCTS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "SLOTS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "STOREHOME",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ZONES",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ADDRESSES",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ADDRESSESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_AMNQUOTESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_AMNRIDESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_AMNTRIPDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_AMNTRIPRATESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_AMNTRIPTRACKINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ARBBOOKINGDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ARBBOOKINGSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ARBCHATSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ARBESCROWSTATUSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ARBOFFERSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHCATEGORIESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHCHATSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHCHECKOUTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHETASCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHFEEDBACKSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHNOTESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHORDERSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHORDERUPDATESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHPAYMENTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHPICKUPCLOSESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHPODSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHQUICKORDERSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHQUOTESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHRECEIPTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHREORDERSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHSTORESLISTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHTIMELINESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_DSHTRACKINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ESFCHATSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ESFMATCHESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ESFREQUESTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KNZCHATTHREADSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KNZCREATEORDERSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KNZSEARCHSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KNZSELLERMESSAGESSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KNZSELLERORDERSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KNZSELLERPERFORMANCESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KWDDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_KWDSEARCHSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_LOGINSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_MRFCHATSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_NOTIFICATIONDETAILSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_NOTIFICATIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ONBOARDINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_ORDERSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_PROFILESCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_SETTINGSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_SNDTRACKINGSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_SPLASHSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_SUPPORTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_VERIFYSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_WALLETSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_WLTPAYMENTINTENTSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_WLTPAYMENTMETHODSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "APP_USER_WLTTRANSACTIONSSCREEN",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "HOME",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "NOTIFICATIONDETAILS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "ORDERS",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "SUPPORT",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    },
+    {
+      "screen_id": "UNKNOWN_DASHBOARDPAGE",
+      "reason": "No traces (no operations)",
+      "screen_type": "ACTIVE"
+    }
+  ]
+}
