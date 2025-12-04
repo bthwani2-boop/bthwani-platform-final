@@ -1,0 +1,40 @@
+﻿{
+  "guard_id": "G-GUARDS-COVERAGE",
+  "guard_name": "Guards Coverage",
+  "issues": [
+    {
+      "guard_id": "G-GUARDS-COVERAGE",
+      "severity": "error_manual_dec",
+      "file": "guards/GUARDS_INVENTORY.csv",
+      "problem": "Critical guard G-SSOT-CHECKSUM missing from inventory",
+      "explanation_ar": "╪º┘ä╪¡╪º╪▒╪│ ╪º┘ä╪¡╪▒╪¼╪⌐ G-SSOT-CHECKSUM ╪║┘è╪▒ ┘à┘ê╪¼┘ê╪» ┘ü┘è ╪│╪¼┘ä ╪º┘ä╪¡╪▒╪º╪│. ┘è╪¼╪¿ ╪Ñ╪╢╪º┘ü╪¬┘ç ┘ü┘ê╪▒╪º┘ï.",
+      "fix_hint_ar": "╪ú╪╢┘ü ╪º┘ä╪¡╪º╪▒╪│ G-SSOT-CHECKSUM ╪Ñ┘ä┘ë guards/GUARDS_INVENTORY.csv ┘à╪╣ ╪¼┘à┘è╪╣ ╪º┘ä╪¡┘é┘ê┘ä ╪º┘ä┘à╪╖┘ä┘ê╪¿╪⌐.",
+      "fix_recipe": {
+        "type": "append_csv_row",
+        "csv_file": "guards/GUARDS_INVENTORY.csv",
+        "csv_row": {
+          "guard_id": "G-SSOT-CHECKSUM",
+          "name": "SSOT CHECKSUM",
+          "category": "Security",
+          "priority": "Critical",
+          "status": "active",
+          "layer": "runtime",
+          "scope": "all",
+          "owner": "security-team",
+          "decision_ref": "DEC-GUARDS-PLACEHOLDER",
+          "auto_activate": "true",
+          "critical": "true",
+          "description": "Critical guard - requires manual addition"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "errors": 1,
+    "warnings": 0,
+    "auto_fixable": 0,
+    "manual_dec": 1
+  },
+  "execution_time_ms": 13
+}

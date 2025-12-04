@@ -1,0 +1,202 @@
+var_key,scope,default_value,service_ref,description,status,notes
+VAR_RUNTIME_TIMEZONE,GLOBAL,Asia/Aden,GLOBAL,"المنطقة الزمنية الافتراضية لجميع الخدمات",LOCKED,"مذكور في AI GUIDE"
+VAR_LEDGER_STEPUP_REQUIRED,GLOBAL,ENABLED,WLT,"تفعيل خطوة التحقق الإضافية للعمليات المالية الحساسة",DRAFT,"[TBD] confirmation from finance"
+VAR_DSH_DEFAULT_DELIVERY_MODE,DSH,platform_fleet,DSH,"الوضع الافتراضي للتوصيل عند عدم تحديد الشريك",DRAFT,"[TBD] regional overrides"
+VAR_AMN_ALLOWED_REGIONS,AMN,"[""sanaa"",""aden"",""taiz""]",AMN,"قائمة المناطق المفعلة لخدمة النقل الآمن",DRAFT,"قيم افتراضية آمنة - قابلة للتعديل من لوحة التحكم"
+VAR_ARB_ESCROW_TIMEOUT_MINUTES,ARB,1440,ARB,"مدة صلاحية العربون قبل الإلغاء التلقائي (بالدقائق)",DRAFT,"يتطلب تأكيد من الحوكمة"
+VAR_ESF_NOTIFICATION_WINDOW,ESF,08:00-22:00,ESF,"نطاق إرسال التنبيهات لخدمة اسعِفني",DRAFT,"خصوصية عالية"
+VAR_ESF_MAX_RADIUS_KM,ESF,50,ESF,"أقصى نصف قطر بالكيلومترات للبحث عن متبرعين متوافقين",DRAFT,"Default: 50 km; Scope: Zone>City>Service>Global"
+VAR_ESF_MATCH_BATCH_SIZE,ESF,10,ESF,"عدد المطابقات المرسلة لكل طلب تبرع",DRAFT,"Default: 10 matches per request; Scope: Service>Global"
+VAR_ESF_DONOR_COOLDOWN_DAYS,ESF,90,ESF,"مدة الانتظار بالأيام بعد التبرع قبل السماح بالتبرع مرة أخرى",DRAFT,"Default: 90 days; Scope: Service>Global"
+VAR_ESF_SLA_MATCH_MINUTES,ESF,30,ESF,"الهدف الزمني بالدقائق لإتمام المطابقة",DRAFT,"Default: 30 minutes; Scope: Service>Global"
+VAR_ESF_QUIET_HOURS,ESF,22:00-08:00,ESF,"ساعات الهدوء لتجنب إزعاج المتبرعين (تنسيق: HH:MM-HH:MM)",DRAFT,"Default: 22:00-08:00; Scope: Service>Global"
+VAR_ESF_CHAT_ENCRYPTION_KEY,ESF,PLACEHOLDER_ESF_CHAT_KEY,ESF,"مفتاح التشفير للدردشة (64 hex characters = 32 bytes)",DRAFT,"Vault reference - encrypted; يجب أن يكون 64 hex chars"
+VAR_ESF_REQUEST_EXPIRY_HOURS,ESF,24,ESF,"مدة صلاحية الطلب بالساعات قبل الإغلاق التلقائي",DRAFT,"Default: 24 hours; Scope: Service>Global"
+VAR_ESF_EMERGENCY_NOTIFICATION_TIMEOUT_SECONDS,ESF,60,ESF,"الوقت الأقصى بالثواني لإرسال إشعار طوارئ",DRAFT,"Default: 60 seconds; Scope: Service>Global"
+VAR_ESF_DEDUP_HOURS,ESF,24,ESF,"نافذة منع التكرار لإشعارات المتبرعين (بالساعات)",DRAFT,"Default: 24 hours; Scope: Service>Global"
+VAR_ESF_MATCH_EXPIRY_HOURS,ESF,24,ESF,"مدة صلاحية المطابقة بالساعات قبل انتهاء صلاحيتها تلقائياً",DRAFT,"Default: 24 hours; Scope: Service>Global"
+VAR_ESF_REMATCH_MAX_ATTEMPTS,ESF,3,ESF,"الحد الأقصى لعدد محاولات إعادة المطابقة لكل طلب",DRAFT,"Default: 3 attempts; Scope: Service>Global"
+VAR_SVC_ESF_ENABLED,GLOBAL,true,ESF,"تفعيل/تعطيل خدمة اسعِفني (ESF) عالمياً",DRAFT,"Scope: Zone>City>Service>Global"
+VAR_WEBAPP_FEATURE_ESF_MODE,GLOBAL,full,ESF,"وضع خدمة ESF في الويب (full/browse_only/hidden)",DRAFT,"Default: full; Scope: Global"
+VAR_WEBAPP_FEATURE_DSH_MODE,GLOBAL,full,DSH,"وضع خدمة DSH في الويب (full/browse_only/hidden)",DRAFT,"Default: full; Scope: Global"
+VAR_WEBAPP_FEATURE_KNZ_MODE,GLOBAL,browse_only,KNZ,"وضع خدمة KNZ في الويب (full/browse_only/hidden)",DRAFT,"Default: browse_only; Scope: Global"
+VAR_WEBAPP_FEATURE_AMN_MODE,GLOBAL,info_only,AMN,"وضع خدمة AMN في الويب (full/info_only/hidden)",DRAFT,"Default: info_only; Scope: Global"
+VAR_WEBAPP_FEATURE_KWD_MODE,GLOBAL,search_details_only,KWD,"وضع خدمة KWD في الويب (full/search_details_only/hidden)",DRAFT,"Default: search_details_only; Scope: Global"
+VAR_WEBAPP_FEATURE_SND_MODE,GLOBAL,full,SND,"وضع خدمة SND في الويب (full/hidden)",DRAFT,"Default: full; Scope: Global"
+VAR_WEBAPP_FEATURE_ARB_MODE,GLOBAL,full,ARB,"وضع خدمة ARB في الويب (full/hidden)",DRAFT,"Default: full; Scope: Global"
+VAR_WEBAPP_FEATURE_WLT_MODE,GLOBAL,embedded_only,WLT,"وضع خدمة WLT في الويب (embedded_only/hidden)",DRAFT,"Default: embedded_only; Scope: Global"
+VAR_SITE_CANONICAL_HOST,GLOBAL,bthwani.com,GLOBAL,"الموقع الأساسي للموقع التسويقي",DRAFT,"Default: bthwani.com; Scope: Global"
+VAR_WEBAPP_ROBOTS_INDEX,GLOBAL,noindex,GLOBAL,"سياسة فهرسة محركات البحث للويب-آب (noindex/index)",DRAFT,"Default: noindex; Scope: Global"
+VAR_WEBAPP_DEEPLINKS_ENABLED,GLOBAL,true,GLOBAL,"تفعيل Deep Links في الويب-آب",DRAFT,"Default: true; Scope: Global"
+VAR_CHAT_RETENTION_DAYS,GLOBAL,30,GLOBAL,"عدد أيام الاحتفاظ بسجلات الدردشة",DRAFT,"Requires privacy approval"
+VAR_DLS_PARTNER_ACCEPT_SLA_MIN,DSH,4,DSH,"دقائق الانتظار قبل تذكير الشريك بقبول الطلب",DRAFT,"Used by partner reminder automation"
+VAR_NOTIF_DEDUP_WINDOW_MIN,GLOBAL,10,DSH,"نافذة منع التكرار لتذكير الشركاء (بالدقائق)",DRAFT,"Shared with notifications service"
+VAR_NOTIF_CHANNEL_PRIORITY,GLOBAL,"[""wa"",""sms"",""push""]",DSH,"ترتيب قنوات تذكير الشركاء",DRAFT,"JSON array"
+VAR_NOTIF_WA_TEMPLATE,GLOBAL,partner_accept_reminder_v1,DSH,"اسم قالب واتساب المستخدم لتذكير الشريك",DRAFT,
+VAR_NOTIF_SMS_TEMPLATE,GLOBAL,partner_accept_reminder_v1,DSH,"اسم قالب SMS fallback لتذكير الشريك",DRAFT,
+VAR_NOTIF_PARTNER_RATE_PER_15MIN,GLOBAL,3,DSH,"أقصى عدد تذكيرات للشريك لكل 15 دقيقة",DRAFT,
+VAR_NOTIF_ESCALATE_MIN,GLOBAL,6,DSH,"دقائق بعد التذكير قبل تصعيد الطلب للعمليات",DRAFT,
+VAR_LINK_PARTNER_ORDER_BASE,GLOBAL,https://app.bthwani.com/partner/orders/,DSH,"رابط الويب الأساسي لطلبات الشريك",DRAFT,
+VAR_DEEPLINK_PARTNER_ORDER_BASE,GLOBAL,bthwani-partner://orders/,DSH,"رابط deeplink لتوجيه الشريك إلى التطبيق",DRAFT,
+VAR_MPC_PRICE_ROUNDING_MODE,GLOBAL,ROUND_HALF_UP,DSH,"قاعدة تقريب أسعار YER على مستوى المنصة",DRAFT,
+VAR_MPC_DEFAULT_LOCALE,GLOBAL,ar,DSH,"اللغة الافتراضية لعرض بيانات الكتالوج",DRAFT,"يُستخدم للـSEO والبحث"
+VAR_MPC_MEDIA_PROVIDER,GLOBAL,media_provider_a,DSH,"مزوّد تخزين الوسائط لصور الكتالوج",DRAFT,"قابل للتغيير من لوحة التحكم"
+VAR_DSH_CATALOG_IMPORT_MAX_ROWS,GLOBAL,5000,DSH,"الحد الأقصى لصفوف CSV في الاستيراد الواحد",DRAFT,
+VAR_DSH_CATALOG_BULK_RATE_LIMIT,GLOBAL,10,DSH,"عدد استيرادات الكتالوج المسموح بها لكل ساعة",DRAFT,
+VAR_DSH_CATALOG_MODERATION_REQUIRED,GLOBAL,true,DSH,"اشتراط المرور عبر moderation قبل نشر المنتج",DRAFT,
+VAR_DSH_CATALOG_SEARCH_SYNONYMS,GLOBAL,"{""apple"":""تفاح"",""banana"":""موز""}",DSH,"مرادفات البحث الافتراضية (JSON)" ,DRAFT,
+VAR_DSH_CATALOG_SAFETY_STOCK_MIN,GLOBAL,5,DSH,"حد أمان المخزون الافتراضي عند غياب قيمة المتجر",DRAFT,
+VAR_DSH_CATALOG_SENSITIVE_POLICY,GLOBAL,restricted,DSH,"سياسة التعامل مع العناصر الحساسة (RBAC profile)",DRAFT,
+VAR_DSH_SUB_USER_PRO_ENABLED,DSH,true,DSH,"تفعيل خطة اشتراك المستخدم برو",DRAFT,"يرتبط بملف registry/dsh_incentives.json"
+VAR_DSH_SUB_USER_PRO_MAX_FREE_ORDERS,DSH,2,DSH,"عدد التوصيلات المجانية لكل دورة لمشتركي برو",DRAFT,
+VAR_DSH_SUB_USER_PRO_PCT_DISCOUNT,DSH,30,DSH,"نسبة خصم رسوم التوصيل في خطة برو",DRAFT,
+VAR_DSH_SUB_USER_FAMILY_ENABLED,DSH,false,DSH,"تفعيل خطة العائلة Family",DRAFT,
+VAR_DSH_SUB_USER_FAMILY_MAX_MEMBERS,DSH,5,DSH,"عدد أفراد العائلة المسموح لكل اشتراك Family",DRAFT,
+VAR_DSH_SUB_PARTNER_PRO_ENABLED,DSH,true,DSH,"تفعيل خطة Partner Pro للشركاء",DRAFT,
+VAR_DSH_SUB_PARTNER_PRO_COMMISSION_PCT,DSH,8,DSH,"نسبة عمولة المنصة بعد الاشتراك في Partner Pro",DRAFT,
+VAR_DSH_CAPTAIN_BRONZE_SHARE_PCT,DSH,70,DSH,"حصة الكابتن من رسوم التوصيل (Bronze)",DRAFT,
+VAR_DSH_CAPTAIN_SILVER_SHARE_PCT,DSH,75,DSH,"حصة الكابتن من رسوم التوصيل (Silver)",DRAFT,
+VAR_DSH_CAPTAIN_GOLD_SHARE_PCT,DSH,80,DSH,"حصة الكابتن من رسوم التوصيل (Gold)",DRAFT,
+VAR_DSH_CAPTAIN_ELITE_SHARE_PCT,DSH,82,DSH,"حصة الكابتن من رسوم التوصيل (Elite)",DRAFT,
+VAR_DSH_DISC_SUPERMARKET_WEEKEND_ENABLED,DSH,true,DSH,"تفعيل خصم نهاية الأسبوع للسوبرماركت",DRAFT,
+VAR_DSH_DISC_SUPERMARKET_WEEKEND_PCT,DSH,15,DSH,"نسبة خصم رسوم التوصيل أيام الجمعة/السبت",DRAFT,
+VAR_DSH_DISC_LARGE_BASKET_ENABLED,DSH,true,DSH,"تفعيل خصم السلة الكبيرة",DRAFT,
+VAR_DSH_DISC_LARGE_BASKET_MIN_TOTAL,DSH,30000,DSH,"حد أدنى لقيمة السلة لخصم السلة الكبيرة (YER)",DRAFT,
+VAR_DSH_COUPONS_ENABLED,DSH,false,DSH,"تفعيل طبقة الكوبونات في DSH",DRAFT,
+VAR_DSH_COUPON_WELCOME10_MAX_DISCOUNT_YER,DSH,2000,DSH,"الحد الأقصى لخصم كوبون WELCOME10",DRAFT,
+VAR_DSH_COUPON_FREEDLV_SM_MAX_DISCOUNT_YER,DSH,1500,DSH,"الحد الأقصى لكوبون التوصيل المجاني FREEDLV_SM",DRAFT,
+VAR_DSH_REWARDS_POINTS_PER_1000_YER,DSH,1,DSH,"عدد النقاط المكتسبة لكل 1000 YER بعد الخصومات",DRAFT,
+VAR_DSH_REWARDS_USER_PRO_MULTIPLIER,DSH,1.5,DSH,"مضاعف نقاط المشتركين في User Pro",DRAFT,
+VAR_DSH_REWARDS_SUPERMARKET_WEEKEND_MULTIPLIER,DSH,2,DSH,"مضاعف نقاط حملة نهاية الأسبوع للسوبرماركت",DRAFT,
+VAR_DSH_REWARDS_POINTS_PER_1000YER_DISCOUNT,DSH,100,DSH,"عدد النقاط اللازمة لخصم 1000 YER",DRAFT,
+VAR_DSH_REWARDS_MAX_DISCOUNT_PCT_PER_ORDER,DSH,50,DSH,"أقصى نسبة خصم بالنقاط لكل طلب",DRAFT,
+VAR_DSH_REWARDS_EXPIRY_DAYS,DSH,365,DSH,"مدة صلاحية النقاط بالأيام",DRAFT,
+VAR_DSH_MIN_NET_TOTAL_YER,DSH,1000,DSH,"أدنى صافي إجمالي بعد الخصومات",DRAFT,
+VAR_DSH_MAX_TOTAL_DISCOUNT_PCT,DSH,80,DSH,"الحد الأعلى لنسبة الخصومات المتراكمة",DRAFT,
+VAR_POD_RETENTION_DAYS,GLOBAL,180,DSH,"عدد أيام الاحتفاظ بصور إثبات التسليم (PoD)",DRAFT,"Guard: G-PRIVACY-EXPORT; Scope: Region>Service>Global"
+VAR_AMN_NEGOTIATION_ENABLED,AMN,true,AMN,"تفعيل التفاوض على الأجرة (80-120%) في خدمة أمانة",DRAFT,"Guard: G-PARITY>=0.90; Scope: City>Region>Global"
+VAR_WLT_PROVIDER_PRIMARY,GLOBAL,kuraimi_epay,WLT,"مزوّد المحفظة/الدفع الأساسي",DRAFT,"Guard: G-LEDGER-INVARIANTS; Scope: Global"
+VAR_INFRA_API_BASE_URL_RENDER,GLOBAL,PLACEHOLDER_RENDER_API_URL,GLOBAL,"Base URL لـ Render API",DRAFT,"Vault reference - لا تخزن في الكود"
+VAR_INFRA_CDN_PROVIDER,GLOBAL,bunny,GLOBAL,"مزوّد CDN",DRAFT,"قابل للتغيير من لوحة التحكم"
+VAR_INFRA_DB_CLUSTER_URI,GLOBAL,PLACEHOLDER_DB_CLUSTER_URI,GLOBAL,"Database cluster URI",DRAFT,"Vault reference - encrypted"
+VAR_INFRA_MONITORING_PROVIDER,GLOBAL,grafana,GLOBAL,"مزوّد Monitoring",DRAFT,"Grafana/Prometheus/OpenTelemetry"
+VAR_SEARCH_VOICE_PROVIDER,GLOBAL,google,GLOBAL,"مزوّد Voice Search",DRAFT,"google/azure/aws - Default: DISABLED"
+VAR_SEARCH_VOICE_ENABLED_GLOBAL,GLOBAL,false,GLOBAL,"تفعيل Voice Search عالمياً",DRAFT,"يتطلب قرار تفعيل - حالياً معطل"
+VAR_SEARCH_IMAGE_PROVIDER,GLOBAL,google,GLOBAL,"مزوّد Image Search",DRAFT,"google/azure/aws - Default: DISABLED"
+VAR_SEARCH_IMAGE_ENABLED_DSH,DSH,false,DSH,"تفعيل Image Search في DSH",DRAFT,"يتطلب قرار تفعيل - حالياً معطل"
+VAR_SEARCH_AUTOSUGGEST_ENABLED,GLOBAL,true,GLOBAL,"تفعيل ميزة الاقتراحات الفورية في البحث (Typeahead)",DRAFT,"Scope: Global; يمكن تخصيص السلوك عبر محرك البحث الموحد"
+VAR_SEARCH_AUTOSUGGEST_MIN_CHARS,GLOBAL,2,GLOBAL,"أدنى عدد حروف لتفعيل الاقتراحات الفورية",DRAFT,"Default: 2; يجب موازنته مع الأداء وتجربة المستخدم"
+VAR_DSH_DELIVERY_ATTEMPTS_MAX,DSH,3,DSH,"الحد الأقصى لعدد محاولات التوصيل لكل طلب",DRAFT,"Guard: G-DSH-DELIVERY-ATTEMPTS; Scope: Service>Global"
+VAR_DSH_DELIVERY_ATTEMPTS_WINDOW_MIN,DSH,30,DSH,"نافذة الوقت بالدقائق بين محاولات التوصيل",DRAFT,"Scope: Service>Global"
+VAR_DSH_DELIVERY_WAIT_PER_ATTEMPT_MIN,DSH,5,DSH,"زمن الانتظار بالدقائق قبل كل محاولة توصيل",DRAFT,"Scope: Service>Global"
+VAR_DSH_CANCEL_FREE_WINDOW_MIN,DSH,3,DSH,"نافذة الإلغاء المجاني بالدقائق من وقت إنشاء الطلب",DRAFT,"Guard: G-DSH-CANCEL-FREE; Scope: Service>Global"
+VAR_DSH_STACKING_MAX,DSH,2,DSH,"الحد الأقصى لعدد الطلبات المتراكبة لكل كابتن",DRAFT,"Guard: G-DSH-STACKING-MAX=2; Scope: Service>Global"
+VAR_DSH_PRICING_TIMEOUT_MS,DSH,30000,DSH,"الوقت الأقصى بالمللي ثانية لتسعير الطلب",DRAFT,"Fallback: 30s default; Scope: Service>Global"
+VAR_DSH_MULTISTORE_ENABLED,DSH,false,DSH,"تفعيل طلبات متعددة المتاجر",DRAFT,"حالياً غير مدعوم - قيد التطوير"
+VAR_DSH_MULTISTORE_RADIUS_M,DSH,5000,DSH,"نصف القطر بالأمتار للبحث عن متاجر متعددة",DRAFT,"يُستخدم عند تفعيل VAR_DSH_MULTISTORE_ENABLED"
+VAR_DSH_FEE_STRATEGY,DSH,absorb_platform,DSH,"استراتيجية رسوم الخدمة (absorb_platform/absorb_vendor/hybrid)",DRAFT,"Guard: G-DSH-FEE-STRATEGY; Scope: Service>Global"
+VAR_DSH_EPAY_FEE_PCT,GLOBAL,2,GLOBAL,"نسبة رسوم ePay (2%) لتقسيم التكلفة",DRAFT,"Guard: G-LEDGER-INVARIANTS; Scope: Global"
+VAR_DSH_WALLET_CHANGE_ENABLED,DSH,false,DSH,"تفعيل سيناريو فكة CoD عبر المحفظة (Change via Wallet) المرتبط بطلبات DSH فقط",DRAFT,"Guard: G-LEDGER-INVARIANTS, G-RATE-LIMIT; لا يسمح بتحويلات P2P عامة في v2.2"
+VAR_IDEMPOTENCY_TTL_HOURS,GLOBAL,24,GLOBAL,"مدة صلاحية مفاتيح Idempotency قبل السماح بإعادة الاستخدام (بالساعات)",DRAFT,"يُستخدم من حارس G-IDEMPOTENCY؛ التخزين في مخزن مركزي (مثلاً Redis)"
+VAR_WEBHOOK_REPLAY_WINDOW_SEC,GLOBAL,300,GLOBAL,"نافذة منع إعادة تشغيل Webhook (بالثواني)",DRAFT,"يُستخدم مع حارس G-WEBHOOK-HMAC≤300s; يتطلب تخزين nonces/معرفات الطلبات"
+VAR_STEPUP_SESSION_EXPIRY_MIN,GLOBAL,5,GLOBAL,"مدة صلاحية جلسة Step-Up (بالدقائق)",DRAFT,"بعدها يلزم إعادة التحقق قبل أي فعل حساس جديد"
+VAR_VENDOR_SETTLEMENT_EXCEPTION_MIN,GLOBAL,10000,WLT,"عتبة المبالغ الصغيرة التي يمكن تسويتها في أي وقت مع تحمل الشريك لرسوم الإيداع",DRAFT,"Guard: G-LEDGER-INVARIANTS; Scope: Global"
+VAR_WLT_SETTLEMENT_BATCH_SIZE_MAX,GLOBAL,500,WLT,"أقصى عدد قيود لكل دفعة تسوية في WLT",DRAFT,"للتحكم في حجم دفعات التسوية والأداء"
+VAR_COD_COVERAGE_RATIO,WLT,0.5,WLT,"نسبة التغطية المستهدفة لطلبات COD من float الكباتن",DRAFT,"تُستخدم في سياسات COD exposure"
+VAR_RIDER_COD_CAP,WLT,200000,WLT,"الحد الأقصى لمبلغ COD الذي يمكن أن يحمله الكابتن",DRAFT,"يتوافق مع سياسات المخاطر في WLT"
+VAR_COD_FLOAT_MIN,WLT,50000,WLT,"الحد الأدنى للـfloat المطلوب للكابتن لقبول طلبات COD",DRAFT,"Guard: G-LEDGER-INVARIANTS; Scope: Service>Global"
+VAR_WLT_P2P_TRANSFERS_ENABLED,WLT,false,WLT,"تفعيل التحويلات الداخلية بين الأطراف داخل محفظة بثواني (P2P/Internal)",DRAFT,"Guard: G-LEDGER-INVARIANTS, G-RATE-LIMIT, G-STEPUP-GUARD; Scope: Global"
+VAR_WLT_P2P_MAX_PER_TX_YER,WLT,100000,WLT,"الحد الأقصى لمبلغ التحويل الداخلي الواحد (YER)",DRAFT,"ينطبق على User→User/User→Captain/Partner→User; يضبط من لوحة التحكم"
+VAR_WLT_P2P_MAX_PER_DAY_YER,WLT,500000,WLT,"الحد الأقصى لإجمالي التحويلات الداخلية لكل حساب في اليوم (YER)",DRAFT,"Guard: G-RATE-LIMIT; يساعد في تقليل مخاطر الاحتيال"
+VAR_DSH_WALLET_CHANGE_MAX_PER_ORDER_YER,DSH,1000,DSH,"أقصى قيمة فكة إلكترونية يمكن تحويلها عبر المحفظة لكل طلب DSH",DRAFT,"يُستخدم في سيناريو Change via Wallet؛ Guard: G-LEDGER-INVARIANTS"
+VAR_RIDER_MAX_WALLET_CHANGE_PER_DAY_YER,WLT,5000,WLT,"أقصى إجمالي فكة إلكترونية يمكن أن ينفذها الكابتن في اليوم",DRAFT,"يحد من سوء الاستخدام؛ يرتبط بتقارير Wallet Change by Captain"
+VAR_DSH_REWARDS_MASS_REDEEM_THRESHOLD_YER,DSH,20000,DSH,"عتبة مبلغ استرداد النقاط الواحدة الذي يستلزم Step-Up (Redeem كبير)",DRAFT,"anti_fraud.step_up_for_mass_redeem; Guard: G-STEPUP-GUARD"
+VAR_DSH_REWARDS_MASS_REDEEM_DAILY_LIMIT_YER,DSH,50000,DSH,"الحد الأقصى لإجمالي استرداد النقاط اليومي لكل مستخدم (YER)",DRAFT,"يستخدم لرصد الأنماط غير الطبيعية؛ Guard: G-RATE-LIMIT, G-STEPUP-GUARD"
+VAR_DSH_DELIV_BASE_FEE_YER,DSH,500,DSH,"الرسوم الأساسية للتوصيل (Base Delivery Fee) بالريال اليمني",DRAFT,"تُستخدم في حساب رسوم التوصيل قبل مكونات المسافة والوزن"
+VAR_DSH_DELIV_BAND1_MAX_KM,DSH,3,DSH,"أقصى مسافة (كم) لشريحة المسافة الأولى (Band 1)",DRAFT,"يُستخدم مع VAR_DSH_DELIV_PER_KM_BAND1_YER"
+VAR_DSH_DELIV_BAND2_MAX_KM,DSH,7,DSH,"أقصى مسافة (كم) لشريحة المسافة الثانية (Band 2)",DRAFT,"يُستخدم مع VAR_DSH_DELIV_PER_KM_BAND2_YER"
+VAR_DSH_DELIV_BAND3_MAX_KM,DSH,15,DSH,"أقصى مسافة (كم) لشريحة المسافة الثالثة (Band 3)",DRAFT,"المسافات الأعلى تُعامل كBand3 أو تُرفض حسب السياسة"
+VAR_DSH_DELIV_PER_KM_BAND1_YER,DSH,150,DSH,"سعر التوصيل لكل كم في الشريحة الأولى (0–Band1 km)",DRAFT,"Placeholder؛ يُضبط لكل مدينة/زون عبر الـControl Plane"
+VAR_DSH_DELIV_PER_KM_BAND2_YER,DSH,200,DSH,"سعر التوصيل لكل كم في الشريحة الثانية (Band1–Band2 km)",DRAFT,
+VAR_DSH_DELIV_PER_KM_BAND3_YER,DSH,250,DSH,"سعر التوصيل لكل كم في الشريحة الثالثة (Band2–Band3 km)",DRAFT,
+VAR_DSH_DELIV_MIN_FEE_YER,DSH,300,DSH,"الحد الأدنى لرسوم التوصيل بعد احتساب جميع المكوّنات",DRAFT,"يحمي من تسعير منخفض يؤثر على الكباتن"
+VAR_DSH_DELIV_MAX_FEE_YER,DSH,4000,DSH,"الحد الأقصى لرسوم التوصيل بعد احتساب جميع المكوّنات",DRAFT,"يحمي من تسعير مبالغ فيه لمسافات بعيدة"
+VAR_DSH_MIN_NET_DELIVERY_TO_RIDER_YER,DSH,200,DSH,"أدنى صافي حصة للكابتن من رسوم التوصيل بعد الخصومات",DRAFT,"يُستخدم في حواجز التسعير لحماية دخل الكابتن"
+VAR_SHEIN_ENABLED,DSH,false,DSH,"تفعيل فئة طلبات Shein (تسوق من مواقع خارجية)",DRAFT,"Guard: G-IDEMPOTENCY, G-RATE-LIMIT; Scope: Service>Global"
+VAR_SHEIN_MIN_ORDER_VALUE_YER,DSH,5000,DSH,"الحد الأدنى لقيمة طلب Shein (YER)",DRAFT,"يُستخدم للتحكم في المخاطر والتكاليف"
+VAR_SHEIN_MAX_ORDER_VALUE_YER,DSH,500000,DSH,"الحد الأقصى لقيمة طلب Shein (YER)",DRAFT,"Guard: G-STEPUP-GUARD للطلبات الكبيرة"
+VAR_SHEIN_MARGIN_PCT,DSH,10,DSH,"نسبة هامش الربح/الخدمة لطلبات Shein (٪)",DRAFT,"يُضاف على سعر المنتج + الشحن + الجمارك"
+VAR_SHEIN_MIN_SERVICE_FEE_YER,DSH,2000,DSH,"الحد الأدنى لرسوم الخدمة لطلبات Shein (YER)",DRAFT,"يُطبق حتى لو كانت النسبة أقل"
+VAR_SHEIN_DEPOSIT_PCT,DSH,50,DSH,"نسبة الدفعة المقدمة المطلوبة لطلبات Shein (٪)",DRAFT,"الباقي يُدفع عند الاستلام (COD) أو مسبقاً"
+VAR_SHEIN_ALLOW_COD_REMAINDER,DSH,true,DSH,"السماح بدفع الباقي كاش عند الاستلام",DRAFT,"إذا false، يجب دفع كامل المبلغ مسبقاً"
+VAR_SHEIN_MAX_ACTIVE_REQUESTS_PER_USER,DSH,5,DSH,"الحد الأقصى لعدد طلبات Shein النشطة لكل مستخدم",DRAFT,"Guard: G-RATE-LIMIT; يمنع إساءة الاستخدام"
+VAR_SHEIN_ALLOWED_DOMAINS,DSH,"[""shein.com"",""m.shein.com""]",DSH,"قائمة النطاقات المسموحة لروابط المنتجات (JSON)",DRAFT,"Guard: G-NO-SECRETS; يُستخدم للتحقق من صحة الروابط"
+VAR_SHEIN_DEFAULT_LEAD_TIME_DAYS,DSH,21,DSH,"الوقت المتوقع باليوم لوصول طلب Shein (تقديري)",DRAFT,"يُبلغ للعميل عند الاتصال"
+VAR_KNZ_FEE_TYPE,KNZ,percent,KNZ,"نوع رسم المنصة في KNZ (percent/flat/mixed)",DRAFT,"Baseline: percent; overrides عبر fee profiles"
+VAR_KNZ_FEE_PCT,KNZ,3,KNZ,"نسبة رسم المنصة الافتراضية في KNZ (٪ من إجمالي الطلب)",DRAFT,"Baseline v1.1؛ يمكن تعديلها من لوحة التحكم"
+VAR_KNZ_FEE_FLAT_YER,KNZ,0,KNZ,"مبلغ ثابت لرسم المنصة في KNZ (YER وحدات صغرى)",DRAFT,"Baseline v1.1؛ عادة 0 مع استخدام نسبة مئوية فقط"
+VAR_ARB_RELEASE_DAYS,ARB,3,ARB,"عدد الأيام الافتراضية قبل إتاحة تحرير العربون (Escrow Release) بعد إكمال الطلب",DRAFT,"تُستخدم في سياسات ARB/KNZ للنزاعات والتسوية"
+VAR_ARB_NO_SHOW_KEEP_PCT,ARB,20,ARB,"النسبة المئوية من العربون التي يمكن الاحتفاظ بها في حالة no-show",DRAFT,"تُقص من escrow وفق سياسة no-show; Guard: G-LEDGER-INVARIANTS"
+VAR_ARB_NO_SHOW_CAP_YER,ARB,3000,ARB,"الحد الأقصى لمبلغ no-show (YER) الذي يمكن الاحتفاظ به من العربون",DRAFT,"min(٪ من العربون, cap_yer); Guard: G-LEDGER-INVARIANTS"
+VAR_ARB_QUIET_HOURS,ARB,22:00-08:00,ARB,"ساعات الهدوء لإرسال الإشعارات (تنسيق: HH:MM-HH:MM)",DRAFT,"Default: 22:00-08:00 (Asia/Aden); يتم تجاوزها للإشعارات العاجلة"
+VAR_ARB_CHAT_RETENTION_DAYS,ARB,30,ARB,"عدد الأيام لحفظ رسائل الدردشة قبل الحذف التلقائي",DRAFT,"Default: 30 days; يتم حذف الرسائل الأقدم تلقائياً"
+VAR_ARB_CHAT_ENCRYPTION_KEY,ARB,,ARB,"مفتاح التشفير AES-256-GCM لرسائل الدردشة (hex format)",DRAFT,"مطلوب لتشفير وفك تشفير رسائل الدردشة; يجب أن يكون 64 حرف hex"
+VAR_ARB_ESCROW_HOLD_DURATION_DAYS,ARB,7,ARB,"مدة الاحتفاظ بالعربون باليوم قبل الإفراج التلقائي",DRAFT,"Default: 7 days; يُستخدم في سياسات الإفراج"
+VAR_ARB_ESCROW_RELEASE_TIMEOUT_HOURS,ARB,24,ARB,"الحد الأقصى للساعات قبل إفراج العربون تلقائياً",DRAFT,"Default: 24 hours; يُستخدم كـ timeout للإفراج"
+VAR_ARB_BOOKING_EXPIRY_HOURS,ARB,24,ARB,"مدة انتهاء صلاحية الحجز بالساعات قبل الإلغاء التلقائي",DRAFT,"Default: 24 hours; يُستخدم لإلغاء الحجوزات المعلقة"
+VAR_ARB_MAX_AMENDMENTS,ARB,3,ARB,"الحد الأقصى لعدد طلبات التعديل المسموحة لكل حجز",DRAFT,"Default: 3 amendments; يمنع إساءة الاستخدام"
+VAR_ARB_DISPUTE_RESPONSE_TIMEOUT_HOURS,ARB,48,ARB,"الحد الأقصى للساعات للرد على النزاع قبل التصعيد",DRAFT,"Default: 48 hours; يُستخدم في workflow النزاعات"
+VAR_KNZ_IMAGE_MAX_COUNT,KNZ,10,KNZ,"الحد الأقصى لعدد الصور لكل إعلان KNZ",DRAFT,"يُستخدم مع KNZ_CONFIG.MAX_LISTING_IMAGES لتقييد الإسراف في الوسائط"
+VAR_KNZ_IMAGE_MAX_SIZE_MB,KNZ,5,KNZ,"الحد الأقصى لحجم كل صورة (ميجابايت) في KNZ",DRAFT,"يجب تطبيقه في طبقة رفع الوسائط/الـ CDN"
+VAR_SENSITIVE_CATEGORIES_VIEW_ONLY,KNZ,"[""cars"",""gold"",""motorcycles"",""high_value_real_estate""]",KNZ,"قائمة الفئات الحساسة التي تعتبر browse-only (view-only) في KNZ",DRAFT,"يتم إجبار is_sensitive=true لها ومنع إكمال الطلبات عليها"
+VAR_SEO_INDEXABLE_CATEGORIES,KNZ,"[""electronics"",""appliances"",""furniture"",""tools"",""books""]",KNZ,"قائمة الفئات القابلة للفهرسة من محركات البحث في KNZ",DRAFT,"تُستخدم في طبقة الويب لتحديد index,follow للتصنيفات"
+VAR_AUC_ENABLED,KNZ,true,KNZ,"تفعيل وحدة المزاد في KNZ على مستوى السياسة",DRAFT,"Baseline v1.1: المزاد مفعّل (مع حوكمة ARB/WLT)"
+VAR_LISTING_LIMITS_BY_LEVEL,KNZ,"{""new"":3,""trusted"":10,""pro"":30}",KNZ,"حد أقصى لعدد الإعلانات المفتوحة لكل مستوى بائع في KNZ",DRAFT,"يتطلب وجود seller_level في نموذج البائع لتطبيقه كـ gate"
+VAR_AMN_BASE_FARE_YER,AMN,300,AMN,"الأجرة الأساسية لخدمة أماني (YER) - حسب SSOT لصنعاء",DRAFT,"Scope: Zone>City>Region>Global; Default: 300 YER for Sanaa"
+VAR_AMN_PER_MIN_RATE_YER,AMN,20,AMN,"سعر الدقيقة الواحدة لخدمة أماني (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 20 YER/min"
+VAR_AMN_MIN_FARE_YER,AMN,600,AMN,"الحد الأدنى للأجرة لخدمة أماني (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 600 YER"
+VAR_AMN_SLAB_0_5_KM_RATE_YER,AMN,80,AMN,"سعر الكيلومتر للشريحة 0-5 كم (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 80 YER/km"
+VAR_AMN_SLAB_5_10_KM_RATE_YER,AMN,70,AMN,"سعر الكيلومتر للشريحة 5-10 كم (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 70 YER/km"
+VAR_AMN_SLAB_10_15_KM_RATE_YER,AMN,60,AMN,"سعر الكيلومتر للشريحة 10-15 كم (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 60 YER/km"
+VAR_AMN_SLAB_15_PLUS_KM_RATE_YER,AMN,55,AMN,"سعر الكيلومتر للشريحة أكثر من 15 كم (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 55 YER/km"
+VAR_AMN_NIGHT_SURCHARGE_PCT,AMN,10,AMN,"نسبة إضافية للأجرة الليلية (٪) من 20:00-06:00",DRAFT,"Scope: Zone>City>Region>Global; Default: 10%"
+VAR_AMN_NIGHT_START_HOUR,AMN,20,AMN,"ساعة بداية الأجرة الليلية (24-hour format)",DRAFT,"Default: 20 (8 PM)"
+VAR_AMN_NIGHT_END_HOUR,AMN,6,AMN,"ساعة نهاية الأجرة الليلية (24-hour format)",DRAFT,"Default: 6 (6 AM)"
+VAR_AMN_WAITING_FEE_PER_MIN_YER,AMN,25,AMN,"رسوم الانتظار لكل دقيقة بعد الفترة المجانية (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 25 YER/min"
+VAR_AMN_WAITING_FREE_MINUTES,AMN,3,AMN,"عدد الدقائق المجانية قبل تطبيق رسوم الانتظار",DRAFT,"Default: 3 minutes"
+VAR_AMN_CANCEL_FEE_YER,AMN,200,AMN,"رسوم الإلغاء بعد نافذة الإلغاء المجاني (YER)",DRAFT,"Scope: Zone>City>Region>Global; Default: 200 YER"
+VAR_AMN_CANCEL_FREE_WINDOW_MINUTES,AMN,3,AMN,"نافذة الإلغاء المجاني بالدقائق من وقت إنشاء الرحلة",DRAFT,"Default: 3 minutes"
+VAR_AMN_QUOTE_EXPIRY_MINUTES,AMN,5,AMN,"مدة صلاحية عرض السعر بالدقائق",DRAFT,"Default: 5 minutes"
+VAR_AMN_MAX_MATCH_RADIUS_KM,AMN,10,AMN,"أقصى نصف قطر بالكيلومترات للبحث عن كباتن متاحين",DRAFT,"Scope: Zone>City>Region>Global; Default: 10 km"
+VAR_AMN_MATCH_BATCH_SIZE,AMN,10,AMN,"عدد الكباتن المرسل لهم عرض في كل دفعة",DRAFT,"Default: 10 captains per batch"
+VAR_AMN_MAX_TRIP_DURATION_HOURS,AMN,24,AMN,"الحد الأقصى لمدة الرحلة بالساعات",DRAFT,"Default: 24 hours"
+VAR_AMN_SOS_RESPONSE_TIMEOUT_SECONDS,AMN,300,AMN,"الوقت الأقصى بالثواني لاستجابة SOS",DRAFT,"Default: 300 seconds (5 minutes)"
+VAR_AMN_NEGOTIATION_MAX_ROUNDS,AMN,2,AMN,"الحد الأقصى لعدد جولات التفاوض",DRAFT,"Guard: G-AMN-NEGOTIATION; Default: 2 rounds"
+VAR_AMN_NEGOTIATION_ROUND_TIMEOUT_SECONDS,AMN,90,AMN,"الوقت الأقصى بالثواني لكل جولة تفاوض",DRAFT,"Default: 90 seconds per round"
+VAR_AMN_NEGOTIATION_MIN_PCT,AMN,80,AMN,"الحد الأدنى لنسبة التفاوض من السعر المحسوب (٪)",DRAFT,"Default: 80%"
+VAR_AMN_NEGOTIATION_MAX_PCT,AMN,120,AMN,"الحد الأعلى لنسبة التفاوض من السعر المحسوب (٪)",DRAFT,"Default: 120%"
+VAR_AMN_OPS_ADMIN_IDS,GLOBAL,"",GLOBAL,"قائمة معرفات المستخدمين للمدراء/العمليات الذين يجب إشعارهم عند SOS (مفصولة بفواصل)",DRAFT,"Format: comma-separated user IDs; Scope: City>Global"
+VAR_AMN_SOS_EMERGENCY_CONTACTS_DEFAULT,GLOBAL,"[]",AMN,"قائمة جهات اتصال الطوارئ الافتراضية (JSON array)",DRAFT,"Format: [{\"type\":\"phone\"|\"whatsapp\"|\"email\",\"value\":\"...\"}]"
+VAR_AMN_SOS_EMERGENCY_CONTACTS_SANA,AMN,"[]",AMN,"قائمة جهات اتصال الطوارئ لصنعاء",DRAFT,"Format: JSON array of contacts"
+VAR_AMN_SOS_EMERGENCY_CONTACTS_ADEN,AMN,"[]",AMN,"قائمة جهات اتصال الطوارئ لعدن",DRAFT,"Format: JSON array of contacts"
+VAR_AMN_SOS_EMERGENCY_CONTACTS_TAIZ,AMN,"[]",AMN,"قائمة جهات اتصال الطوارئ لتعز",DRAFT,"Format: JSON array of contacts"
+VAR_AMN_MAX_MALE_AGE_WITHOUT_MAHRAM,AMN,14,AMN,"الحد الأقصى لعمر الذكور بدون محرم (بالسنوات)",DRAFT,"SSOT requirement: max 14 years for males without mahram"
+VAR_SVC_MRF_ENABLED,GLOBAL,true,MRF,"تفعيل/تعطيل خدمة معروف (MRF) عالمياً",DRAFT,"Scope: Zone>City>Service>Global"
+VAR_WEBAPP_FEATURE_MRF_MODE,GLOBAL,full,MRF,"وضع خدمة MRF في الويب (full/browse_only/hidden)",DRAFT,"Default: full; Scope: Global"
+VAR_MRF_MATCH_THRESHOLD,MRF,0.6,MRF,"عتبة التشابه المطلوبة للمطابقة بين التقارير (0.0-1.0)",DRAFT,"Default: 0.6; Scope: Service>Global"
+VAR_MRF_CHAT_ENCRYPTION_KEY,MRF,PLACEHOLDER_MRF_CHAT_KEY,MRF,"مفتاح التشفير للدردشة (64 hex characters = 32 bytes)",DRAFT,"Vault reference - encrypted; يجب أن يكون 64 hex chars"
+VAR_MRF_MAX_MATCH_AGE_DAYS,MRF,90,MRF,"الحد الأقصى لعمر التقارير للمطابقة (بالأيام)",DRAFT,"Default: 90 days; Scope: Service>Global"
+VAR_MRF_MAX_MATCH_CANDIDATES,MRF,50,MRF,"الحد الأقصى لعدد المرشحين للمطابقة لكل تقرير",DRAFT,"Default: 50; Scope: Service>Global"
+VAR_MRF_REPORT_EXPIRY_DAYS,MRF,90,MRF,"عدد أيام انتهاء صلاحية التقرير قبل الإغلاق التلقائي",DRAFT,"Default: 90 days; Scope: Service>Global"
+VAR_MRF_CHAT_RETENTION_DAYS,MRF,30,MRF,"عدد أيام الاحتفاظ برسائل الدردشة قبل الحذف",DRAFT,"Guard: G-PRIVACY-EXPORT; Scope: Service>Global"
+VAR_MRF_RATE_LIMIT_REPORTS_PER_DAY,MRF,10,MRF,"الحد الأقصى لعدد التقارير التي يمكن إنشاؤها لكل مستخدم في اليوم",DRAFT,"Guard: G-RATE-LIMIT; Scope: Service>Global"
+VAR_MRF_RATE_LIMIT_MESSAGES_PER_HOUR,MRF,50,MRF,"الحد الأقصى لعدد الرسائل التي يمكن إرسالها لكل مستخدم في الساعة",DRAFT,"Guard: G-RATE-LIMIT; Scope: Service>Global"
+VAR_HEATMAP_TILE_SIZE_M,GLOBAL,500,GLOBAL,"حجم المربع بالأمتار للخريطة الحرارية (500m × 500m)",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
+VAR_HEATMAP_REFRESH_SEC,GLOBAL,60,GLOBAL,"فترة التحديث بالثواني للخريطة الحرارية (DASH-OPS/FLEET/CAPTAIN)",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
+VAR_HEATMAP_REFRESH_SEC_PRO,GLOBAL,300,GLOBAL,"فترة التحديث بالثواني للخريطة الحرارية للشريك برو",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
+VAR_HEATMAP_PRIVACY_MIN_POINTS,GLOBAL,5,GLOBAL,"الحد الأدنى لعدد النقاط (طلبات/كباتن) لإظهار المربع في الخريطة الحرارية",DRAFT,"Guard: G-PRIVACY-EXPORT; Scope: Global"
+VAR_HEATMAP_ENABLED,GLOBAL,true,GLOBAL,"تفعيل/تعطيل الخريطة الحرارية عالمياً",DRAFT,"Scope: Global"
+VAR_HEATMAP_MAX_TILES,GLOBAL,1000,GLOBAL,"الحد الأقصى لعدد المربعات في استعلام الخريطة الحرارية",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
+VAR_HEATMAP_CACHE_TTL_SEC,GLOBAL,30,GLOBAL,"مدة تخزين الكاش بالثواني لبيانات الخريطة الحرارية",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
+VAR_HEATMAP_MATERIALIZED_VIEW_REFRESH_MIN,GLOBAL,5,GLOBAL,"فترة تحديث Materialized View بالدقائق للخريطة الحرارية",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
+VAR_HEATMAP_PRIVACY_MASK_RADIUS_M,GLOBAL,100,GLOBAL,"نصف قطر الإخفاء بالأمتار (لا تظهر مواقع ضمن X متر من موقع دقيق)",DRAFT,"Guard: G-PRIVACY-EXPORT; Scope: Global"

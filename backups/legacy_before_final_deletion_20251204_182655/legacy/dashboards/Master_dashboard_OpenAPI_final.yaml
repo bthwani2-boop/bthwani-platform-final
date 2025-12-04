@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Complete Master Dashboard APIs
+  version: 3.0.0
+  description: Complete and comprehensive OpenAPI specification for ALL BThwani Platform
+    dashboard endpoints from all services and modules.
+servers:
+- url: https://api-dev.bthwani.com
+  description: Dev
+- url: https://api-stage.bthwani.com
+  description: Stage
+- url: https://api.bthwani.com
+  description: Prod
+paths: {}
+components:
+  responses:
+    Problem:
+      description: Error response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+        status:
+          type: integer

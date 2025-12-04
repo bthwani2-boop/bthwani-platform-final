@@ -1,0 +1,3230 @@
+openapi: 3.0.3
+info:
+  title: BThwani Platform - Backend Only Operations
+  description: Operations found in backend but missing from OpenAPI documentation
+  version: 1.0.0
+  contact:
+    name: BThwani Platform Support
+    email: support@bthwani.com
+servers:
+  - url: https://api.bthwani.com
+    description: Production Server
+  - url: https://staging-api.bthwani.com
+    description: Staging Server
+security:
+  - bearerAuth: []
+paths:
+  /api/field/dashboard:
+    get:
+      operationId: fieldDashboardHome
+      summary: "Backend operation: fieldDashboardHome"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/stats:
+    get:
+      operationId: fieldDashboardStats
+      summary: "Backend operation: fieldDashboardStats"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/tasks/overview:
+    get:
+      operationId: fieldTasksOverview
+      summary: "Backend operation: fieldTasksOverview"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TASKS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/tasks:
+    get:
+      operationId: fieldTasksList
+      summary: "Backend operation: fieldTasksList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TASKS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/tasks/{task_id}:
+    get:
+      operationId: fieldTaskDetails
+      summary: "Backend operation: fieldTaskDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TASKS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/tasks/{task_id}/status:
+    patch:
+      operationId: fieldTaskStatusUpdate
+      summary: "Backend operation: fieldTaskStatusUpdate"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TASKS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/tasks/{task_id}/complete:
+    post:
+      operationId: fieldTaskComplete
+      summary: "Backend operation: fieldTaskComplete"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TASKS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/tasks/{task_id}/notes:
+    post:
+      operationId: fieldTaskNotesAdd
+      summary: "Backend operation: fieldTaskNotesAdd"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TASKS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners:
+    get:
+      operationId: fieldPartnersList
+      summary: "Backend operation: fieldPartnersList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/intake:
+    post:
+      operationId: fieldPartnerIntakeStart
+      summary: "Backend operation: fieldPartnerIntakeStart"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/intake:
+    get:
+      operationId: fieldPartnerIntakeDetails
+      summary: "Backend operation: fieldPartnerIntakeDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/identity:
+    post:
+      operationId: fieldPartnerIdentitySubmit
+      summary: "Backend operation: fieldPartnerIdentitySubmit"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/documents/upload:
+    post:
+      operationId: fieldPartnerDocumentsUpload
+      summary: "Backend operation: fieldPartnerDocumentsUpload"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/documents:
+    get:
+      operationId: fieldPartnerDocumentsList
+      summary: "Backend operation: fieldPartnerDocumentsList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/documents/verify:
+    post:
+      operationId: fieldPartnerDocumentsVerify
+      summary: "Backend operation: fieldPartnerDocumentsVerify"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/kyc/start:
+    post:
+      operationId: fieldPartnerKycStart
+      summary: "Backend operation: fieldPartnerKycStart"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/kyc:
+    post:
+      operationId: fieldPartnerKycVerify
+      summary: "Backend operation: fieldPartnerKycVerify"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    patch:
+      operationId: fieldPartnerKycUpdate
+      summary: "Backend operation: fieldPartnerKycUpdate"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/store:
+    post:
+      operationId: fieldPartnerStoreCreate
+      summary: "Backend operation: fieldPartnerStoreCreate"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/store/{store_id}:
+    patch:
+      operationId: fieldPartnerStoreUpdate
+      summary: "Backend operation: fieldPartnerStoreUpdate"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/stores/{store_id}:
+    get:
+      operationId: fieldPartnerStoreDetails
+      summary: "Backend operation: fieldPartnerStoreDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/stores/{store_id}/zones:
+    put:
+      operationId: fieldStoreZonesSet
+      summary: "Backend operation: fieldStoreZonesSet"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/stores/{store_id}/delivery-modes:
+    put:
+      operationId: fieldStoreDeliveryModesSet
+      summary: "Backend operation: fieldStoreDeliveryModesSet"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/stores/{store_id}/commission:
+    put:
+      operationId: fieldStoreCommissionSet
+      summary: "Backend operation: fieldStoreCommissionSet"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/bank:
+    put:
+      operationId: fieldPartnerBankSetup
+      summary: "Backend operation: fieldPartnerBankSetup"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/users/invite:
+    post:
+      operationId: fieldPartnerManagerInvite
+      summary: "Backend operation: fieldPartnerManagerInvite"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/submit-review:
+    post:
+      operationId: fieldPartnerSubmitReview
+      summary: "Backend operation: fieldPartnerSubmitReview"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/pending:
+    get:
+      operationId: fieldPartnersPendingList
+      summary: "Backend operation: fieldPartnersPendingList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}:
+    get:
+      operationId: fieldPartnerDetails
+      summary: "Backend operation: fieldPartnerDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    patch:
+      operationId: fieldPartnerUpdate
+      summary: "Backend operation: fieldPartnerUpdate"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/notes:
+    post:
+      operationId: fieldPartnerNotesAdd
+      summary: "Backend operation: fieldPartnerNotesAdd"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/approve:
+    post:
+      operationId: fieldPartnerApprove
+      summary: "Backend operation: fieldPartnerApprove"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/field/partners/{partner_id}/reject:
+    post:
+      operationId: fieldPartnerReject
+      summary: "Backend operation: fieldPartnerReject"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PARTNERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/auth/login:
+    post:
+      operationId: userAuthLogin
+      summary: "Backend operation: userAuthLogin"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/auth/verify:
+    post:
+      operationId: userAuthVerifyOtp
+      summary: "Backend operation: userAuthVerifyOtp"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/auth/register:
+    post:
+      operationId: userAuthRegister
+      summary: "Backend operation: userAuthRegister"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/auth/forgot-password:
+    post:
+      operationId: userAuthForgotPassword
+      summary: "Backend operation: userAuthForgotPassword"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/auth/reset-password:
+    post:
+      operationId: userAuthResetPassword
+      summary: "Backend operation: userAuthResetPassword"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/onboarding/welcome:
+    get:
+      operationId: userOnboardingWelcome
+      summary: "Backend operation: userOnboardingWelcome"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ONBOARDING
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/onboarding/profile:
+    patch:
+      operationId: userOnboardingProfileSetup
+      summary: "Backend operation: userOnboardingProfileSetup"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ONBOARDING
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/onboarding/preferences:
+    patch:
+      operationId: userOnboardingPreferences
+      summary: "Backend operation: userOnboardingPreferences"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ONBOARDING
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/onboarding/location:
+    patch:
+      operationId: userOnboardingLocation
+      summary: "Backend operation: userOnboardingLocation"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ONBOARDING
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/home:
+    get:
+      operationId: userDashboardHome
+      summary: "Backend operation: userDashboardHome"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/search:
+    get:
+      operationId: userHomeSearch
+      summary: "Backend operation: userHomeSearch"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - SEARCH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/nearby:
+    get:
+      operationId: userNearbyServices
+      summary: "Backend operation: userNearbyServices"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - SERVICES
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/quick-actions:
+    get:
+      operationId: userQuickActions
+      summary: "Backend operation: userQuickActions"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/user/promotions:
+    get:
+      operationId: userHomePromotions
+      summary: "Backend operation: userHomePromotions"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PROMOTIONS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/stores/search:
+    get:
+      operationId: dshStoreSearch
+      summary: "Backend operation: dshStoreSearch"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/stores/favorites:
+    get:
+      operationId: dshStoreFavorites
+      summary: "Backend operation: dshStoreFavorites"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/stores/{store_id}/favorite:
+    post:
+      operationId: dshStoreAddFavorite
+      summary: "Backend operation: dshStoreAddFavorite"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: dshStoreRemoveFavorite
+      summary: "Backend operation: dshStoreRemoveFavorite"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/products/search:
+    get:
+      operationId: dshProductSearch
+      summary: "Backend operation: dshProductSearch"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/cart:
+    get:
+      operationId: dshCartView
+      summary: "Backend operation: dshCartView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: dshCartClear
+      summary: "Backend operation: dshCartClear"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/cart/items:
+    post:
+      operationId: dshCartAddItem
+      summary: "Backend operation: dshCartAddItem"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/cart/items/{item_id}:
+    patch:
+      operationId: dshCartUpdateItem
+      summary: "Backend operation: dshCartUpdateItem"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: dshCartRemoveItem
+      summary: "Backend operation: dshCartRemoveItem"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/orders/{order_id}/status:
+    get:
+      operationId: dshOrderStatus
+      summary: "Backend operation: dshOrderStatus"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/dls/slots/{slot_id}/reserve:
+    post:
+      operationId: dshSlotsReserve
+      summary: "Backend operation: dshSlotsReserve"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/wallet/transactions/{transaction_id}:
+    get:
+      operationId: wltTransactionDetails
+      summary: "Backend operation: wltTransactionDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/wallet/payment-methods:
+    post:
+      operationId: wltPaymentMethodAdd
+      summary: "Backend operation: wltPaymentMethodAdd"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/wallet/payment-methods/{method_id}:
+    patch:
+      operationId: wltPaymentMethodEdit
+      summary: "Backend operation: wltPaymentMethodEdit"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: wltPaymentMethodDelete
+      summary: "Backend operation: wltPaymentMethodDelete"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/intents/{intent_id}/cancel:
+    post:
+      operationId: wltPaymentCancel
+      summary: "Backend operation: wltPaymentCancel"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/wallet/topup:
+    post:
+      operationId: wltWalletTopup
+      summary: "Backend operation: wltWalletTopup"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/wallet/withdraw:
+    post:
+      operationId: wltWalletWithdraw
+      summary: "Backend operation: wltWalletWithdraw"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/wlt/wallet/withdrawals:
+    get:
+      operationId: wltWithdrawalHistory
+      summary: "Backend operation: wltWithdrawalHistory"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/auth/login:
+    post:
+      operationId: portalAuthLogin
+      summary: "Backend operation: portalAuthLogin"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/auth/verify:
+    post:
+      operationId: portalAuthVerifyOtp
+      summary: "Backend operation: portalAuthVerifyOtp"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/dashboard/overview:
+    get:
+      operationId: portalDashboardOverview
+      summary: "Backend operation: portalDashboardOverview"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/dashboard/revenue:
+    get:
+      operationId: portalDashboardRevenue
+      summary: "Backend operation: portalDashboardRevenue"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/dashboard/orders:
+    get:
+      operationId: portalDashboardOrders
+      summary: "Backend operation: portalDashboardOrders"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/dashboard/customers:
+    get:
+      operationId: portalDashboardCustomers
+      summary: "Backend operation: portalDashboardCustomers"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/dashboard/inventory:
+    get:
+      operationId: portalDashboardInventory
+      summary: "Backend operation: portalDashboardInventory"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/orders/management:
+    get:
+      operationId: portalOrdersManagement
+      summary: "Backend operation: portalOrdersManagement"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ORDERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/orders/bulk-actions:
+    post:
+      operationId: portalOrdersBulkActions
+      summary: "Backend operation: portalOrdersBulkActions"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ORDERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/orders/export:
+    post:
+      operationId: portalOrdersExport
+      summary: "Backend operation: portalOrdersExport"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - ORDERS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/products/catalog:
+    get:
+      operationId: portalProductsCatalog
+      summary: "Backend operation: portalProductsCatalog"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PRODUCTS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/products/bulk-update:
+    post:
+      operationId: portalProductsBulkUpdate
+      summary: "Backend operation: portalProductsBulkUpdate"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - PRODUCTS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/finance/overview:
+    get:
+      operationId: portalFinanceOverview
+      summary: "Backend operation: portalFinanceOverview"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - FINANCE
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/reports/sales:
+    get:
+      operationId: portalReportsSales
+      summary: "Backend operation: portalReportsSales"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - REPORTS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/reports/financial:
+    get:
+      operationId: portalReportsFinancial
+      summary: "Backend operation: portalReportsFinancial"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - REPORTS
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/team/management:
+    get:
+      operationId: portalTeamManagement
+      summary: "Backend operation: portalTeamManagement"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - TEAM
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /api/portal/audit/logs:
+    get:
+      operationId: portalAuditLogs
+      summary: "Backend operation: portalAuditLogs"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - AUDIT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dashboard:
+    get:
+      operationId: webappHomeDashboard
+      summary: "Backend operation: webappHomeDashboard"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DASHBOARD
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/auth/login:
+    post:
+      operationId: webappAuthLogin
+      summary: "Backend operation: webappAuthLogin"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/auth/verify:
+    post:
+      operationId: webappAuthVerifyOtp
+      summary: "Backend operation: webappAuthVerifyOtp"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/auth/register:
+    post:
+      operationId: webappAuthRegister
+      summary: "Backend operation: webappAuthRegister"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/auth/forgot-password:
+    post:
+      operationId: webappAuthForgotPassword
+      summary: "Backend operation: webappAuthForgotPassword"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/auth/reset-password:
+    post:
+      operationId: webappAuthResetPassword
+      summary: "Backend operation: webappAuthResetPassword"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_AUTH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/profile:
+    get:
+      operationId: webappProfileView
+      summary: "Backend operation: webappProfileView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_PROFILE
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    patch:
+      operationId: webappProfileEdit
+      summary: "Backend operation: webappProfileEdit"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_PROFILE
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/profile/settings:
+    get:
+      operationId: webappProfileSettings
+      summary: "Backend operation: webappProfileSettings"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_PROFILE
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh:
+    get:
+      operationId: webappDshHome
+      summary: "Backend operation: webappDshHome"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/stores:
+    get:
+      operationId: webappDshStoresList
+      summary: "Backend operation: webappDshStoresList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/stores/search:
+    get:
+      operationId: webappDshStoreSearch
+      summary: "Backend operation: webappDshStoreSearch"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/categories:
+    get:
+      operationId: webappDshCategories
+      summary: "Backend operation: webappDshCategories"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/categories/{category_id}/stores:
+    get:
+      operationId: webappDshCategoryStores
+      summary: "Backend operation: webappDshCategoryStores"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/products:
+    get:
+      operationId: webappDshProductsList
+      summary: "Backend operation: webappDshProductsList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/favorites:
+    get:
+      operationId: webappDshFavorites
+      summary: "Backend operation: webappDshFavorites"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/recent-orders:
+    get:
+      operationId: webappDshRecentOrders
+      summary: "Backend operation: webappDshRecentOrders"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/cart:
+    get:
+      operationId: webappDshCartView
+      summary: "Backend operation: webappDshCartView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: webappDshCartClear
+      summary: "Backend operation: webappDshCartClear"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/cart/items:
+    post:
+      operationId: webappDshCartAddItem
+      summary: "Backend operation: webappDshCartAddItem"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/cart/items/{item_id}:
+    patch:
+      operationId: webappDshCartUpdateItem
+      summary: "Backend operation: webappDshCartUpdateItem"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: webappDshCartRemoveItem
+      summary: "Backend operation: webappDshCartRemoveItem"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders:
+    get:
+      operationId: webappDshOrdersList
+      summary: "Backend operation: webappDshOrdersList"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: webappDshCheckout
+      summary: "Backend operation: webappDshCheckout"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}:
+    get:
+      operationId: webappDshOrderDetails
+      summary: "Backend operation: webappDshOrderDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/tracking:
+    get:
+      operationId: webappDshOrderTracking
+      summary: "Backend operation: webappDshOrderTracking"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/status:
+    get:
+      operationId: webappDshOrderStatus
+      summary: "Backend operation: webappDshOrderStatus"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/timeline:
+    get:
+      operationId: webappDshOrderTimeline
+      summary: "Backend operation: webappDshOrderTimeline"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/eta:
+    get:
+      operationId: webappDshOrderEta
+      summary: "Backend operation: webappDshOrderEta"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/chat/messages:
+    get:
+      operationId: webappDshOrderChat
+      summary: "Backend operation: webappDshOrderChat"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: webappDshOrderChatSend
+      summary: "Backend operation: webappDshOrderChatSend"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: webappDshOrderChatReadAck
+      summary: "Backend operation: webappDshOrderChatReadAck"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/cancel:
+    post:
+      operationId: webappDshOrderCancel
+      summary: "Backend operation: webappDshOrderCancel"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/cancel-reasons:
+    get:
+      operationId: webappDshOrderCancelReasons
+      summary: "Backend operation: webappDshOrderCancelReasons"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/feedback:
+    post:
+      operationId: webappDshOrderFeedback
+      summary: "Backend operation: webappDshOrderFeedback"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/receipt:
+    get:
+      operationId: webappDshOrderReceipt
+      summary: "Backend operation: webappDshOrderReceipt"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/reorder:
+    post:
+      operationId: webappDshOrderReorder
+      summary: "Backend operation: webappDshOrderReorder"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/orders/{order_id}/notes:
+    get:
+      operationId: webappDshOrderNotes
+      summary: "Backend operation: webappDshOrderNotes"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: webappDshOrderNotesAdd
+      summary: "Backend operation: webappDshOrderNotesAdd"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/slots:
+    get:
+      operationId: webappDshSlotsAvailability
+      summary: "Backend operation: webappDshSlotsAvailability"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/slots/{slot_id}/reserve:
+    post:
+      operationId: webappDshSlotsReserve
+      summary: "Backend operation: webappDshSlotsReserve"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/partners/{partner_id}/policies:
+    get:
+      operationId: webappDshPartnerPolicies
+      summary: "Backend operation: webappDshPartnerPolicies"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/dsh/partners/{partner_id}/zones:
+    get:
+      operationId: webappDshPartnerZones
+      summary: "Backend operation: webappDshPartnerZones"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_DSH
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet:
+    get:
+      operationId: webappWltWalletHome
+      summary: "Backend operation: webappWltWalletHome"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/balance:
+    get:
+      operationId: webappWltWalletBalance
+      summary: "Backend operation: webappWltWalletBalance"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/transactions:
+    get:
+      operationId: webappWltWalletTransactions
+      summary: "Backend operation: webappWltWalletTransactions"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/transactions/{transaction_id}:
+    get:
+      operationId: webappWltTransactionDetails
+      summary: "Backend operation: webappWltTransactionDetails"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/payment-methods:
+    get:
+      operationId: webappWltPaymentMethods
+      summary: "Backend operation: webappWltPaymentMethods"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: webappWltPaymentMethodAdd
+      summary: "Backend operation: webappWltPaymentMethodAdd"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/payment-methods/{method_id}:
+    patch:
+      operationId: webappWltPaymentMethodEdit
+      summary: "Backend operation: webappWltPaymentMethodEdit"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    delete:
+      operationId: webappWltPaymentMethodDelete
+      summary: "Backend operation: webappWltPaymentMethodDelete"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/intents:
+    post:
+      operationId: webappWltPaymentIntent
+      summary: "Backend operation: webappWltPaymentIntent"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/intents/{intent_id}:
+    get:
+      operationId: webappWltPaymentStatus
+      summary: "Backend operation: webappWltPaymentStatus"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/intents/{intent_id}/confirm:
+    post:
+      operationId: webappWltPaymentConfirm
+      summary: "Backend operation: webappWltPaymentConfirm"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/intents/{intent_id}/cancel:
+    post:
+      operationId: webappWltPaymentCancel
+      summary: "Backend operation: webappWltPaymentCancel"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/topup:
+    post:
+      operationId: webappWltWalletTopup
+      summary: "Backend operation: webappWltWalletTopup"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/withdraw:
+    post:
+      operationId: webappWltWalletWithdraw
+      summary: "Backend operation: webappWltWalletWithdraw"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /webapp/wlt/wallet/withdrawals:
+    get:
+      operationId: webappWltWithdrawalHistory
+      summary: "Backend operation: webappWltWithdrawalHistory"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBAPP_WLT
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/hero:
+    get:
+      operationId: websiteHeroView
+      summary: "Backend operation: websiteHeroView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services:
+    get:
+      operationId: websiteServicesView
+      summary: "Backend operation: websiteServicesView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/dsh:
+    get:
+      operationId: websiteDshServicePage
+      summary: "Backend operation: websiteDshServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/amn:
+    get:
+      operationId: websiteAmnServicePage
+      summary: "Backend operation: websiteAmnServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/knz:
+    get:
+      operationId: websiteKnzServicePage
+      summary: "Backend operation: websiteKnzServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/kwd:
+    get:
+      operationId: websiteKwdServicePage
+      summary: "Backend operation: websiteKwdServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/mrf:
+    get:
+      operationId: websiteMrfServicePage
+      summary: "Backend operation: websiteMrfServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/esf:
+    get:
+      operationId: websiteEsfServicePage
+      summary: "Backend operation: websiteEsfServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/services/snd:
+    get:
+      operationId: websiteSndServicePage
+      summary: "Backend operation: websiteSndServicePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/stats:
+    get:
+      operationId: websiteStatsView
+      summary: "Backend operation: websiteStatsView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/testimonials:
+    get:
+      operationId: websiteTestimonialsView
+      summary: "Backend operation: websiteTestimonialsView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/news:
+    get:
+      operationId: websiteNewsView
+      summary: "Backend operation: websiteNewsView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/contact:
+    get:
+      operationId: websiteContactView
+      summary: "Backend operation: websiteContactView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: websiteContactForm
+      summary: "Backend operation: websiteContactForm"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/navigation:
+    get:
+      operationId: websiteNavHeader
+      summary: "Backend operation: websiteNavHeader"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/footer:
+    get:
+      operationId: websiteNavFooter
+      summary: "Backend operation: websiteNavFooter"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/join:
+    get:
+      operationId: websiteJoinPage
+      summary: "Backend operation: websiteJoinPage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/join/captain:
+    get:
+      operationId: websiteJoinCaptain
+      summary: "Backend operation: websiteJoinCaptain"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: websiteCaptainForm
+      summary: "Backend operation: websiteCaptainForm"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/join/partner:
+    get:
+      operationId: websiteJoinPartner
+      summary: "Backend operation: websiteJoinPartner"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: websitePartnerForm
+      summary: "Backend operation: websitePartnerForm"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/join/employee:
+    get:
+      operationId: websiteJoinEmployee
+      summary: "Backend operation: websiteJoinEmployee"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+    post:
+      operationId: websiteEmployeeForm
+      summary: "Backend operation: websiteEmployeeForm"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/about:
+    get:
+      operationId: websiteAboutPage
+      summary: "Backend operation: websiteAboutPage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/about/mission:
+    get:
+      operationId: websiteMissionView
+      summary: "Backend operation: websiteMissionView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/about/team:
+    get:
+      operationId: websiteTeamView
+      summary: "Backend operation: websiteTeamView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/about/values:
+    get:
+      operationId: websiteValuesView
+      summary: "Backend operation: websiteValuesView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/about/impact:
+    get:
+      operationId: websiteImpactView
+      summary: "Backend operation: websiteImpactView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/about/awards:
+    get:
+      operationId: websiteAwardsView
+      summary: "Backend operation: websiteAwardsView"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/blog:
+    get:
+      operationId: websiteBlogPage
+      summary: "Backend operation: websiteBlogPage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/blog/{post_id}:
+    get:
+      operationId: websiteBlogPost
+      summary: "Backend operation: websiteBlogPost"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/blog/category/{category}:
+    get:
+      operationId: websiteBlogCategory
+      summary: "Backend operation: websiteBlogCategory"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/blog/search:
+    get:
+      operationId: websiteBlogSearch
+      summary: "Backend operation: websiteBlogSearch"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/blog/tags:
+    get:
+      operationId: websiteBlogTags
+      summary: "Backend operation: websiteBlogTags"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/legal/privacy:
+    get:
+      operationId: websitePrivacyPolicy
+      summary: "Backend operation: websitePrivacyPolicy"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/legal/terms:
+    get:
+      operationId: websiteTermsConditions
+      summary: "Backend operation: websiteTermsConditions"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/legal/cookies:
+    get:
+      operationId: websiteCookiesPolicy
+      summary: "Backend operation: websiteCookiesPolicy"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/contact/locations:
+    get:
+      operationId: websiteContactLocations
+      summary: "Backend operation: websiteContactLocations"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/support:
+    get:
+      operationId: websiteSupportCenter
+      summary: "Backend operation: websiteSupportCenter"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/newsletter/subscribe:
+    post:
+      operationId: websiteNewsletterSubscribe
+      summary: "Backend operation: websiteNewsletterSubscribe"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/newsletter/unsubscribe:
+    post:
+      operationId: websiteNewsletterUnsubscribe
+      summary: "Backend operation: websiteNewsletterUnsubscribe"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/search:
+    get:
+      operationId: websiteGlobalSearch
+      summary: "Backend operation: websiteGlobalSearch"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/search/results:
+    get:
+      operationId: websiteSearchResults
+      summary: "Backend operation: websiteSearchResults"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/language:
+    patch:
+      operationId: websiteLanguageSwitcher
+      summary: "Backend operation: websiteLanguageSwitcher"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/currency:
+    patch:
+      operationId: websiteCurrencySwitcher
+      summary: "Backend operation: websiteCurrencySwitcher"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/theme:
+    patch:
+      operationId: websiteThemeSwitcher
+      summary: "Backend operation: websiteThemeSwitcher"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/social:
+    get:
+      operationId: websiteSocialLinks
+      summary: "Backend operation: websiteSocialLinks"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/share:
+    post:
+      operationId: websiteShareButtons
+      summary: "Backend operation: websiteShareButtons"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/analytics/track:
+    post:
+      operationId: websiteAnalyticsTracking
+      summary: "Backend operation: websiteAnalyticsTracking"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/seo/meta:
+    get:
+      operationId: websiteSeoMetaTags
+      summary: "Backend operation: websiteSeoMetaTags"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/sitemap.xml:
+    get:
+      operationId: websiteSitemapXml
+      summary: "Backend operation: websiteSitemapXml"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/robots.txt:
+    get:
+      operationId: websiteRobotsTxt
+      summary: "Backend operation: websiteRobotsTxt"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/error/404:
+    get:
+      operationId: websiteError404Page
+      summary: "Backend operation: websiteError404Page"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/error/500:
+    get:
+      operationId: websiteError500Page
+      summary: "Backend operation: websiteError500Page"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/maintenance:
+    get:
+      operationId: websiteMaintenancePage
+      summary: "Backend operation: websiteMaintenancePage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/coming-soon:
+    get:
+      operationId: websiteComingSoonPage
+      summary: "Backend operation: websiteComingSoonPage"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/redirects:
+    get:
+      operationId: websiteRedirectManager
+      summary: "Backend operation: websiteRedirectManager"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_ADMIN
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/performance:
+    get:
+      operationId: websitePerformanceMetrics
+      summary: "Backend operation: websitePerformanceMetrics"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/accessibility:
+    get:
+      operationId: websiteAccessibilityCheck
+      summary: "Backend operation: websiteAccessibilityCheck"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"
+  /website/security:
+    get:
+      operationId: websiteSecurityHeaders
+      summary: "Backend operation: websiteSecurityHeaders"
+      description: This operation was found in backend code but missing from OpenAPI
+        documentation.
+      tags:
+        - WEBSITE_PUBLIC
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+      x-entity-code: BACKEND-ONLY
+      x-rbac-role: user
+      x-internal: "false"

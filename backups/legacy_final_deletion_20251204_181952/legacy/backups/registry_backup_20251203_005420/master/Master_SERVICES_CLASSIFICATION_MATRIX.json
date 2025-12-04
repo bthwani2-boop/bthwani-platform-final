@@ -1,0 +1,282 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-12-02T12:00:00.0000000Z",
+  "description": "SSOT Matrix for Service Classification - Vertical vs Horizontal Services",
+  "governance_rules": {
+    "vertical_customer_facing": {
+      "description": "خدمات تظهر للعميل/الشريك/الكابتن كمنتج رئيسي",
+      "open_api_parity": "required_100%",
+      "screen_catalog_integration": "required",
+      "traceability_matrix": "required",
+      "user_facing_surfaces": ["APP-USER", "APP-PARTNER", "APP-CAPTAIN", "web/webapp", "web/partner-portal"],
+      "dashboard_surfaces": ["DASH-OPS", "DASH-FLEET", "DASH-CRM"],
+      "priority_level": "high",
+      "testing_requirements": "full_integration_tests"
+    },
+    "horizontal_core_platform": {
+      "description": "بنية تحتية أساسية تدعم جميع الخدمات الأخرى",
+      "open_api_parity": "internal_only",
+      "screen_catalog_integration": "dashboards_only",
+      "traceability_matrix": "platform_level",
+      "user_facing_surfaces": [],
+      "dashboard_surfaces": ["DASH-SSOT", "DASH-FINANCE"],
+      "priority_level": "critical",
+      "testing_requirements": "platform_integration_tests"
+    },
+    "horizontal_support_ops": {
+      "description": "خدمات دعم أفقية للعمليات الداخلية والحوكمة",
+      "open_api_parity": "selective_internal",
+      "screen_catalog_integration": "dashboards_only",
+      "traceability_matrix": "operational_level",
+      "user_facing_surfaces": [],
+      "dashboard_surfaces": ["DASH-FINANCE", "DASH-HR", "DASH-SSOT"],
+      "priority_level": "medium",
+      "testing_requirements": "operational_integration_tests"
+    }
+  },
+  "services_matrix": {
+    "vertical_customer_facing": {
+      "DSH": {
+        "service_code": "SRV-DSH-01",
+        "module_name": "srv-dsh",
+        "surfaces": ["APP-USER", "APP-PARTNER", "APP-CAPTAIN", "web/webapp", "web/partner-portal", "DASH-OPS", "DASH-FLEET"],
+        "description": "خدمة التوصيل والتسوق - منتج رئيسي للعملاء والشركاء والكباتن",
+        "business_domain": "Delivery & Shopping",
+        "api_endpoints_count": 45,
+        "submodules": ["Thwani", "Captain Tiers", "Partner Private Features"],
+        "integration_dependencies": ["WLT", "FIN", "HR"],
+        "open_api_compliance": "100%"
+      },
+      "KNZ": {
+        "service_code": "SRV-KNZ-01",
+        "module_name": "srv-knz",
+        "surfaces": ["APP-USER", "web/webapp", "web/partner-portal", "DASH-ADMIN"],
+        "description": "منصة marketplace - منتج رئيسي للعملاء",
+        "business_domain": "Marketplace",
+        "api_endpoints_count": 28,
+        "submodules": ["Browse", "Chat", "Orders"],
+        "integration_dependencies": ["WLT", "DSH"],
+        "open_api_compliance": "100%"
+      },
+      "AMN": {
+        "service_code": "SRV-AMN-01",
+        "module_name": "srv-amn",
+        "surfaces": ["APP-USER", "APP-CAPTAIN", "DASH-FLEET"],
+        "description": "خدمة نقل الركاب - منتج رئيسي",
+        "business_domain": "Passenger Transport",
+        "api_endpoints_count": 18,
+        "submodules": ["Trips", "Negotiations", "SOS"],
+        "integration_dependencies": ["WLT"],
+        "open_api_compliance": "100%"
+      },
+      "ARB": {
+        "service_code": "SRV-ARB-01",
+        "module_name": "srv-arb",
+        "surfaces": ["APP-USER", "web/webapp", "DASH-CRM"],
+        "description": "خدمة الحجوزات - منتج رئيسي",
+        "business_domain": "Bookings & Reservations",
+        "api_endpoints_count": 15,
+        "submodules": ["Reservations", "Payments"],
+        "integration_dependencies": ["WLT"],
+        "open_api_compliance": "100%"
+      },
+      "MRF": {
+        "service_code": "SRV-MRF-01",
+        "module_name": "srv-mrf",
+        "surfaces": ["APP-USER", "web/webapp"],
+        "description": "خدمة التوصيل السريع - منتج رئيسي",
+        "business_domain": "Express Delivery",
+        "api_endpoints_count": 12,
+        "submodules": ["Fast Delivery"],
+        "integration_dependencies": ["WLT", "DSH"],
+        "open_api_compliance": "100%"
+      },
+      "SND": {
+        "service_code": "SRV-SND-01",
+        "module_name": "srv-snd",
+        "surfaces": ["APP-USER", "web/webapp"],
+        "description": "خدمة الشحن - منتج رئيسي",
+        "business_domain": "Shipping & Logistics",
+        "api_endpoints_count": 16,
+        "submodules": ["Shipping", "Tracking"],
+        "integration_dependencies": ["WLT"],
+        "open_api_compliance": "100%"
+      },
+      "ESF": {
+        "service_code": "SRV-ESF-01",
+        "module_name": "srv-esf",
+        "surfaces": ["APP-USER", "web/webapp"],
+        "description": "خدمة التبرع بالدم - منتج رئيسي للطوارئ",
+        "business_domain": "Emergency Blood Donation",
+        "api_endpoints_count": 14,
+        "submodules": ["Donor Matching", "Emergency Requests"],
+        "integration_dependencies": ["WLT"],
+        "open_api_compliance": "100%"
+      },
+      "KWD": {
+        "service_code": "SRV-KWD-01",
+        "module_name": "srv-kwd",
+        "surfaces": ["web/partner-portal"],
+        "description": "خدمة الوظائف - منتج رئيسي للباحثين عن عمل",
+        "business_domain": "Job Marketplace",
+        "api_endpoints_count": 10,
+        "submodules": ["Job Listings", "Applications"],
+        "integration_dependencies": ["WLT"],
+        "open_api_compliance": "100%"
+      }
+    },
+    "horizontal_core_platform": {
+      "WLT": {
+        "service_code": "SRV-WLT-01",
+        "module_name": "srv-wlt",
+        "surfaces": ["DASH-FINANCE", "DASH-SSOT", "internal_apis"],
+        "description": "خدمة Wallet & Ledger - البنية التحتية المالية الأساسية",
+        "business_domain": "Financial Infrastructure",
+        "api_endpoints_count": 30,
+        "submodules": ["Wallet", "Ledger", "Payments", "Settlements"],
+        "integration_dependencies": [],
+        "open_api_compliance": "100%",
+        "critical_invariants": ["Wallet=Ledger", "Idempotency", "Webhook HMAC"]
+      },
+      "CONTROLPLANE": {
+        "service_code": "SRV-CONTROLPLANE-01",
+        "module_name": "srv-controlplane",
+        "surfaces": ["DASH-SSOT", "internal_apis"],
+        "description": "لوحة التحكم المركزية - إدارة الإعدادات والسياسات",
+        "business_domain": "Configuration Management",
+        "api_endpoints_count": 12,
+        "submodules": ["Runtime Vars", "Feature Flags", "Security Headers"],
+        "integration_dependencies": [],
+        "open_api_compliance": "internal"
+      },
+      "SHARED": {
+        "service_code": "SRV-SHARED-01",
+        "module_name": "srv-shared",
+        "surfaces": ["internal_apis"],
+        "description": "مكتبة مشتركة - event-driven architecture",
+        "business_domain": "Shared Infrastructure",
+        "api_endpoints_count": 0,
+        "submodules": ["Outbox", "Event Dispatching"],
+        "integration_dependencies": [],
+        "open_api_compliance": "library"
+      }
+    },
+    "horizontal_support_ops": {
+      "FIN": {
+        "service_code": "SRV-FIN-01",
+        "module_name": "srv-fin",
+        "surfaces": ["DASH-FINANCE", "DASH-SSOT", "internal_apis"],
+        "description": "المحرك المالي - المحاسبة والحوكمة المالية",
+        "business_domain": "Financial Accounting",
+        "api_endpoints_count": 8,
+        "submodules": ["COA", "GL", "Journal Entries"],
+        "integration_dependencies": ["WLT"],
+        "open_api_compliance": "selective"
+      },
+      "HR": {
+        "service_code": "SRV-HR-01",
+        "module_name": "srv-hr",
+        "surfaces": ["DASH-HR", "internal_apis"],
+        "description": "نظام الموارد البشرية - إدارة الموظفين والرواتب",
+        "business_domain": "Human Resources",
+        "api_endpoints_count": 22,
+        "submodules": ["Employees", "Payroll", "Attendance"],
+        "integration_dependencies": ["FIN", "ASSETS"],
+        "open_api_compliance": "selective"
+      },
+      "ASSETS": {
+        "service_code": "SRV-ASSETS-01",
+        "module_name": "srv-assets",
+        "surfaces": ["DASH-HR", "internal_apis"],
+        "description": "إدارة الأصول الثابتة - الأصول والإهلاك",
+        "business_domain": "Fixed Assets Management",
+        "api_endpoints_count": 6,
+        "submodules": ["Asset Registry", "Depreciation"],
+        "integration_dependencies": ["FIN", "HR"],
+        "open_api_compliance": "selective"
+      }
+    },
+    "services_requiring_investigation": {
+      "PARTNER": {
+        "module_name": "partner",
+        "current_status": "TBD",
+        "issues": ["مجلد partner/ يحتوي على PARITY_REPORT.md فقط", "لا يوجد README.md أو كود واضح", "يحتاج تحديد ما إذا كان خدمة منفصلة أم dashboard"],
+        "files_found": ["PARTNER_PARITY_REPORT.md"],
+        "recommendations": ["إنشاء README.md واضح", "تحديد الغرض من المجلد", "تصنيف كخدمة أو dashboard"]
+      }
+    }
+  },
+  "cross_service_integrations": {
+    "core_dependencies": {
+      "description": "الخدمات الأساسية التي تعتمد عليها جميع الخدمات الأخرى",
+      "services": ["WLT", "CONTROLPLANE", "SHARED"],
+      "integration_patterns": ["Runtime Config", "Event-Driven", "Shared Libraries"]
+    },
+    "financial_stack": {
+      "description": "الطبقات المالية المتكاملة",
+      "layers": ["WLT (Core)", "FIN (Accounting)", "HR (Payroll)", "ASSETS (Depreciation)"],
+      "data_flow": "WLT ← FIN ← HR ← ASSETS"
+    },
+    "operational_integrations": {
+      "vertical_to_horizontal": {
+        "description": "كيف تتكامل الخدمات الرأسية مع الأفقية",
+        "DSH": ["WLT (payments)", "FIN (settlements)", "HR (captain management)"],
+        "KNZ": ["WLT (payments)", "DSH (delivery)"],
+        "AMN": ["WLT (payments)"],
+        "ARB": ["WLT (holds/payments)"]
+      }
+    }
+  },
+  "governance_implications": {
+    "master_files_alignment": {
+      "open_api_spec": {
+        "vertical_services": "100% parity required",
+        "horizontal_core": "internal APIs only",
+        "horizontal_support": "selective public APIs"
+      },
+      "screen_catalog": {
+        "vertical_services": "full app integration",
+        "horizontal_core": "dashboard only",
+        "horizontal_support": "dashboard + internal"
+      },
+      "traceability_matrix": {
+        "vertical_services": "user journey tracing",
+        "horizontal_core": "platform monitoring",
+        "horizontal_support": "operational auditing"
+      }
+    },
+    "deployment_strategy": {
+      "service_mesh_design": {
+        "vertical_services": "public service mesh",
+        "horizontal_core": "internal service mesh",
+        "horizontal_support": "hybrid mesh"
+      },
+      "dependency_order": [
+        "horizontal_core_platform (WLT, CONTROLPLANE, SHARED)",
+        "horizontal_support_ops (FIN, HR, ASSETS)",
+        "vertical_customer_facing (DSH, KNZ, AMN, ARB, MRF, SND, ESF, KWD)"
+      ]
+    },
+    "monitoring_separation": {
+      "business_kpis": "vertical services only",
+      "technical_metrics": "all services",
+      "financial_monitoring": "WLT + FIN + horizontal services"
+    }
+  },
+  "implementation_priorities": {
+    "phase_1_critical": ["WLT", "CONTROLPLANE", "DSH"],
+    "phase_2_core": ["FIN", "HR", "KNZ", "AMN", "ARB"],
+    "phase_3_expansion": ["ASSETS", "MRF", "SND", "ESF", "KWD"],
+    "phase_4_optimization": ["SHARED", "performance tuning", "advanced analytics"]
+  },
+  "metadata": {
+    "total_services": 15,
+    "vertical_services": 8,
+    "horizontal_core": 3,
+    "horizontal_support": 3,
+    "services_pending_classification": 1,
+    "total_api_endpoints": 228,
+    "open_api_compliance_rate": "85%",
+    "last_audit_date": "2025-12-02T12:00:00.0000000Z"
+  }
+}

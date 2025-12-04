@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "entity_code": "APP-PARTNER",
+    "version": "2025-11-20.100-percent-accuracy-fixed",
+    "description": "Traceability map linking screens to API endpoints for APP-PARTNER - to be populated during analysis"
+  },
+  "traceability_map": [
+    {
+      "screen_id": "screen.apps\\app-partner\\src\\constants\\api",
+      "endpoints": [
+        "/dls/analytics",
+        "/dls/categories",
+        "/dls/inventory",
+        "/dls/inventory/{order_id}",
+        "/dls/orders/partner",
+        "/dls/orders/{order_id}",
+        "/dls/orders/{order_id}/accept",
+        "/dls/orders/{order_id}/cancel",
+        "/dls/orders/{order_id}/chat/messages",
+        "/dls/orders/{order_id}/dispatch",
+        "/dls/orders/{order_id}/prepare",
+        "/dls/orders/{order_id}/ready",
+        "/dls/orders/{order_id}/reject",
+        "/dls/policies",
+        "/dls/policies/{order_id}",
+        "/dls/products",
+        "/dls/products/partner",
+        "/dls/products/{order_id}",
+        "/dls/settlements",
+        "/dls/settlements/{order_id}",
+        "/dls/slots",
+        "/dls/slots/{order_id}",
+        "/dls/zones",
+        "/dls/zones/{order_id}",
+        "/partner/bank-accounts",
+        "/partner/dashboard",
+        "/partner/documents",
+        "/partner/profile",
+        "/partner/settings",
+        "/partner/stats",
+        "/wlt/settlements",
+        "/wlt/settlements/{order_id}",
+        "/wlt/wallet",
+        "/wlt/wallet/balance",
+        "/wlt/wallet/transactions"
+      ]
+    }
+  ]
+}

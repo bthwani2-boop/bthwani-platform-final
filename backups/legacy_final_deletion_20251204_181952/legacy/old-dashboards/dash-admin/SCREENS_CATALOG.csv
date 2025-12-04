@@ -1,0 +1,9 @@
+screen_id,screen_title,related_service,main_endpoint,role,status,notes
+admin.overview.dashboard,لوحة التحكم الرئيسية,ALL,/api/health,admin,READY,ملخص شامل للمنصة
+admin.params.finance,متغيرات المالية,FIN,/api/fin/config,admin,READY,إدارة VARs المالية
+admin.params.hr,متغيرات الموارد البشرية,HR,/api/hr/config,admin,READY,إدارة VARs الموارد البشرية
+admin.params.assets,متغيرات الأصول,ASSETS,/api/assets/config,admin,READY,إدارة VARs الأصول
+admin.audit.trail,سجل التدقيق,ALL,/api/audit,admin,READY,سجل جميع العمليات
+admin.guards.registry,سجل الحراس,ALL,/registry/GUARDS_REGISTRY.json,admin,READY,عرض جميع الحراس
+admin.ssot.viewer,عارض SSOT,ALL,/registry/SSOT_INDEX.json,admin,READY,عرض SSOT Index
+admin.runtime.vars,متغيرات Runtime,ALL,/runtime/RUNTIME_VARS_CATALOG.csv,admin,READY,عرض جميع VARs
