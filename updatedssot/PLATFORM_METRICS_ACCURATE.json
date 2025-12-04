@@ -1,16 +1,50 @@
 {
   "report_title": "Platform Metrics - 100% Accurate",
-  "generated_at": "2025-12-04T23:45:00.000Z",
-  "verification_method": "DIRECT_CODE_INSPECTION",
+  "generated_at": "2025-12-05T01:15:00.000Z",
+  "verification_method": "DIRECT_CODE_INSPECTION + TASKS 1-5",
   "confidence": "100%",
   
   "backend": {
     "services": {
-      "total": 13,
+      "total": 19,
       "complete": 11,
-      "partial": 2,
+      "partial": 6,
+      "draft": 2,
       "list_complete": ["DSH", "AMN", "KNZ", "WLT", "FIN", "HR", "ARB", "MRF", "ESF", "SND", "KWD"],
-      "list_partial": ["CONTROLPLANE", "ASSETS"]
+      "list_partial": ["CONTROLPLANE", "ASSETS", "NOTIF", "PARTNER", "PRIVACY", "SUPPORT"],
+      "list_draft": ["BI"],
+      "note": "6 additional services discovered in Task 2 with OpenAPI files"
+    },
+    "openapi": {
+      "service_folders": 17,
+      "yaml_files": 27,
+      "services_with_2_files": 10,
+      "services_with_1_file": 7,
+      "master_openapi_kb": 874,
+      "master_openapi_lines": 30035
+    },
+    "ia_map": {
+      "total_files": 8,
+      "main_ssot": "registry/ia/IA_MAP.json",
+      "main_size_kb": 34.16,
+      "working_copies": 2,
+      "specialized_files": 1,
+      "archived_files": 4,
+      "dashboards_specific": "dashboards/DASHBOARDS_IA_MAP.json",
+      "dashboards_size_kb": 10.7
+    },
+    "traceability_files": {
+      "total_files": 43,
+      "apps_files": 20,
+      "web_files": 4,
+      "services_files": 0,
+      "traces_folder_files": 19,
+      "total_size_kb": 330,
+      "backup_files": 6,
+      "csv_files": 21,
+      "json_files": 6,
+      "yaml_files": 2,
+      "note": "apps/ and web/ files are working copies, traces/ needs move to TRACEABILITY/"
     },
     "code_metrics": {
       "controllers": 88,

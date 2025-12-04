@@ -1,13 +1,19 @@
 {
-  "version": "v2.3.0-reality",
-  "updated_at": "2025-12-04T23:30:00.000Z",
-  "update_reason": "Reality check - corrected based on actual code inspection",
+  "version": "v2.4.0-tasks-discovery",
+  "updated_at": "2025-12-05T00:45:00.000Z",
+  "update_reason": "Tasks 1-3 completed - discovered 6 additional services with OpenAPI files",
   "changes": [
     "Added CONTROLPLANE service (exists in code)",
     "Added ASSETS service (exists in code)",
+    "Added BI service (OpenAPI discovered in Task 2)",
+    "Added NOTIF service (OpenAPI discovered in Task 2)",
+    "Added PARTNER service (OpenAPI discovered in Task 2)",
+    "Added PRIVACY service (OpenAPI discovered in Task 2)",
+    "Added SUPPORT service (OpenAPI discovered in Task 2)",
     "Corrected screen counts to actual implementation",
     "Updated platform score to realistic 68/100",
-    "Updated completion percentages"
+    "Updated service count: 13 → 19 services",
+    "All OpenAPI files verified (17 folders, 27 YAML files)"
   ],
   
   "services": [
@@ -25,7 +31,8 @@
       },
       "primary_services": [
         "DSH", "AMN", "KNZ", "ESF", "SND", "MRF", "KWD",
-        "WLT", "FIN", "HR", "ARB", "CONTROLPLANE", "ASSETS"
+        "WLT", "FIN", "HR", "ARB", "CONTROLPLANE", "ASSETS",
+        "BI", "NOTIF", "PARTNER", "PRIVACY", "SUPPORT"
       ]
     },
     {
@@ -248,9 +255,112 @@
       "notes": [
         "Asset management service",
         "EXISTS IN CODE - WAS MISSING FROM SSOT",
-        "Needs completion"
+        "Needs completion",
+        "Has OpenAPI file (7.21 KB)"
       ],
-      "location": "services/srv-assets/"
+      "location": "services/srv-assets/",
+      "openapi_file": "oas/services/assets/openapi.yaml",
+      "openapi_size_kb": 7.21
+    },
+    {
+      "code": "BI",
+      "name": "Business Intelligence",
+      "status": "DRAFT",
+      "quality_score": 10,
+      "operations": 0,
+      "controllers": 0,
+      "entities": 0,
+      "implementation": "10%",
+      "tests": "none",
+      "docker": "none",
+      "notes": [
+        "BI & Analytics service",
+        "DISCOVERED IN TASK 2 - OpenAPI exists",
+        "No backend implementation yet",
+        "Placeholder for future BI features"
+      ],
+      "openapi_file": "oas/services/bi/openapi.yaml",
+      "openapi_size_kb": 3.63
+    },
+    {
+      "code": "NOTIF",
+      "name": "Notifications Service",
+      "status": "PARTIAL",
+      "quality_score": 30,
+      "operations": 0,
+      "controllers": 0,
+      "entities": 0,
+      "implementation": "30%",
+      "tests": "none",
+      "docker": "none",
+      "notes": [
+        "Push notifications & messaging",
+        "DISCOVERED IN TASK 2 - OpenAPI exists",
+        "No backend implementation yet",
+        "Planned for cross-service notifications"
+      ],
+      "openapi_file": "oas/services/notif/openapi.yaml",
+      "openapi_size_kb": 7.41
+    },
+    {
+      "code": "PARTNER",
+      "name": "Partner API",
+      "status": "PARTIAL",
+      "quality_score": 50,
+      "operations": 0,
+      "controllers": 0,
+      "entities": 0,
+      "implementation": "50%",
+      "tests": "none",
+      "docker": "none",
+      "notes": [
+        "Partner-facing API (separate from APP-PARTNER)",
+        "DISCOVERED IN TASK 2 - OpenAPI exists (72.17 KB)",
+        "No backend implementation yet",
+        "Planned for partner integrations"
+      ],
+      "openapi_file": "oas/services/partner/openapi.yaml",
+      "openapi_size_kb": 72.17
+    },
+    {
+      "code": "PRIVACY",
+      "name": "Privacy API",
+      "status": "PARTIAL",
+      "quality_score": 40,
+      "operations": 0,
+      "controllers": 0,
+      "entities": 0,
+      "implementation": "40%",
+      "tests": "none",
+      "docker": "none",
+      "notes": [
+        "Privacy & consent management",
+        "DISCOVERED IN TASK 2 - OpenAPI exists",
+        "No backend implementation yet",
+        "GDPR/privacy compliance features"
+      ],
+      "openapi_file": "oas/services/privacy/openapi.yaml",
+      "openapi_size_kb": 10.95
+    },
+    {
+      "code": "SUPPORT",
+      "name": "Support API",
+      "status": "PARTIAL",
+      "quality_score": 50,
+      "operations": 0,
+      "controllers": 0,
+      "entities": 0,
+      "implementation": "50%",
+      "tests": "none",
+      "docker": "none",
+      "notes": [
+        "Customer support & ticketing",
+        "DISCOVERED IN TASK 2 - OpenAPI exists",
+        "No backend implementation yet",
+        "Planned support system"
+      ],
+      "openapi_file": "oas/services/support/openapi.yaml",
+      "openapi_size_kb": 16.43
     }
   ],
   

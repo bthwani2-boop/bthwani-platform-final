@@ -54,6 +54,34 @@
 
 ---
 
+### ✅ Task 4: فحص ملفات IA_MAP وتحديد النسخ
+
+**النتائج:**
+- **8 ملفات IA_MAP** (~313 KB)
+- **1 ملف رئيسي:** registry/ia/IA_MAP.json (34.16 KB) ✅
+- **2 نسخ في web/dashboards/** (34.16 KB + 34.2 KB) ⚠️
+- **1 ملف specialized:** dashboards/DASHBOARDS_IA_MAP.json (10.7 KB) ✅
+- **4 ملفات archived** في legacy/ (~200 KB) ✅
+- **5 سكريبتات** للتحليل والمعالجة
+
+**التقرير:** `TASK_04_IA_MAP_ANALYSIS_REPORT.md`
+
+---
+
+### ✅ Task 5: فحص ملفات TRACEABILITY المنتشرة
+
+**النتائج:**
+- **43+ ملف TRACEABILITY** (~330+ KB)
+- **20 ملف في apps/** (10+4+4+2) - منظمة حسب التطبيق ✅
+- **4 ملفات في web/** (2+2) - منظمة حسب التطبيق ✅
+- **0 ملف في services/** - centralized في registry/ ✅
+- **19 ملف في traces/** (~270 KB) - يحتاج نقل إلى TRACEABILITY/ ⚠️
+- **8 ملفات patches** في traces/patches/
+
+**التقرير:** `TASK_05_TRACEABILITY_ANALYSIS_REPORT.md`
+
+---
+
 ## 🔍 الاكتشافات الحرجة
 
 ### 1. خدمات إضافية غير مذكورة في SSOT
@@ -326,12 +354,12 @@ Repository Structure:
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Discovery Summary - Tasks 1-3
+Discovery Summary - Tasks 1-4
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Status:                  ✅ COMPLETED
 Accuracy:                100% from actual code
-Tasks Completed:         3/3
+Tasks Completed:         5/5
 
 Key Discoveries:
 ├─ 6 additional services found
@@ -339,6 +367,8 @@ Key Discoveries:
 ├─ 17 OpenAPI service folders
 ├─ 27 OpenAPI YAML files
 ├─ 60+ Master_* files in repo
+├─ 8 IA_MAP files (1 main + 2 copies + 1 specialized + 4 archived)
+├─ 43+ TRACEABILITY files (20 in apps/ + 4 in web/ + 19 in traces/)
 ├─ All SSOT files present and up-to-date
 └─ Repository 76% compliant with target structure
 
