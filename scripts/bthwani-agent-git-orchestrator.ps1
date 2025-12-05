@@ -42,7 +42,20 @@ function Invoke-Git {
 
     # نبني قائمة الوسائط: git -C RepoRoot <args[]>
     $argList = @('-C', $RepoRoot) + $Args
-    & git @argList 2>&1 | Out-File -FilePath $LogPath -Encoding UTF8 -Append
+    try {
+        $output = & git @argList 2>&1
+        $output | Out-File -FilePath $LogPath -Encoding UTF8 -Append
+        if ($LASTEXITCODE -ne 0) {
+            "ERROR: Git command failed with exit code $LASTEXITCODE" | Out-File -FilePath $LogPath -Encoding UTF8 -Append
+            Write-Warning "Git command failed: git $($Args -join ' ')"
+        }
+        return $output
+    } catch {
+        $errorMsg = "ERROR: $($_.Exception.Message)"
+        $errorMsg | Out-File -FilePath $LogPath -Encoding UTF8 -Append
+        Write-Error $errorMsg
+        throw
+    }
 }
 
 switch ($Mode) {
@@ -130,8 +143,13 @@ switch ($Mode) {
         "" | Out-File -FilePath $log -Encoding UTF8 -Append
 
         ">>> git push origin HEAD" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('push','origin','HEAD') -LogPath $log
-
-        Write-Host ("[AgentGit] Commit & push attempt logged to: {0}" -f $log)
+        try {
+            Invoke-Git -Args @('push','origin','HEAD') -LogPath $log
+            Write-Host ("[AgentGit] Commit & push completed. Log: {0}" -f $log) -ForegroundColor Green
+            Write-Output ("[AgentGit] Commit & push completed. Log: {0}" -f $log)
+        } catch {
+            Write-Host ("[AgentGit] Push failed. Check log: {0}" -f $log) -ForegroundColor Red
+            Write-Error ("[AgentGit] Push failed: $_")
+        }
     }
 }

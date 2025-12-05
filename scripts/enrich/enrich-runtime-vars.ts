@@ -115,7 +115,11 @@ async function main() {
   console.log(`✅ Written to ${outputPath}`);
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error('❌ Error:', error);
+  process.exit(1);
+});
+
 
 
 

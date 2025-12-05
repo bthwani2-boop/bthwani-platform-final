@@ -63,33 +63,45 @@ try {
 Write-Log "`n-- Test: git --version --"
 try {
     $gitOut = git --version 2>&1
-    foreach ($line in ($gitOut | Out-String -Stream)) {
-        Write-Log $line
+    if ($gitOut) {
+        Write-Log ("  OK - Git version: {0}" -f ($gitOut -join " "))
+        Write-Output ("Git version: {0}" -f ($gitOut -join " "))
+    } else {
+        Write-Log "  WARNING - Git command returned no output"
     }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
+    Write-Error ("Git check failed: {0}" -f $_.Exception.Message)
 }
 
 # 2.4 gh --version
 Write-Log "`n-- Test: gh --version --"
 try {
     $ghOut = gh --version 2>&1
-    foreach ($line in ($ghOut | Out-String -Stream)) {
-        Write-Log $line
+    if ($ghOut) {
+        Write-Log ("  OK - GitHub CLI version: {0}" -f ($ghOut -join " "))
+        Write-Output ("GitHub CLI version: {0}" -f ($ghOut -join " "))
+    } else {
+        Write-Log "  WARNING - GitHub CLI command returned no output"
     }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
+    Write-Warning ("GitHub CLI check failed: {0}" -f $_.Exception.Message)
 }
 
 # 2.5 cmd /c echo
 Write-Log "`n-- Test: cmd /c echo AGENT-CMD-TEST --"
 try {
     $cmdOut = cmd /c echo AGENT-CMD-TEST 2>&1
-    foreach ($line in ($cmdOut | Out-String -Stream)) {
-        Write-Log $line
+    if ($cmdOut) {
+        Write-Log ("  OK - CMD output: {0}" -f ($cmdOut -join " "))
+        Write-Output ("CMD test output: {0}" -f ($cmdOut -join " "))
+    } else {
+        Write-Log "  WARNING - CMD command returned no output"
     }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
+    Write-Warning ("CMD test failed: {0}" -f $_.Exception.Message)
 }
 
 # 3) Profile Info
@@ -119,6 +131,8 @@ try {
 
 Write-Log "`n=== END OF CURSOR AGENT TERMINAL HEALTH CHECK ==="
 Write-Host ("Health log written to: {0}" -f $LogFile)
+Write-Output ("Health log written to: {0}" -f $LogFile)
+
 
 
 

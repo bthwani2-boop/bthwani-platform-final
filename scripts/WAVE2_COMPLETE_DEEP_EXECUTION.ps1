@@ -7,7 +7,14 @@ Write-Host "=" * 80
 $ErrorActionPreference = "Continue"
 $repoRoot = "c:\Users\b\Documents\GitHub\bthwani-platform"
 
+# Ensure output is visible
+$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
+
 Set-Location $repoRoot
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to change directory to $repoRoot"
+    exit 1
+}
 
 # ========================================
 # Phase 1: نقل Master_OpenAPI.yaml
@@ -199,6 +206,22 @@ Write-Host "`n" + ("=" * 80) -ForegroundColor Green
 Write-Host "✅ Wave 2 Deep Execution Script Completed!" -ForegroundColor Green
 Write-Host "=" * 80
 Write-Host "`nPlease review changes: git status" -ForegroundColor Cyan
+Write-Output "Wave 2 Deep Execution Script Completed!"
+Write-Output "Please review changes: git status"
+
+# Final status check
+try {
+    $gitStatus = git status --short 2>&1
+    if ($gitStatus) {
+        Write-Host "`nModified files:" -ForegroundColor Yellow
+        Write-Output $gitStatus
+    } else {
+        Write-Host "`nNo changes detected" -ForegroundColor Green
+    }
+} catch {
+    Write-Warning "Could not check git status: $_"
+}
+
 
 
 
