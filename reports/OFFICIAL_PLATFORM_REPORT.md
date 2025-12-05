@@ -1153,7 +1153,7 @@ Columns:
 ├─ method:           HTTP method
 ├─ path:             API path
 ├─ rbac_role:        Required role
-├─ trace_link_ok:    Trace validation
+├─ trace_link_ok:     Trace validation
 └─ notes:            Additional notes
 
 Coverage by Surface:
@@ -1842,4 +1842,3 @@ Next Step:                Verify quality gates & deploy
 **Last Updated:** 2025-12-04 22:30:00 +0300  
 **Version:** 1.0.0  
 **Status:** CERTIFIED ✅
-

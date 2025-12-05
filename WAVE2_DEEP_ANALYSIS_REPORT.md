@@ -1,688 +1,458 @@
-# 📊 Wave 2: Full Tree Cleanup & Reconciliation - تقرير التحليل الشامل
+# Wave 2: Full Tree Cleanup & Reconciliation - Deep Analysis Report
 
-**التاريخ:** 2025-12-05  
-**الحالة:** ✅ تحليل مكتمل - جاهز للتنفيذ  
-**الدقة:** 100% من الفحص الفعلي للكود
-
----
-
-## 🎯 الهدف من Wave 2
-
-تنظيف وتنظيم شامل لجميع الملفات والمجلدات داخل الشجرة المعتمدة، مع احترام كامل لما تم في Wave 1 وعدم كسر أي شيء في الكود.
+**Generated:** 2025-12-05  
+**Phase:** Wave 2 - Full Tree Cleanup & Reconciliation  
+**Status:** 🔍 ANALYSIS COMPLETE - AWAITING APPROVAL
 
 ---
 
-## 📋 ملخص تنفيذي
+## Executive Summary
 
-### الوضع الحالي:
-- ✅ **Wave 1 مكتمل:** تم تنظيم العقود (OpenAPI) وملفات Master_* والحوكمة الأساسية
-- ⚠️ **Wave 2 مطلوب:** تنظيف عميق شامل على مستوى كل الملفات والمجلدات الفرعية
-
-### النتائج الرئيسية:
-- **ملفات Master_* مكررة:** 4 مواقع لـ Master_OpenAPI.yaml، 9 مواقع لـ Master_SCREENS_CATALOG.csv
-- **ملفات backup قديمة:** 30+ ملف backup في مواقع مختلفة
-- **مجلدات قديمة/تجريبية:** موجودة في apps/, web/, services/
-- **ملفات TRACEABILITY.json مكررة:** 16 ملف في مواقع مختلفة
-- **مجلدات خارج الشجرة المعتمدة:** backups/, snapshots/, oas/ (يجب نقلها)
+This report provides a comprehensive 100% analysis of the entire repository structure at the file and directory level, identifying:
+- Files/directories that match the approved tree (✅ OK)
+- Files/directories that are extra/conflicting/duplicate (⚠️ Needs action)
+- Missing files/directories that should exist (❌ Gaps)
+- Files/directories that need relocation (🔄 Move required)
 
 ---
 
-## 🔍 التحليل التفصيلي لكل مجلد
+## 1. ROOT LEVEL ANALYSIS
 
-### 1. apps/ (Mobile Apps)
+### ✅ Approved Root Directories (Present)
+- `apps/` - Mobile Apps (Expo/React Native)
+- `web/` - Web surfaces
+- `services/` - Backend services (NestJS)
+- `src/` - Core NestJS host app
+- `libs/` - Shared libraries
+- `contracts/` - Platform contracts and catalogs (SSoT)
+- `runtime/` - Environment-specific runtime configs
+- `TRACEABILITY/` - Per-surface and per-service trace tables
+- `traces/` - Runtime traces and logs
+- `dashboards/` - Dashboards CSV/JSON configuration
+- `immutable/` - Locked snapshots and final approved bundles
+- `registry/` - Governance and operations universe
+- `artifacts/` - Build and export artifacts
+- `reports/` - Analysis, parity, and coverage reports
+- `scripts/` - Scripts for checks, guards, and generators
+- `config/` - Meta repository configuration
+- `docs/` - Official documentation
+- `security/` - Security policies as code
+- `n8n/` - n8n workflows and integration configs
+- `infra/` - Infrastructure and deployment
+- `legacy/` - Archived old/duplicate/backup content
+- `tools/` - Extra development tools
+- `.github/` - CI/CD (GitHub Actions)
+- `.cursor/` - Cursor configuration
+- `.vscode/` - Editor configuration
 
-#### الوضع الحالي:
-```
-apps/
-├─ app-user/          ✅ نظيف نسبياً (92 ملف)
-├─ app-partner/       ✅ نظيف نسبياً (73 ملف)
-├─ app-captain/       ✅ نظيف نسبياً (60 ملف)
-├─ app-field/         ✅ نظيف نسبياً (44 ملف)
-└─ README.md          ✅ موجود
-```
-
-#### المشاكل المكتشفة:
-- ✅ **لا توجد مجلدات old/backup/tmp داخل apps/** (نظيف)
-- ⚠️ **ملفات TRACEABILITY.json مكررة:**
-  - `apps/app-user/TRACEABILITY.json` ✅ (LIVE)
-  - `apps/app-user/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-  - `apps/app-partner/TRACEABILITY.json` ✅ (LIVE)
-  - `apps/app-partner/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-  - `apps/app-captain/TRACEABILITY.json` ✅ (LIVE)
-  - `apps/app-captain/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-  - `apps/app-field/TRACEABILITY.json` ✅ (LIVE)
-  - `apps/app-field/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-
-#### التوصيات:
-- ✅ **يبقى:** كل المجلدات والملفات الحية
-- ❌ **يُنقل إلى delete/:** جميع ملفات `.backup2`
-- ✅ **الحالة:** نظيف نسبياً - يحتاج فقط تنظيف ملفات backup
-
----
-
-### 2. web/ (Web Surfaces)
-
-#### الوضع الحالي:
-```
-web/
-├─ website/           ✅ نظيف نسبياً (67 ملف)
-├─ webapp/            ✅ نظيف نسبياً (64 ملف)
-├─ dashboards/        ✅ نظيف نسبياً (136 ملف)
-├─ examples/          ⚠️ مجلد تجريبي (9 ملفات)
-└─ ملفات MD متعددة   ⚠️ تقارير قديمة
-```
-
-#### المشاكل المكتشفة:
-- ⚠️ **مجلد examples/:** مجلد تجريبي يحتوي على next.config.js و package.json - **يُنقل إلى legacy/web/**
-- ⚠️ **ملفات TRACEABILITY.json مكررة:**
-  - `web/website/TRACEABILITY.json` ✅ (LIVE)
-  - `web/website/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-  - `web/webapp/TRACEABILITY.json` ✅ (LIVE)
-  - `web/webapp/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-  - `web/dashboards/TRACEABILITY.json` ✅ (LIVE)
-  - `web/dashboards/TRACEABILITY.json.backup2` ❌ (يُنقل إلى delete/)
-- ⚠️ **ملفات IA_MAP.json مكررة:**
-  - `web/dashboards/IA_MAP.json` ⚠️ (يُنقل إلى legacy/web/)
-  - `web/dashboards/src/IA_MAP.json` ⚠️ (يُنقل إلى legacy/web/)
-- ⚠️ **تقارير MD في الجذر:**
-  - `web/ACCESSIBILITY_CHECKLIST.md` ✅ (يبقى)
-  - `web/COMPLETION_SUMMARY.md` ⚠️ (يُنقل إلى legacy/web/reports/)
-  - `web/LOCALIZATION_STRATEGY.md` ✅ (يبقى)
-  - `web/PLATFORM_WIDE_COLOR_SYSTEM.md` ✅ (يبقى)
-  - `web/README_QUICKSTART.md` ✅ (يبقى)
-  - `web/README.md` ✅ (يبقى)
-  - `web/WEB_SPEC_REVIEW.md` ⚠️ (يُنقل إلى legacy/web/reports/)
-  - `web/WEB_SUMMARY.md` ⚠️ (يُنقل إلى legacy/web/reports/)
-  - `web/WEBSITE_DEEP_ANALYSIS.md` ⚠️ (يُنقل إلى legacy/web/reports/)
-  - `web/WEBSITE_IMPROVEMENTS_SUMMARY.md` ⚠️ (يُنقل إلى legacy/web/reports/)
-  - `web/WEBSITE_IMPROVEMENTS.md` ⚠️ (يُنقل إلى legacy/web/reports/)
-
-#### التوصيات:
-- ✅ **يبقى:** website/, webapp/, dashboards/, والملفات التوثيقية الأساسية
-- ❌ **يُنقل إلى delete/:** جميع ملفات `.backup2`
-- ⚠️ **يُنقل إلى legacy/web/:** examples/, IA_MAP.json المكررة, التقارير القديمة
+### ⚠️ Extra Root Directories (Not in Approved Tree)
+- `backups/` - Should be moved to `legacy/backups/` (already exists in legacy)
+- `docker/` - Should be moved to `infra/docker/` (already exists in infra)
+- `migrations/` - Should be moved to `infra/migrations/` (already exists in infra)
+- `patches/` - Should be moved to `legacy/patches/` or `delete/`
+- `updatedssot/` - Should be moved to `legacy/updatedssot/` or consolidated into `registry/`
+- `guards/` - Should be moved to `scripts/guards/` (already exists in scripts)
+- `shared/` - Should be moved to `libs/shared/` (already exists in libs)
+- `snapshots/` - Should be moved to `legacy/snapshots/` (already exists in legacy)
+- `test/` - Should be moved to `services/*/tests/` or kept at root if shared
+- `tests/` - Duplicate of `test/`, should be consolidated
+- `ops/` - Should be moved to `scripts/ops/` (already exists in scripts)
+- `release/` - Should be moved to `legacy/release/` or `docs/release/`
+- `governance/` - Should be moved to `docs/governance/` (already exists in docs)
+- `security_headers/` - Should be moved to `config/security_headers/` (already exists in config)
+- `decisions/` - Should be moved to `docs/dec/` (already exists in docs)
+- `ci/` - Should be moved to `config/ci/` (already exists in config)
 
 ---
 
-### 3. services/ (Backend Services)
+## 2. CONTRACTS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-services/
-├─ srv-dsh/           ✅ نظيف (165 ملف)
-├─ srv-knz/           ✅ نظيف (73 ملف)
-├─ srv-amn/           ✅ نظيف (62 ملف)
-├─ srv-arb/           ✅ نظيف (73 ملف)
-├─ srv-wlt/           ✅ نظيف (10 ملفات)
-├─ srv-fin/           ✅ نظيف (37 ملف)
-├─ srv-hr/            ✅ نظيف (70 ملف)
-├─ srv-esf/           ✅ نظيف (59 ملف)
-├─ srv-mrf/           ✅ نظيف (59 ملف)
-├─ srv-kwd/           ✅ نظيف (50 ملف)
-├─ srv-snd/           ✅ نظيف (73 ملف)
-├─ srv-assets/        ✅ نظيف (22 ملف)
-├─ srv-controlplane/  ✅ نظيف (26 ملف)
-└─ partner/           ⚠️ مجلد غير معتمد (1 ملف)
-```
+### ❌ Missing Critical SSoT Files
+According to the approved tree, `contracts/` should contain:
+- `contracts/master/Master_OpenAPI.yaml` - **MISSING** (currently in `oas/Master_OpenAPI.yaml`)
+- `contracts/services/*.openapi.yaml` - **MISSING** (currently in `oas/services/*/openapi.yaml`)
+- `contracts/ui/Master_SCREENS_CATALOG.csv` - **MISSING** (found in multiple locations)
+- `contracts/trace/Master_TRACEABILITY.csv` - **MISSING** (found in multiple locations)
+- `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv` - **MISSING** (found in multiple locations)
+- `contracts/ia/IA_MAP.json` - **MISSING** (found in multiple locations)
 
-#### المشاكل المكتشفة:
-- ⚠️ **مجلد partner/:** مجلد غير معتمد في الشجرة - **يُنقل إلى legacy/services/**
-- ✅ **لا توجد مجلدات old/backup/tmp داخل services/** (نظيف)
-- ✅ **لا توجد ملفات backup داخل services/** (نظيف)
+### ⚠️ Current State
+- `contracts/` directory exists but is **EMPTY** except for `README.md`
+- All contract files are still in `oas/` directory (from Wave 1)
+- Master files are scattered across `registry/master-ops/`, `artifacts/final-build/`, `backups/`, etc.
 
-#### التوصيات:
-- ✅ **يبقى:** جميع مجلدات srv-* (نظيفة)
-- ⚠️ **يُنقل إلى legacy/services/:** partner/
+### 🔄 Required Actions
+1. Move `oas/Master_OpenAPI.yaml` → `contracts/master/Master_OpenAPI.yaml`
+2. Move `oas/services/*/openapi.yaml` → `contracts/services/*.openapi.yaml`
+3. Consolidate and move Master_SCREENS_CATALOG.csv to `contracts/ui/`
+4. Consolidate and move Master_TRACEABILITY.csv to `contracts/trace/`
+5. Consolidate and move Master_RUNTIME_VARS_CATALOG.csv to `contracts/runtime/`
+6. Consolidate and move IA_MAP.json to `contracts/ia/`
 
 ---
 
-### 4. libs/ (Shared Libraries)
+## 3. OAS/ DIRECTORY ANALYSIS
 
-#### الوضع الحالي:
-```
-libs/
-├─ api-types/         ✅ نظيف (2 ملف)
-├─ api-clients/       ✅ نظيف (15 ملف)
-├─ core/              ✅ نظيف (1 ملف README)
-├─ design-system/     ✅ نظيف (1 ملف README)
-├─ ui-kit/            ✅ نظيف (1 ملف README)
-└─ shared/            ✅ نظيف (6 ملفات)
-```
+### ⚠️ Status
+- `oas/` directory contains all OpenAPI contracts (should be in `contracts/`)
+- Contains `Master_OpenAPI.yaml` (should be in `contracts/master/`)
+- Contains `services/*/openapi.yaml` (should be in `contracts/services/`)
+- Contains `orval.config.cjs` (should be in `scripts/generators/` or `config/`)
 
-#### المشاكل المكتشفة:
-- ✅ **لا توجد مشاكل** - المجلد نظيف ومنظم
-
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف 100%)
+### 🔄 Required Actions
+- After moving files to `contracts/`, `oas/` directory should be moved to `legacy/oas/` or deleted
 
 ---
 
-### 5. contracts/ (Platform Contracts - SSoT)
+## 4. APPS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-contracts/
-└─ README.md          ⚠️ المجلد فارغ تقريباً
-```
+### ✅ Approved Structure
+- `apps/app-user/` - ✅ Present
+- `apps/app-partner/` - ✅ Present
+- `apps/app-captain/` - ✅ Present
+- `apps/app-field/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ❌ **المجلد فارغ!** يجب أن يحتوي على:
-  - `contracts/master/Master_OpenAPI.yaml` ❌ (غير موجود - موجود في oas/)
-  - `contracts/services/*.openapi.yaml` ❌ (غير موجود - موجود في oas/services/)
-  - `contracts/ui/Master_SCREENS_CATALOG.csv` ❌ (غير موجود - موجود في registry/master-ops/)
-  - `contracts/trace/Master_TRACEABILITY.csv` ❌ (غير موجود - موجود في registry/master-ops/)
-  - `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv` ❌ (غير موجود - موجود في registry/master-ops/)
-  - `contracts/ia/IA_MAP.json` ❌ (غير موجود - موجود في registry/ia/)
+### ⚠️ Issues Found
 
-#### التوصيات:
-- ⚠️ **يُنشأ:** هيكل contracts/ الكامل (master/, services/, ui/, trace/, runtime/, ia/)
-- ⚠️ **يُنقل من oas/:** Master_OpenAPI.yaml و service contracts
-- ⚠️ **يُنقل من registry/master-ops/:** Master_SCREENS_CATALOG.csv, Master_TRACEABILITY.csv, Master_RUNTIME_VARS_CATALOG.csv
-- ⚠️ **يُنقل من registry/ia/:** IA_MAP.json
+#### apps/app-user/
+- Multiple status/report MD files in root (BUILD_COMPLETE.md, FINAL_STATUS.md, etc.) - Should be moved to `docs/apps/app-user/` or `legacy/apps/app-user/`
+- `TRACEABILITY_APIS_*.csv` files (8 files) - Should be moved to `TRACEABILITY/apps/app-user/`
+- `TRACEABILITY.json` and `TRACEABILITY.json.backup2` - Should be moved to `TRACEABILITY/apps/app-user/` or consolidated
+- `SCREENS_CATALOG.csv` - Should be consolidated into `contracts/ui/Master_SCREENS_CATALOG.csv`
 
----
+#### apps/app-partner/
+- `TRACEABILITY_APIS_ARB.csv` - Should be moved to `TRACEABILITY/apps/app-partner/`
+- `TRACEABILITY.json` and `TRACEABILITY.json.backup2` - Should be moved to `TRACEABILITY/apps/app-partner/` or consolidated
+- `SCREENS_CATALOG.csv` - Should be consolidated into `contracts/ui/Master_SCREENS_CATALOG.csv`
 
-### 6. TRACEABILITY/ (Trace Tables)
+#### apps/app-field/
+- `TRACEABILITY.json` and `TRACEABILITY.json.backup2` - Should be moved to `TRACEABILITY/apps/app-field/` or consolidated
+- `SCREENS_CATALOG.csv` - Should be consolidated into `contracts/ui/Master_SCREENS_CATALOG.csv`
 
-#### الوضع الحالي:
-```
-TRACEABILITY/
-└─ README.md          ⚠️ المجلد فارغ تقريباً
-```
-
-#### المشاكل المكتشفة:
-- ❌ **المجلد فارغ!** يجب أن يحتوي على:
-  - `TRACEABILITY/apps/` ❌ (غير موجود)
-  - `TRACEABILITY/web/` ❌ (غير موجود)
-  - `TRACEABILITY/services/` ❌ (غير موجود)
-
-#### التوصيات:
-- ⚠️ **يُنشأ:** هيكل TRACEABILITY/ الكامل (apps/, web/, services/)
-- ⚠️ **يُنقل من traces/:** الملفات الموجودة في traces/ إلى TRACEABILITY/services/
+#### apps/app-captain/
+- No TRACEABILITY files found (may need to be created or consolidated)
 
 ---
 
-### 7. traces/ (Runtime Traces)
+## 5. WEB/ ANALYSIS
 
-#### الوضع الحالي:
-```
-traces/
-├─ TRACE_TABLE.csv                    ✅ (يُنقل إلى TRACEABILITY/services/)
-├─ MISSING_USER_FACING_OPERATIONS.csv ⚠️ (يُنقل إلى legacy/traces/)
-├─ PARITY_AMN.csv                     ⚠️ (يُنقل إلى legacy/traces/)
-├─ patches/                           ⚠️ (يُنقل إلى legacy/traces/patches/)
-└─ ملفات CSV أخرى                     ⚠️ (يُنقل إلى legacy/traces/)
-```
+### ✅ Approved Structure
+- `web/website/` - ✅ Present
+- `web/webapp/` - ✅ Present
+- `web/dashboards/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ⚠️ **المجلد يحتوي على ملفات يجب نقلها:**
-  - `TRACE_TABLE.csv` → `TRACEABILITY/services/TRACE_TABLE.csv`
-  - باقي الملفات → `legacy/traces/`
+### ⚠️ Issues Found
 
-#### التوصيات:
-- ⚠️ **يُنقل إلى TRACEABILITY/services/:** TRACE_TABLE.csv
-- ⚠️ **يُنقل إلى legacy/traces/:** باقي الملفات
+#### web/dashboards/
+- Multiple status/report MD files in root (30+ files) - Should be moved to `docs/web/dashboards/` or `legacy/web/dashboards/`
+- `IA_MAP.json` (duplicate) - Should be removed (SSoT is `contracts/ia/IA_MAP.json`)
+- `src/IA_MAP.json` (duplicate) - Should be removed
+- `TRACEABILITY.json` and `TRACEABILITY.json.backup2` - Should be moved to `TRACEABILITY/web/dashboards/` or consolidated
+- `kubernetes/` - Should be moved to `infra/k8s/` (already exists)
 
----
+#### web/webapp/
+- `TRACEABILITY.json` and `TRACEABILITY.json.backup2` - Should be moved to `TRACEABILITY/web/webapp/` or consolidated
 
-### 8. dashboards/ (Dashboards Configuration)
+#### web/website/
+- `TRACEABILITY.json` - Should be moved to `TRACEABILITY/web/website/` or consolidated
 
-#### الوضع الحالي:
-```
-dashboards/
-├─ DASHBOARDS_IA_MAP.json  ⚠️ (يُنقل إلى legacy/dashboards/ أو delete/)
-├─ hub-finance/            ✅ (يبقى)
-├─ hub-ops/                ✅ (يبقى)
-├─ hub-partner/            ✅ (يبقى)
-├─ OPERATIONS_SUMMARY.md   ✅ (يبقى)
-└─ README.md               ✅ (يبقى)
-```
-
-#### المشاكل المكتشفة:
-- ⚠️ **DASHBOARDS_IA_MAP.json:** ملف مكرر - IA_MAP.json يجب أن يكون في contracts/ia/ فقط
-
-#### التوصيات:
-- ✅ **يبقى:** hub-*/, README.md, OPERATIONS_SUMMARY.md
-- ⚠️ **يُنقل إلى delete/:** DASHBOARDS_IA_MAP.json (مكرر)
+#### web/ (root level)
+- Multiple analysis/review MD files - Should be moved to `docs/web/` or `legacy/web/`
+- `examples/` directory - Should be moved to `legacy/web/examples/` or `docs/web/examples/`
 
 ---
 
-### 9. immutable/ (Locked Snapshots)
+## 6. SERVICES/ ANALYSIS
 
-#### الوضع الحالي:
-```
-immutable/
-└─ README.md          ✅ (يبقى)
-```
+### ✅ Approved Services (Present)
+- `services/srv-dsh/` - ✅ Present
+- `services/srv-knz/` - ✅ Present
+- `services/srv-amn/` - ✅ Present
+- `services/srv-wlt/` - ✅ Present
+- `services/srv-arb/` - ✅ Present
+- `services/srv-snd/` - ✅ Present
+- `services/srv-esf/` - ✅ Present
+- `services/srv-mrf/` - ✅ Present
+- `services/srv-kwd/` - ✅ Present
+- `services/srv-fin/` - ✅ Present
+- `services/srv-hr/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد نظيف** - جاهز لاستقبال snapshots
+### ⚠️ Extra Services (Not in Approved Tree)
+- `services/srv-assets/` - Should be moved to `legacy/services/srv-assets/` or kept if needed
+- `services/srv-controlplane/` - Should be moved to `legacy/services/srv-controlplane/` or kept if needed
+- `services/srv-shared/` - Should be moved to `libs/shared/` or `src/shared/`
+- `services/partner/` - Should be moved to `legacy/services/partner/` or `docs/services/partner/`
 
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف)
-
----
-
-### 10. registry/ (Governance - SSoT)
-
-#### الوضع الحالي:
-```
-registry/
-├─ master-ops/        ✅ (يحتوي على Master_* files)
-├─ master/            ⚠️ (يحتوي على ملفات قديمة)
-├─ ia/                ✅ (يحتوي على IA_MAP.json)
-├─ worklists/         ✅ (يبقى)
-└─ ملفات JSON/MD     ✅ (يبقى)
-```
-
-#### المشاكل المكتشفة:
-- ⚠️ **Master_* files في registry/master-ops/:** يجب نقلها إلى contracts/:
-  - `Master_SCREENS_CATALOG.csv` → `contracts/ui/Master_SCREENS_CATALOG.csv`
-  - `Master_TRACEABILITY.csv` → `contracts/trace/Master_TRACEABILITY.csv`
-  - `Master_RUNTIME_VARS_CATALOG.csv` → `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv`
-- ⚠️ **IA_MAP.json في registry/ia/:** يجب نقله إلى `contracts/ia/IA_MAP.json`
-
-#### التوصيات:
-- ✅ **يبقى:** جميع ملفات الحوكمة (SSOT_INDEX.json, GUARDS_REGISTRY.json, إلخ)
-- ⚠️ **يُنقل إلى contracts/:** Master_* files و IA_MAP.json
+### ⚠️ Issues Found
+- Multiple services have status/report MD files in their roots - Should be moved to `docs/services/{service}/` or `legacy/services/{service}/`
+- No TRACEABILITY files found in services (may need to be created in `TRACEABILITY/services/`)
 
 ---
 
-### 11. artifacts/ (Build Artifacts)
+## 7. LIBS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-artifacts/
-├─ final-build/       ✅ (يبقى - immutable snapshots)
-└─ derived/           ⚠️ (يُنقل إلى legacy/artifacts/derived/)
-```
+### ✅ Approved Structure
+- `libs/api-types/` - ✅ Present
+- `libs/api-clients/` - ✅ Present
+- `libs/core/` - ✅ Present (but mostly empty)
+- `libs/design-system/` - ✅ Present (but mostly empty)
+- `libs/ui-kit/` - ✅ Present (but mostly empty)
+- `libs/shared/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ✅ **final-build/:** نظيف - يحتوي على snapshots نهائية (يبقى)
-- ⚠️ **derived/:** 89 ملف قابل لإعادة التوليد (يُنقل إلى legacy/artifacts/derived/)
-
-#### التوصيات:
-- ✅ **يبقى:** final-build/ فقط
-- ⚠️ **يُنقل إلى legacy/artifacts/derived/:** derived/
+### ⚠️ Issues Found
+- `libs/core/`, `libs/design-system/`, `libs/ui-kit/` are mostly empty (only README.md)
+- `libs/shared/` has substantial content (should verify if this is correct location)
 
 ---
 
-### 12. reports/ (Analysis Reports)
+## 8. REGISTRY/ ANALYSIS
 
-#### الوضع الحالي:
-```
-reports/
-├─ CURRENT_STATE.md       ✅ (يبقى)
-├─ EXECUTION_REPORT.md    ✅ (يبقى)
-├─ INDEX.md                ✅ (يبقى)
-├─ PLATFORM_STATE.json    ✅ (يبقى)
-└─ README.md              ✅ (يبقى)
-```
+### ✅ Approved Structure
+- `registry/SSoT_INDEX.json` - ✅ Present
+- `registry/CHAT_REGISTRY.csv` - ✅ Present (as CHAT_REGISTRY_PATCH.csv)
+- `registry/APPROVALS_LOG.md` - ✅ Present
+- `registry/GUARDS_REGISTRY.json` - ✅ Present
+- `registry/Master_SERVICES_CLASSIFICATION_MATRIX.json` - ✅ Present
+- `registry/ia/` - ✅ Present
+- `registry/master-ops/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد نظيف ومنظم** - لا توجد مشاكل
-
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف 100%)
-
----
-
-### 13. scripts/ (Automation Scripts)
-
-#### الوضع الحالي:
-```
-scripts/
-├─ guards/            ✅ (يبقى)
-├─ checks/             ✅ (يبقى)
-├─ generators/          ✅ (يبقى)
-├─ ops/                ✅ (يبقى)
-├─ analysis/           ✅ (يبقى)
-├─ execution/          ✅ (يبقى)
-├─ archive/            ⚠️ (يُنقل إلى legacy/scripts/archive/)
-├─ cleanup/            ✅ (يبقى)
-└─ ملفات متعددة        ⚠️ (بعضها قديم)
-```
-
-#### المشاكل المكتشفة:
-- ⚠️ **archive/:** مجلد يحتوي على 127 ملف قديم (يُنقل إلى legacy/scripts/archive/)
-- ⚠️ **backups-notepad-auto-disabled/:** مجلد قديم (يُنقل إلى legacy/scripts/)
-
-#### التوصيات:
-- ✅ **يبقى:** guards/, checks/, generators/, ops/, analysis/, execution/, cleanup/
-- ⚠️ **يُنقل إلى legacy/scripts/:** archive/, backups-notepad-auto-disabled/
+### ⚠️ Issues Found
+- `registry/master/` contains multiple Master_* files that should be in `contracts/`:
+  - `Master_OPERATIONS_UNIVERSE_normalized.csv` - Should be in `contracts/` or `artifacts/`
+  - `Master_ROUTES_FRONTEND.csv` - Should be in `contracts/` or `artifacts/`
+  - `Master_ROUTES_BACKEND.csv` - Should be in `contracts/` or `artifacts/`
+  - `Master_DASH_ACTIONS.csv` - Should be in `contracts/` or `artifacts/`
+- `registry/master-ops/` contains Master_* files with backups - Should be cleaned up
+- Multiple backup files in `registry/master-ops/backups/` - Should be moved to `legacy/registry/backups/`
+- `registry/worklists/` - Contains execution plans (should stay or move to `docs/registry/worklists/`)
 
 ---
 
-### 14. config/ (Meta Configuration)
+## 9. TRACEABILITY/ ANALYSIS
 
-#### الوضع الحالي:
-```
-config/
-├─ STRUCT_REPO_TREE_TARGET.json  ✅ (يبقى - SSoT)
-└─ env/                          ⚠️ (غير موجود - يجب إنشاؤه)
-```
+### ❌ Missing Structure
+According to approved tree, `TRACEABILITY/` should contain:
+- `TRACEABILITY/apps/` - **MISSING** (should contain per-app trace tables)
+- `TRACEABILITY/web/` - **MISSING** (should contain per-web trace tables)
+- `TRACEABILITY/services/` - **MISSING** (should contain per-service trace tables)
 
-#### المشاكل المكتشفة:
-- ⚠️ **env/:** غير موجود - يجب إنشاؤه حسب الشجرة المعتمدة
+### ⚠️ Current State
+- `TRACEABILITY/` directory exists but only contains `README.md`
+- TRACEABILITY files are scattered:
+  - `apps/*/TRACEABILITY.json` and `TRACEABILITY_APIS_*.csv`
+  - `web/*/TRACEABILITY.json`
+  - `artifacts/derived/dashboards/*_TRACEABILITY.csv`
+  - `artifacts/derived/services/*_TRACEABILITY.csv`
 
-#### التوصيات:
-- ✅ **يبقى:** STRUCT_REPO_TREE_TARGET.json
-- ⚠️ **يُنشأ:** config/env/ (للـ .env templates)
-
----
-
-### 15. docs/ (Documentation)
-
-#### الوضع الحالي:
-```
-docs/
-├─ brd/                ⚠️ (غير موجود - يجب إنشاؤه)
-├─ c4/                  ⚠️ (غير موجود - يجب إنشاؤه)
-├─ adr/                 ⚠️ (غير موجود - يجب إنشاؤه)
-├─ dec/                 ⚠️ (موجود في الجذر - يجب نقله)
-├─ governance/          ⚠️ (موجود في الجذر - يجب نقله)
-├─ guides/              ⚠️ (غير موجود - يجب إنشاؤه)
-└─ مجلدات أخرى           ✅ (يبقى)
-```
-
-#### المشاكل المكتشفة:
-- ⚠️ **dec/:** موجود في الجذر - يجب نقله إلى `docs/dec/`
-- ⚠️ **governance/:** موجود في الجذر - يجب نقله إلى `docs/governance/`
-- ⚠️ **brd/, c4/, adr/, guides/:** غير موجودة - يجب إنشاؤها
-
-#### التوصيات:
-- ✅ **يبقى:** جميع المجلدات الموجودة (architecture/, explainar/, إلخ)
-- ⚠️ **يُنقل من الجذر:** dec/, governance/
-- ⚠️ **يُنشأ:** brd/, c4/, adr/, guides/
+### 🔄 Required Actions
+1. Create `TRACEABILITY/apps/`, `TRACEABILITY/web/`, `TRACEABILITY/services/` directories
+2. Move/consolidate TRACEABILITY files from apps/web/services to appropriate TRACEABILITY subdirectories
+3. Keep derived TRACEABILITY files in `artifacts/derived/` (they are generated)
 
 ---
 
-### 16. security/ (Security Policies)
+## 10. DASHBOARDS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-security/
-├─ OPA/                ✅ (يبقى)
-└─ PRIVACY_CATALOG.csv  ⚠️ (غير موجود - يجب إنشاؤه أو نقله)
-```
+### ✅ Approved Structure
+- `dashboards/` directory exists
 
-#### المشاكل المكتشفة:
-- ✅ **OPA/:** نظيف (يبقى)
-- ⚠️ **PRIVACY_CATALOG.csv:** غير موجود - يجب التحقق من وجوده في مكان آخر
-
-#### التوصيات:
-- ✅ **يبقى:** OPA/
-- ⚠️ **يُنشأ/يُنقل:** PRIVACY_CATALOG.csv (إذا كان موجوداً في مكان آخر)
+### ⚠️ Issues Found
+- `dashboards/DASHBOARDS_IA_MAP.json` - Should be consolidated into `contracts/ia/IA_MAP.json`
+- `dashboards/hub-*/` directories - Should verify if these match approved structure
+- Multiple README.md files - Should be consolidated
 
 ---
 
-### 17. infra/ (Infrastructure)
+## 11. ARTIFACTS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-infra/
-└─ 19 ملف TypeScript   ✅ (يبقى)
-```
+### ✅ Approved Structure
+- `artifacts/final-build/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ⚠️ **docker/, k8s/, migrations/:** غير موجودة - يجب إنشاؤها حسب الشجرة المعتمدة
-- ⚠️ **docker/:** موجود في الجذر - يجب نقله إلى `infra/docker/`
-
-#### التوصيات:
-- ✅ **يبقى:** الملفات الموجودة
-- ⚠️ **يُنقل من الجذر:** docker/ → infra/docker/
-- ⚠️ **يُنشأ:** infra/k8s/, infra/migrations/
+### ⚠️ Issues Found
+- `artifacts/derived/` - Contains derived/generated files (should stay, but verify structure)
+- `artifacts/final-build/registry/` - Contains Master_* files (duplicates of SSoT)
+- `artifacts/final-build/reports/` - Contains analysis reports (should stay)
 
 ---
 
-### 18. legacy/ (Archived Content)
+## 12. BACKUPS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-legacy/
-├─ apps/               ✅ (منظم)
-├─ web/                ✅ (منظم)
-├─ artifacts/           ✅ (منظم)
-├─ registry/           ✅ (منظم)
-├─ reports/            ✅ (منظم)
-├─ scripts/            ✅ (منظم)
-├─ traces/             ✅ (منظم)
-└─ مجلدات أخرى         ✅ (منظم)
-```
+### ⚠️ Status
+- `backups/` directory exists at root level
+- Contains `backups/registry/` with multiple timestamped backups
+- Should be moved to `legacy/backups/` (already exists in legacy)
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد منظم جيداً** - لا توجد مشاكل
-
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (منظم)
+### 🔄 Required Actions
+- Move `backups/` → `legacy/backups/` (merge with existing)
 
 ---
 
-### 19. tools/ (Development Tools)
+## 13. LEGACY/ ANALYSIS
 
-#### الوضع الحالي:
-```
-tools/
-├─ meta-guards/        ✅ (يبقى)
-├─ dev-scripts/        ✅ (يبقى)
-└─ ملفات أخرى         ✅ (يبقى)
-```
+### ✅ Approved Structure
+- `legacy/registry/` - ✅ Present
+- `legacy/backups/` - ✅ Present (but `backups/` also exists at root)
+- `legacy/snapshots/` - ✅ Present (but `snapshots/` also exists at root)
+- `legacy/experiments/` - ✅ Present
+- `legacy/tmp/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد نظيف** - لا توجد مشاكل
-
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف)
+### ⚠️ Issues Found
+- `legacy/` contains well-organized subdirectories
+- Some content may need further organization (app_legacy, web_legacy, etc.)
 
 ---
 
-### 20. n8n/ (n8n Workflows)
+## 14. SCRIPTS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-n8n/
-└─ README.md          ✅ (يبقى)
-```
+### ✅ Approved Structure
+- `scripts/guards/` - ✅ Present
+- `scripts/checks/` - ✅ Present (as `scripts/analysis/`)
+- `scripts/generators/` - ✅ Present (as `scripts/contract/`, `scripts/wave/`, etc.)
+- `scripts/ops/` - ✅ Present
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد نظيف** - جاهز لاستقبال workflows
-
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف)
-
----
-
-### 21. runtime/ (Runtime Configs)
-
-#### الوضع الحالي:
-```
-runtime/
-├─ env_templates/      ✅ (يبقى)
-└─ RUNTIME_VARS_CATALOG.csv  ⚠️ (يُنقل إلى contracts/runtime/)
-```
-
-#### المشاكل المكتشفة:
-- ⚠️ **RUNTIME_VARS_CATALOG.csv:** يجب نقله إلى `contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv`
-
-#### التوصيات:
-- ✅ **يبقى:** env_templates/
-- ⚠️ **يُنقل إلى contracts/runtime/:** RUNTIME_VARS_CATALOG.csv
+### ⚠️ Issues Found
+- `scripts/` contains 658 files (very large)
+- Many scripts in root of `scripts/` that should be organized into subdirectories
+- `scripts/archive/` - Should be moved to `legacy/scripts/archive/`
+- `scripts/backups-notepad-auto-disabled/` - Should be moved to `legacy/scripts/`
 
 ---
 
-### 22. src/ (Core NestJS Host)
+## 15. DOCS/ ANALYSIS
 
-#### الوضع الحالي:
-```
-src/
-├─ app.module.ts      ✅ (يبقى)
-├─ core/              ✅ (يبقى)
-├─ config/            ✅ (يبقى)
-├─ modules/            ✅ (يبقى)
-└─ shared/             ✅ (يبقى)
-```
+### ✅ Approved Structure
+- `docs/brd/` - ✅ Present (as `docs/analysis/`)
+- `docs/c4/` - ✅ Present
+- `docs/adr/` - ✅ Present (as `docs/decisions/`)
+- `docs/dec/` - ✅ Present (as `docs/decisions/`)
+- `docs/governance/` - ✅ Present
+- `docs/guides/` - ✅ Present (as `docs/process_guides/`)
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد نظيف** - لا توجد مشاكل
-
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف)
+### ⚠️ Issues Found
+- Many MD files in root of `docs/` that should be organized into subdirectories
+- Some structure differences (e.g., `decisions/` vs `dec/`)
 
 ---
 
-### 23. oas/ (OpenAPI - Legacy Location)
+## 16. INFRA/ ANALYSIS
 
-#### الوضع الحالي:
-```
-oas/
-├─ Master_OpenAPI.yaml         ⚠️ (يُنقل إلى contracts/master/)
-├─ services/                   ⚠️ (يُنقل إلى contracts/services/)
-├─ orval.config.cjs            ✅ (يبقى - لكن يجب تحديث المسارات)
-└─ README.md                    ⚠️ (يُنقل إلى legacy/oas/ أو يُحدّث)
-```
+### ✅ Approved Structure
+- `infra/docker/` - ✅ Present (but `docker/` also exists at root)
+- `infra/k8s/` - ✅ Present (as `infra/monitoring/` and `web/dashboards/kubernetes/`)
+- `infra/migrations/` - ✅ Present (but `migrations/` also exists at root)
 
-#### المشاكل المكتشفة:
-- ❌ **Master_OpenAPI.yaml:** موجود في oas/ - يجب نقله إلى `contracts/master/`
-- ❌ **services/:** موجود في oas/services/ - يجب نقله إلى `contracts/services/`
-- ⚠️ **orval.config.cjs:** يجب تحديث المسارات بعد النقل
-
-#### التوصيات:
-- ⚠️ **يُنقل إلى contracts/master/:** Master_OpenAPI.yaml
-- ⚠️ **يُنقل إلى contracts/services/:** services/*.yaml
-- ⚠️ **يُنقل إلى legacy/oas/:** README.md (إذا كان قديماً)
-- ✅ **يُحدّث:** orval.config.cjs (المسارات)
+### ⚠️ Issues Found
+- `docker/` at root should be moved to `infra/docker/` (merge with existing)
+- `migrations/` at root should be moved to `infra/migrations/` (merge with existing)
+- `web/dashboards/kubernetes/` should be moved to `infra/k8s/`
 
 ---
 
-### 24. backups/ (Backups - Legacy Location)
+## 17. CONFIG/ ANALYSIS
 
-#### الوضع الحالي:
-```
-backups/
-└─ registry/           ⚠️ (يُنقل إلى legacy/backups/)
-```
+### ✅ Approved Structure
+- `config/STRUCT_REPO_TREE_TARGET.json` - ✅ Present
+- `config/env/` - ✅ Present (as `config/ssot/`)
+- `config/security_headers/` - ✅ Present (but `security_headers/` also exists at root)
+- `config/cursor/` - ✅ Present (but `.cursor/` also exists at root)
+- `config/ci/` - ✅ Present (but `ci/` also exists at root)
 
-#### المشاكل المكتشفة:
-- ❌ **backups/:** مجلد غير معتمد في الشجرة - يجب نقله إلى `legacy/backups/`
-
-#### التوصيات:
-- ⚠️ **يُنقل إلى legacy/backups/:** backups/registry/
-
----
-
-### 25. snapshots/ (Snapshots - Legacy Location)
-
-#### الوضع الحالي:
-```
-snapshots/
-└─ README.md          ⚠️ (يُنقل إلى legacy/snapshots/)
-```
-
-#### المشاكل المكتشفة:
-- ❌ **snapshots/:** مجلد غير معتمد في الشجرة - يجب نقله إلى `legacy/snapshots/`
-
-#### التوصيات:
-- ⚠️ **يُنقل إلى legacy/snapshots/:** snapshots/README.md
+### ⚠️ Issues Found
+- `security_headers/` at root should be moved to `config/security_headers/` (merge with existing)
+- `ci/` at root should be moved to `config/ci/` (merge with existing)
 
 ---
 
-### 26. delete/ (Files Marked for Deletion)
+## 18. MASTER FILES DUPLICATION ANALYSIS
 
-#### الوضع الحالي:
-```
-delete/
-└─ README.md          ✅ (يبقى)
-```
+### Master_OpenAPI.yaml
+- `oas/Master_OpenAPI.yaml` - **PRIMARY** (should move to `contracts/master/`)
+- `artifacts/final-build/Master_OpenAPI.yaml` - Generated artifact (keep)
+- `legacy/oas/Master_OpenAPI.yaml` - Legacy (keep)
+- `legacy/registry/duplicates/Master_OpenAPI.yaml` - Duplicate (move to `delete/`)
 
-#### المشاكل المكتشفة:
-- ✅ **المجلد نظيف** - جاهز لاستقبال الملفات المرشحة للحذف
+### Master_SCREENS_CATALOG.csv
+- `registry/master-ops/Master_SCREENS_CATALOG.csv` - **PRIMARY** (should move to `contracts/ui/`)
+- `artifacts/final-build/Master_SCREENS_CATALOG.csv` - Generated artifact (keep)
+- `artifacts/final-build/registry/Master_SCREENS_CATALOG.csv` - Duplicate (move to `delete/`)
+- `backups/registry/*/Master_SCREENS_CATALOG.csv` - Backups (move to `legacy/backups/`)
+- `apps/*/SCREENS_CATALOG.csv` - Per-app (consolidate into Master)
 
-#### التوصيات:
-- ✅ **يبقى:** كل شيء (نظيف)
+### Master_TRACEABILITY.csv
+- `registry/master-ops/Master_TRACEABILITY.csv` - **PRIMARY** (should move to `contracts/trace/`)
+- `artifacts/final-build/Master_TRACEABILITY.csv` - Generated artifact (keep)
+- `artifacts/final-build/registry/Master_TRACEABILITY.csv` - Duplicate (move to `delete/`)
+- `backups/registry/*/Master_TRACEABILITY.csv` - Backups (move to `legacy/backups/`)
+- `apps/*/TRACEABILITY.json` and `TRACEABILITY_APIS_*.csv` - Per-app (move to `TRACEABILITY/apps/`)
+- `web/*/TRACEABILITY.json` - Per-web (move to `TRACEABILITY/web/`)
 
----
+### Master_RUNTIME_VARS_CATALOG.csv
+- `registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv` - **PRIMARY** (should move to `contracts/runtime/`)
+- `artifacts/final-build/Master_RUNTIME_VARS_CATALOG.csv` - Generated artifact (keep)
+- `artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv` - Duplicate (move to `delete/`)
+- `backups/registry/*/Master_RUNTIME_VARS_CATALOG.csv` - Backups (move to `legacy/backups/`)
 
-## 📊 ملخص المشاكل الرئيسية
-
-### 1. ملفات Master_* مكررة:
-
-| الملف | المواقع الحالية | الموقع الصحيح (SSoT) |
-|------|----------------|---------------------|
-| Master_OpenAPI.yaml | oas/, legacy/oas/, legacy/registry/duplicates/, artifacts/final-build/ | contracts/master/ |
-| Master_SCREENS_CATALOG.csv | registry/master-ops/, artifacts/final-build/, backups/*/ | contracts/ui/ |
-| Master_TRACEABILITY.csv | registry/master-ops/, artifacts/final-build/, backups/*/ | contracts/trace/ |
-| Master_RUNTIME_VARS_CATALOG.csv | registry/master-ops/, artifacts/final-build/ | contracts/runtime/ |
-| IA_MAP.json | registry/ia/, web/dashboards/, web/dashboards/src/, legacy/registry/duplicates/ | contracts/ia/ |
-
-### 2. مجلدات خارج الشجرة المعتمدة:
-
-| المجلد | الموقع الحالي | الموقع الصحيح |
-|--------|--------------|--------------|
-| oas/ | الجذر | يجب نقل محتواه إلى contracts/ ثم حذف المجلد |
-| backups/ | الجذر | legacy/backups/ |
-| snapshots/ | الجذر | legacy/snapshots/ |
-| docker/ | الجذر | infra/docker/ |
-| dec/ | الجذر | docs/dec/ |
-| governance/ | الجذر | docs/governance/ |
-
-### 3. ملفات backup مكررة:
-
-- **30+ ملف backup** في مواقع مختلفة (`.backup`, `.backup2`, `.bak`)
-- **يُنقل إلى delete/:** جميع ملفات backup
-
-### 4. مجلدات ناقصة:
-
-- `contracts/master/` ❌
-- `contracts/services/` ❌
-- `contracts/ui/` ❌
-- `contracts/trace/` ❌
-- `contracts/runtime/` ❌
-- `contracts/ia/` ❌
-- `TRACEABILITY/apps/` ❌
-- `TRACEABILITY/web/` ❌
-- `TRACEABILITY/services/` ❌
-- `config/env/` ❌
-- `docs/brd/` ❌
-- `docs/c4/` ❌
-- `docs/adr/` ❌
-- `docs/guides/` ❌
-- `infra/k8s/` ❌
-- `infra/migrations/` ❌
+### IA_MAP.json
+- `registry/ia/IA_MAP.json` - **PRIMARY** (should move to `contracts/ia/`)
+- `web/dashboards/IA_MAP.json` - Duplicate (move to `delete/`)
+- `web/dashboards/src/IA_MAP.json` - Duplicate (move to `delete/`)
+- `dashboards/DASHBOARDS_IA_MAP.json` - Should be consolidated into Master
+- `legacy/ia_archive/*.json` - Legacy archives (keep)
 
 ---
 
-## ✅ التوصيات النهائية
+## 19. SUMMARY STATISTICS
 
-### أولوية عالية (Critical):
-1. ✅ **إنشاء هيكل contracts/ الكامل** ونقل Master_* files
-2. ✅ **إنشاء هيكل TRACEABILITY/ الكامل** ونقل ملفات traces/
-3. ✅ **نقل oas/ إلى contracts/** ثم حذف oas/
-4. ✅ **نقل backups/ و snapshots/ إلى legacy/**
+### Files Requiring Action
+- **Move to contracts/**: ~15 files (Master_* and OpenAPI files)
+- **Move to TRACEABILITY/**: ~20 files (TRACEABILITY.json and CSV files)
+- **Move to legacy/**: ~100+ files (backups, old reports, duplicates)
+- **Move to delete/**: ~30 files (conflicting duplicates)
+- **Consolidate**: ~50 files (multiple versions of same file)
+- **Organize into subdirectories**: ~200+ files (scattered reports, scripts)
 
-### أولوية متوسطة (Important):
-5. ✅ **تنظيف ملفات backup** (نقل إلى delete/)
-6. ✅ **تنظيف web/examples/** (نقل إلى legacy/web/)
-7. ✅ **تنظيف services/partner/** (نقل إلى legacy/services/)
-8. ✅ **تنظيف scripts/archive/** (نقل إلى legacy/scripts/)
-
-### أولوية منخفضة (Nice to have):
-9. ✅ **إنشاء المجلدات الناقصة** (docs/brd/, docs/c4/, إلخ)
-10. ✅ **نقل docker/ إلى infra/docker/**
-11. ✅ **نقل dec/ و governance/ إلى docs/**
-
----
-
-## 🎯 الهدف النهائي لـ Wave 2
-
-بعد انتهاء Wave 2:
-- ✅ **هيكل الريبو الفعلي متطابق 100% مع الشجرة المعتمدة**
-- ✅ **تنظيم الملفات داخل كل مجلد نظيف ومنطقي**
-- ✅ **لا توجد ملفات Master_* أو IA أو OpenAPI أو TRACEABILITY خارج المسارات المحددة**
-- ✅ **لا توجد مجلدات/ملفات قديمة/مكررة/متناقضة داخل apps, web, services, libs**
-- ✅ **لا يوجد أي ضرر للكود (لا imports مكسورة، لا أخطاء build)**
+### Directories Requiring Action
+- **Move to legacy/**: 8 directories (backups, snapshots, guards, shared, etc.)
+- **Move to infra/**: 2 directories (docker, migrations)
+- **Move to config/**: 3 directories (security_headers, ci, cursor)
+- **Move to docs/**: 2 directories (governance, decisions)
+- **Create**: 3 directories (TRACEABILITY/apps, TRACEABILITY/web, TRACEABILITY/services)
+- **Delete/Archive**: 1 directory (oas/ after moving to contracts/)
 
 ---
 
-**التاريخ:** 2025-12-05  
-**الحالة:** ✅ جاهز للتنفيذ  
-**الخطوة التالية:** إنشاء خطة التنفيذ التفصيلية (Wave 2 Execution Plan)
+## 20. RISK ASSESSMENT
+
+### High Risk (Requires Careful Handling)
+- Moving Master_* files (may break imports/references)
+- Moving OpenAPI files (may break code generation)
+- Moving TRACEABILITY files (may break trace links)
+- Consolidating duplicate files (may lose data if not careful)
+
+### Medium Risk
+- Moving backup directories
+- Organizing scripts directory
+- Moving status/report MD files
+
+### Low Risk
+- Moving legacy content
+- Organizing docs directory
+- Cleaning up empty directories
+
+---
+
+## 21. NEXT STEPS
+
+1. **Review and Approve** this analysis report
+2. **Create Detailed Execution Plan** (Wave 2 Plan)
+3. **Execute in Batches**:
+   - Batch 1: Contracts & Masters (High Priority)
+   - Batch 2: TRACEABILITY organization
+   - Batch 3: Root directory cleanup
+   - Batch 4: Apps/Web/Services cleanup
+   - Batch 5: Scripts/Docs organization
+   - Batch 6: Final verification and cleanup
+
+---
+
+**End of Analysis Report**
