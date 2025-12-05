@@ -29,8 +29,11 @@ interface ScreenRow {
 }
 
 async function main() {
-  const inputPath = 'registry/master-ops/Master_SCREENS_CATALOG.csv';
-  const outputPath = 'registry/master-ops/Master_SCREENS_CATALOG_deduplicated.csv';
+  // Try new location first, fallback to legacy location
+  const inputPath = 'contracts/ui/Master_SCREENS_CATALOG.csv';
+  const legacyInputPath = 'registry/master/Master_SCREENS_CATALOG.csv';
+  const actualInputPath = require('fs').existsSync(inputPath) ? inputPath : legacyInputPath;
+  const outputPath = 'contracts/ui/Master_SCREENS_CATALOG_deduplicated.csv';
 
   console.log('📖 Reading input file...');
   const content = readFileSync(inputPath, 'utf-8');

@@ -24,7 +24,8 @@ This archive serves as:
 
 ## Related Documentation
 
-- `/registry/master-ops/` - Current active master registry files
+- `/registry/master/` - Current active master registry files (Master_OPERATIONS_UNIVERSE)
+- `/contracts/` - Platform contracts (Master_OpenAPI, Master_TRACEABILITY, Master_SCREENS_CATALOG, Master_RUNTIME_VARS_CATALOG, IA_MAP)
 - `/reports/ops-full/` - Detailed OPS coverage reports
 - `/parity/PARITY_MASTER_PLAN.md` - Parity improvement strategy
 

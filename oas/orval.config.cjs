@@ -11,8 +11,8 @@
 const path = require('path');
 
 // this config file lives in /oas
-// Master spec lives in the same folder: /oas/Master_OpenAPI.yaml
-const MASTER_SPEC = path.join(__dirname, 'Master_OpenAPI.yaml');
+// Master spec moved to: /contracts/master/Master_OpenAPI.yaml
+const MASTER_SPEC = path.join(__dirname, '..', 'contracts', 'master', 'Master_OpenAPI.yaml');
 
 // project root is one level up from /oas
 const ROOT_DIR = path.join(__dirname, '..');

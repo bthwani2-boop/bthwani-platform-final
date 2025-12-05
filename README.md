@@ -31,7 +31,7 @@
 
 This repository follows a **mono-repo architecture** where **everything** related to the platform lives in one place:
 
-- ✅ **OpenAPI Specifications** (`oas/`) — API contracts for all services
+- ✅ **OpenAPI Specifications** (`contracts/`) — API contracts for all services
 - ✅ **Runtime Code** (`src/`) — NestJS service implementations
 - ✅ **Documentation** (`docs/`) — Service documentation, governance, and guidance
 - ✅ **Scripts & Tools** (`scripts/`, `tools/`) — Build, validation, and audit automation
@@ -174,12 +174,16 @@ bthwani-platform/
 │
 ├─ libs/                  Shared libraries
 │
-├─ oas/                   OpenAPI contracts (SSoT)
-│  ├─ Master_OpenAPI.yaml
-│  └─ services/          Per-service contracts
+├─ contracts/             Platform contracts (SSoT)
+│  ├─ master/            Master OpenAPI contract
+│  ├─ services/          Per-service OpenAPI contracts
+│  ├─ trace/             Traceability catalog
+│  ├─ ui/                Screens catalog
+│  ├─ runtime/           Runtime variables catalog
+│  └─ ia/                IA mapping
 │
-├─ registry/              Platform metadata (SSoT)
-│  └─ master-ops/        Master operation tables
+├─ registry/              Platform governance (SSoT)
+│  └─ master/            Master operations universe
 │
 ├─ scripts/               Automation scripts
 │  ├─ analysis/          Analysis tools
@@ -189,8 +193,14 @@ bthwani-platform/
 │  └─ archive/           Archived reports
 │
 ├─ artifacts/             Build artifacts
-│  ├─ final-build/       Release snapshots
-│  └─ derived/           Regeneratable artifacts
+│  └─ final-build/       Release snapshots (immutable)
+│
+├─ legacy/                Legacy and archived content
+│  ├─ oas/               Legacy OpenAPI files
+│  ├─ backups/           Backup files
+│  └─ snapshots/         Snapshot files
+│
+├─ delete/                Files marked for deletion (review pending)
 │
 └─ docs/                  Documentation
    ├─ architecture/      Architecture docs
@@ -200,10 +210,13 @@ bthwani-platform/
 
 ### Key Directories
 
-- **`registry/`**: Single Source of Truth (SSoT) for all platform metadata
-- **`oas/`**: OpenAPI contracts defining all HTTP APIs
+- **`contracts/`**: Single Source of Truth (SSoT) for all platform contracts (OpenAPI, traceability, screens, runtime vars, IA mapping)
+- **`registry/`**: Single Source of Truth (SSoT) for platform governance and operations universe
+- **`TRACEABILITY/`**: Traceability mappings for apps and web surfaces
 - **`scripts/`**: Analysis and execution automation
-- **`reports/`**: Analysis reports and execution summaries
-- **`artifacts/`**: Final build snapshots and derived data
+- **`reports/`**: Official platform reports and execution summaries
+- **`artifacts/`**: Final build snapshots (immutable)
+- **`legacy/`**: Legacy and archived content (oas/, backups/, snapshots/)
+- **`delete/`**: Files marked for deletion (review pending)
 
 For detailed information about each directory, see its README.md file.

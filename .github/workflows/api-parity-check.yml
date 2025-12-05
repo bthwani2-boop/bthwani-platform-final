@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ main, develop ]
     paths:
-      - 'oas/services/**'
+      - 'contracts/services/**'
       - 'traces/**'
       - 'scripts/**'
 
@@ -60,7 +60,7 @@ jobs:
           ### Common Fixes:
           - Add missing routes to \`traces/TRACE_TABLE.csv\`
           - Add exceptions to \`traces/TRACE_EXCEPTIONS.yaml\`
-          - Update OpenAPI specs in \`oas/services/\`
+          - Update OpenAPI specs in \`contracts/services/\`
 
           ### How to fix:
           1. Run \`pnpm run check:parity\` locally

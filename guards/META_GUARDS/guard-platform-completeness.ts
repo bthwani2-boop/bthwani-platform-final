@@ -391,10 +391,10 @@ export async function runPlatformCompletenessGuard(): Promise<GuardResult> {
         guard_id: 'G-PLATFORM-COMPLETENESS',
         severity: 'error_manual_dec' as GuardSeverity,
         service_code: service.code,
-        file: `oas/services/${service.code.toLowerCase()}/openapi.yaml`,
+        file: `contracts/services/${service.code.toLowerCase()}.openapi.yaml`,
         problem: `Service ${service.code} missing OpenAPI spec`,
         explanation_ar: `الخدمة ${service.code} (${service.name}) لا تحتوي على OpenAPI spec. يجب إنشاء OpenAPI spec لجميع endpoints.`,
-        fix_hint_ar: `أنشئ ملف openapi.yaml في oas/services/${service.code.toLowerCase()}/openapi.yaml ووثّق جميع endpoints.`,
+        fix_hint_ar: `أنشئ ملف openapi.yaml في contracts/services/${service.code.toLowerCase()}.openapi.yaml ووثّق جميع endpoints.`,
       });
     }
 

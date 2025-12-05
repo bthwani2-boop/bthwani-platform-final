@@ -9,8 +9,8 @@
  * - Unified servers: dev/stage/prod environments
  * - Unified securitySchemes: Bearer + Idempotency + HMAC header
  *
- * The script reads all service OpenAPI files from oas/services/,
- * merges them into oas/Master_OpenAPI.yaml, and ensures consistency.
+ * The script reads all service OpenAPI files from contracts/services/,
+ * merges them into contracts/master/Master_OpenAPI.yaml, and ensures consistency.
  *
  * Usage:
  *   pnpm tsx scripts/build-master-openapi.ts
@@ -27,13 +27,11 @@ import { parse, stringify } from 'yaml';
 // ========================================
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const OAS_ROOT = path.join(PROJECT_ROOT, 'oas');
-const SERVICES_ROOT = path.join(OAS_ROOT, 'services');
+const CONTRACTS_ROOT = path.join(PROJECT_ROOT, 'contracts');
+const SERVICES_ROOT = path.join(CONTRACTS_ROOT, 'services');
 const DASHBOARDS_ROOT = path.join(PROJECT_ROOT, 'dashboards');
-const DRAFT_ROOT = path.join(PROJECT_ROOT, 'draft');
-const MASTER_OUTPUT_PATH = path.join(OAS_ROOT, 'Master_OpenAPI.yaml');
-const MASTER_COMPREHENSIVE_OUTPUT_PATH = path.join(OAS_ROOT, 'Master_OpenAPI_Comprehensive.yaml');
-const MASTER_TEMPLATE_PATH = path.join(OAS_ROOT, 'master', 'Master_OpenAPI.yaml');
+const MASTER_OUTPUT_PATH = path.join(CONTRACTS_ROOT, 'master', 'Master_OpenAPI.yaml');
+const MASTER_TEMPLATE_PATH = path.join(CONTRACTS_ROOT, 'master', 'Master_OpenAPI.yaml');
 
 // Unified metadata for Master OpenAPI
 const MASTER_TITLE = process.env.MASTER_OAS_TITLE ?? 'BThwani Platform APIs';
@@ -593,7 +591,7 @@ function serviceOwnsPath(context: string, path: string): boolean {
   if (!ownerService) {
     return false;
   }
-  // Extract service name from context (e.g., "./services/fin/openapi.yaml" -> "fin")
+  // Extract service name from context (e.g., "./services/fin.openapi.yaml" -> "fin")
   const match = context.match(/services\/([^\/]+)\/openapi\.yaml/);
   if (match) {
     return match[1] === ownerService;
@@ -683,7 +681,7 @@ function discoverServiceSpecs(): ServiceSpec[] {
       continue;
     }
 
-    const relFromMaster = `./services/${serviceName}/openapi.yaml`;
+    const relFromMaster = `./services/${serviceName}.openapi.yaml`;
     result.push({
       service: serviceName,
       absPath: specPath,
@@ -705,21 +703,34 @@ function discoverServiceSpecs(): ServiceSpec[] {
 function discoverAllServiceSpecs(): ServiceSpec[] {
   const result: ServiceSpec[] = [];
 
-  // 1. Include services from oas/services/
+  // 1. Include services from contracts/services/
   if (fs.existsSync(SERVICES_ROOT)) {
     const entries = fs.readdirSync(SERVICES_ROOT, { withFileTypes: true });
     for (const entry of entries) {
-      if (!entry.isDirectory()) continue;
-      const serviceName = entry.name;
-      const specPath = path.join(SERVICES_ROOT, serviceName, 'openapi.yaml');
-      if (!fs.existsSync(specPath)) continue;
-
-      const relFromMaster = `./services/${serviceName}/openapi.yaml`;
-      result.push({
-        service: serviceName,
-        absPath: specPath,
-        relPath: relFromMaster,
-      });
+      // New structure: files directly in contracts/services/ (e.g., dsh.openapi.yaml)
+      if (entry.isFile() && entry.name.endsWith('.openapi.yaml')) {
+        const serviceName = entry.name.replace('.openapi.yaml', '');
+        const specPath = path.join(SERVICES_ROOT, entry.name);
+        const relFromMaster = `./services/${entry.name}`;
+        result.push({
+          service: serviceName,
+          absPath: specPath,
+          relPath: relFromMaster,
+        });
+      }
+      // Legacy structure: subdirectories (keep for backward compatibility)
+      else if (entry.isDirectory()) {
+        const serviceName = entry.name;
+        const specPath = path.join(SERVICES_ROOT, serviceName, 'openapi.yaml');
+        if (fs.existsSync(specPath)) {
+          const relFromMaster = `./services/${serviceName}/openapi.yaml`;
+          result.push({
+            service: serviceName,
+            absPath: specPath,
+            relPath: relFromMaster,
+          });
+        }
+      }
     }
   }
 

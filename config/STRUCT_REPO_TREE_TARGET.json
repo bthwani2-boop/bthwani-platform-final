@@ -1,268 +1,96 @@
-﻿{
-  "version": "1.0.0",
-  "updated_at": "2025-12-03",
-  "description": "Target repository structure - SSoT for file organization",
-  "tree": {
-    "/": {
-      "description": "Root repo - LIVE CODE ROOT",
-      "type": "root",
-      "children": {
-        "apps/": {
-          "description": "Mobile apps (Expo/React Native)",
-          "type": "live_code",
-          "children": {
-            "app-user/": "End-user app (DSH, KNZ, AMN, ... user flows)",
-            "app-partner/": "Partner/Merchant app (DSH, KNZ, WLT, ...)",
-            "app-captain/": "Captain / Driver app (DSH, AMN, ...)",
-            "app-field/": "Field / Ops / Runner app"
-          }
-        },
-        "web/": {
-          "description": "Web surfaces",
-          "type": "live_code",
-          "children": {
-            "website/": "Public site (bthwani.com)",
-            "webapp/": "User web app (app.bthwani.com)",
-            "dashboards/": "Admin/Ops/Fin/HR/Support/BI/... dashboards",
-            "partner-portal/": "B2B partner portal (partner.bthwani.com)"
-          }
-        },
-        "services/": {
-          "description": "Backend services (NestJS)",
-          "type": "live_code",
-          "children": {
-            "srv-dsh/": "DSH - Delivery & Shopping (رأسي)",
-            "srv-knz/": "KNZ - Marketplace (رأسي)",
-            "srv-amn/": "AMN - Safe Taxi / Ride-hailing (رأسي)",
-            "srv-arb/": "ARB - عربون / Escrow & Booking (رأسي)",
-            "srv-esf/": "ESF - اسعِفني / Blood Donation (رأسي)",
-            "srv-mrf/": "MRF - Lost & Found (رأسي)",
-            "srv-snd/": "SND - Specialized Services (رأسي)",
-            "srv-kwd/": "KWD - KoWADER Jobs (رأسي)",
-            "srv-wlt/": "WLT - Wallet / Ledger (أفقي مالي + رأسي)",
-            "srv-fin/": "FIN - Unified Finance (UFS) [أفقي]",
-            "srv-hr/": "HR - HRMS / Payroll [أفقي]"
-          }
-        },
-        "libs/": {
-          "description": "Shared libraries",
-          "type": "live_code",
-          "children": {
-            "api-types/": "Types generated from oas/Master_OpenAPI.yaml [DERIVED]",
-            "api-clients/": "HTTP clients generated from Master_OpenAPI [DERIVED]",
-            "core/": "Core guards, interceptors, config, logging, security",
-            "design-system/": "DSYS tokens + themes [SSoT تصميم]",
-            "ui-kit/": "Shared UI components (React Native / React)",
-            "shared/": "Shared helpers, domain utils, hooks, mappers"
-          }
-        },
-        "oas/": {
-          "description": "API contracts (HTTP) - SSoT للعقود",
-          "type": "ssot_contracts",
-          "children": {
-            "Master_OpenAPI.yaml": "Single master OpenAPI contract (SSoT)",
-            "services/": {
-              "description": "Optional per-service slices (derived from Master)",
-              "children": {
-                "dsh.openapi.yaml": "DSH service spec",
-                "amn.openapi.yaml": "AMN service spec",
-                "knz.openapi.yaml": "KNZ service spec",
-                "wlt.openapi.yaml": "WLT service spec"
-              }
-            }
-          }
-        },
-        "registry/": {
-          "description": "Governance & Master registries - SSoT Registry",
-          "type": "ssot_governance",
-          "children": {
-            "SSoT_INDEX.json": "Declares SSoT files & priorities",
-            "SSoT_STATUS_CURRENT.md": "Latest global status (coverage, scores)",
-            "CHAT_REGISTRY.csv": "Chat/Decision registry",
-            "APPROVALS_LOG.md": "Approvals / DEC / AR / REV history",
-            "master/": {
-              "description": "Raw/legacy universe snapshots (non-primary)",
-              "type": "legacy_reference",
-              "children": {
-                "Master_OPERATIONS_UNIVERSE.csv": "Legacy snapshot",
-                "Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv": "Legacy snapshot",
-                "Master_OPERATIONS_UNIVERSE_with_traces.csv": "Legacy snapshot",
-                "Master_ROUTES_BACKEND.csv": "Legacy routes",
-                "Master_ROUTES_FRONTEND.csv": "Legacy routes",
-                "Master_SERVICES_CLASSIFICATION_MATRIX.json": "Legacy classification"
-              }
-            },
-            "master-ops/": {
-              "description": "Primary Master_* tables - SSoT للجداول",
-              "type": "ssot_master_tables",
-              "children": {
-                "Master_OPERATIONS_UNIVERSE_normalized.csv": "2,764 ops universe",
-                "Master_OAS_OPERATIONS.csv": "Mapping OpenAPI operations",
-                "Master_SCREENS_CATALOG.csv": "1,635 screens/surfaces",
-                "Master_TRACEABILITY.csv": "6,138 trace rows",
-                "Master_RUNTIME_VARS_CATALOG.csv": "600+ runtime vars",
-                "reports/": "Derived analytics about Master_*"
-              }
-            }
-          }
-        },
-        "contracts/": {
-          "description": "Contracts & catalogs (legacy/derived/non-SSoT)",
-          "type": "legacy_derived",
-          "children": {
-            "master/": "Old master contracts [LEGACY]/[DERIVED]",
-            "services/": "Old per-service contracts [LEGACY]",
-            "ui/": "Extra UI catalogs (non-primary)",
-            "trace/": "Extra trace catalogs (non-primary)",
-            "runtime/": "Extra vars catalogs (non-primary)",
-            "ia/": "IA maps (navigation, HUB/Tabs/Screens) [ENRICH source]"
-          }
-        },
-        "runtime/": {
-          "description": "Environment-specific runtime config",
-          "type": "live_derived",
-          "children": {
-            "dev/": "dev environment configs",
-            "staging/": "staging configs",
-            "prod/": "production configs (no secrets in repo)"
-          }
-        },
-        "TRACEABILITY/": {
-          "description": "Generated per-surface/per-service trace tables",
-          "type": "derived"
-        },
-        "traces/": {
-          "description": "Runtime traces / logs / trace exceptions",
-          "type": "derived_control",
-          "children": {
-            "TRACE_EXCEPTIONS.yaml": "Explicitly documented non-traced operations"
-          }
-        },
-        "dashboards/": {
-          "description": "Dashboards configs (HUBs, tabs, KPIs)",
-          "type": "derived_config"
-        },
-        "designsystem/": {
-          "description": "Raw design exports / figma exports",
-          "type": "move_to_libs_or_legacy",
-          "note": "MOVE → libs/design-system or legacy"
-        },
-        "immutable/": {
-          "description": "Locked snapshots / final accepted artifacts",
-          "type": "generated_locked"
-        },
-        "artifacts/": {
-          "description": "Build artifacts and final bundles",
-          "type": "derived",
-          "children": {
-            "final-build/": {
-              "description": "Final build outputs",
-              "files": [
-                "Master_OpenAPI.yaml",
-                "Master_OPERATIONS_UNIVERSE_normalized.csv",
-                "Master_OAS_OPERATIONS.csv",
-                "Master_SCREENS_CATALOG.csv",
-                "Master_TRACEABILITY.csv",
-                "Master_RUNTIME_VARS_CATALOG.csv",
-                "PARITY_REPORT.csv",
-                "COVERAGE_REPORT.csv",
-                "FINAL_SUMMARY.md"
-              ]
-            }
-          }
-        },
-        "reports/": {
-          "description": "Analysis / parity / coverage / wave reports",
-          "type": "derived"
-        },
-        "scripts/": {
-          "description": "Guards / discovery / generators",
-          "type": "control",
-          "children": {
-            "analysis/": "Analysis scripts for services",
-            "execution/": "Execution scripts for tasks",
-            "master-universe/": "Scripts to build/check Master_* universes",
-            "coverage/": "Scripts to compute coverage/parity",
-            "maintenance/": "Repo cleanup / legacy moves (safe, guarded)",
-            "utils/": "Generic helpers"
-          }
-        },
-        "config/": {
-          "description": "Meta-config for the repo",
-          "type": "control",
-          "children": {
-            "STRUCT_REPO_TREE_TARGET.json": "This tree as SSoT for structure"
-          }
-        },
-        "docs/": {
-          "description": "BRD, C4, ADR, DEC, Guides, Analysis",
-          "type": "official_docs",
-          "children": {
-            "roadmap/": "Roadmaps and execution plans"
-          }
-        },
-        "legacy/": {
-          "description": "Old/duplicate/backup/temp - ARCHIVE ONLY",
-          "type": "archive",
-          "note": "Any file moved here is considered non-authoritative"
-        },
-        "tools/": {
-          "description": "Extra dev tools (generators, CLIs)",
-          "type": "control"
-        }
+{
+  "approved_tree": {
+    "root": "/",
+    "structure": {
+      "apps": {
+        "description": "Mobile Apps (Expo/React Native)",
+        "subfolders": ["app-user", "app-partner", "app-captain", "app-field"]
+      },
+      "web": {
+        "description": "Web surfaces",
+        "subfolders": ["website", "webapp", "dashboards"]
+      },
+      "services": {
+        "description": "Backend services (NestJS)",
+        "subfolders": [
+          "srv-dsh", "srv-knz", "srv-amn", "srv-wlt", "srv-arb",
+          "srv-snd", "srv-esf", "srv-mrf", "srv-kwd", "srv-fin", "srv-hr"
+        ]
+      },
+      "src": {
+        "description": "Core NestJS host app",
+        "subfolders": ["app.module.ts", "core", "config"]
+      },
+      "libs": {
+        "description": "Shared libraries",
+        "subfolders": ["api-types", "api-clients", "core", "design-system", "ui-kit", "shared"]
+      },
+      "contracts": {
+        "description": "Platform contracts and catalogs",
+        "subfolders": ["master", "services", "ui", "trace", "runtime", "ia"]
+      },
+      "runtime": {
+        "description": "Environment-specific runtime configs"
+      },
+      "TRACEABILITY": {
+        "description": "Per-surface and per-service trace tables",
+        "subfolders": ["apps", "web", "services"]
+      },
+      "traces": {
+        "description": "Runtime traces and logs"
+      },
+      "dashboards": {
+        "description": "Dashboards CSV/JSON configuration"
+      },
+      "immutable": {
+        "description": "Locked snapshots and final approved bundles"
+      },
+      "registry": {
+        "description": "Governance and operations universe",
+        "subfolders": ["SSoT_INDEX.json", "CHAT_REGISTRY.csv", "APPROVALS_LOG.md", "GUARDS_REGISTRY.json", "Master_SERVICES_CLASSIFICATION_MATRIX.json", "ia", "master-ops"]
+      },
+      "artifacts": {
+        "description": "Build and export artifacts",
+        "subfolders": ["final-build"]
+      },
+      "reports": {
+        "description": "Analysis, parity, and coverage reports"
+      },
+      "scripts": {
+        "description": "Scripts for checks, guards, and generators",
+        "subfolders": ["guards", "checks", "generators", "ops"]
+      },
+      "config": {
+        "description": "Meta repository configuration",
+        "subfolders": ["STRUCT_REPO_TREE_TARGET.json", "env", "security_headers", "cursor", "ci"]
+      },
+      "docs": {
+        "description": "Official documentation",
+        "subfolders": ["brd", "c4", "adr", "dec", "governance", "guides"]
+      },
+      "security": {
+        "description": "Security policies as code",
+        "subfolders": ["OPA", "PRIVACY_CATALOG.csv"]
+      },
+      "n8n": {
+        "description": "n8n workflows and integration configs"
+      },
+      "infra": {
+        "description": "Infrastructure and deployment",
+        "subfolders": ["docker", "k8s", "migrations"]
+      },
+      "legacy": {
+        "description": "Archived old/duplicate/backup content",
+        "subfolders": ["registry", "backups", "snapshots", "experiments", "tmp"]
+      },
+      "tools": {
+        "description": "Extra development tools",
+        "subfolders": ["meta-guards", "dev-scripts"]
       }
     }
   },
-  "ssot_priorities": {
-    "primary_ssot": [
-      "oas/Master_OpenAPI.yaml",
-      "registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv",
-      "registry/master-ops/Master_OAS_OPERATIONS.csv",
-      "registry/master-ops/Master_SCREENS_CATALOG.csv",
-      "registry/master-ops/Master_TRACEABILITY.csv",
-      "registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv",
-      "registry/SSOT_INDEX.json",
-      "registry/SSOT_STATUS_CURRENT.md"
-    ],
-    "live_code": [
-      "services/**",
-      "apps/**",
-      "web/**",
-      "libs/**"
-    ],
-    "derived": [
-      "TRACEABILITY/**",
-      "reports/**",
-      "artifacts/**",
-      "dashboards/**"
-    ],
-    "legacy_reference": [
-      "registry/master/**",
-      "contracts/**",
-      "designsystem/**"
-    ],
-    "archive": [
-      "legacy/**"
-    ]
-  },
-  "rules": {
-    "safe_modifications": [
-      "registry/master-ops/*.csv (ENRICH/ADD/REFINE only, no key changes)",
-      "oas/Master_OpenAPI.yaml (ADD operations only, no breaking changes)",
-      "TRACEABILITY/** (derived files)",
-      "reports/** (derived files)"
-    ],
-    "protected": [
-      "Financial invariants (Wallet=Ledger, Idempotency, Dual-sign)",
-      "Service/App/Surface/Dashboard names (no rename/delete without approval)",
-      "Primary keys (op_uid, screen_id, var_key) - no modifications",
-      "Live code (services/apps/web) - documentation only"
-    ],
-    "move_to_legacy_requires": [
-      "No active imports/usage check",
-      "Guard script verification",
-      "Backup created",
-      "Manual approval for critical files"
-    ]
-  }
+  "last_updated": "2025-12-05T12:00:00Z",
+  "version": "1.0",
+  "wave": "Wave 2: Full Tree Cleanup & Reconciliation",
+  "status": "approved"
 }

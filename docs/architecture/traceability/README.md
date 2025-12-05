@@ -36,9 +36,9 @@ These reports are reference materials for improving API-to-UI traceability cover
 - **Baseline Label**: MN-01
 - **Source**: master-ops registry consolidation
 - **Related Files**: 
-  - `registry/master-ops/Master_TRACEABILITY.csv`
+  - `contracts/trace/Master_TRACEABILITY.csv`
   - `contracts/Master_OpenAPI.yaml`
-  - `oas/services/*/openapi.yaml`
+  - `contracts/services/*.openapi.yaml`
 
 ## Next Steps
 
