@@ -20,7 +20,8 @@ if ([string]::IsNullOrWhiteSpace($LogFile)) {
 
 function Write-Log {
     param(
-        [Parameter(Mandatory=$true)][string]$Message
+        [Parameter(Mandatory = $true)]
+        [string]$Message
     )
     $Message | Out-File -FilePath $LogFile -Encoding UTF8 -Append
 }
@@ -29,14 +30,16 @@ function Write-Log {
 ("Time    : {0}" -f (Get-Date))            | Out-File -FilePath $LogFile -Append
 ("Root    : {0}" -f (Get-Location))        | Out-File -FilePath $LogFile -Append
 
-"`n[1] PowerShell Version (inside Agent Terminal):" | Write-Log
+# 1) PowerShell Version
+Write-Log "`n[1] PowerShell Version (inside Agent Terminal):"
 try {
-    $PSVersionTable | Out-String | Write-Log
+    Write-Log ($PSVersionTable | Out-String)
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
 }
 
-"`n[2] Basic Commands (inside Agent Terminal):" | Write-Log
+# 2) Basic Commands
+Write-Log "`n[2] Basic Commands (inside Agent Terminal):"
 
 # 2.1 Write-Host
 Write-Log "`n-- Test: Write-Host 'TEST-AGENT' --"
@@ -60,7 +63,9 @@ try {
 Write-Log "`n-- Test: git --version --"
 try {
     $gitOut = git --version 2>&1
-    $gitOut | Write-Log
+    foreach ($line in ($gitOut | Out-String -Stream)) {
+        Write-Log $line
+    }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
 }
@@ -69,7 +74,9 @@ try {
 Write-Log "`n-- Test: gh --version --"
 try {
     $ghOut = gh --version 2>&1
-    $ghOut | Write-Log
+    foreach ($line in ($ghOut | Out-String -Stream)) {
+        Write-Log $line
+    }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
 }
@@ -78,22 +85,24 @@ try {
 Write-Log "`n-- Test: cmd /c echo AGENT-CMD-TEST --"
 try {
     $cmdOut = cmd /c echo AGENT-CMD-TEST 2>&1
-    $cmdOut | Write-Log
+    foreach ($line in ($cmdOut | Out-String -Stream)) {
+        Write-Log $line
+    }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
 }
 
-"`n[3] Profile Information (inside Agent Terminal):" | Write-Log
+# 3) Profile Info
+Write-Log "`n[3] Profile Information (inside Agent Terminal):"
 try {
-    Write-Log ("PROFILE path          : {0}" -f $PROFILE)
-    Write-Log ("PROFILE exists        : {0}" -f (Test-Path $PROFILE))
-    Write-Log ("CurrentUserAllHosts   : {0}" -f $PROFILE.CurrentUserAllHosts)
-    Write-Log ("CurrentUserCurrentHost: {0}" -f $PROFILE.CurrentUserCurrentHost)
+    Write-Log ("PROFILE path   : {0}" -f $PROFILE)
+    Write-Log ("PROFILE exists : {0}" -f (Test-Path $PROFILE))
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
 }
 
-"`n[4] Environment Snapshot:" | Write-Log
+# 4) Environment Snapshot
+Write-Log "`n[4] Environment Snapshot:"
 try {
     $envSummary = @(
         "COMSPEC = $env:COMSPEC",
@@ -101,10 +110,12 @@ try {
         "SHELL   = $env:SHELL",
         "WT_SESSION (if any) = $env:WT_SESSION"
     )
-    $envSummary | Write-Log
+    foreach ($line in $envSummary) {
+        Write-Log $line
+    }
 } catch {
     Write-Log ("  ERROR: {0}" -f $_.Exception.Message)
 }
 
-"`n=== END OF CURSOR AGENT TERMINAL HEALTH CHECK ===" | Write-Log
+Write-Log "`n=== END OF CURSOR AGENT TERMINAL HEALTH CHECK ==="
 Write-Host ("Health log written to: {0}" -f $LogFile)
