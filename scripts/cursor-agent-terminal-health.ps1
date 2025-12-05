@@ -119,3 +119,5 @@ try {
 
 Write-Log "`n=== END OF CURSOR AGENT TERMINAL HEALTH CHECK ==="
 Write-Host ("Health log written to: {0}" -f $LogFile)
+
+
