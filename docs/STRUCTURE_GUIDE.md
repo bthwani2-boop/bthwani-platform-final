@@ -122,7 +122,7 @@
     ```
 
   - master:
-    - `oas/master/Master_OpenAPI.yaml`
+    - `contracts/master/Master_OpenAPI.yaml`
 
 - **Ø§Ù„Ø­ÙˆÙƒÙ…Ø©**:
 

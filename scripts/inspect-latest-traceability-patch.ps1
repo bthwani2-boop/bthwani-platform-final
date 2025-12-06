@@ -1,6 +1,6 @@
 ﻿Param(
-    [string]$MasterPath  = "registry\master-ops\Master_TRACEABILITY.csv",
-    [string]$PatchFolder = "registry\master-ops\patches"
+    [string]$MasterPath  = "contracts\trace\Master_TRACEABILITY.csv",
+    [string]$PatchFolder = "contracts\trace\patches"
 )
 
 $ErrorActionPreference = "Stop"

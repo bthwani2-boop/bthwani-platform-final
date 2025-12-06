@@ -17,9 +17,9 @@ function Resolve-PathSafe([string]$relative) {
 }
 
 # المسارات الأساسية
-$masterOpsPath      = Resolve-PathSafe "registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv"
-$masterScreensPath  = Resolve-PathSafe "registry/master-ops/Master_SCREENS_CATALOG.csv"
-$masterTracePath    = Resolve-PathSafe "registry/master-ops/Master_TRACEABILITY.csv"
+$masterOpsPath      = Resolve-PathSafe "registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv"
+$masterScreensPath  = Resolve-PathSafe "contracts/ui/Master_SCREENS_CATALOG.csv"
+$masterTracePath    = Resolve-PathSafe "contracts/trace/Master_TRACEABILITY.csv"
 
 $outDir = Resolve-PathSafe "registry/master-ops/dsh"
 

@@ -447,7 +447,7 @@ The DSH service is integrated across multiple surfaces (mobile apps and dashboar
 The service exposes 250+ routes spanning admin, customer, partner, captain, ops, and finance domains. Refer to the generated reference `docs/explainar/generated/dsh.generated.md`, which updates automatically and includes a SHA checksum at the end.
 
 **OpenAPI Specification**: `oas/services/dsh/openapi.yaml`  
-**Master OpenAPI**: Merged into `oas/master/Master_OpenAPI.yaml` during build  
+**Master OpenAPI**: Merged into `contracts/master/Master_OpenAPI.yaml` during build  
 **See**: [OpenAPI & Contract Compliance](#17-openapi--contract-compliance) for details.
 
 ## 7. DSH Categories System
@@ -1398,7 +1398,7 @@ npm run seed:dsh-categories
 
 ### 17.2 Master OpenAPI Integration
 
-**Master Contract**: `oas/master/Master_OpenAPI.yaml`
+**Master Contract**: `contracts/master/Master_OpenAPI.yaml`
 - DSH OpenAPI is automatically merged into Master OpenAPI during build
 - Build command: `npm run build:openapi` or `node scripts/build-master-openapi.js`
 - **Final Approval**: All guard checks must pass on **Master OpenAPI**, not just per-service spec

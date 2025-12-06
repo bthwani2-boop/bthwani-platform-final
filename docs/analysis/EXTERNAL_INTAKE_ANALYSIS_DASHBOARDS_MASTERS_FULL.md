@@ -173,7 +173,7 @@ SourceFile, SurfaceId, ScreenId, ScreenTitle, RelatedService, MainEndpoint, Role
 
 | الملف | الموقع | عدد الأسطر | الملاحظات |
 |------|---------|-----------|----------|
-| `Master_OpenAPI.yaml` | `oas/Master_OpenAPI.yaml` | ~30,955 | OpenAPI الرئيسي الشامل |
+| `Master_OpenAPI.yaml` | `contracts/master/Master_OpenAPI.yaml` | ~30,955 | OpenAPI الرئيسي الشامل |
 | `Master_OPERATIONS_UNIVERSE_normalized.csv` | `registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv` | ~2,736 | عمليات مُطَبَّعة |
 | `Master_OAS_OPERATIONS.csv` | `registry/master-ops/Master_OAS_OPERATIONS.csv` | ~2,369 | عمليات من OpenAPI |
 | `Master_SCREENS_CATALOG.csv` | `registry/master-ops/Master_SCREENS_CATALOG.csv` | ~38,778 | كتالوج الشاشات الشامل |

@@ -119,7 +119,7 @@
 
 **الموثق في Frontend.rules.mdc:**
 - `oas/services/<service_code>/openapi.yaml` لكل خدمة
-- `oas/master/Master_OpenAPI.yaml` (يُبنى آلياً)
+- `contracts/master/Master_OpenAPI.yaml` (يُبنى آلياً)
 
 **المنفذ فعلياً:**
 - ✅ جميع ملفات الخدمات موجودة:
@@ -136,7 +136,7 @@
   - `oas/services/hr/openapi.yaml` (إضافي)
   - `oas/services/partner/openapi.yaml` (إضافي)
   - `oas/services/assets/openapi.yaml` (إضافي)
-- ✅ `oas/master/Master_OpenAPI.yaml` موجود
+- ✅ `contracts/master/Master_OpenAPI.yaml` موجود
 
 **الخلاصة:** ✅ **مكتمل** - جميع الخدمات موثقة
 

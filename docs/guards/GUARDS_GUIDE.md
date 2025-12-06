@@ -149,7 +149,7 @@ interface GuardIssue {
 
 ### 4.2. الطبقة 2 — حُرّاس OpenAPI / Spectral
 
-**النطاق:** `oas/Master_OpenAPI.yaml` فقط
+**النطاق:** `contracts/master/Master_OpenAPI.yaml` فقط
 
 **أدوات:** `spectral` + الحارس المخصص مثل `guardOpenApiIdempotency`
 

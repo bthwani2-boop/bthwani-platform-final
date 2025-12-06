@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 # Configuration
-$traceFile = "registry\master-ops\Master_TRACEABILITY.csv"
+$traceFile = "contracts\trace\Master_TRACEABILITY.csv"
 $mappingsFile = "patches\SAFE_MAPPINGS_CORE_SCREENS_20251202.csv"
 $backupSuffix = "_backup_before_mapping_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
 

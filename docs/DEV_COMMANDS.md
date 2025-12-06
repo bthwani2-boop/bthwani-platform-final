@@ -96,7 +96,7 @@ tools/commands/run-contracts-all.ps1
 **Details:**
 - OpenAPI generation script: `scripts/build-master-openapi.js`
 - Service OpenAPI files: `oas/services/<service>/openapi.yaml`
-- Master output: `oas/master/Master_OpenAPI.yaml`
+- Master output: `contracts/master/Master_OpenAPI.yaml`
 
 ---
 

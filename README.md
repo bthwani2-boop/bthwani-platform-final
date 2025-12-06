@@ -177,6 +177,12 @@ bthwani-platform/
 ├─ contracts/             Platform contracts (SSoT)
 │  ├─ master/            Master OpenAPI contract
 │  ├─ services/          Per-service OpenAPI contracts
+│  ├─ ui/                Screens catalog
+│  ├─ trace/             Traceability mapping
+│  ├─ runtime/           Runtime variables catalog
+│  └─ ia/                Information Architecture
+│  ├─ master/            Master OpenAPI contract
+│  ├─ services/          Per-service OpenAPI contracts
 │  ├─ trace/             Traceability catalog
 │  ├─ ui/                Screens catalog
 │  ├─ runtime/           Runtime variables catalog
@@ -196,7 +202,12 @@ bthwani-platform/
 │  └─ final-build/       Release snapshots (immutable)
 │
 ├─ legacy/                Legacy and archived content
-│  ├─ oas/               Legacy OpenAPI files
+│  ├─ master/            Master OpenAPI contract
+│  ├─ services/          Per-service OpenAPI contracts
+│  ├─ ui/                Screens catalog
+│  ├─ trace/             Traceability mapping
+│  ├─ runtime/           Runtime variables catalog
+│  └─ ia/                Information Architecture
 │  ├─ backups/           Backup files
 │  └─ snapshots/         Snapshot files
 │

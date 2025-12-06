@@ -7,8 +7,8 @@ Scripts لإثراء ملفات Master SSoT بشكل آمن وتلقائي.
 ### 1. deduplicate-screens-catalog.ts
 **الغرض:** إزالة التكرارات الضخمة من Master_SCREENS_CATALOG.csv
 
-**Input:** `registry/master-ops/Master_SCREENS_CATALOG.csv` (38,728 سطر)  
-**Output:** `registry/master-ops/Master_SCREENS_CATALOG_deduplicated.csv`
+**Input:** `contracts/ui/Master_SCREENS_CATALOG.csv` (38,728 سطر)  
+**Output:** `contracts/ui/Master_SCREENS_CATALOG_deduplicated.csv`
 
 **الاستخدام:**
 ```bash
@@ -84,14 +84,14 @@ pnpm tsx scripts/enrich/SCRIPT_NAME.ts
 3. **مراجعة النتائج:**
    ```bash
    # Compare original vs enriched
-   wc -l registry/master-ops/Master_SCREENS_CATALOG.csv
-   wc -l registry/master-ops/Master_SCREENS_CATALOG_deduplicated.csv
+   wc -l contracts/ui/Master_SCREENS_CATALOG.csv
+   wc -l contracts/ui/Master_SCREENS_CATALOG_deduplicated.csv
    ```
 
 4. **إذا كانت النتائج جيدة، استبدل:**
    ```bash
-   cp registry/master-ops/Master_SCREENS_CATALOG.csv registry/master-ops/Master_SCREENS_CATALOG.csv.backup
-   mv registry/master-ops/Master_SCREENS_CATALOG_deduplicated.csv registry/master-ops/Master_SCREENS_CATALOG.csv
+   cp contracts/ui/Master_SCREENS_CATALOG.csv contracts/ui/Master_SCREENS_CATALOG.csv.backup
+   mv contracts/ui/Master_SCREENS_CATALOG_deduplicated.csv contracts/ui/Master_SCREENS_CATALOG.csv
    ```
 
 5. **تشغيل parity checks:**

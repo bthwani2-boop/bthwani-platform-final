@@ -3,8 +3,8 @@
  * De-duplicate Master_SCREENS_CATALOG.csv
  * 
  * Purpose: Remove massive duplications in SCREENS_CATALOG
- * Input: registry/master-ops/Master_SCREENS_CATALOG.csv (38K+ lines)
- * Output: registry/master-ops/Master_SCREENS_CATALOG_deduplicated.csv
+ * Input: contracts/ui/Master_SCREENS_CATALOG.csv (38K+ lines)
+ * Output: contracts/ui/Master_SCREENS_CATALOG_deduplicated.csv
  * 
  * Logic:
  * 1. Read all rows

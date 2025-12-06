@@ -14,8 +14,8 @@ Write-Host "  PatchFile: $PatchFile"
 Write-Host ("  Time     : {0}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"))
 Write-Host "============================================================"
 
-$patchRoot  = Join-Path $repoRoot "registry\master-ops\patches"
-$masterPath = Join-Path $repoRoot "registry\master-ops\Master_TRACEABILITY.csv"
+$patchRoot  = Join-Path $repoRoot "contracts\trace\patches"
+$masterPath = Join-Path $repoRoot "contracts\trace\Master_TRACEABILITY.csv"
 
 if (-not (Test-Path $masterPath)) {
     Write-Host "[ERROR] Master_TRACEABILITY.csv not found at: $masterPath"

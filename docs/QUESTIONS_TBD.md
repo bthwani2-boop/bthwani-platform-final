@@ -181,7 +181,7 @@
 
 ### 8.1 بناء Master OpenAPI
 
-- [x] بناء `oas/master/Master_OpenAPI.yaml` من ملفات الخدمات (موجود: `scripts/build-master-openapi.js`)
+- [x] بناء `contracts/master/Master_OpenAPI.yaml` من ملفات الخدمات (موجود: `scripts/build-master-openapi.js`)
 - [x] التأكد من Skeleton العام (info, tags, securitySchemes) (موجود في build script)
 - [x] التأكد من أن المسارات (paths) تأتي من per-service (موجود في build script)
 - [x] ربط بـ CI/CD (موجود في `gates_contracts` كـ `check:openapi`)

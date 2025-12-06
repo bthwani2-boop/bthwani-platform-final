@@ -61,7 +61,7 @@ Protected entities:
 
 ### 3. Auto-modification allowed ONLY in:
 - `registry/master-ops/*.csv` (without changing primary keys)
-- `oas/Master_OpenAPI.yaml` (ADD/ENRICH operations only, no deletion/breaking)
+- `contracts/master/Master_OpenAPI.yaml` (ADD/ENRICH operations only, no deletion/breaking)
 - `TRACEABILITY/*` (derived files)
 - `dashboards/*` (derived files)
 - `reports/*` (derived files)
@@ -76,7 +76,7 @@ Protected entities:
 ## 1️⃣ Identify SSoT & Core Files
 
 ### Primary SSoT:
-- `oas/Master_OpenAPI.yaml`
+- `contracts/master/Master_OpenAPI.yaml`
 - `registry/master-ops/Master_OPERATIONS_UNIVERSE_normalized.csv`
 - `registry/master-ops/Master_OAS_OPERATIONS.csv`
 - `registry/master-ops/Master_SCREENS_CATALOG.csv`

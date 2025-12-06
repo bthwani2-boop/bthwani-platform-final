@@ -12,7 +12,7 @@ This document describes the OpenAPI-First development workflow for the BThwani P
 
 ### 1. Single Source of Truth (SSoT)
 
-**`oas/master/Master_OpenAPI.yaml`** is the single source of truth for all API contracts:
+**`contracts/master/Master_OpenAPI.yaml`** is the single source of truth for all API contracts:
 - All endpoints and schemas are defined here
 - Service-specific specs are merged into this master file
 - No endpoint exists in code without a corresponding OpenAPI definition
@@ -42,7 +42,7 @@ Three shared libraries provide the bridge between contract and code:
 
 ### Step 1: Update OpenAPI Contract
 
-1. Edit `oas/master/Master_OpenAPI.yaml` (or service-specific file in `oas/services/*/openapi.yaml`)
+1. Edit `contracts/master/Master_OpenAPI.yaml` (or service-specific file in `contracts/services/*.openapi.yaml`)
 2. Add/update the endpoint with:
    - `path` and `method`
    - `operationId` (required, format: `{service}_{resource}_{action}`)
@@ -271,5 +271,5 @@ Ensure DTOs match OpenAPI schemas. Regenerate types after updating OpenAPI.
 - [OpenAPI Specification](https://swagger.io/specification/)
 - [openapi-typescript](https://github.com/drwpow/openapi-typescript)
 - [orval](https://orval.dev/)
-- [Master OpenAPI File](../oas/master/Master_OpenAPI.yaml)
+- [Master OpenAPI File](../contracts/master/Master_OpenAPI.yaml)
 

@@ -115,7 +115,7 @@ For services in `src/modules/<service>/`:
 
 ### 4.3 OpenAPI Files
 
-- **Master:** `oas/master/Master_OpenAPI.yaml`
+- **Master:** `contracts/master/Master_OpenAPI.yaml`
 - **Per-service:** `oas/services/<service-code>/openapi.yaml`
 
 ### 4.4 Governance & Specs

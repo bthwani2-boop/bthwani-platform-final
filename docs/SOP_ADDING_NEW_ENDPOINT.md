@@ -5,7 +5,7 @@ title: SOP – Adding or Updating an OpenAPI Endpoint
 # SOP_ADDING_NEW_ENDPOINT.md
 
 1. **Update the single source of truth**  
-   - Modify `oas/Master_OpenAPI.yaml` with the new or updated operation. The operation must exist in Master *before* backend code changes run.
+   - Modify `contracts/master/Master_OpenAPI.yaml` with the new or updated operation. The operation must exist in Master *before* backend code changes run.
 2. **Regenerate clients/types**  
    - Run `pnpm oas:all` to keep `libs/shared/api-types` and `libs/shared/api-clients` synchronized with Master.
 3. **Develop the backend**  

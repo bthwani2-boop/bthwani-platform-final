@@ -8,7 +8,7 @@ date: 2025-11-20
 
 ## Summary
 
-1. `oas/Master_OpenAPI.yaml` is the single source of truth (SSoT) for every backend contract across the platform.
+1. `contracts/master/Master_OpenAPI.yaml` is the single source of truth (SSoT) for every backend contract across the platform.
 2. Any new HTTP endpoint **must** follow this petition:
    - Update or add the operation in `Master_OpenAPI.yaml` before the backend code touches the route.
    - Run `pnpm oas:all` so the generated clients/types stay in sync.
@@ -28,7 +28,7 @@ date: 2025-11-20
 
 ## References
 
-- `oas/Master_OpenAPI.yaml` — SSoT contract
+- `contracts/master/Master_OpenAPI.yaml` — SSoT contract
 - `scripts/guard_routes_parity.mjs` — guard modes
 - `.github/workflows/gates.yml` — CI jobs enforcing parity, OpenAPI, and HTTP rules
 - `.eslintrc.js` — HTTP guard definitions

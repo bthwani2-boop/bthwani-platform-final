@@ -39,7 +39,7 @@
 | **الاعتماد على Summaries بدل الكود** | الوكيل يعتمد على تقارير/ملخصات قديمة بدل قراءة الملفات الفعلية | • عدم استخدام `read_file` قبل التعديل<br>• الاعتماد على Index/Embeddings فقط<br>• عدم التحقق من الملفات المفتوحة | • تعديلات خاطئة<br>• عدم فهم البنية الفعلية<br>• تجاهل Patterns الموجودة | الوكيل يضيف `class` في ملف يستخدم `functional components` فقط |
 | **عدم قراءة Related Files** | عدم تحليل الملفات المرتبطة قبل التعديل | • عدم استخدام Codebase Search بشكل كافٍ<br>• عدم تتبع Imports/Exports<br>• عدم قراءة Tests المرتبطة | • كسر Dependencies<br>• عدم الاتساق مع Patterns الموجودة<br>• أخطاء في Integration | تعديل `UserService` بدون قراءة `UserController` و `UserRepository` |
 | **تجاهل Configuration Files** | عدم قراءة ملفات التكوين المهمة (`tsconfig.json`, `nx.json`, etc.) | • عدم البحث عن Config Files<br>• افتراضات خاطئة عن البنية<br>• عدم فهم Monorepo Structure | • كسر Build Configuration<br>• عدم اتباع Project Structure<br>• أخطاء في Path Resolution | إضافة ملف في مسار خاطئ يخالف `nx.json` structure |
-| **عدم تحليل OpenAPI/SSoT** | تجاهل `/oas/Master_OpenAPI.yaml` عند إضافة Endpoints | • عدم قراءة SSoT قبل التعديلات<br>• عدم تحديث OpenAPI بعد التغييرات<br>• عدم التحقق من Parity | • تضارب في API Contracts<br>• كسر Frontend-Backend Integration<br>• عدم الاتساق مع SSoT | إضافة `POST /users` بدون تحديث `Master_OpenAPI.yaml` |
+| **عدم تحليل OpenAPI/SSoT** | تجاهل `/contracts/master/Master_OpenAPI.yaml` عند إضافة Endpoints | • عدم قراءة SSoT قبل التعديلات<br>• عدم تحديث OpenAPI بعد التغييرات<br>• عدم التحقق من Parity | • تضارب في API Contracts<br>• كسر Frontend-Backend Integration<br>• عدم الاتساق مع SSoT | إضافة `POST /users` بدون تحديث `Master_OpenAPI.yaml` |
 | **تجاهل Tests الموجودة** | عدم قراءة/تشغيل Tests قبل وبعد التعديلات | • عدم البحث عن Test Files<br>• عدم تشغيل Tests بعد التعديلات<br>• عدم فهم Test Patterns | • كسر Tests موجودة<br>• عدم إضافة Tests جديدة<br>• Regression Bugs | تعديل `calculateTotal` يكسر 15 test موجود |
 
 ---
@@ -62,7 +62,7 @@
 |---------|-------------|-----------------|----------------|-----------|
 | **عدم معرفة Branch الحالي** | الوكيل لا يتحقق من الفرع قبل العمل | • عدم استدعاء `git branch --show-current`<br>• عدم قراءة `.git/HEAD`<br>• افتراضات خاطئة | • تعديلات على فرع خاطئ<br>• Merge Conflicts<br>• فقدان العمل | الوكيل يعمل على `main` بينما المطور على `feature/new-auth` |
 | **عدم قراءة Git Status** | عدم معرفة التغييرات غير المرفوعة | • عدم استدعاء `git status`<br>• عدم قراءة Staged/Unstaged Changes | • تضارب مع تغييرات محلية<br>• فقدان Uncommitted Work<br>• عدم الاتساق | تعديل ملف Modified بالفعل بدون معرفة التغييرات السابقة |
-| **عدم تحديث SSoT بعد التغييرات** | عدم تحديث `/oas/Master_OpenAPI.yaml` بعد إضافة Endpoints | • عدم قراءة SSoT قبل التعديلات<br>• عدم تحديث SSoT بعد التعديلات<br>• عدم فهم أهمية SSoT | • تضارب في API Contracts<br>• كسر Integration<br>• عدم الاتساق | إضافة `POST /orders` بدون تحديث `Master_OpenAPI.yaml` |
+| **عدم تحديث SSoT بعد التغييرات** | عدم تحديث `/contracts/master/Master_OpenAPI.yaml` بعد إضافة Endpoints | • عدم قراءة SSoT قبل التعديلات<br>• عدم تحديث SSoT بعد التعديلات<br>• عدم فهم أهمية SSoT | • تضارب في API Contracts<br>• كسر Integration<br>• عدم الاتساق | إضافة `POST /orders` بدون تحديث `Master_OpenAPI.yaml` |
 | **تعدد نسخ الريبو** | وجود نسخ متعددة من نفس الريبو في أماكن مختلفة | • عدم معرفة Workspace Path الصحيح<br>• عدم التحقق من Git Remote<br>• عدم معرفة أي نسخة هي الصحيحة | • تعديلات على نسخة خاطئة<br>• تضارب في التغييرات<br>• فقدان العمل | الوكيل يعمل على `/old-repo` بدل `/current-repo` |
 | **عدم معرفة Git History** | عدم فهم Context التغييرات السابقة | • عدم قراءة `git log`<br>• عدم فهم Commit Messages<br>• عدم قراءة PRs/Issues | • تكرار أخطاء سابقة<br>• عدم اتباع Patterns المحددة<br>• تضارب مع Decisions السابقة | إعادة تطبيق حل تم رفضه سابقًا في PR #123 |
 | **عدم Commit/Stage بشكل صحيح** | عدم Stage/Commit التغييرات بشكل منظم | • عدم استخدام `git add` بشكل صحيح<br>• عدم كتابة Commit Messages واضحة<br>• عدم تجميع التغييرات المنطقية | • Git History غير منظم<br>• صعوبة Rollback<br>• عدم وضوح التغييرات | Commit واحد يحتوي على 20 ملف غير مرتبطة |
@@ -321,7 +321,7 @@ echo "Plan: ..." > .agent/task-plan.md
 
 **الفكرة الأساسية:**
 قبل أي تعديل على API أو Schema:
-1. قراءة `/oas/Master_OpenAPI.yaml` أولاً
+1. قراءة `/contracts/master/Master_OpenAPI.yaml` أولاً
 2. تحديث SSoT قبل أو مع التعديلات
 3. التحقق من Parity بعد التعديلات
 4. تحديث Registry/Decisions إن لزم
@@ -335,13 +335,13 @@ echo "Plan: ..." > .agent/task-plan.md
 **خطوات التطبيق:**
 ```bash
 # 1. قراءة SSoT قبل التعديل
-cat oas/Master_OpenAPI.yaml | grep -A 20 "/users"
+cat contracts/master/Master_OpenAPI.yaml | grep -A 20 "/users"
 
 # 2. إضافة Endpoint جديد في Service
 # ... تعديل الكود ...
 
 # 3. تحديث SSoT فورًا
-# تحديث oas/Master_OpenAPI.yaml
+# تحديث contracts/master/Master_OpenAPI.yaml
 
 # 4. التحقق من Parity
 npm run check-parity
@@ -522,7 +522,7 @@ ls -la oas/ > .agent/snapshots/oas-state.txt 2>/dev/null || true
 **4. قراءة SSoT (إن وجد)**
 ```bash
 # إذا كان المشروع يحتوي على SSoT:
-cat oas/Master_OpenAPI.yaml | head -100  # فهم API Structure
+cat contracts/master/Master_OpenAPI.yaml | head -100  # فهم API Structure
 ls -la registry/ 2>/dev/null || true     # فهم Registry Structure
 ```
 **السبب:** تجنب كسر API Contracts أو SSoT.
@@ -588,7 +588,7 @@ cat .agent/command-output.log  # اقرأ النتيجة دائماً
 **10. اطلب تحديث SSoT فورًا**
 ```
 # بعد إضافة/تعديل Endpoint:
-"حدّث oas/Master_OpenAPI.yaml فورًا بعد التعديل"
+"حدّث contracts/master/Master_OpenAPI.yaml فورًا بعد التعديل"
 ```
 **السبب:** الحفاظ على SSoT محدث وتجنب تضارب API Contracts.
 
@@ -635,7 +635,7 @@ cat .agent/test-results.log   # تحقق من Failures
 ```bash
 # إذا كان المشروع يحتوي على SSoT:
 npm run check-parity  # التحقق من Parity
-git diff oas/Master_OpenAPI.yaml  # هل تم تحديث SSoT؟
+git diff contracts/master/Master_OpenAPI.yaml  # هل تم تحديث SSoT؟
 ```
 **السبب:** ضمان تحديث SSoT والتحقق من عدم كسر Contracts.
 

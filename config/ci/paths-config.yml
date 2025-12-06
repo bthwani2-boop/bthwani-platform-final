@@ -14,57 +14,57 @@ services:
     paths:
       - "src/modules/dsh/**"
       - "services/srv-dsh/src/**"
-      - "oas/services/dsh/**"
+      - "contracts/services/dsh.openapi.yaml"
       - "test/e2e/**"
   kwd:
     service_code: SRV-KWD-01
     paths:
       - "src/modules/kwd/**"
       - "services/srv-kwd/src/**"
-      - "oas/services/kwd/**"
+      - "contracts/services/kwd.openapi.yaml"
       - "test/kwd/**"
   wlt:
     service_code: SRV-WLT-01
     paths:
       - "src/modules/wlt/**"
       - "services/srv-wlt/src/**"
-      - "oas/services/wlt/**"
+      - "contracts/services/wlt.openapi.yaml"
   amn:
     service_code: SRV-AMN-01
     paths:
       - "src/modules/amn/**"
       - "services/srv-amn/src/**"
-      - "oas/services/amn/**"
+      - "contracts/services/amn.openapi.yaml"
   arb:
     service_code: SRV-ARB-01
     paths:
       - "src/modules/arb/**"
       - "services/srv-arb/src/**"
-      - "oas/services/arb/**"
+      - "contracts/services/arb.openapi.yaml"
   esf:
     service_code: SRV-ESF-01
     paths:
       - "src/modules/esf/**"
       - "services/srv-esf/src/**"
-      - "oas/services/esf/**"
+      - "contracts/services/esf.openapi.yaml"
   knz:
     service_code: SRV-KNZ-01
     paths:
       - "src/modules/knz/**"
       - "services/srv-knz/src/**"
-      - "oas/services/knz/**"
+      - "contracts/services/knz.openapi.yaml"
   snd:
     service_code: SRV-SND-01
     paths:
       - "src/modules/snd/**"
       - "services/srv-snd/src/**"
-      - "oas/services/snd/**"
+      - "contracts/services/snd.openapi.yaml"
   mrf:
     service_code: SRV-MRF-01
     paths:
       - "src/modules/mrf/**"
       - "services/srv-mrf/src/**"
-      - "oas/services/mrf/**"
+      - "contracts/services/mrf.openapi.yaml"
 
 apps:
   app-user:

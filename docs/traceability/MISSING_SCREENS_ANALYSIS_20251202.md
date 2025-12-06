@@ -323,10 +323,10 @@ Map each of the 227 missing screens to their corresponding operations in the Ope
 grep -r "/api/hr/" oas/services/hr/openapi.yaml
 
 # Check if CRM operations exist
-grep -r "/api/crm/" oas/Master_OpenAPI.yaml
+grep -r "/api/crm/" contracts/master/Master_OpenAPI.yaml
 
 # Check if Field operations exist
-grep -r "/field/partners/" oas/Master_OpenAPI.yaml
+grep -r "/field/partners/" contracts/master/Master_OpenAPI.yaml
 ```
 
 ### **Step 2: Create Mapping Script**
