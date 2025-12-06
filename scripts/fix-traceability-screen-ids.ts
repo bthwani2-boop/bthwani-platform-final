@@ -177,14 +177,14 @@ function main() {
   
   // Fix each TRACEABILITY.json file
   const files = [
-    { code: 'APP-USER', path: 'apps/app-user/TRACEABILITY.json' },
-    { code: 'APP-PARTNER', path: 'apps/app-partner/TRACEABILITY.json' },
-    { code: 'APP-CAPTAIN', path: 'apps/app-captain/TRACEABILITY.json' },
-    { code: 'APP-FIELD', path: 'apps/app-field/TRACEABILITY.json' },
-    { code: 'WEB-DASHBOARDS', path: 'web/dashboards/TRACEABILITY.json' },
-    { code: 'WEB-WEBAPP', path: 'web/webapp/TRACEABILITY.json' },
-    { code: 'WEB-WEBSITE', path: 'web/website/TRACEABILITY.json' },
-    { code: 'WEB-PARTNER-PORTAL', path: 'web/partner-portal/TRACEABILITY.json' },
+    { code: 'APP-USER', path: 'TRACEABILITY/apps/app-user-TRACEABILITY.json' },
+    { code: 'APP-PARTNER', path: 'TRACEABILITY/apps/app-partner-TRACEABILITY.json' },
+    { code: 'APP-CAPTAIN', path: 'TRACEABILITY/apps/app-captain-TRACEABILITY.json' },
+    { code: 'APP-FIELD', path: 'TRACEABILITY/apps/app-field-TRACEABILITY.json' },
+    { code: 'WEB-DASHBOARDS', path: 'TRACEABILITY/web/dashboards-TRACEABILITY.json' },
+    { code: 'WEB-WEBAPP', path: 'TRACEABILITY/web/webapp-TRACEABILITY.json' },
+    { code: 'WEB-WEBSITE', path: 'TRACEABILITY/web/website-TRACEABILITY.json' },
+    { code: 'WEB-PARTNER-PORTAL', path: 'TRACEABILITY/web/partner-portal-TRACEABILITY.json' },
   ];
   
   console.log('📝 Fixing TRACEABILITY.json files...');

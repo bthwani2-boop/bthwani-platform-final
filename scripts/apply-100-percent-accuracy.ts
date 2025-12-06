@@ -44,14 +44,14 @@ function applyTraceabilityUpdates(proposals: CompleteProposals) {
   console.log('📝 Applying TRACEABILITY.json updates...');
   
   const entityCodeMap: Record<string, string> = {
-    'APP-USER': 'apps/app-user/TRACEABILITY.json',
-    'APP-PARTNER': 'apps/app-partner/TRACEABILITY.json',
-    'APP-CAPTAIN': 'apps/app-captain/TRACEABILITY.json',
-    'APP-FIELD': 'apps/app-field/TRACEABILITY.json',
-    'WEB-DASHBOARDS': 'web/dashboards/TRACEABILITY.json',
-    'WEB-WEBAPP': 'web/webapp/TRACEABILITY.json',
-    'WEB-WEBSITE': 'web/website/TRACEABILITY.json',
-    'WEB-PARTNER-PORTAL': 'web/partner-portal/TRACEABILITY.json',
+    'APP-USER': 'TRACEABILITY/apps/app-user-TRACEABILITY.json',
+    'APP-PARTNER': 'TRACEABILITY/apps/app-partner-TRACEABILITY.json',
+    'APP-CAPTAIN': 'TRACEABILITY/apps/app-captain-TRACEABILITY.json',
+    'APP-FIELD': 'TRACEABILITY/apps/app-field-TRACEABILITY.json',
+    'WEB-DASHBOARDS': 'TRACEABILITY/web/dashboards-TRACEABILITY.json',
+    'WEB-WEBAPP': 'TRACEABILITY/web/webapp-TRACEABILITY.json',
+    'WEB-WEBSITE': 'TRACEABILITY/web/website-TRACEABILITY.json',
+    'WEB-PARTNER-PORTAL': 'TRACEABILITY/web/partner-portal-TRACEABILITY.json',
   };
   
   // Load TRACE_TABLE to get correct screen_ids

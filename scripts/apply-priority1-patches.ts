@@ -127,7 +127,7 @@ exceptions:
 function applyTraceabilityPatch() {
   console.log('📝 Applying TRACEABILITY.json (app-captain) patch...');
   
-  const filePath = path.join(process.cwd(), 'apps', 'app-captain', 'TRACEABILITY.json');
+  const filePath = path.join(process.cwd(), 'TRACEABILITY', 'apps', 'app-captain-TRACEABILITY.json');
   const content = fs.readFileSync(filePath, 'utf-8');
   const data: TraceabilityFile = JSON.parse(content);
   

@@ -83,10 +83,10 @@ interface Exceptions {
 // ========================================
 
 const PATHS = {
-  OPENAPI_MASTER: 'oas/Master_OpenAPI.yaml',
+  OPENAPI_MASTER: 'contracts/master/Master_OpenAPI.yaml',
   TRACE_TABLE: 'traces/TRACE_TABLE.csv',
   TRACE_EXCEPTIONS: 'traces/TRACE_EXCEPTIONS.yaml',
-  TRACEABILITY_PATTERN: '**/TRACEABILITY.json',
+  TRACEABILITY_PATTERN: '**/TRACEABILITY*.json',
   REPORTS_DIR: 'reports',
 };
 
@@ -269,7 +269,7 @@ function findTraceabilityFiles(dir: string, fileList: string[] = []): string[] {
     
     if (file.isDirectory()) {
       findTraceabilityFiles(filePath, fileList);
-    } else if (file.name === 'TRACEABILITY.json') {
+    } else if ((file.name === 'TRACEABILITY.json' || file.name.includes('TRACEABILITY')) && file.name.endsWith('.json')) {
       fileList.push(filePath);
     }
   }

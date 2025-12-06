@@ -355,14 +355,14 @@ function extractTraceabilityEndpoints(): TraceabilityEndpoint[] {
   
   const endpoints: TraceabilityEndpoint[] = [];
   const traceabilityFiles = [
-    'apps/app-user/TRACEABILITY.json',
-    'apps/app-partner/TRACEABILITY.json',
-    'apps/app-captain/TRACEABILITY.json',
-    'apps/app-field/TRACEABILITY.json',
-    'web/dashboards/TRACEABILITY.json',
-    'web/webapp/TRACEABILITY.json',
-    'web/website/TRACEABILITY.json',
-    'web/partner-portal/TRACEABILITY.json',
+    'TRACEABILITY/apps/app-user-TRACEABILITY.json',
+    'TRACEABILITY/apps/app-partner-TRACEABILITY.json',
+    'TRACEABILITY/apps/app-captain-TRACEABILITY.json',
+    'TRACEABILITY/apps/app-field-TRACEABILITY.json',
+    'TRACEABILITY/web/dashboards-TRACEABILITY.json',
+    'TRACEABILITY/web/webapp-TRACEABILITY.json',
+    'TRACEABILITY/web/website-TRACEABILITY.json',
+    'TRACEABILITY/web/partner-portal-TRACEABILITY.json',
   ];
   
   for (const filePath of traceabilityFiles) {
