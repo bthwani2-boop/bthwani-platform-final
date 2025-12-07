@@ -6,13 +6,35 @@
 # ======================================================
 
 param(
-    [string]$RepoRoot = $PSScriptRoot + "\..\..",
-    [string]$OutputPath = "registry\REPO_FILE_INVENTORY.json",
+    [string]$RepoRoot = "",
+    [string]$OutputPath = "",
     [switch]$Quiet = $false
 )
 
+# Determine repo root
+if ([string]::IsNullOrEmpty($RepoRoot)) {
+    if ($PSScriptRoot) {
+        $RepoRoot = (Get-Item $PSScriptRoot).Directory.Parent.Parent.FullName
+    } else {
+        $RepoRoot = $PWD.Path
+    }
+}
+
+try {
+    $RepoRoot = (Resolve-Path $RepoRoot).Path
+} catch {
+    $RepoRoot = $PWD.Path
+}
+
+# Determine output path
+if ([string]::IsNullOrEmpty($OutputPath)) {
+    $OutputPath = Join-Path $RepoRoot "registry\REPO_FILE_INVENTORY.json"
+} elseif (-not [System.IO.Path]::IsPathRooted($OutputPath)) {
+    $OutputPath = Join-Path $RepoRoot $OutputPath
+}
+
 # Load logging utilities
-$LoggingScript = Join-Path $PSScriptRoot "orchestrator\core\logging.ps1"
+$LoggingScript = Join-Path $RepoRoot "scripts\orchestrator\core\logging.ps1"
 if (Test-Path $LoggingScript) {
     . $LoggingScript
 } else {
@@ -29,10 +51,6 @@ if (Test-Path $LoggingScript) {
         return $Path
     }
 }
-
-# Normalize paths
-$RepoRoot = (Resolve-Path $RepoRoot).Path
-$OutputPath = Join-Path $RepoRoot $OutputPath
 
 # ======================================================
 # Git Ignore Parser
@@ -83,10 +101,22 @@ function Test-ShouldIgnore {
     # Always ignore .git directory
     if ($RelativePath -match '^\.git($|/)') { return $true }
     
-    # Check against patterns
+    # Use git check-ignore if available (more accurate)
+    $gitCheckIgnore = Get-Command git -ErrorAction SilentlyContinue
+    if ($gitCheckIgnore) {
+        $result = & git check-ignore $RelativePath 2>$null
+        if ($result) { return $true }
+    }
+    
+    # Fallback: Check against patterns
     foreach ($pattern in $IgnorePatterns) {
-        if ($RelativePath -match $pattern) {
-            return $true
+        try {
+            if ($RelativePath -match $pattern) {
+                return $true
+            }
+        } catch {
+            # Invalid regex pattern, skip
+            continue
         }
     }
     
@@ -119,71 +149,136 @@ function Get-RepositoryInventory {
     $fileCount = 0
     $dirCount = 0
     $totalSize = 0
+    $seenDirs = @{}
     
-    function Scan-Directory {
-        param(
-            [string]$DirPath,
-            [int]$Depth = 0
-        )
-        
-        if ($Depth -gt 50) { return } # Prevent infinite recursion
-        
+    # Use git ls-files for tracked files (faster and respects .gitignore)
+    $gitCommand = Get-Command git -ErrorAction SilentlyContinue
+    $allFiles = @()
+    
+    if ($gitCommand) {
+        Push-Location $RepoRoot
         try {
-            $entries = Get-ChildItem -Path $DirPath -Force -ErrorAction SilentlyContinue
-            
-            foreach ($entry in $entries) {
-                $relativePath = $entry.FullName.Substring($RepoRoot.Length + 1).Replace('\', '/')
-                
-                # Skip if should be ignored
-                if (Test-ShouldIgnore -RelativePath $relativePath -IgnorePatterns $IgnorePatterns) {
-                    continue
-                }
-                
-                try {
-                    if ($entry.PSIsContainer) {
-                        # Directory
-                        $dirInfo = @{
-                            path = $relativePath
-                            name = $entry.Name
-                            type = "directory"
-                            depth = $Depth
-                            lastModified = $entry.LastWriteTime.ToUniversalTime().ToString("o")
-                            created = $entry.CreationTime.ToUniversalTime().ToString("o")
-                        }
-                        $inventory.directories += $dirInfo
-                        $dirCount++
-                        
-                        # Recursively scan subdirectories
-                        Scan-Directory -DirPath $entry.FullName -Depth ($Depth + 1)
-                    } else {
-                        # File
-                        $fileInfo = @{
-                            path = $relativePath
-                            name = $entry.Name
-                            type = "file"
-                            size = $entry.Length
-                            extension = if ($entry.Extension) { $entry.Extension.Substring(1) } else { "" }
-                            depth = $Depth
-                            lastModified = $entry.LastWriteTime.ToUniversalTime().ToString("o")
-                            created = $entry.CreationTime.ToUniversalTime().ToString("o")
-                        }
-                        $inventory.files += $fileInfo
-                        $fileCount++
-                        $totalSize += $entry.Length
-                    }
-                } catch {
-                    # Skip files we can't access
-                    continue
-                }
+            # Get all tracked files
+            $trackedFiles = & git ls-files 2>$null
+            foreach ($file in $trackedFiles) {
+                $allFiles += $file
             }
-        } catch {
-            # Skip directories we can't access
-            return
+            
+            # Also get untracked but not ignored files
+            $untrackedFiles = & git ls-files --others --exclude-standard 2>$null
+            foreach ($file in $untrackedFiles) {
+                $allFiles += $file
+            }
+        } finally {
+            Pop-Location
         }
     }
     
-    # Start scanning from repo root
-    Scan-Directory -DirPath $RepoRoot -Depth 0
+    # If git is not available or failed, fall back to filesystem scan
+    if ($allFiles.Count -eq 0) {
+        function Scan-Directory {
+            param(
+                [string]$DirPath,
+                [int]$Depth = 0
+            )
+            
+            if ($Depth -gt 50) { return }
+            
+            try {
+                $entries = Get-ChildItem -Path $DirPath -Force -ErrorAction SilentlyContinue
+                
+                foreach ($entry in $entries) {
+                    $relativePath = $entry.FullName.Substring($RepoRoot.Length + 1).Replace('\', '/')
+                    
+                    if (Test-ShouldIgnore -RelativePath $relativePath -IgnorePatterns $IgnorePatterns) {
+                        continue
+                    }
+                    
+                    try {
+                        if ($entry.PSIsContainer) {
+                            if (-not $seenDirs.ContainsKey($relativePath)) {
+                                $dirInfo = @{
+                                    path = $relativePath
+                                    name = $entry.Name
+                                    type = "directory"
+                                    depth = $Depth
+                                    lastModified = $entry.LastWriteTime.ToUniversalTime().ToString("o")
+                                    created = $entry.CreationTime.ToUniversalTime().ToString("o")
+                                }
+                                $inventory.directories += $dirInfo
+                                $dirCount++
+                                $seenDirs[$relativePath] = $true
+                            }
+                            Scan-Directory -DirPath $entry.FullName -Depth ($Depth + 1)
+                        } else {
+                            $allFiles += $relativePath
+                        }
+                    } catch {
+                        continue
+                    }
+                }
+            } catch {
+                return
+            }
+        }
+        
+        Scan-Directory -DirPath $RepoRoot -Depth 0
+    }
+    
+    # Process all files
+    foreach ($filePath in $allFiles) {
+        $fullPath = Join-Path $RepoRoot $filePath
+        if (Test-Path $fullPath) {
+            try {
+                $file = Get-Item $fullPath -Force -ErrorAction SilentlyContinue
+                if ($file -and -not $file.PSIsContainer) {
+                    $dirPath = Split-Path -Parent $filePath
+                    $depth = ($filePath -split '[\\/]').Count - 1
+                    
+                    # Add directory if not seen
+                    $currentDir = ""
+                    $pathParts = $filePath -split '[\\/]'
+                    for ($i = 0; $i < $pathParts.Count - 1; $i++) {
+                        if ($i -eq 0) {
+                            $currentDir = $pathParts[$i]
+                        } else {
+                            $currentDir = $currentDir + "/" + $pathParts[$i]
+                        }
+                        if (-not $seenDirs.ContainsKey($currentDir)) {
+                            $dirInfo = @{
+                                path = $currentDir
+                                name = $pathParts[$i]
+                                type = "directory"
+                                depth = $i
+                                lastModified = $file.LastWriteTime.ToUniversalTime().ToString("o")
+                                created = $file.CreationTime.ToUniversalTime().ToString("o")
+                            }
+                            $inventory.directories += $dirInfo
+                            $dirCount++
+                            $seenDirs[$currentDir] = $true
+                        }
+                    }
+                    
+                    # Add file
+                    $fileInfo = @{
+                        path = $filePath
+                        name = $file.Name
+                        type = "file"
+                        size = $file.Length
+                        extension = if ($file.Extension) { $file.Extension.Substring(1) } else { "" }
+                        depth = $depth
+                        lastModified = $file.LastWriteTime.ToUniversalTime().ToString("o")
+                        created = $file.CreationTime.ToUniversalTime().ToString("o")
+                    }
+                    $inventory.files += $fileInfo
+                    $fileCount++
+                    $totalSize += $file.Length
+                }
+            } catch {
+                continue
+            }
+        }
+    }
     
     # Sort results
     $inventory.files = $inventory.files | Sort-Object -Property path
