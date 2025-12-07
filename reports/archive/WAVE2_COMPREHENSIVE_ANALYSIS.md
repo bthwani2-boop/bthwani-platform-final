@@ -41,12 +41,12 @@
 - `n8n/` ✅
 
 #### ⚠️ المجلدات الزائدة عن الشجرة المعتمدة:
-- `agent-check/` - مجلد تجريبي (يجب نقله إلى `delete/` أو `legacy/`)
-- `assets/` - ملفات صور مؤقتة (يجب نقله إلى `delete/`)
+- `agent-check/` - مجلد تجريبي (يجب نقله إلى `ToBeRemoved/` أو `legacy/`)
+- `assets/` - ملفات صور مؤقتة (يجب نقله إلى `ToBeRemoved/`)
 - `backups/` - يجب نقله إلى `legacy/backups/`
 - `ci/` - يجب نقله إلى `config/ci/` (موجود بالفعل في config/)
 - `decisions/` - يجب نقله إلى `docs/dec/`
-- `delete/` ✅ (موجود في الشجرة)
+- `ToBeRemoved/` ✅ (موجود في الشجرة)
 - `docker/` - يجب نقله إلى `infra/docker/`
 - `governance/` - يجب نقله إلى `docs/governance/`
 - `guards/` - يجب نقله إلى `scripts/guards/` أو `tools/meta-guards/`
@@ -59,7 +59,7 @@
 - `shared/` - يجب فحصه (قد يكون جزء من libs/)
 - `snapshots/` - يجب نقله إلى `legacy/snapshots/`
 - `test/` - يجب فحصه (قد يكون جزء من tests/)
-- `test-move-destination/` - مجلد تجريبي (يجب نقله إلى `delete/`)
+- `test-move-destination/` - مجلد تجريبي (يجب نقله إلى `ToBeRemoved/`)
 - `tests/` - يجب فحصه
 - `updatedssot/` - يجب نقله إلى `legacy/updatedssot/`
 
@@ -178,7 +178,7 @@
 - `WAVE2_DEEP_ANALYSIS_REPORT.md`
 - `WAVE2_EXECUTION_PLAN.md`
 
-#### ملفات تجريبية (يجب نقلها إلى `delete/`):
+#### ملفات تجريبية (يجب نقلها إلى `ToBeRemoved/`):
 - `$scriptPath.txt`
 - `AGENT_WORKSPACE_VERIFICATION.txt`
 - `agent-test.txt`
@@ -196,7 +196,7 @@
 - `mikro-orm.config.ts` ✅ (في مكانه الصحيح)
 - `nest-cli.json` ✅ (في مكانه الصحيح)
 - `playwright.config.ts` ✅ (في مكانه الصحيح)
-- `run-git-mv-terminal-root-diag.ps1` - يجب نقله إلى `scripts/` أو `delete/`
+- `run-git-mv-terminal-root-diag.ps1` - يجب نقله إلى `scripts/` أو `ToBeRemoved/`
 - `verify-commit.ps1` - يجب نقله إلى `scripts/` أو `tools/dev-scripts/`
 
 ---
@@ -211,9 +211,9 @@
 3. نقل `updatedssot/` → `legacy/updatedssot/`
 4. نقل `patches/` → `legacy/patches/`
 5. نقل `oas/` → `legacy/oas/` (بعد التأكد من نقل كل شيء)
-6. نقل `agent-check/` → `delete/agent-check/`
-7. نقل `test-move-destination/` → `delete/test-move-destination/`
-8. نقل `assets/` → `delete/assets/` (ملفات صور مؤقتة)
+6. نقل `agent-check/` → `ToBeRemoved/agent-check/`
+7. نقل `test-move-destination/` → `ToBeRemoved/test-move-destination/`
+8. نقل `assets/` → `ToBeRemoved/assets/` (ملفات صور مؤقتة)
 
 #### Batch 1.2: نقل المجلدات إلى مواقعها الصحيحة
 1. نقل `docker/` → `infra/docker/` (دمج مع infra/docker الموجود)
@@ -228,7 +228,7 @@
 
 #### Batch 1.3: نقل ملفات الجذر
 1. نقل جميع ملفات التقارير إلى `reports/` أو `legacy/reports/`
-2. نقل الملفات التجريبية إلى `delete/`
+2. نقل الملفات التجريبية إلى `ToBeRemoved/`
 3. نقل ملفات السكريبتات إلى `scripts/` أو `tools/dev-scripts/`
 4. نقل `docker-compose*.yml` إلى `infra/docker/`
 
@@ -260,12 +260,12 @@
 
 ### المجلدات المطلوب نقلها:
 - **إلى `legacy/`:** backups, snapshots, updatedssot, patches, oas, release
-- **إلى `delete/`:** agent-check, test-move-destination, assets
+- **إلى `ToBeRemoved/`:** agent-check, test-move-destination, assets
 - **إلى مواقعها الصحيحة:** docker→infra/docker, migrations→infra/migrations, decisions→docs/dec, governance→docs/governance, security_headers→config/security_headers, ci→config/ci, ops→scripts/ops, guards→scripts/guards
 
 ### الملفات المطلوب نقلها:
 - **تقارير:** جميع ملفات EXECUTION_*, REPO_*, WAVE2_*, GIT_MV_*, health-check*.txt → `reports/` أو `legacy/reports/`
-- **تجريبية:** agent-test*.txt, moved-mvtest.txt, test-output.txt → `delete/`
+- **تجريبية:** agent-test*.txt, moved-mvtest.txt, test-output.txt → `ToBeRemoved/`
 - **سكريبتات:** run-git-mv-*.ps1, verify-commit.ps1 → `scripts/` أو `tools/dev-scripts/`
 - **Docker:** docker-compose*.yml → `infra/docker/`
 

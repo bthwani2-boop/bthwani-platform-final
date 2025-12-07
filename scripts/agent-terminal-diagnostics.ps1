@@ -2,7 +2,7 @@
 # هذا السكريبت يطبع كل المعلومات مباشرة إلى stdout للتحقق من workspace
 
 param(
-    [string]$LogFile = "logs/agent-diagnostics.log"
+    [string]$LogFile = "traces/agent-diagnostics.log"
 )
 
 # تحديد المسارات
@@ -17,7 +17,7 @@ if ([System.IO.Path]::IsPathRooted($LogFile)) {
     $absoluteLogPath = Join-Path $workspaceRoot $LogFile
 }
 
-# إنشاء مجلد logs
+# إنشاء مجلد traces
 $logsDir = Split-Path -Path $absoluteLogPath -Parent
 if (-not (Test-Path $logsDir)) { 
     New-Item -ItemType Directory -Path $logsDir -Force | Out-Null 

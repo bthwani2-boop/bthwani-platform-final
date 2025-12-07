@@ -34,7 +34,7 @@ const APPROVED_STRUCTURE = {
     'apps', 'web', 'services', 'src', 'libs', 'contracts', 'runtime',
     'TRACEABILITY', 'traces', 'dashboards', 'immutable', 'registry',
     'artifacts', 'reports', 'scripts', 'config', 'docs', 'security',
-    'infra', 'legacy', 'tools', 'n8n', 'delete'
+    'infra', 'legacy', 'tools', 'n8n', 'toberemoved'
   ],
   apps: ['app-user', 'app-partner', 'app-captain', 'app-field'],
   web: ['website', 'webapp', 'dashboards'],
@@ -94,7 +94,7 @@ function determineStatus(file: FileAnalysis): 'live' | 'legacy' | 'delete' | 'ar
   const path = file.relativePath.toLowerCase();
   
   if (path.includes('legacy/')) return 'legacy';
-  if (path.includes('delete/')) return 'delete';
+  if (path.includes('toberemoved/')) return 'delete';
   if (path.includes('artifacts/') || path.includes('dist/')) return 'artifact';
   if (path.includes('node_modules/') || path.includes('.next/')) return 'artifact';
   
@@ -222,7 +222,7 @@ function analyzeRepository(repoRoot: string): {
   for (const dir of rootDirs) {
     if (!APPROVED_STRUCTURE.root.includes(dir) && 
         !IGNORE_PATTERNS.includes(dir) &&
-        dir !== 'shared' && dir !== 'test' && dir !== 'tests' && dir !== 'logs') {
+        dir !== 'shared' && dir !== 'test' && dir !== 'tests' && dir !== 'traces') {
       violations.push(`Unexpected root directory: ${dir}`);
     }
   }

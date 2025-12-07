@@ -8,7 +8,7 @@ param(
 # ============================================================
 
 $RepoRoot = "C:\Users\b\Documents\GitHub\bthwani-platform"
-$logsDir  = Join-Path $RepoRoot "logs"
+$logsDir  = Join-Path $RepoRoot "traces"
 
 if (-not (Test-Path $logsDir)) {
     New-Item -ItemType Directory -Path $logsDir | Out-Null

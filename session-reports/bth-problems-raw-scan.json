@@ -1,0 +1,385 @@
+{
+  "version": "2.0",
+  "scanDate": "2025-12-07T12:00:00.000Z",
+  "scanType": "problems-raw-scan",
+  "problems": {
+    "critical": [
+      {
+        "id": "PROB-CRIT-001",
+        "category": "database",
+        "service": "ESF",
+        "description": "DB Migrations folder missing - no migration files exist",
+        "count": 1,
+        "locations": [
+          "services/srv-esf/src/ (no migrations folder)"
+        ],
+        "impact": "Service cannot be tested fully - migrations need to be created",
+        "severity": "critical",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-CRIT-002",
+        "category": "database",
+        "service": "MRF",
+        "description": "Database migrations folder missing - no migration files exist",
+        "count": 1,
+        "locations": [
+          "services/srv-mrf/src/ (no migrations folder)"
+        ],
+        "impact": "Service cannot be deployed - migrations need to be created",
+        "severity": "critical",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-CRIT-003",
+        "category": "openapi",
+        "service": "MRF",
+        "description": "OpenAPI specification exists but needs verification",
+        "count": 1,
+        "locations": [
+          "contracts/services/mrf.openapi.yaml"
+        ],
+        "impact": "API contract exists - needs parity check",
+        "severity": "critical",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-CRIT-004",
+        "category": "runtime",
+        "service": "MRF",
+        "description": "Runtime variables not registered",
+        "count": 1,
+        "locations": [
+          "services/srv-mrf/"
+        ],
+        "impact": "Service configuration incomplete",
+        "severity": "critical",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      }
+    ],
+    "high": [
+      {
+        "id": "PROB-HIGH-001",
+        "category": "integration",
+        "service": "AMN",
+        "description": "Maps service integration pending - no adapters folder in application/",
+        "count": 1,
+        "locations": [
+          "services/srv-amn/src/application/ (no adapters folder)"
+        ],
+        "impact": "Feature incomplete - adapter files don't exist",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-HIGH-002",
+        "category": "integration",
+        "service": "AMN",
+        "description": "Wallet service integration pending - no adapters folder in application/",
+        "count": 1,
+        "locations": [
+          "services/srv-amn/src/application/ (no adapters folder)"
+        ],
+        "impact": "Payment functionality incomplete - adapter files don't exist",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-HIGH-003",
+        "category": "integration",
+        "service": "MRF",
+        "description": "Notifications integration missing",
+        "count": 1,
+        "locations": [
+          "services/srv-mrf/"
+        ],
+        "impact": "User notifications not working",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-HIGH-004",
+        "category": "security",
+        "service": "MRF",
+        "description": "PII Masking implemented - verification needed",
+        "count": 1,
+        "locations": [
+          "services/srv-mrf/src/infrastructure/utils/pii-masker.util.ts",
+          "services/srv-mrf/src/interfaces/interceptors/pii-mask.interceptor.ts"
+        ],
+        "impact": "PII Masking exists - needs integration verification",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-HIGH-005",
+        "category": "completeness",
+        "service": "ASSETS",
+        "description": "Service incomplete - 40% only",
+        "count": 1,
+        "locations": [
+          "services/srv-assets/"
+        ],
+        "impact": "Service not usable",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-HIGH-006",
+        "category": "completeness",
+        "service": "CONTROLPLANE",
+        "description": "Service incomplete - 40% only",
+        "count": 1,
+        "locations": [
+          "services/srv-controlplane/"
+        ],
+        "impact": "Service not usable",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-HIGH-007",
+        "category": "runtime",
+        "service": "WEBSITE",
+        "description": "Runtime variables missing (7/9)",
+        "count": 7,
+        "locations": [
+          "web/website/",
+          "runtime/RUNTIME_VARS_CATALOG.csv"
+        ],
+        "impact": "Configuration incomplete",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      }
+    ],
+    "medium": [
+      {
+        "id": "PROB-MED-001",
+        "category": "integration",
+        "service": "AMN",
+        "description": "Notifications service integration pending",
+        "count": 1,
+        "locations": [
+          "services/srv-amn/src/application/adapters/"
+        ],
+        "impact": "Notifications not working",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-002",
+        "category": "todo",
+        "service": "AMN",
+        "description": "TODO: Send notifications to emergency services",
+        "count": 1,
+        "locations": [
+          "services/srv-amn/"
+        ],
+        "impact": "Emergency feature incomplete",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-003",
+        "category": "todo",
+        "service": "AMN",
+        "description": "TODO: Implement negotiation FSM",
+        "count": 1,
+        "locations": [
+          "services/srv-amn/"
+        ],
+        "impact": "Feature logic incomplete",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-004",
+        "category": "integration",
+        "service": "ESF",
+        "description": "PostGIS optimization pending",
+        "count": 1,
+        "locations": [
+          "services/srv-esf/"
+        ],
+        "impact": "Performance not optimized",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-005",
+        "category": "dependency",
+        "service": "ESF",
+        "description": "@nestjs/schedule used in code but not in package.json dependencies",
+        "count": 1,
+        "locations": [
+          "services/srv-esf/src/application/services/esf-expiry.service.ts (imports @nestjs/schedule)",
+          "services/srv-esf/package.json (missing dependency)"
+        ],
+        "impact": "Scheduled jobs will fail at runtime",
+        "severity": "high",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-006",
+        "category": "security",
+        "service": "KWD",
+        "description": "Security/Supply Chain gaps skipped in WAVE-KWD-02",
+        "count": 4,
+        "locations": [
+          "services/srv-kwd/"
+        ],
+        "impact": "Security scanning missing",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-007",
+        "category": "tech-stack",
+        "service": "WEBSITE",
+        "description": "Tech stack not fully determined",
+        "count": 1,
+        "locations": [
+          "web/website/"
+        ],
+        "impact": "Implementation unclear",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-008",
+        "category": "i18n",
+        "service": "WEBSITE",
+        "description": "i18n strategy not fully defined",
+        "count": 1,
+        "locations": [
+          "web/website/"
+        ],
+        "impact": "Localization incomplete",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-009",
+        "category": "duplicate",
+        "service": "ALL",
+        "description": "Duplicate projects in nx.json (srv-fin, srv-hr)",
+        "count": 2,
+        "locations": [
+          "nx.json:29-31"
+        ],
+        "impact": "Build configuration issue",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-010",
+        "category": "todo",
+        "service": "DSH",
+        "description": "TODO: Admin/partner listing with filters",
+        "count": 1,
+        "locations": [
+          "services/srv-dsh/src/application/services/dsh-orders.service.ts:350"
+        ],
+        "impact": "Feature incomplete",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-011",
+        "category": "todo",
+        "service": "DSH",
+        "description": "TODO: Implement update logic",
+        "count": 1,
+        "locations": [
+          "services/srv-dsh/src/application/services/dsh-orders.service.ts:361"
+        ],
+        "impact": "Feature incomplete",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      },
+      {
+        "id": "PROB-MED-012",
+        "category": "todo",
+        "service": "DSH",
+        "description": "TODO: Calculate metrics from DSH Orders",
+        "count": 6,
+        "locations": [
+          "services/srv-dsh/src/application/services/captain-tiers.service.ts"
+        ],
+        "impact": "Metrics calculation incomplete",
+        "severity": "medium",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      }
+    ],
+    "low": [
+      {
+        "id": "PROB-LOW-001",
+        "category": "todo",
+        "service": "AMN",
+        "description": "TODO: Add proximity-based matching",
+        "count": 1,
+        "locations": [
+          "services/srv-amn/"
+        ],
+        "impact": "Feature enhancement",
+        "severity": "low",
+        "detectedAt": "2025-12-07T12:00:00.000Z"
+      }
+    ]
+  },
+  "statistics": {
+    "total": 26,
+    "bySeverity": {
+      "critical": 4,
+      "high": 7,
+      "medium": 12,
+      "low": 1
+    },
+    "byCategory": {
+      "database": 2,
+      "openapi": 1,
+      "runtime": 2,
+      "integration": 5,
+      "security": 2,
+      "completeness": 2,
+      "todo": 6,
+      "tech-stack": 1,
+      "i18n": 1,
+      "duplicate": 1,
+      "dependency": 1
+    },
+    "byService": {
+      "ESF": 3,
+      "MRF": 4,
+      "AMN": 5,
+      "ASSETS": 1,
+      "CONTROLPLANE": 1,
+      "WEBSITE": 3,
+      "KWD": 1,
+      "DSH": 3,
+      "ALL": 1
+    }
+  },
+  "patterns": {
+    "integrationPending": {
+      "count": 5,
+      "services": ["AMN", "MRF", "ESF"],
+      "description": "External service integrations not completed"
+    },
+    "incompleteServices": {
+      "count": 2,
+      "services": ["ASSETS", "CONTROLPLANE"],
+      "description": "Services at 40% completeness"
+    },
+    "databaseIssues": {
+      "count": 2,
+      "services": ["ESF", "MRF"],
+      "description": "Database migrations not run or missing"
+    },
+    "todoItems": {
+      "count": 6,
+      "services": ["AMN", "DSH"],
+      "description": "TODO comments indicating incomplete features"
+    }
+  }
+}

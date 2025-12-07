@@ -13,7 +13,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { AuthStackParamList } from '../../types';
 import { useAuthStore } from '../../store/authStore';
-import { colors } from '../../../lib/tokens';
+import { colors, spacing, typography } from '../../../lib/tokens';
 
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
@@ -61,7 +61,7 @@ export const LoginScreen: React.FC = () => {
           disabled={isLoading}
         >
           {isLoading ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={colors.primary.onPrimary} />
           ) : (
             <Text style={styles.buttonText}>{t('auth.sendCode')}</Text>
           )}
@@ -74,7 +74,7 @@ export const LoginScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.background.primary,
   },
   content: {
     flex: 1,
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   title: {
     ...typography.textVariants.displayLg,
     fontWeight: 'bold',
-    color: '#000',
+    color: colors.text.primary,
     marginBottom: spacing[2],
     textAlign: 'center',
   },
@@ -113,16 +113,11 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   buttonText: {
-    color: '#fff',
+    color: colors.primary.onPrimary,
     ...typography.textVariants.subheadingMd,
     fontWeight: 'bold',
   },
 });
-
-
-
-
-
 
 
 

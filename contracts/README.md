@@ -50,7 +50,7 @@ This directory is the **Single Source of Truth (SSOT)** for all platform contrac
 - ✅ All Master_* files moved from `registry/master-ops/` to `contracts/`
 - ✅ All OpenAPI files moved from `oas/` to `contracts/`
 - ✅ IA_MAP.json moved from `registry/ia/` to `contracts/ia/`
-- ✅ Duplicate files moved to `delete/` directory
+- ✅ Duplicate files moved to `ToBeRemoved/` directory
 
 **Last Updated:** 2025-12-05  
 **Maintainer:** Platform Governance

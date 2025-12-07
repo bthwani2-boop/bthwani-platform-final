@@ -5,13 +5,14 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from './src/utils/i18n';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { StatusBar } from 'react-native';
+import { colors } from './lib/tokens';
 
 function App(): React.JSX.Element {
   return (
     <SafeAreaProvider>
       <I18nextProvider i18n={i18n}>
         <NavigationContainer>
-          <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+          <StatusBar barStyle="dark-content" backgroundColor={colors.background.primary} />
           <RootNavigator />
         </NavigationContainer>
       </I18nextProvider>
@@ -20,11 +21,6 @@ function App(): React.JSX.Element {
 }
 
 export default App;
-
-
-
-
-
 
 
 

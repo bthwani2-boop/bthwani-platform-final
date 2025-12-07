@@ -40,9 +40,9 @@
 4. ✅ `patches/` → `legacy/patches/`
 5. ✅ `release/` → `legacy/release/`
 6. ✅ `oas/` → `legacy/oas/`
-7. ✅ `agent-check/` → `delete/agent-check/`
-8. ✅ `test-move-destination/` → `delete/test-move-destination/`
-9. ✅ `assets/` → `delete/assets/`
+7. ✅ `agent-check/` → `ToBeRemoved/agent-check/`
+8. ✅ `test-move-destination/` → `ToBeRemoved/test-move-destination/`
+9. ✅ `assets/` → `ToBeRemoved/assets/`
 
 ### Batch 1.2: نقل المجلدات إلى مواقعها الصحيحة ✅
 1. ✅ `docker/` → `infra/docker/`
@@ -56,7 +56,7 @@
 
 ### Batch 1.3: نقل ملفات الجذر ✅
 - ✅ 35+ ملف تقرير → `reports/archive/`
-- ✅ 7 ملفات تجريبية → `delete/`
+- ✅ 7 ملفات تجريبية → `ToBeRemoved/`
 - ✅ 2 ملف Docker → `infra/docker/`
 - ✅ 2 ملف سكريبت → `scripts/tools/` و `tools/dev-scripts/`
 
@@ -111,7 +111,7 @@
 ├── legacy/ ✅
 ├── tools/ ✅
 ├── n8n/ ✅
-└── delete/ ✅
+└── ToBeRemoved/ ✅
 ```
 
 ### المجلدات الفارغة (⚠️ يمكن حذفها يدوياً):

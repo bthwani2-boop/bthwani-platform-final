@@ -47,7 +47,7 @@ The `automate_legacy_move.ps1` script automatically identifies and moves legacy 
     -BatchSize 100 `
     -Force `
     -BackupDir "backups/custom_backup" `
-    -LogFile "logs/custom.log"
+    -LogFile "traces/custom.log"
 ```
 
 ## Parameters
@@ -61,7 +61,7 @@ The `automate_legacy_move.ps1` script automatically identifies and moves legacy 
 | `UseGit` | switch | `false` | Use `git mv` for tracked files |
 | `BatchSize` | int | `100` | Number of files to process per batch |
 | `BackupDir` | string | `backups/legacy_move_YYYYMMDD_HHMMSS` | Backup directory path |
-| `LogFile` | string | `logs/legacy_move_YYYYMMDD_HHMMSS.log` | Log file path |
+| `LogFile` | string | `traces/legacy_move_YYYYMMDD_HHMMSS.log` | Log file path |
 
 ## Legacy File Patterns
 
@@ -164,6 +164,6 @@ Use `file_classifier.ps1` to identify files before moving:
 ## Support
 
 For issues or questions, check:
-- Log files in `logs/` directory
+- Log files in `traces/` directory
 - Report files (same name as log, with `_report.txt` extension)
 - Guard reports in `reports/guards/`

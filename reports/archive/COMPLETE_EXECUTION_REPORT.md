@@ -53,7 +53,7 @@
    - إلى: `registry/master/OPS_MASTER_METADATA.md`
 
 10. ✅ **تنظيف النسخ الاحتياطية**
-    - نقل 7 ملفات backup إلى `delete/`
+    - نقل 7 ملفات backup إلى `ToBeRemoved/`
 
 11. ✅ **تنظيف المجلدات الفارغة**
     - حذف 6 مجلدات فارغة

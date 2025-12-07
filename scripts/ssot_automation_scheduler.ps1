@@ -10,7 +10,7 @@ param(
 
 $taskName = "BThwani-SSoT-Monthly-Monitoring"
 $scriptPath = Join-Path $PSScriptRoot "run_ssot_monitoring.bat"
-$logPath = Join-Path $PSScriptRoot "..\logs\ssot_monitoring.log"
+$logPath = Join-Path $PSScriptRoot "..\traces\ssot_monitoring.log"
 
 # Ensure log directory exists
 $logDir = Split-Path $logPath -Parent

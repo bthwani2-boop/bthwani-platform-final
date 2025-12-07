@@ -309,22 +309,22 @@ New-Item -ItemType Directory -Path "legacy/snapshots" -Force
 
 ---
 
-### ✅ Task 15: إنشاء مجلد `delete/` المؤقت
-**الوصف:** إنشاء مجلد delete/ لتجميع الملفات المرشحة للحذف
+### ✅ Task 15: إنشاء مجلد `ToBeRemoved/` المؤقت
+**الوصف:** إنشاء مجلد ToBeRemoved/ لتجميع الملفات المرشحة للحذف
 
 **الإجراءات:**
 ```powershell
 New-Item -ItemType Directory -Path "delete" -Force
-New-Item -ItemType File -Path "delete/README.md" -Force
+New-Item -ItemType File -Path "ToBeRemoved/README.md" -Force
 ```
 
 **معايير التحقق:**
-- ✅ مجلد delete/ موجود
+- ✅ مجلد ToBeRemoved/ موجود
 - ✅ ملف README.md موجود يشرح الغرض
 - ✅ جاهز لاستقبال الملفات المرشحة
 
 **النتيجة المتوقعة:**
-- مجلد delete/ جاهز
+- مجلد ToBeRemoved/ جاهز
 
 ---
 
@@ -916,11 +916,11 @@ git mv OFFICIAL_PLATFORM_REPORT.md legacy/reports/OFFICIAL_PLATFORM_REPORT.md
 
 **الإجراءات:**
 ```powershell
-# نقل artifacts/ المؤقتة إلى delete/
+# نقل artifacts/ المؤقتة إلى ToBeRemoved/
 Get-ChildItem -Path artifacts -Directory | Where-Object {
     $_.Name -ne "final-build"
 } | ForEach-Object {
-    git mv $_.FullName "delete/artifacts_$($_.Name)"
+    git mv $_.FullName "ToBeRemoved/artifacts_$($_.Name)"
 }
 ```
 
@@ -982,12 +982,12 @@ git mv oas legacy/oas
 
 **الإجراءات:**
 - فتح `.gitignore`
-- التأكد من إضافة `delete/` إن لزم
+- التأكد من إضافة `ToBeRemoved/` إن لزم
 - التأكد من عدم تجاهل contracts/
 
 **معايير التحقق:**
 - ✅ .gitignore محدث
-- ✅ delete/ مضاف (اختياري)
+- ✅ ToBeRemoved/ مضاف (اختياري)
 - ✅ contracts/ غير مضاف
 
 **النتيجة المتوقعة:**
@@ -1026,7 +1026,7 @@ git mv oas legacy/oas
   - قائمة بجميع الملفات المنقولة
   - قائمة بالمجلدات الجديدة
   - قائمة بالملفات في legacy/
-  - قائمة بالملفات في delete/
+  - قائمة بالملفات في ToBeRemoved/
   - تأكيد نجاح البناء والاختبارات
   - مقارنة قبل وبعد
 - ✅ الهيكل النهائي يطابق الشجرة المعتمدة
@@ -1067,7 +1067,7 @@ Total Estimated Time:    12-25 ساعة عمل فعلية
 ## ⚠️ ملاحظات مهمة
 
 1. **النقل بـ git mv:** جميع عمليات النقل يجب أن تتم بـ `git mv` للحفاظ على التاريخ
-2. **عدم الحذف المباشر:** لا نحذف أي شيء نهائياً، فقط ننقل إلى legacy/ أو delete/
+2. **عدم الحذف المباشر:** لا نحذف أي شيء نهائياً، فقط ننقل إلى legacy/ أو ToBeRemoved/
 3. **التحقق بعد كل مهمة:** يجب التحقق من معايير التحقق قبل الانتقال للمهمة التالية
 4. **الموافقة المطلوبة:** ننتظر موافقة المستخدم بعد كل مهمة
 5. **الدقة 100%:** جميع الأرقام والمعايير يجب أن تكون دقيقة 100%

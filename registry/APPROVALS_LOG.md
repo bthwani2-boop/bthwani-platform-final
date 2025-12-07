@@ -18,6 +18,74 @@
 ---
 # Approvals Log
 
+## DEC-REPO-TREE-APPROVAL-2025-12-06 — Official Approval of Repository Tree Structure
+
+- **Date**: 2025-12-06
+- **Session**: 20251206-REPO-TREE-APPROVAL
+- **Actor**: Platform Governance Committee
+- **Status**: ✅ **APPROVED**
+- **Entity**: PLATFORM-REPOSITORY-STRUCTURE
+- **Action**: OFFICIAL_TREE_STRUCTURE_APPROVAL
+- **Scope**: Approval of complete repository tree structure as single source of truth
+- **Description**:
+  - ✅ Approved repository tree structure from `todolist` (lines 341-494) as official SSoT
+  - ✅ Documented in `config/STRUCT_REPO_TREE_TARGET.json`
+  - ✅ Created official governance decision document
+  - ✅ Activated guards for structure compliance verification
+  - ✅ Integrated structure validation in CI/CD pipeline
+- **Rationale**:
+  - Need for **absolute clarity** on where every file and folder belongs
+  - Prevent structure drift and unauthorized folder creation
+  - Ensure consistent compliance from all developers and AI agents
+  - Strong governance mechanism for repository organization
+  - Single source of truth for all structure decisions
+- **Approved Structure**:
+  - ✅ **20 root directories** with clearly defined purposes
+  - ✅ **7 SSoT locations** for Master_* files (all in contracts/)
+  - ✅ **11 backend services** (srv-dsh, srv-knz, srv-amn, srv-wlt, srv-arb, srv-snd, srv-esf, srv-mrf, srv-kwd, srv-fin, srv-hr)
+  - ✅ **4 mobile apps** (app-user, app-partner, app-captain, app-field)
+  - ✅ **3 web surfaces** (website, webapp, dashboards)
+  - ✅ **6 shared libraries** (api-types, api-clients, core, design-system, ui-kit, shared)
+- **Enforcement**:
+  - ✅ Repository Structure Guard: Active
+  - ✅ Master Files Location Guard: Active
+  - ✅ Legacy Files Guard: Active
+  - ✅ Contracts Integrity Guard: Active
+  - ✅ CI/CD integration: All guards run on every PR
+- **Artifacts**:
+  - `docs/dec/DEC-REPO-TREE-APPROVAL-2025-12-06.md` — Official decision document
+  - `config/STRUCT_REPO_TREE_TARGET.json` — Structural SSoT definition
+  - `scripts/guards/repo-structure-guard.ps1` — Structure validation guard
+  - `scripts/guards/master-files-location-guard.ps1` — Master files location guard
+- **References**:
+  - Decision: `docs/dec/DEC-REPO-TREE-APPROVAL-2025-12-06.md`
+  - Structure Definition: `config/STRUCT_REPO_TREE_TARGET.json`
+  - Structure Documentation: `docs/REPO_STRUCTURE_AND_SSOT.md`
+  - Guards Documentation: `scripts/guards/README.md`
+  - SSoT Index: `registry/SSoT_INDEX.json`
+  - Original Tree: `todolist` (lines 341-494)
+- **Mandatory Rules**:
+  - ❌ **PROHIBITED**: Creating folders/files outside approved tree
+  - ❌ **PROHIBITED**: Changing names of root directories
+  - ✅ **REQUIRED**: Place any new file in correct path per tree
+  - ✅ **REQUIRED**: Use `git mv` when moving existing files
+  - ✅ **REQUIRED**: Request governance decision (DEC-*) for any tree changes
+- **Impact**:
+  - ✅ Absolute clarity on file/folder locations
+  - ✅ Automatic error prevention through guards
+  - ✅ Consistent compliance from all developers
+  - ✅ Strong governance for organizational structure
+  - ✅ All AI agents must comply with approved tree
+- **Notes**:
+  - This decision is **MANDATORY** for all developers, systems, and processes
+  - All future additions must comply with approved structure
+  - Any violation will be automatically detected by guards
+  - Tree changes require new governance decision (DEC-*)
+  - Guards run automatically in CI/CD on every PR
+  - Monthly audits ensure ongoing compliance
+
+---
+
 ## DEC-PARTNER-PORTAL-CANCELLATION-2025-12-04 — Cancellation of Web Partner Portal
 
 - **Date**: 2025-12-04

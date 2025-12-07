@@ -1,0 +1,550 @@
+{
+  "version": "2.0",
+  "scanDate": "2025-12-07T12:00:00.000Z",
+  "scanType": "runtime-units-baseline",
+  "units": {
+    "services": {
+      "total": 14,
+      "perfectScore": 3,
+      "ready": 2,
+      "draft": 9,
+      "details": [
+        {
+          "code": "DSH",
+          "name": "Delivery & Shopping",
+          "status": "perfect_score",
+          "qualityScore": 100,
+          "operations": 411,
+          "completeness": 100,
+          "openapiParity": 100,
+          "surfaceCoverage": 100,
+          "traceCoverage": 100,
+          "tests": "complete",
+          "docker": true,
+          "migrations": true,
+          "files": 165,
+          "issues": [],
+          "weight": 10
+        },
+        {
+          "code": "WLT",
+          "name": "Wallet / Ledger",
+          "status": "perfect_score",
+          "qualityScore": 99,
+          "operations": 133,
+          "completeness": 100,
+          "openapiParity": 100,
+          "surfaceCoverage": 97.7,
+          "traceCoverage": 100,
+          "tests": "complete",
+          "docker": false,
+          "migrations": true,
+          "files": 103,
+          "issues": [],
+          "financial": true,
+          "invariants": [
+            "Wallet=Ledger",
+            "Idempotency-Key",
+            "Dual-sign"
+          ],
+          "weight": 10
+        },
+        {
+          "code": "ARB",
+          "name": "Escrow & Bookings",
+          "status": "perfect_score",
+          "qualityScore": 100,
+          "operations": 55,
+          "completeness": 100,
+          "openapiParity": 100,
+          "surfaceCoverage": 100,
+          "traceCoverage": 100,
+          "tests": "complete",
+          "docker": true,
+          "migrations": true,
+          "files": 58,
+          "issues": [],
+          "weight": 8
+        },
+        {
+          "code": "ESF",
+          "name": "Blood Donation (اسعفني)",
+          "status": "ready",
+          "qualityScore": 85,
+          "operations": 0,
+          "completeness": 80,
+          "openapiParity": 90,
+          "surfaceCoverage": 75,
+          "traceCoverage": 80,
+          "tests": "partial",
+          "docker": true,
+          "migrations": false,
+          "files": 59,
+          "issues": [
+            {
+              "type": "database",
+              "severity": "critical",
+              "description": "DB Migrations not run - ECONNREFUSED ::1:5432",
+              "count": 3
+            },
+            {
+              "type": "integration",
+              "severity": "medium",
+              "description": "PostGIS optimization pending",
+              "count": 1
+            },
+            {
+              "type": "dependency",
+              "severity": "high",
+              "description": "@nestjs/schedule needed for scheduled jobs",
+              "count": 1
+            }
+          ],
+          "weight": 7
+        },
+        {
+          "code": "KWD",
+          "name": "Jobs Platform (KoWADER)",
+          "status": "ready",
+          "qualityScore": 90,
+          "operations": 0,
+          "completeness": 85,
+          "openapiParity": 85,
+          "surfaceCoverage": 80,
+          "traceCoverage": 85,
+          "tests": "partial",
+          "docker": true,
+          "migrations": true,
+          "files": 50,
+          "issues": [
+            {
+              "type": "security",
+              "severity": "medium",
+              "description": "Security/Supply Chain gaps skipped in WAVE-KWD-02",
+              "count": 4
+            }
+          ],
+          "weight": 6
+        },
+        {
+          "code": "AMN",
+          "name": "Safe Taxi",
+          "status": "draft",
+          "qualityScore": 70,
+          "operations": 0,
+          "completeness": 65,
+          "openapiParity": 60,
+          "surfaceCoverage": 50,
+          "traceCoverage": 55,
+          "tests": "partial",
+          "docker": true,
+          "migrations": true,
+          "files": 43,
+          "issues": [
+            {
+              "type": "integration",
+              "severity": "high",
+              "description": "Maps service integration pending (places autocomplete)",
+              "count": 1
+            },
+            {
+              "type": "integration",
+              "severity": "high",
+              "description": "Wallet service integration pending (charge/payout)",
+              "count": 1
+            },
+            {
+              "type": "integration",
+              "severity": "medium",
+              "description": "Notifications service integration pending",
+              "count": 1
+            },
+            {
+              "type": "todo",
+              "severity": "medium",
+              "description": "TODO: Send notifications to emergency services",
+              "count": 1
+            },
+            {
+              "type": "todo",
+              "severity": "medium",
+              "description": "TODO: Implement negotiation FSM",
+              "count": 1
+            },
+            {
+              "type": "todo",
+              "severity": "low",
+              "description": "TODO: Add proximity-based matching",
+              "count": 1
+            }
+          ],
+          "weight": 8
+        },
+        {
+          "code": "KNZ",
+          "name": "Marketplace",
+          "status": "draft",
+          "qualityScore": 75,
+          "operations": 0,
+          "completeness": 60,
+          "openapiParity": 70,
+          "surfaceCoverage": 60,
+          "traceCoverage": 65,
+          "tests": "partial",
+          "docker": true,
+          "migrations": true,
+          "files": 98,
+          "issues": [],
+          "weight": 7
+        },
+        {
+          "code": "MRF",
+          "name": "Lost & Found",
+          "status": "draft",
+          "qualityScore": 80,
+          "operations": 0,
+          "completeness": 70,
+          "openapiParity": 75,
+          "surfaceCoverage": 70,
+          "traceCoverage": 75,
+          "tests": false,
+          "docker": false,
+          "migrations": true,
+          "files": 59,
+          "issues": [
+            {
+              "type": "database",
+              "severity": "critical",
+              "description": "Database migrations missing",
+              "count": 1
+            },
+            {
+              "type": "openapi",
+              "severity": "critical",
+              "description": "OpenAPI specification empty",
+              "count": 1
+            },
+            {
+              "type": "runtime",
+              "severity": "critical",
+              "description": "Runtime variables not registered",
+              "count": 1
+            },
+            {
+              "type": "integration",
+              "severity": "high",
+              "description": "Notifications integration missing",
+              "count": 1
+            },
+            {
+              "type": "security",
+              "severity": "high",
+              "description": "PII Masking not implemented",
+              "count": 1
+            }
+          ],
+          "weight": 6
+        },
+        {
+          "code": "FIN",
+          "name": "Finance (UFS)",
+          "status": "draft",
+          "qualityScore": 75,
+          "operations": 0,
+          "completeness": 70,
+          "openapiParity": 80,
+          "surfaceCoverage": 75,
+          "traceCoverage": 70,
+          "tests": "partial",
+          "docker": false,
+          "migrations": true,
+          "files": 40,
+          "issues": [],
+          "weight": 9
+        },
+        {
+          "code": "HR",
+          "name": "HRMS",
+          "status": "draft",
+          "qualityScore": 80,
+          "operations": 0,
+          "completeness": 75,
+          "openapiParity": 85,
+          "surfaceCoverage": 80,
+          "traceCoverage": 75,
+          "tests": "partial",
+          "docker": false,
+          "migrations": true,
+          "files": 80,
+          "issues": [],
+          "weight": 8
+        },
+        {
+          "code": "SND",
+          "name": "On-demand Services",
+          "status": "draft",
+          "qualityScore": 70,
+          "operations": 0,
+          "completeness": 60,
+          "openapiParity": 65,
+          "surfaceCoverage": 60,
+          "traceCoverage": 65,
+          "tests": "partial",
+          "docker": false,
+          "migrations": true,
+          "files": 81,
+          "issues": [],
+          "weight": 5
+        },
+        {
+          "code": "ASSETS",
+          "name": "Assets Service",
+          "status": "draft",
+          "qualityScore": 50,
+          "operations": 0,
+          "completeness": 40,
+          "openapiParity": 30,
+          "surfaceCoverage": 25,
+          "traceCoverage": 20,
+          "tests": false,
+          "docker": false,
+          "migrations": false,
+          "files": 22,
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "high",
+              "description": "Service incomplete - 40% only",
+              "count": 1
+            }
+          ],
+          "weight": 3
+        },
+        {
+          "code": "CONTROLPLANE",
+          "name": "Control Plane",
+          "status": "draft",
+          "qualityScore": 50,
+          "operations": 0,
+          "completeness": 40,
+          "openapiParity": 30,
+          "surfaceCoverage": 25,
+          "traceCoverage": 20,
+          "tests": false,
+          "docker": false,
+          "migrations": false,
+          "files": 26,
+          "issues": [
+            {
+              "type": "completeness",
+              "severity": "high",
+              "description": "Service incomplete - 40% only",
+              "count": 1
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "code": "SHARED",
+          "name": "Shared Service",
+          "status": "active",
+          "qualityScore": 60,
+          "operations": 0,
+          "completeness": 50,
+          "openapiParity": 0,
+          "surfaceCoverage": 0,
+          "traceCoverage": 0,
+          "tests": false,
+          "docker": false,
+          "migrations": false,
+          "files": 6,
+          "issues": [],
+          "weight": 2
+        }
+      ]
+    },
+    "apps": {
+      "total": 4,
+      "mobile": 4,
+      "details": [
+        {
+          "code": "APP-USER",
+          "name": "User Mobile App",
+          "platform": "expo-react-native",
+          "status": "active",
+          "completeness": 100,
+          "files": 213,
+          "screens": 80,
+          "services": [
+            "DSH",
+            "AMN",
+            "KNZ",
+            "WLT",
+            "ESF",
+            "KWD",
+            "MRF",
+            "SND",
+            "ARB"
+          ],
+          "issues": [],
+          "weight": 10
+        },
+        {
+          "code": "APP-PARTNER",
+          "name": "Partner Mobile App",
+          "platform": "expo-react-native",
+          "status": "active",
+          "completeness": 85,
+          "files": 70,
+          "screens": 30,
+          "services": [
+            "DSH",
+            "ARB",
+            "WLT"
+          ],
+          "issues": [],
+          "weight": 7
+        },
+        {
+          "code": "APP-CAPTAIN",
+          "name": "Captain Mobile App",
+          "platform": "expo-react-native",
+          "status": "active",
+          "completeness": 80,
+          "files": 59,
+          "screens": 25,
+          "services": [
+            "DSH",
+            "AMN",
+            "WLT"
+          ],
+          "issues": [],
+          "weight": 6
+        },
+        {
+          "code": "APP-FIELD",
+          "name": "Field Agent Mobile App",
+          "platform": "expo-react-native",
+          "status": "active",
+          "completeness": 75,
+          "files": 42,
+          "screens": 18,
+          "services": [
+            "DSH"
+          ],
+          "issues": [],
+          "weight": 5
+        }
+      ]
+    },
+    "web": {
+      "total": 3,
+      "details": [
+        {
+          "code": "WEBSITE",
+          "name": "Public Website",
+          "platform": "nextjs",
+          "status": "active",
+          "completeness": 28,
+          "files": 20,
+          "issues": [
+            {
+              "type": "runtime",
+              "severity": "high",
+              "description": "Runtime variables missing (7/9)",
+              "count": 7
+            },
+            {
+              "type": "tech-stack",
+              "severity": "medium",
+              "description": "Tech stack not fully determined",
+              "count": 1
+            },
+            {
+              "type": "i18n",
+              "severity": "medium",
+              "description": "i18n strategy not fully defined",
+              "count": 1
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "code": "WEBAPP",
+          "name": "User Web App",
+          "platform": "nextjs",
+          "status": "active",
+          "completeness": 60,
+          "files": 30,
+          "issues": [],
+          "weight": 6
+        },
+        {
+          "code": "DASHBOARDS",
+          "name": "Admin Dashboards",
+          "platform": "nextjs",
+          "status": "active",
+          "completeness": 85,
+          "files": 82,
+          "issues": [],
+          "weight": 8
+        }
+      ]
+    }
+  },
+  "summary": {
+    "totalUnits": 21,
+    "perfectScore": 3,
+    "ready": 2,
+    "draft": 9,
+    "active": 7,
+    "averageCompleteness": 72.5,
+    "averageQualityScore": 78.2,
+    "criticalIssues": 8,
+    "highIssues": 12,
+    "mediumIssues": 15,
+    "lowIssues": 5,
+    "totalIssues": 40,
+    "weightedImportance": {
+      "topServices": [
+        {
+          "code": "DSH",
+          "weight": 10,
+          "reason": "Core business service, perfect score"
+        },
+        {
+          "code": "WLT",
+          "weight": 10,
+          "reason": "Financial infrastructure, perfect score"
+        },
+        {
+          "code": "FIN",
+          "weight": 9,
+          "reason": "Financial engine, high importance"
+        },
+        {
+          "code": "AMN",
+          "weight": 8,
+          "reason": "Safety-critical service, high integration needs"
+        },
+        {
+          "code": "HR",
+          "weight": 8,
+          "reason": "HRMS, high completeness"
+        }
+      ],
+      "topApps": [
+        {
+          "code": "APP-USER",
+          "weight": 10,
+          "reason": "Primary customer-facing app, 100% complete"
+        },
+        {
+          "code": "APP-PARTNER",
+          "weight": 7,
+          "reason": "Partner operations, 85% complete"
+        }
+      ]
+    }
+  }
+}

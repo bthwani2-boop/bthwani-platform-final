@@ -15,7 +15,7 @@
 - **63 خانة** تم ملؤها (21 × 3)
 
 ### الملفات المتأثرة
-- ✅ `registry/master-ops/Master_SCREENS_CATALOG.csv` (1 ملف فقط)
+- ✅ `contracts/ui/Master_SCREENS_CATALOG.csv` (1 ملف فقط)
 
 ### النوع
 - ✅ [ENRICH]: ملء خانات فارغة فقط
@@ -229,7 +229,7 @@ $ pnpm exec tsx scripts/check-routes-parity.ts
 ```bash
 $ git diff --stat
 
-registry/master-ops/Master_SCREENS_CATALOG.csv | 77557 +++++++++++-----------
+contracts/ui/Master_SCREENS_CATALOG.csv | 77557 +++++++++++-----------
 1 file changed, 38777 insertions(+), 38780 deletions(-)
 
 ملاحظة: التغيير الكبير بسبب إعادة التنسيق
@@ -241,7 +241,7 @@ registry/master-ops/Master_SCREENS_CATALOG.csv | 77557 +++++++++++-----------
 ## 📁 الملفات الداعمة
 
 ### Backup
-✅ `registry/master-ops/Master_SCREENS_CATALOG.csv.backup_20251202_185955`
+✅ `contracts/ui/Master_SCREENS_CATALOG.csv.backup_20251202_185955`
 
 ### Changelog
 ✅ `reports/dashboards_enrichment_changelog.csv`
@@ -338,7 +338,7 @@ registry/master-ops/Master_SCREENS_CATALOG.csv | 77557 +++++++++++-----------
 
 ```bash
 # إضافة الملفات
-git add registry/master-ops/Master_SCREENS_CATALOG.csv
+git add contracts/ui/Master_SCREENS_CATALOG.csv
 git add reports/
 git add docs/analysis/
 git add docs/changelog/
@@ -356,7 +356,7 @@ git commit -m "feat(dashboards): enrich 21 dashboard screens with Arabic titles,
 - Screens enriched: BI (3), OPS (14), PARTNER (2), SUPPORT (2), FLEET (1)
 
 Files modified:
-- registry/master-ops/Master_SCREENS_CATALOG.csv (21 rows enriched)
+- contracts/ui/Master_SCREENS_CATALOG.csv (21 rows enriched)
 
 Files created:
 - reports/dashboards_* (8 analysis reports)
@@ -390,7 +390,7 @@ Ref: DASH-TASK-101, DASH-TASK-001, DASH-TASK-002, DASH-TASK-003, DASH-TASK-004"
 
 ```bash
 # حذف backup (إذا أردت)
-rm registry/master-ops/Master_SCREENS_CATALOG.csv.backup_*
+rm contracts/ui/Master_SCREENS_CATALOG.csv.backup_*
 
 # نقل التقارير إلى archive (إذا أردت)
 mkdir -p reports/archive/dashboards_intake_20251202
@@ -436,7 +436,7 @@ mv reports/dashboards_* reports/archive/dashboards_intake_20251202/
 
 ### 3. الـbackup
 ```
-الموقع: registry/master-ops/Master_SCREENS_CATALOG.csv.backup_20251202_185955
+الموقع: contracts/ui/Master_SCREENS_CATALOG.csv.backup_20251202_185955
 الحجم: نفس الحجم (~مساوي للأصلي)
 الاستخدام: للتراجع إذا لزم الأمر
 ```

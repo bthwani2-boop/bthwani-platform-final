@@ -19,7 +19,7 @@ alwaysApply: false
    - `registry/SSOT_INDEX.json` — حالة الخدمات والتطبيقات واللوحات
    - `runtime/RUNTIME_VARS_CATALOG.csv` — متغيرات التشغيل
    - `oas/services/*/openapi.yaml` — عقود API لكل خدمة
-   - `oas/master/Master_OpenAPI.yaml` — العقد الموحد (يُبنى آلياً)
+   - `contracts/master/Master_OpenAPI.yaml` — العقد الموحد (يُبنى آلياً)
    - `apps/**/SCREENS_CATALOG.csv` — كتالوج الشاشات للتطبيقات
    - `dashboards/**/SCREENS_CATALOG.csv` — كتالوج الشاشات للوحات (⚠️ معظمها [TBD])
    - المستندات في `docs/` — التوثيق الشامل
@@ -230,11 +230,11 @@ alwaysApply: false
 ### Wave 5 — Master OpenAPI + Source Kit (جاري)
 
 **الحالة الفعلية:**
-- ⏳ بناء `oas/master/Master_OpenAPI.yaml` من ملفات الخدمات (قيد التطوير)
+- ⏳ بناء `contracts/master/Master_OpenAPI.yaml` من ملفات الخدمات (قيد التطوير)
 - ⏳ إعداد حزمة `KIT.zip` (قيد التطوير)
 
 **العمل:**
-- بناء `oas/master/Master_OpenAPI.yaml` من ملفات الخدمات.
+- بناء `contracts/master/Master_OpenAPI.yaml` من ملفات الخدمات.
 - إعداد حزمة `KIT.zip` تحتوي على:
   - ملفات OAS (master + per-service).
   - ملف VARS.

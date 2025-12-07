@@ -54,7 +54,7 @@
    - إلى: `registry/master/OPS_MASTER_METADATA.md`
 
 10. ✅ **النسخ الاحتياطية (7 ملفات)**
-    - إلى: `delete/`
+    - إلى: `ToBeRemoved/`
 
 ---
 
@@ -92,7 +92,7 @@
    - reports/ يحتوي على التقارير الرسمية فقط
 
 3. ✅ **artifacts/**
-   - تم نقل artifacts/derived إلى delete/
+   - تم نقل artifacts/derived إلى ToBeRemoved/
    - artifacts/final-build/ موجود فقط
 
 4. ✅ **oas/**
@@ -104,7 +104,7 @@
    - Master_SERVICES_CLASSIFICATION_MATRIX.json في موقعه الصحيح
 
 6. ✅ **.gitignore**
-   - delete/ مضاف
+   - ToBeRemoved/ مضاف
    - contracts/ غير موجود (صحيح)
 
 7. ✅ **README.md**
@@ -171,7 +171,7 @@ legacy/
 ├── oas/ ✅
 └── reports/ ✅
 
-delete/
+ToBeRemoved/
 └── (ملفات مرشحة للحذف) ✅
 ```
 

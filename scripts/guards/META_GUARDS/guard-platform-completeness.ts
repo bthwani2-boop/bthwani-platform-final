@@ -97,7 +97,7 @@ function readServicesStatus(): ServiceStatus[] {
     const hasControllers = fs.existsSync(path.join(srcPath, 'interfaces', 'controllers'));
     const hasDTOs = fs.existsSync(path.join(srcPath, 'interfaces', 'dto'));
     // Check for migrations - look for service code in filename (case-insensitive)
-    const migrationsDir = path.join(process.cwd(), 'migrations');
+    const migrationsDir = path.join(process.cwd(), 'infra', 'migrations');
     const hasMigrations =
       fs.existsSync(migrationsDir) &&
       fs

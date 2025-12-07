@@ -99,7 +99,7 @@ if (Test-Path OFFICIAL_PLATFORM_REPORT.md) {
 Get-ChildItem -Path artifacts -Directory | Where-Object {
     $_.Name -ne "final-build"
 } | ForEach-Object {
-    git mv $_.FullName "delete/artifacts_$($_.Name)"
+    git mv $_.FullName "ToBeRemoved/artifacts_$($_.Name)"
 }
 ```
 
@@ -144,7 +144,7 @@ if (Test-Path oas) {
 
 **التحقق:**
 - ✅ .gitignore محدث
-- ✅ delete/ مضاف (اختياري)
+- ✅ ToBeRemoved/ مضاف (اختياري)
 - ✅ contracts/ غير مضاف
 
 ---
@@ -172,7 +172,7 @@ if (Test-Path oas) {
   - قائمة بجميع الملفات المنقولة
   - قائمة بالمجلدات الجديدة
   - قائمة بالملفات في legacy/
-  - قائمة بالملفات في delete/
+  - قائمة بالملفات في ToBeRemoved/
   - تأكيد نجاح البناء والاختبارات
   - مقارنة قبل وبعد
 
@@ -189,7 +189,7 @@ if (Test-Path oas) {
 2. نقل OFFICIAL_PLATFORM_REPORT.md من الجذر
 
 ### Batch 3: تنظيف artifacts/ و oas/
-1. نقل artifacts المؤقتة إلى delete/
+1. نقل artifacts المؤقتة إلى ToBeRemoved/
 2. نقل oas/ إلى legacy/oas/
 
 ### Batch 4: التحقق النهائي

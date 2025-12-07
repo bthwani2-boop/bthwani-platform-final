@@ -1,4 +1,4 @@
-﻿# GIT_MV Diagnostic (Simple)
+# GIT_MV Diagnostic (Simple)
 
 *RepoRoot:* `C:\Users\b\Documents\GitHub\bthwani-platform`
 
@@ -39,7 +39,7 @@
         ?? WAVE2_DEEP_ANALYSIS_REPORT.md
         ?? WAVE2_EXECUTION_PLAN.md
         ?? contracts/
-        ?? delete/
+        ?? ToBeRemoved/
         ?? health-check-2.txt
         ?? health-check.txt
         ?? immutable/

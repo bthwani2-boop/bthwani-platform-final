@@ -25,7 +25,7 @@
 **الإحصائيات:**
 - الملفات المنقولة: 25+ ملف
 - المجلدات المنظفة: 6 مجلدات
-- النسخ الاحتياطية: 7 ملفات → delete/
+- النسخ الاحتياطية: 7 ملفات → ToBeRemoved/
 
 ---
 
@@ -52,7 +52,7 @@
 **المهام المكتملة:**
 - backups/ و snapshots/ في legacy/
 - reports/ نظيف (OFFICIAL_PLATFORM_REPORT.md → legacy/reports/)
-- artifacts/ نظيف (derived → delete/)
+- artifacts/ نظيف (derived → ToBeRemoved/)
 - oas/ في legacy/
 - registry/ منظم
 - .gitignore محدث
@@ -102,7 +102,7 @@ legacy/
 ├── oas/ ✅
 └── reports/ ✅
 
-delete/
+ToBeRemoved/
 └── (ملفات مرشحة للحذف) ✅
 ```
 

@@ -1,8 +1,9 @@
-# Delete Directory
+# ToBeRemoved Directory
 
 **Purpose:** Temporary collection of files candidate for deletion  
 **Created:** 2025-12-05  
-**Status:** ✅ ACTIVE
+**Status:** ✅ ACTIVE  
+**Renamed:** 2025-12-06 (from delete/ to ToBeRemoved/)
 
 ## Purpose
 
@@ -33,16 +34,16 @@ Files that meet one or more of these criteria:
 ## Process
 
 1. **Identify**: File meets deletion criteria
-2. **Move**: Move to delete/ (not copy)
+2. **Move**: Move to ToBeRemoved/ (not copy)
 3. **Document**: Add note in this README about what was moved and why
 4. **Review**: Human review after 30 days
 5. **Delete**: Final deletion after approval
 
 ## Safety
 
-- Files in delete/ are NOT used by any code
-- Files in delete/ are NOT referenced by any scripts
-- Files in delete/ are NOT part of SSOT or governance
+- Files in ToBeRemoved/ are NOT used by any code
+- Files in ToBeRemoved/ are NOT referenced by any scripts
+- Files in ToBeRemoved/ are NOT part of SSOT or governance
 
 ## Cleanup Schedule
 
@@ -54,5 +55,5 @@ Files that meet one or more of these criteria:
 
 This directory is **NOT SSOT**. It's a temporary staging area for deletion candidates.
 
-**Last Updated:** 2025-12-05  
+**Last Updated:** 2025-12-06  
 **Maintainer:** Platform Governance

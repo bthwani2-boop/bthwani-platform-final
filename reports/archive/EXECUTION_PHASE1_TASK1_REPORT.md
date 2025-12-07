@@ -81,7 +81,7 @@
 ⚠️ snapshots/          (يجب نقله إلى legacy/snapshots/)
 ⚠️ ci/                 (قد يكون جزء من config/)
 ⚠️ decisions/          (قد يكون جزء من docs/dec/)
-⚠️ delete/             (مؤقت - OK)
+⚠️ ToBeRemoved/             (مؤقت - OK)
 ⚠️ docker/             (قد يكون جزء من infra/docker/)
 ⚠️ governance/         (قد يكون جزء من docs/governance/)
 ⚠️ migrations/         (قد يكون جزء من infra/migrations/)
@@ -144,7 +144,7 @@
    - `shared/` → `libs/shared/` (أو الحفاظ عليها منفصلة)
 
 4. **مؤقتة/يحتاج مراجعة**:
-   - `delete/` (مؤقت - OK)
+   - `ToBeRemoved/` (مؤقت - OK)
    - `patches/` (مؤقت - OK)
    - `updatedssot/` (تقارير - يحتاج نقل)
    - `ops/` (غير واضح)
@@ -201,9 +201,9 @@ Overall Status:            ✅ STRUCTURE COMPLIANT
 ### Priority 2: تنظيف الملفات المؤقتة
 
 ```
-□ Delete COMMIT_ATTEMPT_LOG.md
-□ Delete COMMIT_SUCCESS.md
-□ Delete test-output.txt
+□ ToBeRemoved COMMIT_ATTEMPT_LOG.md
+□ ToBeRemoved COMMIT_SUCCESS.md
+□ ToBeRemoved test-output.txt
 ```
 
 ### Priority 3: مراجعة المجلدات الزائدة

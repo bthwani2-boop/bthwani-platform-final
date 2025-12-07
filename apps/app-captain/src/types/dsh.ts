@@ -1,5 +1,3 @@
-import { colors } from '../../../lib/tokens';
-
 /**
  * DSH (Delivery & Shopping) Types for Captain
  */

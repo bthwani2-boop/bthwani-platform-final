@@ -211,7 +211,7 @@ bthwani-platform/
 │  ├─ backups/           Backup files
 │  └─ snapshots/         Snapshot files
 │
-├─ delete/                Files marked for deletion (review pending)
+├─ ToBeRemoved/           Files marked for deletion (review pending)
 │
 └─ docs/                  Documentation
    ├─ architecture/      Architecture docs
@@ -227,7 +227,7 @@ bthwani-platform/
 - **`scripts/`**: Analysis and execution automation
 - **`reports/`**: Official platform reports and execution summaries
 - **`artifacts/`**: Final build snapshots (immutable)
-- **`legacy/`**: Legacy and archived content (oas/, backups/, snapshots/)
-- **`delete/`**: Files marked for deletion (review pending)
+- **`legacy/`**: Legacy and archived content (oas/, backups/, snapshots/, old reports/)
+- **`ToBeRemoved/`**: Files marked for deletion (review pending)
 
 For detailed information about each directory, see its README.md file.

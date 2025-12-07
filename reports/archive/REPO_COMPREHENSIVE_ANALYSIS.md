@@ -84,7 +84,7 @@
   - Size: 6.78 KB
   - Subdirectories: 0
 
-- **delete/**
+- **ToBeRemoved/**
   - Files: 1
   - Size: 1.80 KB
   - Subdirectories: 0
@@ -2380,13 +2380,13 @@
   decisions\DEC-PARTNER-PORTAL-CANCELLATION-2025-12-04.md (5.17 KB)
 ```
 
-#### `delete/`
+#### `ToBeRemoved/`
 
 **Files:** 1 | **Size:** 1.80 KB
 
 **Files:**
 ```
-  delete\README.md (1.80 KB)
+  ToBeRemoved\README.md (1.80 KB)
 ```
 
 #### `docker/`
@@ -4990,7 +4990,7 @@
   contracts/
   dashboards/
   decisions/
-  delete/
+  ToBeRemoved/
   docker/
   docs/
   governance/
@@ -5240,7 +5240,7 @@
   scripts\run-master-ops-migration.ps1 (8.06 KB)
   scripts\run-repo-orchestrator.ps1 (1.31 KB)
   scripts\run-traceability-health-suite.ps1 (1.65 KB)
-  scripts\sanitize-master-ops-delete-plan.ps1 (1.73 KB)
+  scripts\sanitize-master-ops-ToBeRemoved-plan.ps1 (1.73 KB)
   scripts\security-test-dsh-orders.ts (4.85 KB)
   scripts\setup-observability.js (5.75 KB)
   scripts\ssot_automated_maintenance.ps1 (9.28 KB)
@@ -12971,7 +12971,7 @@ dashboards\OPERATIONS_SUMMARY.md
 dashboards\README.md
 decisions\DEC-OAS-BRIDGE-2025-11-20.md
 decisions\DEC-PARTNER-PORTAL-CANCELLATION-2025-12-04.md
-delete\README.md
+ToBeRemoved\README.md
 docker-compose.production.yml
 docker-compose.yml
 docker\.dockerignore
@@ -14376,7 +14376,7 @@ scripts\run-full-ops-suite.ps1
 scripts\run-master-ops-migration.ps1
 scripts\run-repo-orchestrator.ps1
 scripts\run-traceability-health-suite.ps1
-scripts\sanitize-master-ops-delete-plan.ps1
+scripts\sanitize-master-ops-ToBeRemoved-plan.ps1
 scripts\security-test-dsh-orders.ts
 scripts\setup-observability.js
 scripts\ssot_automated_maintenance.ps1
@@ -16171,7 +16171,7 @@ dashboards\hub-finance
 dashboards\hub-ops
 dashboards\hub-partner
 decisions
-delete
+ToBeRemoved
 docker
 docs
 docs\analysis

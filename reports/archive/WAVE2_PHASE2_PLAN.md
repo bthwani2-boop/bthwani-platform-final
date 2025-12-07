@@ -31,7 +31,7 @@
 1. فحص كل تطبيق (app-user, app-partner, app-captain, app-field)
 2. تحديد الملفات/المجلدات المرشحة للنقل
 3. نقل الملفات القديمة إلى `legacy/apps/`
-4. نقل الملفات التجريبية إلى `delete/`
+4. نقل الملفات التجريبية إلى `ToBeRemoved/`
 
 ---
 
@@ -47,7 +47,7 @@
 1. فحص كل سطح ويب (website, webapp, dashboards)
 2. تحديد الملفات/المجلدات المرشحة للنقل
 3. نقل الملفات القديمة إلى `legacy/web/`
-4. نقل الملفات التجريبية إلى `delete/`
+4. نقل الملفات التجريبية إلى `ToBeRemoved/`
 
 ---
 
@@ -63,7 +63,7 @@
 1. فحص كل خدمة (srv-dsh, srv-knz, srv-amn, srv-wlt, srv-arb, srv-snd, srv-esf, srv-mrf, srv-kwd, srv-fin, srv-hr)
 2. تحديد الملفات/المجلدات المرشحة للنقل
 3. نقل الملفات القديمة إلى `legacy/services/`
-4. نقل الملفات التجريبية إلى `delete/`
+4. نقل الملفات التجريبية إلى `ToBeRemoved/`
 
 ---
 

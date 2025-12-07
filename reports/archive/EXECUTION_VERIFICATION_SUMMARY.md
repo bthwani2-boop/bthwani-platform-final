@@ -48,7 +48,7 @@ Status:                  ✅ CERTIFIED
 - ✅ contracts/ (6 subfolders)
 - ✅ TRACEABILITY/ (3 subfolders)
 - ✅ immutable/
-- ✅ delete/ (with README)
+- ✅ ToBeRemoved/ (with README)
 - ✅ n8n/
 - ✅ infra/ (+3 subfolders)
 - ✅ docs/ (+6 subfolders)

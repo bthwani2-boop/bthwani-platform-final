@@ -3,7 +3,7 @@
 
 param(
     [switch]$DryRun,
-    [string]$LogFile = "logs/artifacts_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+    [string]$LogFile = "traces/artifacts_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
 )
 
 Write-Host "=== Cleanup artifacts/final-build/ ===" -ForegroundColor Cyan
@@ -39,7 +39,7 @@ $keepFiles = @(
 
 # Directories to KEEP
 $keepDirs = @(
-    "logs"
+    "traces"
 )
 
 $movedCount = 0

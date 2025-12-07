@@ -1,4 +1,20 @@
 {
+  "_metadata": {
+    "decision_id": "DEC-REPO-TREE-APPROVAL-2025-12-06",
+    "decision_date": "2025-12-06",
+    "approval_status": "APPROVED",
+    "approved_by": "Platform Governance Committee",
+    "decision_document": "docs/dec/DEC-REPO-TREE-APPROVAL-2025-12-06.md",
+    "approvals_log": "registry/APPROVALS_LOG.md",
+    "version": "1.0.0",
+    "is_mandatory": true,
+    "enforcement": {
+      "guards_active": true,
+      "ci_cd_integration": true,
+      "pre_commit_hooks": false,
+      "periodic_audits": "monthly"
+    }
+  },
   "approved_tree": {
     "root": "/",
     "structure": {
@@ -89,8 +105,29 @@
       }
     }
   },
-  "last_updated": "2025-12-05T12:00:00Z",
-  "version": "1.0",
+  "last_updated": "2025-12-06T12:00:00Z",
+  "version": "1.0.0",
   "wave": "Wave 2: Full Tree Cleanup & Reconciliation",
-  "status": "approved"
+  "status": "APPROVED",
+  "mandatory_rules": {
+    "no_folders_outside_tree": true,
+    "no_root_directory_renaming": true,
+    "all_new_files_in_correct_path": true,
+    "use_git_mv_for_moves": true,
+    "governance_decision_required_for_changes": true
+  },
+  "ssot_locations": {
+    "Master_OpenAPI.yaml": "contracts/master/Master_OpenAPI.yaml",
+    "Master_SCREENS_CATALOG.csv": "contracts/ui/Master_SCREENS_CATALOG.csv",
+    "Master_TRACEABILITY.csv": "contracts/trace/Master_TRACEABILITY.csv",
+    "Master_RUNTIME_VARS_CATALOG.csv": "contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv",
+    "IA_MAP.json": "contracts/ia/IA_MAP.json",
+    "STRUCT_REPO_TREE_TARGET.json": "config/STRUCT_REPO_TREE_TARGET.json"
+  },
+  "guards": {
+    "repository_structure": "scripts/guards/repo-structure-guard.ps1",
+    "master_files_location": "scripts/guards/master-files-location-guard.ps1",
+    "legacy_files": "scripts/guards/legacy-files-guard.js",
+    "contracts_integrity": "scripts/guards/contracts-integrity-guard.js"
+  }
 }

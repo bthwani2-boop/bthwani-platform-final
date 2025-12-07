@@ -1,0 +1,373 @@
+{
+  "version": "2.0",
+  "scanDate": "2025-12-07T12:00:00.000Z",
+  "scanType": "problem-map",
+  "problemCategories": {
+    "infrastructure": {
+      "id": "CAT-INFRA",
+      "name": "Infrastructure & Database",
+      "severity": "critical",
+      "count": 2,
+      "problems": [
+        "PROB-CRIT-001",
+        "PROB-CRIT-002"
+      ],
+      "impact": "Services cannot be deployed or tested",
+      "risk": "high",
+      "wave": "WAVE-0",
+      "priority": 1,
+      "affectedServices": ["ESF", "MRF"],
+      "estimatedEffort": "2-3 days",
+      "blocking": true
+    },
+    "apiContract": {
+      "id": "CAT-API",
+      "name": "API Contract & Specifications",
+      "severity": "critical",
+      "count": 1,
+      "problems": [
+        "PROB-CRIT-003"
+      ],
+      "impact": "No API contract defined",
+      "risk": "high",
+      "wave": "WAVE-0",
+      "priority": 2,
+      "affectedServices": ["MRF"],
+      "estimatedEffort": "1 day",
+      "blocking": true
+    },
+    "configuration": {
+      "id": "CAT-CONFIG",
+      "name": "Runtime Configuration",
+      "severity": "critical",
+      "count": 2,
+      "problems": [
+        "PROB-CRIT-004",
+        "PROB-HIGH-007"
+      ],
+      "impact": "Services cannot be configured properly",
+      "risk": "high",
+      "wave": "WAVE-0",
+      "priority": 3,
+      "affectedServices": ["MRF", "WEBSITE"],
+      "estimatedEffort": "1-2 days",
+      "blocking": true
+    },
+    "integration": {
+      "id": "CAT-INTEG",
+      "name": "Service Integration",
+      "severity": "high",
+      "count": 5,
+      "problems": [
+        "PROB-HIGH-001",
+        "PROB-HIGH-002",
+        "PROB-HIGH-003",
+        "PROB-MED-001",
+        "PROB-MED-004"
+      ],
+      "impact": "Features incomplete, services not fully functional",
+      "risk": "medium",
+      "wave": "WAVE-1",
+      "priority": 4,
+      "affectedServices": ["AMN", "MRF", "ESF"],
+      "estimatedEffort": "5-7 days",
+      "blocking": false
+    },
+    "security": {
+      "id": "CAT-SEC",
+      "name": "Security & Privacy",
+      "severity": "high",
+      "count": 2,
+      "problems": [
+        "PROB-HIGH-004",
+        "PROB-MED-006"
+      ],
+      "impact": "Privacy violations, security gaps",
+      "risk": "high",
+      "wave": "WAVE-0",
+      "priority": 5,
+      "affectedServices": ["MRF", "KWD"],
+      "estimatedEffort": "3-4 days",
+      "blocking": true
+    },
+    "completeness": {
+      "id": "CAT-COMPL",
+      "name": "Service Completeness",
+      "severity": "high",
+      "count": 2,
+      "problems": [
+        "PROB-HIGH-005",
+        "PROB-HIGH-006"
+      ],
+      "impact": "Services not usable",
+      "risk": "medium",
+      "wave": "WAVE-2",
+      "priority": 6,
+      "affectedServices": ["ASSETS", "CONTROLPLANE"],
+      "estimatedEffort": "10-14 days",
+      "blocking": false
+    },
+    "codeQuality": {
+      "id": "CAT-QUAL",
+      "name": "Code Quality & TODOs",
+      "severity": "medium",
+      "count": 6,
+      "problems": [
+        "PROB-MED-002",
+        "PROB-MED-003",
+        "PROB-MED-010",
+        "PROB-MED-011",
+        "PROB-MED-012",
+        "PROB-LOW-001"
+      ],
+      "impact": "Features incomplete, technical debt",
+      "risk": "low",
+      "wave": "WAVE-1",
+      "priority": 7,
+      "affectedServices": ["AMN", "DSH"],
+      "estimatedEffort": "4-6 days",
+      "blocking": false
+    },
+    "buildConfig": {
+      "id": "CAT-BUILD",
+      "name": "Build Configuration",
+      "severity": "medium",
+      "count": 1,
+      "problems": [
+        "PROB-MED-009"
+      ],
+      "impact": "Build configuration issues",
+      "risk": "low",
+      "wave": "WAVE-0",
+      "priority": 8,
+      "affectedServices": ["ALL"],
+      "estimatedEffort": "1 hour",
+      "blocking": false
+    },
+    "dependencies": {
+      "id": "CAT-DEP",
+      "name": "Dependencies",
+      "severity": "medium",
+      "count": 1,
+      "problems": [
+        "PROB-MED-005"
+      ],
+      "impact": "Scheduled jobs not working",
+      "risk": "low",
+      "wave": "WAVE-1",
+      "priority": 9,
+      "affectedServices": ["ESF"],
+      "estimatedEffort": "1 hour",
+      "blocking": false
+    },
+    "webPlatform": {
+      "id": "CAT-WEB",
+      "name": "Web Platform Issues",
+      "severity": "medium",
+      "count": 2,
+      "problems": [
+        "PROB-MED-007",
+        "PROB-MED-008"
+      ],
+      "impact": "Implementation unclear, localization incomplete",
+      "risk": "low",
+      "wave": "WAVE-1",
+      "priority": 10,
+      "affectedServices": ["WEBSITE"],
+      "estimatedEffort": "2-3 days",
+      "blocking": false
+    }
+  },
+  "waveMapping": {
+    "WAVE-0": {
+      "name": "Critical Infrastructure & Security",
+      "duration": "1-2 weeks",
+      "priority": 1,
+      "categories": [
+        "CAT-INFRA",
+        "CAT-API",
+        "CAT-CONFIG",
+        "CAT-SEC",
+        "CAT-BUILD"
+      ],
+      "problems": [
+        "PROB-CRIT-001",
+        "PROB-CRIT-002",
+        "PROB-CRIT-003",
+        "PROB-CRIT-004",
+        "PROB-HIGH-004",
+        "PROB-HIGH-007",
+        "PROB-MED-006",
+        "PROB-MED-009"
+      ],
+      "affectedServices": ["ESF", "MRF", "WEBSITE", "KWD"],
+      "estimatedEffort": "8-12 days",
+      "risk": "high",
+      "blocking": true,
+      "description": "Fix critical blockers preventing deployment and security issues"
+    },
+    "WAVE-1": {
+      "name": "Integration & Code Quality",
+      "duration": "2-3 weeks",
+      "priority": 2,
+      "categories": [
+        "CAT-INTEG",
+        "CAT-QUAL",
+        "CAT-DEP",
+        "CAT-WEB"
+      ],
+      "problems": [
+        "PROB-HIGH-001",
+        "PROB-HIGH-002",
+        "PROB-HIGH-003",
+        "PROB-MED-001",
+        "PROB-MED-002",
+        "PROB-MED-003",
+        "PROB-MED-004",
+        "PROB-MED-005",
+        "PROB-MED-007",
+        "PROB-MED-008",
+        "PROB-MED-010",
+        "PROB-MED-011",
+        "PROB-MED-012",
+        "PROB-LOW-001"
+      ],
+      "affectedServices": ["AMN", "MRF", "ESF", "DSH", "WEBSITE"],
+      "estimatedEffort": "12-17 days",
+      "risk": "medium",
+      "blocking": false,
+      "description": "Complete integrations and improve code quality"
+    },
+    "WAVE-2": {
+      "name": "Service Completion",
+      "duration": "2-3 weeks",
+      "priority": 3,
+      "categories": [
+        "CAT-COMPL"
+      ],
+      "problems": [
+        "PROB-HIGH-005",
+        "PROB-HIGH-006"
+      ],
+      "affectedServices": ["ASSETS", "CONTROLPLANE"],
+      "estimatedEffort": "10-14 days",
+      "risk": "low",
+      "blocking": false,
+      "description": "Complete incomplete services to production readiness"
+    }
+  },
+  "riskAssessment": {
+    "critical": {
+      "count": 4,
+      "services": ["ESF", "MRF"],
+      "impact": "Services cannot be deployed",
+      "mitigation": "WAVE-0",
+      "urgency": "immediate"
+    },
+    "high": {
+      "count": 7,
+      "services": ["AMN", "MRF", "ASSETS", "CONTROLPLANE", "WEBSITE"],
+      "impact": "Features incomplete, services not usable",
+      "mitigation": "WAVE-0, WAVE-1, WAVE-2",
+      "urgency": "high"
+    },
+    "medium": {
+      "count": 12,
+      "services": ["AMN", "ESF", "KWD", "WEBSITE", "DSH", "ALL"],
+      "impact": "Technical debt, incomplete features",
+      "mitigation": "WAVE-1",
+      "urgency": "medium"
+    },
+    "low": {
+      "count": 1,
+      "services": ["AMN"],
+      "impact": "Enhancements, nice-to-have",
+      "mitigation": "WAVE-1",
+      "urgency": "low"
+    }
+  },
+  "serviceImpact": {
+    "ESF": {
+      "critical": 1,
+      "high": 0,
+      "medium": 2,
+      "low": 0,
+      "total": 3,
+      "wave": "WAVE-0, WAVE-1",
+      "weight": 7
+    },
+    "MRF": {
+      "critical": 3,
+      "high": 2,
+      "medium": 0,
+      "low": 0,
+      "total": 5,
+      "wave": "WAVE-0",
+      "weight": 6
+    },
+    "AMN": {
+      "critical": 0,
+      "high": 2,
+      "medium": 3,
+      "low": 1,
+      "total": 6,
+      "wave": "WAVE-1",
+      "weight": 8
+    },
+    "ASSETS": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "total": 1,
+      "wave": "WAVE-2",
+      "weight": 3
+    },
+    "CONTROLPLANE": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "total": 1,
+      "wave": "WAVE-2",
+      "weight": 4
+    },
+    "WEBSITE": {
+      "critical": 0,
+      "high": 1,
+      "medium": 2,
+      "low": 0,
+      "total": 3,
+      "wave": "WAVE-0, WAVE-1",
+      "weight": 4
+    },
+    "KWD": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "total": 1,
+      "wave": "WAVE-0",
+      "weight": 6
+    },
+    "DSH": {
+      "critical": 0,
+      "high": 0,
+      "medium": 3,
+      "low": 0,
+      "total": 3,
+      "wave": "WAVE-1",
+      "weight": 10
+    }
+  },
+  "summary": {
+    "totalProblems": 26,
+    "totalCategories": 10,
+    "totalWaves": 3,
+    "criticalServices": ["ESF", "MRF"],
+    "highPriorityServices": ["AMN", "MRF", "ASSETS", "CONTROLPLANE", "WEBSITE"],
+    "estimatedTotalEffort": "30-43 days",
+    "blockingIssues": 8,
+    "nonBlockingIssues": 18
+  }
+}

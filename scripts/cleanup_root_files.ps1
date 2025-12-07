@@ -4,7 +4,7 @@
 param(
     [switch]$DryRun,
     [switch]$CreateBackup,
-    [string]$LogFile = "logs/root_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+    [string]$LogFile = "traces/root_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
 )
 
 Write-Host "=== Root Files Cleanup Script ===" -ForegroundColor Cyan

@@ -15,7 +15,7 @@ This execution plan provides a detailed, step-by-step guide for implementing Wav
 ## Execution Principles
 
 1. **Use `git mv` only** - Preserve git history for all moves
-2. **No deletion** - Move to `legacy/` or `delete/` instead
+2. **No deletion** - Move to `legacy/` or `ToBeRemoved/` instead
 3. **Batch execution** - Complete one batch before starting the next
 4. **Verify after each batch** - Run lint, test, build checks
 5. **Update imports/paths** - Fix broken references after moves
@@ -70,39 +70,39 @@ mkdir -p contracts/ia
 - `git mv registry/master-ops/Master_SCREENS_CATALOG.csv contracts/ui/Master_SCREENS_CATALOG.csv`
 - Move backups to `legacy/registry/backups/`:
   - `git mv registry/master-ops/backups/*Master_SCREENS*.csv legacy/registry/backups/`
-- Move duplicates to `delete/`:
-  - `git mv artifacts/final-build/registry/Master_SCREENS_CATALOG.csv delete/`
-- Consolidate per-app SCREENS_CATALOG.csv into Master (manual merge, then delete per-app files)
+- Move duplicates to `ToBeRemoved/`:
+  - `git mv artifacts/final-build/registry/Master_SCREENS_CATALOG.csv ToBeRemoved/`
+- Consolidate per-app SCREENS_CATALOG.csv into Master (manual merge, then ToBeRemoved per-app files)
 
 #### 1.5 Consolidate and move Master_TRACEABILITY.csv
 - Identify PRIMARY: `registry/master-ops/Master_TRACEABILITY.csv`
 - `git mv registry/master-ops/Master_TRACEABILITY.csv contracts/trace/Master_TRACEABILITY.csv`
 - Move backups to `legacy/registry/backups/`:
   - `git mv registry/master-ops/backups/*Master_TRACEABILITY*.csv legacy/registry/backups/`
-- Move duplicates to `delete/`:
-  - `git mv artifacts/final-build/registry/Master_TRACEABILITY.csv delete/`
+- Move duplicates to `ToBeRemoved/`:
+  - `git mv artifacts/final-build/registry/Master_TRACEABILITY.csv ToBeRemoved/`
 
 #### 1.6 Consolidate and move Master_RUNTIME_VARS_CATALOG.csv
 - Identify PRIMARY: `registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv`
 - `git mv registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv contracts/runtime/Master_RUNTIME_VARS_CATALOG.csv`
 - Move backups to `legacy/registry/backups/`:
   - `git mv registry/master-ops/backups/*Master_RUNTIME_VARS*.csv legacy/registry/backups/`
-- Move duplicates to `delete/`:
-  - `git mv artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv delete/`
+- Move duplicates to `ToBeRemoved/`:
+  - `git mv artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv ToBeRemoved/`
 
 #### 1.7 Consolidate and move IA_MAP.json
 - Identify PRIMARY: `registry/ia/IA_MAP.json`
 - `git mv registry/ia/IA_MAP.json contracts/ia/IA_MAP.json`
-- Move duplicates to `delete/`:
-  - `git mv web/dashboards/IA_MAP.json delete/`
-  - `git mv web/dashboards/src/IA_MAP.json delete/`
-- Consolidate `dashboards/DASHBOARDS_IA_MAP.json` into Master (manual merge, then delete)
+- Move duplicates to `ToBeRemoved/`:
+  - `git mv web/dashboards/IA_MAP.json ToBeRemoved/`
+  - `git mv web/dashboards/src/IA_MAP.json ToBeRemoved/`
+- Consolidate `dashboards/DASHBOARDS_IA_MAP.json` into Master (manual merge, then ToBeRemoved)
 
 #### 1.8 Move orval.config.cjs
 - `git mv oas/orval.config.cjs scripts/generators/orval.config.cjs` (or `config/orval.config.cjs`)
 
 #### 1.9 Archive oas/ directory
-- After all files moved, `git mv oas legacy/oas` (or delete if empty)
+- After all files moved, `git mv oas legacy/oas` (or ToBeRemoved if empty)
 
 ### Verification Steps
 - [ ] Run `pnpm lint` (if exists)
@@ -187,11 +187,11 @@ Move root-level directories to their correct locations per approved tree.
 
 #### 3.2 Move docker/ to infra/
 - `git mv docker/* infra/docker/` (merge with existing)
-- `git mv docker legacy/docker-root` (after merge, or delete if empty)
+- `git mv docker legacy/docker-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.3 Move migrations/ to infra/
 - `git mv migrations/* infra/migrations/` (merge with existing)
-- `git mv migrations legacy/migrations-root` (after merge, or delete if empty)
+- `git mv migrations legacy/migrations-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.4 Move patches/ to legacy/
 - `git mv patches legacy/patches`
@@ -201,11 +201,11 @@ Move root-level directories to their correct locations per approved tree.
 
 #### 3.6 Move guards/ to scripts/guards/
 - `git mv guards/* scripts/guards/` (merge with existing)
-- `git mv guards legacy/guards-root` (after merge, or delete if empty)
+- `git mv guards legacy/guards-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.7 Move shared/ to libs/shared/
 - `git mv shared/* libs/shared/` (merge with existing, be careful of conflicts)
-- `git mv shared legacy/shared-root` (after merge, or delete if empty)
+- `git mv shared legacy/shared-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.8 Move snapshots/ to legacy/
 - `git mv snapshots legacy/snapshots-root` (merge with existing legacy/snapshots/)
@@ -217,26 +217,26 @@ Move root-level directories to their correct locations per approved tree.
 
 #### 3.10 Move ops/ to scripts/ops/
 - `git mv ops/* scripts/ops/` (merge with existing)
-- `git mv ops legacy/ops-root` (after merge, or delete if empty)
+- `git mv ops legacy/ops-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.11 Move release/ to legacy/ or docs/
 - `git mv release legacy/release` or `git mv release docs/release`
 
 #### 3.12 Move governance/ to docs/
 - `git mv governance/* docs/governance/` (merge with existing)
-- `git mv governance legacy/governance-root` (after merge, or delete if empty)
+- `git mv governance legacy/governance-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.13 Move security_headers/ to config/
 - `git mv security_headers/* config/security_headers/` (merge with existing)
-- `git mv security_headers legacy/security_headers-root` (after merge, or delete if empty)
+- `git mv security_headers legacy/security_headers-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.14 Move decisions/ to docs/dec/
 - `git mv decisions/* docs/dec/` (merge with existing docs/decisions/ or create docs/dec/)
-- `git mv decisions legacy/decisions-root` (after merge, or delete if empty)
+- `git mv decisions legacy/decisions-root` (after merge, or ToBeRemoved if empty)
 
 #### 3.15 Move ci/ to config/ci/
 - `git mv ci/* config/ci/` (merge with existing)
-- `git mv ci legacy/ci-root` (after merge, or delete if empty)
+- `git mv ci legacy/ci-root` (after merge, or ToBeRemoved if empty)
 
 ### Verification Steps
 - [ ] Verify root directory is clean (only approved directories)
@@ -344,8 +344,8 @@ Final verification, cleanup of duplicates, and documentation updates.
 
 ### Steps
 
-#### 6.1 Move duplicates to delete/
-- Move all identified duplicate files to `delete/` directory
+#### 6.1 Move duplicates to ToBeRemoved/
+- Move all identified duplicate files to `ToBeRemoved/` directory
 - Document what was moved and why
 
 #### 6.2 Clean up registry/master-ops/backups/
@@ -417,7 +417,7 @@ Final verification, cleanup of duplicates, and documentation updates.
 - ✅ Root directory contains only approved directories
 - ✅ No duplicate Master_* files (except in artifacts/ and legacy/)
 - ✅ All backups moved to `legacy/backups/`
-- ✅ All duplicate files moved to `delete/`
+- ✅ All duplicate files moved to `ToBeRemoved/`
 - ✅ All imports/paths updated and working
 - ✅ All tests pass
 - ✅ All builds succeed

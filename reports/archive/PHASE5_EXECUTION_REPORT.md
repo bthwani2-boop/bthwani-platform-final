@@ -48,7 +48,7 @@
 **الحالة:** ✅ مكتمل
 
 **النتيجة:**
-- ✅ تم نقل artifacts/derived إلى delete/artifacts_derived
+- ✅ تم نقل artifacts/derived إلى ToBeRemoved/artifacts_derived
 - ✅ artifacts/final-build/ موجود
 - ✅ artifacts/ نظيف
 
@@ -79,7 +79,7 @@
 **الحالة:** ✅ مكتمل
 
 **النتيجة:**
-- ✅ delete/ مضاف إلى .gitignore
+- ✅ ToBeRemoved/ مضاف إلى .gitignore
 - ✅ contracts/ غير موجود في .gitignore (صحيح)
 
 ---

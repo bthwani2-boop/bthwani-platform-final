@@ -8,7 +8,7 @@
 - **Total Items:** 4566
 - **Live Files:** 4384
 - **Legacy Files:** 0
-- **Delete Files:** 0
+- **ToBeRemoved Files:** 0
 - **Artifact Files:** 0
 - **Total Size:** 111.35 MB
 
@@ -22,7 +22,7 @@
 | config | 8 | 0.01 | 8 live |
 | contracts | 8 | 0.00 | 8 live |
 | dashboards | 10 | 0.03 | 10 live |
-| delete | 14 | 0.00 | 14 live |
+| ToBeRemoved | 14 | 0.00 | 14 live |
 | docs | 229 | 2.18 | 229 live |
 | immutable | 2 | 0.00 | 2 live |
 | infra | 106 | 0.30 | 106 live |
@@ -426,25 +426,25 @@ dashboards\OPERATIONS_SUMMARY.md [live]
 dashboards\README.md [live]
 ```
 
-### delete/
+### ToBeRemoved/
 
 **Total:** 14 files | **Size:** 0.00 MB
 
 ```
-delete [live]
-delete\$scriptPath.txt [live]
-delete\AGENT_WORKSPACE_VERIFICATION.txt [live]
-delete\agent-test.txt [live]
-delete\agent-test2.txt [live]
-delete\assets [live]
-delete\assets\c__Users_b_AppData_Roaming_Cursor_User_workspaceStorage_712d797890b0070685fbe5d4ffc21242_images_image-1ff5fd55-ff42-4796-a856-d74a33052707.png [live]
-delete\assets\c__Users_b_AppData_Roaming_Cursor_User_workspaceStorage_712d797890b0070685fbe5d4ffc21242_images_image-abd64c40-6e7b-477f-b5e1-e23b8745cafc.png [live]
-delete\ersbDocumentsGitHubbthwani-platform checkout -b agent-test-branch [live]
-delete\moved-mvtest.txt [live]
-delete\README.md [live]
-delete\test-move-destination [live]
-delete\test-move-destination\git-mv-test.txt [live]
-delete\test-output.txt [live]
+ToBeRemoved [live]
+ToBeRemoved\$scriptPath.txt [live]
+ToBeRemoved\AGENT_WORKSPACE_VERIFICATION.txt [live]
+ToBeRemoved\agent-test.txt [live]
+ToBeRemoved\agent-test2.txt [live]
+ToBeRemoved\assets [live]
+ToBeRemoved\assets\c__Users_b_AppData_Roaming_Cursor_User_workspaceStorage_712d797890b0070685fbe5d4ffc21242_images_image-1ff5fd55-ff42-4796-a856-d74a33052707.png [live]
+ToBeRemoved\assets\c__Users_b_AppData_Roaming_Cursor_User_workspaceStorage_712d797890b0070685fbe5d4ffc21242_images_image-abd64c40-6e7b-477f-b5e1-e23b8745cafc.png [live]
+ToBeRemoved\ersbDocumentsGitHubbthwani-platform checkout -b agent-test-branch [live]
+ToBeRemoved\moved-mvtest.txt [live]
+ToBeRemoved\README.md [live]
+ToBeRemoved\test-move-destination [live]
+ToBeRemoved\test-move-destination\git-mv-test.txt [live]
+ToBeRemoved\test-output.txt [live]
 ```
 
 ### docs/

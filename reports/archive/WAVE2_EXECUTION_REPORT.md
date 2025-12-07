@@ -16,9 +16,9 @@
 2. ✅ `snapshots/` → `legacy/snapshots/`
 3. ✅ `updatedssot/` → `legacy/updatedssot/`
 4. ✅ `patches/` → `legacy/patches/`
-5. ✅ `agent-check/` → `delete/agent-check/`
-6. ✅ `test-move-destination/` → `delete/test-move-destination/`
-7. ✅ `assets/` → `delete/assets/`
+5. ✅ `agent-check/` → `ToBeRemoved/agent-check/`
+6. ✅ `test-move-destination/` → `ToBeRemoved/test-move-destination/`
+7. ✅ `assets/` → `ToBeRemoved/assets/`
 
 ### Batch 1.2: نقل المجلدات إلى مواقعها الصحيحة ✅
 
@@ -62,7 +62,7 @@
 - `TRACEABILITY_MIGRATION_REPORT.md`
 - `WAVE2_*.md` (جميع ملفات WAVE2)
 
-#### الملفات التجريبية (إلى `delete/`):
+#### الملفات التجريبية (إلى `ToBeRemoved/`):
 - `$scriptPath.txt`
 - `AGENT_WORKSPACE_VERIFICATION.txt`
 - `agent-test.txt`
@@ -112,7 +112,7 @@
 ├── legacy/ ✅
 ├── tools/ ✅
 ├── n8n/ ✅
-└── delete/ ✅
+└── ToBeRemoved/ ✅
 ```
 
 ---

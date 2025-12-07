@@ -4,7 +4,7 @@
 param(
     [switch]$DryRun,
     [switch]$CreateBackup,
-    [string]$LogFile = "logs/contracts_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+    [string]$LogFile = "traces/contracts_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
 )
 
 Write-Host "=== Contracts Duplicates Cleanup ===" -ForegroundColor Cyan

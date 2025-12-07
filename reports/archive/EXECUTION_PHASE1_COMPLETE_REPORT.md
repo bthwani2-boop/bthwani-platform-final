@@ -314,7 +314,7 @@ Files Analyzed:
 
 Issues Identified:
 ├─ Folders to move:      2 (backups/, snapshots/)
-├─ Files to delete:      3 (temp files)
+├─ Files to ToBeRemoved:      3 (temp files)
 ├─ Files to review:      10 (openapi_generated.yaml)
 └─ Files to move:        ~19 (traces/*.csv)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -343,7 +343,7 @@ Issues Identified:
 ### Priority 3: Cleanup
 
 ```
-□ Delete temp files (3 files)
+□ ToBeRemoved temp files (3 files)
 □ Plan backups/ and snapshots/ moves
 ```
 

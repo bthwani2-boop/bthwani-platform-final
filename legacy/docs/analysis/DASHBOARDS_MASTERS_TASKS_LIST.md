@@ -111,7 +111,7 @@ ADMIN:POST:/api/admin/app_user_arb_booking_details,MATCH,ADMIN,CONTROLPLANE,"","
 - `bthwani_dashboards_masters_full_exact/Master_SCREENS_CATALOG_DASH_FULL.csv` (559 صف، ~400 شاشة فريدة)
 
 **مقارنة مع**:
-- `registry/master-ops/Master_SCREENS_CATALOG.csv` (~38,778 صف)
+- `contracts/ui/Master_SCREENS_CATALOG.csv` (~38,778 صف)
 
 #### الخطوات
 ```python
@@ -119,7 +119,7 @@ ADMIN:POST:/api/admin/app_user_arb_booking_details,MATCH,ADMIN,CONTROLPLANE,"","
    - تجميع حسب ScreenId
    - اختيار الصف الأكثر اكتمالاً (أقل عدد من الخانات الفارغة)
    
-2. قراءة SSoT: screen_ids_ssot = read_csv("registry/master-ops/Master_SCREENS_CATALOG.csv")["ScreenId"]
+2. قراءة SSoT: screen_ids_ssot = read_csv("contracts/ui/Master_SCREENS_CATALOG.csv")["ScreenId"]
 
 3. تحليل:
    - common = screen_ids_ssot ∩ screen_ids_ext
@@ -189,7 +189,7 @@ DASH_PARTNER_DASHBOARD,3,"artifacts/, dashboards/, draft/","dashboards/","الأ
 - `bthwani_dashboards_masters_full_exact/Master_TRACEABILITY_DASH_FULL.csv` (752 رابط)
 
 **مقارنة مع**:
-- `registry/master-ops/Master_TRACEABILITY.csv` (~55,816 رابط)
+- `contracts/trace/Master_TRACEABILITY.csv` (~55,816 رابط)
 
 #### الخطوات
 ```python
@@ -376,7 +376,7 @@ if (ScreenId in SSoT) AND (ScreenTitle_SSoT is empty) AND (ScreenTitle_External 
 2. تصفية الصفوف: enrich_title = filter(enrich_opportunities, enrich_ScreenTitle == "YES")
 
 3. لكل صف:
-   ssot_file = "registry/master-ops/Master_SCREENS_CATALOG.csv"
+   ssot_file = "contracts/ui/Master_SCREENS_CATALOG.csv"
    
    old_row = get_row_by_ScreenId(ssot_file, row["ScreenId"])
    new_title = get_external_value("ScreenTitle", row["ScreenId"])
@@ -665,14 +665,14 @@ awk -F',' '{print $1}' registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv
 # يجب أن يكون الإخراج فارغًا
 
 # في Master_SCREENS_CATALOG
-awk -F',' '{print $3}' registry/master-ops/Master_SCREENS_CATALOG.csv | sort | uniq -d
+awk -F',' '{print $3}' contracts/ui/Master_SCREENS_CATALOG.csv | sort | uniq -d
 # قد يكون هناك تكرارات (مصادر مختلفة) - مقبول
 ```
 
 ##### 2. صحة الروابط في Traceability
 ```python
 # كل OperationId في Traceability يجب أن يكون موجود في OPERATIONS
-trace_ops = read_csv("registry/master-ops/Master_TRACEABILITY.csv")["OperationId"]
+trace_ops = read_csv("contracts/trace/Master_TRACEABILITY.csv")["OperationId"]
 universe_ops = read_csv("registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv")["op_uid"]
 
 orphans = trace_ops - universe_ops

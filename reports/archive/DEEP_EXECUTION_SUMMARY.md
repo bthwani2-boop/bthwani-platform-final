@@ -29,7 +29,7 @@
 - ✅ OPS_MASTER_METADATA.md → `registry/master/`
 
 ### 5. تنظيف النسخ الاحتياطية
-- ✅ 7 ملفات backup → `delete/`
+- ✅ 7 ملفات backup → `ToBeRemoved/`
 
 ### 6. تنظيف المجلدات الفارغة
 - ✅ 6 مجلدات فارغة تم حذفها

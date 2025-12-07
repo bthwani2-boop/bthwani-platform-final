@@ -3,7 +3,7 @@ import { Captain, LoginRequest, VerifyRequest, AuthResponse } from '../types';
 import { apiClient } from '../services/api/client';
 import { API_ENDPOINTS } from '../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { colors } from '../../../lib/tokens';
+import type { AxiosError } from 'axios';
 
 
 interface AuthState {
@@ -37,10 +37,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       await apiClient.post(API_ENDPOINTS.AUTH.LOGIN, request);
       set({ isLoading: false });
-    } catch (error: any) {
+    } catch (error) {
+      const axiosError = error as AxiosError<{ message?: string }>;
       set({
         isLoading: false,
-        error: error.response?.data?.message || 'فشل تسجيل الدخول',
+        error: axiosError.response?.data?.message || 'فشل تسجيل الدخول',
       });
       throw error;
     }
@@ -63,10 +64,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         isLoading: false,
         error: null,
       });
-    } catch (error: any) {
+    } catch (error) {
+      const axiosError = error as AxiosError<{ message?: string }>;
       set({
         isLoading: false,
-        error: error.response?.data?.message || 'فشل التحقق من الرمز',
+        error: axiosError.response?.data?.message || 'فشل التحقق من الرمز',
       });
       throw error;
     }

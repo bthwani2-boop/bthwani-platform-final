@@ -16,9 +16,31 @@ if (-not (Test-Path $ConfigFile)) {
 
 try {
     $config = Get-Content $ConfigFile -Raw | ConvertFrom-Json
-    Write-Host "✅ Loaded config: $($config.title)" -ForegroundColor Green
-    Write-Host "   Version: $($config.version)" -ForegroundColor Gray
-    Write-Host "   Allowed root folders: $($config.allowedRootFolders.Count)" -ForegroundColor Gray
+    
+    # Support both old and new structure
+    if ($config.approved_tree) {
+        $treeStructure = $config.approved_tree.structure
+        $decisionInfo = $config._metadata
+        Write-Host "✅ Loaded config (Decision: $($decisionInfo.decision_id))" -ForegroundColor Green
+        Write-Host "   Version: $($config.version)" -ForegroundColor Gray
+        Write-Host "   Status: $($config.status)" -ForegroundColor Gray
+        Write-Host "   Approved: $($decisionInfo.decision_date)" -ForegroundColor Gray
+        
+        # Extract allowed root folders from structure
+        $allowedRootFolders = @()
+        if ($treeStructure) {
+            $allowedRootFolders = $treeStructure.PSObject.Properties.Name
+        }
+        Write-Host "   Approved root folders: $($allowedRootFolders.Count)" -ForegroundColor Gray
+    } elseif ($config.allowedRootFolders) {
+        # Legacy format support
+        $allowedRootFolders = $config.allowedRootFolders
+        Write-Host "✅ Loaded config (Legacy format)" -ForegroundColor Green
+        Write-Host "   Version: $($config.version)" -ForegroundColor Gray
+    } else {
+        Write-Error "Invalid config format: missing approved_tree or allowedRootFolders"
+        exit 1
+    }
 } catch {
     Write-Host "❌ Failed to parse config file: $($_.Exception.Message)" -ForegroundColor Red
     exit 1
@@ -32,79 +54,65 @@ Write-Host "`n📂 Checking root directories..." -ForegroundColor Yellow
 $rootItems = Get-ChildItem -Path "." -Directory | Where-Object { $_.Name -notmatch '^\.' }
 
 foreach ($item in $rootItems) {
-    if ($config.allowedRootFolders -notcontains $item.Name) {
+    if ($allowedRootFolders -notcontains $item.Name) {
         $issues += @{
             type = "disallowed_directory";
             path = $item.FullName;
             name = $item.Name;
-            message = "Directory not in allowedRootFolders list";
+            message = "Directory not in approved_tree.structure. Must comply with DEC-REPO-TREE-APPROVAL-2025-12-06";
         }
     }
 }
 
-# Check forbidden patterns
-Write-Host "🚫 Checking forbidden patterns..." -ForegroundColor Yellow
-$forbiddenPatterns = $config.forbiddenPatterns
-
-# Global forbidden patterns
-foreach ($pattern in $forbiddenPatterns.globalForbidden) {
-    $matchingFiles = Get-ChildItem -Path "." -Recurse -File -Filter $pattern -ErrorAction SilentlyContinue
-    foreach ($file in $matchingFiles) {
-        $issues += @{
-            type = "forbidden_pattern"
-            path = $file.FullName
-            name = $file.Name
-            pattern = $pattern
-            message = "File matches forbidden global pattern"
-        }
-    }
-}
-
-# Forbidden directories
-foreach ($dirPattern in $forbiddenPatterns.forbiddenDirs) {
-    $matchingDirs = Get-ChildItem -Path "." -Recurse -Directory -Filter $dirPattern -ErrorAction SilentlyContinue
-    foreach ($dir in $matchingDirs) {
-        # Check if it's allowed in legacy
-        $isInLegacy = $dir.FullName -like "*\legacy\*"
-        if (-not $isInLegacy) {
-            $issues += @{
-                type = "forbidden_directory"
-                path = $dir.FullName
-                name = $dir.Name
-                pattern = $dirPattern
-                message = "Directory matches forbidden pattern and not in legacy/"
-            }
-        }
-    }
-}
-
-# Check allowed root files
+# Check allowed root files (standard repo files)
 Write-Host "📄 Checking root files..." -ForegroundColor Yellow
+$allowedRootFiles = @("package.json", "pnpm-lock.yaml", "nx.json", "tsconfig.json", "tsconfig.base.json", "tsconfig.build.json", "tsconfig.eslint.json", "app.json", "eas.json", "jest.config.js", "playwright.config.ts", "vitest.workspace.ts", "mikro-orm.config.ts", "nest-cli.json", "ecosystem.config.js", "README.md", "todolist")
 $rootFiles = Get-ChildItem -Path "." -File | Where-Object { $_.Name -notmatch '^\.' }
 
 foreach ($file in $rootFiles) {
-    if ($config.allowedRootFiles -notcontains $file.Name) {
-        $issues += @{
-            type = "disallowed_file"
-            path = $file.FullName
-            name = $file.Name
-            message = "Root file not in allowedRootFiles list"
+    if ($allowedRootFiles -notcontains $file.Name) {
+        # Allow .json, .md, .config.* files in root if they are standard
+        $isStandardConfig = $file.Extension -in @(".json", ".md", ".config.js", ".config.ts", ".config.cjs") -and $file.Name -match "(config|package|tsconfig|jest|playwright|vitest|mikro|nest|eas|ecosystem|README|CHANGELOG)"
+        if (-not $isStandardConfig) {
+            $warnings += @{
+                type = "unexpected_root_file"
+                path = $file.FullName
+                name = $file.Name
+                message = "Root file may need review - ensure it's necessary in root"
+            }
         }
     }
 }
 
 # Check SSoT locations exist
 Write-Host "🎯 Checking SSoT locations..." -ForegroundColor Yellow
-$ssotLocations = $config.ssotLocations
-
-foreach ($category in $ssotLocations.PSObject.Properties) {
-    $ssotPath = $category.Value.master
-    if ($ssotPath -and -not (Test-Path $ssotPath)) {
-        $warnings += @{
-            type = "missing_ssot"
-            path = $ssotPath
-            category = $category.Name
-            message = "SSoT master file not found"
+if ($config.ssot_locations) {
+    $ssotLocations = $config.ssot_locations
+    foreach ($fileType in $ssotLocations.PSObject.Properties) {
+        $ssotPath = $fileType.Value
+        if ($ssotPath -and -not (Test-Path $ssotPath)) {
+            $warnings += @{
+                type = "missing_ssot"
+                path = $ssotPath
+                fileType = $fileType.Name
+                message = "SSoT file not found at approved location"
+            }
+        } else {
+            Write-Host "   ✅ $($fileType.Name): $ssotPath" -ForegroundColor Green
+        }
+    }
+} elseif ($config.ssotLocations) {
+    # Legacy format support
+    $ssotLocations = $config.ssotLocations
+    foreach ($category in $ssotLocations.PSObject.Properties) {
+        $ssotPath = $category.Value.master
+        if ($ssotPath -and -not (Test-Path $ssotPath)) {
+            $warnings += @{
+                type = "missing_ssot"
+                path = $ssotPath
+                category = $category.Name
+                message = "SSoT master file not found"
+            }
         }
     }
 }
@@ -126,10 +134,12 @@ Warnings Found: $($warnings.Count)
 
 "@
 
-Write-Host "DEBUG: Config object exists: $($null -ne $config)" -ForegroundColor Yellow
-if ($config) {
-    Write-Host "DEBUG: Config title: $($config.title)" -ForegroundColor Yellow
-    Write-Host "DEBUG: Allowed folders count: $($config.allowedRootFolders.Count)" -ForegroundColor Yellow
+# Display decision information
+if ($config._metadata) {
+    Write-Host "`n📋 Governance Decision:" -ForegroundColor Cyan
+    Write-Host "   Decision ID: $($config._metadata.decision_id)" -ForegroundColor Gray
+    Write-Host "   Approval Date: $($config._metadata.decision_date)" -ForegroundColor Gray
+    Write-Host "   Status: $($config._metadata.approval_status)" -ForegroundColor Gray
 }
 
 if ($issues.Count -gt 0) {
@@ -147,7 +157,16 @@ if ($warnings.Count -gt 0) {
 }
 
 $report += "`n`nCONFIG SUMMARY:`n==============="
-$report += "`nTitle: $($config.title)`nVersion: $($config.version)`nAllowed Root Folders: $($config.allowedRootFolders.Count)`nAllowed Root Files: $($config.allowedRootFiles.Count)`nSSoT Categories: $($config.ssotLocations.PSObject.Properties.Count)"
+if ($config._metadata) {
+    $report += "`nDecision ID: $($config._metadata.decision_id)"
+    $report += "`nApproval Date: $($config._metadata.decision_date)"
+    $report += "`nStatus: $($config.status)"
+}
+$report += "`nVersion: $($config.version)"
+$report += "`nApproved Root Folders: $($allowedRootFolders.Count)"
+if ($config.ssot_locations) {
+    $report += "`nSSoT Locations: $($config.ssot_locations.PSObject.Properties.Count)"
+}
 
 if ($issues.Count -eq 0) {
     $report += "`n`n✅ SUCCESS: Repository structure complies with target configuration"

@@ -29,21 +29,37 @@ This directory contains archived files and directories that are no longer used i
 
 ## Directory Structure / هيكل المجلدات
 
+According to approved structure (todolist lines 141-146):
+
 ```
 legacy/
-├── app_legacy/           # Legacy files from mobile/web apps
-│   ├── apps_app-captain_TRACEABILITY.json.backup
-│   ├── apps_app-user_TRACEABILITY.json.backup2
-│   └── ...
-├── service_legacy/       # Legacy files from backend services
-├── web_legacy/           # Legacy files from web interfaces
-│   ├── web_webapp_TRACEABILITY.json.backup
-│   └── ...
-└── unknown/              # Files without clear category
-    ├── backup/           # General backup directory
-    ├── scripts_backups-notepad-auto-disabled/
-    └── runtime_env_templates/
+├── registry/            # Old registry snapshots and backups
+│   ├── duplicates/      # Duplicate registry files
+│   ├── orchestrator-reports/  # Orchestrator execution reports
+│   ├── orchestrator-self-check/  # Self-check reports
+│   ├── orchestrator-sessions/  # Session logs
+│   └── worklists/       # Worklist documents
+├── backups/             # Moved from /backups
+│   └── registry/        # Registry backup files
+├── snapshots/           # Moved from /snapshots
+├── experiments/         # Experimental code and files
+└── tmp/                 # Temporary dumps
 ```
+
+### Additional Historical Directories / مجلدات تاريخية إضافية
+
+The following directories are kept for historical reference:
+
+- `apps/` - Old app code (historical reference)
+- `artifacts/` - Old build artifacts
+- `docs/` - Historical documentation
+- `oas/` - Old OpenAPI files
+- `old-dashboards/` - Old dashboard code
+- `reports/` - Historical reports
+- `scripts/` - Archive of old scripts
+- `test/`, `tests/` - Test files
+- `trace/` - Legacy trace entries
+- `web/` - Old web code
 
 ## Archive Process / عملية الأرشفة
 
@@ -62,22 +78,31 @@ legacy/
 
 ## Current Contents / المحتويات الحالية
 
-### App Legacy Files (7 files):
-- `apps_app-captain_TRACEABILITY.json.backup*` (2 files)
-- `apps_app-field_TRACEABILITY.json.backup2`
-- `apps_app-partner_TRACEABILITY.json.backup*` (2 files)
-- `apps_app-user_TRACEABILITY.json.backup*` (2 files)
+### Approved Directories / المجلدات المعتمدة
 
-### Web Legacy Files (5 files):
-- `web_dashboards_TRACEABILITY.json.backup2`
-- `web_partner-portal_TRACEABILITY.json.backup2`
-- `web_webapp_TRACEABILITY.json.backup*` (2 files)
-- `web_website_TRACEABILITY.json.backup2`
+- **registry/**: 173 files, 4.10 MB
+  - Old registry snapshots, SSOT updates, IA maps, patches
+- **backups/**: 42 files, 17.64 MB
+  - Registry backups, app backups, web backups, service backups
+- **snapshots/**: 1 file
+  - Historical snapshots
+- **experiments/**: 1 file
+  - Experimental code and files (ready for use)
+- **tmp/**: 1 file
+  - Temporary dumps (ready for use)
 
-### Unknown Category Directories (3 directories):
-- `backup/` - General backup directory with ops universe backups
-- `scripts_backups-notepad-auto-disabled/` - Disabled backup scripts
-- `runtime_env_templates/` - Environment template files
+### Historical Directories / المجلدات التاريخية
+
+- **scripts/**: ~399 files, ~2.82 MB - Archive of old scripts
+- **docs/**: ~139 files, ~1.58 MB - Historical documentation
+- **reports/**: ~39 files, ~0.38 MB - Historical reports
+- **artifacts/**: ~33 files, ~3.08 MB - Old build artifacts
+- **apps/**: ~78 files, ~0.28 MB - Old app code
+- **oas/**: ~18 files, ~0.97 MB - Old OpenAPI files
+- **old-dashboards/**: ~26 files, ~0.06 MB - Old dashboard code
+- **web/**: ~24 files, ~0.05 MB - Old web code
+- **test/**, **tests/**: ~23 files, ~0.10 MB - Test files
+- **trace/**: ~1 file - Legacy trace entries
 
 ## Access Guidelines / إرشادات الوصول
 
@@ -115,5 +140,9 @@ For questions about legacy files or archive process:
 
 ---
 
-*Last Updated: November 2025 - Phase 15 Legacy Archive Implementation*
-*آخر تحديث: نوفمبر 2025 - تنفيذ أرشفة Phase 15*
+*Last Updated: December 2025 - Final Reorganization Complete*
+*آخر تحديث: ديسمبر 2025 - إعادة التنظيم النهائية مكتملة*
+
+**See also:**
+- `FINAL_REORGANIZATION_REPORT.md` - Complete reorganization report
+- `ANALYSIS_REPORT.md` - Comprehensive analysis report

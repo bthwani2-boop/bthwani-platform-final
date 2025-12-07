@@ -175,9 +175,9 @@ SourceFile, SurfaceId, ScreenId, ScreenTitle, RelatedService, MainEndpoint, Role
 |------|---------|-----------|----------|
 | `Master_OpenAPI.yaml` | `contracts/master/Master_OpenAPI.yaml` | ~30,955 | OpenAPI الرئيسي الشامل |
 | `Master_OPERATIONS_UNIVERSE_normalized.csv` | `registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv` | ~2,736 | عمليات مُطَبَّعة |
-| `Master_OAS_OPERATIONS.csv` | `registry/master-ops/Master_OAS_OPERATIONS.csv` | ~2,369 | عمليات من OpenAPI |
-| `Master_SCREENS_CATALOG.csv` | `registry/master-ops/Master_SCREENS_CATALOG.csv` | ~38,778 | كتالوج الشاشات الشامل |
-| `Master_TRACEABILITY.csv` | `registry/master-ops/Master_TRACEABILITY.csv` | ~55,816 | روابط Trace الشاملة |
+| `Master_OAS_OPERATIONS.csv` | `registry/master/Master_OAS_OPERATIONS.csv` | ~2,369 | عمليات من OpenAPI |
+| `Master_SCREENS_CATALOG.csv` | `contracts/ui/Master_SCREENS_CATALOG.csv` | ~38,778 | كتالوج الشاشات الشامل |
+| `Master_TRACEABILITY.csv` | `contracts/trace/Master_TRACEABILITY.csv` | ~55,816 | روابط Trace الشاملة |
 
 ### 🔄 تحليل التطابق والاختلاف
 
@@ -438,7 +438,7 @@ External: service_code = "CONTROLPLANE"
 **الوصف**: مقارنة جميع `ScreenId` في المجلد الخارجي مع SSoT الحالية  
 
 **الخطوات**:
-1. قراءة `registry/master-ops/Master_SCREENS_CATALOG.csv`
+1. قراءة `contracts/ui/Master_SCREENS_CATALOG.csv`
 2. قراءة `bthwani_dashboards_masters_full_exact/Master_SCREENS_CATALOG_DASH_FULL.csv`
 3. إزالة التكرارات من المجلد الخارجي
 4. إنشاء تقرير مقارنة:
@@ -460,7 +460,7 @@ External: service_code = "CONTROLPLANE"
 **الوصف**: مقارنة روابط Trace في المجلد الخارجي مع SSoT الحالية  
 
 **الخطوات**:
-1. قراءة `registry/master-ops/Master_TRACEABILITY.csv`
+1. قراءة `contracts/trace/Master_TRACEABILITY.csv`
 2. قراءة `bthwani_dashboards_masters_full_exact/Master_TRACEABILITY_DASH_FULL.csv`
 3. تكوين مفتاح مركب: `ScreenId + OperationId`
 4. إنشاء تقرير مقارنة:
@@ -507,7 +507,7 @@ External: service_code = "CONTROLPLANE"
 #### **DASH-TASK-101** [ENRICH]
 **النوع**: إثراء - ملء عناوين الشاشات  
 **مستوى الخطورة**: Low  
-**الملف المستهدف**: `registry/master-ops/Master_SCREENS_CATALOG.csv`  
+**الملف المستهدف**: `contracts/ui/Master_SCREENS_CATALOG.csv`  
 **الوصف**: ملء عمود `ScreenTitle` للشاشات التي لديها `ScreenId` موجود لكن `ScreenTitle` فارغ  
 
 **الشروط**:
@@ -538,7 +538,7 @@ ScreenTitle: "نظرة عامة على الحوكمة"
 #### **DASH-TASK-102** [ENRICH]
 **النوع**: إثراء - ملء MainEndpoint للشاشات  
 **مستوى الخطورة**: Low  
-**الملف المستهدف**: `registry/master-ops/Master_SCREENS_CATALOG.csv`  
+**الملف المستهدف**: `contracts/ui/Master_SCREENS_CATALOG.csv`  
 **الوصف**: ملء عمود `MainEndpoint` للشاشات التي لديها `ScreenId` موجود لكن `MainEndpoint` فارغ  
 
 **الشروط**:
@@ -569,7 +569,7 @@ MainEndpoint: "/api/gov/overview"
 #### **DASH-TASK-103** [ENRICH]
 **النوع**: إثراء - ملء Role للشاشات  
 **مستوى الخطورة**: Low  
-**الملف المستهدف**: `registry/master-ops/Master_SCREENS_CATALOG.csv`  
+**الملف المستهدف**: `contracts/ui/Master_SCREENS_CATALOG.csv`  
 **الوصف**: ملء عمود `Role` للشاشات التي لديها `ScreenId` موجود لكن `Role` فارغ  
 
 **الشروط**:
@@ -632,7 +632,7 @@ MainEndpoint: "/api/gov/overview"
 #### **DASH-TASK-202** [ADD]
 **النوع**: إضافة - شاشات جديدة  
 **مستوى الخطورة**: Low  
-**الملف المستهدف**: `registry/master-ops/Master_SCREENS_CATALOG.csv`  
+**الملف المستهدف**: `contracts/ui/Master_SCREENS_CATALOG.csv`  
 **الوصف**: إضافة شاشات جديدة (إن وجدت) من المجلد الخارجي  
 
 **الشروط**:
@@ -653,7 +653,7 @@ MainEndpoint: "/api/gov/overview"
 #### **DASH-TASK-203** [ADD]
 **النوع**: إضافة - روابط Trace جديدة  
 **مستوى الخطورة**: Medium  
-**الملف المستهدف**: `registry/master-ops/Master_TRACEABILITY.csv`  
+**الملف المستهدف**: `contracts/trace/Master_TRACEABILITY.csv`  
 **الوصف**: إضافة روابط Trace جديدة من المجلد الخارجي  
 
 **الشروط**:

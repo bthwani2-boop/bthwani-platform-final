@@ -95,7 +95,7 @@
     "start:service": "node scripts/start-service.js",
     "health:all": "node scripts/health-check.js",
     "stop:all": "node scripts/stop-services.js",
-    "logs:all": "tail -f logs/*.log",
+    "logs:all": "tail -f traces/*.log",
     "test:all": "npm run test:services && npm run test:integration && npm run test:e2e",
     "test:services": "nx run-many --target=test --all --parallel=3",
     "observability:setup": "node scripts/setup-observability.js",

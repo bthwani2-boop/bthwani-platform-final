@@ -5,13 +5,13 @@ param(
 # ============================================================
 #  BThwani - Cursor Agent Terminal Health (Deep Check)
 #  - موجّه للاستخدام من داخل وكيل Cursor فقط
-#  - لا يغيّر أي كود حي؛ يكتب إلى logs/ فقط
+#  - لا يغيّر أي كود حي؛ يكتب إلى traces/ فقط
 # ============================================================
 
 # 0) تحديد ملف اللوج
 if ([string]::IsNullOrWhiteSpace($LogFile)) {
     $root = Get-Location
-    $logsDir = Join-Path $root "logs"
+    $logsDir = Join-Path $root "traces"
     if (-not (Test-Path $logsDir)) {
         New-Item -ItemType Directory -Path $logsDir | Out-Null
     }

@@ -16,13 +16,13 @@
 
 ### المجلدات المنقولة:
 - **إلى `legacy/`:** 9 مجلدات
-- **إلى `delete/`:** 3 مجلدات
+- **إلى `ToBeRemoved/`:** 3 مجلدات
 - **إلى مواقعها الصحيحة:** 8 مجلدات
 
 ### الملفات المنقولة:
 - **إجمالي الملفات:** 221+ ملف
 - **ملفات التقارير:** 35+ ملف → `reports/archive/`
-- **ملفات تجريبية:** 7 ملفات → `delete/`
+- **ملفات تجريبية:** 7 ملفات → `ToBeRemoved/`
 - **ملفات Docker:** 2 ملفات → `infra/docker/`
 - **ملفات سكريبتات:** 2 ملفات → `scripts/tools/` و `tools/dev-scripts/`
 
@@ -38,9 +38,9 @@
 4. ✅ `patches/` → `legacy/patches/`
 5. ✅ `release/` → `legacy/release/`
 6. ✅ `oas/` → `legacy/oas/`
-7. ✅ `agent-check/` → `delete/agent-check/`
-8. ✅ `test-move-destination/` → `delete/test-move-destination/`
-9. ✅ `assets/` → `delete/assets/`
+7. ✅ `agent-check/` → `ToBeRemoved/agent-check/`
+8. ✅ `test-move-destination/` → `ToBeRemoved/test-move-destination/`
+9. ✅ `assets/` → `ToBeRemoved/assets/`
 
 ---
 
@@ -72,7 +72,7 @@
 - `PLATFORM_STATE.json`
 - `TRACEABILITY_MIGRATION_REPORT.md`
 
-### الملفات التجريبية (→ `delete/`):
+### الملفات التجريبية (→ `ToBeRemoved/`):
 ✅ تم نقل 7 ملفات:
 - `$scriptPath.txt`
 - `AGENT_WORKSPACE_VERIFICATION.txt`
@@ -121,7 +121,7 @@
 ├── legacy/ ✅
 ├── tools/ ✅
 ├── n8n/ ✅
-└── delete/ ✅
+└── ToBeRemoved/ ✅
 ```
 
 ### المجلدات الفارغة (⚠️ يجب حذفها لاحقاً):

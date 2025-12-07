@@ -9,7 +9,7 @@ param(
     [switch]$UseGit,
     [int]$BatchSize = 100,
     [string]$BackupDir = "backups/legacy_move_$(Get-Date -Format 'yyyyMMdd_HHmmss')",
-    [string]$LogFile = "logs/legacy_move_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+    [string]$LogFile = "traces/legacy_move_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
 )
 
 # Legacy file patterns

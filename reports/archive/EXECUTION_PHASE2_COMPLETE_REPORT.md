@@ -91,14 +91,14 @@ Verified/Created:
 
 ---
 
-## ✅ Task 15: إنشاء مجلد delete/
+## ✅ Task 15: إنشاء مجلد ToBeRemoved/
 
 **الحالة:** ✅ **مكتمل**
 
 **الإجراءات:**
 ```powershell
-Created: delete/
-Created: delete/README.md
+Created: ToBeRemoved/
+Created: ToBeRemoved/README.md
 ```
 
 **النتيجة:**
@@ -206,7 +206,7 @@ Structure Created:
 ├─ TRACEABILITY/         3 subfolders ✅
 ├─ immutable/            1 folder ✅
 ├─ legacy/               6 subfolders ✅
-├─ delete/               1 folder + README ✅
+├─ ToBeRemoved/               1 folder + README ✅
 ├─ n8n/                  1 folder ✅
 ├─ infra/                +3 subfolders ✅
 ├─ docs/                 +6 subfolders ✅

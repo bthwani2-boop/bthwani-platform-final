@@ -1,0 +1,281 @@
+{
+  "version": "2.0",
+  "scanDate": "2025-12-07T12:00:00.000Z",
+  "scanType": "tooling-baseline",
+  "packageManager": {
+    "type": "pnpm",
+    "version": "latest",
+    "workspace": true,
+    "workspaceFile": "pnpm-workspace.yaml"
+  },
+  "buildSystem": {
+    "type": "nx",
+    "version": "22.1.1",
+    "workspaceLayout": {
+      "appsDir": "apps",
+      "libsDir": "libs"
+    },
+    "projects": {
+      "total": 16,
+      "apps": 4,
+      "services": 12,
+      "duplicates": 2
+    }
+  },
+  "dependencies": {
+    "production": {
+      "count": 26,
+      "critical": [
+        {
+          "name": "@nestjs/core",
+          "version": "^10.3.0",
+          "type": "framework",
+          "usage": "all-services",
+          "conflicts": []
+        },
+        {
+          "name": "@nestjs/common",
+          "version": "^10.3.0",
+          "type": "framework",
+          "usage": "all-services",
+          "conflicts": []
+        },
+        {
+          "name": "@mikro-orm/core",
+          "version": "^6.6.0",
+          "type": "orm",
+          "usage": "all-services",
+          "conflicts": []
+        },
+        {
+          "name": "@mikro-orm/postgresql",
+          "version": "^6.6.0",
+          "type": "database",
+          "usage": "all-services",
+          "conflicts": []
+        },
+        {
+          "name": "react",
+          "version": "^19.0.0",
+          "type": "ui-framework",
+          "usage": "all-apps-web",
+          "conflicts": []
+        },
+        {
+          "name": "react-dom",
+          "version": "^19.0.0",
+          "type": "ui-framework",
+          "usage": "all-apps-web",
+          "conflicts": []
+        }
+      ],
+      "versions": {
+        "nestjs": "10.3.0",
+        "mikro-orm": "6.6.0",
+        "react": "19.0.0",
+        "typescript": "5.3.3",
+        "node": "20.19.9"
+      }
+    },
+    "development": {
+      "count": 65,
+      "critical": [
+        {
+          "name": "@nestjs/cli",
+          "version": "^11.0.12",
+          "type": "tooling"
+        },
+        {
+          "name": "@nx/js",
+          "version": "22.1.1",
+          "type": "build-system"
+        },
+        {
+          "name": "@nx/react",
+          "version": "22.1.1",
+          "type": "build-system"
+        },
+        {
+          "name": "typescript",
+          "version": "~5.3.3",
+          "type": "language"
+        },
+        {
+          "name": "jest",
+          "version": "^29.7.0",
+          "type": "testing"
+        },
+        {
+          "name": "vitest",
+          "version": "1.6.0",
+          "type": "testing"
+        },
+        {
+          "name": "playwright",
+          "version": "^1.40.0",
+          "type": "e2e-testing"
+        },
+        {
+          "name": "@stoplight/spectral-cli",
+          "version": "^6.15.0",
+          "type": "openapi-linting"
+        },
+        {
+          "name": "openapi-typescript",
+          "version": "^6.7.4",
+          "type": "openapi-codegen"
+        },
+        {
+          "name": "orval",
+          "version": "^7.16.1",
+          "type": "openapi-codegen"
+        }
+      ]
+    }
+  },
+  "tools": {
+    "linting": {
+      "eslint": {
+        "version": "^8.56.0",
+        "config": ".eslintrc.js",
+        "status": "active"
+      },
+      "prettier": {
+        "version": "^3.3.3",
+        "status": "active"
+      },
+      "spectral": {
+        "version": "^6.15.0",
+        "usage": "openapi-validation",
+        "status": "active"
+      }
+    },
+    "testing": {
+      "jest": {
+        "version": "^29.7.0",
+        "usage": "backend-services",
+        "status": "active"
+      },
+      "vitest": {
+        "version": "1.6.0",
+        "usage": "frontend-libs",
+        "status": "active"
+      },
+      "playwright": {
+        "version": "^1.40.0",
+        "usage": "e2e-testing",
+        "status": "active"
+      }
+    },
+    "codeGeneration": {
+      "openapi-typescript": {
+        "version": "^6.7.4",
+        "usage": "api-types-generation",
+        "status": "active"
+      },
+      "orval": {
+        "version": "^7.16.1",
+        "usage": "api-clients-generation",
+        "status": "active"
+      }
+    },
+    "build": {
+      "nx": {
+        "version": "22.1.1",
+        "usage": "monorepo-build",
+        "status": "active"
+      },
+      "vite": {
+        "version": "^7.0.0",
+        "usage": "frontend-build",
+        "status": "active"
+      },
+      "swc": {
+        "version": "~1.5.7",
+        "usage": "typescript-compilation",
+        "status": "active"
+      }
+    }
+  },
+  "conflicts": {
+    "duplicateProjects": [
+      {
+        "name": "srv-fin",
+        "occurrences": 2,
+        "locations": [
+          "nx.json:29",
+          "nx.json:30"
+        ],
+        "severity": "medium",
+        "impact": "Build configuration ambiguity"
+      },
+      {
+        "name": "srv-hr",
+        "occurrences": 2,
+        "locations": [
+          "nx.json:28",
+          "nx.json:31"
+        ],
+        "severity": "medium",
+        "impact": "Build configuration ambiguity"
+      }
+    ],
+    "versionMismatches": [],
+    "missingDependencies": [
+      {
+        "package": "@nestjs/schedule",
+        "service": "ESF",
+        "location": "services/srv-esf/src/application/services/esf-expiry.service.ts",
+        "severity": "high",
+        "impact": "Scheduled jobs will fail at runtime"
+      }
+    ],
+    "packageJsonCount": {
+      "root": 1,
+      "services": 14,
+      "apps": 4,
+      "web": 3,
+      "libs": 4,
+      "legacy": 5,
+      "total": 31
+    }
+  },
+  "scripts": {
+    "total": 106,
+    "categories": {
+      "build": 10,
+      "test": 15,
+      "lint": 5,
+      "openapi": 8,
+      "guards": 12,
+      "migration": 6,
+      "deployment": 5,
+      "other": 45
+    }
+  },
+  "health": {
+    "score": 85,
+    "issues": [
+      {
+        "type": "duplicate-projects",
+        "count": 2,
+        "severity": "medium"
+      },
+      {
+        "type": "missing-dependencies",
+        "count": 1,
+        "severity": "high"
+      }
+    ],
+    "strengths": [
+      "Modern tooling stack",
+      "Comprehensive testing setup",
+      "OpenAPI-first development",
+      "Monorepo properly configured"
+    ],
+    "weaknesses": [
+      "Duplicate project definitions in nx.json",
+      "Missing runtime dependency in ESF service"
+    ]
+  }
+}

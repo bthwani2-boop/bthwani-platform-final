@@ -5,11 +5,11 @@ const path = require('path');
 
 console.log('🔧 Setting up BThwani Platform Observability...\n');
 
-// Create logs directory
-const logsDir = path.join(__dirname, '..', 'logs');
+// Create traces directory (for runtime traces and logs)
+const logsDir = path.join(__dirname, '..', 'traces');
 if (!fs.existsSync(logsDir)) {
   fs.mkdirSync(logsDir);
-  console.log('📁 Created logs directory');
+  console.log('📁 Created traces directory');
 }
 
 // Create docker directory if it doesn't exist

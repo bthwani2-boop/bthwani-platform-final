@@ -1,5 +1,3 @@
-import { colors } from '../../../lib/tokens';
-
 /**
  * API Configuration Constants for Captain App
  */

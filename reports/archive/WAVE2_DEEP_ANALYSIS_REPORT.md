@@ -49,7 +49,7 @@ This report provides a comprehensive 100% analysis of the entire repository stru
 - `backups/` - Should be moved to `legacy/backups/` (already exists in legacy)
 - `docker/` - Should be moved to `infra/docker/` (already exists in infra)
 - `migrations/` - Should be moved to `infra/migrations/` (already exists in infra)
-- `patches/` - Should be moved to `legacy/patches/` or `delete/`
+- `patches/` - Should be moved to `legacy/patches/` or `ToBeRemoved/`
 - `updatedssot/` - Should be moved to `legacy/updatedssot/` or consolidated into `registry/`
 - `guards/` - Should be moved to `scripts/guards/` (already exists in scripts)
 - `shared/` - Should be moved to `libs/shared/` (already exists in libs)
@@ -369,19 +369,19 @@ According to approved tree, `TRACEABILITY/` should contain:
 - `oas/Master_OpenAPI.yaml` - **PRIMARY** (should move to `contracts/master/`)
 - `artifacts/final-build/Master_OpenAPI.yaml` - Generated artifact (keep)
 - `legacy/oas/Master_OpenAPI.yaml` - Legacy (keep)
-- `legacy/registry/duplicates/Master_OpenAPI.yaml` - Duplicate (move to `delete/`)
+- `legacy/registry/duplicates/Master_OpenAPI.yaml` - Duplicate (move to `ToBeRemoved/`)
 
 ### Master_SCREENS_CATALOG.csv
 - `registry/master-ops/Master_SCREENS_CATALOG.csv` - **PRIMARY** (should move to `contracts/ui/`)
 - `artifacts/final-build/Master_SCREENS_CATALOG.csv` - Generated artifact (keep)
-- `artifacts/final-build/registry/Master_SCREENS_CATALOG.csv` - Duplicate (move to `delete/`)
+- `artifacts/final-build/registry/Master_SCREENS_CATALOG.csv` - Duplicate (move to `ToBeRemoved/`)
 - `backups/registry/*/Master_SCREENS_CATALOG.csv` - Backups (move to `legacy/backups/`)
 - `apps/*/SCREENS_CATALOG.csv` - Per-app (consolidate into Master)
 
 ### Master_TRACEABILITY.csv
 - `registry/master-ops/Master_TRACEABILITY.csv` - **PRIMARY** (should move to `contracts/trace/`)
 - `artifacts/final-build/Master_TRACEABILITY.csv` - Generated artifact (keep)
-- `artifacts/final-build/registry/Master_TRACEABILITY.csv` - Duplicate (move to `delete/`)
+- `artifacts/final-build/registry/Master_TRACEABILITY.csv` - Duplicate (move to `ToBeRemoved/`)
 - `backups/registry/*/Master_TRACEABILITY.csv` - Backups (move to `legacy/backups/`)
 - `apps/*/TRACEABILITY.json` and `TRACEABILITY_APIS_*.csv` - Per-app (move to `TRACEABILITY/apps/`)
 - `web/*/TRACEABILITY.json` - Per-web (move to `TRACEABILITY/web/`)
@@ -389,13 +389,13 @@ According to approved tree, `TRACEABILITY/` should contain:
 ### Master_RUNTIME_VARS_CATALOG.csv
 - `registry/master-ops/Master_RUNTIME_VARS_CATALOG.csv` - **PRIMARY** (should move to `contracts/runtime/`)
 - `artifacts/final-build/Master_RUNTIME_VARS_CATALOG.csv` - Generated artifact (keep)
-- `artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv` - Duplicate (move to `delete/`)
+- `artifacts/final-build/registry/Master_RUNTIME_VARS_CATALOG.csv` - Duplicate (move to `ToBeRemoved/`)
 - `backups/registry/*/Master_RUNTIME_VARS_CATALOG.csv` - Backups (move to `legacy/backups/`)
 
 ### IA_MAP.json
 - `registry/ia/IA_MAP.json` - **PRIMARY** (should move to `contracts/ia/`)
-- `web/dashboards/IA_MAP.json` - Duplicate (move to `delete/`)
-- `web/dashboards/src/IA_MAP.json` - Duplicate (move to `delete/`)
+- `web/dashboards/IA_MAP.json` - Duplicate (move to `ToBeRemoved/`)
+- `web/dashboards/src/IA_MAP.json` - Duplicate (move to `ToBeRemoved/`)
 - `dashboards/DASHBOARDS_IA_MAP.json` - Should be consolidated into Master
 - `legacy/ia_archive/*.json` - Legacy archives (keep)
 
@@ -407,7 +407,7 @@ According to approved tree, `TRACEABILITY/` should contain:
 - **Move to contracts/**: ~15 files (Master_* and OpenAPI files)
 - **Move to TRACEABILITY/**: ~20 files (TRACEABILITY.json and CSV files)
 - **Move to legacy/**: ~100+ files (backups, old reports, duplicates)
-- **Move to delete/**: ~30 files (conflicting duplicates)
+- **Move to ToBeRemoved/**: ~30 files (conflicting duplicates)
 - **Consolidate**: ~50 files (multiple versions of same file)
 - **Organize into subdirectories**: ~200+ files (scattered reports, scripts)
 
@@ -417,7 +417,7 @@ According to approved tree, `TRACEABILITY/` should contain:
 - **Move to config/**: 3 directories (security_headers, ci, cursor)
 - **Move to docs/**: 2 directories (governance, decisions)
 - **Create**: 3 directories (TRACEABILITY/apps, TRACEABILITY/web, TRACEABILITY/services)
-- **Delete/Archive**: 1 directory (oas/ after moving to contracts/)
+- **ToBeRemoved/Archive**: 1 directory (oas/ after moving to contracts/)
 
 ---
 

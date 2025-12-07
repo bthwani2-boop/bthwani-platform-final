@@ -1,5 +1,3 @@
-import { colors } from '../../../lib/tokens';
-
 /**
  * Common Types for Captain App
  */
@@ -24,7 +22,7 @@ export interface ErrorResponse {
   message: string;
   code?: string;
   status: number;
-  details?: any;
+  details?: unknown;
 }
 
 /**

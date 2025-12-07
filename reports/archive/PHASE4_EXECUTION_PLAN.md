@@ -13,7 +13,7 @@
 - ✅ جميع ملفات Master في `contracts/`
 - ✅ جميع عقود الخدمات في `contracts/services/`
 - ✅ جميع ملفات Registry في `registry/master/`
-- ✅ النسخ المكررة تم نقلها إلى `delete/`
+- ✅ النسخ المكررة تم نقلها إلى `ToBeRemoved/`
 - ✅ المسارات الأساسية في scripts/ محدثة
 
 ---

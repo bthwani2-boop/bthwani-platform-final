@@ -18,10 +18,10 @@
 - ✅ `legacy/oas/` - موجود
 - ✅ `legacy/release/` - موجود
 
-#### التحقق من النقل إلى `delete/`:
-- ✅ `delete/agent-check/` - موجود
-- ✅ `delete/test-move-destination/` - موجود
-- ✅ `delete/assets/` - موجود
+#### التحقق من النقل إلى `ToBeRemoved/`:
+- ✅ `ToBeRemoved/agent-check/` - موجود
+- ✅ `ToBeRemoved/test-move-destination/` - موجود
+- ✅ `ToBeRemoved/assets/` - موجود
 
 **الحالة:** ✅ جميع المجلدات تم نقلها بنجاح
 
@@ -50,7 +50,7 @@
 - ✅ تم نقل 35+ ملف تقرير
 
 #### الملفات التجريبية:
-- ✅ `delete/` - موجود
+- ✅ `ToBeRemoved/` - موجود
 - ✅ تم نقل 7 ملفات تجريبية
 
 #### ملفات Docker:

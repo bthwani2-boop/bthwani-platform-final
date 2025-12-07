@@ -12,7 +12,7 @@ param(
 
 # Configuration
 $config = @{
-    "LogPath" = Join-Path $PSScriptRoot "..\logs\ssot_maintenance_$(Get-Date -Format 'yyyy-MM-dd').log"
+    "LogPath" = Join-Path $PSScriptRoot "..\traces\ssot_maintenance_$(Get-Date -Format 'yyyy-MM-dd').log"
     "BackupPath" = Join-Path $PSScriptRoot "..\backups\ssot_$(Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')"
     "ReportsPath" = Join-Path $PSScriptRoot "..\reports\maintenance"
     "MasterPath" = Join-Path $PSScriptRoot "..\registry\master"

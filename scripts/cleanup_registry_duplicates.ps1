@@ -4,7 +4,7 @@
 param(
     [switch]$DryRun,
     [switch]$CreateBackup,
-    [string]$LogFile = "logs/registry_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+    [string]$LogFile = "traces/registry_cleanup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
 )
 
 Write-Host "=== Registry Duplicates Cleanup ===" -ForegroundColor Cyan
