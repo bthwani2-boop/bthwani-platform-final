@@ -103,7 +103,10 @@
     "observability:stop": "docker-compose -f docker/observability.yml down",
     "test:security": "k6 run scripts/security-test-dsh-orders.ts",
     "test:load": "k6 run --vus 100 --duration 5m scripts/performance-test-dsh-orders.ts",
-    "test:stress": "k6 run --vus 200 --duration 10m scripts/performance-test-dsh-orders.ts"
+    "test:stress": "k6 run --vus 200 --duration 10m scripts/performance-test-dsh-orders.ts",
+    "inventory:generate": "powershell -ExecutionPolicy Bypass -File scripts/generate-complete-file-inventory.ps1",
+    "inventory:generate:verbose": "powershell -ExecutionPolicy Bypass -File scripts/generate-complete-file-inventory.ps1 -Verbose",
+    "inventory:generate:all": "powershell -ExecutionPolicy Bypass -File scripts/generate-complete-file-inventory.ps1 -IncludeUntracked"
   },
   "repository": {
     "type": "git",
