@@ -1,0 +1,982 @@
+openapi: 3.0.3
+info:
+  title: 'BThwani — CONTROLPLANE Service API'
+  version: '1.0.0'
+  description: |
+    Control Plane Service - Centralized Configuration & Runtime Variables Management.
+    
+    Provides:
+    - Runtime Variables Management: Centralized CRUD operations for all runtime configuration variables
+    - Feature Flags: Service-level feature toggling with rollout management
+    - Provider Management: Configuration and health monitoring of external service providers
+    - Security Headers: CSP, HSTS, and other security header management
+    - Audit Trail: Complete audit logging of all configuration changes
+    - Governance Guards: Step-Up authentication, dual approvals, and RBAC for sensitive operations
+    
+    This service serves as the Single Source of Truth (SSoT) for configuration management with strict governance for financial and security decisions.
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+
+servers:
+  - url: https://api-dev.bthwani.com
+    description: Dev
+  - url: https://api-stage.bthwani.com
+    description: Stage
+  - url: https://api.bthwani.com
+    description: Prod
+
+x-host-policy:
+  https://api.bthwani.com:
+    scope: SRV-CONTROLPLANE v1.0 API
+    allowedOrigins:
+      - https://admin.bthwani.com
+    notes:
+      - JWT bearerAuth required; Idempotency-Key mandatory for writes.
+      - Step-up authentication required for sensitive operations.
+      - Dual approval required for critical operations.
+
+tags:
+  - name: DASH-SSOT
+    description: SSOT dashboard endpoints
+  - name: DASH-ADMIN
+    description: Admin dashboard endpoints
+  - name: SYSTEM
+    description: System endpoints (health)
+
+paths:
+  /api/control-plane/runtime-vars:
+    post:
+      operationId: controlplane_create_runtime_var
+      summary: Create runtime variable
+      description: Create a new runtime variable
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRuntimeVariableRequest'
+      responses:
+        '201':
+          description: Runtime variable created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVariable'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_runtime_var
+      x-entity-code: CONTROLPLANE
+      x-guards: PASS(Idempotency,RBAC,StepUp,Problem)
+      x-rbac-role: admin,ops
+
+    get:
+      operationId: controlplane_list_runtime_vars
+      summary: List runtime variables
+      description: List runtime variables with filters
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: serviceRef
+          in: query
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            $ref: '#/components/schemas/ScopeLevel'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/VariableStatus'
+        - name: ownerRole
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Runtime variables list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RuntimeVariable'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+  /api/control-plane/runtime-vars/{id}:
+    get:
+      operationId: controlplane_get_runtime_var
+      summary: Get runtime variable by ID
+      description: Get runtime variable details by ID
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Runtime variable found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVariable'
+        '404':
+          description: Runtime variable not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+    put:
+      operationId: controlplane_update_runtime_var
+      summary: Update runtime variable
+      description: Update runtime variable (requires step-up auth for sensitive variables)
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRuntimeVariableRequest'
+      responses:
+        '200':
+          description: Runtime variable updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVariable'
+        '404':
+          description: Runtime variable not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_runtime_var
+      x-entity-code: CONTROLPLANE
+      x-guards: PASS(Idempotency,RBAC,StepUp,Problem)
+      x-rbac-role: admin,ops
+
+  /api/control-plane/runtime-vars/key/{key}:
+    get:
+      operationId: controlplane_get_runtime_var_by_key
+      summary: Get runtime variable by key
+      description: Get runtime variable by key
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Runtime variable found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVariable'
+        '404':
+          description: Runtime variable not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+  /api/control-plane/runtime-vars/{key}/resolve:
+    get:
+      operationId: controlplane_resolve_runtime_var
+      summary: Resolve runtime variable
+      description: Resolve runtime variable value with scoping (global → region → city → zone)
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: zone
+          in: query
+          schema:
+            type: string
+        - name: city
+          in: query
+          schema:
+            type: string
+        - name: region
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Resolved variable value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VariableResolution'
+        '404':
+          description: Runtime variable not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+  /api/control-plane/runtime-vars/{key}/history:
+    get:
+      operationId: controlplane_get_runtime_var_history
+      summary: Get runtime variable history
+      description: Get audit history for a runtime variable
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Variable history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditLog'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+  /api/control-plane/runtime-vars/{id}/deprecate:
+    delete:
+      operationId: controlplane_deprecate_runtime_var
+      summary: Deprecate runtime variable
+      description: Deprecate a runtime variable (requires reason)
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Runtime variable deprecated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVariable'
+        '404':
+          description: Runtime variable not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: deprecate_runtime_var
+      x-entity-code: CONTROLPLANE
+      x-guards: PASS(Idempotency,RBAC,StepUp,Problem)
+      x-rbac-role: admin,ops
+
+  /api/control-plane/feature-flags:
+    post:
+      operationId: controlplane_create_feature_flag
+      summary: Create feature flag
+      description: Create a new feature flag
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFeatureFlagRequest'
+      responses:
+        '201':
+          description: Feature flag created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_feature_flag
+      x-entity-code: CONTROLPLANE
+      x-guards: PASS(Idempotency,RBAC,StepUp,Problem)
+      x-rbac-role: admin,ops
+
+    get:
+      operationId: controlplane_list_feature_flags
+      summary: List feature flags
+      description: List feature flags with filters
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: serviceRef
+          in: query
+          schema:
+            type: string
+        - name: enabled
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Feature flags list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeatureFlag'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+  /api/control-plane/feature-flags/{id}:
+    get:
+      operationId: controlplane_get_feature_flag
+      summary: Get feature flag by ID
+      description: Get feature flag details by ID
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Feature flag found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        '404':
+          description: Feature flag not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,ops
+
+  /api/control-plane/feature-flags/{id}/toggle:
+    put:
+      operationId: controlplane_toggle_feature_flag
+      summary: Toggle feature flag
+      description: Enable or disable a feature flag
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enabled:
+                  type: boolean
+      responses:
+        '200':
+          description: Feature flag toggled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        '404':
+          description: Feature flag not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: toggle_feature_flag
+      x-entity-code: CONTROLPLANE
+      x-guards: PASS(Idempotency,RBAC,StepUp,Problem)
+      x-rbac-role: admin,ops
+
+  /api/control-plane/feature-flags/{id}/rollout:
+    post:
+      operationId: controlplane_rollout_feature_flag
+      summary: Rollout feature flag
+      description: Gradual rollout of a feature flag
+      tags:
+        - DASH-SSOT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rollout_percentage:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                target_users:
+                  type: array
+                  items:
+                    type: string
+                target_environments:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Feature flag rollout updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        '404':
+          description: Feature flag not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: rollout_feature_flag
+      x-entity-code: CONTROLPLANE
+      x-guards: PASS(Idempotency,RBAC,StepUp,Problem)
+      x-rbac-role: admin,ops
+
+  /health:
+    get:
+      operationId: controlplane_health_check
+      summary: Health check (liveness)
+      description: Service health probe
+      tags:
+        - SYSTEM
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /health/ready:
+    get:
+      operationId: controlplane_health_ready
+      summary: Readiness check
+      description: Service readiness probe
+      tags:
+        - SYSTEM
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+                  database:
+                    type: string
+                    example: connected
+                  timestamp:
+                    type: string
+                    format: date-time
+        '503':
+          description: Service is not ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not_ready
+                  database:
+                    type: string
+                    example: disconnected
+                  timestamp:
+                    type: string
+                    format: date-time
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    RuntimeVariable:
+      type: object
+      required:
+        - id
+        - var_key
+        - scope
+        - default_value
+        - current_value
+        - service_ref
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        var_key:
+          type: string
+        scope:
+          $ref: '#/components/schemas/ScopeLevel'
+        default_value:
+          type: string
+        current_value:
+          type: string
+        service_ref:
+          type: string
+        description:
+          type: string
+          nullable: true
+        status:
+          $ref: '#/components/schemas/VariableStatus'
+        sensitivity:
+          $ref: '#/components/schemas/SensitivityLevel'
+        owner_role:
+          $ref: '#/components/schemas/OwnerRole'
+        effective_at:
+          type: string
+          format: date-time
+          nullable: true
+        sunset_at:
+          type: string
+          format: date-time
+          nullable: true
+        ttl_days:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_by:
+          type: string
+        updated_by:
+          type: string
+
+    ScopeLevel:
+      type: string
+      enum:
+        - GLOBAL
+        - REGION
+        - CITY
+        - ZONE
+
+    VariableStatus:
+      type: string
+      enum:
+        - DRAFT
+        - ACTIVE
+        - DEPRECATED
+        - ARCHIVED
+
+    SensitivityLevel:
+      type: string
+      enum:
+        - LOW
+        - MEDIUM
+        - HIGH
+        - CRITICAL
+
+    OwnerRole:
+      type: string
+      enum:
+        - FINANCE
+        - SECURITY
+        - OPS
+        - PRODUCT
+        - TECH
+
+    CreateRuntimeVariableRequest:
+      type: object
+      required:
+        - varKey
+        - defaultValue
+        - serviceRef
+      properties:
+        varKey:
+          type: string
+        scope:
+          $ref: '#/components/schemas/ScopeLevel'
+          default: GLOBAL
+        defaultValue:
+          type: string
+        serviceRef:
+          type: string
+        description:
+          type: string
+        sensitivity:
+          $ref: '#/components/schemas/SensitivityLevel'
+          default: LOW
+        ownerRole:
+          $ref: '#/components/schemas/OwnerRole'
+        effectiveAt:
+          type: string
+          format: date-time
+        sunsetAt:
+          type: string
+          format: date-time
+        ttlDays:
+          type: integer
+
+    UpdateRuntimeVariableRequest:
+      type: object
+      properties:
+        currentValue:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/VariableStatus'
+        effectiveAt:
+          type: string
+          format: date-time
+        sunsetAt:
+          type: string
+          format: date-time
+        ttlDays:
+          type: integer
+
+    VariableResolution:
+      type: object
+      required:
+        - variable
+        - resolvedValue
+        - scopeUsed
+        - precedence
+      properties:
+        variable:
+          $ref: '#/components/schemas/RuntimeVariable'
+        resolvedValue:
+          type: string
+        scopeUsed:
+          $ref: '#/components/schemas/ScopeLevel'
+        precedence:
+          type: integer
+
+    FeatureFlag:
+      type: object
+      required:
+        - id
+        - flag_key
+        - name
+        - service_ref
+        - enabled
+        - rollout_percentage
+      properties:
+        id:
+          type: string
+          format: uuid
+        flag_key:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        service_ref:
+          type: string
+        enabled:
+          type: boolean
+        rollout_percentage:
+          type: integer
+          minimum: 0
+          maximum: 100
+        target_users:
+          type: array
+          items:
+            type: string
+          nullable: true
+        target_environments:
+          type: array
+          items:
+            type: string
+          nullable: true
+        conditions:
+          type: object
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_by:
+          type: string
+        updated_by:
+          type: string
+
+    CreateFeatureFlagRequest:
+      type: object
+      required:
+        - flagKey
+        - name
+        - serviceRef
+      properties:
+        flagKey:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        serviceRef:
+          type: string
+        enabled:
+          type: boolean
+          default: false
+        rollout_percentage:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 0
+        target_users:
+          type: array
+          items:
+            type: string
+        target_environments:
+          type: array
+          items:
+            type: string
+        conditions:
+          type: object
+
+    AuditLog:
+      type: object
+      required:
+        - id
+        - entity_type
+        - entity_id
+        - change_type
+        - approval_status
+        - user_id
+        - user_role
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        entity_type:
+          type: string
+        entity_id:
+          type: string
+        change_type:
+          $ref: '#/components/schemas/ChangeType'
+        old_value:
+          type: object
+          nullable: true
+        new_value:
+          type: object
+          nullable: true
+        reason:
+          type: string
+          nullable: true
+        approval_status:
+          $ref: '#/components/schemas/ApprovalStatus'
+        approved_by:
+          type: string
+          nullable: true
+        approved_at:
+          type: string
+          format: date-time
+          nullable: true
+        user_id:
+          type: string
+        user_role:
+          type: string
+        ip_address:
+          type: string
+        user_agent:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    ChangeType:
+      type: string
+      enum:
+        - CREATE
+        - UPDATE
+        - DELETE
+        - TOGGLE
+        - ROLLOUT
+
+    ApprovalStatus:
+      type: string
+      enum:
+        - PENDING
+        - APPROVED
+        - REJECTED
+        - REQUIRES_DUAL
+        - REQUIRES_STEPUP
+
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+        detail:
+          type: string

@@ -7,6 +7,7 @@ import { AssetStatus } from '../../domain';
 import { ASSETS_CONFIG } from '../../config';
 import { AssetRepository } from '../../infrastructure/repositories/asset.repository';
 import { DepreciationEntryRepository } from '../../infrastructure/repositories/depreciation-entry.repository';
+import { LoggerService } from '@core/services/logger.service';
 
 export interface CalculateDepreciationInput {
   period: string; // YYYY-MM
@@ -22,6 +23,7 @@ export class DepreciationEngine {
     private readonly depreciationRepo: EntityRepository<DepreciationEntryEntity>,
     @InjectEntityManager('default')
     private readonly em: EntityManager,
+    private readonly logger: LoggerService,
   ) {}
 
   /**
@@ -82,6 +84,12 @@ export class DepreciationEngine {
 
     this.em.persist(entry);
     await this.em.flush();
+
+    this.logger.log('Depreciation calculated', {
+      assetId,
+      period,
+      amount: entry.amount,
+    });
 
     return entry;
   }

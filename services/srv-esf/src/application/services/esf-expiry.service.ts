@@ -2,6 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { EsfRequestRepository } from '../repositories/esf-request.repository';
 import { EsfMatchRepository } from '../repositories/esf-match.repository';
+import { EsfChatMessageRepository } from '../repositories/esf-chat-message.repository';
+import { EsfAuditLogRepository } from '../repositories/esf-audit-log.repository';
 import { EsfMatchingService } from './esf-matching.service';
 import { EsfRequestStatus } from '../entities/esf-request.entity';
 import { EsfMatchStatus } from '../entities/esf-match.entity';
@@ -13,11 +15,15 @@ export class EsfExpiryService {
   private readonly requestExpiryHours: number;
   private readonly matchExpiryHours: number;
   private readonly maxRematchAttempts: number;
+  private readonly chatRetentionDays: number;
+  private readonly auditRetentionDays: number;
   private readonly logger: Logger;
 
   constructor(
     private readonly requestRepository: EsfRequestRepository,
     private readonly matchRepository: EsfMatchRepository,
+    private readonly chatMessageRepository: EsfChatMessageRepository,
+    private readonly auditLogRepository: EsfAuditLogRepository,
     private readonly matchingService: EsfMatchingService,
     private readonly auditLogger: EsfAuditLogger,
     private readonly loggerService: LoggerService,
@@ -25,6 +31,8 @@ export class EsfExpiryService {
     this.requestExpiryHours = parseInt(process.env.VAR_ESF_REQUEST_EXPIRY_HOURS || '24', 10);
     this.matchExpiryHours = parseInt(process.env.VAR_ESF_MATCH_EXPIRY_HOURS || '24', 10);
     this.maxRematchAttempts = parseInt(process.env.VAR_ESF_REMATCH_MAX_ATTEMPTS || '3', 10);
+    this.chatRetentionDays = parseInt(process.env.VAR_ESF_CHAT_RETENTION_DAYS || '30', 10);
+    this.auditRetentionDays = parseInt(process.env.VAR_ESF_AUDIT_RETENTION_DAYS || '365', 10);
     this.logger = new Logger(EsfExpiryService.name);
   }
 
@@ -187,5 +195,71 @@ export class EsfExpiryService {
 
     // Trigger matching
     await this.matchingService.matchRequest(requestId);
+  }
+
+  /**
+   * Cleanup old chat messages daily
+   * Deletes chat messages older than CHAT_RETENTION_DAYS
+   */
+  @Cron(CronExpression.EVERY_DAY_AT_2AM)
+  async cleanupOldChatMessages(): Promise<void> {
+    this.logger.log('Starting chat messages cleanup...');
+
+    try {
+      const cutoffDate = new Date();
+      cutoffDate.setDate(cutoffDate.getDate() - this.chatRetentionDays);
+
+      const deletedCount = await this.chatMessageRepository.deleteOldMessages(cutoffDate);
+
+      this.logger.log(
+        `Completed chat messages cleanup. Deleted ${deletedCount} messages older than ${this.chatRetentionDays} days`,
+      );
+
+      await this.auditLogger.log({
+        entityType: 'chat_message',
+        entityId: 'system',
+        action: 'cleanup_old_messages',
+        userId: 'system',
+        newValues: {
+          deletedCount,
+          retentionDays: this.chatRetentionDays,
+          cutoffDate: cutoffDate.toISOString(),
+        },
+      });
+    } catch (error) {
+      this.logger.error('Error cleaning up old chat messages', error);
+      this.loggerService.error('Error cleaning up old chat messages', { error });
+    }
+  }
+
+  /**
+   * Cleanup old audit logs daily
+   * Deletes audit logs older than AUDIT_RETENTION_DAYS
+   */
+  @Cron(CronExpression.EVERY_DAY_AT_3AM)
+  async cleanupOldAuditLogs(): Promise<void> {
+    this.logger.log('Starting audit logs cleanup...');
+
+    try {
+      const cutoffDate = new Date();
+      cutoffDate.setDate(cutoffDate.getDate() - this.auditRetentionDays);
+
+      const deletedCount = await this.auditLogRepository.deleteOldLogs(cutoffDate);
+
+      this.logger.log(
+        `Completed audit logs cleanup. Deleted ${deletedCount} logs older than ${this.auditRetentionDays} days`,
+      );
+
+      // Note: We don't log this cleanup action to avoid infinite recursion
+      // But we log it to the service logger
+      this.loggerService.log('Audit logs cleanup completed', {
+        deletedCount,
+        retentionDays: this.auditRetentionDays,
+        cutoffDate: cutoffDate.toISOString(),
+      });
+    } catch (error) {
+      this.logger.error('Error cleaning up old audit logs', error);
+      this.loggerService.error('Error cleaning up old audit logs', { error });
+    }
   }
 }

@@ -1,0 +1,990 @@
+openapi: 3.0.3
+info:
+  title: 'BThwani — ASSETS Service API'
+  version: '1.0.0'
+  description: |
+    Fixed Assets Management Service API.
+    
+    Provides:
+    - Asset registry and catalog
+    - Asset assignments to employees or departments
+    - Depreciation calculation and scheduling
+    - Asset lifecycle management (add, assign, maintain, dispose)
+    - Integration with FIN for depreciation journal entries
+    
+    Hosts:
+    - api.bthwani.com -- ASSETS API (consumed by dashboards).
+    - admin.bthwani.com -- admin dashboard (DASH-FIN, DASH-HR).
+  contact:
+    name: BThwani Support
+    email: support@bthwani.com
+
+servers:
+  - url: https://api-dev.bthwani.com
+    description: Dev
+  - url: https://api-stage.bthwani.com
+    description: Stage
+  - url: https://api.bthwani.com
+    description: Prod
+
+x-host-policy:
+  https://api.bthwani.com:
+    scope: SRV-ASSETS v1.0 API
+    allowedOrigins:
+      - https://admin.bthwani.com
+    notes:
+      - JWT bearerAuth required; Idempotency-Key mandatory for writes.
+
+tags:
+  - name: DASH-FIN
+    description: Financial dashboard endpoints
+  - name: DASH-HR
+    description: HR dashboard endpoints
+  - name: SYSTEM
+    description: System endpoints (health)
+
+paths:
+  /assets/assets:
+    post:
+      operationId: assets_create_asset
+      summary: Create asset
+      description: Create a new fixed asset
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAssetRequest'
+      responses:
+        '201':
+          description: Asset created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+
+    get:
+      operationId: assets_list_assets
+      summary: List assets
+      description: List all fixed assets with pagination
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Assets list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Asset'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin
+
+  /assets/assets/search:
+    get:
+      operationId: assets_search_assets
+      summary: Search assets
+      description: Search assets with filters (category, status, date range)
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category
+          in: query
+          schema:
+            $ref: '#/components/schemas/AssetCategory'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AssetStatus'
+        - name: dateFrom
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: dateTo
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Asset'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin
+
+  /assets/assets/{id}:
+    get:
+      operationId: assets_get_asset
+      summary: Get asset by ID
+      description: Get asset details by ID
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Asset found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '404':
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin
+
+    patch:
+      operationId: assets_update_asset
+      summary: Update asset
+      description: Update asset fields
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAssetRequest'
+      responses:
+        '200':
+          description: Asset updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '404':
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+
+  /assets/assets/{id}/archive:
+    delete:
+      operationId: assets_archive_asset
+      summary: Archive asset
+      description: Archive (soft delete) an asset
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Asset archived
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '404':
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: archive_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+
+  /assets/assets/{id}/dispose:
+    delete:
+      operationId: assets_dispose_asset
+      summary: Dispose asset
+      description: Dispose an asset (mark as disposed)
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - disposal_date
+              properties:
+                disposal_date:
+                  type: string
+                  format: date
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Asset disposed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '404':
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: dispose_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+
+  /assets/assignments:
+    post:
+      operationId: assets_assign_asset
+      summary: Assign asset
+      description: Assign an asset to an employee or department
+      tags:
+        - DASH-FIN
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAssignmentRequest'
+      responses:
+        '201':
+          description: Asset assigned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: assign_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin,hr
+
+    get:
+      operationId: assets_list_assignments
+      summary: List assignments
+      description: List asset assignments with filters
+      tags:
+        - DASH-FIN
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: asset_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: employee_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AssignmentStatus'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - name: cursor
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Assignments list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssetAssignment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,hr
+
+  /assets/assignments/{id}:
+    get:
+      operationId: assets_get_assignment
+      summary: Get assignment by ID
+      description: Get assignment details by ID
+      tags:
+        - DASH-FIN
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Assignment found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignment'
+        '404':
+          description: Assignment not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,hr
+
+    patch:
+      operationId: assets_update_assignment
+      summary: Update assignment
+      description: Update assignment fields
+      tags:
+        - DASH-FIN
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAssignmentRequest'
+      responses:
+        '200':
+          description: Assignment updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignment'
+        '404':
+          description: Assignment not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_assignment
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin,hr
+
+  /assets/assignments/{id}/return:
+    delete:
+      operationId: assets_return_asset
+      summary: Return asset (unassign)
+      description: Return an asset (unassign from employee/department)
+      tags:
+        - DASH-FIN
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - return_date
+              properties:
+                return_date:
+                  type: string
+                  format: date
+                notes:
+                  type: string
+      responses:
+        '200':
+          description: Asset returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignment'
+        '404':
+          description: Assignment not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: return_asset
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin,hr
+
+  /assets/assignments/assets/{asset_id}/history:
+    get:
+      operationId: assets_get_assignment_history
+      summary: Get assignment history for asset
+      description: Get all assignment history for an asset
+      tags:
+        - DASH-FIN
+        - DASH-HR
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: asset_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Assignment history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssetAssignment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-rbac-role: admin,hr
+
+  /assets/depreciation/calculate:
+    post:
+      operationId: assets_calculate_depreciation
+      summary: Calculate depreciation
+      description: Calculate depreciation for an asset and period
+      tags:
+        - DASH-FIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculateDepreciationRequest'
+      responses:
+        '200':
+          description: Depreciation calculated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepreciationEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: calculate_depreciation
+      x-entity-code: ASSETS
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+
+  /health:
+    get:
+      operationId: assets_health_check
+      summary: Health check (liveness)
+      description: Service health probe
+      tags:
+        - SYSTEM
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /health/ready:
+    get:
+      operationId: assets_health_ready
+      summary: Readiness check
+      description: Service readiness probe
+      tags:
+        - SYSTEM
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+                  database:
+                    type: string
+                    example: connected
+                  timestamp:
+                    type: string
+                    format: date-time
+        '503':
+          description: Service is not ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not_ready
+                  database:
+                    type: string
+                    example: disconnected
+                  timestamp:
+                    type: string
+                    format: date-time
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Asset:
+      type: object
+      required:
+        - id
+        - asset_code
+        - name
+        - category
+        - purchase_date
+        - purchase_cost
+        - useful_life_months
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        asset_code:
+          type: string
+          maxLength: 50
+        name:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/AssetCategory'
+        purchase_date:
+          type: string
+          format: date
+        purchase_cost:
+          type: integer
+          format: int64
+        useful_life_months:
+          type: integer
+        residual_value:
+          type: integer
+          format: int64
+          default: 0
+        status:
+          $ref: '#/components/schemas/AssetStatus'
+        ledger_account_cost_id:
+          type: string
+          format: uuid
+          nullable: true
+        ledger_account_depr_id:
+          type: string
+          format: uuid
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    AssetCategory:
+      type: string
+      enum:
+        - laptop
+        - phone
+        - vehicle
+        - furniture
+        - equipment
+        - other
+
+    AssetStatus:
+      type: string
+      enum:
+        - active
+        - disposed
+        - under_repair
+        - retired
+
+    CreateAssetRequest:
+      type: object
+      required:
+        - asset_code
+        - name
+        - category
+        - purchase_date
+        - purchase_cost
+        - useful_life_months
+      properties:
+        asset_code:
+          type: string
+          maxLength: 50
+        name:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/AssetCategory'
+        purchase_date:
+          type: string
+          format: date
+        purchase_cost:
+          type: integer
+          format: int64
+        useful_life_months:
+          type: integer
+          minimum: 1
+        residual_value:
+          type: integer
+          format: int64
+          default: 0
+        ledger_account_cost_id:
+          type: string
+          format: uuid
+        ledger_account_depr_id:
+          type: string
+          format: uuid
+        description:
+          type: string
+
+    UpdateAssetRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/AssetCategory'
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/AssetStatus'
+        residual_value:
+          type: integer
+          format: int64
+
+    AssetAssignment:
+      type: object
+      required:
+        - id
+        - asset_id
+        - assigned_from
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        asset_id:
+          type: string
+          format: uuid
+        employee_id:
+          type: string
+          format: uuid
+          nullable: true
+        department:
+          type: string
+          maxLength: 100
+          nullable: true
+        assigned_from:
+          type: string
+          format: date
+        assigned_to:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/AssignmentStatus'
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    AssignmentStatus:
+      type: string
+      enum:
+        - active
+        - returned
+
+    CreateAssignmentRequest:
+      type: object
+      required:
+        - asset_id
+        - assigned_from
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+        employee_id:
+          type: string
+          format: uuid
+        department:
+          type: string
+          maxLength: 100
+        assigned_from:
+          type: string
+          format: date
+        assigned_to:
+          type: string
+          format: date
+        notes:
+          type: string
+
+    UpdateAssignmentRequest:
+      type: object
+      properties:
+        assigned_to:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/AssignmentStatus'
+        notes:
+          type: string
+
+    DepreciationEntry:
+      type: object
+      required:
+        - id
+        - asset_id
+        - period
+        - amount
+      properties:
+        id:
+          type: string
+          format: uuid
+        asset_id:
+          type: string
+          format: uuid
+        period:
+          type: string
+          format: date
+        amount:
+          type: integer
+          format: int64
+        journal_entry_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+
+    CalculateDepreciationRequest:
+      type: object
+      required:
+        - asset_id
+        - period
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+        period:
+          type: string
+          format: date
+          description: Period in YYYY-MM-DD format (month will be extracted)
+
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+        detail:
+          type: string

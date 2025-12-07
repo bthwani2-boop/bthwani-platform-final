@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { HttpModule } from '@nestjs/axios';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -10,7 +11,8 @@ import { ChatMessageEntity, ClaimEntity, MatchEntity, MrfAuditLogEntity, ReportE
 import { ChatMessageRepository, ClaimRepository, MatchRepository, MrfAuditLogRepository, ReportRepository } from './infrastructure/repositories';
 
 // Application services
-import { ChatService, ClaimService, MatchCommandService, MatchingService, MrfAuditLoggerService, ReportCommandService, ReportQueryService } from './application/services';
+import { ChatService, ClaimService, MatchCommandService, MatchingService, ReportCommandService, ReportQueryService } from './application/services';
+import { MrfAuditLogger } from './application/services/mrf-audit-logger.service';
 
 // Controllers
 import { MrfAdminController, MrfHealthController, MrfSupportController, MrfUserController } from './interfaces/controllers';
@@ -18,15 +20,21 @@ import { MrfAdminController, MrfHealthController, MrfSupportController, MrfUserC
 // Interceptors
 import { PiiMaskInterceptor } from './interfaces/interceptors/pii-mask.interceptor';
 
+// Adapters
+import { MrfNotificationAdapter } from './infrastructure/adapters/mrf-notification.adapter';
+
 // Config
-import { mrfConfig } from './config/mrf.config';
+import { MRF_CONFIG } from './config/mrf.config';
 
 @Module({
   imports: [
+    // HTTP client for external APIs
+    HttpModule,
+
     // Configuration
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [mrfConfig],
+      load: [() => MRF_CONFIG],
     }),
 
     // Rate limiting
@@ -49,18 +57,20 @@ import { mrfConfig } from './config/mrf.config';
     ]),
 
     // Database entities
-    MikroOrmModule.forRoot({
-      entities: [ChatMessageEntity, ClaimEntity, MatchEntity, MrfAuditLogEntity, ReportEntity],
-      dbName: process.env.DB_NAME || 'mrf_dev',
-      type: 'postgresql',
-      host: process.env.DB_HOST || 'localhost',
-      port: parseInt(process.env.DB_PORT || '5432'),
-      user: process.env.DB_USER || 'postgres',
-      password: process.env.DB_PASSWORD || 'postgres',
-      migrations: {
-        path: './../../../infra/migrations',
-        glob: '*Mrf*.ts',
-      },
+    MikroOrmModule.forRootAsync({
+      useFactory: () => ({
+        entities: [ChatMessageEntity, ClaimEntity, MatchEntity, MrfAuditLogEntity, ReportEntity],
+        dbName: process.env.DB_NAME || 'mrf_dev',
+        type: 'postgresql' as const,
+        host: process.env.DB_HOST || 'localhost',
+        port: parseInt(process.env.DB_PORT || '5432'),
+        user: process.env.DB_USER || 'postgres',
+        password: process.env.DB_PASSWORD || 'postgres',
+        migrations: {
+          path: './../../../infra/migrations',
+          glob: '*Mrf*.ts',
+        },
+      }),
     }),
   ],
 
@@ -80,12 +90,15 @@ import { mrfConfig } from './config/mrf.config';
     ClaimService,
     MatchCommandService,
     MatchingService,
-    MrfAuditLoggerService,
+    MrfAuditLogger,
     ReportCommandService,
     ReportQueryService,
 
     // Interceptors
     PiiMaskInterceptor,
+
+    // Adapters
+    MrfNotificationAdapter,
 
     // Infrastructure repositories
     ChatMessageRepository,
@@ -103,7 +116,7 @@ import { mrfConfig } from './config/mrf.config';
     ChatService,
     MatchCommandService,
     ReportCommandService,
-    MrfAuditLoggerService,
+    MrfAuditLogger,
 
     // Export repositories for other modules
     ReportRepository,

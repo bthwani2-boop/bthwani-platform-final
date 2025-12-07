@@ -9,11 +9,23 @@ const nextConfig = {
   trailingSlash: true,
   images: {
     unoptimized: true, // Required for static export (when enabled)
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   // i18n configuration will be handled by next-intl
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  // Performance optimizations
+  swcMinify: true,
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
+  },
+  // Experimental features for better performance
+  experimental: {
+    optimizeCss: true,
+  },
   // Security headers (only work in non-static mode)
   async headers() {
     // Only add headers if not in static export mode

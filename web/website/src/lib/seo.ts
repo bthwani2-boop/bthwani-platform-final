@@ -12,13 +12,28 @@ export function generateMetadata(
   description: string,
   locale: string,
   path: string = '',
+  image?: string,
 ): Metadata {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bthwani.com';
   const canonicalUrl = `${siteUrl}/${locale}${path}`;
+  const ogImage = image || `${siteUrl}/og-image.jpg`;
 
   return {
-    title,
+    title: {
+      default: title,
+      template: '%s | BThwani Platform',
+    },
     description,
+    keywords: ['BThwani', 'Yemen', 'منصة بثواني', 'delivery', 'shopping', 'marketplace', 'services'],
+    authors: [{ name: 'BThwani Team' }],
+    creator: 'BThwani',
+    publisher: 'BThwani',
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
+    metadataBase: new URL(siteUrl),
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -27,17 +42,43 @@ export function generateMetadata(
       },
     },
     openGraph: {
-      title,
-      description,
+      type: 'website',
+      locale: locale === 'ar' ? 'ar_YE' : 'en_US',
       url: canonicalUrl,
       siteName: 'BThwani Platform',
-      locale: locale === 'ar' ? 'ar_YE' : 'en_US',
-      type: 'website',
+      title,
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [ogImage],
+      creator: '@bthwani',
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
+    verification: {
+      // Add verification codes when available
+      // google: 'your-google-verification-code',
+      // yandex: 'your-yandex-verification-code',
     },
   };
 }

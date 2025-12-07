@@ -28,7 +28,7 @@ export class AssetsDepreciationController {
   async calculateDepreciation(
     @Body() dto: CalculateDepreciationDto,
   ): Promise<DepreciationEntryEntity> {
-    const userId = 'system'; // TODO: Get from JWT
+    const userId = req.user?.sub || req.user?.id || 'system';
 
     // Extract month part from period (YYYY-MM-DD -> YYYY-MM)
     const periodMonth = dto.period.substring(0, 7); // YYYY-MM format

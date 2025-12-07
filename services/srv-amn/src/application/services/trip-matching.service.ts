@@ -6,6 +6,7 @@ import { CaptainAvailabilityRepository } from '../../infrastructure/repositories
 import { TripEntity } from '../../infrastructure/entities/trip.entity';
 import { AmnOfferEntity, OfferStatus } from '../../infrastructure/entities/offer.entity';
 import { CaptainIdentityAdapter } from '@modules/captain/adapters/captain-identity.adapter';
+import { AmnMapsAdapter } from '@modules/amn/adapters/maps.adapter';
 import { RuntimeVariablesService } from '@shared/services/runtime-variables.service';
 
 export interface CaptainMatch {
@@ -22,6 +23,7 @@ export class TripMatchingService {
     private readonly offerRepository: OfferRepository,
     private readonly captainAvailabilityRepository: CaptainAvailabilityRepository,
     private readonly identityAdapter: CaptainIdentityAdapter,
+    private readonly mapsAdapter: AmnMapsAdapter,
     private readonly runtimeVars: RuntimeVariablesService,
     private readonly logger: LoggerService,
   ) {}
@@ -92,12 +94,31 @@ export class TripMatchingService {
       // Calculate proximity if captain has location
       if (pickupLocation && captain.location) {
         const captainLocation = captain.location as { lat: number; lng: number };
-        const distanceKm = this.calculateDistance(
-          pickupLocation.lat,
-          pickupLocation.lng,
-          captainLocation.lat,
-          captainLocation.lng,
-        );
+        let distanceKm: number;
+        let estimatedEtaMinutes: number;
+
+        try {
+          // Use Maps Adapter for accurate distance calculation (with fallback to Haversine)
+          const distanceResult = await this.mapsAdapter.calculateDistance(
+            { lat: pickupLocation.lat, lng: pickupLocation.lng },
+            { lat: captainLocation.lat, lng: captainLocation.lng },
+          );
+          distanceKm = distanceResult.distanceKm;
+          estimatedEtaMinutes = Math.round(distanceResult.durationMinutes);
+        } catch (error) {
+          // Fallback to Haversine if Maps API fails
+          this.logger.warn('Maps API failed, using Haversine fallback', {
+            captainId,
+            error: error instanceof Error ? error.message : String(error),
+          });
+          distanceKm = this.calculateDistance(
+            pickupLocation.lat,
+            pickupLocation.lng,
+            captainLocation.lat,
+            captainLocation.lng,
+          );
+          estimatedEtaMinutes = Math.round(distanceKm * 2);
+        }
 
         // Filter by max radius
         if (distanceKm > maxRadiusKm) {
@@ -108,9 +129,6 @@ export class TripMatchingService {
           });
           continue;
         }
-
-        // Calculate ETA (rough estimate: 2 min/km in city traffic)
-        const estimatedEtaMinutes = Math.round(distanceKm * 2);
 
         // Calculate proximity score (0-1, higher = closer)
         const proximityScore = Math.max(0, 1 - distanceKm / maxRadiusKm);

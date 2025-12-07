@@ -330,6 +330,7 @@ export class DshOrdersService {
     const limit = query.limit || 20;
 
     if (customerId) {
+      // User listing: filter by customer ID
       const orders = await this.orderRepository.findByCustomerId(
         customerId,
         query.cursor,
@@ -347,8 +348,32 @@ export class DshOrdersService {
       };
     }
 
-    // TODO: Admin/partner listing with filters
-    throw new Error('Admin/partner listing not implemented');
+    // Admin/partner listing with filters
+    const orders = await this.orderRepository.findWithFilters(
+      {
+        status: query.status,
+        vendor_id: query.vendor_id,
+        type: query.type,
+        date_from: query.date_from ? new Date(query.date_from) : undefined,
+        date_to: query.date_to ? new Date(query.date_to) : undefined,
+      },
+      {
+        cursor: query.cursor,
+        limit: limit + 1,
+        sort_by: query.sort_by || 'created_at',
+        sort_order: query.sort_order || 'DESC',
+      },
+    );
+
+    const hasMore = orders.length > limit;
+    const items = hasMore ? orders.slice(0, limit) : orders;
+    const nextCursor =
+      hasMore && items.length > 0 ? items[items.length - 1]?.created_at.toISOString() : undefined;
+
+    return {
+      items,
+      ...(nextCursor && { nextCursor }),
+    };
   }
 
   async updateOrder(
@@ -358,9 +383,75 @@ export class DshOrdersService {
     idempotencyKey?: string,
   ): Promise<OrderEntity> {
     const order = await this.getOrder(orderId, customerId);
-    // TODO: Implement update logic
-    this.logger.log('Order update requested', { orderId, customerId, body, idempotencyKey });
-    return order;
+
+    // Check idempotency if key provided
+    if (idempotencyKey) {
+      const existing = await this.orderRepository.findByIdempotencyKey(idempotencyKey);
+      if (existing && existing.id !== orderId) {
+        throw new ConflictException({
+          type: 'https://errors.bthwani.com/dsh/idempotency_conflict',
+          title: 'Idempotency Key Conflict',
+          status: 409,
+          code: 'DSH-409-IDEMPOTENCY-CONFLICT',
+          detail: `Idempotency key already used for order ${existing.id}`,
+        });
+      }
+      // If same order, return existing (idempotent)
+      if (existing && existing.id === orderId) {
+        this.logger.log('Idempotent update request', { orderId, idempotencyKey });
+        return existing;
+      }
+    }
+
+    // Validate order can be updated (not delivered, cancelled, or disputed)
+    if (
+      order.status === OrderStatus.DELIVERED ||
+      order.status === OrderStatus.CANCELLED ||
+      order.status === OrderStatus.DISPUTED
+    ) {
+      throw new ConflictException({
+        type: 'https://errors.bthwani.com/dsh/order_not_updatable',
+        title: 'Order Not Updatable',
+        status: 409,
+        code: 'DSH-409-ORDER-NOT-UPDATABLE',
+        detail: `Order ${orderId} cannot be updated in status ${order.status}`,
+      });
+    }
+
+    // Update allowed fields from body
+    const updateBody = body as Record<string, unknown>;
+
+    // Update notes if provided
+    if (updateBody.notes !== undefined && typeof updateBody.notes === 'string') {
+      order.notes = updateBody.notes;
+    }
+
+    // Update delivery address if provided (only if order not yet assigned)
+    if (updateBody.delivery_address && order.status === OrderStatus.PENDING) {
+      order.delivery_address = updateBody.delivery_address as typeof order.delivery_address;
+    }
+
+    // Update slot_id if provided (only if order not yet assigned)
+    if (updateBody.slot_id && order.status === OrderStatus.PENDING) {
+      order.slot_id = updateBody.slot_id as string;
+    }
+
+    // Set idempotency key if provided
+    if (idempotencyKey) {
+      order.idempotency_key = idempotencyKey;
+    }
+
+    // Save updated order
+    const updatedOrder = await this.orderRepository.create(order);
+
+    this.logger.log('Order updated', {
+      orderId,
+      customerId,
+      idempotencyKey,
+      updatedFields: Object.keys(updateBody),
+    });
+
+    return updatedOrder;
   }
 
   async cancelOrder(
@@ -460,6 +551,86 @@ export class DshOrdersService {
       status: order.status,
       tracking_data: {},
     };
+  }
+
+  /**
+   * Calculate Order Metrics
+   *
+   * Calculates order counts by status for dashboard/metrics endpoints.
+   * Can be called at runtime (real-time) or cached for daily aggregation.
+   */
+  async calculateOrderMetrics(): Promise<{
+    new: number;
+    accepted: number;
+    arrived: number;
+    on_the_way: number;
+    delivered: number;
+    canceled: number;
+    total: number;
+  }> {
+    const startTime = Date.now();
+
+    try {
+      // Get counts by status (using repository methods)
+      // Note: Using large limit (10000) to get all orders, but in production should use COUNT queries
+      const [newOrders, acceptedOrders, arrivedOrders, onTheWayOrders, deliveredOrders, canceledOrders] =
+        await Promise.all([
+          this.orderRepository.findByStatus(OrderStatus.PENDING, 10000),
+          this.orderRepository.findByStatus(OrderStatus.CONFIRMED, 10000),
+          this.orderRepository.findByStatus(OrderStatus.READY, 10000),
+          this.orderRepository.findByStatus(OrderStatus.IN_TRANSIT, 10000),
+          this.orderRepository.findByStatus(OrderStatus.DELIVERED, 10000),
+          this.orderRepository.findByStatus(OrderStatus.CANCELLED, 10000),
+        ]);
+
+      const newCount = newOrders.length;
+      const acceptedCount = acceptedOrders.length;
+      const arrivedCount = arrivedOrders.length;
+      const onTheWayCount = onTheWayOrders.length;
+      const deliveredCount = deliveredOrders.length;
+      const canceledCount = canceledOrders.length;
+
+      const total = newCount + acceptedCount + arrivedCount + onTheWayCount + deliveredCount + canceledCount;
+
+      const duration = Date.now() - startTime;
+      this.logger.log('Order metrics calculated', {
+        duration,
+        metrics: {
+          new: newCount,
+          accepted: acceptedCount,
+          arrived: arrivedCount,
+          on_the_way: onTheWayCount,
+          delivered: deliveredCount,
+          canceled: canceledCount,
+          total,
+        },
+      });
+
+      return {
+        new: newCount,
+        accepted: acceptedCount,
+        arrived: arrivedCount,
+        on_the_way: onTheWayCount,
+        delivered: deliveredCount,
+        canceled: canceledCount,
+        total,
+      };
+    } catch (error) {
+      this.logger.error(
+        'Failed to calculate order metrics',
+        error instanceof Error ? error.stack : String(error),
+      );
+      // Return zero metrics on error
+      return {
+        new: 0,
+        accepted: 0,
+        arrived: 0,
+        on_the_way: 0,
+        delivered: 0,
+        canceled: 0,
+        total: 0,
+      };
+    }
   }
 
   private toMinorUnits(amount: string): number {

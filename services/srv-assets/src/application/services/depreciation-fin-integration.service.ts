@@ -8,6 +8,7 @@ import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
 import { EntityRepository, EntityManager } from '@mikro-orm/core';
 import { DepreciationEntryEntity } from '../../infrastructure/entities/depreciation-entry.entity';
 import { AssetEntity } from '../../infrastructure/entities/asset.entity';
+import { LoggerService } from '@core/services/logger.service';
 
 /**
  * Integration service to post depreciation to FIN journal entries
@@ -24,6 +25,7 @@ export class DepreciationFinIntegrationService {
     private readonly assetRepo: EntityRepository<AssetEntity>,
     @InjectEntityManager('default')
     private readonly em: EntityManager,
+    private readonly logger: LoggerService,
   ) {}
 
   /**
@@ -62,10 +64,22 @@ export class DepreciationFinIntegrationService {
 
       if (!asset) continue;
 
-      // TODO: Get ledger account IDs from asset or config
+      // Get ledger account IDs from asset or config
       const depreciationExpenseAccountId =
-        asset.ledger_account_depr_id || 'DEPRECIATION_EXPENSE_ACCOUNT_ID';
-      const accumulatedDepreciationAccountId = 'ACCUMULATED_DEPRECIATION_ACCOUNT_ID'; // TODO: Get from COA
+        asset.ledger_account_depr_id || process.env.ASSETS_DEPRECIATION_EXPENSE_ACCOUNT_ID || null;
+      const accumulatedDepreciationAccountId =
+        process.env.ASSETS_ACCUMULATED_DEPRECIATION_ACCOUNT_ID || null;
+
+      if (!depreciationExpenseAccountId || !accumulatedDepreciationAccountId) {
+        // Log warning but don't fail - allows depreciation calculation without posting
+        this.logger.warn('Missing ledger account IDs for asset', {
+          assetId,
+          depreciationExpenseAccountId,
+          accumulatedDepreciationAccountId,
+          message: 'Depreciation calculated but not posted to ledger',
+        });
+        continue;
+      }
 
       // Create journal entry
       const journalEntry = await this.postingEngine.createJournalEntry({
@@ -94,6 +108,13 @@ export class DepreciationFinIntegrationService {
       for (const entry of assetEntries) {
         entry.journal_entry_id = journalEntry.id;
       }
+
+      this.logger.log('Depreciation posted to ledger', {
+        assetId,
+        period,
+        journalEntryId: journalEntry.id,
+        totalDepreciation,
+      });
     }
 
     await this.em.flush();

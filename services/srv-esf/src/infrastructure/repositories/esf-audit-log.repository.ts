@@ -73,4 +73,22 @@ export class EsfAuditLogRepository {
       ...(options?.limit !== undefined && { limit: options.limit + 1 }),
     });
   }
+
+  /**
+   * Delete old audit logs
+   * Removes logs older than the cutoff date
+   */
+  async deleteOldLogs(cutoffDate: Date): Promise<number> {
+    const oldLogs = await this.repository.find({
+      created_at: { $lt: cutoffDate },
+    });
+
+    const count = oldLogs.length;
+    for (const log of oldLogs) {
+      this.em.remove(log);
+    }
+
+    await this.em.flush();
+    return count;
+  }
 }

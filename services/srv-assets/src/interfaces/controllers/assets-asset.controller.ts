@@ -2,6 +2,8 @@ import {
   Controller,
   Post,
   Get,
+  Patch,
+  Delete,
   Body,
   Param,
   Query,
@@ -11,11 +13,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse } from '@nestjs/swagger';
-import { AssetRepository } from '../../infrastructure/repositories/asset.repository';
+import { AssetService } from '../../application/services/asset.service';
 import { CreateAssetDto } from '../dto/create-asset.dto';
 import { AssetEntity } from '../../infrastructure/entities/asset.entity';
-import { InjectRepository, InjectEntityManager } from '@mikro-orm/nestjs';
-import { EntityRepository, EntityManager } from '@mikro-orm/core';
 import { CursorPaginationDto } from '../dto/common/pagination.dto';
 import { JwtAuthGuard } from '@core/guards/jwt-auth.guard';
 import { IdempotencyGuard } from '@core/guards/idempotency.guard';
@@ -26,12 +26,7 @@ import { RbacGuard, Roles } from '@core/guards/rbac.guard';
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RbacGuard)
 export class AssetsAssetController {
-  constructor(
-    @InjectRepository(AssetEntity)
-    private readonly assetRepo: EntityRepository<AssetEntity>,
-    @InjectEntityManager('default')
-    private readonly em: EntityManager,
-  ) {}
+  constructor(private readonly assetService: AssetService) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
@@ -41,28 +36,7 @@ export class AssetsAssetController {
   @ApiResponse({ status: 201, description: 'Asset created successfully', type: AssetEntity })
   @ApiResponse({ status: 400, description: 'Error response' })
   async createAsset(@Body() dto: CreateAssetDto): Promise<AssetEntity> {
-    const asset = new AssetEntity();
-    asset.asset_code = dto.asset_code;
-    asset.name = dto.name;
-    asset.category = dto.category;
-    asset.purchase_date = new Date(dto.purchase_date);
-    asset.purchase_cost = dto.purchase_cost;
-    asset.useful_life_months = dto.useful_life_months;
-    asset.residual_value = dto.residual_value || 0;
-    if (dto.ledger_account_cost_id !== undefined) {
-      asset.ledger_account_cost_id = dto.ledger_account_cost_id;
-    }
-    if (dto.ledger_account_depr_id !== undefined) {
-      asset.ledger_account_depr_id = dto.ledger_account_depr_id;
-    }
-    if (dto.description !== undefined) {
-      asset.description = dto.description;
-    }
-
-    this.em.persist(asset);
-    await this.em.flush();
-
-    return asset;
+    return this.assetService.createAsset(dto);
   }
 
   @Get()
@@ -71,17 +45,30 @@ export class AssetsAssetController {
   @ApiResponse({ status: 200, description: 'Assets list', type: [AssetEntity] })
   @ApiResponse({ status: 400, description: 'Error response' })
   async listAssets(@Query() query: CursorPaginationDto): Promise<AssetEntity[]> {
-    const limit = query.limit || 20;
-    const cursor = query.cursor;
+    return this.assetService.listAssets({
+      limit: query.limit,
+      cursor: query.cursor,
+    });
+  }
 
-    const where: Record<string, unknown> = {};
-    if (cursor) {
-      where.id = { $gt: cursor };
-    }
-
-    return this.assetRepo.find(where, {
-      limit,
-      orderBy: { id: 'ASC' },
+  @Get('search')
+  @Roles('admin')
+  @ApiOperation({ summary: 'Search assets', operationId: 'assets_search_assets' })
+  @ApiResponse({ status: 200, description: 'Assets search results', type: [AssetEntity] })
+  async searchAssets(
+    @Query('category') category?: string,
+    @Query('status') status?: string,
+    @Query('dateFrom') dateFrom?: string,
+    @Query('dateTo') dateTo?: string,
+    @Query() pagination?: CursorPaginationDto,
+  ): Promise<AssetEntity[]> {
+    return this.assetService.searchAssets({
+      category: category as any,
+      status: status as any,
+      dateFrom: dateFrom ? new Date(dateFrom) : undefined,
+      dateTo: dateTo ? new Date(dateTo) : undefined,
+      limit: pagination?.limit,
+      cursor: pagination?.cursor,
     });
   }
 
@@ -92,16 +79,42 @@ export class AssetsAssetController {
   @ApiResponse({ status: 404, description: 'Asset not found' })
   @ApiResponse({ status: 400, description: 'Error response' })
   async getAsset(@Param('id') id: string): Promise<AssetEntity> {
-    const asset = await this.assetRepo.findOne({ id });
-    if (!asset) {
-      throw new NotFoundException({
-        type: 'https://errors.bthwani.com/assets/asset_not_found',
-        title: 'Asset Not Found',
-        status: 404,
-        code: 'ASSETS-404-ASSET-NOT-FOUND',
-        detail: `Asset with id ${id} not found`,
-      });
-    }
-    return asset;
+    return this.assetService.getAsset(id);
+  }
+
+  @Patch(':id')
+  @Roles('admin')
+  @UseGuards(IdempotencyGuard)
+  @ApiOperation({ summary: 'Update asset', operationId: 'assets_update_asset' })
+  @ApiResponse({ status: 200, description: 'Asset updated', type: AssetEntity })
+  @ApiResponse({ status: 404, description: 'Asset not found' })
+  async updateAsset(
+    @Param('id') id: string,
+    @Body() body: { name?: string; category?: string; description?: string; status?: string; residual_value?: number },
+  ): Promise<AssetEntity> {
+    return this.assetService.updateAsset(id, body);
+  }
+
+  @Delete(':id/archive')
+  @Roles('admin')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Archive asset', operationId: 'assets_archive_asset' })
+  @ApiResponse({ status: 200, description: 'Asset archived', type: AssetEntity })
+  async archiveAsset(@Param('id') id: string, @Body('reason') reason?: string): Promise<AssetEntity> {
+    return this.assetService.archiveAsset(id, reason);
+  }
+
+  @Delete(':id/dispose')
+  @Roles('admin')
+  @UseGuards(IdempotencyGuard)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Dispose asset', operationId: 'assets_dispose_asset' })
+  @ApiResponse({ status: 200, description: 'Asset disposed', type: AssetEntity })
+  async disposeAsset(
+    @Param('id') id: string,
+    @Body() body: { disposal_date: string; reason?: string },
+  ): Promise<AssetEntity> {
+    return this.assetService.disposeAsset(id, new Date(body.disposal_date), body.reason);
   }
 }

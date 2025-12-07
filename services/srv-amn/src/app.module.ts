@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { HttpModule } from '@nestjs/axios';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -18,11 +19,22 @@ import { AmnCaptainController, AmnDriverController, AmnPassengerController } fro
 // Guards
 import { FemaleCaptainGuard, RegionRestrictionGuard } from './core/guards';
 
+// Adapters
+import { AmnMapsAdapter } from '@modules/amn/adapters/maps.adapter';
+import { AmnWalletAdapter } from '@modules/amn/adapters/wallet.adapter';
+import { AmnNotificationAdapter } from '@modules/amn/adapters/notifications.adapter';
+
+// Monitoring
+import { IntegrationMonitoringService } from './application/services/integration-monitoring.service';
+
 // Config
 import { amnConfig } from './config/amn.config';
 
 @Module({
   imports: [
+    // HTTP client for external APIs
+    HttpModule,
+
     // Configuration
     ConfigModule.forRoot({
       isGlobal: true,
@@ -93,6 +105,14 @@ import { amnConfig } from './config/amn.config';
     SosEventRepository,
     TripRepository,
     ZoneRepository,
+
+    // Adapters
+    AmnMapsAdapter,
+    AmnWalletAdapter,
+    AmnNotificationAdapter,
+
+    // Monitoring
+    IntegrationMonitoringService,
   ],
 
   exports: [

@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { HttpModule } from '@nestjs/axios';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import {
   TripEntity,
@@ -54,6 +55,7 @@ import { AmnAuditLoggerAdapter } from './adapters/audit-logger.adapter';
  */
 @Module({
   imports: [
+    HttpModule,
     MikroOrmModule.forFeature([
       TripEntity,
       QuoteEntity,

@@ -44,11 +44,26 @@ rem This ensures the inventory is updated before each commit
 setlocal
 
 set REPO_ROOT=%~dp0..\..
+set INVENTORY_SCRIPT_FULL=%REPO_ROOT%\scripts\generate-repo-inventory-full.js
+set INVENTORY_SCRIPT_COMPLETE=%REPO_ROOT%\scripts\generate-repo-inventory-complete.js
 set INVENTORY_SCRIPT_JS=%REPO_ROOT%\scripts\generate-repo-inventory.js
 set INVENTORY_SCRIPT_PS1=%REPO_ROOT%\scripts\repo-file-inventory.ps1
 
-rem Try Node.js first, fallback to PowerShell
-if exist "%INVENTORY_SCRIPT_JS%" (
+rem Try full scan first (includes all files on disk), fallback to others
+if exist "%INVENTORY_SCRIPT_FULL%" (
+    node "%INVENTORY_SCRIPT_FULL%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_COMPLETE%" (
+    node "%INVENTORY_SCRIPT_COMPLETE%" >nul 2>&1
+    if errorlevel 1 (
+        if exist "%INVENTORY_SCRIPT_JS%" (
+            node "%INVENTORY_SCRIPT_JS%" >nul 2>&1
+        ) else if exist "%INVENTORY_SCRIPT_PS1%" (
+            pwsh -ExecutionPolicy Bypass -NoProfile -File "%INVENTORY_SCRIPT_PS1%" -Quiet >nul 2>&1
+        )
+    ) else (
+        git add registry\REPO_FILE_INVENTORY.json >nul 2>&1
+    )
+) else if exist "%INVENTORY_SCRIPT_JS%" (
     node "%INVENTORY_SCRIPT_JS%" >nul 2>&1
     if errorlevel 1 (
         if exist "%INVENTORY_SCRIPT_PS1%" (
@@ -84,11 +99,17 @@ rem This ensures the inventory is updated after each commit
 setlocal
 
 set REPO_ROOT=%~dp0..\..
+set INVENTORY_SCRIPT_FULL=%REPO_ROOT%\scripts\generate-repo-inventory-full.js
+set INVENTORY_SCRIPT_COMPLETE=%REPO_ROOT%\scripts\generate-repo-inventory-complete.js
 set INVENTORY_SCRIPT_JS=%REPO_ROOT%\scripts\generate-repo-inventory.js
 set INVENTORY_SCRIPT_PS1=%REPO_ROOT%\scripts\repo-file-inventory.ps1
 
-rem Try Node.js first, fallback to PowerShell
-if exist "%INVENTORY_SCRIPT_JS%" (
+rem Try full scan first (includes all files on disk), fallback to others
+if exist "%INVENTORY_SCRIPT_FULL%" (
+    node "%INVENTORY_SCRIPT_FULL%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_COMPLETE%" (
+    node "%INVENTORY_SCRIPT_COMPLETE%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_JS%" (
     node "%INVENTORY_SCRIPT_JS%" >nul 2>&1
 ) else if exist "%INVENTORY_SCRIPT_PS1%" (
     pwsh -ExecutionPolicy Bypass -NoProfile -File "%INVENTORY_SCRIPT_PS1%" -Quiet >nul 2>&1
@@ -113,11 +134,17 @@ rem Post-merge hook: Update repository file inventory after merge
 setlocal
 
 set REPO_ROOT=%~dp0..\..
+set INVENTORY_SCRIPT_FULL=%REPO_ROOT%\scripts\generate-repo-inventory-full.js
+set INVENTORY_SCRIPT_COMPLETE=%REPO_ROOT%\scripts\generate-repo-inventory-complete.js
 set INVENTORY_SCRIPT_JS=%REPO_ROOT%\scripts\generate-repo-inventory.js
 set INVENTORY_SCRIPT_PS1=%REPO_ROOT%\scripts\repo-file-inventory.ps1
 
-rem Try Node.js first, fallback to PowerShell
-if exist "%INVENTORY_SCRIPT_JS%" (
+rem Try full scan first (includes all files on disk), fallback to others
+if exist "%INVENTORY_SCRIPT_FULL%" (
+    node "%INVENTORY_SCRIPT_FULL%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_COMPLETE%" (
+    node "%INVENTORY_SCRIPT_COMPLETE%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_JS%" (
     node "%INVENTORY_SCRIPT_JS%" >nul 2>&1
 ) else if exist "%INVENTORY_SCRIPT_PS1%" (
     pwsh -ExecutionPolicy Bypass -NoProfile -File "%INVENTORY_SCRIPT_PS1%" -Quiet >nul 2>&1
@@ -142,11 +169,17 @@ rem Post-checkout hook: Update repository file inventory after checkout
 setlocal
 
 set REPO_ROOT=%~dp0..\..
+set INVENTORY_SCRIPT_FULL=%REPO_ROOT%\scripts\generate-repo-inventory-full.js
+set INVENTORY_SCRIPT_COMPLETE=%REPO_ROOT%\scripts\generate-repo-inventory-complete.js
 set INVENTORY_SCRIPT_JS=%REPO_ROOT%\scripts\generate-repo-inventory.js
 set INVENTORY_SCRIPT_PS1=%REPO_ROOT%\scripts\repo-file-inventory.ps1
 
-rem Try Node.js first, fallback to PowerShell
-if exist "%INVENTORY_SCRIPT_JS%" (
+rem Try full scan first (includes all files on disk), fallback to others
+if exist "%INVENTORY_SCRIPT_FULL%" (
+    node "%INVENTORY_SCRIPT_FULL%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_COMPLETE%" (
+    node "%INVENTORY_SCRIPT_COMPLETE%" >nul 2>&1
+) else if exist "%INVENTORY_SCRIPT_JS%" (
     node "%INVENTORY_SCRIPT_JS%" >nul 2>&1
 ) else if exist "%INVENTORY_SCRIPT_PS1%" (
     pwsh -ExecutionPolicy Bypass -NoProfile -File "%INVENTORY_SCRIPT_PS1%" -Quiet >nul 2>&1

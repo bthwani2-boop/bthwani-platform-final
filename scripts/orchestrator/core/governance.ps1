@@ -26,7 +26,8 @@ function Test-OrchestratorIsSingleSource {
         "discover-guard-scripts",
         "apply-plan", "full-analysis", "dependency-scan",
         "lint-openapi", "success-metrics", "metrics-dashboard", "quick-analysis",
-        "validate-orchestrator-paths"
+        "validate-orchestrator-paths", "cross-layer-analysis", "cross-layer-deep-audit",
+        "cross-layer-deep-analysis"
     )
     
     if ($OperationType -notin $allowedOperations) {

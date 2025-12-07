@@ -35,6 +35,7 @@ import { TripRepository } from '../../infrastructure/repositories/trip.repositor
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { TripEntity, TripStatus } from '../../infrastructure/entities/trip.entity';
 import { AmnOfferEntity, OfferStatus } from '../../infrastructure/entities/offer.entity';
+import { AmnMapsAdapter } from '@modules/amn/adapters/maps.adapter';
 
 @Controller('api/amn')
 export class AmnPassengerController {
@@ -45,6 +46,7 @@ export class AmnPassengerController {
     private readonly negotiationService: NegotiationService,
     private readonly offerRepository: OfferRepository,
     private readonly tripRepository: TripRepository,
+    private readonly mapsAdapter: AmnMapsAdapter,
   ) {}
 
   @Post('quotes')
@@ -251,24 +253,33 @@ export class AmnPassengerController {
     @Query() query: PlacesAutocompleteDto,
     @Query('cursor') cursor?: string,
     @Query('limit') limit?: number,
-  ): Promise<unknown> {
-    // TODO: Integrate with external maps service (Google Maps, Mapbox, etc.)
-    // For now, return empty results with proper schema compliance
-    // This ensures the endpoint works but returns no suggestions until integration is complete
-    
+  ): Promise<{ suggestions: Array<{ placeId: string; description: string; mainText: string; secondaryText?: string }>; nextCursor?: string }> {
     // Validate limit if provided (1-100 range per OpenAPI)
     const maxLimit = limit ? Math.min(Math.max(1, limit), 100) : 20;
     
-    // Return schema-compliant response
-    // Note: nextCursor is omitted when undefined to match OpenAPI schema (string type, optional field)
-    const response: { suggestions: unknown[]; nextCursor?: string } = {
-      suggestions: [],
+    // Call Maps Adapter for autocomplete
+    const results = await this.mapsAdapter.autocomplete(query.query, {
+      language: 'ar', // Default to Arabic, can be made configurable
+    });
+    
+    // Limit results
+    const suggestions = results.slice(0, maxLimit).map((result) => ({
+      placeId: result.placeId,
+      description: result.description,
+      mainText: result.mainText,
+      secondaryText: result.secondaryText,
+    }));
+    
+    // Build response
+    const response: { suggestions: typeof suggestions; nextCursor?: string } = {
+      suggestions,
     };
     
-    // Only include nextCursor if we have a value (since it's string type, not nullable in OpenAPI)
-    if (cursor) {
-      // If cursor provided but no more results, omit nextCursor
-      // For now, always omit since we return empty results
+    // Add nextCursor if there are more results (pagination support)
+    if (results.length > maxLimit && cursor !== 'end') {
+      // Simple cursor implementation: use last placeId as cursor
+      // In production, use a proper pagination token
+      response.nextCursor = results[maxLimit - 1]?.placeId || undefined;
     }
     
     return response;

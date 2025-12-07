@@ -88,4 +88,22 @@ export class EsfChatMessageRepository {
       is_read: false,
     });
   }
+
+  /**
+   * Delete old chat messages
+   * Removes messages older than the cutoff date
+   */
+  async deleteOldMessages(cutoffDate: Date): Promise<number> {
+    const oldMessages = await this.repository.find({
+      created_at: { $lt: cutoffDate },
+    });
+
+    const count = oldMessages.length;
+    for (const message of oldMessages) {
+      this.em.remove(message);
+    }
+
+    await this.em.flush();
+    return count;
+  }
 }

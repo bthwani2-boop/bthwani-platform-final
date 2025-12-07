@@ -11,6 +11,7 @@ import { CreateReportDto } from '../../interfaces/dto/reports/create-report.dto'
 import { PiiMasker } from '../../infrastructure/utils/pii-masker.util';
 import { MRF_CONFIG } from '../../config/mrf.config';
 import { MrfAuditLogger } from './mrf-audit-logger.service';
+import { MrfNotificationAdapter } from '../../infrastructure/adapters/mrf-notification.adapter';
 import {
   MrfAuditEntityType,
   MrfAuditAction,
@@ -23,6 +24,7 @@ export class ReportCommandService {
     private readonly matchingService: MatchingService,
     private readonly logger: LoggerService,
     private readonly auditLogger: MrfAuditLogger,
+    private readonly notificationAdapter: MrfNotificationAdapter,
   ) {}
 
   async createReport(userId: string, createDto: CreateReportDto): Promise<ReportEntity> {
@@ -79,6 +81,13 @@ export class ReportCommandService {
         this.logger.error('Error logging audit', { error, reportId: savedReport.id });
       });
 
+    // Send notification (non-blocking)
+    this.notificationAdapter
+      .notifyReportCreated(userId, savedReport.id, savedReport.type)
+      .catch((error) => {
+        this.logger.error('Error sending report created notification', { error, reportId: savedReport.id });
+      });
+
     // Find matches asynchronously
     this.matchingService.findMatches(savedReport.id).catch((error) => {
       this.logger.error('Error finding matches', error);
@@ -131,6 +140,13 @@ export class ReportCommandService {
     }
 
     await this.reportRepository.update(report);
+
+    // Send notification (non-blocking)
+    this.notificationAdapter
+      .notifyStatusChange(userId, reportId, oldStatus, status)
+      .catch((error) => {
+        this.logger.error('Error sending status change notification', { error, reportId });
+      });
 
     // Audit log
     this.auditLogger
