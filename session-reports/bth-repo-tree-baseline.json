@@ -1,0 +1,436 @@
+{
+  "version": "2.0",
+  "scanDate": "2025-12-07T12:00:00.000Z",
+  "scanType": "reality-scan-repo-tree",
+  "repoName": "bthwani-platform",
+  "repoVersion": "1.0.0",
+  "architecture": {
+    "monorepo": true,
+    "tool": "nx",
+    "version": "22.1.1",
+    "packageManager": "pnpm",
+    "workspace": true,
+    "structure": "modular",
+    "ssot": {
+      "enabled": true,
+      "masterOpenAPI": "contracts/master/Master_OpenAPI.yaml",
+      "version": "2.0.0"
+    }
+  },
+  "structure": {
+    "rootDirectories": 25,
+    "coreCategories": {
+      "liveCode": {
+        "services": {
+          "path": "services",
+          "count": 14,
+          "totalFiles": 934,
+          "totalSizeMB": 0,
+          "units": [
+            {
+              "name": "srv-dsh",
+              "code": "DSH",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 165,
+              "status": "perfect_score",
+              "qualityScore": 100,
+              "operations": 411,
+              "completeness": 100
+            },
+            {
+              "name": "srv-wlt",
+              "code": "WLT",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 103,
+              "status": "perfect_score",
+              "qualityScore": 99,
+              "operations": 133,
+              "completeness": 100
+            },
+            {
+              "name": "srv-arb",
+              "code": "ARB",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 58,
+              "status": "perfect_score",
+              "qualityScore": 100,
+              "operations": 55,
+              "completeness": 100
+            },
+            {
+              "name": "srv-knz",
+              "code": "KNZ",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 98,
+              "status": "draft",
+              "qualityScore": 75,
+              "operations": 0,
+              "completeness": 60
+            },
+            {
+              "name": "srv-amn",
+              "code": "AMN",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 43,
+              "status": "draft",
+              "qualityScore": 70,
+              "operations": 0,
+              "completeness": 65
+            },
+            {
+              "name": "srv-esf",
+              "code": "ESF",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 59,
+              "status": "ready",
+              "qualityScore": 85,
+              "operations": 0,
+              "completeness": 80
+            },
+            {
+              "name": "srv-kwd",
+              "code": "KWD",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 50,
+              "status": "ready",
+              "qualityScore": 90,
+              "operations": 0,
+              "completeness": 85
+            },
+            {
+              "name": "srv-mrf",
+              "code": "MRF",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 59,
+              "status": "draft",
+              "qualityScore": 80,
+              "operations": 0,
+              "completeness": 70
+            },
+            {
+              "name": "srv-fin",
+              "code": "FIN",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 40,
+              "status": "draft",
+              "qualityScore": 75,
+              "operations": 0,
+              "completeness": 70
+            },
+            {
+              "name": "srv-hr",
+              "code": "HR",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 80,
+              "status": "draft",
+              "qualityScore": 80,
+              "operations": 0,
+              "completeness": 75
+            },
+            {
+              "name": "srv-snd",
+              "code": "SND",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 81,
+              "status": "draft",
+              "qualityScore": 70,
+              "operations": 0,
+              "completeness": 60
+            },
+            {
+              "name": "srv-assets",
+              "code": "ASSETS",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 22,
+              "status": "draft",
+              "qualityScore": 50,
+              "operations": 0,
+              "completeness": 40
+            },
+            {
+              "name": "srv-controlplane",
+              "code": "CONTROLPLANE",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 26,
+              "status": "draft",
+              "qualityScore": 50,
+              "operations": 0,
+              "completeness": 40
+            },
+            {
+              "name": "srv-shared",
+              "code": "SHARED",
+              "type": "backend",
+              "platform": "nestjs",
+              "files": 6,
+              "status": "active",
+              "qualityScore": 60,
+              "operations": 0,
+              "completeness": 50
+            }
+          ]
+        },
+        "apps": {
+          "path": "apps",
+          "count": 4,
+          "totalFiles": 388,
+          "totalSizeMB": 0,
+          "units": [
+            {
+              "name": "app-user",
+              "code": "APP-USER",
+              "type": "mobile",
+              "platform": "expo-react-native",
+              "files": 213,
+              "screens": 80,
+              "status": "active",
+              "completeness": 100
+            },
+            {
+              "name": "app-partner",
+              "code": "APP-PARTNER",
+              "type": "mobile",
+              "platform": "expo-react-native",
+              "files": 70,
+              "screens": 30,
+              "status": "active",
+              "completeness": 85
+            },
+            {
+              "name": "app-captain",
+              "code": "APP-CAPTAIN",
+              "type": "mobile",
+              "platform": "expo-react-native",
+              "files": 59,
+              "screens": 25,
+              "status": "active",
+              "completeness": 80
+            },
+            {
+              "name": "app-field",
+              "code": "APP-FIELD",
+              "type": "mobile",
+              "platform": "expo-react-native",
+              "files": 42,
+              "screens": 18,
+              "status": "active",
+              "completeness": 75
+            }
+          ]
+        },
+        "web": {
+          "path": "web",
+          "count": 3,
+          "totalFiles": 132,
+          "totalSizeMB": 0,
+          "units": [
+            {
+              "name": "website",
+              "code": "WEBSITE",
+              "type": "web",
+              "platform": "nextjs",
+              "files": 20,
+              "status": "active",
+              "completeness": 28
+            },
+            {
+              "name": "webapp",
+              "code": "WEBAPP",
+              "type": "web",
+              "platform": "nextjs",
+              "files": 30,
+              "status": "active",
+              "completeness": 60
+            },
+            {
+              "name": "dashboards",
+              "code": "DASHBOARDS",
+              "type": "web",
+              "platform": "nextjs",
+              "files": 82,
+              "status": "active",
+              "completeness": 85
+            }
+          ]
+        },
+        "libs": {
+          "path": "libs",
+          "count": 4,
+          "totalFiles": 26,
+          "units": [
+            {
+              "name": "api-clients",
+              "type": "library",
+              "files": 17
+            },
+            {
+              "name": "api-types",
+              "type": "library",
+              "files": 3
+            },
+            {
+              "name": "shared",
+              "type": "library",
+              "files": 5
+            },
+            {
+              "name": "design-system",
+              "type": "library",
+              "files": 1
+            }
+          ]
+        },
+        "src": {
+          "path": "src",
+          "count": 1,
+          "description": "Core NestJS host app",
+          "totalFiles": 269
+        }
+      },
+      "ssot": {
+        "contracts": {
+          "path": "contracts",
+          "count": 5,
+          "units": [
+            {
+              "name": "master",
+              "type": "openapi",
+              "file": "Master_OpenAPI.yaml",
+              "lines": 31441,
+              "operations": 3182
+            },
+            {
+              "name": "services",
+              "type": "openapi",
+              "count": 11
+            },
+            {
+              "name": "ui",
+              "type": "catalog",
+              "screens": 1479
+            },
+            {
+              "name": "runtime",
+              "type": "catalog",
+              "vars": 722
+            },
+            {
+              "name": "trace",
+              "type": "catalog",
+              "traces": 56456
+            }
+          ]
+        },
+        "registry": {
+          "path": "registry",
+          "description": "Orchestrator state, SSOT indexes, progress tracking",
+          "keyFiles": [
+            "PATH_INDEX.json",
+            "SSOT_INDEX.json",
+            "DEPENDENCY_MAP.json",
+            "GUARDS_REGISTRY.json"
+          ]
+        }
+      },
+      "governance": {
+        "docs": {
+          "path": "docs",
+          "count": 100,
+          "categories": [
+            "governance",
+            "dec",
+            "adr",
+            "brd",
+            "guides"
+          ]
+        },
+        "scripts": {
+          "path": "scripts",
+          "count": 339,
+          "types": [
+            "orchestrator",
+            "guards",
+            "build",
+            "validation",
+            "migration"
+          ]
+        }
+      },
+      "legacy": {
+        "path": "legacy",
+        "description": "Deprecated code and artifacts",
+        "count": 980,
+        "status": "archived"
+      }
+    }
+  },
+  "metrics": {
+    "totalDirectories": 25,
+    "totalFiles": 0,
+    "totalSizeMB": 0,
+    "codeFiles": {
+      "typescript": 0,
+      "javascript": 0,
+      "json": 0,
+      "yaml": 0,
+      "markdown": 0
+    },
+    "distribution": {
+      "services": {
+        "count": 14,
+        "files": 934,
+        "percentage": 0
+      },
+      "apps": {
+        "count": 4,
+        "files": 388,
+        "percentage": 0
+      },
+      "web": {
+        "count": 3,
+        "files": 132,
+        "percentage": 0
+      },
+      "libs": {
+        "count": 4,
+        "files": 26,
+        "percentage": 0
+      },
+      "src": {
+        "count": 1,
+        "files": 269,
+        "percentage": 0
+      }
+    }
+  },
+  "nxProjects": {
+    "total": 16,
+    "apps": 4,
+    "services": 12,
+    "duplicates": [
+      {
+        "name": "srv-fin",
+        "occurrences": 2,
+        "locations": ["nx.json:29", "nx.json:30"]
+      },
+      {
+        "name": "srv-hr",
+        "occurrences": 2,
+        "locations": ["nx.json:28", "nx.json:31"]
+      }
+    ]
+  }
+}
