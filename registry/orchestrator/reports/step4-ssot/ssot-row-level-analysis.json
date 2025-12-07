@@ -1,0 +1,6257 @@
+{
+  "timestamp": "2025-12-08T00:29:26.5228575+03:00",
+  "traceabilityFiles": [
+    {
+      "filePath": "TRACEABILITY\\apps\\app-captain-TRACEABILITY.json",
+      "fileName": "app-captain-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-captain-TRACEABILITY.json",
+      "lineCount": 223,
+      "surface": "APP-CAPTAIN",
+      "entries": [
+        {
+          "screen_id": "screen.captain_login",
+          "endpoints": [
+            "POST /auth/login"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_otp_verify",
+          "endpoints": [
+            "POST /auth/otp/verify"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_signup",
+          "endpoints": [
+            "POST /auth/login"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_documents_upload",
+          "endpoints": [
+            "PATCH /identity/captains/docs"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_onboarding_status",
+          "endpoints": [
+            "GET /identity/captains/eligibility"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_AVAILABILITY",
+          "endpoints": [
+            "POST /dls/captain/availability"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_TRIPS_LIST",
+          "endpoints": [
+            "GET /amn/captain/trips"
+          ]
+        },
+        {
+          "screen_id": "screen.home_status",
+          "endpoints": [
+            "POST /notify/register"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDERS_LIST",
+          "endpoints": [
+            "GET /dls/captain/orders"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_OFFERS_LIST",
+          "endpoints": [
+            "GET /amn/captain/offers"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDER_ACCEPT",
+          "endpoints": [
+            "POST /dls/captain/orders/{order_id}/accept"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDER_REJECT",
+          "endpoints": [
+            "POST /dls/captain/orders/{order_id}/reject"
+          ]
+        },
+        {
+          "screen_id": "screen.job_detail_dsh",
+          "endpoints": [
+            "PATCH /dls/captain/orders/{order_id}/status"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_LOCATION",
+          "endpoints": [
+            "POST /dls/captain/location"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDER_ARRIVED_CUSTOMER",
+          "endpoints": [
+            "POST /dls/captain/orders/{order_id}/arrived-customer"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDER_ARRIVED_STORE",
+          "endpoints": [
+            "POST /dls/captain/orders/{order_id}/arrived-store"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDER_PICKED_UP",
+          "endpoints": [
+            "POST /dls/captain/orders/{order_id}/picked-up"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_ORDER_DELIVERED",
+          "endpoints": [
+            "POST /dls/captain/orders/{order_id}/delivered"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_OFFER_ACCEPT",
+          "endpoints": [
+            "POST /amn/captain/offers/{offer_id}/accept"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_TRIP_UPDATE_STATUS",
+          "endpoints": [
+            "POST /amn/captain/trips/{trip_id}/status"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_TRIP_STATUS_UPDATE",
+          "endpoints": [
+            "POST /amn/driver/trips/{trip_id}/status"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_TRIP_PAYMENT_CONFIRM",
+          "endpoints": [
+            "POST /amn/driver/trips/{trip_id}/payment-confirm"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_OFFER_RESPOND",
+          "endpoints": [
+            "POST /amn/driver/trips/{trip_id}/offers/{offer_id}/respond"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_AMN_TRIP_SOS",
+          "endpoints": [
+            "POST /amn/driver/trips/{trip_id}/sos"
+          ]
+        },
+        {
+          "screen_id": "CAPTAIN_DSH_EARNINGS",
+          "endpoints": [
+            "GET /dls/captain/earnings"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_profile",
+          "endpoints": [
+            "GET /identity/captains/me"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_vehicle",
+          "endpoints": [
+            "GET /identity/captains/me"
+          ]
+        },
+        {
+          "screen_id": "screen.captain_documents_status",
+          "endpoints": [
+            "GET /identity/captains/me",
+            "PATCH /identity/captains/docs"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_AMN_QUOTE",
+          "endpoints": [
+            "/amn/quotes"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_AMN_TRIPS",
+          "endpoints": [
+            "/amn/trips/captain",
+            "/amn/trips/{order_id}",
+            "/amn/trips/{order_id}/accept",
+            "/amn/trips/{order_id}/complete",
+            "/amn/trips/{order_id}/reject",
+            "/amn/trips/{order_id}/sos",
+            "/amn/trips/{order_id}/start",
+            "/amn/trips/{order_id}/tracking"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDERS",
+          "endpoints": [
+            "/dls/orders/captain",
+            "/dls/orders/{order_id}",
+            "/dls/orders/{order_id}/accept",
+            "/dls/orders/{order_id}/chat/messages",
+            "/dls/orders/{order_id}/deliver",
+            "/dls/orders/{order_id}/eta",
+            "/dls/orders/{order_id}/pickup",
+            "/dls/orders/{order_id}/pod/verify",
+            "/dls/orders/{order_id}/reject",
+            "/dls/orders/{order_id}/tracking"
+          ]
+        },
+        {
+          "screen_id": "unknown",
+          "endpoints": [
+            "/wlt/earnings",
+            "/wlt/settlements",
+            "/wlt/settlements/{order_id}",
+            "/wlt/wallet",
+            "/wlt/wallet/balance",
+            "/wlt/wallet/transactions"
+          ]
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 9,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 10,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 11,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 12,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 13,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 14,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 15,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 16,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 17,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 18,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 19,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 20,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 21,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 22,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 23,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 24,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 25,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 26,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 27,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 28,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 29,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 30,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 31,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 32,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 33,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 34,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 35,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 36,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 37,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 38,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 39,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 40,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 41,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 42,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 43,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 44,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 45,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 46,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 47,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 48,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 49,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 50,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 51,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 52,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 53,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 54,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 55,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 56,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 57,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 58,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 59,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 60,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 61,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 62,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 63,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 64,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 65,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 66,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 67,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 68,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 69,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 70,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 71,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 72,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 73,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 74,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 75,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 76,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 77,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 78,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 79,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 80,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 81,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 82,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 83,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 84,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 85,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 86,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 87,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 88,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 89,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 90,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 91,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 92,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 93,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 94,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 95,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 96,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 97,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 98,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 99,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 100,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 101,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 102,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 103,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 104,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 105,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 106,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 107,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 108,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 109,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 110,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 111,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 112,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 113,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 114,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 115,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 116,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 117,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 118,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 119,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 120,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 121,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 122,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 123,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 124,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 125,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 126,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 127,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 128,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 129,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 130,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 131,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 132,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 133,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 134,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 135,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 136,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 137,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 138,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 139,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 140,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 141,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 142,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 143,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 144,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 145,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 146,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 147,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 148,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 149,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 150,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 151,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 152,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 153,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 154,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 155,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 156,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 157,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 158,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 159,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 160,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 161,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 162,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 163,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 164,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 165,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 166,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 167,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 168,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 169,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 170,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 171,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 172,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 173,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 174,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 175,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 176,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 177,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 178,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 179,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 180,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 181,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 182,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 183,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 184,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 185,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 186,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 187,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 188,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 189,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 190,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 191,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 192,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 193,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 194,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 195,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 196,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 197,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 198,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 199,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 200,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 201,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 202,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 203,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 204,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 205,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 206,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 207,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 208,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 209,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 210,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 211,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 212,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 213,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 214,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 215,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 216,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 217,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 218,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 219,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 220,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 221,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 222,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 223,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    },
+    {
+      "filePath": "TRACEABILITY\\apps\\app-field-TRACEABILITY.json",
+      "fileName": "app-field-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-field-TRACEABILITY.json",
+      "lineCount": 8,
+      "surface": "APP-FIELD",
+      "entries": [],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    },
+    {
+      "filePath": "TRACEABILITY\\apps\\app-partner-TRACEABILITY.json",
+      "fileName": "app-partner-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-partner-TRACEABILITY.json",
+      "lineCount": 59,
+      "surface": "APP-PARTNER",
+      "entries": [
+        {
+          "screen_id": "unknown",
+          "endpoints": [
+            "/dls/analytics",
+            "/dls/categories",
+            "/dls/inventory",
+            "/dls/inventory/{order_id}",
+            "/dls/policies",
+            "/dls/policies/{order_id}",
+            "/dls/products",
+            "/dls/products/partner",
+            "/dls/products/{order_id}",
+            "/dls/settlements",
+            "/dls/settlements/{order_id}",
+            "/dls/slots",
+            "/dls/slots/{order_id}",
+            "/dls/zones",
+            "/dls/zones/{order_id}",
+            "/partner/bank-accounts",
+            "/partner/dashboard",
+            "/partner/documents",
+            "/partner/settings",
+            "/partner/stats",
+            "/wlt/settlements",
+            "/wlt/settlements/{order_id}",
+            "/wlt/wallet",
+            "/wlt/wallet/balance",
+            "/wlt/wallet/transactions"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDERS",
+          "endpoints": [
+            "/dls/orders/partner",
+            "/dls/orders/{order_id}",
+            "/dls/orders/{order_id}/accept",
+            "/dls/orders/{order_id}/cancel",
+            "/dls/orders/{order_id}/chat/messages",
+            "/dls/orders/{order_id}/dispatch",
+            "/dls/orders/{order_id}/prepare",
+            "/dls/orders/{order_id}/ready",
+            "/dls/orders/{order_id}/reject"
+          ]
+        },
+        {
+          "screen_id": "PARTNER_PROFILE",
+          "endpoints": [
+            "/partner/profile"
+          ]
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 9,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 10,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 11,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 12,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 13,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 14,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 15,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 16,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 17,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 18,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 19,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 20,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 21,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 22,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 23,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 24,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 25,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 26,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 27,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 28,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 29,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 30,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 31,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 32,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 33,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 34,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 35,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 36,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 37,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 38,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 39,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 40,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 41,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 42,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 43,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 44,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 45,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 46,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 47,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 48,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 49,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 50,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 51,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 52,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 53,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 54,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 55,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 56,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 57,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 58,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 59,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    },
+    {
+      "filePath": "TRACEABILITY\\apps\\app-user-TRACEABILITY.json",
+      "fileName": "app-user-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\apps\\app-user-TRACEABILITY.json",
+      "lineCount": 267,
+      "surface": "APP-USER",
+      "entries": [
+        {
+          "screen_id": "APP_USER_AMN_PLACES",
+          "endpoints": [
+            "/amn/places/suggestions"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_AMN_QUOTE",
+          "endpoints": [
+            "/amn/quotes"
+          ]
+        },
+        {
+          "screen_id": "unknown",
+          "endpoints": [
+            "/amn/rides",
+            "/arb/bookings/{order_id}",
+            "/arb/bookings/{order_id}/chat/messages",
+            "/arb/bookings/{order_id}/escrow",
+            "/dls/categories",
+            "/dls/categories/{code}",
+            "/dls/partners",
+            "/dls/partners/{order_id}",
+            "/dls/partners/{order_id}/policies",
+            "/dls/partners/{order_id}/zones",
+            "/dls/products",
+            "/dls/products/{order_id}",
+            "/esf/matches/{order_id}/messages",
+            "/knz/favorites",
+            "/knz/listings",
+            "/knz/listings/my",
+            "/knz/listings/search",
+            "/knz/listings/{order_id}",
+            "/knz/listings/{order_id}/report",
+            "/knz/messages",
+            "/knz/messages/seller",
+            "/knz/messages/{order_id}",
+            "/knz/orders/seller",
+            "/mrf/matches/{order_id}",
+            "/snd/requests/{order_id}",
+            "/snd/requests/{order_id}/tracking",
+            "/wlt/intents",
+            "/wlt/intents/{order_id}",
+            "/wlt/intents/{order_id}/confirm",
+            "/wlt/wallet",
+            "/wlt/wallet/balance",
+            "/wlt/wallet/payment-methods",
+            "/wlt/wallet/transactions"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_AMN_TRIPS",
+          "endpoints": [
+            "/amn/trips",
+            "/amn/trips/{order_id}",
+            "/amn/trips/{order_id}/rating",
+            "/amn/trips/{order_id}/sos",
+            "/amn/trips/{order_id}/tracking"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_ARB_BOOKINGS",
+          "endpoints": [
+            "/arb/bookings"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_ARB_OFFERS",
+          "endpoints": [
+            "/arb/offers"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_CANCEL_REASONS",
+          "endpoints": [
+            "/dls/cancel-reasons"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDERS",
+          "endpoints": [
+            "/dls/orders"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_DETAILS",
+          "endpoints": [
+            "/dls/orders/{order_id}"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_CANCEL",
+          "endpoints": [
+            "/dls/orders/{order_id}/cancel"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_CHAT",
+          "endpoints": [
+            "/dls/orders/{order_id}/chat/messages"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_CHAT_READ_ACK",
+          "endpoints": [
+            "/dls/orders/{order_id}/chat/read-ack"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_ETA",
+          "endpoints": [
+            "/dls/orders/{order_id}/eta"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_FEEDBACK",
+          "endpoints": [
+            "/dls/orders/{order_id}/feedback"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_NOTES",
+          "endpoints": [
+            "/dls/orders/{order_id}/notes"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_PICKUP_CLOSE",
+          "endpoints": [
+            "/dls/orders/{order_id}/pickup/close"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_POD",
+          "endpoints": [
+            "/dls/orders/{order_id}/pod/verify"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_RECEIPT",
+          "endpoints": [
+            "/dls/orders/{order_id}/receipt"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_REORDER",
+          "endpoints": [
+            "/dls/orders/{order_id}/reorder"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_TIMELINE",
+          "endpoints": [
+            "/dls/orders/{order_id}/timeline"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_TRACKING",
+          "endpoints": [
+            "/dls/orders/{order_id}/tracking"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_QUOTES",
+          "endpoints": [
+            "/dls/quotes"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_SLOTS",
+          "endpoints": [
+            "/dls/slots"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_ESF_MATCHES",
+          "endpoints": [
+            "/esf/matches/inbox"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_ESF_AVAILABILITY",
+          "endpoints": [
+            "/esf/me/availability"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_ESF_REQUESTS",
+          "endpoints": [
+            "/esf/requests"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_KWD_SEARCH",
+          "endpoints": [
+            "/kawader/search"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_KWD_DETAILS",
+          "endpoints": [
+            "/kawader/{order_id}"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_KWD_REPORT",
+          "endpoints": [
+            "/kawader/{order_id}/report"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_KNZ_CATEGORIES",
+          "endpoints": [
+            "/knz/categories"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_KNZ_ORDERS",
+          "endpoints": [
+            "/knz/orders"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_MRF_CLAIM_CREATE",
+          "endpoints": [
+            "/mrf/matches/{order_id}/claims"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_MRF_CHAT",
+          "endpoints": [
+            "/mrf/matches/{order_id}/messages"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_MRF_REPORTS",
+          "endpoints": [
+            "/mrf/reports"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_MRF_REPORT_DETAILS",
+          "endpoints": [
+            "/mrf/reports/{order_id}"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_MRF_MATCHES",
+          "endpoints": [
+            "/mrf/reports/{order_id}/matches"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_SND_REQUESTS",
+          "endpoints": [
+            "/snd/requests"
+          ]
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 9,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 10,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 11,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 12,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 13,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 14,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 15,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 16,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 17,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 18,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 19,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 20,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 21,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 22,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 23,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 24,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 25,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 26,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 27,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 28,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 29,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 30,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 31,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 32,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 33,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 34,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 35,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 36,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 37,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 38,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 39,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 40,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 41,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 42,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 43,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 44,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 45,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 46,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 47,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 48,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 49,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 50,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 51,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 52,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 53,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 54,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 55,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 56,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 57,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 58,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 59,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 60,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 61,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 62,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 63,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 64,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 65,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 66,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 67,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 68,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 69,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 70,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 71,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 72,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 73,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 74,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 75,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 76,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 77,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 78,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 79,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 80,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 81,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 82,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 83,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 84,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 85,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 86,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 87,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 88,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 89,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 90,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 91,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 92,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 93,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 94,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 95,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 96,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 97,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 98,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 99,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 100,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 101,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 102,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 103,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 104,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 105,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 106,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 107,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 108,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 109,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 110,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 111,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 112,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 113,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 114,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 115,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 116,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 117,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 118,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 119,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 120,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 121,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 122,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 123,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 124,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 125,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 126,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 127,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 128,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 129,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 130,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 131,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 132,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 133,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 134,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 135,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 136,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 137,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 138,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 139,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 140,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 141,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 142,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 143,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 144,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 145,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 146,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 147,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 148,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 149,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 150,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 151,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 152,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 153,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 154,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 155,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 156,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 157,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 158,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 159,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 160,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 161,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 162,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 163,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 164,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 165,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 166,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 167,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 168,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 169,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 170,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 171,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 172,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 173,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 174,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 175,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 176,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 177,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 178,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 179,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 180,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 181,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 182,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 183,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 184,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 185,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 186,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 187,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 188,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 189,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 190,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 191,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 192,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 193,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 194,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 195,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 196,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 197,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 198,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 199,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 200,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 201,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 202,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 203,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 204,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 205,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 206,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 207,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 208,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 209,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 210,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 211,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 212,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 213,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 214,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 215,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 216,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 217,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 218,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 219,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 220,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 221,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 222,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 223,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 224,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 225,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 226,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 227,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 228,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 229,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 230,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 231,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 232,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 233,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 234,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 235,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 236,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 237,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 238,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 239,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 240,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 241,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 242,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 243,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 244,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 245,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 246,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 247,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 248,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 249,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 250,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 251,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 252,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 253,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 254,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 255,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 256,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 257,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 258,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 259,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 260,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 261,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 262,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 263,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 264,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 265,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 266,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 267,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    },
+    {
+      "filePath": "TRACEABILITY\\web\\dashboards-TRACEABILITY.json",
+      "fileName": "dashboards-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\web\\dashboards-TRACEABILITY.json",
+      "lineCount": 8,
+      "surface": "WEB-DASHBOARDS",
+      "entries": [],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    },
+    {
+      "filePath": "TRACEABILITY\\web\\webapp-TRACEABILITY.json",
+      "fileName": "webapp-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\web\\webapp-TRACEABILITY.json",
+      "lineCount": 23,
+      "surface": "WEB-WEBAPP",
+      "entries": [
+        {
+          "screen_id": "APP_USER_DSH_ORDERS",
+          "endpoints": [
+            "GET /dls/orders",
+            "GET /dls/orders/{order_id}",
+            "POST /dls/orders"
+          ]
+        },
+        {
+          "screen_id": "APP_USER_DSH_QUOTES",
+          "endpoints": [
+            "POST /dls/quotes"
+          ]
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 9,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 10,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 11,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 12,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 13,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 14,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 15,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 16,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 17,
+          "hasScreenId": true,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 18,
+          "hasScreenId": false,
+          "hasEndpoints": true,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 19,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 20,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 21,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 22,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 23,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    },
+    {
+      "filePath": "TRACEABILITY\\web\\website-TRACEABILITY.json",
+      "fileName": "website-TRACEABILITY.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\TRACEABILITY\\web\\website-TRACEABILITY.json",
+      "lineCount": 8,
+      "surface": "WEB-WEBSITE",
+      "entries": [],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 1,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 2,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 3,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 4,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 5,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 6,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 7,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        },
+        {
+          "lineNumber": 8,
+          "hasScreenId": false,
+          "hasEndpoints": false,
+          "isEmpty": false
+        }
+      ]
+    }
+  ],
+  "screensCatalogFiles": [
+    {
+      "filePath": "apps\\app-captain\\SCREENS_CATALOG.csv",
+      "fileName": "SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-captain\\SCREENS_CATALOG.csv",
+      "lineCount": 28,
+      "surface": "app-app-captain",
+      "screens": [
+        {
+          "screen_id": "screen.captain_auth_landing",
+          "rowNumber": 2
+        },
+        {
+          "screen_id": "screen.captain_login",
+          "rowNumber": 3
+        },
+        {
+          "screen_id": "screen.captain_otp_verify",
+          "rowNumber": 4
+        },
+        {
+          "screen_id": "screen.captain_signup",
+          "rowNumber": 5
+        },
+        {
+          "screen_id": "screen.captain_documents_upload",
+          "rowNumber": 6
+        },
+        {
+          "screen_id": "screen.captain_onboarding_status",
+          "rowNumber": 7
+        },
+        {
+          "screen_id": "screen.home_status",
+          "rowNumber": 8
+        },
+        {
+          "screen_id": "screen.jobs_offers_list",
+          "rowNumber": 9
+        },
+        {
+          "screen_id": "screen.job_offer_dsh",
+          "rowNumber": 10
+        },
+        {
+          "screen_id": "screen.job_detail_dsh",
+          "rowNumber": 11
+        },
+        {
+          "screen_id": "screen.job_offer_amn",
+          "rowNumber": 12
+        },
+        {
+          "screen_id": "screen.job_detail_amn",
+          "rowNumber": 13
+        },
+        {
+          "screen_id": "screen.job_navigation",
+          "rowNumber": 14
+        },
+        {
+          "screen_id": "screen.captain_heatmap",
+          "rowNumber": 15
+        },
+        {
+          "screen_id": "screen.job_pod_code",
+          "rowNumber": 16
+        },
+        {
+          "screen_id": "screen.job_pod_photo",
+          "rowNumber": 17
+        },
+        {
+          "screen_id": "screen.job_fare_summary",
+          "rowNumber": 18
+        },
+        {
+          "screen_id": "screen.job_sos_panel",
+          "rowNumber": 19
+        },
+        {
+          "screen_id": "screen.earnings_home",
+          "rowNumber": 20
+        },
+        {
+          "screen_id": "screen.earnings_breakdown",
+          "rowNumber": 21
+        },
+        {
+          "screen_id": "screen.payout_request",
+          "rowNumber": 22
+        },
+        {
+          "screen_id": "screen.payout_history",
+          "rowNumber": 23
+        },
+        {
+          "screen_id": "screen.captain_more",
+          "rowNumber": 24
+        },
+        {
+          "screen_id": "screen.captain_profile",
+          "rowNumber": 25
+        },
+        {
+          "screen_id": "screen.captain_vehicle",
+          "rowNumber": 26
+        },
+        {
+          "screen_id": "screen.captain_documents_status",
+          "rowNumber": 27
+        },
+        {
+          "screen_id": "screen.captain_support_center",
+          "rowNumber": 28
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 2,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 3,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 4,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 5,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 6,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 7,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 8,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 9,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 10,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 11,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 12,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 13,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 14,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 15,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 16,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 17,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 18,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 19,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 20,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 21,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 22,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 23,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 24,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 25,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 26,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 27,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 28,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        }
+      ]
+    },
+    {
+      "filePath": "apps\\app-field\\SCREENS_CATALOG.csv",
+      "fileName": "SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-field\\SCREENS_CATALOG.csv",
+      "lineCount": 18,
+      "surface": "app-app-field",
+      "screens": [
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 2
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 3
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 4
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 5
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 6
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 7
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 8
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 9
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 10
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 11
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 12
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 13
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 14
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 15
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 16
+        },
+        {
+          "screen_id": "APP-FIELD",
+          "rowNumber": 17
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 2,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 3,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 4,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 5,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 6,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 7,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 8,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 9,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 10,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 11,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 12,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 13,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 14,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 15,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 16,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 17,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 18,
+          "isHeader": false,
+          "hasScreenId": false,
+          "isEmpty": true,
+          "isComment": false
+        }
+      ]
+    },
+    {
+      "filePath": "apps\\app-partner\\SCREENS_CATALOG.csv",
+      "fileName": "SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-partner\\SCREENS_CATALOG.csv",
+      "lineCount": 26,
+      "surface": "app-app-partner",
+      "screens": [
+        {
+          "screen_id": "PARTNER_ORDERS_LIST",
+          "rowNumber": 2
+        },
+        {
+          "screen_id": "PARTNER_ORDER_DETAILS",
+          "rowNumber": 3
+        },
+        {
+          "screen_id": "PARTNER_ORDER_ACTIONS",
+          "rowNumber": 4
+        },
+        {
+          "screen_id": "PARTNER_CHAT",
+          "rowNumber": 5
+        },
+        {
+          "screen_id": "PARTNER_CHAT_HISTORY",
+          "rowNumber": 6
+        },
+        {
+          "screen_id": "PARTNER_CHAT_READ_ACK",
+          "rowNumber": 7
+        },
+        {
+          "screen_id": "PARTNER_ORDER_NOTES",
+          "rowNumber": 8
+        },
+        {
+          "screen_id": "PARTNER_ORDER_NOTES_CREATE",
+          "rowNumber": 9
+        },
+        {
+          "screen_id": "PARTNER_ORDER_TIMELINE",
+          "rowNumber": 10
+        },
+        {
+          "screen_id": "PARTNER_PICKUP_CLOSE",
+          "rowNumber": 11
+        },
+        {
+          "screen_id": "PARTNER_ORDER_READY",
+          "rowNumber": 12
+        },
+        {
+          "screen_id": "PARTNER_ORDER_REJECT",
+          "rowNumber": 13
+        },
+        {
+          "screen_id": "PARTNER_ORDER_HANDOFF",
+          "rowNumber": 14
+        },
+        {
+          "screen_id": "PARTNER_POLICIES",
+          "rowNumber": 15
+        },
+        {
+          "screen_id": "PARTNER_POLICIES_UPDATE",
+          "rowNumber": 16
+        },
+        {
+          "screen_id": "PARTNER_ZONES",
+          "rowNumber": 17
+        },
+        {
+          "screen_id": "PARTNER_ZONES_UPDATE",
+          "rowNumber": 18
+        },
+        {
+          "screen_id": "PARTNER_SLOTS",
+          "rowNumber": 19
+        },
+        {
+          "screen_id": "PARTNER_SLOTS_UPSERT",
+          "rowNumber": 20
+        },
+        {
+          "screen_id": "PARTNER_SLOTS_DELETE",
+          "rowNumber": 21
+        },
+        {
+          "screen_id": "PARTNER_INVENTORY_ADJUST",
+          "rowNumber": 22
+        },
+        {
+          "screen_id": "PARTNER_NOTIFICATIONS_DISPATCH",
+          "rowNumber": 23
+        },
+        {
+          "screen_id": "PARTNER_RECEIPT_ISSUE",
+          "rowNumber": 24
+        },
+        {
+          "screen_id": "PARTNER_PRO_HEATMAP",
+          "rowNumber": 25
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 2,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 3,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 4,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 5,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 6,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 7,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 8,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 9,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 10,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 11,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 12,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 13,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 14,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 15,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 16,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 17,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 18,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 19,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 20,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 21,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 22,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 23,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 24,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 25,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 26,
+          "isHeader": false,
+          "hasScreenId": false,
+          "isEmpty": true,
+          "isComment": false
+        }
+      ]
+    },
+    {
+      "filePath": "apps\\app-user\\SCREENS_CATALOG.csv",
+      "fileName": "SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\apps\\app-user\\SCREENS_CATALOG.csv",
+      "lineCount": 91,
+      "surface": "app-app-user",
+      "screens": [
+        {
+          "screen_id": "APP_USER_HOME",
+          "rowNumber": 2
+        },
+        {
+          "screen_id": "APP_USER_DSH_CHECKOUT",
+          "rowNumber": 3
+        },
+        {
+          "screen_id": "APP_USER_DSH_CHECKOUT_SLOT",
+          "rowNumber": 4
+        },
+        {
+          "screen_id": "APP_USER_DSH_QUOTES",
+          "rowNumber": 5
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDERS",
+          "rowNumber": 6
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_DETAILS",
+          "rowNumber": 7
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_CANCEL",
+          "rowNumber": 8
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_TRACKING",
+          "rowNumber": 9
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_RECEIPT",
+          "rowNumber": 10
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_FEEDBACK",
+          "rowNumber": 11
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_CHAT",
+          "rowNumber": 12
+        },
+        {
+          "screen_id": "APP_USER_DSH_CHAT_READ_ACK",
+          "rowNumber": 13
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_POD",
+          "rowNumber": 14
+        },
+        {
+          "screen_id": "APP_USER_DSH_PICKUP_CLOSE",
+          "rowNumber": 15
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_TIMELINE",
+          "rowNumber": 16
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_ETA",
+          "rowNumber": 17
+        },
+        {
+          "screen_id": "APP_USER_DSH_CANCEL_REASONS",
+          "rowNumber": 18
+        },
+        {
+          "screen_id": "APP_USER_DSH_REORDER",
+          "rowNumber": 19
+        },
+        {
+          "screen_id": "APP_USER_DSH_SLOTS",
+          "rowNumber": 20
+        },
+        {
+          "screen_id": "APP_USER_DSH_PARTNER_POLICIES",
+          "rowNumber": 21
+        },
+        {
+          "screen_id": "APP_USER_DSH_PARTNER_ZONES",
+          "rowNumber": 22
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_NOTES",
+          "rowNumber": 23
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_NOTES_CREATE",
+          "rowNumber": 24
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_CHAT_SEND",
+          "rowNumber": 25
+        },
+        {
+          "screen_id": "APP_USER_DSH_ORDER_UPDATE",
+          "rowNumber": 26
+        },
+        {
+          "screen_id": "APP_USER_WLT_PAYMENT_INTENT",
+          "rowNumber": 27
+        },
+        {
+          "screen_id": "APP_USER_WLT_PAYMENT_STATUS",
+          "rowNumber": 28
+        },
+        {
+          "screen_id": "APP_USER_WLT_PAYMENT_CONFIRM",
+          "rowNumber": 29
+        },
+        {
+          "screen_id": "APP_USER_AMN_RIDES",
+          "rowNumber": 30
+        },
+        {
+          "screen_id": "APP_USER_ARB_BOOKINGS",
+          "rowNumber": 31
+        },
+        {
+          "screen_id": "APP_USER_WLT_WALLET",
+          "rowNumber": 32
+        },
+        {
+          "screen_id": "APP_USER_WLT_BALANCE",
+          "rowNumber": 33
+        },
+        {
+          "screen_id": "APP_USER_WLT_TRANSACTIONS",
+          "rowNumber": 34
+        },
+        {
+          "screen_id": "APP_USER_WLT_PAYMENT_METHODS",
+          "rowNumber": 35
+        },
+        {
+          "screen_id": "APP_USER_KNZ_HOME",
+          "rowNumber": 36
+        },
+        {
+          "screen_id": "APP_USER_KNZ_CATEGORIES",
+          "rowNumber": 37
+        },
+        {
+          "screen_id": "APP_USER_KNZ_SEARCH",
+          "rowNumber": 38
+        },
+        {
+          "screen_id": "APP_USER_KNZ_LISTING_DETAILS",
+          "rowNumber": 39
+        },
+        {
+          "screen_id": "APP_USER_KNZ_CREATE_ORDER",
+          "rowNumber": 40
+        },
+        {
+          "screen_id": "APP_USER_KNZ_ORDERS",
+          "rowNumber": 41
+        },
+        {
+          "screen_id": "APP_USER_KNZ_MESSAGES",
+          "rowNumber": 42
+        },
+        {
+          "screen_id": "APP_USER_KNZ_CHAT_THREAD",
+          "rowNumber": 43
+        },
+        {
+          "screen_id": "APP_USER_KNZ_FAVORITES",
+          "rowNumber": 44
+        },
+        {
+          "screen_id": "APP_USER_KNZ_REPORT_ABUSE",
+          "rowNumber": 45
+        },
+        {
+          "screen_id": "APP_USER_KNZ_MY_LISTINGS",
+          "rowNumber": 46
+        },
+        {
+          "screen_id": "APP_USER_KNZ_CREATE_LISTING",
+          "rowNumber": 47
+        },
+        {
+          "screen_id": "APP_USER_KNZ_EDIT_LISTING",
+          "rowNumber": 48
+        },
+        {
+          "screen_id": "APP_USER_KNZ_SELLER_ORDERS",
+          "rowNumber": 49
+        },
+        {
+          "screen_id": "APP_USER_KNZ_SELLER_MESSAGES",
+          "rowNumber": 50
+        },
+        {
+          "screen_id": "APP_USER_KNZ_SELLER_CHAT_THREAD",
+          "rowNumber": 51
+        },
+        {
+          "screen_id": "APP_USER_KNZ_SELLER_PERFORMANCE",
+          "rowNumber": 52
+        },
+        {
+          "screen_id": "APP_USER_KWD_SEARCH",
+          "rowNumber": 53
+        },
+        {
+          "screen_id": "APP_USER_KWD_CREATE",
+          "rowNumber": 54
+        },
+        {
+          "screen_id": "APP_USER_KWD_DETAILS",
+          "rowNumber": 55
+        },
+        {
+          "screen_id": "APP_USER_KWD_REPORT",
+          "rowNumber": 56
+        },
+        {
+          "screen_id": "APP_USER_MRF_REPORT_CREATE",
+          "rowNumber": 57
+        },
+        {
+          "screen_id": "APP_USER_MRF_REPORTS_LIST",
+          "rowNumber": 58
+        },
+        {
+          "screen_id": "APP_USER_MRF_REPORT_DETAILS",
+          "rowNumber": 59
+        },
+        {
+          "screen_id": "APP_USER_MRF_MATCHES_LIST",
+          "rowNumber": 60
+        },
+        {
+          "screen_id": "APP_USER_MRF_MATCH_DETAILS",
+          "rowNumber": 61
+        },
+        {
+          "screen_id": "APP_USER_MRF_CLAIM_CREATE",
+          "rowNumber": 62
+        },
+        {
+          "screen_id": "APP_USER_MRF_CHAT",
+          "rowNumber": 63
+        },
+        {
+          "screen_id": "APP_USER_ESF_REQUEST",
+          "rowNumber": 64
+        },
+        {
+          "screen_id": "APP_USER_ESF_MATCHES",
+          "rowNumber": 65
+        },
+        {
+          "screen_id": "APP_USER_ESF_CHAT",
+          "rowNumber": 66
+        },
+        {
+          "screen_id": "APP_USER_ESF_AVAILABILITY",
+          "rowNumber": 67
+        },
+        {
+          "screen_id": "APP_USER_SND_REQUEST",
+          "rowNumber": 68
+        },
+        {
+          "screen_id": "APP_USER_SND_TRACKING",
+          "rowNumber": 69
+        },
+        {
+          "screen_id": "APP_USER_AMN_QUOTE",
+          "rowNumber": 70
+        },
+        {
+          "screen_id": "APP_USER_AMN_TRIP_DETAILS",
+          "rowNumber": 71
+        },
+        {
+          "screen_id": "APP_USER_AMN_TRIP_TRACKING",
+          "rowNumber": 72
+        },
+        {
+          "screen_id": "APP_USER_AMN_TRIP_RATE",
+          "rowNumber": 73
+        },
+        {
+          "screen_id": "APP_USER_AMN_SOS",
+          "rowNumber": 74
+        },
+        {
+          "screen_id": "APP_USER_AMN_PLACES",
+          "rowNumber": 75
+        },
+        {
+          "screen_id": "APP_USER_ARB_OFFERS",
+          "rowNumber": 76
+        },
+        {
+          "screen_id": "APP_USER_ARB_BOOKING_DETAILS",
+          "rowNumber": 77
+        },
+        {
+          "screen_id": "APP_USER_ARB_CHAT",
+          "rowNumber": 78
+        },
+        {
+          "screen_id": "APP_USER_ARB_ESCROW_STATUS",
+          "rowNumber": 79
+        },
+        {
+          "screen_id": "APP_USER_AUTH_LOGIN",
+          "rowNumber": 80
+        },
+        {
+          "screen_id": "APP_USER_AUTH_VERIFY",
+          "rowNumber": 81
+        },
+        {
+          "screen_id": "APP_USER_AUTH_PROFILE",
+          "rowNumber": 82
+        },
+        {
+          "screen_id": "APP_USER_AUTH_REFRESH",
+          "rowNumber": 83
+        },
+        {
+          "screen_id": "APP_USER_NOTIFICATIONS_CENTER",
+          "rowNumber": 84
+        },
+        {
+          "screen_id": "APP_USER_NOTIFICATION_DETAILS",
+          "rowNumber": 85
+        },
+        {
+          "screen_id": "APP_USER_NOTIFICATION_SETTINGS",
+          "rowNumber": 86
+        },
+        {
+          "screen_id": "APP_USER_PROFILE",
+          "rowNumber": 87
+        },
+        {
+          "screen_id": "APP_USER_SETTINGS",
+          "rowNumber": 88
+        },
+        {
+          "screen_id": "APP_USER_ADDRESSES",
+          "rowNumber": 89
+        },
+        {
+          "screen_id": "APP_USER_SUPPORT",
+          "rowNumber": 90
+        }
+      ],
+      "rowLevelAnalysis": [
+        {
+          "lineNumber": 2,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 3,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 4,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 5,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 6,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 7,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 8,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 9,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 10,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 11,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 12,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 13,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 14,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 15,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 16,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 17,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 18,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 19,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 20,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 21,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 22,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 23,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 24,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 25,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 26,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 27,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 28,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 29,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 30,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 31,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 32,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 33,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 34,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 35,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 36,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 37,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 38,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 39,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 40,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 41,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 42,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 43,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 44,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 45,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 46,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 47,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 48,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 49,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 50,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 51,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 52,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 53,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 54,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 55,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 56,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 57,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 58,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 59,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 60,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 61,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 62,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 63,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 64,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 65,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 66,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 67,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 68,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 69,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 70,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 71,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 72,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 73,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 74,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 75,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 76,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 77,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 78,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 79,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 80,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 81,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 82,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 83,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 84,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 85,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 86,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 87,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 88,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 89,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 90,
+          "isHeader": false,
+          "hasScreenId": true,
+          "isEmpty": false,
+          "isComment": false
+        },
+        {
+          "lineNumber": 91,
+          "isHeader": false,
+          "hasScreenId": false,
+          "isEmpty": true,
+          "isComment": false
+        }
+      ]
+    }
+  ],
+  "masterFiles": [
+    {
+      "filePath": "artifacts\\final-build\\registry\\Master_OAS_OPERATIONS.csv",
+      "fileName": "Master_OAS_OPERATIONS.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_OAS_OPERATIONS.csv",
+      "lineCount": 3476,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\registry\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "lineCount": 2765,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\registry\\Master_RUNTIME_VARS_CATALOG.csv",
+      "fileName": "Master_RUNTIME_VARS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_RUNTIME_VARS_CATALOG.csv",
+      "lineCount": 745,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\registry\\Master_SCREENS_CATALOG.csv",
+      "fileName": "Master_SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_SCREENS_CATALOG.csv",
+      "lineCount": 1636,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\registry\\Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "fileName": "Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "lineCount": 190,
+      "fileType": ".json"
+    },
+    {
+      "filePath": "artifacts\\final-build\\registry\\Master_TRACEABILITY.csv",
+      "fileName": "Master_TRACEABILITY.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\registry\\Master_TRACEABILITY.csv",
+      "lineCount": 8252,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\Master_OpenAPI.yaml",
+      "fileName": "Master_OpenAPI.yaml",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\Master_OpenAPI.yaml",
+      "lineCount": 2375,
+      "fileType": ".yaml"
+    },
+    {
+      "filePath": "artifacts\\final-build\\Master_RUNTIME_VARS_CATALOG.csv",
+      "fileName": "Master_RUNTIME_VARS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\Master_RUNTIME_VARS_CATALOG.csv",
+      "lineCount": 647,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\Master_SCREENS_CATALOG.csv",
+      "fileName": "Master_SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\Master_SCREENS_CATALOG.csv",
+      "lineCount": 38784,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "artifacts\\final-build\\Master_TRACEABILITY.csv",
+      "fileName": "Master_TRACEABILITY.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\artifacts\\final-build\\Master_TRACEABILITY.csv",
+      "lineCount": 55820,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "contracts\\master\\Master_OpenAPI.yaml",
+      "fileName": "Master_OpenAPI.yaml",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\master\\Master_OpenAPI.yaml",
+      "lineCount": 2669,
+      "fileType": ".yaml"
+    },
+    {
+      "filePath": "contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+      "fileName": "Master_RUNTIME_VARS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\runtime\\Master_RUNTIME_VARS_CATALOG.csv",
+      "lineCount": 745,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "contracts\\trace\\Master_TRACEABILITY.csv",
+      "fileName": "Master_TRACEABILITY.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\trace\\Master_TRACEABILITY.csv",
+      "lineCount": 8252,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "contracts\\ui\\Master_SCREENS_CATALOG.csv",
+      "fileName": "Master_SCREENS_CATALOG.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\contracts\\ui\\Master_SCREENS_CATALOG.csv",
+      "lineCount": 1662,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_DASH_ACTIONS.csv",
+      "fileName": "Master_DASH_ACTIONS.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_DASH_ACTIONS.csv",
+      "lineCount": 43272,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_OAS_OPERATIONS.csv",
+      "fileName": "Master_OAS_OPERATIONS.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OAS_OPERATIONS.csv",
+      "lineCount": 3476,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE_normalized_backup_20251129_192254.csv",
+      "lineCount": 2735,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE_normalized.csv",
+      "lineCount": 3182,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE_surfaces_normalized.csv",
+      "lineCount": 2925,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_OPERATIONS_UNIVERSE_with_traces.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_with_traces.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE_with_traces.csv",
+      "lineCount": 3421,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_OPERATIONS_UNIVERSE.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_OPERATIONS_UNIVERSE.csv",
+      "lineCount": 3426,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_ROUTES_BACKEND.csv",
+      "fileName": "Master_ROUTES_BACKEND.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_ROUTES_BACKEND.csv",
+      "lineCount": 414,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_ROUTES_FRONTEND.csv",
+      "fileName": "Master_ROUTES_FRONTEND.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_ROUTES_FRONTEND.csv",
+      "lineCount": 2035,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master\\Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "fileName": "Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "lineCount": 282,
+      "fileType": ".json"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OAS_OPERATIONS_backup_dsh1_20251203_224840.csv",
+      "fileName": "Master_OAS_OPERATIONS_backup_dsh1_20251203_224840.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OAS_OPERATIONS_backup_dsh1_20251203_224840.csv",
+      "lineCount": 2828,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OAS_OPERATIONS_backup_hr_20251204_003550.csv",
+      "fileName": "Master_OAS_OPERATIONS_backup_hr_20251204_003550.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OAS_OPERATIONS_backup_hr_20251204_003550.csv",
+      "lineCount": 3394,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OPERATIONS_backup_unknown_final_20251204_031050.csv",
+      "fileName": "Master_OPERATIONS_backup_unknown_final_20251204_031050.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OPERATIONS_backup_unknown_final_20251204_031050.csv",
+      "lineCount": 2765,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OPERATIONS_backup_unknown_reclassify_20251204_030939.csv",
+      "fileName": "Master_OPERATIONS_backup_unknown_reclassify_20251204_030939.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OPERATIONS_backup_unknown_reclassify_20251204_030939.csv",
+      "lineCount": 2765,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OPERATIONS_UNIVERSE_backup_partner_cleanup_20251204_025054.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_backup_partner_cleanup_20251204_025054.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OPERATIONS_UNIVERSE_backup_partner_cleanup_20251204_025054.csv",
+      "lineCount": 2765,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OPERATIONS_UNIVERSE_normalized_backup_wlt_stack1_20251204_001430.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_normalized_backup_wlt_stack1_20251204_001430.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OPERATIONS_UNIVERSE_normalized_backup_wlt_stack1_20251204_001430.csv",
+      "lineCount": 2765,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_OPERATIONS_UNIVERSE_normalized_backup_wlt2_20251203_204906.csv",
+      "fileName": "Master_OPERATIONS_UNIVERSE_normalized_backup_wlt2_20251203_204906.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_OPERATIONS_UNIVERSE_normalized_backup_wlt2_20251203_204906.csv",
+      "lineCount": 2765,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_RUNTIME_VARS_backup_final_20251204_031716.csv",
+      "fileName": "Master_RUNTIME_VARS_backup_final_20251204_031716.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_RUNTIME_VARS_backup_final_20251204_031716.csv",
+      "lineCount": 745,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_RUNTIME_VARS_CATALOG_backup_hr_20251204_003515.csv",
+      "fileName": "Master_RUNTIME_VARS_CATALOG_backup_hr_20251204_003515.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_RUNTIME_VARS_CATALOG_backup_hr_20251204_003515.csv",
+      "lineCount": 745,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_RUNTIME_VARS_CATALOG_backup_wlt_stack_20251204_001433.csv",
+      "fileName": "Master_RUNTIME_VARS_CATALOG_backup_wlt_stack_20251204_001433.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_RUNTIME_VARS_CATALOG_backup_wlt_stack_20251204_001433.csv",
+      "lineCount": 745,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_SCREENS_backup_partner_cleanup_20251204_025054.csv",
+      "fileName": "Master_SCREENS_backup_partner_cleanup_20251204_025054.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_SCREENS_backup_partner_cleanup_20251204_025054.csv",
+      "lineCount": 1636,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_SCREENS_backup_partner_reclassify_20251204_024758.csv",
+      "fileName": "Master_SCREENS_backup_partner_reclassify_20251204_024758.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_SCREENS_backup_partner_reclassify_20251204_024758.csv",
+      "lineCount": 1636,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_TRACEABILITY_backup_partner_reclassify_20251204_024819.csv",
+      "fileName": "Master_TRACEABILITY_backup_partner_reclassify_20251204_024819.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_TRACEABILITY_backup_partner_reclassify_20251204_024819.csv",
+      "lineCount": 7341,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\master-ops\\backups\\Master_TRACEABILITY_backup_website_20251204_030228.csv",
+      "fileName": "Master_TRACEABILITY_backup_website_20251204_030228.csv",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master-ops\\backups\\Master_TRACEABILITY_backup_website_20251204_030228.csv",
+      "lineCount": 7408,
+      "fileType": ".csv"
+    },
+    {
+      "filePath": "registry\\Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "fileName": "Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "fullPath": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\Master_SERVICES_CLASSIFICATION_MATRIX.json",
+      "lineCount": 190,
+      "fileType": ".json"
+    }
+  ],
+  "totalRows": 234438,
+  "statistics": {
+    "totalTraceabilityFiles": 7,
+    "totalScreensCatalogFiles": 4,
+    "totalMasterFiles": 39,
+    "totalTraceabilityEntries": 74.0,
+    "totalScreens": 156.0
+  }
+}

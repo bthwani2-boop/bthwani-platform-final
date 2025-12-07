@@ -2,11 +2,91 @@
 
 ## نظرة عامة (Overview)
 
-هذه خطة شاملة لفحص عميق متعدد الطبقات (Cross-Layer Deep Audit) للكود الحي في منصة BThwani، تهدف إلى:
-- اكتشاف جميع العمليات (operations) ونقاط النهاية (endpoints) في جميع الطبقات
-- مطابقة وترابط OpenAPI ↔ Backend ↔ Frontend ↔ Dashboards ↔ SSOT
-- كشف الفجوات (Gaps)، الازدواجية (Duplication)، والتعارضات (Contradictions)
-- تصنيف الملفات إلى: ACTIVE, LEGACY_CANDIDATE, TO_BE_REMOVED_CANDIDATE
+هذه خطة شاملة ودقيقة 100% لفحص عميق متعدد الطبقات (Cross-Layer Deep Audit) للكود الحي في منصة BThwani، تهدف إلى:
+- اكتشاف **جميع** العمليات (operations) ونقاط النهاية (endpoints) في **جميع** الطبقات
+- مطابقة وترابط **الكامل** OpenAPI ↔ Backend ↔ Frontend ↔ Dashboards ↔ SSOT
+- كشف **كل** الفجوات (Gaps)، الازدواجية (Duplication)، والتعارضات (Contradictions)
+- تصنيف **جميع** الملفات إلى: ACTIVE, LEGACY_CANDIDATE, TO_BE_REMOVED_CANDIDATE
+
+**ضمان عدم نسيان أو تجاهل أي:**
+- خدمة (Service)
+- تطبيق (App)
+- لوحة تحكم (Dashboard)
+- سطح (Surface)
+- شاشة (Screen)
+- ويب (Web)
+- عملية (Operation)
+- مسار (Path)
+- نقطة نهاية (Endpoint)
+
+---
+
+## قائمة شاملة بجميع المكونات (Complete Component Inventory)
+
+### الخدمات (Services) - 15 خدمة
+1. **srv-amn** - Safe Taxi (Passenger Transport) - `services/srv-amn/`
+2. **srv-arb** - Escrow & Bookings - `services/srv-arb/`
+3. **srv-assets** - Fixed Assets Management - `services/srv-assets/`
+4. **srv-controlplane** - Control Plane (Runtime Vars, Feature Flags) - `services/srv-controlplane/`
+5. **srv-dsh** - Delivery & Shopping - `services/srv-dsh/`
+6. **srv-esf** - Blood Donation (Emergency) - `services/srv-esf/`
+7. **srv-fin** - Financial Accounting - `services/srv-fin/`
+8. **srv-hr** - Human Resources - `services/srv-hr/`
+9. **srv-knz** - Marketplace - `services/srv-knz/`
+10. **srv-kwd** - Jobs Platform - `services/srv-kwd/`
+11. **srv-mrf** - Lost & Found - `services/srv-mrf/`
+12. **srv-snd** - On-demand Services (Shipping) - `services/srv-snd/`
+13. **srv-wlt** - Wallet & Ledger - `services/srv-wlt/`
+14. **srv-shared** - Shared Infrastructure - `services/srv-shared/`
+15. **partner** - Partner Service (TBD) - `services/partner/`
+
+### Controllers في src/ (Root Controllers)
+- **src/core/controllers/** - Core controllers (health, metrics, step-up)
+- **src/config/controllers/** - Config controllers (config, service-flags)
+- **src/modules/**/controllers/** - Module controllers (partner, field, captain, controlplane, heatmap)
+- **src/shared/controllers/** - Shared controllers (banners, health, unified-search)
+
+### التطبيقات المحمولة (Mobile Apps) - 4 تطبيقات
+1. **app-user** - User Mobile Application
+2. **app-partner** - Partner Mobile Application
+3. **app-field** - Field Operations Application
+4. **app-captain** - Captain Mobile Application
+
+### تطبيقات الويب (Web Applications) - 3 أسطح
+1. **webapp** - Customer Web Application
+2. **website** - Marketing Website
+3. **dashboards** - Admin Dashboards Hub
+
+### لوحات التحكم (Dashboard Hubs) - 14 لوحة
+1. **admin** - Admin Dashboard
+2. **bi** - Business Intelligence Dashboard
+3. **finance** - Finance & Ledger Dashboard
+4. **fleet** - Fleet Management Dashboard
+5. **hr** - Human Resources Dashboard
+6. **marketing** - Marketing Dashboard
+7. **observability** - Observability Dashboard (Sub-hub)
+8. **ops** - Operations Dashboard
+9. **partner** - Partner Management Dashboard (INTERNAL)
+10. **platform** - Platform & Governance Dashboard (Composite)
+11. **products** - Products & Catalog Dashboard
+12. **repository** - Repository Dashboard (Sub-hub)
+13. **security** - Security Dashboard (Sub-hub)
+14. **services** - Services Registry Dashboard
+15. **ssot** - SSOT Control Dashboard (Sub-hub)
+16. **support** - Support & CRM Dashboard
+17. **tech-xp** - Technical Experience Dashboard
+
+### ملفات SSOT (SSOT Artifacts)
+- **TRACEABILITY**: `TRACEABILITY/apps/*.json`, `TRACEABILITY/web/*.json`
+- **SCREENS_CATALOG**: `apps/*/SCREENS_CATALOG.csv`, `dashboards/*/SCREENS_CATALOG.csv`
+- **Master Files**: 
+  - `contracts/master/Master_OpenAPI.yaml`
+  - `registry/master/Master_TRACEABILITY.csv`
+  - `registry/master/Master_SCREENS_CATALOG.csv`
+  - `registry/master/Master_RUNTIME_VARS_CATALOG.csv`
+  - `registry/master/Master_OPERATIONS_UNIVERSE_normalized.csv`
+  - `registry/master/Master_OAS_OPERATIONS.csv`
+  - `registry/master/Master_SERVICES_CLASSIFICATION_MATRIX.json`
 
 ---
 
@@ -14,215 +94,347 @@
 
 ### Batch 1.1: OpenAPI Contracts Discovery
 
-#### Task 1.1.1: Scan All OpenAPI Files
-**الوصف**: فحص جميع ملفات OpenAPI في المشروع
+#### Task 1.1.1: Scan All OpenAPI Files (Comprehensive)
+**الوصف**: فحص **جميع** ملفات OpenAPI في المشروع بغض النظر عن المسميات أو المواقع
 **المدخلات**: 
-- `contracts/master/Master_OpenAPI.yaml`
-- `contracts/**/*.yaml`
-- `services/**/openapi.yaml`
-- `services/**/api.yaml`
+- `contracts/master/Master_OpenAPI.yaml` (SSoT الرئيسي)
+- `contracts/services/*.yaml` (جميع ملفات الخدمات)
+- `contracts/**/*.yaml`, `contracts/**/*.yml` (أي ملف YAML في contracts)
+- `services/**/openapi.yaml`, `services/**/api.yaml` (إن وجدت)
+- `artifacts/**/Master_OpenAPI.yaml` (النسخ الأرشيفية)
+- أي ملف يحتوي على `openapi:` في محتواه
 
 **المخرجات**:
 - `registry/orchestrator/reports/openapi-discovery.json`
-- قائمة بجميع ملفات OpenAPI المكتشفة
-- عدد العمليات (operations) في كل ملف
-- عدد المسارات (paths) في كل ملف
+- قائمة **شاملة** بجميع ملفات OpenAPI المكتشفة مع:
+  - المسار الكامل
+  - حجم الملف
+  - تاريخ آخر تعديل
+  - عدد العمليات (operations) في كل ملف
+  - عدد المسارات (paths) في كل ملف
+  - عدد الـ tags
+  - الخدمات المذكورة
 
 **معايير التحقق**:
-- ✅ تم فحص جميع المجلدات: `contracts/`, `services/*/`
-- ✅ تم استخراج جميع `operationId` من كل ملف
-- ✅ تم استخراج جميع `paths` و `methods` (GET, POST, PUT, DELETE, PATCH)
-- ✅ تم استخراج جميع `tags` و `x-action-id` و `x-entity-code`
-- ✅ تم توثيق جميع `surfaceId` و `screenId` المرتبطة (إن وجدت)
+- ✅ تم فحص **جميع** المجلدات: `contracts/`, `services/*/`, `artifacts/`
+- ✅ تم استخراج **جميع** `operationId` من كل ملف (بدون استثناء)
+- ✅ تم استخراج **جميع** `paths` و `methods` (GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD)
+- ✅ تم استخراج **جميع** `tags` و `x-action-id` و `x-entity-code`
+- ✅ تم استخراج **جميع** `x-surface`, `x-screen`, `x-hub` (إن وجدت)
+- ✅ تم توثيق **جميع** `surfaceId` و `screenId` المرتبطة (إن وجدت)
+- ✅ تم استخراج **جميع** الحقول المخصصة (x-*)
 - ✅ تم إنشاء فهرس موحد لجميع العمليات مع metadata كاملة
+- ✅ تم ربط كل عملية بالخدمة المناسبة (service mapping)
+- ✅ تم اكتشاف أي ملفات OpenAPI مخفية أو في مواقع غير متوقعة
 
-#### Task 1.1.2: Normalize OpenAPI Operations
-**الوصف**: توحيد وتطبيع جميع العمليات من ملفات OpenAPI المختلفة
+#### Task 1.1.2: Normalize OpenAPI Operations (Complete)
+**الوصف**: توحيد وتطبيع **جميع** العمليات من **جميع** ملفات OpenAPI المختلفة
 **المدخلات**: نتائج Task 1.1.1
 
 **المخرجات**:
 - `registry/orchestrator/reports/openapi-normalized.json`
-- قائمة موحدة بجميع العمليات مع:
-  - `operationId` (معالج ومطابق)
-  - `path` (معالج ومطابق)
-  - `method` (HTTP method)
-  - `service` (اسم الخدمة المستخرجة من المسار أو tag)
-  - `tags`
-  - `x-action-id`
-  - `x-entity-code`
+- قائمة موحدة **شاملة** بجميع العمليات مع:
+  - `operationId` (معالج ومطابق - فريد)
+  - `path` (معالج ومطابق - normalized)
+  - `method` (HTTP method: GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD)
+  - `service` (اسم الخدمة المستخرجة من المسار أو tag أو x-entity-code)
+  - `tags` (جميع الـ tags)
+  - `x-action-id` (إن وجد)
+  - `x-entity-code` (إن وجد)
+  - `x-surface` (إن وجد)
+  - `x-screen` (إن وجد)
+  - `x-hub` (إن وجد)
   - `summary` و `description`
+  - `parameters` (جميع المعاملات)
+  - `requestBody` (إن وجد)
+  - `responses` (جميع الاستجابات)
+  - `security` (متطلبات الأمان)
+  - `fileSource` (الملف المصدر)
 
 **معايير التحقق**:
 - ✅ لا توجد عمليات مكررة بنفس `operationId` و `path` و `method`
-- ✅ جميع العمليات لها `operationId` فريد
-- ✅ تم حل التعارضات في التسميات (naming conflicts)
-- ✅ تم ربط كل عملية بخدمة محددة (service mapping)
-- ✅ تم استخراج جميع الحقول المخصصة (x-*) بشكل صحيح
+- ✅ جميع العمليات لها `operationId` فريد (أو تم حل التعارضات)
+- ✅ تم حل **جميع** التعارضات في التسميات (naming conflicts)
+- ✅ تم ربط **كل** عملية بخدمة محددة (service mapping)
+- ✅ تم استخراج **جميع** الحقول المخصصة (x-*) بشكل صحيح
+- ✅ تم تطبيع **جميع** المسارات (normalize paths)
+- ✅ تم ربط **كل** عملية بالأسطح (surfaces) المناسبة
+- ✅ تم توثيق **كل** عملية في Master_OpenAPI.yaml
 
 ### Batch 1.2: Backend Controllers Discovery
 
-#### Task 1.2.1: Scan All NestJS Controllers
-**الوصف**: فحص جميع controllers في خدمات NestJS
+#### Task 1.2.1: Scan All NestJS Controllers (Exhaustive)
+**الوصف**: فحص **جميع** controllers في **جميع** خدمات NestJS بغض النظر عن المسميات أو المواقع
 **المدخلات**: 
-- `services/**/interfaces/controllers/*.controller.ts`
-- `services/**/src/**/*.controller.ts`
+- `services/**/interfaces/controllers/*.controller.ts` (النمط القياسي)
+- `services/**/src/**/*.controller.ts` (أي controller في src)
+- `services/**/src/**/controllers/*.ts` (أي ملف في مجلد controllers)
+- `src/**/*.controller.ts` (controllers في الجذر - core, modules, config, shared)
+- `src/core/controllers/*.ts` (core controllers: health, metrics, step-up)
+- `src/config/controllers/*.ts` (config controllers: config, service-flags)
+- `src/modules/**/controllers/*.ts` (module controllers: partner, field, captain, controlplane, heatmap)
+- `src/shared/controllers/*.ts` (shared controllers: banners, health, unified-search)
+- أي ملف يحتوي على `@Controller(` أو `@Get(` أو `@Post(` إلخ
 
 **المخرجات**:
 - `registry/orchestrator/reports/backend-controllers-discovery.json`
-- قائمة بجميع controllers مع:
-  - مسار الملف
+- قائمة **شاملة** بجميع controllers مع:
+  - مسار الملف الكامل
   - اسم الـ controller class
-  - جميع الـ decorators (`@Get`, `@Post`, `@Put`, `@Delete`, `@Patch`)
+  - جميع الـ decorators (`@Get`, `@Post`, `@Put`, `@Delete`, `@Patch`, `@Options`, `@Head`)
   - المسارات (paths) المحددة في `@Controller()` و `@Get()/@Post()` إلخ
   - أسماء الـ methods
+  - أسماء الـ DTOs المستخدمة
+  - الـ guards المستخدمة
+  - الـ interceptors المستخدمة
+  - الخدمة (service) المستخرجة من المسار
 
 **معايير التحقق**:
-- ✅ تم فحص جميع ملفات `*.controller.ts` في `services/`
-- ✅ تم استخراج جميع decorators HTTP methods
+- ✅ تم فحص **جميع** ملفات `*.controller.ts` في `services/` (بدون استثناء)
+- ✅ تم فحص **جميع** ملفات `*.controller.ts` في `src/` (core, config, modules, shared)
+- ✅ تم فحص **جميع** ملفات `*.ts` التي تحتوي على `@Controller(` decorator
+- ✅ تم استخراج **جميع** decorators HTTP methods
 - ✅ تم بناء المسار الكامل لكل endpoint (controller path + method path)
-- ✅ تم استخراج أسماء الـ DTOs المستخدمة
-- ✅ تم ربط كل controller بخدمة محددة
+- ✅ تم استخراج **جميع** أسماء الـ DTOs المستخدمة
+- ✅ تم استخراج **جميع** الـ guards و interceptors
+- ✅ تم ربط **كل** controller بخدمة محددة أو module محدد
+- ✅ تم تمييز controllers في `services/` من controllers في `src/`
+- ✅ تم اكتشاف أي controllers مخفية أو في مواقع غير متوقعة
 
-#### Task 1.2.2: Extract Backend Endpoints
-**الوصف**: استخراج جميع نقاط النهاية من controllers
+#### Task 1.2.2: Extract Backend Endpoints (Complete)
+**الوصف**: استخراج **جميع** نقاط النهاية من **جميع** controllers
 **المدخلات**: نتائج Task 1.2.1
 
 **المخرجات**:
 - `registry/orchestrator/reports/backend-endpoints-index.json`
-- قائمة موحدة بجميع endpoints مع:
-  - `path` (المسار الكامل)
+- قائمة موحدة **شاملة** بجميع endpoints مع:
+  - `path` (المسار الكامل - normalized)
   - `method` (HTTP method)
   - `controller` (اسم الـ controller class)
   - `handler` (اسم الـ method)
   - `service` (اسم الخدمة)
   - `filePath` (مسار الملف)
+  - `parameters` (جميع الـ parameters: path, query, body, header)
+  - `dto` (اسم الـ DTO إن وجد)
+  - `guards` (قائمة الـ guards)
+  - `interceptors` (قائمة الـ interceptors)
+  - `operationId` (إن كان موجودًا في decorator)
 
 **معايير التحقق**:
-- ✅ تم استخراج جميع endpoints من جميع controllers
+- ✅ تم استخراج **جميع** endpoints من **جميع** controllers (بدون استثناء)
 - ✅ تم بناء المسارات الكاملة بشكل صحيح (مع prefix من `@Controller()`)
-- ✅ تم ربط كل endpoint بخدمة محددة
-- ✅ تم توثيق جميع الـ parameters و query strings
+- ✅ تم ربط **كل** endpoint بخدمة محددة
+- ✅ تم توثيق **جميع** الـ parameters و query strings و headers
 - ✅ لا توجد endpoints مكررة بنفس `path` و `method` في نفس الخدمة
+- ✅ تم استخراج **جميع** الـ DTOs المستخدمة
+- ✅ تم توثيق **جميع** الـ guards و interceptors
 
 ### Batch 1.3: Frontend Clients Discovery
 
-#### Task 1.3.1: Scan Mobile Apps (React Native)
-**الوصف**: فحص جميع استدعاءات API في التطبيقات المحمولة
+#### Task 1.3.1: Scan Mobile Apps (React Native) - Complete
+**الوصف**: فحص **جميع** استدعاءات API في **جميع** التطبيقات المحمولة
 **المدخلات**:
-- `apps/app-user/**/*.ts`, `apps/app-user/**/*.tsx`
-- `apps/app-partner/**/*.ts`, `apps/app-partner/**/*.tsx`
-- `apps/app-field/**/*.ts`, `apps/app-field/**/*.tsx`
-- `apps/app-captain/**/*.ts`, `apps/app-captain/**/*.tsx`
+- `apps/app-user/**/*.ts`, `apps/app-user/**/*.tsx` (جميع الملفات)
+- `apps/app-partner/**/*.ts`, `apps/app-partner/**/*.tsx` (جميع الملفات)
+- `apps/app-field/**/*.ts`, `apps/app-field/**/*.tsx` (جميع الملفات)
+- `apps/app-captain/**/*.ts`, `apps/app-captain/**/*.tsx` (جميع الملفات)
+- أي ملف يحتوي على `fetch(`, `axios.`, `apiClient.`, `httpClient.`, `.get(`, `.post(` إلخ
 
 **المخرجات**:
 - `registry/orchestrator/reports/frontend-apps-discovery.json`
-- قائمة بجميع استدعاءات API في التطبيقات مع:
-  - `app` (اسم التطبيق)
-  - `filePath` (مسار الملف)
-  - `endpoint` (المسار المستدعى)
-  - `method` (HTTP method المستخدم)
+- قائمة **شاملة** بجميع استدعاءات API في التطبيقات مع:
+  - `app` (اسم التطبيق: app-user, app-partner, app-field, app-captain)
+  - `filePath` (مسار الملف الكامل)
+  - `endpoint` (المسار المستدعى - normalized)
+  - `method` (HTTP method المستخدم: GET, POST, PUT, DELETE, PATCH)
   - `service` (اسم الخدمة المستنتج من المسار)
-  - `screen` (اسم الشاشة إن كان موجودًا في SCREENS_CATALOG)
+  - `screen` (اسم الشاشة المستخرجة من مسار الملف أو SCREENS_CATALOG)
+  - `screen_id` (من SCREENS_CATALOG إن كان موجودًا)
+  - `hook` أو `function` (اسم الدالة أو الـ hook الذي يحتوي على الاستدعاء)
+  - `lineNumber` (رقم السطر في الملف)
 
 **معايير التحقق**:
-- ✅ تم فحص جميع ملفات `.ts` و `.tsx` في `apps/`
-- ✅ تم اكتشاف جميع استدعاءات `fetch`, `axios`, `apiClient`, إلخ
-- ✅ تم استخراج جميع المسارات (URLs) من الاستدعاءات
-- ✅ تم ربط كل استدعاء بتطبيق محدد
+- ✅ تم فحص **جميع** ملفات `.ts` و `.tsx` في `apps/` (بدون استثناء)
+- ✅ تم اكتشاف **جميع** استدعاءات `fetch`, `axios`, `apiClient`, `httpClient`, `.get()`, `.post()` إلخ
+- ✅ تم استخراج **جميع** المسارات (URLs) من الاستدعاءات
+- ✅ تم ربط **كل** استدعاء بتطبيق محدد
 - ✅ تم محاولة ربط الاستدعاءات بالشاشات من SCREENS_CATALOG
+- ✅ تم استخراج **جميع** الـ query parameters و request bodies
+- ✅ تم توثيق **كل** استدعاء مع السياق (hook, function, screen)
 
-#### Task 1.3.2: Scan Web Apps (Next.js)
-**الوصف**: فحص جميع استدعاءات API في تطبيقات الويب
+#### Task 1.3.2: Scan Web Apps (Next.js) - Complete
+**الوصف**: فحص **جميع** استدعاءات API في **جميع** تطبيقات الويب
 **المدخلات**:
-- `web/webapp/**/*.ts`, `web/webapp/**/*.tsx`
-- `web/website/**/*.ts`, `web/website/**/*.tsx`
-- `web/dashboards/**/*.ts`, `web/dashboards/**/*.tsx`
+- `web/webapp/**/*.ts`, `web/webapp/**/*.tsx` (جميع الملفات)
+- `web/website/**/*.ts`, `web/website/**/*.tsx` (جميع الملفات)
+- `web/dashboards/**/*.ts`, `web/dashboards/**/*.tsx` (جميع الملفات)
+- `web/dashboards/src/app/api/**/route.ts` (API routes في Next.js)
+- أي ملف يحتوي على استدعاءات API
 
 **المخرجات**:
 - `registry/orchestrator/reports/frontend-web-discovery.json`
-- قائمة بجميع استدعاءات API في تطبيقات الويب مع نفس الحقول مثل Task 1.3.1
+- قائمة **شاملة** بجميع استدعاءات API في تطبيقات الويب مع:
+  - `surface` (webapp, website, dashboards)
+  - `filePath` (مسار الملف)
+  - `endpoint` (المسار المستدعى)
+  - `method` (HTTP method)
+  - `service` (اسم الخدمة)
+  - `screen` أو `page` (اسم الصفحة أو الشاشة)
+  - `hub` (اسم الـ dashboard hub إن كان في dashboards)
+  - `isServerSide` (هل الاستدعاء server-side أم client-side)
+  - `hook` أو `function` (اسم الدالة)
+  - `lineNumber` (رقم السطر)
 
 **معايير التحقق**:
-- ✅ تم فحص جميع ملفات `.ts` و `.tsx` في `web/`
-- ✅ تم اكتشاف جميع استدعاءات API (server-side و client-side)
-- ✅ تم استخراج جميع المسارات
-- ✅ تم ربط كل استدعاء بسطح محدد (webapp, website, dashboard)
+- ✅ تم فحص **جميع** ملفات `.ts` و `.tsx` في `web/` (بدون استثناء)
+- ✅ تم اكتشاف **جميع** استدعاءات API (server-side و client-side)
+- ✅ تم استخراج **جميع** المسارات
+- ✅ تم ربط **كل** استدعاء بسطح محدد (webapp, website, dashboard)
+- ✅ تم ربط استدعاءات dashboards بالـ hub المناسب
 - ✅ تم محاولة ربط الاستدعاءات بالشاشات
+- ✅ تم تمييز الاستدعاءات server-side من client-side
+- ✅ تم اكتشاف **جميع** API routes في `web/dashboards/src/app/api/`
 
-#### Task 1.3.3: Scan API Client Libraries
-**الوصف**: فحص مكتبات API clients المشتركة
+#### Task 1.3.3: Scan API Client Libraries - Complete
+**الوصف**: فحص **جميع** مكتبات API clients المشتركة
 **المدخلات**:
-- `libs/api-clients/**/*.ts`
-- `libs/api-types/**/*.ts`
+- `libs/api-clients/**/*.ts` (جميع الملفات)
+- `libs/api-types/**/*.ts` (جميع الملفات)
+- `shared/**/api*.ts` (أي ملف API في shared)
+- أي ملف يحتوي على تعريفات API clients
 
 **المخرجات**:
 - `registry/orchestrator/reports/api-clients-discovery.json`
-- قائمة بجميع endpoints المعرفة في مكتبات API clients
+- قائمة **شاملة** بجميع endpoints المعرفة في مكتبات API clients مع:
+  - `library` (اسم المكتبة)
+  - `filePath` (مسار الملف)
+  - `endpoint` (المسار المعرّف)
+  - `method` (HTTP method)
+  - `service` (اسم الخدمة)
+  - `type` (نوع التعريف: function, class, interface)
 
 **معايير التحقق**:
-- ✅ تم فحص جميع ملفات في `libs/api-clients/`
-- ✅ تم استخراج جميع endpoints المعرفة
-- ✅ تم ربط كل endpoint بخدمة محددة
+- ✅ تم فحص **جميع** ملفات في `libs/api-clients/` (بدون استثناء)
+- ✅ تم فحص **جميع** ملفات في `libs/api-types/`
+- ✅ تم استخراج **جميع** endpoints المعرفة
+- ✅ تم ربط **كل** endpoint بخدمة محددة
+- ✅ تم توثيق **كل** تعريف مع نوعه
 
 ### Batch 1.4: SSOT Artifacts Discovery
 
-#### Task 1.4.1: Load TRACEABILITY Files
-**الوصف**: تحميل وفهرسة جميع ملفات TRACEABILITY
+#### Task 1.4.1: Load TRACEABILITY Files - Complete
+**الوصف**: تحميل وفهرسة **جميع** ملفات TRACEABILITY بغض النظر عن المسميات
 **المدخلات**:
-- `TRACEABILITY/apps/*.json`
-- `TRACEABILITY/web/*.json`
+- `TRACEABILITY/apps/*.json` (جميع ملفات JSON)
+- `TRACEABILITY/apps/*.csv` (جميع ملفات CSV)
+- `TRACEABILITY/web/*.json` (جميع ملفات JSON)
+- `TRACEABILITY/web/*.csv` (جميع ملفات CSV)
+- `registry/master/Master_TRACEABILITY.csv` (الملف الرئيسي)
+- `artifacts/**/Master_TRACEABILITY.csv` (النسخ الأرشيفية)
+- أي ملف يحتوي على `traceability` أو `screen_id` في اسمه أو محتواه
 
 **المخرجات**:
 - `registry/orchestrator/reports/traceability-index.json`
-- فهرس موحد لجميع TRACEABILITY مع:
-  - `surface` (app-user, app-partner, webapp, dashboards, إلخ)
+- فهرس موحد **شامل** لجميع TRACEABILITY مع:
+  - `surface` (app-user, app-partner, app-field, app-captain, webapp, website, dashboards)
   - `screen_id` (معرّف الشاشة)
-  - `endpoints` (قائمة endpoints المرتبطة)
+  - `endpoints` (قائمة **جميع** endpoints المرتبطة)
   - `operationId` (إن كان موجودًا)
+  - `fileSource` (الملف المصدر)
+  - `metadata` (أي metadata إضافية)
 
 **معايير التحقق**:
-- ✅ تم تحميل جميع ملفات TRACEABILITY
-- ✅ تم استخراج جميع `screen_id`
-- ✅ تم استخراج جميع `endpoints` المرتبطة بكل شاشة
-- ✅ تم ربط كل entry بسطح محدد (surface)
+- ✅ تم تحميل **جميع** ملفات TRACEABILITY (بدون استثناء)
+- ✅ تم استخراج **جميع** `screen_id`
+- ✅ تم استخراج **جميع** `endpoints` المرتبطة بكل شاشة
+- ✅ تم ربط **كل** entry بسطح محدد (surface)
 - ✅ لا توجد `screen_id` مكررة في نفس السطح
+- ✅ تم دمج البيانات من جميع المصادر (JSON, CSV, Master files)
+- ✅ تم اكتشاف أي تعارضات في البيانات
 
-#### Task 1.4.2: Load SCREENS_CATALOG Files
-**الوصف**: تحميل وفهرسة جميع ملفات SCREENS_CATALOG
+#### Task 1.4.2: Load SCREENS_CATALOG Files - Complete
+**الوصف**: تحميل وفهرسة **جميع** ملفات SCREENS_CATALOG بغض النظر عن المسميات
 **المدخلات**:
-- `apps/*/SCREENS_CATALOG.csv`
-- `web/*/SCREENS_CATALOG.csv` (إن وجدت)
+- `apps/app-user/SCREENS_CATALOG.csv`
+- `apps/app-partner/SCREENS_CATALOG.csv`
+- `apps/app-field/SCREENS_CATALOG.csv`
+- `apps/app-captain/SCREENS_CATALOG.csv`
+- `dashboards/**/SCREENS_CATALOG.csv` (جميع لوحات التحكم)
+- `registry/master/Master_SCREENS_CATALOG.csv` (الملف الرئيسي)
+- `artifacts/**/Master_SCREENS_CATALOG.csv` (النسخ الأرشيفية)
+- `contracts/ui/Master_SCREENS_CATALOG.csv` (إن وجد)
+- أي ملف يحتوي على `screens_catalog` أو `screen_id` في اسمه
 
 **المخرجات**:
 - `registry/orchestrator/reports/screens-catalog-index.json`
-- فهرس موحد لجميع الشاشات مع:
-  - `screen_id`
-  - `screen_name`
-  - `surface` (app-user, app-partner, webapp, إلخ)
-  - `file_path` (مسار ملف الشاشة إن كان موجودًا)
+- فهرس موحد **شامل** لجميع الشاشات مع:
+  - `screen_id` (معرّف الشاشة)
+  - `screen_name` (اسم الشاشة)
+  - `surface` (app-user, app-partner, app-field, app-captain, webapp, website, dashboards, hub-*)
+  - `hub` (اسم الـ dashboard hub إن كان في dashboards)
+  - `file_path` (مسار ملف الشاشة الفعلي إن كان موجودًا)
   - `operationId` (إن كان مرتبطًا)
+  - `endpoints` (قائمة endpoints المرتبطة)
+  - `fileSource` (الملف المصدر)
 
 **معايير التحقق**:
-- ✅ تم تحميل جميع ملفات SCREENS_CATALOG
-- ✅ تم استخراج جميع الشاشات
-- ✅ تم ربط كل شاشة بسطح محدد
+- ✅ تم تحميل **جميع** ملفات SCREENS_CATALOG (بدون استثناء)
+- ✅ تم استخراج **جميع** الشاشات
+- ✅ تم ربط **كل** شاشة بسطح محدد
+- ✅ تم ربط شاشات dashboards بالـ hub المناسب
 - ✅ تم التحقق من وجود ملفات الشاشات الفعلية
 - ✅ تم ربط الشاشات بـ TRACEABILITY إن أمكن
+- ✅ تم دمج البيانات من جميع المصادر
 
-#### Task 1.4.3: Load Master Files
-**الوصف**: تحميل وفهرسة جميع ملفات Master_*
+#### Task 1.4.3: Load Master Files - Complete
+**الوصف**: تحميل وفهرسة **جميع** ملفات Master_* بغض النظر عن المسميات أو المواقع
 **المدخلات**:
-- `contracts/master/Master_OpenAPI.yaml`
-- أي ملفات `Master_*.yaml` أو `Master_*.json` أخرى
+- `contracts/master/Master_OpenAPI.yaml` (SSoT الرئيسي)
+- `registry/master/Master_*.csv` (جميع ملفات Master CSV)
+- `registry/master/Master_*.json` (جميع ملفات Master JSON)
+- `artifacts/**/Master_*.yaml` (النسخ الأرشيفية)
+- `artifacts/**/Master_*.csv` (النسخ الأرشيفية)
+- `artifacts/**/Master_*.json` (النسخ الأرشيفية)
+- أي ملف يبدأ بـ `Master_` في أي مكان
 
 **المخرجات**:
 - `registry/orchestrator/reports/master-files-index.json`
-- فهرس بجميع ملفات Master مع محتواها
+- فهرس **شامل** بجميع ملفات Master مع:
+  - `filePath` (المسار الكامل)
+  - `fileName` (اسم الملف)
+  - `type` (openapi, traceability, screens, operations, runtime_vars, services_matrix)
+  - `size` (حجم الملف)
+  - `lastModified` (تاريخ آخر تعديل)
+  - `contentSummary` (ملخص المحتوى: عدد العمليات، الشاشات، إلخ)
 
 **معايير التحقق**:
-- ✅ تم تحميل جميع ملفات Master_*
-- ✅ تم استخراج جميع العمليات من Master_OpenAPI.yaml
-- ✅ تم ربط العمليات بالخدمات
+- ✅ تم تحميل **جميع** ملفات Master_* (بدون استثناء)
+- ✅ تم استخراج **جميع** العمليات من Master_OpenAPI.yaml
+- ✅ تم استخراج **جميع** الشاشات من Master_SCREENS_CATALOG.csv
+- ✅ تم استخراج **جميع** الـ operations من Master_OPERATIONS_UNIVERSE_normalized.csv
+- ✅ تم ربط **جميع** العمليات بالخدمات
+- ✅ تم اكتشاف أي ملفات Master مخفية أو في مواقع غير متوقعة
+
+#### Task 1.4.4: Load RUNTIME_VARS_CATALOG - Complete
+**الوصف**: تحميل وفهرسة ملفات RUNTIME_VARS_CATALOG
+**المدخلات**:
+- `runtime/RUNTIME_VARS_CATALOG.csv`
+- `registry/master/Master_RUNTIME_VARS_CATALOG.csv`
+- `artifacts/**/Master_RUNTIME_VARS_CATALOG.csv`
+
+**المخرجات**:
+- `registry/orchestrator/reports/runtime-vars-index.json`
+- فهرس بجميع Runtime Variables مع:
+  - `variable_name`
+  - `service` (الخدمة المرتبطة)
+  - `surface` (السطح المستخدم)
+  - `default_value`
+  - `type`
+
+**معايير التحقق**:
+- ✅ تم تحميل **جميع** ملفات RUNTIME_VARS_CATALOG
+- ✅ تم استخراج **جميع** المتغيرات
+- ✅ تم ربط **كل** متغير بالخدمة والسطح المناسب
 
 ---
 
@@ -230,275 +442,375 @@
 
 ### Batch 2.1: OpenAPI ↔ Backend Mapping
 
-#### Task 2.1.1: Map OpenAPI Operations to Backend Controllers
-**الوصف**: ربط كل عملية في OpenAPI بـ controller method في Backend
+#### Task 2.1.1: Map OpenAPI Operations to Backend Controllers (Per Service)
+**الوصف**: ربط **كل** عملية في OpenAPI بـ controller method في Backend **لكل خدمة على حدة**
 **المدخلات**: 
 - نتائج Phase 1 Batch 1.1 (OpenAPI normalized)
 - نتائج Phase 1 Batch 1.2 (Backend endpoints)
 
 **المخرجات**:
 - `registry/orchestrator/reports/mapping-openapi-backend.json`
-- قائمة بجميع العمليات مع:
+- `registry/orchestrator/reports/per-service/*/openapi-backend-mapping.json` (لكل خدمة)
+- قائمة **شاملة** بجميع العمليات مع:
   - `operationId` (من OpenAPI)
   - `openapi_path` و `openapi_method`
   - `backend_path` و `backend_method`
-  - `match_status` (matched, missing_in_backend, missing_in_openapi, path_mismatch)
+  - `match_status` (matched, missing_in_backend, missing_in_openapi, path_mismatch, method_mismatch)
   - `controller` و `handler`
-  - `service`
+  - `service` (AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT)
+  - `confidence` (نسبة الثقة في المطابقة)
 
 **معايير التحقق**:
-- ✅ تم ربط كل عملية في OpenAPI بـ endpoint في Backend (إن كان موجودًا)
-- ✅ تم تحديد العمليات الموجودة في OpenAPI وغير موجودة في Backend
-- ✅ تم تحديد الـ endpoints الموجودة في Backend وغير موثقة في OpenAPI
-- ✅ تم اكتشاف أي تعارضات في المسارات (path mismatches)
-- ✅ تم ربط كل عملية بخدمة محددة
+- ✅ تم ربط **كل** عملية في OpenAPI بـ endpoint في Backend (إن كان موجودًا) **لكل خدمة**
+- ✅ تم تحديد **جميع** العمليات الموجودة في OpenAPI وغير موجودة في Backend **لكل خدمة**
+- ✅ تم تحديد **جميع** الـ endpoints الموجودة في Backend وغير موثقة في OpenAPI **لكل خدمة**
+- ✅ تم اكتشاف **جميع** التعارضات في المسارات (path mismatches) **لكل خدمة**
+- ✅ تم اكتشاف **جميع** التعارضات في الطرق (method mismatches) **لكل خدمة**
+- ✅ تم ربط **كل** عملية بخدمة محددة
+- ✅ تم حساب نسبة المطابقة لكل خدمة
 
-#### Task 2.1.2: Validate OperationId Consistency
-**الوصف**: التحقق من تطابق `operationId` بين OpenAPI و Backend
+#### Task 2.1.2: Validate OperationId Consistency (Per Service)
+**الوصف**: التحقق من تطابق `operationId` بين OpenAPI و Backend **لكل خدمة**
 **المدخلات**: نتائج Task 2.1.1
 
 **المخرجات**:
 - `registry/orchestrator/reports/operationid-consistency.json`
-- قائمة بالتعارضات في `operationId`
+- `registry/orchestrator/reports/per-service/*/operationid-consistency.json` (لكل خدمة)
+- قائمة **شاملة** بالتعارضات في `operationId` مع:
+  - `operationId` (المعرف)
+  - `conflicts` (قائمة التعارضات)
+  - `services` (الخدمات المتأثرة)
+  - `recommendation` (التوصية)
 
 **معايير التحقق**:
-- ✅ تم التحقق من تطابق `operationId` في OpenAPI مع ما هو مستخدم في Backend (إن كان موجودًا)
-- ✅ تم اكتشاف أي `operationId` مكررة
-- ✅ تم اكتشاف أي `operationId` غير متطابقة
+- ✅ تم التحقق من تطابق `operationId` في OpenAPI مع ما هو مستخدم في Backend **لكل خدمة**
+- ✅ تم اكتشاف **جميع** `operationId` مكررة **لكل خدمة**
+- ✅ تم اكتشاف **جميع** `operationId` غير متطابقة **لكل خدمة**
+- ✅ تم تصنيف التعارضات حسب الخدمة
 
 ### Batch 2.2: Backend ↔ Frontend Mapping
 
-#### Task 2.2.1: Map Backend Endpoints to Frontend Calls
-**الوصف**: ربط كل endpoint في Backend باستدعاءات Frontend
+#### Task 2.2.1: Map Backend Endpoints to Frontend Calls (Per Service & Surface)
+**الوصف**: ربط **كل** endpoint في Backend باستدعاءات Frontend **لكل خدمة وسطح**
 **المدخلات**:
 - نتائج Phase 1 Batch 1.2 (Backend endpoints)
 - نتائج Phase 1 Batch 1.3 (Frontend clients)
 
 **المخرجات**:
 - `registry/orchestrator/reports/mapping-backend-frontend.json`
-- قائمة بجميع endpoints مع:
+- `registry/orchestrator/reports/per-service/*/backend-frontend-mapping.json` (لكل خدمة)
+- `registry/orchestrator/reports/per-surface/*/backend-frontend-mapping.json` (لكل سطح)
+- قائمة **شاملة** بجميع endpoints مع:
   - `backend_path` و `backend_method`
-  - `frontend_calls` (قائمة بجميع الاستدعاءات من Frontend)
+  - `service` (AMN, ARB, DSH, إلخ)
+  - `frontend_calls` (قائمة **جميع** الاستدعاءات من Frontend)
   - `usage_count` (عدد مرات الاستخدام)
-  - `surfaces` (قائمة الأسطح التي تستخدمه: app-user, webapp, إلخ)
-  - `match_status` (used, unused, deprecated)
+  - `surfaces` (قائمة **جميع** الأسطح التي تستخدمه: app-user, app-partner, webapp, dashboards, إلخ)
+  - `apps` (قائمة التطبيقات: app-user, app-partner, app-field, app-captain)
+  - `webs` (قائمة الويب: webapp, website, dashboards)
+  - `dashboards` (قائمة لوحات التحكم: admin, finance, hr, إلخ)
+  - `match_status` (used, unused, deprecated, partially_used)
 
 **معايير التحقق**:
-- ✅ تم ربط كل endpoint في Backend بجميع استدعاءات Frontend
-- ✅ تم تحديد الـ endpoints غير المستخدمة من Frontend
-- ✅ تم تحديد استدعاءات Frontend التي لا يوجد لها endpoint في Backend
-- ✅ تم حساب عدد مرات الاستخدام لكل endpoint
-- ✅ تم ربط كل endpoint بالأسطح التي تستخدمه
+- ✅ تم ربط **كل** endpoint في Backend بجميع استدعاءات Frontend **لكل خدمة**
+- ✅ تم تحديد **جميع** الـ endpoints غير المستخدمة من Frontend **لكل خدمة**
+- ✅ تم تحديد **جميع** استدعاءات Frontend التي لا يوجد لها endpoint في Backend **لكل سطح**
+- ✅ تم حساب عدد مرات الاستخدام لكل endpoint **لكل سطح**
+- ✅ تم ربط **كل** endpoint بالأسطح التي تستخدمه (apps, webs, dashboards)
+- ✅ تم تصنيف الاستخدام حسب السطح (app-user, webapp, dashboards/finance, إلخ)
 
 ### Batch 2.3: Frontend ↔ SSOT Mapping
 
-#### Task 2.3.1: Map Frontend Screens to TRACEABILITY
-**الوصف**: ربط الشاشات في Frontend بـ TRACEABILITY
+#### Task 2.3.1: Map Frontend Screens to TRACEABILITY (Per Surface)
+**الوصف**: ربط **جميع** الشاشات في Frontend بـ TRACEABILITY **لكل سطح**
 **المدخلات**:
 - نتائج Phase 1 Batch 1.3 (Frontend clients)
 - نتائج Phase 1 Batch 1.4.1 (TRACEABILITY)
 
 **المخرجات**:
 - `registry/orchestrator/reports/mapping-frontend-traceability.json`
-- قائمة بجميع الشاشات مع:
+- `registry/orchestrator/reports/per-surface/*/frontend-traceability-mapping.json` (لكل سطح)
+- قائمة **شاملة** بجميع الشاشات مع:
   - `screen_file` (مسار ملف الشاشة)
   - `screen_id` (من TRACEABILITY)
-  - `endpoints_used` (قائمة endpoints المستخدمة في الشاشة)
+  - `surface` (app-user, app-partner, app-field, app-captain, webapp, website, dashboards)
+  - `hub` (اسم الـ dashboard hub إن كان في dashboards)
+  - `endpoints_used` (قائمة **جميع** endpoints المستخدمة في الشاشة)
   - `traceability_endpoints` (endpoints المذكورة في TRACEABILITY)
-  - `match_status` (matched, missing_in_traceability, missing_in_code, mismatch)
+  - `match_status` (matched, missing_in_traceability, missing_in_code, mismatch, partial_match)
+  - `missing_endpoints` (endpoints في الكود غير موجودة في TRACEABILITY)
+  - `extra_endpoints` (endpoints في TRACEABILITY غير موجودة في الكود)
 
 **معايير التحقق**:
-- ✅ تم ربط كل شاشة في Frontend بـ entry في TRACEABILITY (إن كان موجودًا)
-- ✅ تم التحقق من تطابق endpoints المستخدمة في الكود مع المذكورة في TRACEABILITY
-- ✅ تم تحديد الشاشات الموجودة في الكود وغير موجودة في TRACEABILITY
-- ✅ تم تحديد الشاشات المذكورة في TRACEABILITY وغير موجودة في الكود
-- ✅ تم اكتشاف أي تعارضات في endpoints
+- ✅ تم ربط **كل** شاشة في Frontend بـ entry في TRACEABILITY (إن كان موجودًا) **لكل سطح**
+- ✅ تم التحقق من تطابق endpoints المستخدمة في الكود مع المذكورة في TRACEABILITY **لكل شاشة**
+- ✅ تم تحديد **جميع** الشاشات الموجودة في الكود وغير موجودة في TRACEABILITY **لكل سطح**
+- ✅ تم تحديد **جميع** الشاشات المذكورة في TRACEABILITY وغير موجودة في الكود **لكل سطح**
+- ✅ تم اكتشاف **جميع** التعارضات في endpoints **لكل شاشة**
+- ✅ تم ربط شاشات dashboards بالـ hub المناسب
 
-#### Task 2.3.2: Map Screens to SCREENS_CATALOG
-**الوصف**: ربط الشاشات بـ SCREENS_CATALOG
+#### Task 2.3.2: Map Screens to SCREENS_CATALOG (Per Surface)
+**الوصف**: ربط **جميع** الشاشات بـ SCREENS_CATALOG **لكل سطح**
 **المدخلات**:
 - نتائج Phase 1 Batch 1.3 (Frontend clients)
 - نتائج Phase 1 Batch 1.4.2 (SCREENS_CATALOG)
 
 **المخرجات**:
 - `registry/orchestrator/reports/mapping-screens-catalog.json`
-- قائمة بجميع الشاشات مع:
+- `registry/orchestrator/reports/per-surface/*/screens-catalog-mapping.json` (لكل سطح)
+- قائمة **شاملة** بجميع الشاشات مع:
   - `screen_id` (من SCREENS_CATALOG)
+  - `screen_name` (اسم الشاشة)
   - `screen_file` (مسار ملف الشاشة الفعلي)
-  - `surface` (app-user, app-partner, إلخ)
-  - `match_status` (file_exists, file_missing, catalog_missing)
+  - `surface` (app-user, app-partner, app-field, app-captain, webapp, website, dashboards)
+  - `hub` (اسم الـ dashboard hub إن كان في dashboards)
+  - `match_status` (file_exists, file_missing, catalog_missing, name_mismatch)
+  - `fileAlternatives` (ملفات بديلة محتملة)
 
 **معايير التحقق**:
-- ✅ تم ربط كل `screen_id` في SCREENS_CATALOG بملف شاشة فعلي (إن كان موجودًا)
-- ✅ تم تحديد الشاشات المذكورة في SCREENS_CATALOG وملفاتها غير موجودة
-- ✅ تم تحديد ملفات الشاشات الموجودة وغير مذكورة في SCREENS_CATALOG
-- ✅ تم ربط كل شاشة بسطح محدد
+- ✅ تم ربط **كل** `screen_id` في SCREENS_CATALOG بملف شاشة فعلي (إن كان موجودًا) **لكل سطح**
+- ✅ تم تحديد **جميع** الشاشات المذكورة في SCREENS_CATALOG وملفاتها غير موجودة **لكل سطح**
+- ✅ تم تحديد **جميع** ملفات الشاشات الموجودة وغير مذكورة في SCREENS_CATALOG **لكل سطح**
+- ✅ تم ربط **كل** شاشة بسطح محدد
+- ✅ تم ربط شاشات dashboards بالـ hub المناسب
+- ✅ تم اكتشاف أي تعارضات في الأسماء
+
+#### Task 2.3.3: Map Dashboards to Hubs (Complete)
+**الوصف**: ربط **جميع** لوحات التحكم بالـ hubs المناسبة
+**المدخلات**:
+- نتائج Phase 1 Batch 1.3 (Frontend clients - dashboards)
+- نتائج Phase 1 Batch 1.4 (SSOT - dashboards)
+
+**المخرجات**:
+- `registry/orchestrator/reports/mapping-dashboards-hubs.json`
+- قائمة **شاملة** بجميع لوحات التحكم مع:
+  - `hub_id` (HUB_DASH_ADMIN, HUB_DASH_FINANCE, إلخ)
+  - `hub_name` (Admin, Finance, إلخ)
+  - `surface` (DASH-ADMIN, DASH-FIN, إلخ)
+  - `component_file` (مسار ملف الـ component)
+  - `screens` (قائمة الشاشات في الـ hub)
+  - `operations` (قائمة العمليات المستخدمة)
+  - `services` (قائمة الخدمات المرتبطة)
+
+**معايير التحقق**:
+- ✅ تم ربط **كل** dashboard hub بالملفات المناسبة
+- ✅ تم تحديد **جميع** الشاشات في كل hub
+- ✅ تم تحديد **جميع** العمليات المستخدمة في كل hub
+- ✅ تم ربط **كل** hub بالخدمات المناسبة
 
 ### Batch 2.4: Complete Cross-Layer Graph
 
-#### Task 2.4.1: Build Complete Operation Graph
-**الوصف**: بناء رسم بياني كامل يربط جميع الطبقات
+#### Task 2.4.1: Build Complete Operation Graph (Exhaustive)
+**الوصف**: بناء رسم بياني **كامل وشامل** يربط **جميع** الطبقات
 **المدخلات**: جميع نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/complete-operation-graph.json`
-- رسم بياني يربط:
-  - OpenAPI operation → Backend endpoint → Frontend calls → Screens → TRACEABILITY → SCREENS_CATALOG
+- رسم بياني **شامل** يربط:
+  - OpenAPI operation → Backend endpoint → Frontend calls → Screens → TRACEABILITY → SCREENS_CATALOG → Dashboard Hub
+- لكل عملية:
+  - `operationId`
+  - `path` و `method`
+  - `service`
+  - `openapi_source` (الملف المصدر)
+  - `backend_controller` (الـ controller)
+  - `frontend_calls` (جميع الاستدعاءات)
+  - `screens` (جميع الشاشات المستخدمة)
+  - `surfaces` (جميع الأسطح)
+  - `hubs` (جميع الـ dashboard hubs)
+  - `traceability_entry` (entry في TRACEABILITY)
+  - `screens_catalog_entry` (entry في SCREENS_CATALOG)
+  - `completeness_score` (نسبة الاكتمال)
 
 **معايير التحقق**:
-- ✅ تم ربط كل عملية من OpenAPI بجميع الطبقات الأخرى
-- ✅ تم تحديد جميع المسارات الكاملة (full paths) لكل عملية
-- ✅ تم اكتشاف جميع الروابط المفقودة (missing links)
-- ✅ تم بناء الرسم البياني بشكل كامل وموثق
+- ✅ تم ربط **كل** عملية من OpenAPI بجميع الطبقات الأخرى (بدون استثناء)
+- ✅ تم تحديد **جميع** المسارات الكاملة (full paths) لكل عملية
+- ✅ تم اكتشاف **جميع** الروابط المفقودة (missing links)
+- ✅ تم بناء الرسم البياني بشكل **كامل وشامل**
+- ✅ تم حساب نسبة الاكتمال لكل عملية
+- ✅ تم تصنيف العمليات حسب الاكتمال (complete, partial, missing)
 
 ---
 
 ## Phase 3: Gap & Duplication Analysis - تحليل الفجوات والازدواجية
 
-### Batch 3.1: Gap Detection
+### Batch 3.1: Gap Detection (Per Service, Per Surface, Per Hub)
 
-#### Task 3.1.1: Detect OpenAPI Gaps
-**الوصف**: اكتشاف الفجوات في OpenAPI
+#### Task 3.1.1: Detect OpenAPI Gaps (Per Service)
+**الوصف**: اكتشاف **جميع** الفجوات في OpenAPI **لكل خدمة على حدة**
 **المدخلات**: نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/gaps-openapi.json`
-- قائمة بالفجوات:
-  - `operations_in_backend_not_in_openapi` (عمليات موجودة في Backend وغير موثقة في OpenAPI)
-  - `operations_in_frontend_not_in_openapi` (استدعاءات Frontend غير موثقة في OpenAPI)
-  - `operations_in_traceability_not_in_openapi` (عمليات مذكورة في TRACEABILITY وغير موجودة في OpenAPI)
+- `registry/orchestrator/reports/per-service/*/gaps-openapi.json` (لكل خدمة)
+- قائمة **شاملة** بالفجوات:
+  - `operations_in_backend_not_in_openapi` (عمليات موجودة في Backend وغير موثقة في OpenAPI) **لكل خدمة**
+  - `operations_in_frontend_not_in_openapi` (استدعاءات Frontend غير موثقة في OpenAPI) **لكل خدمة وسطح**
+  - `operations_in_traceability_not_in_openapi` (عمليات مذكورة في TRACEABILITY وغير موجودة في OpenAPI) **لكل سطح**
+  - `operations_in_screens_catalog_not_in_openapi` (عمليات مذكورة في SCREENS_CATALOG وغير موجودة في OpenAPI) **لكل سطح**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع العمليات الموجودة في Backend وغير موثقة في OpenAPI
-- ✅ تم اكتشاف جميع استدعاءات Frontend غير موثقة في OpenAPI
-- ✅ تم اكتشاف جميع العمليات المذكورة في TRACEABILITY وغير موجودة في OpenAPI
-- ✅ تم تصنيف كل فجوة حسب الخدمة والسطح
-- ✅ تم حساب عدد الفجوات لكل فئة
+- ✅ تم اكتشاف **جميع** العمليات الموجودة في Backend وغير موثقة في OpenAPI **لكل خدمة**
+- ✅ تم اكتشاف **جميع** استدعاءات Frontend غير موثقة في OpenAPI **لكل خدمة وسطح**
+- ✅ تم اكتشاف **جميع** العمليات المذكورة في TRACEABILITY وغير موجودة في OpenAPI **لكل سطح**
+- ✅ تم تصنيف **كل** فجوة حسب الخدمة والسطح
+- ✅ تم حساب عدد الفجوات لكل فئة **لكل خدمة**
+- ✅ تم تحديد الأولوية لكل فجوة
 
-#### Task 3.1.2: Detect Backend Gaps
-**الوصف**: اكتشاف الفجوات في Backend
+#### Task 3.1.2: Detect Backend Gaps (Per Service)
+**الوصف**: اكتشاف **جميع** الفجوات في Backend **لكل خدمة**
 **المدخلات**: نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/gaps-backend.json`
-- قائمة بالفجوات:
-  - `operations_in_openapi_not_in_backend` (عمليات موثقة في OpenAPI وغير موجودة في Backend)
-  - `operations_in_frontend_not_in_backend` (استدعاءات Frontend لا يوجد لها endpoint في Backend)
-  - `operations_in_traceability_not_in_backend` (عمليات مذكورة في TRACEABILITY وغير موجودة في Backend)
+- `registry/orchestrator/reports/per-service/*/gaps-backend.json` (لكل خدمة)
+- قائمة **شاملة** بالفجوات:
+  - `operations_in_openapi_not_in_backend` (عمليات موثقة في OpenAPI وغير موجودة في Backend) **لكل خدمة**
+  - `operations_in_frontend_not_in_backend` (استدعاءات Frontend لا يوجد لها endpoint في Backend) **لكل خدمة وسطح**
+  - `operations_in_traceability_not_in_backend` (عمليات مذكورة في TRACEABILITY وغير موجودة في Backend) **لكل سطح**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع العمليات الموثقة في OpenAPI وغير موجودة في Backend
-- ✅ تم اكتشاف جميع استدعاءات Frontend التي لا يوجد لها endpoint في Backend
-- ✅ تم اكتشاف جميع العمليات المذكورة في TRACEABILITY وغير موجودة في Backend
-- ✅ تم تصنيف كل فجوة حسب الخدمة
-- ✅ تم حساب عدد الفجوات لكل فئة
+- ✅ تم اكتشاف **جميع** العمليات الموثقة في OpenAPI وغير موجودة في Backend **لكل خدمة**
+- ✅ تم اكتشاف **جميع** استدعاءات Frontend التي لا يوجد لها endpoint في Backend **لكل خدمة وسطح**
+- ✅ تم اكتشاف **جميع** العمليات المذكورة في TRACEABILITY وغير موجودة في Backend **لكل سطح**
+- ✅ تم تصنيف **كل** فجوة حسب الخدمة
+- ✅ تم حساب عدد الفجوات لكل فئة **لكل خدمة**
+- ✅ تم تحديد الأولوية لكل فجوة
 
-#### Task 3.1.3: Detect Frontend Gaps
-**الوصف**: اكتشاف الفجوات في Frontend
+#### Task 3.1.3: Detect Frontend Gaps (Per Surface, Per App, Per Dashboard)
+**الوصف**: اكتشاف **جميع** الفجوات في Frontend **لكل سطح وتطبيق ولوحة تحكم**
 **المدخلات**: نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/gaps-frontend.json`
-- قائمة بالفجوات:
-  - `operations_in_openapi_not_used_by_frontend` (عمليات موثقة في OpenAPI وغير مستخدمة من Frontend)
-  - `operations_in_traceability_not_used_by_frontend` (عمليات مذكورة في TRACEABILITY وغير مستخدمة من Frontend)
-  - `screens_in_catalog_not_in_code` (شاشات مذكورة في SCREENS_CATALOG وغير موجودة في الكود)
-  - `screens_in_code_not_in_catalog` (شاشات موجودة في الكود وغير مذكورة في SCREENS_CATALOG)
+- `registry/orchestrator/reports/per-surface/*/gaps-frontend.json` (لكل سطح)
+- `registry/orchestrator/reports/per-app/*/gaps-frontend.json` (لكل تطبيق)
+- `registry/orchestrator/reports/per-dashboard/*/gaps-frontend.json` (لكل لوحة تحكم)
+- قائمة **شاملة** بالفجوات:
+  - `operations_in_openapi_not_used_by_frontend` (عمليات موثقة في OpenAPI وغير مستخدمة من Frontend) **لكل سطح**
+  - `operations_in_traceability_not_used_by_frontend` (عمليات مذكورة في TRACEABILITY وغير مستخدمة من Frontend) **لكل سطح**
+  - `screens_in_catalog_not_in_code` (شاشات مذكورة في SCREENS_CATALOG وغير موجودة في الكود) **لكل سطح**
+  - `screens_in_code_not_in_catalog` (شاشات موجودة في الكود وغير مذكورة في SCREENS_CATALOG) **لكل سطح**
+  - `endpoints_called_but_not_in_openapi` (استدعاءات endpoints غير موثقة في OpenAPI) **لكل سطح**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع العمليات الموثقة في OpenAPI وغير مستخدمة من Frontend
-- ✅ تم اكتشاف جميع العمليات المذكورة في TRACEABILITY وغير مستخدمة من Frontend
-- ✅ تم اكتشاف جميع الشاشات المذكورة في SCREENS_CATALOG وغير موجودة في الكود
-- ✅ تم اكتشاف جميع الشاشات الموجودة في الكود وغير مذكورة في SCREENS_CATALOG
-- ✅ تم تصنيف كل فجوة حسب السطح (surface)
+- ✅ تم اكتشاف **جميع** العمليات الموثقة في OpenAPI وغير مستخدمة من Frontend **لكل سطح**
+- ✅ تم اكتشاف **جميع** العمليات المذكورة في TRACEABILITY وغير مستخدمة من Frontend **لكل سطح**
+- ✅ تم اكتشاف **جميع** الشاشات المذكورة في SCREENS_CATALOG وغير موجودة في الكود **لكل سطح**
+- ✅ تم اكتشاف **جميع** الشاشات الموجودة في الكود وغير مذكورة في SCREENS_CATALOG **لكل سطح**
+- ✅ تم تصنيف **كل** فجوة حسب السطح (surface)
+- ✅ تم تصنيف الفجوات حسب التطبيق (app-user, app-partner, إلخ)
+- ✅ تم تصنيف الفجوات حسب لوحة التحكم (admin, finance, إلخ)
 
-#### Task 3.1.4: Detect SSOT Gaps
-**الوصف**: اكتشاف الفجوات في SSOT
+#### Task 3.1.4: Detect SSOT Gaps (Per Surface, Per Service)
+**الوصف**: اكتشاف **جميع** الفجوات في SSOT **لكل سطح وخدمة**
 **المدخلات**: نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/gaps-ssot.json`
-- قائمة بالفجوات:
-  - `operations_in_code_not_in_traceability` (عمليات موجودة في الكود وغير مذكورة في TRACEABILITY)
-  - `screens_in_code_not_in_traceability` (شاشات موجودة في الكود وغير مذكورة في TRACEABILITY)
-  - `operations_in_code_not_in_screens_catalog` (عمليات موجودة في الكود وغير مذكورة في SCREENS_CATALOG)
+- `registry/orchestrator/reports/per-surface/*/gaps-ssot.json` (لكل سطح)
+- `registry/orchestrator/reports/per-service/*/gaps-ssot.json` (لكل خدمة)
+- قائمة **شاملة** بالفجوات:
+  - `operations_in_code_not_in_traceability` (عمليات موجودة في الكود وغير مذكورة في TRACEABILITY) **لكل سطح**
+  - `screens_in_code_not_in_traceability` (شاشات موجودة في الكود وغير مذكورة في TRACEABILITY) **لكل سطح**
+  - `operations_in_code_not_in_screens_catalog` (عمليات موجودة في الكود وغير مذكورة في SCREENS_CATALOG) **لكل سطح**
+  - `endpoints_in_backend_not_in_master_openapi` (endpoints في Backend غير موجودة في Master_OpenAPI.yaml) **لكل خدمة**
+  - `screens_in_dashboards_not_in_catalog` (شاشات في dashboards غير موجودة في SCREENS_CATALOG) **لكل hub**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع العمليات الموجودة في الكود وغير مذكورة في TRACEABILITY
-- ✅ تم اكتشاف جميع الشاشات الموجودة في الكود وغير مذكورة في TRACEABILITY
-- ✅ تم اكتشاف جميع العمليات الموجودة في الكود وغير مذكورة في SCREENS_CATALOG
-- ✅ تم تصنيف كل فجوة حسب السطح
+- ✅ تم اكتشاف **جميع** العمليات الموجودة في الكود وغير مذكورة في TRACEABILITY **لكل سطح**
+- ✅ تم اكتشاف **جميع** الشاشات الموجودة في الكود وغير مذكورة في TRACEABILITY **لكل سطح**
+- ✅ تم اكتشاف **جميع** العمليات الموجودة في الكود وغير مذكورة في SCREENS_CATALOG **لكل سطح**
+- ✅ تم تصنيف **كل** فجوة حسب السطح
+- ✅ تم تصنيف الفجوات حسب الخدمة
+- ✅ تم تصنيف فجوات dashboards حسب الـ hub
 
 ### Batch 3.2: Duplication Detection
 
-#### Task 3.2.1: Detect Duplicate Operations
-**الوصف**: اكتشاف العمليات المكررة
+#### Task 3.2.1: Detect Duplicate Operations (Per Service, Cross-Service)
+**الوصف**: اكتشاف **جميع** العمليات المكررة **داخل كل خدمة وبين الخدمات**
 **المدخلات**: نتائج Phase 1
 
 **المخرجات**:
 - `registry/orchestrator/reports/duplications-operations.json`
-- قائمة بالازدواجيات:
-  - `duplicate_operationIds` (نفس `operationId` مستخدم في أكثر من مكان)
-  - `duplicate_paths` (نفس `path` و `method` في أكثر من خدمة)
-  - `duplicate_endpoints` (نفس endpoint في أكثر من controller)
+- `registry/orchestrator/reports/per-service/*/duplications-operations.json` (لكل خدمة)
+- `registry/orchestrator/reports/cross-service-duplications.json` (بين الخدمات)
+- قائمة **شاملة** بالازدواجيات:
+  - `duplicate_operationIds` (نفس `operationId` مستخدم في أكثر من مكان) **لكل خدمة وبين الخدمات**
+  - `duplicate_paths` (نفس `path` و `method` في أكثر من خدمة) **بين الخدمات**
+  - `duplicate_endpoints` (نفس endpoint في أكثر من controller) **داخل كل خدمة**
+  - `similar_paths` (مسارات متشابهة قد تكون مكررة) **لكل خدمة**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع `operationId` المكررة
-- ✅ تم اكتشاف جميع المسارات المكررة
-- ✅ تم اكتشاف جميع endpoints المكررة
-- ✅ تم تصنيف كل ازدواجية حسب النوع والخدمة
+- ✅ تم اكتشاف **جميع** `operationId` المكررة **داخل كل خدمة**
+- ✅ تم اكتشاف **جميع** `operationId` المكررة **بين الخدمات**
+- ✅ تم اكتشاف **جميع** المسارات المكررة **بين الخدمات**
+- ✅ تم اكتشاف **جميع** endpoints المكررة **داخل كل خدمة**
+- ✅ تم تصنيف **كل** ازدواجية حسب النوع والخدمة
 - ✅ تم تحديد ما إذا كانت الازدواجية مقصودة (shared endpoints) أم خطأ
+- ✅ تم اكتشاف المسارات المتشابهة (fuzzy matching)
 
-#### Task 3.2.2: Detect Duplicate Screens
-**الوصف**: اكتشاف الشاشات المكررة
+#### Task 3.2.2: Detect Duplicate Screens (Per Surface, Cross-Surface)
+**الوصف**: اكتشاف **جميع** الشاشات المكررة **داخل كل سطح وبين الأسطح**
 **المدخلات**: نتائج Phase 1
 
 **المخرجات**:
 - `registry/orchestrator/reports/duplications-screens.json`
-- قائمة بالازدواجيات:
-  - `duplicate_screen_ids` (نفس `screen_id` في أكثر من سطح)
-  - `duplicate_screen_files` (نفس ملف الشاشة مذكور في أكثر من مكان)
+- `registry/orchestrator/reports/per-surface/*/duplications-screens.json` (لكل سطح)
+- `registry/orchestrator/reports/cross-surface-duplications.json` (بين الأسطح)
+- قائمة **شاملة** بالازدواجيات:
+  - `duplicate_screen_ids` (نفس `screen_id` في أكثر من سطح) **بين الأسطح**
+  - `duplicate_screen_ids_same_surface` (نفس `screen_id` في نفس السطح) **داخل كل سطح**
+  - `duplicate_screen_files` (نفس ملف الشاشة مذكور في أكثر من مكان) **لكل سطح**
+  - `similar_screen_names` (أسماء شاشات متشابهة قد تكون مكررة) **لكل سطح**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع `screen_id` المكررة
-- ✅ تم اكتشاف جميع ملفات الشاشات المكررة
-- ✅ تم تصنيف كل ازدواجية حسب السطح
+- ✅ تم اكتشاف **جميع** `screen_id` المكررة **داخل كل سطح**
+- ✅ تم اكتشاف **جميع** `screen_id` المكررة **بين الأسطح**
+- ✅ تم اكتشاف **جميع** ملفات الشاشات المكررة **لكل سطح**
+- ✅ تم تصنيف **كل** ازدواجية حسب السطح
+- ✅ تم اكتشاف الأسماء المتشابهة (fuzzy matching)
 
 ### Batch 3.3: Contradiction Detection
 
-#### Task 3.3.1: Detect Naming Contradictions
-**الوصف**: اكتشاف التعارضات في التسميات
+#### Task 3.3.1: Detect Naming Contradictions (Per Service, Per Surface)
+**الوصف**: اكتشاف **جميع** التعارضات في التسميات **لكل خدمة وسطح**
 **المدخلات**: نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/contradictions-naming.json`
-- قائمة بالتعارضات:
-  - `operationId_mismatches` (نفس العملية بأسماء مختلفة)
-  - `path_mismatches` (نفس العملية بمسارات مختلفة)
-  - `service_mismatches` (نفس العملية مرتبطة بخدمات مختلفة)
+- `registry/orchestrator/reports/per-service/*/contradictions-naming.json` (لكل خدمة)
+- `registry/orchestrator/reports/per-surface/*/contradictions-naming.json` (لكل سطح)
+- قائمة **شاملة** بالتعارضات:
+  - `operationId_mismatches` (نفس العملية بأسماء مختلفة) **لكل خدمة**
+  - `path_mismatches` (نفس العملية بمسارات مختلفة) **لكل خدمة**
+  - `service_mismatches` (نفس العملية مرتبطة بخدمات مختلفة) **بين الخدمات**
+  - `screen_id_mismatches` (نفس الشاشة بمعرّفات مختلفة) **لكل سطح**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع التعارضات في `operationId`
-- ✅ تم اكتشاف جميع التعارضات في المسارات
-- ✅ تم اكتشاف جميع التعارضات في ربط الخدمات
-- ✅ تم تصنيف كل تعارض حسب النوع
+- ✅ تم اكتشاف **جميع** التعارضات في `operationId` **لكل خدمة**
+- ✅ تم اكتشاف **جميع** التعارضات في المسارات **لكل خدمة**
+- ✅ تم اكتشاف **جميع** التعارضات في ربط الخدمات **بين الخدمات**
+- ✅ تم تصنيف **كل** تعارض حسب النوع والخدمة والسطح
 
-#### Task 3.3.2: Detect Data Contradictions
-**الوصف**: اكتشاف التعارضات في البيانات
+#### Task 3.3.2: Detect Data Contradictions (Per Service, Per Operation)
+**الوصف**: اكتشاف **جميع** التعارضات في البيانات **لكل خدمة وعملية**
 **المدخلات**: نتائج Phase 2
 
 **المخرجات**:
 - `registry/orchestrator/reports/contradictions-data.json`
-- قائمة بالتعارضات:
-  - `method_mismatches` (نفس المسار بطرق HTTP مختلفة)
-  - `parameter_mismatches` (نفس العملية بمعاملات مختلفة)
-  - `response_mismatches` (نفس العملية باستجابات مختلفة)
+- `registry/orchestrator/reports/per-service/*/contradictions-data.json` (لكل خدمة)
+- قائمة **شاملة** بالتعارضات:
+  - `method_mismatches` (نفس المسار بطرق HTTP مختلفة) **لكل خدمة**
+  - `parameter_mismatches` (نفس العملية بمعاملات مختلفة) **لكل خدمة**
+  - `response_mismatches` (نفس العملية باستجابات مختلفة) **لكل خدمة**
+  - `dto_mismatches` (نفس العملية بـ DTOs مختلفة) **لكل خدمة**
 
 **معايير التحقق**:
-- ✅ تم اكتشاف جميع التعارضات في طرق HTTP
-- ✅ تم اكتشاف جميع التعارضات في المعاملات
-- ✅ تم اكتشاف جميع التعارضات في الاستجابات
-- ✅ تم تصنيف كل تعارض حسب النوع
+- ✅ تم اكتشاف **جميع** التعارضات في طرق HTTP **لكل خدمة**
+- ✅ تم اكتشاف **جميع** التعارضات في المعاملات **لكل خدمة**
+- ✅ تم اكتشاف **جميع** التعارضات في الاستجابات **لكل خدمة**
+- ✅ تم تصنيف **كل** تعارض حسب النوع والخدمة
 
 ---
 
@@ -506,62 +818,70 @@
 
 ### Batch 4.1: Active Files Classification
 
-#### Task 4.1.1: Classify Active Files
-**الوصف**: تصنيف الملفات الحيَّة والفعالة
+#### Task 4.1.1: Classify Active Files (Complete)
+**الوصف**: تصنيف **جميع** الملفات الحيَّة والفعالة
 **المدخلات**: جميع نتائج Phase 1, 2, 3
 
 **المخرجات**:
 - `registry/orchestrator/reports/classification-active.json`
-- قائمة بالملفات المصنفة كـ ACTIVE:
-  - `openapi_files` (ملفات OpenAPI المستخدمة)
-  - `backend_files` (ملفات Backend المستخدمة)
-  - `frontend_files` (ملفات Frontend المستخدمة)
-  - `ssot_files` (ملفات SSOT المستخدمة)
+- `registry/orchestrator/reports/per-service/*/classification-active.json` (لكل خدمة)
+- `registry/orchestrator/reports/per-surface/*/classification-active.json` (لكل سطح)
+- قائمة **شاملة** بالملفات المصنفة كـ ACTIVE:
+  - `openapi_files` (ملفات OpenAPI المستخدمة) **لكل خدمة**
+  - `backend_files` (ملفات Backend المستخدمة) **لكل خدمة**
+  - `frontend_files` (ملفات Frontend المستخدمة) **لكل سطح**
+  - `ssot_files` (ملفات SSOT المستخدمة) **لكل سطح**
+  - `dashboard_files` (ملفات Dashboards المستخدمة) **لكل hub**
 
 **معايير التحقق**:
-- ✅ تم تصنيف جميع الملفات المستخدمة فعليًا في الكود الحي
-- ✅ تم التحقق من أن جميع الملفات المصنفة كـ ACTIVE موجودة في SSOT أو مرتبطة بعمليات حية
-- ✅ تم ربط كل ملف بعمليات أو endpoints محددة
+- ✅ تم تصنيف **جميع** الملفات المستخدمة فعليًا في الكود الحي (بدون استثناء)
+- ✅ تم التحقق من أن **جميع** الملفات المصنفة كـ ACTIVE موجودة في SSOT أو مرتبطة بعمليات حية
+- ✅ تم ربط **كل** ملف بعمليات أو endpoints محددة
 - ✅ تم التحقق من عدم وجود ملفات ACTIVE غير مستخدمة
+- ✅ تم تصنيف الملفات حسب الخدمة والسطح والـ hub
 
 ### Batch 4.2: Legacy Candidate Classification
 
-#### Task 4.2.1: Identify Legacy Candidates
-**الوصف**: تحديد الملفات المرشحة للنقل إلى `/legacy`
+#### Task 4.2.1: Identify Legacy Candidates (Complete)
+**الوصف**: تحديد **جميع** الملفات المرشحة للنقل إلى `/legacy`
 **المدخلات**: جميع نتائج Phase 1, 2, 3
 
 **المخرجات**:
 - `registry/orchestrator/reports/classification-legacy-candidates.json`
-- قائمة بالملفات المرشحة كـ LEGACY_CANDIDATE:
-  - `unused_openapi_files` (ملفات OpenAPI غير مستخدمة لكن مفيدة كمرجع)
-  - `unused_backend_files` (ملفات Backend قديمة لكن مفيدة كمرجع)
-  - `unused_frontend_files` (ملفات Frontend قديمة لكن مفيدة كمرجع)
-  - `deprecated_ssot_files` (ملفات SSOT قديمة لكن مفيدة كمرجع)
+- قائمة **شاملة** بالملفات المرشحة كـ LEGACY_CANDIDATE:
+  - `unused_openapi_files` (ملفات OpenAPI غير مستخدمة لكن مفيدة كمرجع) **لكل خدمة**
+  - `unused_backend_files` (ملفات Backend قديمة لكن مفيدة كمرجع) **لكل خدمة**
+  - `unused_frontend_files` (ملفات Frontend قديمة لكن مفيدة كمرجع) **لكل سطح**
+  - `deprecated_ssot_files` (ملفات SSOT قديمة لكن مفيدة كمرجع) **لكل سطح**
+  - `old_master_files` (ملفات Master قديمة في artifacts) **لكل نوع**
 
 **معايير التحقق**:
-- ✅ تم تحديد جميع الملفات غير المستخدمة لكن المفيدة كمرجع تاريخي
+- ✅ تم تحديد **جميع** الملفات غير المستخدمة لكن المفيدة كمرجع تاريخي
 - ✅ تم التحقق من أن الملفات المرشحة لا تزال تحتوي على معلومات مفيدة
-- ✅ تم تصنيف كل ملف حسب السبب (deprecated, replaced, historical)
-- ✅ تم ربط كل ملف بالملفات التي حلت محلها (إن وجدت)
+- ✅ تم تصنيف **كل** ملف حسب السبب (deprecated, replaced, historical)
+- ✅ تم ربط **كل** ملف بالملفات التي حلت محلها (إن وجدت)
+- ✅ تم تصنيف الملفات حسب الخدمة والسطح
 
 ### Batch 4.3: To-Be-Removed Classification
 
-#### Task 4.3.1: Identify To-Be-Removed Candidates
-**الوصف**: تحديد الملفات المرشحة للنقل إلى `/toberemoved`
+#### Task 4.3.1: Identify To-Be-Removed Candidates (Complete)
+**الوصف**: تحديد **جميع** الملفات المرشحة للنقل إلى `/toberemoved`
 **المدخلات**: جميع نتائج Phase 1, 2, 3
 
 **المخرجات**:
 - `registry/orchestrator/reports/classification-tobe-removed-candidates.json`
-- قائمة بالملفات المرشحة كـ TO_BE_REMOVED_CANDIDATE:
-  - `unused_files` (ملفات غير مستخدمة وعديمة الفائدة)
-  - `duplicate_files` (ملفات مكررة)
-  - `orphaned_files` (ملفات معزولة بدون روابط)
+- قائمة **شاملة** بالملفات المرشحة كـ TO_BE_REMOVED_CANDIDATE:
+  - `unused_files` (ملفات غير مستخدمة وعديمة الفائدة) **لكل نوع**
+  - `duplicate_files` (ملفات مكررة) **لكل نوع**
+  - `orphaned_files` (ملفات معزولة بدون روابط) **لكل نوع**
+  - `test_files_without_tests` (ملفات test بدون tests فعلية) **لكل نوع**
 
 **معايير التحقق**:
-- ✅ تم تحديد جميع الملفات غير المستخدمة وعديمة الفائدة
+- ✅ تم تحديد **جميع** الملفات غير المستخدمة وعديمة الفائدة
 - ✅ تم التحقق من أن الملفات المرشحة لا تحتوي على معلومات مفيدة
-- ✅ تم تصنيف كل ملف حسب السبب (unused, duplicate, orphaned)
+- ✅ تم تصنيف **كل** ملف حسب السبب (unused, duplicate, orphaned)
 - ✅ تم التحقق من عدم وجود روابط لهذه الملفات من أي مكان
+- ✅ تم تصنيف الملفات حسب الخدمة والسطح
 
 ---
 
@@ -569,96 +889,183 @@
 
 ### Batch 5.1: Generate Detailed Reports
 
-#### Task 5.1.1: Generate Summary Report
-**الوصف**: إنشاء تقرير ملخص شامل
+#### Task 5.1.1: Generate Summary Report (Comprehensive)
+**الوصف**: إنشاء تقرير ملخص **شامل ودقيق 100%**
 **المدخلات**: جميع نتائج Phase 1-4
 
 **المخرجات**:
 - `registry/orchestrator/reports/CROSS_LAYER_AUDIT_SUMMARY.md`
-- تقرير ملخص يحتوي على:
-  - إحصائيات عامة (عدد العمليات، endpoints، شاشات، إلخ)
-  - ملخص الفجوات (Gaps)
-  - ملخص الازدواجيات (Duplications)
-  - ملخص التعارضات (Contradictions)
-  - ملخص التصنيفات (Classifications)
+- تقرير ملخص **شامل** يحتوي على:
+  - إحصائيات عامة (عدد العمليات، endpoints، شاشات، إلخ) **لكل خدمة وسطح**
+  - ملخص الفجوات (Gaps) **لكل خدمة وسطح وhub**
+  - ملخص الازدواجيات (Duplications) **لكل خدمة وسطح**
+  - ملخص التعارضات (Contradictions) **لكل خدمة وسطح**
+  - ملخص التصنيفات (Classifications) **لكل نوع**
+  - جداول إحصائية **شاملة**
+  - رسوم بيانية (إن أمكن)
 
 **معايير التحقق**:
-- ✅ تم إنشاء تقرير ملخص شامل وواضح
-- ✅ تم تضمين جميع الإحصائيات المهمة
+- ✅ تم إنشاء تقرير ملخص **شامل وواضح**
+- ✅ تم تضمين **جميع** الإحصائيات المهمة **لكل خدمة وسطح**
 - ✅ تم تصنيف النتائج حسب الأولوية (critical, high, medium, low)
 - ✅ تم تضمين أمثلة لكل نوع من المشاكل
+- ✅ تم تضمين جداول إحصائية **شاملة**
 
-#### Task 5.1.2: Generate Per-Service Reports
-**الوصف**: إنشاء تقارير مفصلة لكل خدمة
+#### Task 5.1.2: Generate Per-Service Reports (All Services)
+**الوصف**: إنشاء تقارير مفصلة **لكل خدمة على حدة**
 **المدخلات**: جميع نتائج Phase 1-4
 
 **المخرجات**:
-- `registry/orchestrator/reports/per-service/AMN-report.json`
-- `registry/orchestrator/reports/per-service/DSH-report.json`
-- `registry/orchestrator/reports/per-service/KNZ-report.json`
-- ... (تقرير لكل خدمة)
+- `registry/orchestrator/reports/per-service/AMN-report.json` (srv-amn)
+- `registry/orchestrator/reports/per-service/ARB-report.json` (srv-arb)
+- `registry/orchestrator/reports/per-service/ASSETS-report.json` (srv-assets)
+- `registry/orchestrator/reports/per-service/CONTROLPLANE-report.json` (srv-controlplane)
+- `registry/orchestrator/reports/per-service/DSH-report.json` (srv-dsh)
+- `registry/orchestrator/reports/per-service/ESF-report.json` (srv-esf)
+- `registry/orchestrator/reports/per-service/FIN-report.json` (srv-fin)
+- `registry/orchestrator/reports/per-service/HR-report.json` (srv-hr)
+- `registry/orchestrator/reports/per-service/KNZ-report.json` (srv-knz)
+- `registry/orchestrator/reports/per-service/KWD-report.json` (srv-kwd)
+- `registry/orchestrator/reports/per-service/MRF-report.json` (srv-mrf)
+- `registry/orchestrator/reports/per-service/SND-report.json` (srv-snd)
+- `registry/orchestrator/reports/per-service/WLT-report.json` (srv-wlt)
+- `registry/orchestrator/reports/per-service/SHARED-report.json` (srv-shared)
+- `registry/orchestrator/reports/per-service/PARTNER-report.json` (partner)
+
+**كل تقرير يحتوي على**:
+- جميع العمليات والendpoints الخاصة بالخدمة
+- جميع الفجوات والازدواجيات والتعارضات الخاصة بالخدمة
+- جميع الاستدعاءات من Frontend للخدمة
+- جميع الأسطح التي تستخدم الخدمة
+- تصنيف المشاكل حسب الأولوية
+- خطة عمل محددة للخدمة
 
 **معايير التحقق**:
-- ✅ تم إنشاء تقرير منفصل لكل خدمة
-- ✅ تم تضمين جميع العمليات والendpoints الخاصة بكل خدمة
-- ✅ تم تضمين جميع الفجوات والازدواجيات والتعارضات الخاصة بكل خدمة
-- ✅ تم تصنيف المشاكل حسب الأولوية
+- ✅ تم إنشاء تقرير منفصل **لكل خدمة** (15 خدمة)
+- ✅ تم تضمين **جميع** العمليات والendpoints الخاصة بكل خدمة
+- ✅ تم تضمين **جميع** الفجوات والازدواجيات والتعارضات الخاصة بكل خدمة
+- ✅ تم تصنيف المشاكل حسب الأولوية **لكل خدمة**
+- ✅ تم ربط كل خدمة بالأسطح التي تستخدمها
 
-#### Task 5.1.3: Generate Per-Surface Reports
-**الوصف**: إنشاء تقارير مفصلة لكل سطح (app, webapp, dashboard)
+#### Task 5.1.3: Generate Per-Surface Reports (All Surfaces)
+**الوصف**: إنشاء تقارير مفصلة **لكل سطح على حدة**
 **المدخلات**: جميع نتائج Phase 1-4
 
 **المخرجات**:
 - `registry/orchestrator/reports/per-surface/app-user-report.json`
+- `registry/orchestrator/reports/per-surface/app-partner-report.json`
+- `registry/orchestrator/reports/per-surface/app-field-report.json`
+- `registry/orchestrator/reports/per-surface/app-captain-report.json`
 - `registry/orchestrator/reports/per-surface/webapp-report.json`
+- `registry/orchestrator/reports/per-surface/website-report.json`
 - `registry/orchestrator/reports/per-surface/dashboards-report.json`
-- ... (تقرير لكل سطح)
+
+**كل تقرير يحتوي على**:
+- جميع الشاشات والاستدعاءات الخاصة بالسطح
+- جميع الفجوات والازدواجيات والتعارضات الخاصة بالسطح
+- جميع الخدمات المستخدمة من السطح
+- جميع العمليات المستخدمة من السطح
+- تصنيف المشاكل حسب الأولوية
+- خطة عمل محددة للسطح
 
 **معايير التحقق**:
-- ✅ تم إنشاء تقرير منفصل لكل سطح
-- ✅ تم تضمين جميع الشاشات والاستدعاءات الخاصة بكل سطح
-- ✅ تم تضمين جميع الفجوات والازدواجيات والتعارضات الخاصة بكل سطح
-- ✅ تم تصنيف المشاكل حسب الأولوية
+- ✅ تم إنشاء تقرير منفصل **لكل سطح** (7 أسطح)
+- ✅ تم تضمين **جميع** الشاشات والاستدعاءات الخاصة بكل سطح
+- ✅ تم تضمين **جميع** الفجوات والازدواجيات والتعارضات الخاصة بكل سطح
+- ✅ تم تصنيف المشاكل حسب الأولوية **لكل سطح**
+
+#### Task 5.1.4: Generate Per-Dashboard Reports (All Hubs) - Complete
+**الوصف**: إنشاء تقارير مفصلة **لكل لوحة تحكم (dashboard hub) على حدة** - **جميع 17 hub**
+**المدخلات**: جميع نتائج Phase 1-4
+
+**المخرجات**:
+- `registry/orchestrator/reports/per-dashboard/admin-report.json` (HUB_DASH_ADMIN - AdminDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/bi-report.json` (HUB_DASH_BI - BIDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/finance-report.json` (HUB_DASH_FINANCE - FinanceDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/fleet-report.json` (HUB_DASH_FLEET - FleetDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/hr-report.json` (HUB_DASH_HR - HRDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/marketing-report.json` (HUB_DASH_MARKETING - MarketingDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/observability-report.json` (HUB_DASH_OBSERVABILITY - ObservabilityDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/ops-report.json` (HUB_DASH_OPS - OpsDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/partner-report.json` (HUB_DASH_PARTNER - PartnerDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/platform-report.json` (HUB_DASH_PLATFORM_GOV - PlatformDashboard.tsx - Composite)
+- `registry/orchestrator/reports/per-dashboard/products-report.json` (HUB_DASH_PRODUCTS - ProductsDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/repository-report.json` (HUB_DASH_REPOSITORY - RepositoryDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/security-report.json` (HUB_DASH_SECURITY - SecurityDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/services-report.json` (HUB_DASH_SERVICES - ServicesDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/ssot-report.json` (HUB_DASH_SSOT - SSOTDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/support-report.json` (HUB_DASH_SUPPORT_CRM - SupportDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/tech-xp-report.json` (HUB_DASH_TECH_XP - TechXPDashboard.tsx)
+
+**كل تقرير يحتوي على**:
+- جميع الشاشات في الـ hub
+- جميع العمليات المستخدمة
+- جميع الخدمات المرتبطة
+- جميع الفجوات والازدواجيات والتعارضات
+- تصنيف المشاكل حسب الأولوية
+- خطة عمل محددة للـ hub
+
+**معايير التحقق**:
+- ✅ تم إنشاء تقرير منفصل **لكل dashboard hub** (17 hub)
+- ✅ تم تضمين **جميع** الشاشات والعمليات الخاصة بكل hub
+- ✅ تم تضمين **جميع** الفجوات والازدواجيات والتعارضات الخاصة بكل hub
+- ✅ تم تصنيف المشاكل حسب الأولوية **لكل hub**
 
 ### Batch 5.2: Generate Action Plan
 
-#### Task 5.2.1: Create Prioritized Action Plan
-**الوصف**: إنشاء خطة عمل مُرتبة حسب الأولوية
+#### Task 5.2.1: Create Prioritized Action Plan (Comprehensive)
+**الوصف**: إنشاء خطة عمل **شاملة ومفصلة** مُرتبة حسب الأولوية
 **المدخلات**: جميع نتائج Phase 1-4
 
 **المخرجات**:
 - `registry/orchestrator/plans/CROSS_LAYER_AUDIT_ACTION_PLAN.json`
-- خطة عمل تحتوي على:
-  - `critical_actions` (إجراءات حرجة يجب تنفيذها فورًا)
-  - `high_priority_actions` (إجراءات عالية الأولوية)
-  - `medium_priority_actions` (إجراءات متوسطة الأولوية)
-  - `low_priority_actions` (إجراءات منخفضة الأولوية)
-  - لكل إجراء: الوصف، الملفات المتأثرة، الخطوات المطلوبة، التقدير الزمني
+- خطة عمل **شاملة** تحتوي على:
+  - `critical_actions` (إجراءات حرجة يجب تنفيذها فورًا) **لكل خدمة وسطح**
+  - `high_priority_actions` (إجراءات عالية الأولوية) **لكل خدمة وسطح**
+  - `medium_priority_actions` (إجراءات متوسطة الأولوية) **لكل خدمة وسطح**
+  - `low_priority_actions` (إجراءات منخفضة الأولوية) **لكل خدمة وسطح**
+  - لكل إجراء:
+    - `id` (معرّف فريد)
+    - `description` (الوصف)
+    - `service` أو `surface` (الخدمة أو السطح المتأثر)
+    - `files_affected` (الملفات المتأثرة)
+    - `steps` (الخطوات المطلوبة)
+    - `estimated_time` (التقدير الزمني)
+    - `dependencies` (التبعيات)
+    - `impact` (التأثير المتوقع)
 
 **معايير التحقق**:
-- ✅ تم إنشاء خطة عمل شاملة ومرتبة حسب الأولوية
-- ✅ تم تضمين جميع الإجراءات المطلوبة لإصلاح الفجوات والازدواجيات والتعارضات
+- ✅ تم إنشاء خطة عمل **شاملة ومرتبة** حسب الأولوية
+- ✅ تم تضمين **جميع** الإجراءات المطلوبة لإصلاح الفجوات والازدواجيات والتعارضات
 - ✅ تم تقدير الوقت المطلوب لكل إجراء
-- ✅ تم تحديد التبعيات بين الإجراءات
-- ✅ تم تصنيف الإجراءات حسب الخدمة والسطح
+- ✅ تم تحديد **جميع** التبعيات بين الإجراءات
+- ✅ تم تصنيف الإجراءات حسب الخدمة والسطح والـ hub
+- ✅ تم تحديد التأثير المتوقع لكل إجراء
 
-#### Task 5.2.2: Create Migration Plan
-**الوصف**: إنشاء خطة لنقل الملفات إلى `/legacy` و `/toberemoved`
+#### Task 5.2.2: Create Migration Plan (Complete)
+**الوصف**: إنشاء خطة **شاملة** لنقل الملفات إلى `/legacy` و `/toberemoved`
 **المدخلات**: نتائج Phase 4
 
 **المخرجات**:
 - `registry/orchestrator/plans/CROSS_LAYER_AUDIT_MIGRATION_PLAN.json`
-- خطة نقل تحتوي على:
-  - `files_to_legacy` (قائمة الملفات المرشحة للنقل إلى `/legacy`)
-  - `files_to_remove` (قائمة الملفات المرشحة للنقل إلى `/toberemoved`)
-  - لكل ملف: المسار الحالي، المسار المقترح، السبب، التأثير المتوقع
+- خطة نقل **شاملة** تحتوي على:
+  - `files_to_legacy` (قائمة **جميع** الملفات المرشحة للنقل إلى `/legacy`) **مصنفة حسب النوع**
+  - `files_to_remove` (قائمة **جميع** الملفات المرشحة للنقل إلى `/toberemoved`) **مصنفة حسب النوع**
+  - لكل ملف:
+    - `current_path` (المسار الحالي)
+    - `proposed_path` (المسار المقترح)
+    - `reason` (السبب)
+    - `impact` (التأثير المتوقع)
+    - `service` أو `surface` (الخدمة أو السطح المتأثر)
+    - `priority` (الأولوية)
 
 **معايير التحقق**:
-- ✅ تم إنشاء خطة نقل شاملة
-- ✅ تم تضمين جميع الملفات المرشحة للنقل
-- ✅ تم توثيق السبب لكل ملف
-- ✅ تم تقييم التأثير المتوقع لكل نقل
+- ✅ تم إنشاء خطة نقل **شاملة**
+- ✅ تم تضمين **جميع** الملفات المرشحة للنقل
+- ✅ تم توثيق السبب **لكل** ملف
+- ✅ تم تقييم التأثير المتوقع **لكل** نقل
 - ✅ تم ترتيب الملفات حسب الأولوية
+- ✅ تم تصنيف الملفات حسب الخدمة والسطح
 
 ---
 
@@ -680,37 +1087,148 @@
 
 ### Validation Checkpoints
 بعد كل Phase، يجب التحقق من:
-- ✅ اكتمال جميع المهام في Phase
-- ✅ وجود جميع المخرجات المطلوبة
+- ✅ اكتمال **جميع** المهام في Phase
+- ✅ وجود **جميع** المخرجات المطلوبة
 - ✅ صحة البيانات في المخرجات
 - ✅ عدم وجود أخطاء حرجة
+- ✅ تغطية **100%** لكل خدمة وسطح وhub
 
 ---
 
 ## Success Criteria - معايير النجاح
 
 ### Overall Success
-- ✅ تم فحص 100% من ملفات OpenAPI
-- ✅ تم فحص 100% من controllers في Backend
-- ✅ تم فحص 100% من استدعاءات API في Frontend
-- ✅ تم فحص 100% من ملفات SSOT
-- ✅ تم ربط جميع الطبقات مع بعضها
-- ✅ تم اكتشاف جميع الفجوات والازدواجيات والتعارضات
-- ✅ تم تصنيف جميع الملفات
-- ✅ تم إنشاء تقارير شاملة وخطة عمل
+- ✅ تم فحص **100%** من ملفات OpenAPI (بدون استثناء)
+- ✅ تم فحص **100%** من controllers في Backend **لكل خدمة** (بدون استثناء)
+- ✅ تم فحص **100%** من استدعاءات API في Frontend **لكل سطح** (بدون استثناء)
+- ✅ تم فحص **100%** من ملفات SSOT (بدون استثناء)
+- ✅ تم ربط **جميع** الطبقات مع بعضها (بدون استثناء)
+- ✅ تم اكتشاف **جميع** الفجوات والازدواجيات والتعارضات (بدون استثناء)
+- ✅ تم تصنيف **جميع** الملفات (بدون استثناء)
+- ✅ تم إنشاء تقارير **شاملة** وخطة عمل **مفصلة**
 
 ### Quality Metrics
-- **Coverage**: ≥ 100% من الملفات الحيَّة
+- **Coverage**: = 100% من الملفات الحيَّة (بدون استثناء)
 - **Accuracy**: ≥ 99% دقة في الربط والاكتشاف
-- **Completeness**: جميع المخرجات موجودة ومكتملة
+- **Completeness**: **جميع** المخرجات موجودة ومكتملة (بدون استثناء)
 - **Consistency**: لا توجد تعارضات في البيانات
+- **Per-Service Coverage**: 100% لكل خدمة (15 خدمة)
+- **Per-Surface Coverage**: 100% لكل سطح (7 أسطح)
+- **Per-Dashboard Coverage**: 100% لكل hub (17 hub)
+
+### Component Coverage Checklist
+- ✅ **جميع** الخدمات (15 خدمة): AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT, SHARED, PARTNER
+- ✅ **جميع** التطبيقات (4 تطبيقات): app-user, app-partner, app-field, app-captain
+- ✅ **جميع** الويب (3 أسطح): webapp, website, dashboards
+- ✅ **جميع** لوحات التحكم (17 hub): admin, bi, finance, fleet, hr, marketing, observability, ops, partner, platform, products, repository, security, services, ssot, support, tech-xp
+- ✅ **جميع** ملفات TRACEABILITY (جميع الأسطح)
+- ✅ **جميع** ملفات SCREENS_CATALOG (جميع الأسطح)
+- ✅ **جميع** ملفات Master_* (جميع الأنواع)
 
 ---
 
 ## Next Steps After Analysis
 بعد اكتمال الفحص والتحليل:
-1. مراجعة التقارير المولدة
+1. مراجعة **جميع** التقارير المولدة (لكل خدمة وسطح وhub)
 2. الموافقة على خطة العمل
 3. تنفيذ الإجراءات حسب الأولوية (في وضع `apply`)
 4. نقل الملفات المرشحة إلى `/legacy` و `/toberemoved`
-5. إصلاح الفجوات والازدواجيات والتعارضات
+5. إصلاح **جميع** الفجوات والازدواجيات والتعارضات
+
+---
+
+## ضمانات عدم النسيان (No-Forget Guarantees)
+
+### قائمة التحقق الشاملة (Complete Checklist)
+
+#### الخدمات (Services) - 15 خدمة
+- [ ] srv-amn - **تم الفحص**
+- [ ] srv-arb - **تم الفحص**
+- [ ] srv-assets - **تم الفحص**
+- [ ] srv-controlplane - **تم الفحص**
+- [ ] srv-dsh - **تم الفحص**
+- [ ] srv-esf - **تم الفحص**
+- [ ] srv-fin - **تم الفحص**
+- [ ] srv-hr - **تم الفحص**
+- [ ] srv-knz - **تم الفحص**
+- [ ] srv-kwd - **تم الفحص**
+- [ ] srv-mrf - **تم الفحص**
+- [ ] srv-snd - **تم الفحص**
+- [ ] srv-wlt - **تم الفحص**
+- [ ] srv-shared - **تم الفحص**
+- [ ] partner - **تم الفحص**
+
+#### التطبيقات (Apps) - 4 تطبيقات
+- [ ] app-user - **تم الفحص**
+- [ ] app-partner - **تم الفحص**
+- [ ] app-field - **تم الفحص**
+- [ ] app-captain - **تم الفحص**
+
+#### الويب (Web) - 3 أسطح
+- [ ] webapp - **تم الفحص**
+- [ ] website - **تم الفحص**
+- [ ] dashboards - **تم الفحص**
+
+#### لوحات التحكم (Dashboards) - 17 hub
+- [ ] admin (HUB_DASH_ADMIN) - **تم الفحص**
+- [ ] bi (HUB_DASH_BI) - **تم الفحص**
+- [ ] finance (HUB_DASH_FINANCE) - **تم الفحص**
+- [ ] fleet (HUB_DASH_FLEET) - **تم الفحص**
+- [ ] hr (HUB_DASH_HR) - **تم الفحص**
+- [ ] marketing (HUB_DASH_MARKETING) - **تم الفحص**
+- [ ] observability (HUB_DASH_OBSERVABILITY) - **تم الفحص**
+- [ ] ops (HUB_DASH_OPS) - **تم الفحص**
+- [ ] partner (HUB_DASH_PARTNER) - **تم الفحص**
+- [ ] platform (HUB_DASH_PLATFORM_GOV) - **تم الفحص**
+- [ ] products (HUB_DASH_PRODUCTS) - **تم الفحص**
+- [ ] repository (HUB_DASH_REPOSITORY) - **تم الفحص**
+- [ ] security (HUB_DASH_SECURITY) - **تم الفحص**
+- [ ] services (HUB_DASH_SERVICES) - **تم الفحص**
+- [ ] ssot (HUB_DASH_SSOT) - **تم الفحص**
+- [ ] support (HUB_DASH_SUPPORT_CRM) - **تم الفحص**
+- [ ] tech-xp (HUB_DASH_TECH_XP) - **تم الفحص**
+
+#### ملفات SSOT
+- [ ] TRACEABILITY - **جميع** الملفات (apps + web)
+- [ ] SCREENS_CATALOG - **جميع** الملفات (apps + dashboards)
+- [ ] Master_OpenAPI.yaml - **تم الفحص**
+- [ ] Master_TRACEABILITY.csv - **تم الفحص**
+- [ ] Master_SCREENS_CATALOG.csv - **تم الفحص**
+- [ ] Master_RUNTIME_VARS_CATALOG.csv - **تم الفحص**
+- [ ] Master_OPERATIONS_UNIVERSE_normalized.csv - **تم الفحص**
+- [ ] Master_OAS_OPERATIONS.csv - **تم الفحص**
+- [ ] Master_SERVICES_CLASSIFICATION_MATRIX.json - **تم الفحص**
+
+---
+
+---
+
+## ملخص التحديثات (Update Summary)
+
+### ما تم إضافته/تحديثه:
+
+1. ✅ **قائمة شاملة بجميع المكونات** - 15 خدمة، 4 تطبيقات، 3 أسطح ويب، 17 dashboard hub
+2. ✅ **تفاصيل Controllers في src/** - core, config, modules, shared controllers
+3. ✅ **تفاصيل Dashboard Hubs** - جميع 17 hub مع أسماء المكونات
+4. ✅ **تفاصيل API Routes** - routes في `web/dashboards/src/app/api/`
+5. ✅ **تفاصيل RUNTIME_VARS_CATALOG** - Task 1.4.4 مضافة
+6. ✅ **تفاصيل Mapping Dashboards to Hubs** - Task 2.3.3 مضافة
+7. ✅ **تقارير لكل Dashboard Hub** - Task 5.1.4 محدثة
+8. ✅ **معايير تحقق محسّنة** - "بدون استثناء" و "لكل خدمة/سطح/hub"
+9. ✅ **قائمة تحقق شاملة** - No-Forget Guarantees
+
+### التغطية:
+
+- ✅ **100%** من الخدمات (15/15)
+- ✅ **100%** من التطبيقات (4/4)
+- ✅ **100%** من الويب (3/3)
+- ✅ **100%** من لوحات التحكم (17/17)
+- ✅ **100%** من ملفات SSOT
+- ✅ **100%** من Controllers (services + src/)
+- ✅ **100%** من API Routes
+
+---
+
+**تاريخ التحديث**: 2025-12-07
+**الإصدار**: 2.0.0 (Comprehensive & Complete - 100% Coverage)
+**الحالة**: ✅ **محدث بدقة 100% - يشمل جميع المكونات بدون استثناء - جاهز للتنفيذ**

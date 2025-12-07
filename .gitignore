@@ -60,6 +60,9 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
+# Orchestrator logs (regeneratable)
+registry/orchestrator/logs/*.log
+
 # ============================================
 # OS files
 # ============================================
@@ -100,3 +103,19 @@ vite.config.*.timestamp*
 vitest.config.*.timestamp*
 # Delete candidates
 ToBeRemoved/
+
+# ============================================
+# Regeneratable inventory and reports
+# ============================================
+# Large inventory files (can be regenerated via scripts/generate-repo-inventory-full.js)
+registry/orchestrator/inventory/inventory-*.json
+registry/REPO_FILE_INVENTORY.json
+
+# Old orchestrator reports (regeneratable)
+registry/orchestrator/reports/execution-timings-*.json
+registry/orchestrator/reports/executive-summary-*.json
+registry/orchestrator/reports/orchestrator-path-validation-*.json
+
+# Backup files (can be restored from Git)
+*.backup
+*.backup2

@@ -16,7 +16,7 @@ function Invoke-CrossLayerStepByStep {
         [int]$Step = 0  # 0 = all steps, 1-7 = specific step
     )
     
-    Write-Info "=== Cross-Layer Analysis - Step by Step ==="
+    Write-Host "=== Cross-Layer Analysis - Step by Step ===" -ForegroundColor Cyan
     
     if (-not $ReportsDir) {
         $ReportsDir = Join-Path $RepoRoot "registry" "orchestrator" "reports"
@@ -29,70 +29,70 @@ function Invoke-CrossLayerStepByStep {
     
     # Step 1: Simple File Discovery (No complex parsing)
     if ($Step -eq 0 -or $Step -eq 1) {
-        Write-Info "Step 1: Simple File Discovery"
+        Write-Host "Step 1: Simple File Discovery" -ForegroundColor Yellow
         $results.step1 = Invoke-Step1FileDiscovery -RepoRoot $RepoRoot
         Save-Json -Data $results.step1 -Path (Join-Path $ReportsDir "step1-discovery.json")
-        Write-Info "  ✓ Completed: Found $($results.step1.totalFiles) files"
+        Write-Host "  ✓ Completed: Found $($results.step1.totalFiles) files" -ForegroundColor Green
     }
     
     # Step 2: OpenAPI Files Analysis
     if ($Step -eq 0 -or $Step -eq 2) {
-        Write-Info "Step 2: OpenAPI Files Analysis"
+        Write-Host "Step 2: OpenAPI Files Analysis" -ForegroundColor Yellow
         $openApiFiles = if ($results.step1) { $results.step1.categories.openapi } else { @() }
         $results.step2 = Invoke-Step2OpenAPIAnalysis -Files $openApiFiles -RepoRoot $RepoRoot
         Save-Json -Data $results.step2 -Path (Join-Path $ReportsDir "step2-openapi.json")
-        Write-Info "  ✓ Completed: Analyzed $($results.step2.operations.Count) operations"
+        Write-Host "  ✓ Completed: Analyzed $($results.step2.operations.Count) operations" -ForegroundColor Green
     }
     
     # Step 3: Backend Controllers Analysis
     if ($Step -eq 0 -or $Step -eq 3) {
-        Write-Info "Step 3: Backend Controllers Analysis"
+        Write-Host "Step 3: Backend Controllers Analysis" -ForegroundColor Yellow
         $controllerFiles = if ($results.step1) { $results.step1.categories.controllers } else { @() }
         $results.step3 = Invoke-Step3BackendAnalysis -Files $controllerFiles -RepoRoot $RepoRoot
         Save-Json -Data $results.step3 -Path (Join-Path $ReportsDir "step3-backend.json")
-        Write-Info "  ✓ Completed: Found $($results.step3.endpoints.Count) endpoints"
+        Write-Host "  ✓ Completed: Found $($results.step3.endpoints.Count) endpoints" -ForegroundColor Green
     }
     
     # Step 4: Frontend Files Analysis
     if ($Step -eq 0 -or $Step -eq 4) {
-        Write-Info "Step 4: Frontend Files Analysis"
+        Write-Host "Step 4: Frontend Files Analysis" -ForegroundColor Yellow
         $frontendFiles = if ($results.step1) { $results.step1.categories.frontend } else { @() }
         $results.step4 = Invoke-Step4FrontendAnalysis -Files $frontendFiles -RepoRoot $RepoRoot
         Save-Json -Data $results.step4 -Path (Join-Path $ReportsDir "step4-frontend.json")
-        Write-Info "  ✓ Completed: Found $($results.step4.apiCalls.Count) API calls"
+        Write-Host "  ✓ Completed: Found $($results.step4.apiCalls.Count) API calls" -ForegroundColor Green
     }
     
     # Step 5: SSOT Files Analysis
     if ($Step -eq 0 -or $Step -eq 5) {
-        Write-Info "Step 5: SSOT Files Analysis"
+        Write-Host "Step 5: SSOT Files Analysis" -ForegroundColor Yellow
         $ssotFiles = if ($results.step1) { $results.step1.categories.ssot } else { @() }
         $results.step5 = Invoke-Step5SSOTAnalysis -Files $ssotFiles -RepoRoot $RepoRoot
         Save-Json -Data $results.step5 -Path (Join-Path $ReportsDir "step5-ssot.json")
-        Write-Info "  ✓ Completed: Analyzed $($results.step5.totalEntries) SSOT entries"
+        Write-Host "  ✓ Completed: Analyzed $($results.step5.totalEntries) SSOT entries" -ForegroundColor Green
     }
     
     # Step 6: Cross-Layer Mapping
     if ($Step -eq 0 -or $Step -eq 6) {
-        Write-Info "Step 6: Cross-Layer Mapping"
+        Write-Host "Step 6: Cross-Layer Mapping" -ForegroundColor Yellow
         $results.step6 = Invoke-Step6Mapping -Results $results
         Save-Json -Data $results.step6 -Path (Join-Path $ReportsDir "step6-mapping.json")
-        Write-Info "  ✓ Completed: Mapped all layers"
+        Write-Host "  ✓ Completed: Mapped all layers" -ForegroundColor Green
     }
     
     # Step 7: Gap & Issue Detection
     if ($Step -eq 0 -or $Step -eq 7) {
-        Write-Info "Step 7: Gap & Issue Detection"
+        Write-Host "Step 7: Gap & Issue Detection" -ForegroundColor Yellow
         $results.step7 = Invoke-Step7GapDetection -Results $results
         Save-Json -Data $results.step7 -Path (Join-Path $ReportsDir "step7-gaps.json")
-        Write-Info "  ✓ Completed: Found $($results.step7.totalGaps) gaps"
+        Write-Host "  ✓ Completed: Found $($results.step7.totalGaps) gaps" -ForegroundColor Green
     }
     
     # Save complete results
     $completePath = Join-Path $ReportsDir "cross-layer-complete.json"
     Save-Json -Data $results -Path $completePath
     
-    Write-Info "=== All Steps Completed ==="
-    Write-Info "Results saved to: $ReportsDir"
+    Write-Host "=== All Steps Completed ===" -ForegroundColor Green
+    Write-Host "Results saved to: $ReportsDir" -ForegroundColor Cyan
     
     return $results
 }
