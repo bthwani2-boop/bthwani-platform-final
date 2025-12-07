@@ -243,6 +243,69 @@ jobs:
 
           echo "✅ No insecure cryptographic packages found"
 
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+  dockerfile-security:
+    name: Dockerfile Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Hadolint on KWD Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: infra/docker/KwdService.Dockerfile
+          failure-threshold: error
+          ignore: DL3008,DL3009
+
+      - name: Run Hadolint on all service Dockerfiles
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: infra/docker/*.Dockerfile
+          failure-threshold: warning
+
+  sbom-generation:
+    name: SBOM Generation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Syft
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+
+      - name: Generate SBOM for KWD service
+        run: |
+          cd services/srv-kwd
+          syft packages . -o cyclonedx-json > ../../sbom-kwd.json
+          syft packages . -o spdx-json > ../../sbom-kwd-spdx.json
+
+      - name: Upload SBOM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-kwd
+          path: |
+            sbom-kwd.json
+            sbom-kwd-spdx.json
+          retention-days: 30
+
   secrets-detection:
     name: Secrets Detection
     runs-on: ubuntu-latest
@@ -292,10 +355,29 @@ jobs:
 
           echo "✅ No hardcoded secrets detected"
 
+  slsa-provenance:
+    name: SLSA Provenance Generation
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      attestations: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Generate SLSA Provenance
+        uses: slsa-framework/github-actions-demo@v1.0.0
+        with:
+          artifact-path: dist
+          subject-name: bthwani-platform
+          subject-digest: ${{ github.sha }}
+
   summary:
     name: Security Checks Summary
     runs-on: ubuntu-latest
-    needs: [security-guards, opa-policy-tests, privacy-catalog-validation, security-documentation-check, dependency-security-scan, secrets-detection]
+    needs: [security-guards, opa-policy-tests, privacy-catalog-validation, security-documentation-check, dependency-security-scan, secrets-detection, dockerfile-security, sbom-generation]
 
     steps:
       - name: All security checks passed

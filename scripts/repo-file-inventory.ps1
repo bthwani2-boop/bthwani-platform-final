@@ -3,6 +3,11 @@
 # ======================================================
 # Generates a complete, live inventory of all files
 # and directories in the repository, respecting .gitignore
+# 
+# Usage:
+#   .\scripts\repo-file-inventory.ps1
+#   .\scripts\repo-file-inventory.ps1 -RepoRoot "C:\path\to\repo"
+#   .\scripts\repo-file-inventory.ps1 -Quiet
 # ======================================================
 
 param(

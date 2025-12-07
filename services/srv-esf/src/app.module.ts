@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { ScheduleModule } from '@nestjs/schedule';
 
 // Infrastructure entities
 import { EsfAuditLogEntity, EsfChatMessageEntity, EsfConfigEntity, EsfDonorProfileEntity, EsfMatchEntity, EsfRequestEntity } from './infrastructure/entities';
@@ -26,6 +27,9 @@ import { ESF_CONFIG } from './config/esf.config';
       load: [() => ESF_CONFIG],
     }),
 
+    // Scheduled jobs
+    ScheduleModule.forRoot(),
+
     // Rate limiting
     ThrottlerModule.forRoot([
       {
@@ -49,12 +53,16 @@ import { ESF_CONFIG } from './config/esf.config';
     MikroOrmModule.forRootAsync({
       useFactory: () => ({
         entities: [EsfAuditLogEntity, EsfChatMessageEntity, EsfConfigEntity, EsfDonorProfileEntity, EsfMatchEntity, EsfRequestEntity],
-        dbName: process.env.DB_NAME || 'bthwani_esf',
+        dbName: process.env.DB_NAME || 'esf_dev',
         type: 'postgresql',
         host: process.env.DB_HOST || 'localhost',
         port: parseInt(process.env.DB_PORT || '5432'),
         user: process.env.DB_USER || 'postgres',
-        password: process.env.DB_PASSWORD || 'password',
+        password: process.env.DB_PASSWORD || 'postgres',
+        migrations: {
+          path: './../../../infra/migrations',
+          glob: '*Esf*.ts',
+        },
       }),
     }),
   ],

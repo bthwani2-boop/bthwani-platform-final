@@ -633,3 +633,6 @@ VAR_HEATMAP_CACHE_TTL_SEC,GLOBAL,30,GLOBAL,"مدة تخزين الكاش بال�
 VAR_HEATMAP_MATERIALIZED_VIEW_REFRESH_MIN,GLOBAL,5,GLOBAL,"فترة تحديث Materialized View بالدقائق للخريطة الحرارية",DRAFT,"Guard: G-BAR-PERF≤150ms; Scope: Global"
 VAR_HEATMAP_PRIVACY_MASK_RADIUS_M,GLOBAL,100,GLOBAL,"نصف قطر الإخفاء بالأمتار (لا تظهر مواقع ضمن X متر من موقع دقيق)",DRAFT,"Guard: G-PRIVACY-EXPORT; Scope: Global"
 VAR_APP_CAPTAIN_BATTERY_LOW_THRESHOLD,APP,DRAFT_VALUE,APP,"Description for VAR_APP_CAPTAIN_BATTERY_LOW_THRESHOLD",DRAFT,"Auto-imported from master-ops intake - final batch" 
+NEXT_PUBLIC_SITE_URL,WEBSITE,https://bthwani.com,WEBSITE,"Site base URL for Next.js website",DRAFT,"Used in: robots.ts, sitemap.ts, seo.ts, utils.ts; Scope: Global"
+NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL,WEBSITE,,WEBSITE,"Plausible analytics script URL (optional)",DRAFT,"Used in: layout.tsx; Scope: Global; Optional"
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN,WEBSITE,,WEBSITE,"Plausible analytics domain (optional)",DRAFT,"Used in: layout.tsx; Scope: Global; Optional" 
