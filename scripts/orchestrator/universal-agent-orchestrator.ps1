@@ -515,36 +515,6 @@ if ($Task -match "ui|ux|design") {
     }
 }
 
-# Cross-Layer Analysis (if applicable)
-if ($Task -match "cross-layer|cross.*layer|ربط.*طبقات") {
-    Write-Info "  - Cross-Layer Deep Analysis"
-    Start-ExecutionTimer -TaskName "cross-layer-analysis"
-    
-    $crossLayerScript = Join-Path $ScriptDir "analysis" "cross-layer-step-by-step.ps1"
-    if (Test-Path $crossLayerScript) {
-        . $crossLayerScript
-        $crossLayerResults = Invoke-CrossLayerStepByStep -RepoRoot $RepoRoot -ReportsDir $ReportsDir
-        $activeReport.data.layerResults.crossLayerAnalysis = $crossLayerResults
-    }
-    
-    Stop-ExecutionTimer -TaskName "cross-layer-analysis"
-}
-
-# Auto Inventory System (if applicable)
-if ($Task -match "auto-inventory|جرد|inventory") {
-    Write-Info "  - Auto Inventory System"
-    Start-ExecutionTimer -TaskName "auto-inventory"
-    
-    $inventoryScript = Join-Path $ScriptDir "analysis" "auto-inventory-system.ps1"
-    if (Test-Path $inventoryScript) {
-        . $inventoryScript
-        $inventoryResults = Invoke-AutoInventorySystem -RepoRoot $RepoRoot
-        $activeReport.data.layerResults.autoInventory = $inventoryResults
-    }
-    
-    Stop-ExecutionTimer -TaskName "auto-inventory"
-}
-
 # Test Scenarios (if applicable)
 if ($Task -match "test-scenarios|generate-test-scenarios") {
     Write-Info "  - Test Scenarios Generation"

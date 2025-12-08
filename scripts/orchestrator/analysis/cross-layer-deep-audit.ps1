@@ -54,17 +54,17 @@ function Invoke-CrossLayerDeepAudit {
     $auditResults.phases.phase1_openapi = $openApiDiscovery
     
     # Batch 1.2: Backend Controllers Discovery
-    Write-Host "  Batch 1.2: Backend Controllers Discovery" -ForegroundColor Cyan
+    Write-Info "  Batch 1.2: Backend Controllers Discovery"
     $backendDiscovery = Invoke-BackendDiscovery -RepoRoot $RepoRoot
     $auditResults.phases.phase1_backend = $backendDiscovery
     
     # Batch 1.3: Frontend Clients Discovery
-    Write-Host "  Batch 1.3: Frontend Clients Discovery" -ForegroundColor Cyan
+    Write-Info "  Batch 1.3: Frontend Clients Discovery"
     $frontendDiscovery = Invoke-FrontendDiscovery -RepoRoot $RepoRoot
     $auditResults.phases.phase1_frontend = $frontendDiscovery
     
     # Batch 1.4: SSOT Artifacts Discovery
-    Write-Host "  Batch 1.4: SSOT Artifacts Discovery" -ForegroundColor Cyan
+    Write-Info "  Batch 1.4: SSOT Artifacts Discovery"
     $ssotDiscovery = Invoke-SSOTDiscovery -RepoRoot $RepoRoot
     $auditResults.phases.phase1_ssot = $ssotDiscovery
     
@@ -75,26 +75,26 @@ function Invoke-CrossLayerDeepAudit {
     # ======================================================
     # Phase 2: Cross-Layer Mapping
     # ======================================================
-    Write-Host "Phase 2: Cross-Layer Mapping" -ForegroundColor Yellow
+    Write-Info "Phase 2: Cross-Layer Mapping"
     
     # Batch 2.1: OpenAPI ↔ Backend Mapping
-    Write-Host "  Batch 2.1: OpenAPI ↔ Backend Mapping" -ForegroundColor Cyan
+    Write-Info "  Batch 2.1: OpenAPI ↔ Backend Mapping"
     $openApiBackendMapping = Invoke-OpenAPIBackendMapping -OpenApiData $openApiDiscovery -BackendData $backendDiscovery
     $auditResults.phases.phase2_openapi_backend = $openApiBackendMapping
     
     # Batch 2.2: Backend ↔ Frontend Mapping
-    Write-Host "  Batch 2.2: Backend ↔ Frontend Mapping" -ForegroundColor Cyan
+    Write-Info "  Batch 2.2: Backend ↔ Frontend Mapping"
     $backendFrontendMapping = Invoke-BackendFrontendMapping -BackendData $backendDiscovery -FrontendData $frontendDiscovery
     $auditResults.phases.phase2_backend_frontend = $backendFrontendMapping
     
     # Batch 2.3: Frontend ↔ SSOT Mapping
-    Write-Host "  Batch 2.3: Frontend ↔ SSOT Mapping" -ForegroundColor Cyan
-    $frontendSSOTMapping = Invoke-FrontendSSOTMapping -FrontendData $frontendDiscovery -SSOTData $ssotDiscovery -RepoRoot $RepoRoot
+    Write-Info "  Batch 2.3: Frontend ↔ SSOT Mapping"
+    $frontendSSOTMapping = Invoke-FrontendSSOTMapping -FrontendData $frontendDiscovery -SSOTData $ssotDiscovery
     $auditResults.phases.phase2_frontend_ssot = $frontendSSOTMapping
     
     # Batch 2.4: Complete Cross-Layer Graph
-    Write-Host "  Batch 2.4: Complete Cross-Layer Graph" -ForegroundColor Cyan
-    $completeGraph = Invoke-BuildCompleteGraph -OpenApiData $openApiDiscovery -BackendData $backendDiscovery -FrontendData $frontendDiscovery -SSOTData $ssotDiscovery -Mappings @{
+    Write-Info "  Batch 2.4: Complete Cross-Layer Graph"
+    $completeGraph = Invoke-BuildCompleteGraph -Mappings @{
         openapi_backend = $openApiBackendMapping
         backend_frontend = $backendFrontendMapping
         frontend_ssot = $frontendSSOTMapping
@@ -108,29 +108,45 @@ function Invoke-CrossLayerDeepAudit {
     # ======================================================
     # Phase 3: Gap & Duplication Analysis
     # ======================================================
-    Write-Host "Phase 3: Gap & Duplication Analysis" -ForegroundColor Yellow
+    Write-Info "Phase 3: Gap & Duplication Analysis"
     
     # Batch 3.1: Gap Detection
-    Write-Host "  Batch 3.1: Gap Detection" -ForegroundColor Cyan
-    $gaps = Invoke-GapDetection -OpenApiData $openApiDiscovery -BackendData $backendDiscovery -FrontendData $frontendDiscovery -SSOTData $ssotDiscovery -Mappings @{
-        openapi_backend = $openApiBackendMapping
-        backend_frontend = $backendFrontendMapping
-        frontend_ssot = $frontendSSOTMapping
+    Write-Info "  Batch 3.1: Gap Detection"
+    $mappings = @{
+        openapi_backend = $auditResults.phases.phase2_openapi_backend
+        backend_frontend = $auditResults.phases.phase2_backend_frontend
+        frontend_ssot = $auditResults.phases.phase2_frontend_ssot
+        complete_graph = $auditResults.phases.phase2_complete_graph
     }
+    $discovery = @{
+        openapi = $auditResults.phases.phase1_openapi
+        backend = $auditResults.phases.phase1_backend
+        frontend = $auditResults.phases.phase1_frontend
+        ssot = $auditResults.phases.phase1_ssot
+    }
+    $gaps = Invoke-GapDetection -Mappings $mappings -Discovery $discovery
     $auditResults.phases.phase3_gaps = $gaps
     
     # Batch 3.2: Duplication Detection
-    Write-Host "  Batch 3.2: Duplication Detection" -ForegroundColor Cyan
-    $duplications = Invoke-DuplicationDetection -OpenApiData $openApiDiscovery -BackendData $backendDiscovery -FrontendData $frontendDiscovery -SSOTData $ssotDiscovery
+    Write-Info "  Batch 3.2: Duplication Detection"
+    $discoveryForDuplication = @{
+        openapi = $auditResults.phases.phase1_openapi
+        backend = $auditResults.phases.phase1_backend
+        frontend = $auditResults.phases.phase1_frontend
+        ssot = $auditResults.phases.phase1_ssot
+    }
+    $duplications = Invoke-DuplicationDetection -Discovery $discoveryForDuplication
     $auditResults.phases.phase3_duplications = $duplications
     
     # Batch 3.3: Contradiction Detection
-    Write-Host "  Batch 3.3: Contradiction Detection" -ForegroundColor Cyan
-    $contradictions = Invoke-ContradictionDetection -Mappings @{
-        openapi_backend = $openApiBackendMapping
-        backend_frontend = $backendFrontendMapping
-        frontend_ssot = $frontendSSOTMapping
+    Write-Info "  Batch 3.3: Contradiction Detection"
+    $mappingsForContradiction = @{
+        openapi_backend = $auditResults.phases.phase2_openapi_backend
+        backend_frontend = $auditResults.phases.phase2_backend_frontend
+        frontend_ssot = $auditResults.phases.phase2_frontend_ssot
+        complete_graph = $auditResults.phases.phase2_complete_graph
     }
+    $contradictions = Invoke-ContradictionDetection -Mappings $mappingsForContradiction
     $auditResults.phases.phase3_contradictions = $contradictions
     
     # Save Phase 3 results
@@ -140,7 +156,7 @@ function Invoke-CrossLayerDeepAudit {
     # ======================================================
     # Phase 4: File Classification
     # ======================================================
-    Write-Host "Phase 4: File Classification" -ForegroundColor Yellow
+    Write-Info "Phase 4: File Classification"
     
     $classification = Invoke-FileClassification -AuditResults $auditResults
     $auditResults.phases.phase4_classification = $classification
@@ -152,15 +168,13 @@ function Invoke-CrossLayerDeepAudit {
     # ======================================================
     # Phase 5: Reporting & Action Plan
     # ======================================================
-    Write-Host "Phase 5: Reporting & Action Plan" -ForegroundColor Yellow
+    Write-Info "Phase 5: Reporting & Action Plan"
     
     # Generate reports
-    Write-Host "  Generating comprehensive reports..." -ForegroundColor Cyan
     $reports = Invoke-GenerateReports -AuditResults $auditResults -ReportsDir $ReportsDir
     $auditResults.phases.phase5_reports = $reports
     
     # Generate action plan
-    Write-Host "  Generating action plan..." -ForegroundColor Cyan
     $actionPlan = Invoke-GenerateActionPlan -AuditResults $auditResults -ReportsDir $ReportsDir
     $auditResults.phases.phase5_action_plan = $actionPlan
     
@@ -168,9 +182,8 @@ function Invoke-CrossLayerDeepAudit {
     $finalPath = Join-Path $ReportsDir "cross-layer-audit-complete.json"
     Save-Json -Data $auditResults -Path $finalPath
     
-    Write-Host ""
-    Write-Host "=== Cross-Layer Deep Audit Completed ===" -ForegroundColor Green
-    Write-Host "Results saved to: $finalPath" -ForegroundColor Cyan
+    Write-Info "=== Cross-Layer Deep Audit Completed ==="
+    Write-Info "Results saved to: $finalPath"
     
     return $auditResults
 }
@@ -185,61 +198,27 @@ function Invoke-OpenAPIDiscovery {
         [string]$RepoRoot
     )
     
-    Write-Host "    Task 1.1.1: Scanning OpenAPI files..." -ForegroundColor White
+    Write-Info "    Task 1.1.1: Scanning OpenAPI files..."
     
     $openApiFiles = @()
     $operations = @()
     
-    # Find all OpenAPI files - Comprehensive search
-    # 1. Check contracts/services/ (primary location)
-    $contractsServicesPath = Join-Path $RepoRoot "contracts" "services"
-    $yamlFiles = @()
-    
-    if (Test-Path $contractsServicesPath) {
-        $yamlFiles += Get-ChildItem -Path $contractsServicesPath -Include "*.openapi.yaml", "*.yaml", "*.yml" -ErrorAction SilentlyContinue
-    }
-    
-    # 2. Check contracts/master/ (Master_OpenAPI.yaml)
-    $contractsMasterPath = Join-Path $RepoRoot "contracts" "master"
-    if (Test-Path $contractsMasterPath) {
-        $yamlFiles += Get-ChildItem -Path $contractsMasterPath -Include "Master_OpenAPI.yaml", "*.yaml", "*.yml" -ErrorAction SilentlyContinue
-    }
-    
-    # 3. Check registry/master/ (backup location)
-    $registryMasterPath = Join-Path $RepoRoot "registry" "master"
-    if (Test-Path $registryMasterPath) {
-        $yamlFiles += Get-ChildItem -Path $registryMasterPath -Include "Master_*.yaml", "*.yaml", "*.yml" -ErrorAction SilentlyContinue
-    }
-    
-    # 4. Check services/*/ (legacy location)
-    $servicesPath = Join-Path $RepoRoot "services"
-    if (Test-Path $servicesPath) {
-        $yamlFiles += Get-ChildItem -Path $servicesPath -Recurse -Include "openapi.yaml", "*.openapi.yaml", "*.yaml", "*.yml" -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" }
-    }
-    
-    # 5. Check oas/ (legacy location)
-    $oasPath = Join-Path $RepoRoot "oas"
-    if (Test-Path $oasPath) {
-        $yamlFiles += Get-ChildItem -Path $oasPath -Recurse -Include "*.yaml", "*.yml" -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" }
-    }
-    
-    # Remove duplicates and filter by content
-    $yamlFiles = $yamlFiles | Where-Object { 
-        $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" 
-    } | Sort-Object FullName -Unique
+    # Find all OpenAPI files
+    $yamlFiles = Get-ChildItem -Path $RepoRoot -Recurse -Include "*.yaml", "*.yml" -ErrorAction SilentlyContinue |
+        Where-Object { 
+            $_.FullName -match "(openapi|api|contract)" -and 
+            $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" 
+        }
     
     foreach ($file in $yamlFiles) {
-        Write-Host "      Scanning: $($file.Name)" -ForegroundColor Gray
+        Write-Info "      Scanning: $($file.FullName)"
         
         try {
             # Try to parse YAML (requires yq or similar tool, or PowerShell YAML parser)
             # For now, we'll use regex to extract basic info
             $content = Get-Content $file.FullName -Raw -ErrorAction SilentlyContinue
             
-            # Check if file contains OpenAPI specification
-            if ($content -match "openapi:\s*[\d\.]+" -or $content -match "swagger:\s*[\d\.]+" -or $file.Name -match "openapi|api|contract") {
+            if ($content -match "openapi:\s*[\d\.]+") {
                 $openApiFile = [PSCustomObject]@{
                     filePath = $file.FullName.Replace($RepoRoot, "").TrimStart('\', '/')
                     fullPath = $file.FullName
@@ -247,41 +226,11 @@ function Invoke-OpenAPIDiscovery {
                     operations = @()
                 }
                 
-                # Extract service name from path - Comprehensive extraction
-                $service = $null
+                # Extract service name from path
                 if ($file.FullName -match "srv-(\w+)") {
-                    $service = $Matches[1].ToUpper()
-                } elseif ($file.FullName -match "contracts[/\\]services[/\\]([^/\\]+)\.openapi") {
-                    $service = $Matches[1].ToUpper()
-                } elseif ($file.FullName -match "contracts[/\\]services[/\\]([^/\\]+)") {
-                    $service = $Matches[1].ToUpper()
-                } elseif ($file.Name -match "^([a-z]+)\.openapi\.yaml$") {
-                    $service = $Matches[1].ToUpper()
-                } elseif ($file.FullName -match "services[/\\]srv-([^/\\]+)") {
-                    $service = $Matches[1].ToUpper()
-                } elseif ($file.FullName -match "oas[/\\]services[/\\]([^/\\]+)") {
-                    $service = $Matches[1].ToUpper()
-                }
-                
-                # Map service codes
-                $serviceMap = @{
-                    "AMN" = "AMN"; "ARB" = "ARB"; "ASSETS" = "ASSETS"; "CONTROLPLANE" = "CONTROLPLANE"
-                    "DSH" = "DSH"; "ESF" = "ESF"; "FIN" = "FIN"; "HR" = "HR"
-                    "KNZ" = "KNZ"; "KWD" = "KWD"; "MRF" = "MRF"; "SND" = "SND"
-                    "WLT" = "WLT"; "SHARED" = "SHARED"; "PARTNER" = "PARTNER"
-                }
-                
-                if ($service -and $serviceMap.ContainsKey($service)) {
-                    $openApiFile.service = $service
-                } elseif ($service) {
-                    $openApiFile.service = $service
-                } else {
-                    # Try to extract from content
-                    if ($content -match "x-service-code:\s*([^\s\n]+)") {
-                        $openApiFile.service = $Matches[1].ToUpper()
-                    } elseif ($content -match "servers:\s*\n\s*-\s*url:\s*https?://[^/]+/([^/\s]+)") {
-                        $openApiFile.service = $Matches[1].ToUpper()
-                    }
+                    $openApiFile.service = $Matches[1]
+                } elseif ($file.FullName -match "contracts[/\\](\w+)") {
+                    $openApiFile.service = $Matches[1]
                 }
                 
                 # Extract operations using regex (basic extraction)
@@ -291,7 +240,8 @@ function Invoke-OpenAPIDiscovery {
                     $path = "/$($pathMatch.Groups[1].Value)"
                     
                     # Extract methods for this path
-                    $pathSection = [regex]::Match($content, "(?s)$path:\s*\n((?:\s+\w+:\s*\n(?:\s+operationId:.*?\n).*?)+)")
+                    $escapedPath = [regex]::Escape($path)
+                    $pathSection = [regex]::Match($content, "(?s)${escapedPath}:\s*\n((?:\s+\w+:\s*\n(?:\s+operationId:.*?\n).*?)+)")
                     
                     if ($pathSection.Success) {
                         $methods = [regex]::Matches($pathSection.Value, '(?m)^\s+(get|post|put|delete|patch|options|head):')
@@ -299,7 +249,8 @@ function Invoke-OpenAPIDiscovery {
                             $method = $methodMatch.Groups[1].Value.ToUpper()
                             
                             # Try to extract operationId
-                            $opIdMatch = [regex]::Match($pathSection.Value, "(?s)$method:.*?operationId:\s*([^\s\n]+)")
+                            $escapedMethod = [regex]::Escape($method)
+                            $opIdMatch = [regex]::Match($pathSection.Value, "(?s)${escapedMethod}:.*?operationId:\s*([^\s\n]+)")
                             $operationId = if ($opIdMatch.Success) { $opIdMatch.Groups[1].Value } else { "$($openApiFile.service)_${method}_$($path -replace '[^a-zA-Z0-9]', '_')" }
                             
                             $operation = [PSCustomObject]@{
@@ -331,7 +282,7 @@ function Invoke-OpenAPIDiscovery {
         operations = $operations
     }
     
-    Write-Host "    Found $($openApiFiles.Count) OpenAPI files with $($operations.Count) operations" -ForegroundColor Green
+    Write-Info "    Found $($openApiFiles.Count) OpenAPI files with $($operations.Count) operations"
     
     return $result
 }
@@ -342,63 +293,25 @@ function Invoke-BackendDiscovery {
         [string]$RepoRoot
     )
     
-    Write-Host "    Task 1.2.1: Scanning Backend controllers..." -ForegroundColor White
+    Write-Info "    Task 1.2.1: Scanning Backend controllers..."
     
     $controllers = @()
     $endpoints = @()
     
-    # Find all controller files - Comprehensive search
-    $controllerFiles = @()
-    
-    # 1. Check services/*/ (primary location)
-    $servicesPath = Join-Path $RepoRoot "services"
-    if (Test-Path $servicesPath) {
-        $controllerFiles += Get-ChildItem -Path $servicesPath -Recurse -Include "*.controller.ts" -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" }
-    }
-    
-    # 2. Check src/core/controllers/ (root controllers)
-    $srcCorePath = Join-Path $RepoRoot "src" "core" "controllers"
-    if (Test-Path $srcCorePath) {
-        $controllerFiles += Get-ChildItem -Path $srcCorePath -Include "*.ts" -ErrorAction SilentlyContinue
-    }
-    
-    # 3. Check src/config/controllers/
-    $srcConfigPath = Join-Path $RepoRoot "src" "config" "controllers"
-    if (Test-Path $srcConfigPath) {
-        $controllerFiles += Get-ChildItem -Path $srcConfigPath -Include "*.ts" -ErrorAction SilentlyContinue
-    }
-    
-    # 4. Check src/modules/*/controllers/
-    $srcModulesPath = Join-Path $RepoRoot "src" "modules"
-    if (Test-Path $srcModulesPath) {
-        $controllerFiles += Get-ChildItem -Path $srcModulesPath -Recurse -Include "*.controller.ts", "*.ts" -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -match "controllers[/\\]" -and $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" }
-    }
-    
-    # 5. Check src/shared/controllers/
-    $srcSharedPath = Join-Path $RepoRoot "src" "shared" "controllers"
-    if (Test-Path $srcSharedPath) {
-        $controllerFiles += Get-ChildItem -Path $srcSharedPath -Include "*.ts" -ErrorAction SilentlyContinue
-    }
-    
-    # Remove duplicates
-    $controllerFiles = $controllerFiles | Sort-Object FullName -Unique
+    # Find all controller files
+    $controllerFiles = Get-ChildItem -Path (Join-Path $RepoRoot "services") -Recurse -Include "*.controller.ts" -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notmatch "(node_modules|dist|\.git|legacy|ToBeRemoved)" }
     
     foreach ($file in $controllerFiles) {
-        Write-Host "      Scanning: $($file.Name)" -ForegroundColor Gray
+        Write-Info "      Scanning: $($file.FullName)"
         
         try {
             $content = Get-Content $file.FullName -Raw -ErrorAction SilentlyContinue
             
-            # Extract service name from path - Comprehensive extraction
+            # Extract service name from path
             $service = $null
             if ($file.FullName -match "srv-(\w+)") {
-                $service = $Matches[1].ToUpper()
-            } elseif ($file.FullName -match "src[/\\]modules[/\\]([^/\\]+)") {
-                $service = $Matches[1].ToUpper()
-            } elseif ($file.FullName -match "src[/\\](core|config|shared)") {
-                $service = $Matches[1].ToUpper()
+                $service = $Matches[1]
             }
             
             # Extract controller class name
@@ -406,7 +319,7 @@ function Invoke-BackendDiscovery {
             $controllerName = if ($controllerMatch.Success) { $controllerMatch.Groups[1].Value } else { "UnknownController" }
             
             # Extract @Controller() decorator path
-            $controllerPathMatch = [regex]::Match($content, '@Controller\(["\']([^"\']+)["\']\)')
+            $controllerPathMatch = [regex]::Match($content, '@Controller\([''"]([^''"]+)[''"]\)')
             $controllerPath = if ($controllerPathMatch.Success) { $controllerPathMatch.Groups[1].Value } else { "" }
             
             $controller = [PSCustomObject]@{
@@ -422,26 +335,54 @@ function Invoke-BackendDiscovery {
             $methodPatterns = @('@Get', '@Post', '@Put', '@Delete', '@Patch', '@Options', '@Head')
             foreach ($pattern in $methodPatterns) {
                 $method = $pattern.Replace('@', '').ToUpper()
-                $matches = [regex]::Matches($content, "(?s)$pattern\([^)]*\)\s*\n\s*(\w+)\s*\(")
+                $escapedPattern = [regex]::Escape($pattern)
                 
-                foreach ($match in $matches) {
-                    $handlerName = $match.Groups[1].Value
+                # Find all method decorators - match decorator with optional path
+                # Pattern: @Get('path') or @Get("path") or @Get() - handle both single and double quotes
+                # Match: @Get('path') or @Get("path") or @Get() (empty)
+                $decoratorPattern = "${escapedPattern}\((?:'([^']+)'|""([^""]+)""|([^)]*))\)"
+                $allMatches = [regex]::Matches($content, $decoratorPattern)
+                
+                foreach ($decoratorMatch in $allMatches) {
+                    # Get path from group 1 (single quotes), group 2 (double quotes), or group 3 (no quotes)
+                    $methodPath = if ($decoratorMatch.Groups[1].Success -and $decoratorMatch.Groups[1].Value) {
+                        $decoratorMatch.Groups[1].Value.Trim()
+                    } elseif ($decoratorMatch.Groups[2].Success -and $decoratorMatch.Groups[2].Value) {
+                        $decoratorMatch.Groups[2].Value.Trim()
+                    } elseif ($decoratorMatch.Groups[3].Success -and $decoratorMatch.Groups[3].Value) {
+                        $decoratorMatch.Groups[3].Value.Trim()
+                    } else {
+                        ""
+                    }
                     
-                    # Try to extract path from decorator
-                    $pathMatch = [regex]::Match($content, "(?s)$pattern\(["\']?([^"\']*)["\']?\)")
-                    $methodPath = if ($pathMatch.Success) { $pathMatch.Groups[1].Value } else { "" }
+                    # Find the handler method after this decorator (skip other decorators like @UseGuards, @HttpCode)
+                    $afterDecorator = $content.Substring($decoratorMatch.Index + $decoratorMatch.Length)
+                    # Look for async function or regular function
+                    $handlerMatch = [regex]::Match($afterDecorator, '(?s)(?:@\w+\([^)]*\)\s*\n\s*)*(?:async\s+)?(\w+)\s*\(')
+                    $handlerName = if ($handlerMatch.Success) { $handlerMatch.Groups[1].Value } else { "unknown" }
                     
+                    # Build full path
                     $fullPath = if ($controllerPath -and $methodPath) {
-                        "$controllerPath$methodPath"
+                        # Normalize paths
+                        $controllerPath = $controllerPath.TrimEnd('/')
+                        $methodPath = $methodPath.TrimStart('/')
+                        "$controllerPath/$methodPath"
                     } elseif ($controllerPath) {
                         $controllerPath
                     } elseif ($methodPath) {
                         $methodPath
                     } else {
-                        ""
+                        # No path specified - use controller path or empty
+                        $controllerPath
                     }
                     
+                    # Normalize path
                     if ($fullPath) {
+                        $fullPath = $fullPath -replace '//+', '/'  # Remove double slashes
+                        if (-not $fullPath.StartsWith('/')) {
+                            $fullPath = "/$fullPath"
+                        }
+                        
                         $endpoint = [PSCustomObject]@{
                             path = $fullPath
                             method = $method
@@ -471,7 +412,7 @@ function Invoke-BackendDiscovery {
         endpoints = $endpoints
     }
     
-    Write-Host "    Found $($controllers.Count) controllers with $($endpoints.Count) endpoints" -ForegroundColor Green
+    Write-Info "    Found $($controllers.Count) controllers with $($endpoints.Count) endpoints"
     
     return $result
 }
@@ -482,7 +423,7 @@ function Invoke-FrontendDiscovery {
         [string]$RepoRoot
     )
     
-    Write-Host "    Task 1.3.1-1.3.3: Scanning Frontend clients..." -ForegroundColor White
+    Write-Info "    Task 1.3.1-1.3.3: Scanning Frontend clients..."
     
     $frontendCalls = @()
     
@@ -528,7 +469,7 @@ function Invoke-FrontendDiscovery {
         }
     }
     
-    Write-Host "    Found $($frontendCalls.Count) frontend API calls" -ForegroundColor Green
+    Write-Info "    Found $($frontendCalls.Count) frontend API calls"
     
     return $result
 }
@@ -550,6 +491,11 @@ function Invoke-ScanFrontendDirectory {
     foreach ($file in $tsFiles) {
         try {
             $content = Get-Content $file.FullName -Raw -ErrorAction SilentlyContinue
+            
+            # Skip if content is null or empty
+            if (-not $content) {
+                continue
+            }
             
             # Extract API calls - look for common patterns
             # Pattern 1: fetch('/api/...')
@@ -635,7 +581,7 @@ function Invoke-SSOTDiscovery {
         [string]$RepoRoot
     )
     
-    Write-Host "    Task 1.4.1-1.4.3: Scanning SSOT artifacts..." -ForegroundColor White
+    Write-Info "    Task 1.4.1-1.4.3: Scanning SSOT artifacts..."
     
     $ssotData = [PSCustomObject]@{
         traceability = @()
@@ -730,7 +676,7 @@ function Invoke-OpenAPIBackendMapping {
         [psobject]$BackendData
     )
     
-    Write-Host "    Task 2.1.1: Mapping OpenAPI to Backend..." -ForegroundColor White
+    Write-Info "    Task 2.1.1: Mapping OpenAPI to Backend..."
     
     $mappings = @()
     
@@ -788,7 +734,7 @@ function Invoke-OpenAPIBackendMapping {
         mappings = $mappings
     }
     
-    Write-Host "    Mapped $($result.matched) operations, $($result.missing_in_backend) missing in backend, $($result.missing_in_openapi) missing in OpenAPI" -ForegroundColor Green
+    Write-Info "    Mapped $($result.matched) operations, $($result.missing_in_backend) missing in backend, $($result.missing_in_openapi) missing in OpenAPI"
     
     return $result
 }
@@ -802,7 +748,7 @@ function Invoke-BackendFrontendMapping {
         [psobject]$FrontendData
     )
     
-    Write-Host "    Task 2.2.1: Mapping Backend to Frontend..." -ForegroundColor White
+    Write-Info "    Task 2.2.1: Mapping Backend to Frontend..."
     
     $mappings = @()
     
@@ -854,7 +800,7 @@ function Invoke-BackendFrontendMapping {
         mappings = $mappings
     }
     
-    Write-Host "    Mapped $($result.used) used endpoints, $($result.unused) unused, $($result.missing_in_backend) missing in backend" -ForegroundColor Green
+    Write-Info "    Mapped $($result.used) used endpoints, $($result.unused) unused, $($result.missing_in_backend) missing in backend"
     
     return $result
 }
@@ -868,7 +814,7 @@ function Invoke-FrontendSSOTMapping {
         [psobject]$SSOTData
     )
     
-    Write-Host "    Task 2.3.1-2.3.2: Mapping Frontend to SSOT..." -ForegroundColor White
+    Write-Info "    Task 2.3.1-2.3.2: Mapping Frontend to SSOT..."
     
     $mappings = @()
     
@@ -910,7 +856,7 @@ function Invoke-FrontendSSOTMapping {
         mappings = $mappings
     }
     
-    Write-Host "    Mapped $($mappings.Count) SSOT entries" -ForegroundColor Green
+    Write-Info "    Mapped $($mappings.Count) screens to SSOT"
     
     return $result
 }
@@ -918,24 +864,10 @@ function Invoke-FrontendSSOTMapping {
 function Invoke-BuildCompleteGraph {
     param(
         [Parameter(Mandatory = $true)]
-        [psobject]$OpenApiData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$BackendData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$FrontendData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$SSOTData,
-        
-        [Parameter(Mandatory = $true)]
         [hashtable]$Mappings
     )
     
-    Write-Host "    Task 2.4.1: Building Complete Operation Graph..." -ForegroundColor White
-    
-    Write-Host "    Task 2.4.1: Building complete operation graph..." -ForegroundColor White
+    Write-Info "    Task 2.4.1: Building complete operation graph..."
     
     # This is a simplified version - in production, build a proper graph structure
     $graph = [PSCustomObject]@{
@@ -956,25 +888,14 @@ function Invoke-BuildCompleteGraph {
 
 function Invoke-GapDetection {
     param(
-        [Parameter(Mandatory = $true)]
-        [psobject]$OpenApiData,
+        [Parameter(Mandatory = $false)]
+        [hashtable]$Mappings = @{},
         
-        [Parameter(Mandatory = $true)]
-        [psobject]$BackendData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$FrontendData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$SSOTData,
-        
-        [Parameter(Mandatory = $true)]
-        [hashtable]$Mappings
+        [Parameter(Mandatory = $false)]
+        [hashtable]$Discovery = @{}
     )
     
-    Write-Host "    Task 3.1.1-3.1.4: Detecting Gaps..." -ForegroundColor White
-    
-    Write-Host "    Task 3.1.1-3.1.4: Detecting gaps..." -ForegroundColor White
+    Write-Info "    Task 3.1.1-3.1.4: Detecting gaps..."
     
     $gaps = [PSCustomObject]@{
         openapi = @{
@@ -1000,30 +921,32 @@ function Invoke-GapDetection {
         }
     }
     
-    # Analyze gaps based on mappings
-    # Implementation would analyze all mappings and detect gaps
+    # Analyze gaps based on mappings if available
+    if ($Mappings -and $Mappings.openapi_backend) {
+        $openApiBackendMapping = $Mappings.openapi_backend
+        if ($openApiBackendMapping.mappings) {
+            $gaps.backend.operations_in_openapi_not_in_backend = $openApiBackendMapping.mappings | Where-Object { $_.match_status -eq "missing_in_backend" }
+        }
+    }
+    
+    if ($Mappings -and $Mappings.backend_frontend) {
+        $backendFrontendMapping = $Mappings.backend_frontend
+        if ($backendFrontendMapping.mappings) {
+            $gaps.frontend.operations_in_openapi_not_used_by_frontend = $backendFrontendMapping.mappings | Where-Object { $_.match_status -eq "unused" }
+            $gaps.backend.operations_in_frontend_not_in_backend = $backendFrontendMapping.mappings | Where-Object { $_.match_status -eq "missing_in_backend" }
+        }
+    }
     
     return $gaps
 }
 
 function Invoke-DuplicationDetection {
     param(
-        [Parameter(Mandatory = $true)]
-        [psobject]$OpenApiData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$BackendData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$FrontendData,
-        
-        [Parameter(Mandatory = $true)]
-        [psobject]$SSOTData
+        [Parameter(Mandatory = $false)]
+        [hashtable]$Discovery = @{}
     )
     
-    Write-Host "    Task 3.2.1-3.2.2: Detecting Duplications..." -ForegroundColor White
-    
-    Write-Host "    Task 3.2.1-3.2.2: Detecting duplications..." -ForegroundColor White
+    Write-Info "    Task 3.2.1-3.2.2: Detecting duplications..."
     
     $duplications = [PSCustomObject]@{
         operations = @{
@@ -1045,11 +968,11 @@ function Invoke-DuplicationDetection {
 
 function Invoke-ContradictionDetection {
     param(
-        [Parameter(Mandatory = $true)]
-        [hashtable]$Mappings
+        [Parameter(Mandatory = $false)]
+        [hashtable]$Mappings = @{}
     )
     
-    Write-Host "    Task 3.3.1-3.3.2: Detecting contradictions..." -ForegroundColor White
+    Write-Info "    Task 3.3.1-3.3.2: Detecting contradictions..."
     
     $contradictions = [PSCustomObject]@{
         naming = @{
@@ -1080,7 +1003,7 @@ function Invoke-FileClassification {
         [psobject]$AuditResults
     )
     
-    Write-Host "    Task 4.1.1-4.3.1: Classifying files..." -ForegroundColor White
+    Write-Info "    Task 4.1.1-4.3.1: Classifying files..."
     
     $classification = [PSCustomObject]@{
         active = @{
@@ -1165,7 +1088,7 @@ See ACTION_PLAN.json for prioritized action items.
     
     $summary | Out-File -FilePath $summaryPath -Encoding UTF8
     
-    Write-Host "    Summary report saved to: $summaryPath" -ForegroundColor Green
+    Write-Info "    Summary report saved to: $summaryPath"
     
     return @{
         summaryPath = $summaryPath
@@ -1181,7 +1104,7 @@ function Invoke-GenerateActionPlan {
         [string]$ReportsDir
     )
     
-    Write-Host "    Task 5.2.1-5.2.2: Generating action plan..." -ForegroundColor White
+    Write-Info "    Task 5.2.1-5.2.2: Generating action plan..."
     
     $plansDir = Join-Path $ReportsDir ".." "plans"
     if (-not (Test-Path $plansDir)) {
@@ -1202,12 +1125,12 @@ function Invoke-GenerateActionPlan {
     $actionPlanPath = Join-Path $plansDir "CROSS_LAYER_AUDIT_ACTION_PLAN.json"
     Save-Json -Data $actionPlan -Path $actionPlanPath
     
-    Write-Host "    Action plan saved to: $actionPlanPath" -ForegroundColor Green
+    Write-Info "    Action plan saved to: $actionPlanPath"
     
     return @{
         actionPlanPath = $actionPlanPath
     }
 }
 
-# Export functions
-Export-ModuleMember -Function Invoke-CrossLayerDeepAudit
+# Functions are available after script is dot-sourced
+# No Export-ModuleMember needed (this is a script, not a module)

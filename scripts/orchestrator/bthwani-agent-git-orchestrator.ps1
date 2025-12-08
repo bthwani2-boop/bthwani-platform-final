@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("status","branches","new-branch","commit","commit-and-push")]
+    [ValidateSet("status","branches","new-branch")]
     [string]$Mode = "status",
 
     [string]$BranchName    = "",
@@ -11,6 +11,8 @@ param(
 #  - Forces all git operations to use the same RepoRoot
 #  - Writes results to traces\agent-git-*.log
 #  - Designed to be used by the Agent without relying on stdout
+#  - GIT_MANUAL_ONLY: commit/push modes are DISABLED
+#    Only read-only operations allowed (status, branches, new-branch)
 # ============================================================
 
 $RepoRoot = "C:\Users\b\Documents\GitHub\bthwani-platform"
@@ -104,52 +106,8 @@ switch ($Mode) {
         Write-Host ("[AgentGit] New branch '{0}' operation logged to: {1}" -f $BranchName, $log)
     }
 
-    "commit" {
-        $log = Join-Path $logsDir "agent-git-commit.log"
-        Write-Header "=== AGENT GIT COMMIT ===" $log
-        ("Message: {0}" -f $CommitMessage) | Out-File -FilePath $log -Encoding UTF8 -Append
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> Pre-commit status:" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('status','-sb') -LogPath $log
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> git add -A" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('add','-A') -LogPath $log
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> git commit" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('commit','-m',$CommitMessage) -LogPath $log
-
-        Write-Host ("[AgentGit] Commit attempt logged to: {0}" -f $log)
-    }
-
-    "commit-and-push" {
-        $log = Join-Path $logsDir "agent-git-commit-and-push.log"
-        Write-Header "=== AGENT GIT COMMIT & PUSH ===" $log
-        ("Message: {0}" -f $CommitMessage) | Out-File -FilePath $log -Encoding UTF8 -Append
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> Pre-commit status:" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('status','-sb') -LogPath $log
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> git add -A" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('add','-A') -LogPath $log
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> git commit" | Out-File -FilePath $log -Encoding UTF8 -Append
-        Invoke-Git -Args @('commit','-m',$CommitMessage) -LogPath $log
-        "" | Out-File -FilePath $log -Encoding UTF8 -Append
-
-        ">>> git push origin HEAD" | Out-File -FilePath $log -Encoding UTF8 -Append
-        try {
-            Invoke-Git -Args @('push','origin','HEAD') -LogPath $log
-            Write-Host ("[AgentGit] Commit & push completed. Log: {0}" -f $log) -ForegroundColor Green
-            Write-Output ("[AgentGit] Commit & push completed. Log: {0}" -f $log)
-        } catch {
-            Write-Host ("[AgentGit] Push failed. Check log: {0}" -f $log) -ForegroundColor Red
-            Write-Error ("[AgentGit] Push failed: $_")
-        }
-    }
+    # ============================================================
+    # GIT_MANUAL_ONLY: commit and commit-and-push modes removed
+    # These operations must be executed manually from terminal
+    # ============================================================
 }

@@ -113,9 +113,7 @@ function ConvertTo-NTS {
     $nts = ""
     
     # Extract core action
-    if ($ParaphrasedInput -match "(?:cross-layer|cross.*layer|طبقات|ربط.*طبقات|openapi.*backend.*frontend)") {
-        $nts = "Perform cross-layer deep analysis"
-    } elseif ($ParaphrasedInput -match "(?:نظف|clean|organize|ترتيب)") {
+    if ($ParaphrasedInput -match "(?:نظف|clean|organize|ترتيب)") {
         $nts = "Clean and normalize the repository structure"
     } elseif ($ParaphrasedInput -match "(?:صلح|fix|repair|إصلاح)") {
         $nts = "Fix identified issues in the repository"
@@ -156,9 +154,7 @@ function Classify-TaskType {
     $combined = ($NTS + " " + $RawInput).ToLowerInvariant()
     
     # Task type classification patterns
-    if ($combined -match "(?:cross-layer|cross.*layer|openapi.*backend.*frontend|ربط.*طبقات|طبقات.*عميق)") {
-        return "cross_layer_analysis"
-    } elseif ($combined -match "(?:repo.*clean|organize.*repo|clean.*structure|نظف.*مشروع)") {
+    if ($combined -match "(?:repo.*clean|organize.*repo|clean.*structure|نظف.*مشروع)") {
         return "repo_cleaning"
     }
     elseif ($combined -match "(?:terminal|execution|policy|command|تيرمنال|أوامر)") {

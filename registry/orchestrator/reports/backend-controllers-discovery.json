@@ -1,0 +1,2439 @@
+{
+  "timestamp": "2025-12-08T06:14:43.0767532+03:00",
+  "totalControllers": 134,
+  "controllers": [
+    {
+      "filePath": "services\\srv-amn\\src\\interfaces\\controllers\\amn-captain.controller.ts",
+      "fileName": "amn-captain.controller.ts",
+      "serviceCode": "srv-amn",
+      "className": "AmnCaptainController",
+      "controllerPath": "api/amn/captain",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "FemaleCaptainGuard"
+      ],
+      "dtos": [
+        "../dto/captain/respond-offer.dto",
+        "../dto/captain/update-trip-status.dto",
+        "../dto/passenger/negotiation.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 5260,
+      "lastModified": "2025-12-02T04:07:15.2823908+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-amn\\src\\interfaces\\controllers\\amn-driver.controller.ts",
+      "fileName": "amn-driver.controller.ts",
+      "serviceCode": "srv-amn",
+      "className": "AmnDriverController",
+      "controllerPath": "api/amn/driver",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "FemaleCaptainGuard"
+      ],
+      "dtos": [
+        "../dto/captain/update-trip-status.dto",
+        "../dto/captain/confirm-payment.dto",
+        "../dto/captain/respond-offer.dto",
+        "../dto/passenger/sos.dto",
+        "../dto/captain/accept-trip.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 6969,
+      "lastModified": "2025-12-02T04:07:15.2834308+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-amn\\src\\interfaces\\controllers\\amn-passenger.controller.ts",
+      "fileName": "amn-passenger.controller.ts",
+      "serviceCode": "srv-amn",
+      "className": "AmnPassengerController",
+      "controllerPath": "api/amn",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "IdempotencyGuard",
+        "RegionRestrictionGuard"
+      ],
+      "dtos": [
+        "../dto/passenger/create-quote.dto",
+        "../dto/passenger/create-trip.dto",
+        "../dto/passenger/list-trips.dto",
+        "../dto/passenger/sos.dto",
+        "../dto/passenger/negotiation.dto",
+        "../dto/passenger/cancel-trip.dto",
+        "../dto/passenger/rate-trip.dto",
+        "../dto/passenger/create-offer.dto",
+        "../dto/passenger/respond-offer.dto",
+        "../dto/passenger/places-autocomplete.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 12023,
+      "lastModified": "2025-12-07T19:57:27.6368169+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\arb-admin.controller.ts",
+      "fileName": "arb-admin.controller.ts",
+      "serviceCode": "srv-arb",
+      "className": "ArbAdminController",
+      "controllerPath": "api/arb/admin",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/admin/get-config.dto",
+        "../dto/admin/update-config.dto"
+      ],
+      "sizeBytes": 3446,
+      "lastModified": "2025-12-02T04:07:15.3189231+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\arb-amendments.controller.ts",
+      "fileName": "arb-amendments.controller.ts",
+      "serviceCode": "srv-arb",
+      "className": "ArbAmendmentsController",
+      "controllerPath": "api/arb/bookings/:booking_id/amendments",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "IdempotencyGuard"
+      ],
+      "dtos": [
+        "../dto/amendments/create-amendment.dto"
+      ],
+      "sizeBytes": 3019,
+      "lastModified": "2025-12-02T04:07:15.3189231+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\arb-bookings.controller.ts",
+      "fileName": "arb-bookings.controller.ts",
+      "serviceCode": "srv-arb",
+      "className": "ArbBookingsController",
+      "controllerPath": "api/arb/bookings",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "IdempotencyGuard"
+      ],
+      "dtos": [
+        "../dto/bookings/create-booking.dto",
+        "../dto/bookings/list-bookings.dto",
+        "../dto/bookings/update-booking-status.dto"
+      ],
+      "sizeBytes": 4724,
+      "lastModified": "2025-12-02T04:07:15.3210798+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\arb-chat.controller.ts",
+      "fileName": "arb-chat.controller.ts",
+      "serviceCode": "srv-arb",
+      "className": "ArbChatController",
+      "controllerPath": "api/arb/bookings/:booking_id/chat",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/chat/create-message.dto",
+        "../dto/chat/list-messages.dto"
+      ],
+      "sizeBytes": 2615,
+      "lastModified": "2025-12-02T04:07:15.3210798+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\arb-offers.controller.ts",
+      "fileName": "arb-offers.controller.ts",
+      "serviceCode": "srv-arb",
+      "className": "ArbOffersController",
+      "controllerPath": "api/arb/offers",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "IdempotencyGuard"
+      ],
+      "dtos": [
+        "../dto/offers/search-offers.dto",
+        "../dto/offers/create-offer.dto",
+        "../dto/offers/update-offer.dto"
+      ],
+      "sizeBytes": 1927,
+      "lastModified": "2025-12-02T04:07:15.3221135+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\arb-support.controller.ts",
+      "fileName": "arb-support.controller.ts",
+      "serviceCode": "srv-arb",
+      "className": "ArbSupportController",
+      "controllerPath": "api/arb/support",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/support/list-disputes.dto",
+        "../dto/support/apply-resolution.dto"
+      ],
+      "sizeBytes": 4599,
+      "lastModified": "2025-12-02T04:07:15.3221135+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-assets\\src\\interfaces\\controllers\\assets-asset.controller.ts",
+      "fileName": "assets-asset.controller.ts",
+      "serviceCode": "srv-assets",
+      "className": "AssetsAssetController",
+      "controllerPath": "assets/assets",
+      "apiTags": [
+        "DASH-FIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/create-asset.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 4488,
+      "lastModified": "2025-12-07T21:16:03.0678787+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-assets\\src\\interfaces\\controllers\\assets-assignment.controller.ts",
+      "fileName": "assets-assignment.controller.ts",
+      "serviceCode": "srv-assets",
+      "className": "AssetsAssignmentController",
+      "controllerPath": "assets/assignments",
+      "apiTags": [
+        "DASH-FIN",
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 4313,
+      "lastModified": "2025-12-07T21:16:03.0678787+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-assets\\src\\interfaces\\controllers\\assets-depreciation.controller.ts",
+      "fileName": "assets-depreciation.controller.ts",
+      "serviceCode": "srv-assets",
+      "className": "AssetsDepreciationController",
+      "controllerPath": "assets/depreciation",
+      "apiTags": [
+        "DASH-FIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/calculate-depreciation.dto"
+      ],
+      "sizeBytes": 2235,
+      "lastModified": "2025-12-07T21:16:03.0715076+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-assets\\src\\interfaces\\controllers\\assets-health.controller.ts",
+      "fileName": "assets-health.controller.ts",
+      "serviceCode": "srv-assets",
+      "className": "AssetsHealthController",
+      "controllerPath": "health",
+      "apiTags": [
+        "SYSTEM"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1438,
+      "lastModified": "2025-12-07T21:16:03.0715076+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\audit.controller.ts",
+      "fileName": "audit.controller.ts",
+      "serviceCode": "srv-controlplane",
+      "className": "AuditController",
+      "controllerPath": "api/control-plane/audit",
+      "apiTags": [
+        "DASH-SSOT",
+        "DASH-ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2132,
+      "lastModified": "2025-12-07T21:34:20.2226143+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\controlplane-health.controller.ts",
+      "fileName": "controlplane-health.controller.ts",
+      "serviceCode": "srv-controlplane",
+      "className": "ControlPlaneHealthController",
+      "controllerPath": "health",
+      "apiTags": [
+        "SYSTEM"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1456,
+      "lastModified": "2025-12-07T21:16:03.0715076+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\feature-flags.controller.ts",
+      "fileName": "feature-flags.controller.ts",
+      "serviceCode": "srv-controlplane",
+      "className": "FeatureFlagsController",
+      "controllerPath": "api/control-plane/feature-flags",
+      "apiTags": [],
+      "guards": [],
+      "dtos": [
+        "../dto/feature-flag/create-feature-flag.dto",
+        "../dto/feature-flag/update-feature-flag.dto"
+      ],
+      "sizeBytes": 3097,
+      "lastModified": "2025-12-02T04:07:15.3523672+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\providers.controller.ts",
+      "fileName": "providers.controller.ts",
+      "serviceCode": "srv-controlplane",
+      "className": "ProvidersController",
+      "controllerPath": "api/control-plane/providers",
+      "apiTags": [
+        "DASH-SSOT",
+        "DASH-ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 3489,
+      "lastModified": "2025-12-07T21:34:19.5698354+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\runtime-variables.controller.ts",
+      "fileName": "runtime-variables.controller.ts",
+      "serviceCode": "srv-controlplane",
+      "className": "RuntimeVariablesController",
+      "controllerPath": "api/control-plane/runtime-vars",
+      "apiTags": [],
+      "guards": [],
+      "dtos": [
+        "../dto/runtime-variable/create-runtime-variable.dto",
+        "../dto/runtime-variable/update-runtime-variable.dto"
+      ],
+      "sizeBytes": 2597,
+      "lastModified": "2025-12-02T04:07:15.3523672+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\security.controller.ts",
+      "fileName": "security.controller.ts",
+      "serviceCode": "srv-controlplane",
+      "className": "SecurityController",
+      "controllerPath": "api/control-plane/security",
+      "apiTags": [
+        "DASH-SSOT",
+        "DASH-ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2891,
+      "lastModified": "2025-12-07T21:34:20.0686047+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\application\\thwani\\controllers\\thwani-captain.controller.ts",
+      "fileName": "thwani-captain.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "ThwaniCaptainController",
+      "controllerPath": "api/dls/thwani/captain/requests",
+      "apiTags": [
+        "APP-CAPTAIN"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/requests/list-thwani-requests.dto",
+        "../dto/captain/accept-thwani-request.dto",
+        "../dto/requests/update-thwani-request-status.dto",
+        "../dto/chat/create-thwani-message.dto",
+        "../dto/chat/list-thwani-messages.dto"
+      ],
+      "sizeBytes": 4643,
+      "lastModified": "2025-12-02T04:07:15.3839157+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\application\\thwani\\controllers\\thwani-user.controller.ts",
+      "fileName": "thwani-user.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "ThwaniUserController",
+      "controllerPath": "api/dls/thwani/requests",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/requests/create-thwani-request.dto",
+        "../dto/requests/list-thwani-requests.dto",
+        "../dto/requests/update-thwani-request-status.dto",
+        "../dto/requests/close-thwani-request.dto",
+        "../dto/chat/create-thwani-message.dto",
+        "../dto/chat/list-thwani-messages.dto"
+      ],
+      "sizeBytes": 4835,
+      "lastModified": "2025-12-02T04:07:15.3839157+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\delivery.controller.ts",
+      "fileName": "delivery.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DeliveryController",
+      "controllerPath": "dsh/delivery",
+      "apiTags": [
+        "DSH - Delivery"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/create-delivery.dto",
+        "../dto/update-delivery-location.dto"
+      ],
+      "sizeBytes": 5563,
+      "lastModified": "2025-12-02T04:07:15.4257839+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-captain-alt.controller.ts",
+      "fileName": "dsh-captain-alt.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshCaptainAltController",
+      "controllerPath": "dls/captains/orders",
+      "apiTags": [
+        "APP-CAPTAIN"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 1331,
+      "lastModified": "2025-12-02T04:07:15.4268137+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-captain-api.controller.ts",
+      "fileName": "dsh-captain-api.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshCaptainApiController",
+      "controllerPath": "api/dls/captain",
+      "apiTags": [
+        "APP-CAPTAIN"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 8678,
+      "lastModified": "2025-12-02T04:07:15.4275528+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-captains.controller.ts",
+      "fileName": "dsh-captains.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshCaptainsController",
+      "controllerPath": "dls/captains",
+      "apiTags": [
+        "APP-CAPTAIN"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 3140,
+      "lastModified": "2025-12-02T04:07:15.4297808+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-captain-tiers.controller.ts",
+      "fileName": "dsh-captain-tiers.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshCaptainTiersController",
+      "controllerPath": "api/captain",
+      "apiTags": [
+        "Captain Tiers & Ratings"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 10412,
+      "lastModified": "2025-12-02T22:15:35.3072271+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-categories.controller.ts",
+      "fileName": "dsh-categories.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshCategoriesController",
+      "controllerPath": "api/dls/categories",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2150,
+      "lastModified": "2025-12-02T04:07:15.4297808+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-customers.controller.ts",
+      "fileName": "dsh-customers.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshCustomersController",
+      "controllerPath": "dls/customers",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1530,
+      "lastModified": "2025-12-02T04:07:15.4297808+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-family.controller.ts",
+      "fileName": "dsh-family.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshFamilyController",
+      "controllerPath": "api/dls/families",
+      "apiTags": [
+        "Family"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/family.dto"
+      ],
+      "sizeBytes": 5306,
+      "lastModified": "2025-12-02T21:47:02.7640241+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-hr-api.controller.ts",
+      "fileName": "dsh-hr-api.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshHrApiController",
+      "controllerPath": "api/dsh/hr/employees",
+      "apiTags": [
+        "DASH-ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2679,
+      "lastModified": "2025-12-02T04:07:15.4297808+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-misc-api.controller.ts",
+      "fileName": "dsh-misc-api.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshMiscApiController",
+      "controllerPath": "api/dls",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 6168,
+      "lastModified": "2025-12-02T04:07:15.4330437+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-order-chat.controller.ts",
+      "fileName": "dsh-order-chat.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshOrderChatController",
+      "controllerPath": "dls/partner/orders/:order_id/chat",
+      "apiTags": [
+        "APP-PARTNER DSH Chat"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2812,
+      "lastModified": "2025-12-02T04:07:15.4330437+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-order-notes.controller.ts",
+      "fileName": "dsh-order-notes.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshOrderNotesController",
+      "controllerPath": "dls/partner/orders/:order_id/notes",
+      "apiTags": [
+        "APP-PARTNER DSH Notes"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2099,
+      "lastModified": "2025-12-02T04:07:15.4330437+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-orders.controller.ts",
+      "fileName": "dsh-orders.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshOrdersController",
+      "controllerPath": "dls/orders",
+      "apiTags": [],
+      "guards": [
+        "RbacGuard",
+        "RateLimitGuard"
+      ],
+      "dtos": [
+        "../dto/create-order.dto",
+        "../dto/get-order.dto",
+        "../dto/list-orders.dto"
+      ],
+      "sizeBytes": 2524,
+      "lastModified": "2025-12-02T04:07:15.4330437+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-orders-api.controller.ts",
+      "fileName": "dsh-orders-api.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshOrdersApiController",
+      "controllerPath": "api/dls/orders",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 9342,
+      "lastModified": "2025-12-02T04:07:15.4330437+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-partner-alt.controller.ts",
+      "fileName": "dsh-partner-alt.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshPartnerAltController",
+      "controllerPath": "dls/partner/orders",
+      "apiTags": [
+        "APP-PARTNER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 1271,
+      "lastModified": "2025-12-02T04:07:15.4377518+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-partner-ledger.controller.ts",
+      "fileName": "dsh-partner-ledger.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshPartnerLedgerController",
+      "controllerPath": "api/dls/partner/ledger",
+      "apiTags": [
+        "Partner Private Ledger"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/partner-ledger.dto"
+      ],
+      "sizeBytes": 6000,
+      "lastModified": "2025-12-02T22:10:10.4645340+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-partner-orders-api.controller.ts",
+      "fileName": "dsh-partner-orders-api.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshPartnerOrdersApiController",
+      "controllerPath": "api/dls/partner/orders",
+      "apiTags": [
+        "APP-PARTNER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 8304,
+      "lastModified": "2025-12-02T04:07:15.4377518+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-partners.controller.ts",
+      "fileName": "dsh-partners.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshPartnersController",
+      "controllerPath": "dls/partner",
+      "apiTags": [
+        "APP-PARTNER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 4261,
+      "lastModified": "2025-12-02T04:07:15.4407555+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-partners-api.controller.ts",
+      "fileName": "dsh-partners-api.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshPartnersApiController",
+      "controllerPath": "api/dls/partners",
+      "apiTags": [
+        "APP-PARTNER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 10576,
+      "lastModified": "2025-12-02T04:07:15.4397561+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-rewards.controller.ts",
+      "fileName": "dsh-rewards.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshRewardsController",
+      "controllerPath": "api/dls/rewards",
+      "apiTags": [
+        "Rewards"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/rewards.dto"
+      ],
+      "sizeBytes": 4336,
+      "lastModified": "2025-12-02T21:47:20.5840261+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-subscription.controller.ts",
+      "fileName": "dsh-subscription.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "DshSubscriptionController",
+      "controllerPath": "api/dls/subscriptions",
+      "apiTags": [
+        "Subscriptions"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/subscription.dto"
+      ],
+      "sizeBytes": 3403,
+      "lastModified": "2025-12-02T21:46:44.4090984+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\monitoring.controller.ts",
+      "fileName": "monitoring.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "MonitoringController",
+      "controllerPath": "monitoring",
+      "apiTags": [
+        "Monitoring"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1801,
+      "lastModified": "2025-12-02T21:54:51.6226065+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\shein-request.controller.ts",
+      "fileName": "shein-request.controller.ts",
+      "serviceCode": "srv-dsh",
+      "className": "SheinRequestController",
+      "controllerPath": "api/dls/shein/requests",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2950,
+      "lastModified": "2025-12-02T04:07:15.4427553+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-esf\\src\\interfaces\\controllers\\esf-admin.controller.ts",
+      "fileName": "esf-admin.controller.ts",
+      "serviceCode": "srv-esf",
+      "className": "EsfAdminController",
+      "controllerPath": "esf/admin",
+      "apiTags": [
+        "DASH-ADMIN"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/admin/search-requests.dto",
+        "../dto/admin/get-config.dto",
+        "../dto/admin/update-config.dto"
+      ],
+      "sizeBytes": 5890,
+      "lastModified": "2025-12-02T04:07:15.4740388+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-esf\\src\\interfaces\\controllers\\esf-health.controller.ts",
+      "fileName": "esf-health.controller.ts",
+      "serviceCode": "srv-esf",
+      "className": "EsfHealthController",
+      "controllerPath": "esf/health",
+      "apiTags": [
+        "SYSTEM"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1166,
+      "lastModified": "2025-12-02T04:07:15.4740388+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-esf\\src\\interfaces\\controllers\\esf-support.controller.ts",
+      "fileName": "esf-support.controller.ts",
+      "serviceCode": "srv-esf",
+      "className": "EsfSupportController",
+      "controllerPath": "esf/support",
+      "apiTags": [
+        "DASH-SUPPORT"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/get-request.dto",
+        "../dto/list-messages.dto",
+        "../dto/support/apply-action.dto"
+      ],
+      "sizeBytes": 6287,
+      "lastModified": "2025-12-02T04:07:15.4740388+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-esf\\src\\interfaces\\controllers\\esf-user.controller.ts",
+      "fileName": "esf-user.controller.ts",
+      "serviceCode": "srv-esf",
+      "className": "EsfUserController",
+      "controllerPath": "esf",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/create-request.dto",
+        "../dto/get-request.dto",
+        "../dto/list-requests.dto",
+        "../dto/update-availability.dto",
+        "../dto/list-matches.dto",
+        "../dto/create-message.dto",
+        "../dto/list-messages.dto"
+      ],
+      "sizeBytes": 8408,
+      "lastModified": "2025-12-02T04:07:15.4740388+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-fin\\src\\interfaces\\controllers\\fin-export.controller.ts",
+      "fileName": "fin-export.controller.ts",
+      "serviceCode": "srv-fin",
+      "className": "FinExportController",
+      "controllerPath": "fin/export",
+      "apiTags": [
+        "DASH-FIN"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1784,
+      "lastModified": "2025-12-02T04:07:15.5212336+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-fin\\src\\interfaces\\controllers\\fin-journal.controller.ts",
+      "fileName": "fin-journal.controller.ts",
+      "serviceCode": "srv-fin",
+      "className": "FinJournalController",
+      "controllerPath": "fin/journal",
+      "apiTags": [
+        "DASH-FIN"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/create-journal-entry.dto",
+        "../dto/journal-entry-response.dto"
+      ],
+      "sizeBytes": 5179,
+      "lastModified": "2025-12-02T04:07:15.5225831+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-fin\\src\\interfaces\\controllers\\fin-ledger.controller.ts",
+      "fileName": "fin-ledger.controller.ts",
+      "serviceCode": "srv-fin",
+      "className": "FinLedgerController",
+      "controllerPath": "fin/ledger",
+      "apiTags": [
+        "DASH-FIN"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/create-ledger-account.dto",
+        "../dto/ledger-account-response.dto"
+      ],
+      "sizeBytes": 4737,
+      "lastModified": "2025-12-02T04:07:15.5245510+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-fin\\src\\interfaces\\controllers\\fin-party.controller.ts",
+      "fileName": "fin-party.controller.ts",
+      "serviceCode": "srv-fin",
+      "className": "FinPartyController",
+      "controllerPath": "fin/parties",
+      "apiTags": [
+        "DASH-FIN"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/create-party.dto",
+        "../dto/party-response.dto"
+      ],
+      "sizeBytes": 2971,
+      "lastModified": "2025-12-02T04:07:15.5245510+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-attendance.controller.ts",
+      "fileName": "hr-attendance.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrAttendanceController",
+      "controllerPath": "api/hr/attendance",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/record-attendance.dto",
+        "../dto/adjust-attendance.dto"
+      ],
+      "sizeBytes": 4119,
+      "lastModified": "2025-12-02T04:07:15.5618358+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-benefits.controller.ts",
+      "fileName": "hr-benefits.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrBenefitsController",
+      "controllerPath": "api/hr/benefits",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/update-benefit.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 3010,
+      "lastModified": "2025-12-02T04:07:15.5628476+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-contracts.controller.ts",
+      "fileName": "hr-contracts.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrContractsController",
+      "controllerPath": "api/hr/contracts",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/create-contract.dto",
+        "../dto/update-contract.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 4503,
+      "lastModified": "2025-12-02T04:07:15.5628476+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-employee.controller.ts",
+      "fileName": "hr-employee.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrEmployeeController",
+      "controllerPath": "api/hr/employees",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/create-employee.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 3213,
+      "lastModified": "2025-12-02T04:07:15.5638959+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-holidays.controller.ts",
+      "fileName": "hr-holidays.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrHolidaysController",
+      "controllerPath": "api/hr/holidays",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/create-holiday.dto"
+      ],
+      "sizeBytes": 2098,
+      "lastModified": "2025-12-02T04:07:15.5638959+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-incentives.controller.ts",
+      "fileName": "hr-incentives.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrIncentivesController",
+      "controllerPath": "api/hr/incentives",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/configure-incentives.dto"
+      ],
+      "sizeBytes": 1772,
+      "lastModified": "2025-12-02T04:07:15.5651819+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-leave.controller.ts",
+      "fileName": "hr-leave.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrLeaveController",
+      "controllerPath": "api/hr/leaves",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/create-leave-request.dto",
+        "../dto/reject-leave.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 3271,
+      "lastModified": "2025-12-02T04:07:15.5651819+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-metrics.controller.ts",
+      "fileName": "hr-metrics.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrMetricsController",
+      "controllerPath": "api/hr/metrics",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 3485,
+      "lastModified": "2025-12-02T04:07:15.5651819+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-payroll.controller.ts",
+      "fileName": "hr-payroll.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrPayrollController",
+      "controllerPath": "api/hr/payroll",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/calculate-payroll.dto",
+        "../dto/build-payroll.dto",
+        "../dto/export-payroll.dto",
+        "../dto/queue-payouts.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 6488,
+      "lastModified": "2025-12-02T04:07:15.5661886+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-shifts.controller.ts",
+      "fileName": "hr-shifts.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrShiftsController",
+      "controllerPath": "api/hr/shifts",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/assign-shift.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 3713,
+      "lastModified": "2025-12-02T04:07:15.5661886+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-timesheets.controller.ts",
+      "fileName": "hr-timesheets.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrTimesheetsController",
+      "controllerPath": "api/hr/timesheets",
+      "apiTags": [
+        "DASH-HR"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/approve-timesheet.dto",
+        "../dto/common/pagination.dto"
+      ],
+      "sizeBytes": 3275,
+      "lastModified": "2025-12-02T04:07:15.5671942+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\hr-webhook.controller.ts",
+      "fileName": "hr-webhook.controller.ts",
+      "serviceCode": "srv-hr",
+      "className": "HrWebhookController",
+      "controllerPath": "api/hr/inbound",
+      "apiTags": [
+        "SYSTEM"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/payroll-status-webhook.dto"
+      ],
+      "sizeBytes": 1176,
+      "lastModified": "2025-12-02T04:07:15.5671942+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\abuse-moderation.controller.ts",
+      "fileName": "abuse-moderation.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "AbuseModerationController",
+      "controllerPath": "knz/admin/abuse",
+      "apiTags": [
+        "KNZ Abuse Moderation"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/abuse/moderate-listing.dto",
+        "../dto/abuse/resolve-report.dto",
+        "../dto/reporting/list-abuse-reports.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 3587,
+      "lastModified": "2025-12-02T04:07:15.6081570+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\categories-admin.controller.ts",
+      "fileName": "categories-admin.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "CategoriesAdminController",
+      "controllerPath": "knz/admin/categories",
+      "apiTags": [
+        "KNZ Categories Admin"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/categories/create-category.dto",
+        "../dto/categories/update-category.dto",
+        "../dto/categories/list-categories.dto",
+        "../dto/categories/get-category.dto"
+      ],
+      "sizeBytes": 4903,
+      "lastModified": "2025-12-02T04:07:15.6092284+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\export.controller.ts",
+      "fileName": "export.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "ExportController",
+      "controllerPath": "knz/export",
+      "apiTags": [
+        "KNZ Export"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/export/export-data.dto"
+      ],
+      "sizeBytes": 1342,
+      "lastModified": "2025-12-02T04:07:15.6102671+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\fees-admin.controller.ts",
+      "fileName": "fees-admin.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "FeesAdminController",
+      "controllerPath": "knz/admin/fees",
+      "apiTags": [
+        "KNZ Fees Admin"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/fees/create-fee-profile.dto",
+        "../dto/fees/update-fee-profile.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 4323,
+      "lastModified": "2025-12-02T04:07:15.6102671+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\public-browse.controller.ts",
+      "fileName": "public-browse.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "PublicBrowseController",
+      "controllerPath": "knz",
+      "apiTags": [
+        "KNZ Public Browse"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/public/home-feed.dto",
+        "../dto/public/search-listings.dto"
+      ],
+      "sizeBytes": 1652,
+      "lastModified": "2025-12-02T04:07:15.6102671+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\public-chat.controller.ts",
+      "fileName": "public-chat.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "PublicChatController",
+      "controllerPath": "knz/listings/:listing_id/chat",
+      "apiTags": [
+        "KNZ Public Chat"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/public/create-chat-message.dto",
+        "../dto/public/list-chat-messages.dto"
+      ],
+      "sizeBytes": 2305,
+      "lastModified": "2025-12-02T04:07:15.6116884+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\public-listing.controller.ts",
+      "fileName": "public-listing.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "PublicListingController",
+      "controllerPath": "knz/listings",
+      "apiTags": [
+        "KNZ Public Listings"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/public/get-listing.dto"
+      ],
+      "sizeBytes": 2134,
+      "lastModified": "2025-12-02T04:07:15.6116884+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\public-order.controller.ts",
+      "fileName": "public-order.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "PublicOrderController",
+      "controllerPath": "knz/orders",
+      "apiTags": [
+        "KNZ Public Orders"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/public/create-order.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 4363,
+      "lastModified": "2025-12-02T04:07:15.6127396+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\public-reporting.controller.ts",
+      "fileName": "public-reporting.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "PublicReportingController",
+      "controllerPath": "knz/reports",
+      "apiTags": [
+        "KNZ Public Reporting"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/public/create-abuse-report.dto"
+      ],
+      "sizeBytes": 1154,
+      "lastModified": "2025-12-02T04:07:15.6127396+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\reporting-query.controller.ts",
+      "fileName": "reporting-query.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "ReportingQueryController",
+      "controllerPath": "knz/reporting",
+      "apiTags": [
+        "KNZ Reporting"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/reporting/list-listings.dto",
+        "../dto/reporting/list-orders.dto",
+        "../dto/reporting/list-abuse-reports.dto",
+        "../dto/reporting/get-metrics.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 4394,
+      "lastModified": "2025-12-02T04:07:15.6137691+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\ssot-bridge.controller.ts",
+      "fileName": "ssot-bridge.controller.ts",
+      "serviceCode": "srv-knz",
+      "className": "SsotBridgeController",
+      "controllerPath": "knz/admin/ssot",
+      "apiTags": [
+        "KNZ SSOT Bridge"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 3050,
+      "lastModified": "2025-12-02T04:07:15.6137691+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-kwd\\src\\interfaces\\controllers\\kwd-admin.controller.ts",
+      "fileName": "kwd-admin.controller.ts",
+      "serviceCode": "srv-kwd",
+      "className": "KwdAdminController",
+      "controllerPath": "api/kawader/admin",
+      "apiTags": [
+        "KWD Admin"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/admin/admin-listings-query.dto",
+        "../dto/admin/admin-decision.dto",
+        "../dto/admin/update-skills-catalog.dto",
+        "../dto/admin/update-ranking-config.dto"
+      ],
+      "sizeBytes": 8280,
+      "lastModified": "2025-12-02T04:07:15.6520014+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-kwd\\src\\interfaces\\controllers\\kwd-public.controller.ts",
+      "fileName": "kwd-public.controller.ts",
+      "serviceCode": "srv-kwd",
+      "className": "KwdPublicController",
+      "controllerPath": "api/kawader",
+      "apiTags": [
+        "KWD Public"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/public/search-listings.dto",
+        "../dto/public/create-listing.dto",
+        "../dto/public/update-listing.dto",
+        "../dto/public/report-listing.dto"
+      ],
+      "sizeBytes": 7116,
+      "lastModified": "2025-12-02T04:07:15.6530076+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-kwd\\src\\interfaces\\controllers\\kwd-support.controller.ts",
+      "fileName": "kwd-support.controller.ts",
+      "serviceCode": "srv-kwd",
+      "className": "KwdSupportController",
+      "controllerPath": "api/kawader/support",
+      "apiTags": [
+        "KWD Support"
+      ],
+      "guards": [],
+      "dtos": [
+        "../dto/support/reports-inbox-query.dto",
+        "../dto/support/support-action.dto"
+      ],
+      "sizeBytes": 6180,
+      "lastModified": "2025-12-02T04:07:15.6530076+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-mrf\\src\\interfaces\\controllers\\mrf-admin.controller.ts",
+      "fileName": "mrf-admin.controller.ts",
+      "serviceCode": "srv-mrf",
+      "className": "MrfAdminController",
+      "controllerPath": "api/mrf/admin",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "dtos": [
+        "../dto/common/id-param.dto",
+        "../dto/reports/list-reports.dto",
+        "../dto/reports/update-report-status.dto",
+        "../dto/claims/reject-claim.dto"
+      ],
+      "sizeBytes": 4969,
+      "lastModified": "2025-12-02T04:07:15.6927753+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-mrf\\src\\interfaces\\controllers\\mrf-health.controller.ts",
+      "fileName": "mrf-health.controller.ts",
+      "serviceCode": "srv-mrf",
+      "className": "MrfHealthController",
+      "controllerPath": "api/mrf/health",
+      "apiTags": [
+        "SYSTEM"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1380,
+      "lastModified": "2025-12-02T04:07:15.6938223+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-mrf\\src\\interfaces\\controllers\\mrf-support.controller.ts",
+      "fileName": "mrf-support.controller.ts",
+      "serviceCode": "srv-mrf",
+      "className": "MrfSupportController",
+      "controllerPath": "api/mrf/support",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "dtos": [
+        "../dto/common/id-param.dto",
+        "../dto/reports/list-reports.dto"
+      ],
+      "sizeBytes": 3325,
+      "lastModified": "2025-12-02T04:07:15.6938223+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-mrf\\src\\interfaces\\controllers\\mrf-user.controller.ts",
+      "fileName": "mrf-user.controller.ts",
+      "serviceCode": "srv-mrf",
+      "className": "MrfUserController",
+      "controllerPath": "api/mrf",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard",
+        "IdempotencyGuard",
+        "RateLimitGuard"
+      ],
+      "dtos": [
+        "../dto/reports/create-report.dto",
+        "../dto/reports/list-reports.dto",
+        "../dto/matches/respond-match.dto",
+        "../dto/claims/create-claim.dto",
+        "../dto/chat/create-message.dto",
+        "../dto/chat/list-messages.dto",
+        "../dto/common/id-param.dto"
+      ],
+      "sizeBytes": 4427,
+      "lastModified": "2025-12-02T04:07:15.6938223+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-snd\\src\\interfaces\\controllers\\snd-admin.controller.ts",
+      "fileName": "snd-admin.controller.ts",
+      "serviceCode": "srv-snd",
+      "className": "SndAdminController",
+      "controllerPath": "api/snd/admin",
+      "apiTags": [
+        "DASH-ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/admin/update-config.dto"
+      ],
+      "sizeBytes": 2767,
+      "lastModified": "2025-12-02T04:07:15.7546311+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-snd\\src\\interfaces\\controllers\\snd-provider.controller.ts",
+      "fileName": "snd-provider.controller.ts",
+      "serviceCode": "srv-snd",
+      "className": "SndProviderController",
+      "controllerPath": "api/snd/provider",
+      "apiTags": [
+        "SND Provider"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../../application/dto/requests/list-requests.dto",
+        "../../application/dto/requests/update-request-status.dto",
+        "../../application/dto/chat/create-message.dto",
+        "../../application/dto/chat/list-messages.dto"
+      ],
+      "sizeBytes": 5925,
+      "lastModified": "2025-12-02T04:07:15.7563280+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-snd\\src\\interfaces\\controllers\\snd-support.controller.ts",
+      "fileName": "snd-support.controller.ts",
+      "serviceCode": "srv-snd",
+      "className": "SndSupportController",
+      "controllerPath": "api/snd/support",
+      "apiTags": [
+        "DASH-SUPPORT"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/support/list-cases.dto",
+        "../dto/support/apply-action.dto"
+      ],
+      "sizeBytes": 2859,
+      "lastModified": "2025-12-02T04:07:15.7563280+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-snd\\src\\interfaces\\controllers\\snd-user.controller.ts",
+      "fileName": "snd-user.controller.ts",
+      "serviceCode": "srv-snd",
+      "className": "SndUserController",
+      "controllerPath": "api/snd/requests",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../../application/dto/requests/create-request.dto",
+        "../../application/dto/requests/list-requests.dto",
+        "../../application/dto/requests/update-request-status.dto",
+        "../../application/dto/chat/create-message.dto",
+        "../../application/dto/chat/list-messages.dto"
+      ],
+      "sizeBytes": 4846,
+      "lastModified": "2025-12-02T04:07:15.7573846+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-accounts.controller.ts",
+      "fileName": "wlt-accounts.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltAccountsController",
+      "controllerPath": "wallet/accounts",
+      "apiTags": [
+        "Accounts"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/get-balance.dto",
+        "../dto/list-transactions.dto"
+      ],
+      "sizeBytes": 2881,
+      "lastModified": "2025-12-02T04:07:15.8100350+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-cod.controller.ts",
+      "fileName": "wlt-cod.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltCodController",
+      "controllerPath": "wallet/cod",
+      "apiTags": [
+        "COD"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 1253,
+      "lastModified": "2025-12-02T04:07:15.8110480+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-config.controller.ts",
+      "fileName": "wlt-config.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltConfigController",
+      "controllerPath": "wallet/admin/config",
+      "apiTags": [
+        "Config"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 4175,
+      "lastModified": "2025-12-02T04:07:15.8110480+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-exports.controller.ts",
+      "fileName": "wlt-exports.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltExportsController",
+      "controllerPath": "wallet/exports",
+      "apiTags": [
+        "Exports"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 2404,
+      "lastModified": "2025-12-02T04:07:15.8110480+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-partners.controller.ts",
+      "fileName": "wlt-partners.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltPartnersController",
+      "controllerPath": "wallet/partner",
+      "apiTags": [
+        "PartnerFinance"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 11509,
+      "lastModified": "2025-12-02T04:07:15.8121301+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-payment-intents.controller.ts",
+      "fileName": "wlt-payment-intents.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltPaymentIntentsController",
+      "controllerPath": "api/wlt",
+      "apiTags": [
+        "PaymentIntents",
+        "PaymentConfirmations",
+        "Settlements",
+        "WalletWebhooks"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/payment-intent-create.dto",
+        "../dto/payment-intent-confirm.dto",
+        "../dto/capture-adjust.dto",
+        "../dto/webhook.dto"
+      ],
+      "sizeBytes": 7278,
+      "lastModified": "2025-12-02T04:07:15.8121301+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-payments.controller.ts",
+      "fileName": "wlt-payments.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltPaymentsController",
+      "controllerPath": "",
+      "apiTags": [
+        "Transfers",
+        "Holds",
+        "Payments"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/internal-transfer.dto",
+        "../dto/create-hold.dto",
+        "../dto/release-hold.dto",
+        "../dto/provider-charge.dto",
+        "../dto/webhook.dto"
+      ],
+      "sizeBytes": 7598,
+      "lastModified": "2025-12-02T04:07:15.8121301+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-settlements.controller.ts",
+      "fileName": "wlt-settlements.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltSettlementsController",
+      "controllerPath": "wallet/settlements",
+      "apiTags": [
+        "Settlements"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 4369,
+      "lastModified": "2025-12-02T04:07:15.8131715+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-subscriptions.controller.ts",
+      "fileName": "wlt-subscriptions.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltSubscriptionsController",
+      "controllerPath": "subscriptions",
+      "apiTags": [
+        "Subscriptions"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 8391,
+      "lastModified": "2025-12-02T04:07:15.8131715+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\wlt-support.controller.ts",
+      "fileName": "wlt-support.controller.ts",
+      "serviceCode": "srv-wlt",
+      "className": "WltSupportController",
+      "controllerPath": "wallet/support",
+      "apiTags": [
+        "Support"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 1905,
+      "lastModified": "2025-12-02T04:07:15.8131715+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\config\\controllers\\config.controller.ts",
+      "fileName": "config.controller.ts",
+      "serviceCode": null,
+      "className": "ConfigController",
+      "controllerPath": "admin/config",
+      "apiTags": [
+        "Config"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [
+        "../dto/config.dto"
+      ],
+      "sizeBytes": 3444,
+      "lastModified": "2025-12-02T04:07:15.9297116+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\config\\controllers\\service-flags.controller.ts",
+      "fileName": "service-flags.controller.ts",
+      "serviceCode": null,
+      "className": "ServiceFlagsController",
+      "controllerPath": "api/admin/service-flags",
+      "apiTags": [
+        "ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard",
+        "StepUpGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 5721,
+      "lastModified": "2025-12-02T04:07:15.9309683+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\core\\controllers\\health.controller.ts",
+      "fileName": "health.controller.ts",
+      "serviceCode": null,
+      "className": "HealthController",
+      "controllerPath": "health",
+      "apiTags": [
+        "Health"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1768,
+      "lastModified": "2025-12-02T04:07:15.9370559+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\core\\controllers\\metrics.controller.ts",
+      "fileName": "metrics.controller.ts",
+      "serviceCode": null,
+      "className": "MetricsController",
+      "controllerPath": "metrics",
+      "apiTags": [
+        "Metrics"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 538,
+      "lastModified": "2025-12-02T04:07:15.9370559+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\core\\controllers\\step-up.controller.ts",
+      "fileName": "step-up.controller.ts",
+      "serviceCode": null,
+      "className": "StepUpController",
+      "controllerPath": "auth/step-up",
+      "apiTags": [],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 4011,
+      "lastModified": "2025-12-02T04:07:15.9477771+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\captain\\controllers\\captain-auth.controller.ts",
+      "fileName": "captain-auth.controller.ts",
+      "serviceCode": null,
+      "className": "CaptainAuthController",
+      "controllerPath": "auth",
+      "apiTags": [
+        "APP-CAPTAIN Auth"
+      ],
+      "guards": [
+        "IdempotencyGuard"
+      ],
+      "dtos": [
+        "../dto/auth/login.dto"
+      ],
+      "sizeBytes": 2983,
+      "lastModified": "2025-12-02T04:07:16.0029862+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\captain\\controllers\\captain-availability.controller.ts",
+      "fileName": "captain-availability.controller.ts",
+      "serviceCode": null,
+      "className": "CaptainAvailabilityController",
+      "controllerPath": "api",
+      "apiTags": [
+        "APP-CAPTAIN Availability"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/availability/availability.dto"
+      ],
+      "sizeBytes": 2630,
+      "lastModified": "2025-12-02T04:07:16.0043195+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\captain\\controllers\\captain-earnings.controller.ts",
+      "fileName": "captain-earnings.controller.ts",
+      "serviceCode": null,
+      "className": "CaptainEarningsController",
+      "controllerPath": "wallet",
+      "apiTags": [
+        "APP-CAPTAIN Earnings"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/earnings/earnings.dto"
+      ],
+      "sizeBytes": 2866,
+      "lastModified": "2025-12-02T04:07:16.0048134+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\captain\\controllers\\captain-jobs.controller.ts",
+      "fileName": "captain-jobs.controller.ts",
+      "serviceCode": null,
+      "className": "CaptainJobsController",
+      "controllerPath": "api",
+      "apiTags": [
+        "APP-CAPTAIN Jobs"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/jobs/jobs.dto"
+      ],
+      "sizeBytes": 6077,
+      "lastModified": "2025-12-02T04:07:16.0058692+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\captain\\controllers\\captain-pod.controller.ts",
+      "fileName": "captain-pod.controller.ts",
+      "serviceCode": null,
+      "className": "CaptainPodController",
+      "controllerPath": "api/dls/jobs",
+      "apiTags": [
+        "APP-CAPTAIN PoD"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/pod/pod.dto"
+      ],
+      "sizeBytes": 2276,
+      "lastModified": "2025-12-02T04:07:16.0058692+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\controlplane\\controllers\\feature-flags.controller.ts",
+      "fileName": "feature-flags.controller.ts",
+      "serviceCode": null,
+      "className": "FeatureFlagsController",
+      "controllerPath": "api/control-plane/feature-flags",
+      "apiTags": [],
+      "guards": [
+        "RbacGuard",
+        "StepupAuthGuard",
+        "DualApprovalGuard"
+      ],
+      "dtos": [
+        "../dto/feature-flag/create-feature-flag.dto",
+        "../dto/feature-flag/update-feature-flag.dto"
+      ],
+      "sizeBytes": 3584,
+      "lastModified": "2025-12-02T04:07:16.0139002+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\controlplane\\controllers\\runtime-variables.controller.ts",
+      "fileName": "runtime-variables.controller.ts",
+      "serviceCode": null,
+      "className": "RuntimeVariablesController",
+      "controllerPath": "api/control-plane/runtime-vars",
+      "apiTags": [],
+      "guards": [
+        "RbacGuard",
+        "StepupAuthGuard",
+        "DualApprovalGuard"
+      ],
+      "dtos": [
+        "../dto/runtime-variable/create-runtime-variable.dto",
+        "../dto/runtime-variable/update-runtime-variable.dto"
+      ],
+      "sizeBytes": 3305,
+      "lastModified": "2025-12-02T04:07:16.0149058+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\field\\controllers\\field-auth.controller.ts",
+      "fileName": "field-auth.controller.ts",
+      "serviceCode": null,
+      "className": "FieldAuthController",
+      "controllerPath": "field/auth",
+      "apiTags": [],
+      "guards": [],
+      "dtos": [
+        "../dto/auth/login.dto",
+        "../dto/auth/verify-otp.dto"
+      ],
+      "sizeBytes": 1959,
+      "lastModified": "2025-12-02T04:07:16.0358391+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\field\\controllers\\field-media.controller.ts",
+      "fileName": "field-media.controller.ts",
+      "serviceCode": null,
+      "className": "FieldMediaController",
+      "controllerPath": "field/media",
+      "apiTags": [],
+      "guards": [],
+      "dtos": [
+        "../dto/media/get-presigned-url.dto"
+      ],
+      "sizeBytes": 1780,
+      "lastModified": "2025-12-02T04:07:16.0358391+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\field\\controllers\\field-partners.controller.ts",
+      "fileName": "field-partners.controller.ts",
+      "serviceCode": null,
+      "className": "FieldPartnersController",
+      "controllerPath": "field/partners",
+      "apiTags": [],
+      "guards": [],
+      "dtos": [
+        "../dto/partners/create-partner-lead.dto",
+        "../dto/partners/update-partner-lead.dto",
+        "../dto/partners/submit-site-survey.dto",
+        "../dto/partners/submit-kyc-docs.dto",
+        "../dto/partners/submit-consent.dto",
+        "../dto/partners/submit-readiness.dto",
+        "../dto/partners/get-partner.dto",
+        "../dto/partners/list-partners.dto",
+        "../dto/partners/submit-identity.dto",
+        "../dto/partners/create-store.dto",
+        "../dto/partners/update-store.dto",
+        "../dto/partners/set-zones.dto",
+        "../dto/partners/set-delivery-modes.dto",
+        "../dto/partners/set-commission.dto",
+        "../dto/partners/set-bank-details.dto",
+        "../dto/partners/invite-manager.dto",
+        "../dto/partners/reject-partner.dto"
+      ],
+      "sizeBytes": 11837,
+      "lastModified": "2025-12-02T04:07:16.0369196+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\field\\controllers\\field-tasks.controller.ts",
+      "fileName": "field-tasks.controller.ts",
+      "serviceCode": null,
+      "className": "FieldTasksController",
+      "controllerPath": "field/tasks",
+      "apiTags": [],
+      "guards": [],
+      "dtos": [
+        "../dto/tasks/list-tasks.dto",
+        "../dto/tasks/get-task.dto",
+        "../dto/tasks/update-task-status.dto",
+        "../dto/tasks/start-visit.dto"
+      ],
+      "sizeBytes": 3543,
+      "lastModified": "2025-12-02T04:07:16.0379251+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\heatmap\\controllers\\heatmap.controller.ts",
+      "fileName": "heatmap.controller.ts",
+      "serviceCode": null,
+      "className": "HeatmapController",
+      "controllerPath": "api",
+      "apiTags": [
+        "Heatmap"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [
+        "../dto/heatmap-query.dto",
+        "../dto/heatmap-response.dto"
+      ],
+      "sizeBytes": 3754,
+      "lastModified": "2025-12-02T04:07:16.0548370+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\partner\\controllers\\partner-api.controller.ts",
+      "fileName": "partner-api.controller.ts",
+      "serviceCode": null,
+      "className": "PartnerApiController",
+      "controllerPath": "partner",
+      "apiTags": [
+        "APP-PARTNER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 38432,
+      "lastModified": "2025-12-02T04:07:22.2962257+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\partner\\controllers\\partner-auth.controller.ts",
+      "fileName": "partner-auth.controller.ts",
+      "serviceCode": null,
+      "className": "PartnerAuthController",
+      "controllerPath": "partner/auth",
+      "apiTags": [
+        "APP-PARTNER Authentication"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 1215,
+      "lastModified": "2025-12-02T04:07:16.0767557+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\modules\\partner\\controllers\\partner-portal.controller.ts",
+      "fileName": "partner-portal.controller.ts",
+      "serviceCode": null,
+      "className": "PartnerPortalController",
+      "controllerPath": "partner/portal",
+      "apiTags": [
+        "WEB-PARTNER Portal"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 23894,
+      "lastModified": "2025-12-02T04:07:16.0777587+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\shared\\controllers\\banners.controller.ts",
+      "fileName": "banners.controller.ts",
+      "serviceCode": null,
+      "className": "BannersController",
+      "controllerPath": "api/banners",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 1427,
+      "lastModified": "2025-12-02T04:07:16.1020973+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\shared\\controllers\\banners-admin.controller.ts",
+      "fileName": "banners-admin.controller.ts",
+      "serviceCode": null,
+      "className": "BannersAdminController",
+      "controllerPath": "api/admin/banners",
+      "apiTags": [
+        "ADMIN"
+      ],
+      "guards": [
+        "JwtAuthGuard",
+        "RbacGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 6101,
+      "lastModified": "2025-12-02T04:07:16.1020973+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\shared\\controllers\\health.controller.ts",
+      "fileName": "health.controller.ts",
+      "serviceCode": null,
+      "className": "HealthController",
+      "controllerPath": "health",
+      "apiTags": [
+        "Health"
+      ],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 6801,
+      "lastModified": "2025-12-02T04:07:16.1031633+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "src\\shared\\controllers\\unified-search.controller.ts",
+      "fileName": "unified-search.controller.ts",
+      "serviceCode": null,
+      "className": "UnifiedSearchController",
+      "controllerPath": "api/search",
+      "apiTags": [
+        "APP-USER"
+      ],
+      "guards": [
+        "JwtAuthGuard"
+      ],
+      "dtos": [],
+      "sizeBytes": 3525,
+      "lastModified": "2025-12-02T04:07:16.1031633+03:00",
+      "source": "inventory"
+    },
+    {
+      "filePath": "services\\srv-amn\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-amn",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 127,
+      "lastModified": "2025-12-02T04:07:15.2844431+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-arb\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-arb",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 250,
+      "lastModified": "2025-12-02T04:07:15.3231229+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-assets\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-assets",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 185,
+      "lastModified": "2025-12-07T21:16:03.0715076+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-controlplane\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-controlplane",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 257,
+      "lastModified": "2025-12-07T21:16:03.0735141+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\dsh-orders.controller.e2e-spec.ts",
+      "fileName": "dsh-orders.controller.e2e-spec.ts",
+      "serviceCode": "srv-dsh",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 8124,
+      "lastModified": "2025-12-02T04:07:15.4330437+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-dsh\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-dsh",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 945,
+      "lastModified": "2025-12-02T22:15:35.3227707+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-esf\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-esf",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 162,
+      "lastModified": "2025-12-02T04:07:15.4740388+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-fin\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-fin",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 164,
+      "lastModified": "2025-12-02T04:07:15.5245510+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-hr\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-hr",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 503,
+      "lastModified": "2025-12-02T04:07:15.5682057+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-knz\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-knz",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 481,
+      "lastModified": "2025-12-02T04:07:15.6102671+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-kwd\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-kwd",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 198,
+      "lastModified": "2025-12-02T04:07:15.6520014+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-mrf\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-mrf",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 162,
+      "lastModified": "2025-12-02T04:07:15.6917583+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-snd\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-snd",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 244,
+      "lastModified": "2025-12-02T04:07:15.7546311+03:00",
+      "source": "filesystem"
+    },
+    {
+      "filePath": "services\\srv-wlt\\src\\interfaces\\controllers\\index.ts",
+      "fileName": "index.ts",
+      "serviceCode": "srv-wlt",
+      "className": null,
+      "controllerPath": null,
+      "apiTags": [],
+      "guards": [],
+      "dtos": [],
+      "sizeBytes": 436,
+      "lastModified": "2025-12-02T04:07:15.8100350+03:00",
+      "source": "filesystem"
+    }
+  ]
+}

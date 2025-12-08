@@ -1,0 +1,427 @@
+{
+  "timestamp": "2025-12-08T03:46:33.1071106+03:00",
+  "audit_version": "1.0.0",
+  "summary": {
+    "total_issues": 1232,
+    "critical": 1224,
+    "high": 8,
+    "medium": 0,
+    "low": 0
+  },
+  "critical_actions": [
+    {
+      "id": "CRIT-001",
+      "title": "توثيق 490 endpoints في OpenAPI",
+      "description": "إضافة جميع endpoints الموجودة في Backend إلى OpenAPI مع التأكد من تطابق المسارات والطرق",
+      "priority": "CRITICAL",
+      "impact": "HIGH",
+      "effort": "HIGH",
+      "estimated_time": "40-60 hours",
+      "affected_services": [
+        "srv-amn",
+        "srv-arb",
+        "srv-assets",
+        "srv-controlplane",
+        "srv-dsh",
+        "srv-esf",
+        "srv-fin",
+        "srv-hr",
+        "srv-knz",
+        "srv-kwd",
+        "srv-mrf",
+        "srv-snd",
+        "srv-wlt"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة كاملة لجميع 490 endpoints من phase1-discovery.json",
+          "output": "endpoints-list.json"
+        },
+        {
+          "step": 2,
+          "action": "تجميع endpoints حسب الخدمة (service)",
+          "output": "endpoints-by-service.json"
+        },
+        {
+          "step": 3,
+          "action": "مقارنة كل endpoint مع OpenAPI المطابق للخدمة",
+          "validation": "تأكد من عدم وجود تكرار"
+        },
+        {
+          "step": 4,
+          "action": "إضافة endpoints المفقودة إلى OpenAPI مع: path, method, operationId, parameters, requestBody, responses",
+          "files": [
+            "contracts/services/*.openapi.yaml"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "تحديث Master_OpenAPI.yaml",
+          "files": [
+            "contracts/master/Master_OpenAPI.yaml"
+          ]
+        },
+        {
+          "step": 6,
+          "action": "إضافة @ApiOperation decorators في controllers",
+          "files": [
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        },
+        {
+          "step": 7,
+          "action": "التحقق من التطابق (parity check)",
+          "validation": "جميع endpoints موجودة في OpenAPI"
+        }
+      ],
+      "validation": {
+        "criteria": "جميع 490 endpoints موثقة في OpenAPI",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": [],
+      "blockers": []
+    },
+    {
+      "id": "CRIT-002",
+      "title": "مراجعة 680 operations في OpenAPI",
+      "description": "تحديد ما إذا كانت operations موجودة في OpenAPI مخططة أم قديمة، وإما تنفيذها أو إزالتها",
+      "priority": "CRITICAL",
+      "impact": "HIGH",
+      "effort": "MEDIUM",
+      "estimated_time": "20-30 hours",
+      "affected_files": [
+        "contracts/services/*.openapi.yaml",
+        "contracts/master/Master_OpenAPI.yaml"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة كاملة لجميع 680 operations من OpenAPI",
+          "output": "openapi-operations-list.json"
+        },
+        {
+          "step": 2,
+          "action": "مقارنة كل operation مع Backend endpoints",
+          "validation": "تحديد operations غير موجودة في Backend"
+        },
+        {
+          "step": 3,
+          "action": "تصنيف operations إلى: مخططة (planned), قديمة (deprecated), غير مستخدمة (unused)",
+          "output": "operations-classification.json"
+        },
+        {
+          "step": 4,
+          "action": "للمخططة: إنشاء tasks في backlog",
+          "output": "backlog-items.json"
+        },
+        {
+          "step": 5,
+          "action": "لقديمة/غير مستخدمة: إزالة من OpenAPI أو وضع علامة deprecated",
+          "files": [
+            "contracts/services/*.openapi.yaml"
+          ]
+        },
+        {
+          "step": 6,
+          "action": "تحديث Master_OpenAPI.yaml",
+          "files": [
+            "contracts/master/Master_OpenAPI.yaml"
+          ]
+        }
+      ],
+      "validation": {
+        "criteria": "جميع operations في OpenAPI إما مطبقة أو مصنفة بشكل صحيح",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": ["CRIT-001"],
+      "blockers": []
+    },
+    {
+      "id": "CRIT-003",
+      "title": "إصلاح 54 استدعاءات Frontend بدون endpoints",
+      "description": "تحديد المسارات الصحيحة للاستدعاءات من Frontend وإما إصلاح الاستدعاءات أو إضافة endpoints المفقودة",
+      "priority": "CRITICAL",
+      "impact": "HIGH",
+      "effort": "MEDIUM",
+      "estimated_time": "15-25 hours",
+      "affected_apps": [
+        "apps/app-user",
+        "apps/app-partner",
+        "apps/app-field",
+        "apps/app-captain",
+        "web/webapp",
+        "web/website",
+        "web/dashboards",
+        "libs/api-clients"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة كاملة لجميع 54 استدعاءات من phase2-mapping.json",
+          "output": "frontend-missing-endpoints.json"
+        },
+        {
+          "step": 2,
+          "action": "تحليل كل استدعاء: path, method, service",
+          "validation": "تحديد السبب: مسار خاطئ أم endpoint مفقود"
+        },
+        {
+          "step": 3,
+          "action": "للمسارات الخاطئة: إصلاح paths في Frontend",
+          "files": [
+            "apps/*/src/**/*.ts",
+            "apps/*/src/**/*.tsx",
+            "web/*/src/**/*.ts",
+            "web/*/src/**/*.tsx",
+            "libs/api-clients/**/*.ts"
+          ]
+        },
+        {
+          "step": 4,
+          "action": "للendpoints المفقودة: إضافة endpoints في Backend",
+          "files": [
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "توثيق endpoints الجديدة في OpenAPI",
+          "files": [
+            "contracts/services/*.openapi.yaml"
+          ]
+        },
+        {
+          "step": 6,
+          "action": "اختبار جميع الاستدعاءات",
+          "validation": "جميع الاستدعاءات تعمل بشكل صحيح"
+        }
+      ],
+      "validation": {
+        "criteria": "جميع 54 استدعاءات تعمل بشكل صحيح",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": ["CRIT-001"],
+      "blockers": []
+    },
+    {
+      "id": "CRIT-004",
+      "title": "إصلاح مشكلة المطابقة بين OpenAPI و Backend",
+      "description": "حل مشكلة عدم المطابقة (0 matched operations) بين OpenAPI و Backend",
+      "priority": "CRITICAL",
+      "impact": "HIGH",
+      "effort": "HIGH",
+      "estimated_time": "30-40 hours",
+      "root_cause": "عدم تطابق في: paths format (:id vs {id}), operationId naming, service prefixes",
+      "steps": [
+        {
+          "step": 1,
+          "action": "تحليل أسباب عدم المطابقة: paths, operationIds, methods",
+          "output": "mismatch-analysis.json"
+        },
+        {
+          "step": 2,
+          "action": "توحيد تنسيق paths: استخدام {id} في OpenAPI و :id في Backend",
+          "validation": "paths متطابقة بعد التحويل"
+        },
+        {
+          "step": 3,
+          "action": "توحيد operationId naming convention",
+          "validation": "operationId متطابقة بين OpenAPI و Backend"
+        },
+        {
+          "step": 4,
+          "action": "إضافة @ApiOperation decorators مع operationId في جميع controllers",
+          "files": [
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "التحقق من المطابقة بعد الإصلاحات",
+          "validation": "عدد matched operations > 0"
+        }
+      ],
+      "validation": {
+        "criteria": "عدد matched operations > 400 (80% على الأقل)",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": ["CRIT-001"],
+      "blockers": []
+    }
+  ],
+  "high_priority_actions": [
+    {
+      "id": "HIGH-001",
+      "title": "مراجعة 488 endpoints غير مستخدمة",
+      "description": "مراجعة كل endpoint غير مستخدم وتحديد ما إذا كانت مخططة أم يجب إزالتها",
+      "priority": "HIGH",
+      "impact": "MEDIUM",
+      "effort": "MEDIUM",
+      "estimated_time": "20-30 hours",
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة كاملة لجميع 488 endpoints غير مستخدمة",
+          "output": "unused-endpoints-list.json"
+        },
+        {
+          "step": 2,
+          "action": "تصنيف endpoints: مخططة (planned), قديمة (deprecated), غير مستخدمة (unused)",
+          "output": "unused-endpoints-classification.json"
+        },
+        {
+          "step": 3,
+          "action": "للمخططة: إضافة tasks في backlog",
+          "output": "backlog-items.json"
+        },
+        {
+          "step": 4,
+          "action": "لقديمة/غير مستخدمة: وضع علامة deprecated أو إزالة",
+          "files": [
+            "services/srv-*/src/interfaces/controllers/*.controller.ts",
+            "contracts/services/*.openapi.yaml"
+          ]
+        }
+      ],
+      "validation": {
+        "criteria": "جميع endpoints مصنفة بشكل صحيح",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": ["CRIT-001", "CRIT-004"],
+      "blockers": []
+    },
+    {
+      "id": "HIGH-002",
+      "title": "حل الازدواجيات (Duplications)",
+      "description": "توحيد operationId المكررة ومسارات المكررة",
+      "priority": "HIGH",
+      "impact": "MEDIUM",
+      "effort": "LOW",
+      "estimated_time": "5-10 hours",
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة الازدواجيات من phase3-analysis.json",
+          "output": "duplications-list.json"
+        },
+        {
+          "step": 2,
+          "action": "توحيد operationId المكررة",
+          "files": [
+            "contracts/services/*.openapi.yaml",
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        },
+        {
+          "step": 3,
+          "action": "توحيد المسارات المكررة",
+          "files": [
+            "contracts/services/*.openapi.yaml",
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        }
+      ],
+      "validation": {
+        "criteria": "لا توجد ازدواجيات في operationId أو paths",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": ["CRIT-001"],
+      "blockers": []
+    },
+    {
+      "id": "HIGH-003",
+      "title": "حل التعارضات (Contradictions)",
+      "description": "توحيد التسميات والبيانات المتعارضة",
+      "priority": "HIGH",
+      "impact": "MEDIUM",
+      "effort": "LOW",
+      "estimated_time": "5-10 hours",
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة التعارضات من phase3-analysis.json",
+          "output": "contradictions-list.json"
+        },
+        {
+          "step": 2,
+          "action": "توحيد التسميات المتعارضة",
+          "files": [
+            "contracts/services/*.openapi.yaml",
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        },
+        {
+          "step": 3,
+          "action": "توحيد البيانات المتعارضة",
+          "files": [
+            "contracts/services/*.openapi.yaml",
+            "services/srv-*/src/interfaces/controllers/*.controller.ts"
+          ]
+        }
+      ],
+      "validation": {
+        "criteria": "لا توجد تعارضات في التسميات أو البيانات",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": ["CRIT-001"],
+      "blockers": []
+    },
+    {
+      "id": "HIGH-004",
+      "title": "تصنيف الملفات (File Classification)",
+      "description": "نقل الملفات المرشحة إلى /legacy و /toberemoved",
+      "priority": "HIGH",
+      "impact": "LOW",
+      "effort": "LOW",
+      "estimated_time": "5-10 hours",
+      "steps": [
+        {
+          "step": 1,
+          "action": "استخراج قائمة الملفات المصنفة من phase4-classification.json",
+          "output": "file-classification-list.json"
+        },
+        {
+          "step": 2,
+          "action": "مراجعة كل ملف مصنف",
+          "validation": "تأكد من التصنيف الصحيح"
+        },
+        {
+          "step": 3,
+          "action": "نقل الملفات المرشحة إلى /legacy",
+          "files": [
+            "legacy/**/*"
+          ]
+        },
+        {
+          "step": 4,
+          "action": "نقل الملفات المرشحة إلى /toberemoved",
+          "files": [
+            "toberemoved/**/*"
+          ]
+        }
+      ],
+      "validation": {
+        "criteria": "جميع الملفات المصنفة تم نقلها بشكل صحيح",
+        "check_command": "pwsh scripts/orchestrator/run-cross-layer-audit.ps1"
+      },
+      "dependencies": [],
+      "blockers": []
+    }
+  ],
+  "medium_priority_actions": [],
+  "low_priority_actions": [],
+  "execution_order": [
+    "CRIT-001",
+    "CRIT-004",
+    "CRIT-002",
+    "CRIT-003",
+    "HIGH-001",
+    "HIGH-002",
+    "HIGH-003",
+    "HIGH-004"
+  ],
+  "estimated_total_time": "135-205 hours",
+  "recommended_team_size": 2,
+  "recommended_sprint_duration": "4-6 weeks"
+}

@@ -2,6 +2,7 @@
 # Layer 11: Git Safety Guard
 # ======================================================
 # Orchestrator Charter v1.0 - Git Safety & Branch Protection
+# GIT_MANUAL_ONLY: All git commit/push operations must be manual
 # ======================================================
 
 function Test-BranchProtection {
@@ -49,58 +50,61 @@ function Invoke-SafeGitCommit {
         [string]$ApprovalsDir
     )
     
-    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-        Write-Warn "git not found. Cannot commit."
-        return $false
-    }
+    # ============================================================
+    # GIT_MANUAL_ONLY: This function is DISABLED
+    # All git commit operations must be executed manually
+    # ============================================================
     
+    Write-Host "`n=== GIT_MANUAL_ONLY: Commit Operation Blocked ===" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "The orchestrator cannot execute git commit operations." -ForegroundColor Cyan
+    Write-Host "All git operations must be performed manually from the terminal." -ForegroundColor Cyan
+    Write-Host ""
+    
+    # Show current status and suggested commands
     try {
         Push-Location $RepoRoot | Out-Null
         
-        # Show diff summary
         $diff = git diff --stat 2>$null
         if ($diff) {
-            Write-Host "`n=== Git Diff Summary ===" -ForegroundColor Cyan
+            Write-Host "=== Current Changes Summary ===" -ForegroundColor Cyan
             Write-Host $diff
             Write-Host ""
         }
         
-        # Confirm commit
-        Write-Host "Commit Message: $Message" -ForegroundColor Yellow
-        $confirm = Read-Host "Type 'COMMIT' to proceed, or press Enter to cancel"
-        
-        if ($confirm -ne "COMMIT") {
-            Write-Warn "Git commit cancelled by user."
-            Pop-Location | Out-Null
-            return $false
-        }
-        
-        # Stage all changes
-        git add -A 2>$null
-        
-        # Commit
-        git commit -m $Message 2>$null
-        
-        if ($LASTEXITCODE -eq 0) {
-            Write-Info "Git commit successful: $Message"
-            
-            # Record approval
-            if (Get-Command Record-Approval -ErrorAction SilentlyContinue) {
-                Record-Approval -SessionId $SessionId -Task "git-commit" -Decision "approved" -Notes "Commit: $Message" -ApprovalsDir $ApprovalsDir
+        $status = git status --short 2>$null
+        if ($status) {
+            Write-Host "=== Suggested Manual Git Steps ===" -ForegroundColor Green
+            Write-Host ""
+            Write-Host "1) Review changes:" -ForegroundColor White
+            Write-Host "   git status" -ForegroundColor Gray
+            Write-Host "   git diff" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "2) Stage files:" -ForegroundColor White
+            Write-Host "   git add <paths>" -ForegroundColor Gray
+            Write-Host "   # or: git add -A" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "3) Commit:" -ForegroundColor White
+            Write-Host "   git commit -m `"$Message`"" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "4) Push (if needed):" -ForegroundColor White
+            $branch = git branch --show-current 2>$null
+            if ($branch) {
+                Write-Host "   git push origin $branch" -ForegroundColor Gray
+            } else {
+                Write-Host "   git push origin <branch>" -ForegroundColor Gray
             }
-            
-            Pop-Location | Out-Null
-            return $true
-        } else {
-            Write-Warn "Git commit failed. Check git status."
-            Pop-Location | Out-Null
-            return $false
+            Write-Host ""
         }
+        
+        Pop-Location | Out-Null
     } catch {
-        Write-Warn "Git commit error: $_"
+        Write-Warn "Error showing git status: $_"
         try { Pop-Location | Out-Null } catch { }
-        return $false
     }
+    
+    Write-Warn "Invoke-SafeGitCommit is disabled per GIT_MANUAL_ONLY policy."
+    return $false
 }
 
 function Test-GitPushAllowed {

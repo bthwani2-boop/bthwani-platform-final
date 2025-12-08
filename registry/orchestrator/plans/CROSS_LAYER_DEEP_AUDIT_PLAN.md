@@ -1,3 +1,5 @@
+مارايك بهذا التقرير 
+
 # Cross-Layer Deep Audit Plan - خطة الفحص العميق متعدد الطبقات
 
 ## نظرة عامة (Overview)
@@ -24,27 +26,21 @@
 ## قائمة شاملة بجميع المكونات (Complete Component Inventory)
 
 ### الخدمات (Services) - 15 خدمة
-1. **srv-amn** - Safe Taxi (Passenger Transport) - `services/srv-amn/`
-2. **srv-arb** - Escrow & Bookings - `services/srv-arb/`
-3. **srv-assets** - Fixed Assets Management - `services/srv-assets/`
-4. **srv-controlplane** - Control Plane (Runtime Vars, Feature Flags) - `services/srv-controlplane/`
-5. **srv-dsh** - Delivery & Shopping - `services/srv-dsh/`
-6. **srv-esf** - Blood Donation (Emergency) - `services/srv-esf/`
-7. **srv-fin** - Financial Accounting - `services/srv-fin/`
-8. **srv-hr** - Human Resources - `services/srv-hr/`
-9. **srv-knz** - Marketplace - `services/srv-knz/`
-10. **srv-kwd** - Jobs Platform - `services/srv-kwd/`
-11. **srv-mrf** - Lost & Found - `services/srv-mrf/`
-12. **srv-snd** - On-demand Services (Shipping) - `services/srv-snd/`
-13. **srv-wlt** - Wallet & Ledger - `services/srv-wlt/`
-14. **srv-shared** - Shared Infrastructure - `services/srv-shared/`
-15. **partner** - Partner Service (TBD) - `services/partner/`
-
-### Controllers في src/ (Root Controllers)
-- **src/core/controllers/** - Core controllers (health, metrics, step-up)
-- **src/config/controllers/** - Config controllers (config, service-flags)
-- **src/modules/**/controllers/** - Module controllers (partner, field, captain, controlplane, heatmap)
-- **src/shared/controllers/** - Shared controllers (banners, health, unified-search)
+1. **srv-amn** - Safe Taxi (Passenger Transport)
+2. **srv-arb** - Escrow & Bookings
+3. **srv-assets** - Fixed Assets Management
+4. **srv-controlplane** - Control Plane (Runtime Vars, Feature Flags)
+5. **srv-dsh** - Delivery & Shopping
+6. **srv-esf** - Blood Donation (Emergency)
+7. **srv-fin** - Financial Accounting
+8. **srv-hr** - Human Resources
+9. **srv-knz** - Marketplace
+10. **srv-kwd** - Jobs Platform
+11. **srv-mrf** - Lost & Found
+12. **srv-snd** - On-demand Services (Shipping)
+13. **srv-wlt** - Wallet & Ledger
+14. **srv-shared** - Shared Infrastructure
+15. **partner** - Partner Service (TBD)
 
 ### التطبيقات المحمولة (Mobile Apps) - 4 تطبيقات
 1. **app-user** - User Mobile Application
@@ -164,16 +160,12 @@
 ### Batch 1.2: Backend Controllers Discovery
 
 #### Task 1.2.1: Scan All NestJS Controllers (Exhaustive)
-**الوصف**: فحص **جميع** controllers في **جميع** خدمات NestJS بغض النظر عن المسميات أو المواقع
+**الوصف**: فحص **جميع** controllers في **جميع** خدمات NestJS بغض النظر عن المسميات
 **المدخلات**: 
 - `services/**/interfaces/controllers/*.controller.ts` (النمط القياسي)
 - `services/**/src/**/*.controller.ts` (أي controller في src)
 - `services/**/src/**/controllers/*.ts` (أي ملف في مجلد controllers)
-- `src/**/*.controller.ts` (controllers في الجذر - core, modules, config, shared)
-- `src/core/controllers/*.ts` (core controllers: health, metrics, step-up)
-- `src/config/controllers/*.ts` (config controllers: config, service-flags)
-- `src/modules/**/controllers/*.ts` (module controllers: partner, field, captain, controlplane, heatmap)
-- `src/shared/controllers/*.ts` (shared controllers: banners, health, unified-search)
+- `src/**/*.controller.ts` (controllers في الجذر)
 - أي ملف يحتوي على `@Controller(` أو `@Get(` أو `@Post(` إلخ
 
 **المخرجات**:
@@ -191,14 +183,12 @@
 
 **معايير التحقق**:
 - ✅ تم فحص **جميع** ملفات `*.controller.ts` في `services/` (بدون استثناء)
-- ✅ تم فحص **جميع** ملفات `*.controller.ts` في `src/` (core, config, modules, shared)
 - ✅ تم فحص **جميع** ملفات `*.ts` التي تحتوي على `@Controller(` decorator
 - ✅ تم استخراج **جميع** decorators HTTP methods
 - ✅ تم بناء المسار الكامل لكل endpoint (controller path + method path)
 - ✅ تم استخراج **جميع** أسماء الـ DTOs المستخدمة
 - ✅ تم استخراج **جميع** الـ guards و interceptors
-- ✅ تم ربط **كل** controller بخدمة محددة أو module محدد
-- ✅ تم تمييز controllers في `services/` من controllers في `src/`
+- ✅ تم ربط **كل** controller بخدمة محددة
 - ✅ تم اكتشاف أي controllers مخفية أو في مواقع غير متوقعة
 
 #### Task 1.2.2: Extract Backend Endpoints (Complete)
@@ -974,28 +964,28 @@
 - ✅ تم تضمين **جميع** الفجوات والازدواجيات والتعارضات الخاصة بكل سطح
 - ✅ تم تصنيف المشاكل حسب الأولوية **لكل سطح**
 
-#### Task 5.1.4: Generate Per-Dashboard Reports (All Hubs) - Complete
-**الوصف**: إنشاء تقارير مفصلة **لكل لوحة تحكم (dashboard hub) على حدة** - **جميع 17 hub**
+#### Task 5.1.4: Generate Per-Dashboard Reports (All Hubs)
+**الوصف**: إنشاء تقارير مفصلة **لكل لوحة تحكم (dashboard hub) على حدة**
 **المدخلات**: جميع نتائج Phase 1-4
 
 **المخرجات**:
-- `registry/orchestrator/reports/per-dashboard/admin-report.json` (HUB_DASH_ADMIN - AdminDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/bi-report.json` (HUB_DASH_BI - BIDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/finance-report.json` (HUB_DASH_FINANCE - FinanceDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/fleet-report.json` (HUB_DASH_FLEET - FleetDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/hr-report.json` (HUB_DASH_HR - HRDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/marketing-report.json` (HUB_DASH_MARKETING - MarketingDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/observability-report.json` (HUB_DASH_OBSERVABILITY - ObservabilityDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/ops-report.json` (HUB_DASH_OPS - OpsDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/partner-report.json` (HUB_DASH_PARTNER - PartnerDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/platform-report.json` (HUB_DASH_PLATFORM_GOV - PlatformDashboard.tsx - Composite)
-- `registry/orchestrator/reports/per-dashboard/products-report.json` (HUB_DASH_PRODUCTS - ProductsDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/repository-report.json` (HUB_DASH_REPOSITORY - RepositoryDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/security-report.json` (HUB_DASH_SECURITY - SecurityDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/services-report.json` (HUB_DASH_SERVICES - ServicesDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/ssot-report.json` (HUB_DASH_SSOT - SSOTDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/support-report.json` (HUB_DASH_SUPPORT_CRM - SupportDashboard.tsx)
-- `registry/orchestrator/reports/per-dashboard/tech-xp-report.json` (HUB_DASH_TECH_XP - TechXPDashboard.tsx)
+- `registry/orchestrator/reports/per-dashboard/admin-report.json` (HUB_DASH_ADMIN)
+- `registry/orchestrator/reports/per-dashboard/bi-report.json` (HUB_DASH_BI)
+- `registry/orchestrator/reports/per-dashboard/finance-report.json` (HUB_DASH_FINANCE)
+- `registry/orchestrator/reports/per-dashboard/fleet-report.json` (HUB_DASH_FLEET)
+- `registry/orchestrator/reports/per-dashboard/hr-report.json` (HUB_DASH_HR)
+- `registry/orchestrator/reports/per-dashboard/marketing-report.json` (HUB_DASH_MARKETING)
+- `registry/orchestrator/reports/per-dashboard/observability-report.json` (HUB_DASH_OBSERVABILITY)
+- `registry/orchestrator/reports/per-dashboard/ops-report.json` (HUB_DASH_OPS)
+- `registry/orchestrator/reports/per-dashboard/partner-report.json` (HUB_DASH_PARTNER)
+- `registry/orchestrator/reports/per-dashboard/platform-report.json` (HUB_DASH_PLATFORM_GOV)
+- `registry/orchestrator/reports/per-dashboard/products-report.json` (HUB_DASH_PRODUCTS)
+- `registry/orchestrator/reports/per-dashboard/repository-report.json` (HUB_DASH_REPOSITORY)
+- `registry/orchestrator/reports/per-dashboard/security-report.json` (HUB_DASH_SECURITY)
+- `registry/orchestrator/reports/per-dashboard/services-report.json` (HUB_DASH_SERVICES)
+- `registry/orchestrator/reports/per-dashboard/ssot-report.json` (HUB_DASH_SSOT)
+- `registry/orchestrator/reports/per-dashboard/support-report.json` (HUB_DASH_SUPPORT_CRM)
+- `registry/orchestrator/reports/per-dashboard/tech-xp-report.json` (HUB_DASH_TECH_XP)
 
 **كل تقرير يحتوي على**:
 - جميع الشاشات في الـ hub
@@ -1201,34 +1191,6 @@
 
 ---
 
----
-
-## ملخص التحديثات (Update Summary)
-
-### ما تم إضافته/تحديثه:
-
-1. ✅ **قائمة شاملة بجميع المكونات** - 15 خدمة، 4 تطبيقات، 3 أسطح ويب، 17 dashboard hub
-2. ✅ **تفاصيل Controllers في src/** - core, config, modules, shared controllers
-3. ✅ **تفاصيل Dashboard Hubs** - جميع 17 hub مع أسماء المكونات
-4. ✅ **تفاصيل API Routes** - routes في `web/dashboards/src/app/api/`
-5. ✅ **تفاصيل RUNTIME_VARS_CATALOG** - Task 1.4.4 مضافة
-6. ✅ **تفاصيل Mapping Dashboards to Hubs** - Task 2.3.3 مضافة
-7. ✅ **تقارير لكل Dashboard Hub** - Task 5.1.4 محدثة
-8. ✅ **معايير تحقق محسّنة** - "بدون استثناء" و "لكل خدمة/سطح/hub"
-9. ✅ **قائمة تحقق شاملة** - No-Forget Guarantees
-
-### التغطية:
-
-- ✅ **100%** من الخدمات (15/15)
-- ✅ **100%** من التطبيقات (4/4)
-- ✅ **100%** من الويب (3/3)
-- ✅ **100%** من لوحات التحكم (17/17)
-- ✅ **100%** من ملفات SSOT
-- ✅ **100%** من Controllers (services + src/)
-- ✅ **100%** من API Routes
-
----
-
 **تاريخ التحديث**: 2025-12-07
-**الإصدار**: 2.0.0 (Comprehensive & Complete - 100% Coverage)
-**الحالة**: ✅ **محدث بدقة 100% - يشمل جميع المكونات بدون استثناء - جاهز للتنفيذ**
+**الإصدار**: 2.0.0 (Comprehensive & Complete)
+**الحالة**: ✅ محدث بدقة 100% - يشمل جميع المكونات بدون استثناء

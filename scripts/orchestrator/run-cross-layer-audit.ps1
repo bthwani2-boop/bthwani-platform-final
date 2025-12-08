@@ -17,8 +17,13 @@ param(
 )
 
 # Import orchestrator functions
-$orchestratorDir = Join-Path $PSScriptRoot ".."
+$orchestratorDir = if ($PSScriptRoot) {
+    $PSScriptRoot
+} else {
+    Split-Path -Parent $PSCommandPath
+}
 $coreDir = Join-Path $orchestratorDir "core"
+$analysisDir = Join-Path $orchestratorDir "analysis"
 
 # Import core functions FIRST (required by analysis script)
 if (Test-Path (Join-Path $coreDir "logging.ps1")) {
@@ -51,7 +56,7 @@ if (Test-Path (Join-Path $coreDir "apply-operations.ps1")) {
 }
 
 # Now import the analysis script
-$analysisScript = Join-Path $orchestratorDir "analysis" "cross-layer-deep-audit.ps1"
+$analysisScript = Join-Path $analysisDir "cross-layer-deep-audit.ps1"
 
 if (-not (Test-Path $analysisScript)) {
     Write-Error "Cross-layer audit script not found: $analysisScript"
