@@ -52,8 +52,8 @@ function Get-ChangedFiles {
         $allFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -ErrorAction SilentlyContinue |
             Where-Object {
                 if ($_.LastWriteTime -gt $SinceTime) {
-                    $rel = $_.FullName.Replace($RepoRoot, "").TrimStart('\','/')
-                    $top = ($rel -split '[\\/]', 2)[0]
+                $rel = $_.FullName.Replace($RepoRoot, "").TrimStart('\','/')
+                $top = ($rel -split '[\\/]', 2)[0]
                     return ($top -notin @("node_modules", "dist", "build", ".git", "legacy", "ToBeRemoved"))
                 }
                 return $false

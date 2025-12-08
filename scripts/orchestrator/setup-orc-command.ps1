@@ -39,16 +39,19 @@ if ($profileExists) {
     $existingContent = Get-Content $profilePath -Raw -ErrorAction SilentlyContinue
 }
 
-# Check if ORC function already exists
-if ($existingContent -match "function ORC") {
-    Write-Host "ORC function already exists in profile." -ForegroundColor Yellow
-    $response = Read-Host "Do you want to replace it? (y/N)"
+# Check if ORC/ORCR functions already exist
+$hasOrc = $existingContent -match "function ORC[^R]"
+$hasOrcr = $existingContent -match "function ORCR"
+
+if ($hasOrc -or $hasOrcr) {
+    Write-Host "ORC/ORCR functions already exist in profile." -ForegroundColor Yellow
+    $response = Read-Host "Do you want to replace them? (y/N)"
     if ($response -ne "y" -and $response -ne "Y") {
         Write-Host "Setup cancelled." -ForegroundColor Yellow
         exit 0
     }
     
-    # Remove existing ORC function
+    # Remove existing ORC and ORCR functions
     $lines = $existingContent -split "`n"
     $newLines = @()
     $skipUntilEnd = $false
@@ -91,10 +94,17 @@ if (-not (Test-Path $orcPulsePath)) {
     exit 1
 }
 
-# Add ORC function to profile
-$orcFunction = @"
+# Add ORC and ORCR functions to profile
+$orcFunctions = @"
 
-# --- ORC shortcut for Orchestrator Pulse View ---
+# ======================================================
+# ORCHESTRATOR CONTROL COMMANDS
+# ======================================================
+# ORC  = Universal Orchestrator Control & Health Report (Pulse View)
+# ORCR = Universal Orchestrator Full Re-Activation Run
+# ======================================================
+
+# --- ORC: Orchestrator Pulse View (Instant Health Report) ---
 function ORC {
     param(
         [Parameter(Mandatory = `$false)]
@@ -117,6 +127,66 @@ function ORC {
     }
 }
 
+# --- ORCR: Full Re-Activation Run (Complete Orchestrator Refresh) ---
+function ORCR {
+    param(
+        [Parameter(Mandatory = `$false)]
+        [string]`$RepoRoot = "$repoRoot"
+    )
+
+    Write-Host ""
+    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+    Write-Host " ORCHESTRATOR FULL RE-ACTIVATION RUN (ORCR)" -ForegroundColor Cyan
+    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host "This will perform a complete orchestrator refresh:" -ForegroundColor White
+    Write-Host "  • Global Guards validation (Rule G.1)" -ForegroundColor Gray
+    Write-Host "  • Mode Selection & CHAOTIC Profiles (Rule 0 / G.2)" -ForegroundColor Gray
+    Write-Host "  • Self-Healing Pre-Check" -ForegroundColor Gray
+    Write-Host "  • Full-Root Deep Analysis" -ForegroundColor Gray
+    Write-Host "  • Layer-by-Layer Analysis" -ForegroundColor Gray
+    Write-Host "  • Script Pack + Active Report + Next Step" -ForegroundColor Gray
+    Write-Host "  • Reliability / Anti-Skip / Executive Summary" -ForegroundColor Gray
+    Write-Host ""
+    Write-Host "This will update all state files and pulse data." -ForegroundColor Yellow
+    Write-Host "No Git operations will be performed automatically." -ForegroundColor Green
+    Write-Host ""
+    
+    `$confirm = Read-Host "Continue? (y/N)"
+    if (`$confirm -ne "y" -and `$confirm -ne "Y") {
+        Write-Host "ORCR cancelled." -ForegroundColor Yellow
+        return
+    }
+    
+    Write-Host ""
+    Write-Host "Starting full re-activation run..." -ForegroundColor Cyan
+    Write-Host ""
+    
+    try {
+        # Run orchestrator with full-analysis task
+        # Change to repo root directory first
+        Push-Location `$RepoRoot
+        & pwsh $orchestratorPath -Task "full-analysis" -Mode "analyze"
+        Pop-Location
+        
+        Write-Host ""
+        Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+        Write-Host " ORCR COMPLETED" -ForegroundColor Green
+        Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+        Write-Host ""
+        Write-Host "All orchestrator components have been refreshed." -ForegroundColor Green
+        Write-Host "Run 'ORC' to view the updated pulse status." -ForegroundColor Cyan
+        Write-Host ""
+    }
+    catch {
+        Write-Host "[ORCR] FAILED to run full re-activation." -ForegroundColor Red
+        Write-Warning `$_
+        Write-Host ""
+        Write-Host "Manual alternative:" -ForegroundColor Yellow
+        Write-Host "  pwsh $orchestratorPath -Task `"full-analysis`" -Mode `"analyze`"" -ForegroundColor Gray
+    }
+}
+
 "@
 
 # Append to profile
@@ -124,20 +194,21 @@ $newContent = $existingContent
 if (-not $newContent.EndsWith("`n") -and -not [string]::IsNullOrWhiteSpace($newContent)) {
     $newContent += "`n"
 }
-$newContent += $orcFunction
+$newContent += $orcFunctions
 
 # Write to profile
 try {
     $newContent | Out-File -FilePath $profilePath -Encoding UTF8 -Force
-    Write-Host "✅ ORC function added to PowerShell profile!" -ForegroundColor Green
+    Write-Host "✅ ORC and ORCR functions added to PowerShell profile!" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "Available commands:" -ForegroundColor Cyan
+    Write-Host "  • ORC  - Orchestrator Pulse View (instant health report)" -ForegroundColor White
+    Write-Host "  • ORCR - Full Re-Activation Run (complete refresh)" -ForegroundColor White
     Write-Host ""
     Write-Host "Next steps:" -ForegroundColor Cyan
-    Write-Host "  1. Close and reopen your terminal" -ForegroundColor White
-    Write-Host "  2. Run: ORC" -ForegroundColor White
-    Write-Host ""
-    Write-Host "To test immediately (without restarting terminal):" -ForegroundColor Cyan
-    Write-Host "  . `$PROFILE" -ForegroundColor Gray
-    Write-Host "  ORC" -ForegroundColor Gray
+    Write-Host "  1. Reload profile: . `$PROFILE" -ForegroundColor White
+    Write-Host "  2. Run: ORC  (to view pulse status)" -ForegroundColor White
+    Write-Host "  3. Run: ORCR (for full re-activation if needed)" -ForegroundColor White
     Write-Host ""
 } catch {
     Write-Host "Error writing to profile: $_" -ForegroundColor Red

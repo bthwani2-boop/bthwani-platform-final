@@ -187,7 +187,11 @@ $enforcementPath = Join-Path $ScriptDir "enforcement"
 $monitoringPath = Join-Path $ScriptDir "monitoring"
 if (Test-Path $monitoringPath) {
     . (Join-Path $monitoringPath "metrics-dashboard.ps1")
-    # orc-pulse.ps1 will be loaded when needed (for orc command) or in Phase 0.6
+    # Load orc-pulse.ps1 early - required for Update-OrcPulse calls throughout orchestrator
+    $orcPulsePath = Join-Path $monitoringPath "orc-pulse.ps1"
+    if (Test-Path $orcPulsePath) {
+        . $orcPulsePath
+    }
 }
 
 # Integration
@@ -306,6 +310,31 @@ if ($controlCommand.valid) {
                 Write-Fatal "orc-pulse.ps1 not found at: $orcPulsePath"
             }
             exit 0
+        }
+        "orcr" {
+            # Orchestrator Full Re-Activation Run
+            Write-Host ""
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host " ORCHESTRATOR FULL RE-ACTIVATION RUN (ORCR)" -ForegroundColor Cyan
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host ""
+            Write-Host "Performing complete orchestrator refresh..." -ForegroundColor White
+            Write-Host "This will:" -ForegroundColor Yellow
+            Write-Host "  • Run Global Guards (Rule G.1)" -ForegroundColor Gray
+            Write-Host "  • Run Mode Selection & CHAOTIC Profiles (Rule 0 / G.2)" -ForegroundColor Gray
+            Write-Host "  • Run Self-Healing Pre-Check" -ForegroundColor Gray
+            Write-Host "  • Run Full-Root Deep Analysis" -ForegroundColor Gray
+            Write-Host "  • Run Layer-by-Layer Analysis" -ForegroundColor Gray
+            Write-Host "  • Generate Script Pack + Active Report + Next Step" -ForegroundColor Gray
+            Write-Host "  • Run Reliability / Anti-Skip / Executive Summary" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "No Git operations will be performed automatically." -ForegroundColor Green
+            Write-Host ""
+            
+            # Change task to full-analysis and continue with normal flow
+            $Task = "full-analysis"
+            Write-Info "ORCR: Switching to full-analysis task for complete refresh"
+            # Continue with normal orchestrator flow (don't exit)
         }
     }
 }

@@ -150,24 +150,102 @@ function Invoke-OrchestratorPulseView {
     }
     
     # Get expected components list (even if no pulse data yet)
+    # Organized by orchestrator layers and components
     $expectedComponents = @{
+        # === CORE LAYER (Layer 1) ===
         "OrchestratorCore" = "Core orchestrator activation and state"
         "ImmutableLock" = "Orchestrator immutable lock status"
+        "ConfigLoader" = "Orchestrator configuration loader"
+        "CacheManager" = "Cache management system"
+        "ExecutionTimer" = "Execution timing and performance tracking"
+        "SelfEvaluation" = "Self-evaluation and metrics"
+        "SuccessMetrics" = "Success metrics tracking"
+        "PerformanceOptimizer" = "Performance optimization"
+        "CommandSimplifier" = "Command simplification layer"
+        "HealthChecker" = "Orchestrator health checking"
+        "OrchestratorPathValidator" = "Orchestrator path validation"
+        "SelfHealing" = "Self-healing mechanisms"
+        "RestorePoints" = "Restore points management"
+        "HIIL" = "Human Input Interpretation Layer"
+        "TaskOrganizer" = "Task organization and planning"
+        "PlanManager" = "Plan management system"
+        "RepoStateAssessor" = "Repository state assessment (Rule 0)"
+        "ExecutionFirstEnforcer" = "Execution-first enforcement (Rule 1)"
         "GlobalGuards" = "Global guards validation (Rule G.1)"
+        
+        # === SSoT LAYER (Layer 2) ===
+        "SSoTValidator" = "Single Source of Truth validator"
+        "MasterFilesManager" = "Master files management"
+        "APIValidator" = "API validation"
+        "OperationsUniverseValidator" = "Operations universe validation"
+        "OpenAPILinter" = "OpenAPI linting"
+        
+        # === NAMING LAYER (Layer 3) ===
+        "NamingEnforcer" = "Naming convention enforcement"
+        "NameIndexManager" = "Name index management"
+        "LifecycleHandler" = "Lifecycle handling"
+        
+        # === DEPENDENCIES LAYER (Layer 4) ===
+        "DependencyScanner" = "Dependency scanning"
+        "VersionConflictDetector" = "Version conflict detection"
+        
+        # === ANALYSIS LAYER (Layer 5) ===
+        "FullRootAnalysis" = "Full root analysis"
+        "ReverseLogicalTechnical" = "Reverse logical-technical analysis"
+        "SnapshotGenerator" = "Snapshot generation"
+        "CodeAnalyzer" = "Code analysis"
+        "IncrementalAnalyzer" = "Incremental analysis"
+        
+        # === BLOL LAYER (Layer 6) ===
+        "BusinessLogicGraph" = "Business logic graph"
+        "MissingLogicValidator" = "Missing logic validation"
+        "DataLoader" = "Data loading"
+        
+        # === UI/UX LAYER (Layer 7) ===
+        "UIConsistencyChecker" = "UI consistency checking"
+        
+        # === REPORTS LAYER (Layer 8) ===
+        "ReportManager" = "Report management"
+        "ReportPurger" = "Report purging"
+        "ReportVisualizer" = "Report visualization"
+        "ActiveReportWriter" = "Active report generation"
+        "ExecutiveSummaryBuilder" = "Executive summary generation"
+        
+        # === PROGRESS LAYER (Layer 9) ===
+        "ProgressTracker" = "Progress tracking"
+        "NextStepCalculator" = "Next step calculation"
+        
+        # === DECISIONS LAYER (Layer 10) ===
+        "DecisionPanel" = "Decision panel"
+        "RiskAssessor" = "Risk assessment"
+        
+        # === GUARDS LAYER (Layer 11) ===
+        "PathIndexManager" = "Path index management"
+        "GitSafeGuard" = "Git operations safety guard"
+        "TerminalGuard" = "Terminal operations guard"
+        "ScriptDiscovery" = "Script discovery"
+        "OrchestratorPathGuard" = "Orchestrator path validation guard"
+        
+        # === ENFORCEMENT LAYER (Layer 12) ===
+        "ActivationManager" = "Activation management"
+        "Heartbeat" = "Heartbeat tracking"
+        "AuditTrail" = "Audit trail recording"
+        "AuditTrailWriter" = "Audit trail writing"
+        
+        # === MODE & STRATEGY ===
         "ModeSelector" = "Repo state assessment and mode selection (Rule 0)"
         "CHAOTIC_ANALYZE_ONLY" = "CHAOTIC_ANALYZE_ONLY profile enforcement"
         "SelfHealingWorkflow" = "Self-healing pre-execution check"
-        "HIIL" = "Human Input Interpretation Layer"
         "ContinuousTaskEnforcement" = "Continuous task enforcement (Rule 1.2)"
-        "GitSafeGuard" = "Git operations safety guard"
-        "TerminalGuard" = "Terminal operations guard"
-        "OrchestratorPathGuard" = "Orchestrator path validation guard"
         "ScriptPackGenerator" = "Script pack preparation (Rule 1.4)"
-        "ActiveReportWriter" = "Active report generation"
-        "AuditTrailWriter" = "Audit trail recording"
+        
+        # === INTEGRATION & HOOKS ===
         "PreSessionHook" = "Pre-session hook execution"
         "PostSessionHook" = "Post-session hook execution"
-        "ExecutiveSummaryBuilder" = "Executive summary generation"
+        "HooksManager" = "Hooks management"
+        
+        # === MONITORING ===
+        "MetricsDashboard" = "Metrics dashboard"
     }
     
     # If no pulse data, show expected components as NEVER_RUN
@@ -314,150 +392,163 @@ function Invoke-OrchestratorPulseView {
         }
     }
     
-    # 1. Core & Activation
-    Write-Host "[CORE PULSE]" -ForegroundColor Yellow
-    $coreComponents = $components | Where-Object { $_.Name -match "^(OrchestratorCore|Activation|Immutable)" }
-    if ($coreComponents.Count -eq 0) {
-        Write-Host "  ? OrchestratorCore          : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? ImmutableLock             : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-    } else {
-        foreach ($comp in $coreComponents) {
-            $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
-            $status = if ($data.status) { $data.status } else { "UNKNOWN" }
-            $symbol = Get-StatusSymbol -Status $status
-            $lastRun = if ($data.lastRun) { $data.lastRun } else { "NEVER" }
-            $age = if ($lastRun -ne "NEVER") { Get-PulseAge -LastRun $lastRun } else { "NEVER" }
-            Write-Host "  $symbol $($comp.Name.PadRight(30)) : $status" -ForegroundColor $(if ($status -eq "ACTIVE") { "Green" } else { "Yellow" })
-            Write-Host "     Last Pulse   : $lastRun" -ForegroundColor Gray
-            Write-Host "     Age          : $age" -ForegroundColor Gray
-            if ($data.reasonIdle) {
-                Write-Host "     Reason Idle? : $($data.reasonIdle)" -ForegroundColor Gray
+    # Helper function to display component
+    function Display-Component {
+        param(
+            [string]$Name,
+            [object]$Data,
+            [string]$Description = $null
+        )
+        
+        $status = if ($Data.status) { $Data.status } else { "NEVER_RUN" }
+        $symbol = Get-StatusSymbol -Status $status
+        $lastRun = if ($Data.lastRun) { $Data.lastRun } else { "NEVER" }
+        $age = if ($lastRun -ne "NEVER") { Get-PulseAge -LastRun $lastRun } else { "NEVER" }
+        $lastResult = if ($Data.lastResult) { $Data.lastResult } else { "UNKNOWN" }
+        
+        $color = switch ($status) {
+            "ACTIVE" { "Green" }
+            "ERROR" { "Red" }
+            "IDLE" { "Yellow" }
+            default { "Yellow" }
+        }
+        
+        Write-Host "  $symbol $($Name.PadRight(30)) : $status" -ForegroundColor $color
+        if ($Description) {
+            Write-Host "     Description : $Description" -ForegroundColor Gray
+        }
+        if ($lastRun -ne "NEVER") {
+            Write-Host "     Last Run     : $lastRun ($age)" -ForegroundColor Gray
+            if ($lastResult -ne "UNKNOWN") {
+                Write-Host "     Result       : $lastResult" -ForegroundColor $(if ($lastResult -eq "PASS") { "Green" } else { "Yellow" })
             }
         }
+        if ($Data.reasonIdle) {
+            Write-Host "     Reason Idle? : $($Data.reasonIdle)" -ForegroundColor Gray
+        }
     }
-    Write-Host ""
     
-    # 2. Guards Pulse
-    Write-Host "[GUARDS PULSE]" -ForegroundColor Yellow
-    $guardComponents = $components | Where-Object { $_.Name -match "(Guard|Validator|Protection)" }
-    if ($guardComponents.Count -eq 0) {
-        Write-Host "  ? GlobalGuards              : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? GitSafeGuard              : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? TerminalGuard             : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-    } else {
-        foreach ($comp in $guardComponents) {
-            $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
-            $status = if ($data.status) { $data.status } else { "UNKNOWN" }
-            $symbol = Get-StatusSymbol -Status $status
-            $lastRun = if ($data.lastRun) { $data.lastRun } else { "NEVER" }
-            $lastResult = if ($data.lastResult) { $data.lastResult } else { "UNKNOWN" }
-            $color = if ($status -eq "ACTIVE") { "Green" } elseif ($status -eq "ERROR") { "Red" } else { "Yellow" }
-            Write-Host "  $symbol $($comp.Name.PadRight(30)) : $status" -ForegroundColor $color
-            Write-Host "     Last Run     : $lastRun" -ForegroundColor Gray
-            Write-Host "     Result       : $lastResult" -ForegroundColor $(if ($lastResult -eq "PASS") { "Green" } else { "Yellow" })
-            if ($data.reasonIdle) {
-                Write-Host "     Reason Idle? : $($data.reasonIdle)" -ForegroundColor Gray
+    # Helper function to display layer section
+    function Display-LayerSection {
+        param(
+            [string]$LayerName,
+            [array]$ComponentNames,
+            [array]$Components,
+            [hashtable]$ExpectedComponents
+        )
+        
+        Write-Host "[$LayerName]" -ForegroundColor Yellow
+        
+        $foundAny = $false
+        foreach ($compName in $ComponentNames) {
+            $comp = $Components | Where-Object { $_.Name -eq $compName }
+            if ($comp) {
+                $foundAny = $true
+                $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
+                $desc = if ($ExpectedComponents.ContainsKey($compName)) { $ExpectedComponents[$compName] } else { $null }
+                Display-Component -Name $compName -Data $data -Description $desc
+            } elseif ($ExpectedComponents.ContainsKey($compName)) {
+                # Show as NEVER_RUN if expected but not found
+                $desc = $ExpectedComponents[$compName]
+                Display-Component -Name $compName -Data @{status="NEVER_RUN"; reasonIdle="Not executed yet"} -Description $desc
             }
         }
+        
+        if (-not $foundAny) {
+            Write-Host "  (No components with pulse data)" -ForegroundColor Gray
+        }
+        Write-Host ""
     }
-    Write-Host ""
     
-    # 3. Mode & Profiles Pulse
-    Write-Host "[MODE & PROFILES PULSE]" -ForegroundColor Yellow
-    $modeComponents = $components | Where-Object { $_.Name -match "(Mode|Profile|HIIL|CHAOTIC)" }
-    if ($modeComponents.Count -eq 0) {
-        Write-Host "  ? ModeSelector              : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? CHAOTIC_ANALYZE_ONLY     : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? HIIL                      : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-    } else {
-        foreach ($comp in $modeComponents) {
-            $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
-            $status = if ($data.status) { $data.status } else { "UNKNOWN" }
-            $symbol = Get-StatusSymbol -Status $status
-            $lastRun = if ($data.lastRun) { $data.lastRun } else { "NEVER" }
-            Write-Host "  $symbol $($comp.Name.PadRight(30)) : $status" -ForegroundColor $(if ($status -eq "ACTIVE" -or $status -eq "ENFORCED") { "Green" } else { "Yellow" })
-            Write-Host "     Last Run     : $lastRun" -ForegroundColor Gray
-            if ($data.reasonIdle) {
-                Write-Host "     Reason Idle? : $($data.reasonIdle)" -ForegroundColor Gray
-            }
-        }
-    }
-    Write-Host ""
+    # === LAYER 1: CORE ===
+    Display-LayerSection -LayerName "LAYER 1: CORE" `
+        -ComponentNames @("OrchestratorCore", "ImmutableLock", "ConfigLoader", "CacheManager", "ExecutionTimer", "SelfEvaluation", "SuccessMetrics", "PerformanceOptimizer", "CommandSimplifier", "HealthChecker", "OrchestratorPathValidator", "SelfHealing", "RestorePoints", "HIIL", "TaskOrganizer", "PlanManager", "RepoStateAssessor", "ExecutionFirstEnforcer", "GlobalGuards") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
     
-    # 4. Self-Healing Pulse
-    Write-Host "[SELF-HEALING PULSE]" -ForegroundColor Yellow
-    $healingComponents = $components | Where-Object { $_.Name -match "(SelfHealing|Degradation)" }
-    if ($healingComponents.Count -eq 0) {
-        Write-Host "  ? SelfHealingWorkflow        : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-    } else {
-        foreach ($comp in $healingComponents) {
-            $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
-            $status = if ($data.status) { $data.status } else { "UNKNOWN" }
-            $symbol = Get-StatusSymbol -Status $status
-            $lastRun = if ($data.lastRun) { $data.lastRun } else { "NEVER" }
-            Write-Host "  $symbol $($comp.Name.PadRight(30)) : $status" -ForegroundColor $(if ($status -eq "READY" -or $status -eq "HEALTHY") { "Green" } elseif ($status -eq "DEGRADED") { "Red" } else { "Yellow" })
-            Write-Host "     Last Run     : $lastRun" -ForegroundColor Gray
-            if ($data.reasonIdle) {
-                Write-Host "     Reason Idle? : $($data.reasonIdle)" -ForegroundColor Gray
-            }
-        }
-    }
-    Write-Host ""
+    # === MODE & STRATEGY ===
+    Display-LayerSection -LayerName "MODE & STRATEGY" `
+        -ComponentNames @("ModeSelector", "CHAOTIC_ANALYZE_ONLY", "SelfHealingWorkflow", "ContinuousTaskEnforcement", "ScriptPackGenerator") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
     
-    # 5. Reporting Pulse
-    Write-Host "[REPORTING PULSE]" -ForegroundColor Yellow
-    $reportComponents = $components | Where-Object { $_.Name -match "(Report|ScriptPack|Executive)" }
-    if ($reportComponents.Count -eq 0) {
-        Write-Host "  ? ActiveReportWriter         : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? ScriptPackGenerator        : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-    } else {
-        foreach ($comp in $reportComponents) {
-            $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
-            $status = if ($data.status) { $data.status } else { "UNKNOWN" }
-            $symbol = Get-StatusSymbol -Status $status
-            $lastRun = if ($data.lastRun) { $data.lastRun } else { "NEVER" }
-            Write-Host "  $symbol $($comp.Name.PadRight(30)) : $status" -ForegroundColor $(if ($status -eq "ACTIVE") { "Green" } else { "Yellow" })
-            Write-Host "     Last Run     : $lastRun" -ForegroundColor Gray
-            if ($data.reasonIdle) {
-                Write-Host "     Reason Idle? : $($data.reasonIdle)" -ForegroundColor Gray
-            }
-        }
-    }
-    Write-Host ""
+    # === LAYER 2: SSoT ===
+    Display-LayerSection -LayerName "LAYER 2: SSoT (Single Source of Truth)" `
+        -ComponentNames @("SSoTValidator", "MasterFilesManager", "APIValidator", "OperationsUniverseValidator", "OpenAPILinter") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
     
-    # 6. Hooks & Audit Pulse
-    Write-Host "[HOOKS & AUDIT PULSE]" -ForegroundColor Yellow
-    $hookComponents = $components | Where-Object { $_.Name -match "(Hook|Audit|Trail)" }
-    if ($hookComponents.Count -eq 0) {
-        Write-Host "  ? AuditTrailWriter           : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-        Write-Host "  ? PreSessionHook            : NEVER_RUN" -ForegroundColor Yellow
-        Write-Host "     Reason Idle? : Run orchestrator to initialize" -ForegroundColor Gray
-    } else {
-        foreach ($comp in $hookComponents) {
-            $data = if ($comp.Value -is [PSCustomObject]) { $comp.Value } else { $comp.Value }
-            $status = if ($data.status) { $data.status } else { "UNKNOWN" }
-            $symbol = Get-StatusSymbol -Status $status
-            $lastRun = if ($data.lastRun) { $data.lastRun } else { "NEVER" }
-            Write-Host "  $symbol $($comp.Name.PadRight(30)) : $status" -ForegroundColor $(if ($status -eq "ACTIVE" -or $status -eq "REGISTERED") { "Green" } else { "Yellow" })
-            Write-Host "     Last Run     : $lastRun" -ForegroundColor Gray
-            if ($data.reasonIdle) {
-                Write-Host "     Reason Idle? : $($data.reasonIdle)" -ForegroundColor Gray
-            }
-        }
-    }
-    Write-Host ""
+    # === LAYER 3: NAMING ===
+    Display-LayerSection -LayerName "LAYER 3: NAMING" `
+        -ComponentNames @("NamingEnforcer", "NameIndexManager", "LifecycleHandler") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 4: DEPENDENCIES ===
+    Display-LayerSection -LayerName "LAYER 4: DEPENDENCIES" `
+        -ComponentNames @("DependencyScanner", "VersionConflictDetector") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 5: ANALYSIS ===
+    Display-LayerSection -LayerName "LAYER 5: ANALYSIS" `
+        -ComponentNames @("FullRootAnalysis", "ReverseLogicalTechnical", "SnapshotGenerator", "CodeAnalyzer", "IncrementalAnalyzer") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 6: BLOL ===
+    Display-LayerSection -LayerName "LAYER 6: BLOL (Business Logic)" `
+        -ComponentNames @("BusinessLogicGraph", "MissingLogicValidator", "DataLoader") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 7: UI/UX ===
+    Display-LayerSection -LayerName "LAYER 7: UI/UX" `
+        -ComponentNames @("UIConsistencyChecker") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 8: REPORTS ===
+    Display-LayerSection -LayerName "LAYER 8: REPORTS" `
+        -ComponentNames @("ReportManager", "ReportPurger", "ReportVisualizer", "ActiveReportWriter", "ExecutiveSummaryBuilder") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 9: PROGRESS ===
+    Display-LayerSection -LayerName "LAYER 9: PROGRESS" `
+        -ComponentNames @("ProgressTracker", "NextStepCalculator") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 10: DECISIONS ===
+    Display-LayerSection -LayerName "LAYER 10: DECISIONS" `
+        -ComponentNames @("DecisionPanel", "RiskAssessor") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 11: GUARDS ===
+    Display-LayerSection -LayerName "LAYER 11: GUARDS" `
+        -ComponentNames @("PathIndexManager", "GitSafeGuard", "TerminalGuard", "ScriptDiscovery", "OrchestratorPathGuard") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === LAYER 12: ENFORCEMENT ===
+    Display-LayerSection -LayerName "LAYER 12: ENFORCEMENT" `
+        -ComponentNames @("ActivationManager", "Heartbeat", "AuditTrail", "AuditTrailWriter") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === INTEGRATION & HOOKS ===
+    Display-LayerSection -LayerName "INTEGRATION & HOOKS" `
+        -ComponentNames @("PreSessionHook", "PostSessionHook", "HooksManager") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
+    
+    # === MONITORING ===
+    Display-LayerSection -LayerName "MONITORING" `
+        -ComponentNames @("MetricsDashboard") `
+        -Components $components `
+        -ExpectedComponents $expectedComponents
     
     # 7. Summary
     Write-Host "[SUMMARY]" -ForegroundColor Yellow

@@ -281,7 +281,12 @@ function Invoke-AutoRepairLoop {
     if ($currentErrors.Count -gt 0) {
         Write-Warn "  ⚠️ Some errors remain after $MaxIterations iterations"
         $repairLog.finalStatus = "partial"
-        $repairLog.remainingErrors = $currentErrors
+        # Safely add remainingErrors property if it doesn't exist
+        if (-not ($repairLog | Get-Member -Name "remainingErrors" -ErrorAction SilentlyContinue)) {
+            Add-Member -InputObject $repairLog -MemberType NoteProperty -Name "remainingErrors" -Value $currentErrors
+        } else {
+            $repairLog.remainingErrors = $currentErrors
+        }
     }
     
     return $repairLog

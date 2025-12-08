@@ -308,6 +308,14 @@ function Process-ControlCommand {
         }
     }
     
+    # ORCR (Orchestrator Full Re-Activation Run)
+    if ($commandUpper -eq "ORCR" -or $commandUpper -eq "REACTIVATE") {
+        return [PSCustomObject]@{
+            action = "orcr"
+            valid = $true
+        }
+    }
+    
     return [PSCustomObject]@{
         action = "unknown"
         valid = $false
