@@ -1,0 +1,44 @@
+========================================
+أوامر تشغيل الفحص العميق الشامل
+Deep Cross-Layer Audit - Ready Commands
+========================================
+
+📋 الأمر الكامل (نسخ ولصق مباشر):
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\generate-complete-file-inventory.ps1 && npx tsx scripts\deep-cross-layer-audit-comprehensive.ts --update-inventory
+
+
+📋 أو استخدام السكربت المساعد:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform
+pwsh -ExecutionPolicy Bypass -File scripts\run-deep-audit.ps1
+
+
+📋 الفحص فقط (بدون تحديث الجرد - أسرع):
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && npx tsx scripts\deep-cross-layer-audit-comprehensive.ts
+
+
+📋 تحديث الجرد فقط:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\generate-complete-file-inventory.ps1
+
+
+========================================
+التحقق من النتائج:
+========================================
+
+# عرض ملخص الفحص
+Get-Content registry\orchestrator\reports\deep-audit-summary.md
+
+# التحقق من عدد الملفات
+(Get-Content registry\FILE_INVENTORY_COMPLETE.txt | Measure-Object -Line).Lines
+
+# التحقق من وجود التقرير
+Test-Path registry\orchestrator\reports\deep-audit-comprehensive.json
+
+========================================

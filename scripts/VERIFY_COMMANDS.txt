@@ -1,0 +1,54 @@
+========================================
+أوامر التحقق من النتائج وتحديث الجرد
+Audit Verification Commands
+========================================
+
+📋 التحقق فقط (بدون تحديث):
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\verify-audit-results.ps1
+
+
+📋 التحقق + تحديث الجرد:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\verify-audit-results.ps1 -UpdateInventory
+
+
+📋 التحقق مع تفاصيل + تقرير:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\verify-audit-results.ps1 -ShowDetails -GenerateReport
+
+
+📋 التحقق الكامل (كل شيء):
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\verify-audit-results.ps1 -UpdateInventory -ShowDetails -GenerateReport
+
+
+📋 عرض المساعدة:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\verify-audit-results.ps1 -Help
+
+
+========================================
+التحقق اليدوي من الملفات:
+========================================
+
+# التحقق من وجود ملفات الفحص
+Test-Path registry\orchestrator\reports\deep-audit-comprehensive.json
+Test-Path registry\orchestrator\reports\deep-audit-summary.md
+
+# التحقق من وجود ملفات الجرد
+Test-Path registry\FILE_INVENTORY_COMPLETE.json
+Test-Path registry\FILE_INVENTORY_COMPLETE.txt
+
+# عرض عدد الملفات
+(Get-Content registry\FILE_INVENTORY_COMPLETE.txt | Measure-Object -Line).Lines
+
+# عرض حجم ملف الفحص
+(Get-Item registry\orchestrator\reports\deep-audit-comprehensive.json).Length / 1MB
+
+========================================

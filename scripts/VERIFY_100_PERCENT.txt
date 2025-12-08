@@ -1,0 +1,34 @@
+========================================
+التحقق من دقة ملفات الجرد 100%
+100% Digital Accuracy Verification
+========================================
+
+📋 الأمر السريع:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\check-inventory-100-percent.ps1
+
+
+📋 التحقق مع الإصلاح التلقائي:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\verify-inventory-accuracy.ps1 -Fix
+
+
+📋 التحقق اليدوي السريع:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform
+$git = (git ls-files).Count
+$json = ((Get-Content registry\FILE_INVENTORY_COMPLETE.json -Raw | ConvertFrom-Json).files).Count
+$txt = (Get-Content registry\FILE_INVENTORY_COMPLETE.txt | Where-Object { $_.Trim() -ne '' }).Count
+Write-Host "Git: $git | JSON: $json | TXT: $txt"
+if ($git -eq $json -and $git -eq $txt) { Write-Host "✓ 100% MATCH" -ForegroundColor Green } else { Write-Host "✗ MISMATCH" -ForegroundColor Red }
+
+
+📋 تحديث الجرد إذا كان غير دقيق:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\generate-complete-file-inventory.ps1
+
+========================================
