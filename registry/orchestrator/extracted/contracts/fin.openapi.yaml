@@ -1,0 +1,2645 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - FIN Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/fin/settlements:
+    get:
+      operationId: partner_settlements_list
+      summary: Settlement batches for store
+      description: Settlement batches for store
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Settlement batches for store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_settlements
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Security)
+      x-rbac-role: partner_finance
+    post:
+      operationId: fin_settlement_create
+      summary: Create settlement batch
+      description: Builds a new settlement batch awaiting finance approval
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_settlement_batch
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+  /fin/cod/controls:
+    patch:
+      operationId: fin_cod_controls_update
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CODControls'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Update COD settlement controls..
+      x-action-id: update_cod_controls
+      x-guards: PASS(Idem,Allowlist,Problem,Step-Up)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CODControlsUpdate'
+  /fin/exports:
+    post:
+      operationId: fin_export_create
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Create finance export job..
+      x-action-id: create_export
+      x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportCreateRequest'
+  /fin/exports/{id}:
+    get:
+      operationId: fin_export_get
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Fetch finance export details..
+      x-action-id: get_export
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: finance
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /fin/ledger/entries:
+    get:
+      operationId: fin_ledger_entries_list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerEntryList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: List general ledger entries..
+      x-action-id: list_ledger
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: finance
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /fin/ledger/journal:
+    post:
+      operationId: fin_journal_post
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalPostResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Post manual journal entry..
+      x-action-id: post_journal_entry
+      x-guards: PASS(Idem,Allowlist,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JournalPostRequest'
+  /fin/payouts:
+    get:
+      operationId: fin_payouts_list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayoutList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: List payout runs..
+      x-action-id: list_payouts
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: finance
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: fin_payout_create
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Create payout run..
+      x-action-id: create_payout
+      x-guards: PASS(Idem,Allowlist,Problem,Step-Up,DualSign,Audit-Immutable)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutCreateRequest'
+  /fin/payouts/{id}:
+    get:
+      operationId: fin_payout_get
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Fetch payout run details..
+      x-action-id: load_payout
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: finance
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /fin/reconcile/run:
+    post:
+      operationId: fin_reconcile_run
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconcileRunResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Trigger reconciliation run..
+      x-action-id: run_reconcile
+      x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReconcileRunRequest'
+  /fin/reports/kpis:
+    get:
+      operationId: fin_reports_kpis
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KPIs'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Retrieve finance KPI report..
+      x-action-id: load_fin_kpis
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: finance
+  /fin/settlements:
+    get:
+      operationId: fin_settlements_list
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: List settlement batches..
+      x-action-id: list_settlements
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: finance
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: fin_settlement_create
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Create settlement batch..
+      x-action-id: create_settlement_batch
+      x-guards: PASS(Idem,Allowlist,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementCreateRequest'
+  /fin/settlements/{id}:
+    get:
+      operationId: fin_settlement_get
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Fetch settlement batch details..
+      x-action-id: load_settlement
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: finance
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /fin/settlements/{id}/approve:
+    post:
+      operationId: fin_settlement_approve
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Approve settlement batch..
+      x-action-id: approve_settlement
+      x-guards: PASS(Idem,PathParam,Step-Up,DualSign,Audit-Immutable)
+      x-rbac-role: finance
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveRequest'
+  /fin/ledger/accounts:
+    post:
+      operationId: fin_create_ledger_account
+      summary: Create ledger account
+      description: Create a new ledger account in chart of accounts
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLedgerAccountRequest'
+      responses:
+        '201':
+          description: Ledger account created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerAccount'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_ledger_account
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: fin_list_ledger_accounts
+      summary: List all ledger accounts
+      description: List all ledger accounts
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+      responses:
+        '200':
+          description: Ledger accounts list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LedgerAccount'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_ledger_accounts
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: admin
+  /fin/ledger/accounts/tree:
+    get:
+      operationId: fin_get_chart_of_accounts_tree
+      summary: Get chart of accounts tree
+      description: Get hierarchical chart of accounts tree
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Chart of accounts tree
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerAccountTree'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_chart_of_accounts_tree
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /fin/ledger/accounts/{id}:
+    get:
+      operationId: fin_get_ledger_account
+      summary: Get ledger account by ID
+      description: Get ledger account details by ID
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Ledger account found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerAccount'
+        '404':
+          description: Ledger account not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_ledger_account
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /fin/journal:
+    post:
+      operationId: fin_create_journal_entry
+      summary: Create journal entry
+      description: Create a new journal entry
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJournalEntryRequest'
+      responses:
+        '201':
+          description: Journal entry created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /fin/journal/{id}:
+    get:
+      operationId: fin_get_journal_entry
+      summary: Get journal entry by ID
+      description: Get journal entry details by ID
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Journal entry found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        '404':
+          description: Journal entry not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+    post:
+      operationId: fin_post_journal_entry
+      summary: Post journal entry
+      description: Post a journal entry to ledger
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Journal entry posted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: post_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /fin/journal/{id}/reverse:
+    post:
+      operationId: fin_reverse_journal_entry
+      summary: Reverse journal entry
+      description: Reverse a posted journal entry
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Journal entry reversed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: reverse_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /fin/parties:
+    post:
+      operationId: fin_create_party
+      summary: Create party
+      description: Create a new financial party
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePartyRequest'
+      responses:
+        '201':
+          description: Party created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Party'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_party
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: fin_list_parties
+      summary: List parties
+      description: List all financial parties
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+      responses:
+        '200':
+          description: Parties list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Party'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_parties
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: admin
+  /fin/parties/{id}:
+    get:
+      operationId: fin_get_party
+      summary: Get party by ID
+      description: Get party details by ID
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Party found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Party'
+        '404':
+          description: Party not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_party
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: admin
+  /fin/export/payroll:
+    post:
+      operationId: fin_export_payroll
+      summary: Export payroll data
+      description: Export payroll data for processing
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payroll_run_id:
+                  type: string
+      responses:
+        '200':
+          description: Payroll data exported
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: export_payroll
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /fin/export/settlement:
+    post:
+      operationId: fin_export_settlement
+      summary: Export settlement data
+      description: Export settlement data for processing
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                settlement_batch_id:
+                  type: string
+      responses:
+        '200':
+          description: Settlement data exported
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: export_settlement
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/fin/admin/settlements:
+    get:
+      operationId: fin_settlements_list
+      summary: List settlement batches
+      description: Provides paginated settlement batches with filters for finance
+        teams
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_settlements
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: finance
+  /api/fin/cod/controls:
+    patch:
+      operationId: fin_cod_controls_update
+      summary: Update COD settlement controls
+      description: Updates cash-on-delivery risk controls and thresholds managed by
+        finance
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CODControlsUpdate'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CODControls'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_cod_controls
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up)
+      x-rbac-role: finance
+  /api/fin/exports:
+    post:
+      operationId: fin_export_create
+      summary: Create finance export job
+      description: Starts an asynchronous finance export and returns its tracking
+        reference
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_export
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,PrivacyExport)
+      x-rbac-role: finance
+  /api/fin/exports/{id}:
+    get:
+      operationId: fin_export_get
+      summary: Fetch finance export details
+      description: Loads the status and download metadata for a finance export job
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_export
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam)
+      x-rbac-role: finance
+  /api/fin/ledger/entries:
+    get:
+      operationId: fin_ledger_entries_list
+      summary: List general ledger entries
+      description: Provides paginated general ledger entries filtered by cursor parameters
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LedgerEntryList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_ledger
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: finance
+  /api/fin/ledger/journal:
+    post:
+      operationId: fin_journal_post
+      summary: Post manual journal entry
+      description: Records a balanced manual journal entry with audit and step-up
+        controls
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JournalPostRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalPostResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: post_journal_entry
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/payouts:
+    get:
+      operationId: fin_payouts_list
+      summary: List payout runs
+      description: Returns paginated payout batches with optional cursor controls
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayoutList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_payouts
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Pagination)
+      x-rbac-role: finance
+    post:
+      operationId: fin_payout_create
+      summary: Create payout run
+      description: Initiates a new payout batch for suppliers with dual approval controls
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_payout
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,DualSign,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/payouts/{id}:
+    get:
+      operationId: fin_payout_get
+      summary: Fetch payout run details
+      description: Retrieves status, totals, and audit info for a payout batch
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_payout
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam)
+      x-rbac-role: finance
+  /api/fin/reconcile/run:
+    post:
+      operationId: fin_reconcile_run
+      summary: Trigger reconciliation run
+      description: Launches an on-demand reconciliation process across ledgers and
+        payouts
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReconcileRunRequest'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconcileRunResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: run_reconcile
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Audit-Immutable)
+      x-rbac-role: finance
+  /api/fin/reports/kpis:
+    get:
+      operationId: fin_reports_kpis
+      summary: Retrieve finance KPI report
+      description: Returns current finance key performance indicator metrics for dashboards
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KPIs'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_fin_kpis
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem)
+      x-rbac-role: finance
+  /api/fin/settlements/{id}:
+    get:
+      operationId: fin_settlement_get
+      summary: Fetch settlement batch details
+      description: Retrieves totals, approvals, and status for a settlement batch
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_settlement
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam)
+      x-rbac-role: finance
+  /api/fin/settlements/{id}/approve:
+    post:
+      operationId: fin_settlement_approve
+      summary: Approve settlement batch
+      description: Finalizes a settlement batch after dual approval and audit checks
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementApproveRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_settlement
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,DualSign,Audit-Immutable)
+      x-rbac-role: finance
+  /api/finance/reports:
+    get:
+      operationId: fin_reports_list
+      summary: List user reports
+      description: 'List financial reports available to the authenticated user.
+
+
+        Service Scope: FIN
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-reports
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum:
+          - transaction
+          - settlement
+          - payout
+          - refund
+        description: Filter by report type
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinancialReport'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_report_create
+      summary: Generate financial report
+      description: 'Generate a new financial report for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-reports
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
+      responses:
+        '201':
+          description: Report generation initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/reports/{report_id}:
+    get:
+      operationId: fin_report_status
+      summary: Get report status
+      description: 'Get the status and details of a specific financial report.
+
+
+        Service Scope: FIN
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-reports
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Report ID
+      responses:
+        '200':
+          description: Report details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/settlements/requests:
+    get:
+      operationId: fin_settlement_requests
+      summary: List settlement requests
+      description: 'List settlement requests available to the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-settlements
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - processing
+          - completed
+        description: Filter by settlement status
+      responses:
+        '200':
+          description: List of settlement requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SettlementRequest'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/settlements/{settlement_id}/accept:
+    post:
+      operationId: fin_settlement_accept
+      summary: Accept settlement
+      description: 'Accept a settlement request.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-settlements
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: settlement_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Settlement ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptSettlementRequest'
+      responses:
+        '200':
+          description: Settlement accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/settlements/{settlement_id}/cancel:
+    post:
+      operationId: fin_settlement_cancel
+      summary: Cancel settlement
+      description: 'Cancel a pending settlement request.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-settlements
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: settlement_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Settlement ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelSettlementRequest'
+      responses:
+        '200':
+          description: Settlement cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/budgets/user:
+    get:
+      operationId: fin_budget_monitor
+      summary: Get user budget
+      description: 'Get current budget status and spending for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-budget
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Budget information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBudget'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: fin_budget_update
+      summary: Update user budget
+      description: 'Update budget settings for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-budget
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: Budget updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserBudget'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/payments:
+    get:
+      operationId: fin_payments_list
+      summary: List user payments
+      description: 'List payment transactions for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payments
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - processing
+          - completed
+          - failed
+          - cancelled
+        description: Filter by payment status
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: List of payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payment'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_payment_request
+      summary: Request payment
+      description: 'Request a new payment transaction.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payments
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Payment request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/payments/{payment_id}:
+    get:
+      operationId: fin_payment_get
+      summary: Get payment details
+      description: 'Get detailed information about a specific payment.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payments
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: payment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Payment ID
+      responses:
+        '200':
+          description: Payment details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/payments/{payment_id}/cancel:
+    post:
+      operationId: fin_payment_cancel
+      summary: Cancel payment
+      description: 'Cancel a pending payment request.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payments
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: payment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Payment ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelPaymentRequest'
+      responses:
+        '200':
+          description: Payment cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/refunds:
+    get:
+      operationId: fin_refund_list
+      summary: List user refunds
+      description: 'List refund requests for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-refunds
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - approved
+          - processing
+          - completed
+          - rejected
+        description: Filter by refund status
+      responses:
+        '200':
+          description: List of refunds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Refund'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_refund_request
+      summary: Request refund
+      description: 'Request a refund for a completed transaction.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-refunds
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRefundRequest'
+      responses:
+        '201':
+          description: Refund request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/refunds/{refund_id}:
+    get:
+      operationId: fin_refund_detail
+      summary: Get refund details
+      description: 'Get detailed information about a specific refund.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-refunds
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: refund_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Refund ID
+      responses:
+        '200':
+          description: Refund details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/refunds/{refund_id}/cod:
+    post:
+      operationId: fin_refund_cod
+      summary: Process COD refund
+      description: 'Process cash on delivery refund.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-refunds
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: refund_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Refund ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessCODRefundRequest'
+      responses:
+        '200':
+          description: COD refund processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/statements:
+    get:
+      operationId: fin_statements_list
+      summary: List user statements
+      description: 'List financial statements available to the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-statements
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: period
+        in: query
+        schema:
+          type: string
+          enum:
+          - monthly
+          - quarterly
+          - yearly
+        description: Statement period
+      - name: year
+        in: query
+        schema:
+          type: integer
+        description: Year for statements
+      responses:
+        '200':
+          description: List of statements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinancialStatement'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/statements/{statement_id}:
+    get:
+      operationId: fin_statement_detail
+      summary: Get statement details
+      description: 'Get detailed financial statement.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-statements
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: statement_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Statement ID
+      responses:
+        '200':
+          description: Statement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinancialStatement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/payment-methods:
+    get:
+      operationId: fin_payment_methods_list
+      summary: List payment methods
+      description: 'List available payment methods for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payment-methods
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: active_only
+        in: query
+        schema:
+          type: boolean
+          default: true
+        description: Filter only active payment methods
+      responses:
+        '200':
+          description: List of payment methods
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PaymentMethod'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_payment_method_add
+      summary: Add payment method
+      description: 'Add a new payment method for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-user:finance-payment-methods
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddPaymentMethodRequest'
+      responses:
+        '201':
+          description: Payment method added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethod'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/subscriptions/{subscription_id}:
+    get:
+      operationId: fin_subscription_status
+      summary: Get subscription status
+      description: 'Get status of a specific subscription.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-subscriptions
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: subscription_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Subscription ID
+      responses:
+        '200':
+          description: Subscription status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/payouts:
+    get:
+      operationId: fin_payouts_list
+      summary: List user payouts
+      description: 'List payout transactions for the authenticated user.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payouts
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - processing
+          - completed
+          - failed
+          - cancelled
+        description: Filter by payout status
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: List of payouts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payout'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: fin_payout_create
+      summary: Request payout
+      description: 'Request a new payout transaction.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payouts
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePayoutRequest'
+      responses:
+        '201':
+          description: Payout request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/finance/payouts/{payout_id}:
+    get:
+      operationId: fin_payout_status
+      summary: Get payout status
+      description: 'Get status and details of a specific payout.
+
+
+        Service Scope: FIN+WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:finance-payouts
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: payout_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Payout ID
+      responses:
+        '200':
+          description: Payout details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payout'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

@@ -1,0 +1,345 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - SSOT Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/ssot/decisions:
+    get:
+      operationId: ssot_decisions_list
+      responses:
+        '200':
+          description: List decisions with pagination and filters.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecisionList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: List decisions with pagination and filters..
+      x-action-id: list_decisions
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: ssot_decisions_create
+      responses:
+        '201':
+          description: Create a new decision record, immutable with audit trail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Decision'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Create a new decision record, immutable with audit trail..
+      x-action-id: create_decision
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionCreate'
+  /api/ssot/guards/report:
+    get:
+      operationId: ssot_guards_report_get
+      responses:
+        '200':
+          description: Fetch latest guards report and metrics.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuardsReport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Fetch latest guards report and metrics..
+      x-action-id: open_report
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: admin
+  /api/ssot/guards/run:
+    post:
+      operationId: ssot_guards_run
+      responses:
+        '202':
+          description: Trigger guards execution with scope selection. Step-Up required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuardsReport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Trigger guards execution with scope selection. Step-Up required..
+      x-action-id: run_guards
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Idem,Allowlist,Problem,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunGuardsRequest'
+  /api/ssot/inbound:
+    post:
+      operationId: ssot_inbound_webhook
+      responses:
+        '200':
+          description: Inbound provider webhook with HMAC and anti-replay.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - DASH-SSOT
+      summary: Inbound provider webhook with HMAC and anti-replay..
+      x-action-id: inbound_webhook
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundWebhook'
+  /api/ssot/index:
+    get:
+      operationId: ssot_index_get
+      responses:
+        '200':
+          description: Fetch global SSOT index summary with locks and guards status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SSOTIndex'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Fetch global SSOT index summary with locks and guards status..
+      x-action-id: load_index
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: admin
+    put:
+      operationId: ssot_index_put
+      responses:
+        '200':
+          description: Update SSOT index fields (locked services/apps, guards).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SSOTIndex'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Update SSOT index fields (locked services/apps, guards)..
+      x-action-id: update_index
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SSOTIndexUpdate'
+  /api/ssot/registry/chats:
+    get:
+      operationId: ssot_registry_chats_list
+      responses:
+        '200':
+          description: List chat registry entries and link status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatRegistryList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: List chat registry entries and link status..
+      x-action-id: list_chats
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/ssot/registry/patch:
+    post:
+      operationId: ssot_registry_patch
+      responses:
+        '200':
+          description: Apply chat registry patch (append-only).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistryPatchResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Apply chat registry patch (append-only)..
+      x-action-id: apply_patch
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistryPatch'
+  /api/ssot/snapshots:
+    post:
+      operationId: ssot_snapshots_create
+      responses:
+        '201':
+          description: Produce a pre/post snapshot with SHA256 of artifacts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SSOT
+      summary: Produce a pre/post snapshot with SHA256 of artifacts..
+      x-action-id: create_snapshot
+      x-entity-code: SRV-SSOT-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SnapshotCreate'

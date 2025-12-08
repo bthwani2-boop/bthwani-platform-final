@@ -11,36 +11,110 @@
 - تصنيف **جميع** الملفات إلى: ACTIVE, LEGACY_CANDIDATE, TO_BE_REMOVED_CANDIDATE
 
 **ضمان عدم نسيان أو تجاهل أي:**
-- خدمة (Service)
-- تطبيق (App)
-- لوحة تحكم (Dashboard)
-- سطح (Surface)
-- شاشة (Screen)
-- ويب (Web)
-- عملية (Operation)
-- مسار (Path)
-- نقطة نهاية (Endpoint)
+- خدمة (Service) - **15 خدمة**: 8 رأسية + 1 هجينة (WLT) + 2 أفقية أساسية + 4 أفقية داعمة
+- تطبيق (App) - **4 تطبيقات محمولة**
+- لوحة تحكم (Dashboard) - **14+ لوحة تحكم**
+- سطح (Surface) - **4 apps + 3 web + 14+ dashboards**
+- شاشة (Screen) - **جميع الشاشات في جميع الأسطح**
+- ويب (Web) - **3 أسطح ويب**
+- عملية (Operation) - **جميع العمليات في OpenAPI و Backend**
+- مسار (Path) - **جميع المسارات في جميع الطبقات**
+- نقطة نهاية (Endpoint) - **جميع endpoints في Backend و Frontend**
+
+**ملاحظة خاصة: WLT (Wallet & Ledger)**
+WLT هي خدمة **هجينة (Hybrid)** تتطلب معالجة خاصة:
+- **الجزء الرأسي**: Wallet operations (Balance, Transactions, Payment Methods, Payment Intents) - يجب ربطها بالشاشات والـ TRACEABILITY
+- **الجزء الأفقي**: Ledger operations (Settlements, Config, Exports, Support) - يجب ربطها بالـ dashboards فقط
 
 ---
 
 ## قائمة شاملة بجميع المكونات (Complete Component Inventory)
 
 ### الخدمات (Services) - 15 خدمة
-1. **srv-amn** - Safe Taxi (Passenger Transport)
-2. **srv-arb** - Escrow & Bookings
-3. **srv-assets** - Fixed Assets Management
-4. **srv-controlplane** - Control Plane (Runtime Vars, Feature Flags)
-5. **srv-dsh** - Delivery & Shopping
-6. **srv-esf** - Blood Donation (Emergency)
-7. **srv-fin** - Financial Accounting
-8. **srv-hr** - Human Resources
-9. **srv-knz** - Marketplace
-10. **srv-kwd** - Jobs Platform
-11. **srv-mrf** - Lost & Found
-12. **srv-snd** - On-demand Services (Shipping)
-13. **srv-wlt** - Wallet & Ledger
-14. **srv-shared** - Shared Infrastructure
-15. **partner** - Partner Service (TBD)
+
+#### الخدمات الرأسية (Vertical Customer-Facing Services) - 8 خدمات
+الخدمات التي تظهر للعميل/الشريك/الكابتن كمنتج رئيسي:
+
+1. **srv-amn** (AMN) - Safe Taxi (Passenger Transport)
+   - **الأسطح**: APP-USER, APP-CAPTAIN, DASH-FLEET
+   - **الوصف**: خدمة نقل الركاب - منتج رئيسي
+
+2. **srv-arb** (ARB) - Escrow & Bookings
+   - **الأسطح**: APP-USER, web/webapp, DASH-CRM
+   - **الوصف**: خدمة الحجوزات والعربون - منتج رئيسي
+
+3. **srv-dsh** (DSH) - Delivery & Shopping
+   - **الأسطح**: APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp, web/partner-portal, DASH-OPS, DASH-FLEET
+   - **الوصف**: خدمة التوصيل والتسوق - المنتج الرئيسي للمنصة
+
+4. **srv-esf** (ESF) - Blood Donation (Emergency)
+   - **الأسطح**: APP-USER, web/webapp
+   - **الوصف**: خدمة التبرع بالدم الطارئ - منتج رئيسي للطوارئ
+
+5. **srv-knz** (KNZ) - Marketplace
+   - **الأسطح**: APP-USER, web/webapp, web/partner-portal, DASH-ADMIN
+   - **الوصف**: منصة marketplace للإعلانات - منتج رئيسي
+
+6. **srv-kwd** (KWD) - Jobs Platform
+   - **الأسطح**: web/partner-portal, APP-USER (محتمل)
+   - **الوصف**: منصة الوظائف - منتج رئيسي للباحثين عن عمل
+
+7. **srv-mrf** (MRF) - Lost & Found
+   - **الأسطح**: APP-USER, web/webapp
+   - **الوصف**: خدمة المفقودات - منتج رئيسي
+
+8. **srv-snd** (SND) - On-demand Services (Shipping)
+   - **الأسطح**: APP-USER, web/webapp
+   - **الوصف**: خدمة الشحن واللوجستيات - منتج رئيسي
+
+#### الخدمات الهجينة (Hybrid Services) - 1 خدمة
+الخدمات التي لديها جزء رأسي (customer-facing) وجزء أفقي (infrastructure):
+
+9. **srv-wlt** (WLT) - Wallet & Ledger
+   - **الطبيعة**: **هجينة (Hybrid)**
+   - **الجزء الرأسي (Customer-Facing)**:
+     - Wallet operations: Balance, Transactions, Payment Methods
+     - Payment Intents: للـ checkout في DSH/ARB/AMN
+     - **الأسطح**: APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp
+     - **الشاشات**: WalletScreen, TransactionsScreen, PaymentMethodsScreen, PaymentIntentScreen
+   - **الجزء الأفقي (Infrastructure)**:
+     - Ledger operations: Double-entry ledger, Journal entries
+     - Settlements: Batch creation, dual-sign approvals
+     - Internal transfers: بين الحسابات الداخلية
+     - Config: Runtime VARs
+     - Exports: Finance/HR exports
+     - **الأسطح**: DASH-FINANCE, DASH-SSOT, internal APIs
+   - **الوصف**: خدمة Wallet & Ledger - جزء رأسي (محفظة للعميل) وجزء أفقي (بنية تحتية مالية)
+
+#### الخدمات الأفقية الأساسية (Horizontal Core Platform) - 2 خدمة
+الخدمات التي تمثل بنية تحتية أساسية تدعم جميع الخدمات:
+
+10. **srv-controlplane** (CONTROLPLANE) - Control Plane (Runtime Vars, Feature Flags)
+    - **الأسطح**: DASH-SSOT, internal APIs
+    - **الوصف**: لوحة التحكم المركزية - إدارة الإعدادات والسياسات
+
+11. **srv-shared** (SHARED) - Shared Infrastructure
+    - **الأسطح**: internal APIs
+    - **الوصف**: مكتبة مشتركة وevent-driven architecture
+
+#### الخدمات الأفقية الداعمة (Horizontal Support Ops) - 4 خدمات
+الخدمات الداخلية للعمليات والحوكمة:
+
+12. **srv-fin** (FIN) - Financial Accounting
+    - **الأسطح**: DASH-FINANCE, DASH-SSOT, internal APIs
+    - **الوصف**: المحرك المالي - المحاسبة والحوكمة المالية
+
+13. **srv-hr** (HR) - Human Resources
+    - **الأسطح**: DASH-HR, DASH-SSOT, internal APIs
+    - **الوصف**: الموارد البشرية - إدارة الموظفين والرواتب
+
+14. **srv-assets** (ASSETS) - Fixed Assets Management
+    - **الأسطح**: DASH-FINANCE, DASH-SSOT, internal APIs
+    - **الوصف**: إدارة الأصول الثابتة - للمحاسبة المالية
+
+15. **partner** (PARTNER) - Partner Service (TBD)
+    - **الأسطح**: TBD
+    - **الوصف**: خدمة الشركاء - قيد التطوير
 
 ### التطبيقات المحمولة (Mobile Apps) - 4 تطبيقات
 1. **app-user** - User Mobile Application
@@ -447,7 +521,7 @@
   - `backend_path` و `backend_method`
   - `match_status` (matched, missing_in_backend, missing_in_openapi, path_mismatch, method_mismatch)
   - `controller` و `handler`
-  - `service` (AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT)
+  - `service` (8 رأسية: AMN, ARB, DSH, ESF, KNZ, KWD, MRF, SND | 1 هجينة: WLT | 2 أفقية أساسية: CONTROLPLANE, SHARED | 4 أفقية داعمة: FIN, HR, ASSETS, PARTNER)
   - `confidence` (نسبة الثقة في المطابقة)
 
 **معايير التحقق**:
@@ -1132,6 +1206,7 @@
 ### قائمة التحقق الشاملة (Complete Checklist)
 
 #### الخدمات (Services) - 15 خدمة
+**التصنيف**: 8 رأسية + 1 هجينة (WLT) + 2 أفقية أساسية + 4 أفقية داعمة
 - [ ] srv-amn - **تم الفحص**
 - [ ] srv-arb - **تم الفحص**
 - [ ] srv-assets - **تم الفحص**

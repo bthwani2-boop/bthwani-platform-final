@@ -1,0 +1,2995 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - PARTNER Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/fin/settlements/requests:
+    post:
+      operationId: partner_payout_request
+      summary: Create payout request (dual-sign later)
+      description: Create payout request (dual-sign later)
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutRequest'
+      responses:
+        '200':
+          description: Create payout request (dual-sign later)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayoutTicket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: request_payout
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Security,Step-Up,Audit-Immutable)
+      x-rbac-role: partner_finance
+  /api/fin/settlements/{settlement_id}:
+    get:
+      operationId: partner_settlement_get
+      summary: Settlement details
+      description: Settlement details
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: settlement_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Settlement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_settlement
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,PathParam,Security)
+      x-rbac-role: partner_finance
+  /api/fin/settlements:
+    get:
+      operationId: partner_settlements_list
+      summary: Settlement batches for store
+      description: Settlement batches for store
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Settlement batches for store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_settlements
+      x-entity-code: FIN
+      x-guards: PASS(RBAC,Problem,Security)
+      x-rbac-role: partner_finance
+    post:
+      operationId: fin_settlement_create
+      summary: Create settlement batch
+      description: Builds a new settlement batch awaiting finance approval
+      tags:
+      - DASH-FIN
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementCreateRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_settlement_batch
+      x-entity-code: FIN
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+  /api/partner/inbound/messages:
+    post:
+      operationId: partner_inbound_messages_webhook
+      responses:
+        '200':
+          description: Inbound channel webhook with HMAC
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - DASH-PARTNER
+      summary: Inbound channel webhook with HMAC
+      x-action-id: inbound_msg_webhook
+      x-guards: PASS(Webhook-HMAC,Anti-Replay?300s,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundMessageWebhook'
+  /api/partner/media/signed-url:
+    post:
+      operationId: partner_media_signed_url_create
+      responses:
+        '201':
+          description: Create signed URL for media upload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedUrlResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Create signed URL for media upload
+      x-action-id: create_signed_url
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: partner_catalog
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignedUrlRequest'
+  /api/partner/overview:
+    get:
+      operationId: partner_overview_get
+      responses:
+        '200':
+          description: Overview KPIs and alerts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Overview KPIs and alerts
+      x-action-id: load_overview
+      x-guards: PASS(Allowlist,Problem,Security)
+      x-rbac-role: partner_owner
+  /api/partner/stores:
+    get:
+      operationId: partner_stores_list
+      responses:
+        '200':
+          description: List partner stores with pagination
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List partner stores with pagination
+      x-action-id: list_stores
+      x-guards: PASS(Allowlist,Problem,Pagination,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/partner/stores/{store_id}:
+    get:
+      operationId: partner_store_get
+      responses:
+        '200':
+          description: Get store details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Get store details
+      x-action-id: load_store
+      x-guards: PASS(Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: partner_store_update
+      responses:
+        '200':
+          description: Update store profile and settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Update store profile and settings
+      x-action-id: update_store
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreUpdate'
+  /api/partner/stores/{store_id}/availability:
+    post:
+      operationId: partner_store_availability_toggle
+      responses:
+        '200':
+          description: Open/close store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Open/close store
+      x-action-id: toggle_availability
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AvailabilityToggle'
+  /api/partner/stores/{store_id}/chat/threads:
+    get:
+      operationId: partner_chat_threads_list
+      responses:
+        '200':
+          description: List chat threads (masked)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatThreadList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List chat threads (masked)
+      x-action-id: list_threads
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Masking,Security)
+      x-rbac-role: partner_support
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/partner/stores/{store_id}/chat/threads/{thread_id}/messages:
+    post:
+      operationId: partner_chat_messages_send
+      responses:
+        '200':
+          description: Send chat message (masked)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Send chat message (masked)
+      x-action-id: send_message
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking,Security)
+      x-rbac-role: partner_support
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: thread_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatSend'
+  /api/partner/stores/{store_id}/coupons:
+    get:
+      operationId: partner_coupons_list
+      responses:
+        '200':
+          description: List coupons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CouponList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List coupons
+      x-action-id: list_coupons
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
+      x-rbac-role: partner_marketing
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: partner_coupons_create
+      responses:
+        '201':
+          description: Create coupon
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Coupon'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Create coupon
+      x-action-id: create_coupon
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_marketing
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CouponCreate'
+  /api/partner/stores/{store_id}/delivery-modes:
+    put:
+      operationId: partner_delivery_modes_set
+      responses:
+        '200':
+          description: Configure platform/partner/pickup modes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryModes'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Configure platform/partner/pickup modes
+      x-action-id: set_modes
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeliveryModesSet'
+  /api/partner/stores/{store_id}/hours:
+    put:
+      operationId: partner_store_hours_update
+      responses:
+        '200':
+          description: Set business hours
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreHours'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Set business hours
+      x-action-id: update_hours
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreHoursUpdate'
+  /api/partner/stores/{store_id}/inventory/bulk:
+    post:
+      operationId: partner_inventory_bulk_update
+      responses:
+        '200':
+          description: Bulk inventory update
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryBulkResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Bulk inventory update
+      x-action-id: bulk_inventory
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_catalog
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryBulk'
+  /api/partner/stores/{store_id}/menus:
+    get:
+      operationId: partner_menus_list
+      responses:
+        '200':
+          description: List menus
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List menus
+      x-action-id: list_menus
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
+      x-rbac-role: partner_catalog
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: partner_menus_create
+      responses:
+        '201':
+          description: Create menu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Menu'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Create menu
+      x-action-id: create_menu
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_catalog
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuCreate'
+  /api/partner/stores/{store_id}/menus/{menu_id}/items:
+    get:
+      operationId: partner_menu_items_list
+      responses:
+        '200':
+          description: List items in menu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List items in menu
+      x-action-id: list_items
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
+      x-rbac-role: partner_catalog
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: menu_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/partner/stores/{store_id}/menus/{menu_id}/items/{item_id}:
+    put:
+      operationId: partner_menu_items_upsert
+      responses:
+        '200':
+          description: Create or update item
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Create or update item
+      x-action-id: upsert_item
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_catalog
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: menu_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemUpsert'
+  /api/partner/stores/{store_id}/orders:
+    get:
+      operationId: partner_orders_list
+      responses:
+        '200':
+          description: List orders with filters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List orders with filters
+      x-action-id: list_orders
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
+      x-rbac-role: partner_orders
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/partner/stores/{store_id}/orders/{order_id}:
+    get:
+      operationId: partner_order_get
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Order details
+      x-action-id: load_order
+      x-guards: PASS(Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_orders
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/partner/stores/{store_id}/orders/{order_id}/accept:
+    post:
+      operationId: partner_order_accept
+      responses:
+        '200':
+          description: Accept order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Accept order
+      x-action-id: accept_order
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_orders
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderAccept'
+  /api/partner/stores/{store_id}/orders/{order_id}/ready:
+    post:
+      operationId: partner_order_ready
+      responses:
+        '200':
+          description: Mark order as ready for pickup/delivery
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Mark order as ready for pickup/delivery
+      x-action-id: mark_ready
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_orders
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderReady'
+  /api/partner/stores/{store_id}/orders/{order_id}/reject:
+    post:
+      operationId: partner_order_reject
+      responses:
+        '200':
+          description: Reject order with reason
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Reject order with reason
+      x-action-id: reject_order
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_orders
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderReject'
+  /api/partner/stores/{store_id}/pricing-profiles:
+    put:
+      operationId: partner_pricing_profiles_upsert
+      responses:
+        '200':
+          description: Create or update pricing profiles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PricingProfiles'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Create or update pricing profiles
+      x-action-id: upsert_pricing
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_owner
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PricingProfilesUpsert'
+  /api/partner/stores/{store_id}/promotions:
+    get:
+      operationId: partner_promotions_list
+      responses:
+        '200':
+          description: List promotions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromotionList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: List promotions
+      x-action-id: list_promotions
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Security)
+      x-rbac-role: partner_marketing
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: partner_promotions_create
+      responses:
+        '201':
+          description: Create promotion
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Promotion'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-PARTNER
+      summary: Create promotion
+      x-action-id: create_promotion
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: partner_marketing
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromotionCreate'
+  /partner/auth/login:
+    post:
+      operationId: partner_auth_login
+      summary: Partner login
+      description: Authenticate partner and receive JWT token
+      tags:
+      - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerLoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerAuthResponse'
+        default:
+          $ref: '#/components/responses/Problem'
+      security: []
+  /partner/auth/refresh:
+    post:
+      operationId: partner_auth_refresh
+      summary: Refresh JWT token
+      description: Refresh expired JWT token
+      tags:
+      - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerRefreshRequest'
+      responses:
+        '200':
+          description: Token refreshed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerAuthResponse'
+        default:
+          $ref: '#/components/responses/Problem'
+      security: []
+  /partner/profile:
+    get:
+      operationId: partner_profile_get
+      summary: Get partner profile
+      description: Get current partner profile and store information
+      tags:
+      - Authentication
+      x-rbac-role: partner
+      responses:
+        '200':
+          description: Partner profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerProfile'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders:
+    get:
+      operationId: partner_orders_list
+      summary: List partner orders
+      description: List orders for authenticated partner with filters and cursor pagination
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.orders_list
+      parameters:
+      - $ref: '#/components/parameters/Status'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: service
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DSH
+        description: Service filter (DSH only for partners)
+      responses:
+        '200':
+          description: Orders list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerOrder'
+                  next_cursor:
+                    type: string
+                    nullable: true
+                  prev_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders/{order_id}:
+    get:
+      operationId: partner_orders_get
+      summary: Get order details
+      description: Get order details by ID
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.order_detail
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders/{order_id}/accept:
+    post:
+      operationId: partner_orders_accept
+      summary: Accept order
+      description: Accept order for fulfillment (partner or pickup modes)
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: accept_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.order_detail
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders/{order_id}/reject:
+    post:
+      operationId: partner_orders_reject
+      summary: Reject order
+      description: Reject order with reason
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: reject_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.order_detail
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectOrderRequest'
+      responses:
+        '200':
+          description: Order rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders/{order_id}/ready:
+    post:
+      operationId: partner_orders_ready
+      summary: Mark order as ready
+      description: Mark order as ready for pickup/delivery
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: mark_order_ready
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.order_detail
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order marked as ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders/{order_id}/handoff:
+    post:
+      operationId: partner_orders_handoff
+      summary: Handoff order to platform
+      description: Handoff order to platform captain for delivery
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: handoff_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.order_detail
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order handed off successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/orders/{order_id}/chat/messages:
+    get:
+      operationId: partner_chat_messages_list
+      summary: List chat messages
+      description: List chat messages for an order (phone numbers masked)
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.order_chat
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Chat messages list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerChatMessage'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+    post:
+      operationId: partner_chat_messages_create
+      summary: Send chat message
+      description: Send a chat message (phone numbers and links masked)
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: send_chat_message
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.order_chat
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerCreateChatMessage'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerChatMessage'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/bookings:
+    get:
+      operationId: partner_bookings_list
+      summary: List partner bookings
+      description: List bookings for authenticated partner with filters and cursor
+        pagination
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.bookings_list
+      parameters:
+      - $ref: '#/components/parameters/Status'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Bookings list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerBooking'
+                  next_cursor:
+                    type: string
+                    nullable: true
+                  prev_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/bookings/{booking_id}:
+    get:
+      operationId: partner_bookings_get
+      summary: Get booking details
+      description: Get booking details by ID
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.booking_detail
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBookingDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/bookings/{booking_id}/confirm:
+    post:
+      operationId: partner_bookings_confirm
+      summary: Confirm booking
+      description: Confirm booking (partner only)
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-action-id: confirm_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.booking_detail
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Booking confirmed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBookingDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/bookings/{booking_id}/reject:
+    post:
+      operationId: partner_bookings_reject
+      summary: Reject booking
+      description: Reject booking with reason
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-action-id: reject_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.booking_detail
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectBookingRequest'
+      responses:
+        '200':
+          description: Booking rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBookingDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/bookings/{booking_id}/chat/messages:
+    get:
+      operationId: partner_booking_chat_messages_list
+      summary: List booking chat messages
+      description: List chat messages for a booking (phone numbers masked)
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.booking_chat
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Chat messages list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerChatMessage'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+    post:
+      operationId: partner_booking_chat_messages_create
+      summary: Send booking chat message
+      description: Send a chat message for a booking (phone numbers and links masked)
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-action-id: send_booking_chat_message
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.booking_chat
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerCreateChatMessage'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerChatMessage'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/wallet/ledger:
+    get:
+      operationId: partner_wallet_ledger
+      summary: Get partner ledger view
+      description: 'Get partner ledger transactions (read-only view from WLT).
+
+
+        Returns simplified ledger entries with:
+
+        - Transaction date and time
+
+        - Reference (order/booking ID)
+
+        - Description (sale, commission, refund, subscription fee, etc.)
+
+        - Amount (from partner perspective: +income, -deductions)
+
+        - CoA short code (for accounting mapping)
+
+        - Settlement status
+
+
+        Filters by service (DSH/ARB), transaction type, and settlement status.
+
+        '
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.finance_transactions
+      parameters:
+      - name: service
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DSH
+          - ARB
+        description: Service filter (DSH or ARB)
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - sale
+          - commission
+          - settlement
+          - refund
+          - subscription_fee
+        description: Transaction category
+      - name: settlement_status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - settled
+          - not_settled
+        description: Settlement status
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        description: Start date for filtering
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        description: End date for filtering
+      responses:
+        '200':
+          description: Ledger transactions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerLedgerEntry'
+                  next_cursor:
+                    type: string
+                    nullable: true
+                  prev_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/wallet/settlements:
+    get:
+      operationId: partner_wallet_settlements
+      summary: List partner settlements
+      description: 'List settlement batches for authenticated partner (read-only).
+
+
+        Returns settlement batches with:
+
+        - Period covered (start/end dates)
+
+        - Total sales in period
+
+        - Total commissions and fees in period
+
+        - Net amount transferred to partner
+
+        - Settlement status (scheduled, transferred, under_review)
+
+        - Internal bank transfer reference (no sensitive data)
+
+
+        Partner cannot create or modify settlements; only view status.
+
+        '
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.finance_settlements
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - draft
+          - pending_approval
+          - approved
+          - exported
+          - reconciled
+        description: Settlement status
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Settlements list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerSettlementView'
+                  next_cursor:
+                    type: string
+                    nullable: true
+                  prev_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/wallet/settlements/{settlement_id}:
+    get:
+      operationId: partner_wallet_settlement_get
+      summary: Get settlement details
+      description: Get settlement batch details with transaction breakdown
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.finance_settlements
+      parameters:
+      - name: settlement_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Settlement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/wallet/exports:
+    post:
+      operationId: partner_wallet_exports
+      summary: Export finance report
+      description: 'Export finance report as CSV or PDF.
+
+
+        Options:
+
+        - Time period selection
+
+        - Detail level (per transaction or daily/weekly summary)
+
+        - Include/exclude CoA codes
+
+        - Format (CSV or PDF)
+
+
+        Reports are ready for accountant use and include CoA mapping for internal
+        accounting systems.
+
+        '
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-action-id: request_finance_export
+      x-entity-code: SRV-WLT-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.finance_export
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+      responses:
+        '202':
+          description: Export request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerExportResponse'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/wallet/finance/overview:
+    get:
+      operationId: partner_wallet_finance_overview
+      summary: Get finance overview
+      description: 'Get finance overview with simplified numbers for partner.
+
+
+        Returns:
+
+        - Total sales (separated by DSH/ARB)
+
+        - Total platform commission (separated by service)
+
+        - Net payable (settleable amount)
+
+        - Pending balance (e.g., unclosed escrow deposits)
+
+        - Next settlement date and amount estimate
+
+
+        Based on WLT ledger with partner-friendly simplification.
+
+        '
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.finance_overview
+      responses:
+        '200':
+          description: Finance overview
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceOverview'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/subscriptions/status:
+    get:
+      operationId: partner_subscriptions_status
+      summary: Get subscription status
+      description: Get current Partner Pro subscription status and effects
+      tags:
+      - Subscriptions
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.subscription_status
+      responses:
+        '200':
+          description: Subscription status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSubscriptionStatus'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/subscriptions/plans:
+    get:
+      operationId: partner_subscriptions_plans
+      summary: Get subscription plans
+      description: Get available Partner Pro subscription plans
+      tags:
+      - Subscriptions
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      x-screen: screen.subscription_plans
+      responses:
+        '200':
+          description: Subscription plans
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerSubscriptionPlan'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/subscriptions/checkout:
+    post:
+      operationId: partner_subscriptions_checkout
+      summary: Checkout subscription
+      description: 'Request subscription upgrade/downgrade.
+
+
+        Payment methods:
+
+        - Deduct from next settlement (if available)
+
+        - Deduct directly from wallet balance (if sufficient)
+
+
+        Subscription fees appear as ledger entries in finance views.
+
+        '
+      tags:
+      - Subscriptions
+      x-rbac-role: partner
+      x-action-id: confirm_subscription_payment
+      x-entity-code: SRV-WLT-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.subscription_checkout
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerSubscriptionCheckoutRequest'
+      responses:
+        '200':
+          description: Subscription checkout successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSubscriptionStatus'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/store/toggle:
+    post:
+      operationId: partner_store_toggle
+      summary: Toggle store open/close
+      description: Toggle store open/close status
+      tags:
+      - Store
+      x-rbac-role: partner
+      x-action-id: toggle_store_status
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: APP-PARTNER
+      x-screen: screen.partner_dashboard
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToggleStoreRequest'
+      responses:
+        '200':
+          description: Store status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreStatus'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/branches:
+    get:
+      operationId: partner_branches_list
+      summary: List partner branches
+      description: List partner branches/stores
+      tags:
+      - Store
+      x-rbac-role: partner
+      x-surface: APP-PARTNER
+      responses:
+        '200':
+          description: Branches list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Branch'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/dashboard:
+    get:
+      operationId: partner_portal_dashboard_get
+      summary: Get partner dashboard overview
+      description: Get partner dashboard overview with today's stats, revenue, and
+        alerts
+      tags:
+      - Store
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      responses:
+        '200':
+          description: Dashboard overview
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  store_status:
+                    type: object
+                  today:
+                    type: object
+                    properties:
+                      orders_count:
+                        type: integer
+                      bookings_count:
+                        type: integer
+                      cancellations:
+                        type: integer
+                  revenue_today:
+                    $ref: '#/components/schemas/MoneyValue'
+                  alerts:
+                    type: array
+                    items:
+                      type: object
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/orders:
+    get:
+      operationId: partner_portal_orders_list
+      summary: List partner orders
+      description: List orders for authenticated partner with filters and cursor pagination
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/Status'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Orders list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerOrder'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/orders/{order_id}:
+    get:
+      operationId: partner_portal_orders_get
+      summary: Get order details
+      description: Get order details by ID
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/orders/{order_id}/accept:
+    post:
+      operationId: partner_portal_orders_accept
+      summary: Accept order
+      description: Accept order for fulfillment
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: accept_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order accepted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/orders/{order_id}/reject:
+    post:
+      operationId: partner_portal_orders_reject
+      summary: Reject order
+      description: Reject order with reason
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: reject_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectOrderRequest'
+      responses:
+        '200':
+          description: Order rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/orders/{order_id}/ready:
+    post:
+      operationId: partner_portal_orders_ready
+      summary: Mark order as ready
+      description: Mark order as ready for pickup/delivery
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: mark_order_ready
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order marked as ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/orders/{order_id}/handoff:
+    post:
+      operationId: partner_portal_orders_handoff
+      summary: Handoff order to platform
+      description: Handoff order to platform captain for delivery
+      tags:
+      - DSH Orders
+      x-rbac-role: partner
+      x-action-id: handoff_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/OrderId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order handed off successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOrderDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/bookings:
+    get:
+      operationId: partner_portal_bookings_list
+      summary: List partner bookings
+      description: List bookings for authenticated partner with filters and cursor
+        pagination
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/Status'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Bookings list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerBooking'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/bookings/{booking_id}:
+    get:
+      operationId: partner_portal_bookings_get
+      summary: Get booking details
+      description: Get booking details by ID
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBookingDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/bookings/{booking_id}/confirm:
+    post:
+      operationId: partner_portal_bookings_confirm
+      summary: Confirm booking
+      description: Confirm booking (partner only)
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-action-id: confirm_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Booking confirmed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBookingDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/bookings/{booking_id}/reject:
+    post:
+      operationId: partner_portal_bookings_reject
+      summary: Reject booking
+      description: Reject booking with reason
+      tags:
+      - ARB Bookings
+      x-rbac-role: partner
+      x-action-id: reject_booking
+      x-entity-code: SRV-ARB-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/BookingId'
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectBookingRequest'
+      responses:
+        '200':
+          description: Booking rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBookingDetail'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/finance/overview:
+    get:
+      operationId: partner_portal_finance_overview_get
+      summary: Get finance overview
+      description: Get finance overview with simplified numbers for partner
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      responses:
+        '200':
+          description: Finance overview
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinanceOverview'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/finance/ledger:
+    get:
+      operationId: partner_portal_finance_ledger_get
+      summary: Get partner ledger view
+      description: Get partner ledger transactions (read-only view from WLT)
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      parameters:
+      - name: service
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DSH
+          - ARB
+        description: Service filter (DSH or ARB)
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - sale
+          - commission
+          - settlement
+          - refund
+          - subscription_fee
+        description: Transaction category
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Ledger transactions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerLedgerEntry'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/finance/settlements:
+    get:
+      operationId: partner_portal_finance_settlements_list
+      summary: List partner settlements
+      description: List settlement batches for authenticated partner (read-only)
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - draft
+          - pending_approval
+          - approved
+          - exported
+          - reconciled
+        description: Settlement status
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Settlements list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerSettlementView'
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/finance/exports:
+    post:
+      operationId: partner_portal_finance_exports_post
+      summary: Export finance report
+      description: Export finance report as CSV or PDF
+      tags:
+      - Finance
+      x-rbac-role: partner
+      x-action-id: request_finance_export
+      x-entity-code: SRV-WLT-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+      responses:
+        '202':
+          description: Export request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerExportResponse'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/subscriptions/status:
+    get:
+      operationId: partner_portal_subscriptions_status_get
+      summary: Get subscription status
+      description: Get current Partner Pro subscription status and effects
+      tags:
+      - Subscriptions
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      responses:
+        '200':
+          description: Subscription status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSubscriptionStatus'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/subscriptions/plans:
+    get:
+      operationId: partner_portal_subscriptions_plans_get
+      summary: Get subscription plans
+      description: Get available Partner Pro subscription plans
+      tags:
+      - Subscriptions
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      responses:
+        '200':
+          description: Subscription plans
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plans:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PartnerSubscriptionPlan'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/subscriptions/checkout:
+    post:
+      operationId: partner_portal_subscriptions_checkout_post
+      summary: Checkout subscription
+      description: Request subscription upgrade/downgrade
+      tags:
+      - Subscriptions
+      x-rbac-role: partner
+      x-action-id: confirm_subscription_payment
+      x-entity-code: SRV-WLT-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerSubscriptionCheckoutRequest'
+      responses:
+        '200':
+          description: Subscription checkout successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSubscriptionStatus'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/store/toggle:
+    post:
+      operationId: partner_portal_store_toggle_post
+      summary: Toggle store open/close
+      description: Toggle store open/close status
+      tags:
+      - Store
+      x-rbac-role: partner
+      x-action-id: toggle_store_status
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-surface: WEB-PARTNER
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToggleStoreRequest'
+      responses:
+        '200':
+          description: Store status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreStatus'
+        default:
+          $ref: '#/components/responses/Problem'
+  /partner/portal/branches:
+    get:
+      operationId: partner_portal_branches_list
+      summary: List partner branches
+      description: List partner branches/stores
+      tags:
+      - Store
+      x-rbac-role: partner
+      x-surface: WEB-PARTNER
+      responses:
+        '200':
+          description: Branches list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Branch'
+        default:
+          $ref: '#/components/responses/Problem'
+  /api/partner/kyc/user:
+    get:
+      operationId: partner_kyc_status
+      summary: Get KYC status
+      description: 'Get Know Your Customer verification status for partner.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-partner:kyc-status
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Authentication
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: KYC status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KYCStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: partner_kyc_update
+      summary: Update KYC information
+      description: 'Update Know Your Customer information.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-partner:kyc-update
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Authentication
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateKYCRequest'
+      responses:
+        '200':
+          description: KYC updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KYCStatus'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/partner/drivers:
+    get:
+      operationId: partner_drivers_list
+      summary: List partner drivers
+      description: 'List all drivers associated with the partner.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-partner:drivers-list
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Store
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - active
+          - inactive
+          - suspended
+        description: Filter by driver status
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of drivers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Driver'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/partner/finance/balance:
+    get:
+      operationId: partner_finance_balance
+      summary: Get partner balance
+      description: 'Get current financial balance for the partner.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-partner:finance-balance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Finance
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Partner balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerBalance'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/partner/finance/reports:
+    get:
+      operationId: partner_finance_reports
+      summary: Get finance reports
+      description: 'Get financial reports for the partner.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-partner:finance-reports
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Finance
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: period
+        in: query
+        schema:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - yearly
+          default: monthly
+        description: Report period
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum:
+          - revenue
+          - expenses
+          - profit
+          - settlements
+          default: revenue
+        description: Report type
+      responses:
+        '200':
+          description: Finance reports
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reports:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinanceReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/partner/finance/payments:
+    post:
+      operationId: partner_finance_payment
+      summary: Process partner payment
+      description: 'Process a payment for the partner.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-partner:finance-payment
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Finance
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessPaymentRequest'
+      responses:
+        '201':
+          description: Payment processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/partner/operations/alerts:
+    get:
+      operationId: partner_ops_alerts
+      summary: Get operations alerts
+      description: 'Get operational alerts for the partner.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-partner:ops-alerts
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Store
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - active
+          - acknowledged
+          - resolved
+          default: active
+        description: Filter by alert status
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Operations alerts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OperationsAlert'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: partner_ops_create_alert
+      summary: Create operations alert
+      description: 'Create a new operational alert.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-partner:ops-create-alert
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Store
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAlertRequest'
+      responses:
+        '201':
+          description: Alert created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationsAlert'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/partner/operations/alerts/{alert_id}/ack:
+    post:
+      operationId: partner_ops_acknowledge
+      summary: Acknowledge alert
+      description: 'Acknowledge an operational alert.
+
+
+        Service Scope: PARTNER
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-partner:ops-acknowledge
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - Store
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: alert_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Alert ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Alert acknowledged successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationsAlert'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

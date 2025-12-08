@@ -1,0 +1,2864 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - DSH Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/dls/home:
+    get:
+      operationId: dsh_home_load
+      tags:
+      - APP-USER
+      summary: Load DSH home feed
+      description: 'Load DSH home feed (categories + featured stores) for current
+        zone/city.
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:dls/home, web-app:dls/home
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: zone_id
+        in: query
+        schema:
+          type: string
+      - name: city_code
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      responses:
+        '200':
+          description: Home feed loaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  categories:
+                    type: array
+                    items:
+                      type: object
+                  featured_stores:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/home/banners:
+    get:
+      operationId: dsh_home_banners_list
+      tags:
+      - APP-USER
+      summary: List DSH banners & campaigns
+      description: 'Fetch marketing banners and campaigns for DSH home by zone.
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:dls/home, web-app:dls/home
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: zone_id
+        in: query
+        schema:
+          type: string
+      - name: city_code
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Banners listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  banners:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/zone/select:
+    post:
+      operationId: dsh_zone_change
+      tags:
+      - APP-USER
+      summary: Change active DSH zone
+      description: 'Switch active delivery zone/city and refresh home feed.
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:dls/zone-picker, web-app:header/zone-picker
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - zone_id
+              properties:
+                zone_id:
+                  type: string
+                city_code:
+                  type: string
+      responses:
+        '200':
+          description: Zone changed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/stores:
+    get:
+      operationId: dsh_stores_list
+      tags:
+      - APP-USER
+      summary: List stores by category
+      description: 'List stores for a given category with filters (rating, ETA, distance).
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:dls/stores-list, web-app:dls/stores-list
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: categoryId
+        in: query
+        schema:
+          type: string
+      - name: zoneId
+        in: query
+        schema:
+          type: string
+      - name: rating_min
+        in: query
+        schema:
+          type: number
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Stores listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Store'
+                  pagination:
+                    type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/stores/{store_id}/items:
+    get:
+      operationId: dsh_store_items_list
+      tags:
+      - APP-USER
+      summary: List store items/menu
+      description: 'List items/menu for a store with variants/options.
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:dls/store-menu, web-app:dls/store-menu
+
+        Guard Tags: G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: category
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Store items listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  pagination:
+                    type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/search:
+    get:
+      operationId: dsh_search_items
+      tags:
+      - APP-USER
+      summary: Search items/stores
+      description: 'Search within DSH (stores/items) using text and filters.
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:dls/search, web-app:dls/search
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: scope
+        in: query
+        schema:
+          type: string
+          enum:
+          - stores
+          - items
+          - all
+          default: all
+      - name: zone_id
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stores:
+                    type: array
+                    items:
+                      type: object
+                  items:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/init:
+    post:
+      operationId: dsh_cart_init
+      tags:
+      - APP-USER
+      summary: Init or load cart
+      description: 'Create or load active cart for user, zone and store(s).
+
+
+        Service Scope: DSH
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:dls/cart, web-app:dls/cart
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                zone_id:
+                  type: string
+                store_id:
+                  type: string
+      responses:
+        '201':
+          description: Cart initialized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cart_id:
+                    type: string
+                  items:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/items:
+    post:
+      operationId: dsh_cart_item_add
+      tags:
+      - APP-USER
+      summary: Add item to cart
+      description: 'Add item with options to active cart and recalc line totals.
+
+
+        Service Scope: DSH
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:dls/store-menu, web-app:dls/store-menu
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cart_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - item_id
+              - quantity
+              properties:
+                item_id:
+                  type: string
+                quantity:
+                  type: integer
+                  minimum: 1
+                options:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Item added to cart
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/items/{item_id}:
+    patch:
+      operationId: dsh_cart_item_update
+      tags:
+      - APP-USER
+      summary: Update/remove cart item
+      description: 'Update quantity/options or remove an item from cart.
+
+
+        Service Scope: DSH
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:dls/cart, web-app:dls/cart
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cart_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 0
+                options:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Cart item updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/pricing:
+    get:
+      operationId: dsh_cart_price
+      tags:
+      - APP-USER
+      summary: Price cart snapshot
+      description: 'Calculate cart totals (subtotal, delivery fees) with timeout guard.
+
+
+        Service Scope: DSH
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:dls/cart, web-app:dls/cart
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cart_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Cart pricing calculated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  subtotal:
+                    type: number
+                  delivery_fee:
+                    type: number
+                  total:
+                    type: number
+                  currency:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/cart/{cart_id}/coupon/apply:
+    post:
+      operationId: dsh_cart_coupon_apply
+      tags:
+      - APP-USER
+      summary: Apply coupon to cart
+      description: 'Validate and apply coupon/discount to cart if enabled.
+
+
+        Service Scope: DSH+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:dls/cart, web-app:dls/cart
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cart_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - coupon_code
+              properties:
+                coupon_code:
+                  type: string
+      responses:
+        '200':
+          description: Coupon applied
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/checkout/payment-method:
+    post:
+      operationId: dsh_checkout_payment_method_select
+      tags:
+      - APP-USER
+      summary: Select payment method
+      description: 'Select payment method for DSH order (COD, wallet, later).
+
+
+        Service Scope: DSH+WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:dls/checkout, web-app:dls/checkout
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - payment_method
+              properties:
+                payment_method:
+                  type: string
+                  enum:
+                  - cod
+                  - wallet
+                  - card
+                cart_id:
+                  type: string
+      responses:
+        '200':
+          description: Payment method selected
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/orders/{order_id}/chat:
+    get:
+      operationId: dsh_order_chat_open
+      tags:
+      - APP-USER
+      summary: Open order chat
+      description: 'Open user-captain chat room for specific DSH order.
+
+
+        Service Scope: DSH
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-user:dls/order-chat, app-captain:dls/order-chat
+
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Chat room opened
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chat_id:
+                    type: string
+                  participants:
+                    type: array
+                    items:
+                      type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/orders/{order_id}/disputes:
+    post:
+      operationId: dsh_order_dispute_open
+      tags:
+      - APP-USER
+      summary: Open dispute/support case
+      description: 'Open dispute or support ticket for specific DSH order.
+
+
+        Service Scope: DSH+ARB+MRF
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-user:dls/order-details, dash-crm:dls/case-create
+
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - reason
+              properties:
+                reason:
+                  type: string
+                description:
+                  type: string
+      responses:
+        '201':
+          description: Dispute opened
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dispute_id:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /api/dls/thwani/requests:
+    post:
+      operationId: dsh_thwani_request_create
+      tags:
+      - APP-USER
+      summary: Create Thwani instant help request
+      description: Create a new instant help request (Thwani service)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - task_type
+              - location
+              properties:
+                task_type:
+                  type: string
+                  enum:
+                  - delivery
+                  - pickup
+                  - errand
+                  - other
+                location:
+                  type: object
+                  required:
+                  - lat
+                  - lon
+                  properties:
+                    lat:
+                      type: number
+                      format: double
+                    lon:
+                      type: number
+                      format: double
+                    address:
+                      type: string
+                description:
+                  type: string
+                  maxLength: 1000
+      responses:
+        '201':
+          description: Request created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: dsh_thwani_request_list
+      tags:
+      - APP-USER
+      summary: List user Thwani requests
+      description: List all instant help requests for the current user
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - in_progress
+          - completed
+          - cancelled
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Requests listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniRequest'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/dls/thwani/requests/{request_id}:
+    get:
+      operationId: dsh_thwani_request_get
+      tags:
+      - APP-USER
+      summary: Get Thwani request details
+      description: Get details of a specific instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/thwani/requests/{request_id}/close:
+    post:
+      operationId: dsh_thwani_request_close
+      tags:
+      - APP-USER
+      summary: Close request with 6-digit code
+      description: Close an instant help request by verifying the 6-digit close code
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - close_code
+              properties:
+                close_code:
+                  type: string
+                  pattern: ^[0-9]{6}$
+                  description: 6-digit close code
+      responses:
+        '200':
+          description: Request closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/thwani/requests/{request_id}/messages:
+    get:
+      operationId: dsh_thwani_request_messages_list
+      tags:
+      - APP-USER
+      summary: List chat messages
+      description: List chat messages for an instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Messages listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniMessage'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_thwani_request_message_create
+      tags:
+      - APP-USER
+      summary: Send chat message
+      description: Send a chat message in an instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - body
+              properties:
+                body:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/thwani/captain/requests:
+    get:
+      operationId: dsh_thwani_captain_requests_list
+      tags:
+      - APP-CAPTAIN
+      summary: List instant requests for captain
+      description: List all available instant help requests for the captain
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - in_progress
+          - completed
+          - cancelled
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Requests listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniRequest'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/dls/thwani/captain/requests/{request_id}:
+    get:
+      operationId: dsh_thwani_captain_request_get
+      tags:
+      - APP-CAPTAIN
+      summary: Get request details
+      description: Get details of a specific instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_thwani_captain_request_accept
+      tags:
+      - APP-CAPTAIN
+      summary: Accept instant request
+      description: Accept an instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                estimated_arrival:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/dls/thwani/captain/requests/{request_id}/accept:
+    post:
+      operationId: dsh_thwani_captain_request_accept_path
+      tags:
+      - APP-CAPTAIN
+      summary: Accept instant request (with /accept path)
+      description: Accept an instant help request (alternative path with /accept suffix)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                estimated_arrival:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/dls/thwani/captain/requests/{request_id}/status:
+    post:
+      operationId: dsh_thwani_captain_request_status_update
+      tags:
+      - APP-CAPTAIN
+      summary: Update request status
+      description: Update the status of an instant help request (captain side)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                  - in_progress
+                  - completed
+                  - cancelled
+      responses:
+        '200':
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/thwani/captain/requests/{request_id}/close-code:
+    post:
+      operationId: dsh_thwani_captain_request_close_code_generate
+      tags:
+      - APP-CAPTAIN
+      summary: Generate close code
+      description: Generate a 6-digit close code for an instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      responses:
+        '200':
+          description: Close code generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  close_code:
+                    type: string
+                    pattern: ^[0-9]{6}$
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/thwani/captain/requests/{request_id}/messages:
+    get:
+      operationId: dsh_thwani_captain_request_messages_list
+      tags:
+      - APP-CAPTAIN
+      summary: List chat messages
+      description: List chat messages for an instant help request (captain side)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Messages listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThwaniMessage'
+                  pagination:
+                    $ref: '#/components/schemas/CursorPagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_thwani_captain_request_message_create
+      tags:
+      - APP-CAPTAIN
+      summary: Send chat message
+      description: Send a chat message in an instant help request (captain side)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - body
+              properties:
+                body:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/shein/requests:
+    post:
+      operationId: dsh_shein_request_create
+      tags:
+      - APP-USER
+      summary: Create a new Shein product request
+      description: Creates a request for purchasing a product from Shein. The request
+        will be reviewed by operations team who will contact the customer to confirm
+        details and pricing before purchase.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - sheinProductUrl
+              - requestedQty
+              properties:
+                sheinProductUrl:
+                  type: string
+                  format: uri
+                  maxLength: 2000
+                requestedQty:
+                  type: integer
+                  minimum: 1
+                variantInfo:
+                  type: object
+                  properties:
+                    size:
+                      type: string
+                    color:
+                      type: string
+                    notes:
+                      type: string
+                addressSnapshot:
+                  type: object
+                  properties:
+                    city:
+                      type: string
+                    district:
+                      type: string
+                    street:
+                      type: string
+                    building:
+                      type: string
+                    unit:
+                      type: string
+                    notes:
+                      type: string
+                    location:
+                      type: object
+                      properties:
+                        lat:
+                          type: number
+                          format: double
+                        lon:
+                          type: number
+                          format: double
+                region:
+                  type: string
+                city:
+                  type: string
+                idempotencyKey:
+                  type: string
+      responses:
+        '201':
+          description: Request created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: dsh_shein_request_list
+      tags:
+      - APP-USER
+      summary: List user Shein requests
+      description: List all Shein product requests for the current user
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Requests listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/dls/shein/requests/{request_id}:
+    get:
+      operationId: dsh_shein_request_get
+      tags:
+      - APP-USER
+      summary: Get Shein request details
+      description: Get details of a specific Shein product request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/shein/requests/{request_id}/confirm:
+    patch:
+      operationId: dsh_shein_request_confirm
+      tags:
+      - APP-USER
+      summary: Confirm Shein request after operations team contact
+      description: User confirms the request after operations team has contacted them
+        with pricing and details.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request confirmed
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/shein/requests/{request_id}/cancel:
+    patch:
+      operationId: dsh_shein_request_cancel
+      tags:
+      - APP-USER
+      summary: Cancel Shein request (before purchase)
+      description: Cancel a Shein product request before purchase
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/profile:
+    get:
+      operationId: dsh_partner_profile_get
+      tags:
+      - APP-PARTNER
+      summary: Get current partner profile
+      description: Get the profile of the current partner
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Partner profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /dls/partner/orders:
+    get:
+      operationId: dsh_partner_orders_list
+      tags:
+      - APP-PARTNER
+      summary: List partner orders
+      description: List all orders for the current partner
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Orders listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /dls/partner/orders/{order_id}:
+    get:
+      operationId: dsh_partner_order_get
+      tags:
+      - APP-PARTNER
+      summary: Get order details
+      description: Get details of a specific order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_partner_order_accept
+      tags:
+      - APP-PARTNER
+      summary: Accept order for fulfillment
+      description: Accept an order for fulfillment
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /dls/partner/orders/{order_id}/reject:
+    post:
+      operationId: dsh_partner_order_reject
+      tags:
+      - APP-PARTNER
+      summary: Reject order with reason
+      description: Reject an order with a reason
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - reason
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Order rejected
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/prepare:
+    post:
+      operationId: dsh_partner_order_prepare
+      tags:
+      - APP-PARTNER
+      summary: Mark order as preparing
+      description: Mark an order as being prepared
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      responses:
+        '200':
+          description: Order marked as preparing
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/ready:
+    post:
+      operationId: dsh_partner_order_ready
+      tags:
+      - APP-PARTNER
+      summary: Mark order as ready for pickup
+      description: Mark an order as ready for pickup
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      responses:
+        '200':
+          description: Order marked as ready
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/handoff:
+    post:
+      operationId: dsh_partner_order_handoff
+      tags:
+      - APP-PARTNER
+      summary: Handoff order to platform captain
+      description: Handoff an order to a platform captain for delivery
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      responses:
+        '200':
+          description: Order handed off
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/notes:
+    get:
+      operationId: dsh_partner_order_notes_list
+      tags:
+      - APP-PARTNER
+      summary: List order notes
+      description: List all notes for an order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Notes listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: string
+                    nullable: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_partner_order_note_create
+      tags:
+      - APP-PARTNER
+      summary: Create order note
+      description: Create a new note for an order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - note
+              properties:
+                note:
+                  type: string
+                  maxLength: 2000
+                note_type:
+                  type: string
+                  enum:
+                  - internal
+                  - customer
+                  - system
+      responses:
+        '201':
+          description: Note created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/chat/messages:
+    get:
+      operationId: dsh_partner_order_chat_messages_list
+      tags:
+      - APP-PARTNER
+      summary: List chat messages
+      description: List all chat messages for an order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Messages listed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: string
+                    nullable: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: dsh_partner_order_chat_message_create
+      tags:
+      - APP-PARTNER
+      summary: Send chat message
+      description: Send a chat message in an order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - body
+              properties:
+                body:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: dsh_partner_order_chat_read_ack
+      tags:
+      - APP-PARTNER
+      summary: Mark messages as read
+      description: Mark chat messages as read
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Messages marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  acknowledged:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/dls/categories:
+    get:
+      operationId: dsh_categories_list
+      tags:
+      - APP-USER
+      summary: List DSH categories
+      description: List all DSH categories (restaurants, supermarkets, fashion, etc.).
+        Includes Thwani (dsh_quick_task) as a category.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: region
+        in: query
+        schema:
+          type: string
+      - name: city
+        in: query
+        schema:
+          type: string
+      - name: tags
+        in: query
+        schema:
+          type: string
+        description: Comma-separated list of tags
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      - name: include_thwani
+        in: query
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Categories listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/dls/categories/featured:
+    get:
+      operationId: dsh_categories_featured_list
+      tags:
+      - APP-USER
+      summary: List featured DSH categories
+      description: List featured DSH categories
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: region
+        in: query
+        schema:
+          type: string
+      - name: city
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Featured categories listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/dls/categories/{code}:
+    get:
+      operationId: dsh_category_get
+      tags:
+      - APP-USER
+      summary: Get category by code
+      description: Get details of a specific category by code
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Category details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/customers/me:
+    get:
+      operationId: dsh_customer_profile_get
+      tags:
+      - APP-USER
+      summary: Get current customer profile
+      description: Get the profile of the current customer
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Customer profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      operationId: dsh_customer_profile_update
+      tags:
+      - APP-USER
+      summary: Update customer profile
+      description: Update the profile of the current customer
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                phone:
+                  type: string
+                addresses:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dls/customers/addresses:
+    get:
+      operationId: dsh_customer_addresses_list
+      tags:
+      - APP-USER
+      summary: List customer addresses
+      description: List all addresses for the current customer
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Addresses listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dls/customers/preferences:
+    get:
+      operationId: dsh_customer_preferences_get
+      tags:
+      - APP-USER
+      summary: Get customer preferences
+      description: Get preferences for the current customer
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Customer preferences
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dls/captains/me:
+    get:
+      operationId: dsh_captain_profile_get
+      tags:
+      - APP-CAPTAIN
+      summary: Get current captain profile
+      description: Get the profile of the current captain
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Captain profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /dls/captains/orders:
+    get:
+      operationId: dsh_captain_orders_list
+      tags:
+      - APP-CAPTAIN
+      summary: List assigned orders
+      description: List all orders assigned to the current captain
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Orders listed
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /dls/captains/orders/{order_id}:
+    get:
+      operationId: dsh_captain_order_get
+      tags:
+      - APP-CAPTAIN
+      summary: Get order details
+      description: Get details of a specific order assigned to the captain
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      operationId: dsh_captain_order_accept
+      tags:
+      - APP-CAPTAIN
+      summary: Accept order assignment
+      description: Accept an order assignment
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /dls/captains/orders/{order_id}/pickup:
+    patch:
+      operationId: dsh_captain_order_pickup
+      tags:
+      - APP-CAPTAIN
+      summary: Mark order as picked up
+      description: Mark an order as picked up from the store
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order marked as picked up
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/captains/orders/{order_id}/deliver:
+    patch:
+      operationId: dsh_captain_order_deliver
+      tags:
+      - APP-CAPTAIN
+      summary: Mark order as delivered
+      description: Mark an order as delivered to the customer
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                signature:
+                  type: string
+                photo:
+                  type: string
+                  format: uri
+      responses:
+        '200':
+          description: Order marked as delivered
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/captains/orders/{order_id}/change-wallet:
+    patch:
+      operationId: dsh_captain_order_change_wallet
+      tags:
+      - APP-CAPTAIN
+      summary: Apply COD change via wallet
+      description: Used when the customer pays more cash than the invoice total and
+        agrees to receive the difference as wallet balance instead of physical change.
+        Only allowed for delivered COD orders.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - amountYer
+              properties:
+                amountYer:
+                  type: number
+                  minimum: 0
+                reason:
+                  type: string
+                  maxLength: 500
+                idempotencyKey:
+                  type: string
+      responses:
+        '200':
+          description: Change applied to wallet
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/orders:
+    post:
+      operationId: dsh_orders_create
+      tags:
+      - APP-USER
+      summary: Create order
+      description: Create a new order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      operationId: dsh_orders_list
+      tags:
+      - APP-USER
+      summary: List orders
+      description: List all orders for the current user
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Orders listed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dls/orders/{order_id}:
+    get:
+      operationId: dsh_order_get
+      tags:
+      - APP-USER
+      summary: Get order details
+      description: Get details of a specific order
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /dls/partner/orders/{order_id}/accept:
+    post:
+      operationId: dsh_partner_order_accept_alt
+      tags:
+      - APP-PARTNER
+      summary: Accept order for fulfillment (alternative path)
+      description: Accept an order for fulfillment (alternative path without /api
+        prefix)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /dls/captains/orders/{order_id}/accept:
+    patch:
+      operationId: dsh_captain_order_accept_alt
+      tags:
+      - APP-CAPTAIN
+      summary: Accept order assignment (alternative path)
+      description: Accept an order assignment (alternative path without /api prefix,
+        PATCH method)
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/dls/thwani/requests/{request_id}/status:
+    post:
+      operationId: dsh_thwani_request_status_update
+      tags:
+      - APP-USER
+      summary: Update request status
+      description: Update the status of an instant help request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                  - cancelled
+      responses:
+        '200':
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ThwaniRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'

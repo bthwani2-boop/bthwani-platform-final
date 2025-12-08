@@ -1,0 +1,180 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - NOTIF Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/notif/preference:
+    get:
+      operationId: notif_preferences_get
+      summary: Get notification preferences
+      description: 'Get user''s notification preferences.
+
+
+        Service Scope: NOTIF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:notif-preferences
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Notification preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPreferences'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: notif_preferences_update
+      summary: Update notification preferences
+      description: 'Update user''s notification preferences.
+
+
+        Service Scope: NOTIF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:notif-preferences
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNotificationPreferencesRequest'
+      responses:
+        '200':
+          description: Preferences updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPreferences'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/notif/settings:
+    get:
+      operationId: notif_setting_get
+      summary: Get notification settings
+      description: 'Get user''s notification settings.
+
+
+        Service Scope: NOTIF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:notif-settings
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Notification settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      operationId: notif_setting_update
+      summary: Update notification settings
+      description: 'Update user''s notification settings.
+
+
+        Service Scope: NOTIF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:notif-settings
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNotificationSettingsRequest'
+      responses:
+        '200':
+          description: Settings updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

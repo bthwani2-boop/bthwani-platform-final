@@ -1,0 +1,510 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - BI Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/bi/widgets/{widget_id}/chart:
+    get:
+      operationId: bi_widget_chart
+      summary: Get widget chart data
+      description: 'Get chart data for a specific BI widget.
+
+
+        Service Scope: BI
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-dashbi:widget-chart
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-DASHBI
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: widget_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Widget ID
+      - name: period
+        in: query
+        schema:
+          type: string
+          enum:
+          - hourly
+          - daily
+          - weekly
+          - monthly
+          - yearly
+        description: Data period
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: Chart data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WidgetChartData'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/bi/alerts:
+    get:
+      operationId: bi_alerts_list
+      description: Fetches BI alert definitions the analyst is allowed to view with
+        pagination.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: list_alerts
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: analyst
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: bi_alerts_create
+      description: Creates a new BI alert configuration with optional delivery targets.
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: create_alert
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: analyst
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertCreateRequest'
+  /api/bi/alerts/{id}:
+    patch:
+      operationId: bi_alerts_update
+      description: Updates thresholds or metadata for an existing BI alert.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: update_alert
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: analyst
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertUpdateRequest'
+  /api/bi/dashboards:
+    get:
+      operationId: bi_dashboards_list
+      description: Lists published dashboards available to the analyst, ordered by
+        recency.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: list_dashboards
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: analyst
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/bi/dashboards/{id}:
+    get:
+      operationId: bi_dashboards_get
+      description: Returns the widget layout and metadata for a single dashboard.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: load_dashboard
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: analyst
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/bi/exports:
+    post:
+      operationId: bi_exports_create
+      description: Kicks off an asynchronous data export job and returns its tracking
+        info.
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportJob'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: request_export
+      x-guards: PASS(Idem,Allowlist,Problem,Security,Privacy-Export)
+      x-rbac-role: analyst
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+  /api/bi/exports/{job_id}:
+    get:
+      operationId: bi_exports_get
+      description: Retrieves the status and download link for a previously requested
+        export job.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportJob'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: poll_export
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: analyst
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/bi/metrics:
+    get:
+      operationId: bi_metrics_list
+      description: Returns summary metric cards and trends for the selected analytics
+        scope.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: list_metrics
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: analyst
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/bi/queries:
+    get:
+      operationId: bi_queries_list
+      description: Lists saved analytic queries available to the analyst with pagination.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: list_queries
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: analyst
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/bi/queries/run:
+    post:
+      operationId: bi_query_run
+      description: Executes a saved or ad-hoc BI query and returns its run ticket
+        and preview.
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryRunResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: run_query
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: analyst
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRunRequest'
+  /api/bi/reports:
+    get:
+      operationId: bi_reports_list
+      description: Lists scheduled BI reports with cursor pagination for the analyst.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: list_reports
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: analyst
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: bi_reports_create
+      description: Creates a new scheduled BI report definition with delivery settings.
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      x-action-id: create_report
+      x-guards: PASS(Idem,Allowlist,Problem,Security)
+      x-rbac-role: analyst
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreateRequest'

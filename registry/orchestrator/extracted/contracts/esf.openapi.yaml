@@ -1,0 +1,934 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - ESF Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /esf/health:
+    get:
+      operationId: esf_health
+      summary: Service health probe
+      description: Liveness/readiness probe for infrastructure monitoring
+      tags:
+      - SYSTEM
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+  /esf/requests:
+    post:
+      operationId: esf_request_create
+      summary: Create ESF request
+      description: 'Create a new blood donation request. Triggers matching engine
+        and notifications.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/request-create
+
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: create_request
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: user_requester
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EsfCreateRequest'
+      responses:
+        '201':
+          description: Request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfRequest'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+    get:
+      operationId: esf_requests_list
+      summary: List my requests
+      description: 'List all requests created by the authenticated user.
+
+
+        Service Scope: ESF
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/requests
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: list_requests
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Pagination)
+      x-rbac-role: user_requester
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - matched
+          - confirmed
+          - completed
+          - cancelled
+          - closed
+      responses:
+        '200':
+          description: List of requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfRequestList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/requests/{request_id}:
+    get:
+      operationId: esf_request_get
+      summary: Get request details
+      description: 'Get details of a specific request. Accessible by requester or
+        matched donor.
+
+
+        Service Scope: ESF
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/request-details
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: get_request
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user_requester
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfRequest'
+        '404':
+          description: Request not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/matches/inbox:
+    get:
+      operationId: esf_donor_matches_inbox
+      summary: Donor matches inbox
+      description: 'List all matches for the authenticated donor.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/matches
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: list_matches
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Pagination)
+      x-rbac-role: user_donor
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of matches
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfMatchList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/me/availability:
+    patch:
+      operationId: esf_donor_availability_update
+      summary: Update donor availability
+      description: 'Update donor availability status and profile information.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/me/availability
+
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: update_availability
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Idem,Auth,Problem)
+      x-rbac-role: user_donor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAvailability'
+      responses:
+        '200':
+          description: Availability updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfDonorProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /esf/me/profile:
+    get:
+      operationId: esf_me_profile_get
+      summary: Get ESF donor profile
+      description: 'Get the authenticated user''s ESF donor profile.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/me/profile
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: get_profile
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem)
+      x-rbac-role: user_donor
+      responses:
+        '200':
+          description: Donor profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfDonorProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/requests/{request_id}/messages:
+    get:
+      operationId: esf_request_messages_list
+      summary: List chat messages
+      description: 'List chat messages for a request. Messages are decrypted automatically.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-user:esf/requests/{request_id}/messages
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: list_messages
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Pagination)
+      x-rbac-role: user_requester
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfChatMessageList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+    post:
+      operationId: esf_request_message_create
+      summary: Send chat message
+      description: 'Send an encrypted chat message. Phone numbers and payment content
+        are filtered.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-user:esf/requests/{request_id}/messages
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: create_message
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Idem,Auth,Problem,PathParam)
+      x-rbac-role: user_requester
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EsfCreateMessage'
+      responses:
+        '201':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/matches/{match_id}/accept:
+    patch:
+      operationId: esf_match_accept
+      summary: Accept match
+      description: 'Accept a blood donation match. Updates request status to confirmed
+        and notifies requester.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/matches/{match_id}/accept
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: accept_match
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user_donor
+      parameters:
+      - name: match_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Match accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfMatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/matches/{match_id}/decline:
+    patch:
+      operationId: esf_match_decline
+      summary: Decline match
+      description: 'Decline a blood donation match. Does not affect request status.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:esf/matches/{match_id}/decline
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      tags:
+      - APP-USER
+      x-action-id: decline_match
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: user_donor
+      parameters:
+      - name: match_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Match declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfMatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/admin/requests:
+    get:
+      operationId: esf_admin_requests_search
+      summary: Admin search
+      description: 'Search requests with filters. Step-Up authentication required.
+
+
+        Service Scope: ESF
+
+        Finance Impact: low
+
+        Privacy Impact: high
+
+        Surface: dash-admin:esf/requests
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
+
+        '
+      tags:
+      - DASH-ADMIN
+      x-action-id: search_requests
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Pagination,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: city
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - matched
+          - confirmed
+          - completed
+          - cancelled
+          - closed
+      - name: abo_type
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - A
+          - B
+          - AB
+          - O
+      - name: rh_factor
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - +
+          - '-'
+      - name: from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: sla_breach
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfRequestList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/admin/config:
+    get:
+      operationId: esf_admin_config_get
+      summary: Get runtime config
+      description: 'Get runtime configuration. Step-Up authentication required.
+
+
+        Service Scope: ESF
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:esf/config
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
+
+        '
+      tags:
+      - DASH-ADMIN
+      x-action-id: get_config
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Step-Up)
+      x-rbac-role: admin_operator
+      parameters:
+      - name: scope
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Configuration
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EsfConfig'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+    patch:
+      operationId: esf_admin_config_update
+      summary: Update runtime config
+      description: 'Update runtime configuration. Step-Up authentication required.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:esf/config
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY
+
+        '
+      tags:
+      - DASH-ADMIN
+      x-action-id: update_config
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Idem,Auth,Problem,Step-Up)
+      x-rbac-role: admin_operator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EsfUpdateConfig'
+      responses:
+        '200':
+          description: Configuration updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfConfig'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /esf/admin/metrics:
+    get:
+      operationId: esf_admin_metrics_get
+      summary: Get metrics
+      description: 'Get service metrics and KPIs. Step-Up authentication required.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:esf/metrics
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
+
+        '
+      tags:
+      - DASH-ADMIN
+      x-action-id: get_metrics
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Step-Up)
+      x-rbac-role: admin_operator
+      responses:
+        '200':
+          description: Metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfMetrics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/admin/alerts:
+    get:
+      operationId: esf_admin_alerts_get
+      summary: Get alerts
+      description: 'Get yellow/red alerts. Step-Up authentication required.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:esf/alerts
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD
+
+        '
+      tags:
+      - DASH-ADMIN
+      x-action-id: get_alerts
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Step-Up)
+      x-rbac-role: admin_operator
+      responses:
+        '200':
+          description: Alerts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfAlerts'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/support/requests/{request_id}:
+    get:
+      operationId: esf_support_request_detail
+      summary: Support view of a request
+      description: 'Get request details with masking. RBAC/ABAC enforced.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-support:esf/requests/{request_id}
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
+
+        '
+      tags:
+      - DASH-SUPPORT
+      x-action-id: get_request_support
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,PathParam)
+      x-rbac-role: support_agent
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Request details (masked)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfRequestSupport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/support/requests/{request_id}/messages:
+    get:
+      operationId: esf_support_messages_list
+      summary: Support messages (masked)
+      description: 'Get chat messages with masking. Strict RBAC/ABAC enforced.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-support:esf/requests/{request_id}/messages
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-PAGINATION
+
+        '
+      tags:
+      - DASH-SUPPORT
+      x-action-id: list_messages_support
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Auth,Problem,Pagination,PathParam)
+      x-rbac-role: support_agent
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of messages (masked)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EsfChatMessageListSupport'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+  /esf/support/actions:
+    post:
+      operationId: esf_support_action_apply
+      summary: Apply moderation action
+      description: 'Apply moderation action (warn, mute, temp ban, mark abuse, close
+        request, escalate). Step-Up authentication required.
+
+
+        Service Scope: ESF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-support:esf/actions
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-IDEMPOTENCY
+
+        '
+      tags:
+      - DASH-SUPPORT
+      x-action-id: apply_action
+      x-entity-code: SRV-ESF-01
+      x-guards: PASS(Idem,Auth,Problem,Step-Up)
+      x-rbac-role: support_agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyAction'
+      responses:
+        '200':
+          description: Action applied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'

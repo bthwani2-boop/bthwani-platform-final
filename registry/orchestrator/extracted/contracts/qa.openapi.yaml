@@ -1,0 +1,376 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - QA Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /dash/qa/policies:
+    patch:
+      operationId: qa_policies_update
+      description: Updates QA policy thresholds and rules used by automation.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_policies_update
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyUpdate'
+  /dash/qa/runs:
+    get:
+      operationId: qa_runs_list
+      description: Lists recent QA runs with pagination for audit and review.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRunList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_list
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem,Pagination)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: qa_runs_create
+      description: Creates a new QA run to evaluate service quality scenarios.
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_create
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRunRequest'
+  /dash/qa/runs/history:
+    get:
+      operationId: qa_runs_history
+      description: Retrieves historical QA runs including archived evaluations.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRunHistory'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_history
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem,Pagination)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /dash/qa/runs/{run_id}:
+    get:
+      operationId: qa_runs_get
+      description: Fetches the details and results for the specified QA run.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_get
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /dash/qa/runs/{run_id}/approve:
+    post:
+      operationId: qa_runs_approve
+      description: Approves a QA run after managerial review.
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_approve
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveRequest'
+  /dash/qa/runs/{run_id}/execute:
+    post:
+      operationId: qa_runs_execute
+      description: Triggers execution of QA test cases for the specified run.
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_execute
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecuteRequest'
+  /dash/qa/runs/{run_id}/reject:
+    post:
+      operationId: qa_runs_reject
+      description: Rejects a QA run and captures the rejection rationale.
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QaRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_reject
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectRequest'
+  /dash/qa/runs/{run_id}/report:
+    get:
+      operationId: qa_runs_report_download
+      description: Provides the downloadable QA report artifact for the run.
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_runs_report_download
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /dash/qa/webhooks/ci:
+    post:
+      operationId: qa_ci_webhook_receive
+      description: Receives QA execution results from CI pipelines with security controls.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ack'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-QA
+      x-action-id: qa_ci_webhook_receive
+      x-entity-code: DASH-QA
+      x-guards: PASS(Allowlist,Problem,Security,Idem)
+      x-rbac-role: qa_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CiWebhookPayload'

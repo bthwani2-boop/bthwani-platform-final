@@ -1,0 +1,126 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - WALLET Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /wallet/captures/adjust:
+    post:
+      operationId: wallet_capture_adjust
+      responses:
+        '200':
+          description: Adjust capture amount for substitutions/returns (server-side)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - SYSTEM
+      summary: Adjust capture amount for substitutions/returns (server-side)
+      x-action-id: dsh_capture_adjust
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Security,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptureAdjustRequest'
+  /wallet/intents:
+    post:
+      operationId: wallet_intents_create
+      responses:
+        '201':
+          description: Create payment intent for goods amount.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Create payment intent for goods amount..
+      x-action-id: wallet_intents_create
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS | PASS(Idem,Security,Allowlist,Problem)
+      x-rbac-role: user
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentIntentRequest'
+  /wallet/intents/{id}:
+    get:
+      operationId: wallet_intents_get
+      responses:
+        '200':
+          description: Poll payment intent status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Poll payment intent status..
+      x-action-id: wallet_intents_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS | PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: user
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string

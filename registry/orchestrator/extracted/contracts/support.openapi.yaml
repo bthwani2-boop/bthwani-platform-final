@@ -1,0 +1,410 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - SUPPORT Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/support/faqs:
+    get:
+      operationId: support_faq_list
+      summary: List FAQs
+      description: 'Get frequently asked questions and answers.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:support-faqs
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: category
+        in: query
+        schema:
+          type: string
+        description: Filter by FAQ category
+      - name: search
+        in: query
+        schema:
+          type: string
+        description: Search in FAQ content
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of FAQs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FAQ'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/support/chats:
+    post:
+      operationId: support_chat_init
+      summary: Initialize support chat
+      description: 'Start a new support chat session.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-chat-init
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InitChatRequest'
+      responses:
+        '201':
+          description: Chat session initialized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportChat'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/support/chats/{chat_id}/messages:
+    get:
+      operationId: support_chat_messages
+      summary: Get chat messages
+      description: 'Get messages for a support chat session.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-chat-messages
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: chat_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Chat session ID
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Chat messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessage'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: support_chat_reply
+      summary: Send chat message
+      description: 'Send a message in a support chat session.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-chat-reply
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: chat_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Chat session ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/support/calls:
+    get:
+      operationId: support_call_list
+      summary: List support calls
+      description: 'List support call history.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-calls
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - completed
+          - missed
+          - scheduled
+        description: Filter by call status
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of support calls
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SupportCall'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/support/calls/{call_id}:
+    get:
+      operationId: support_call_detail
+      summary: Get call details
+      description: 'Get detailed information about a support call.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-call-detail
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: call_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Call ID
+      responses:
+        '200':
+          description: Call details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportCall'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/support/tickets:
+    post:
+      operationId: support_ticket_open
+      summary: Open support ticket
+      description: 'Open a new support ticket.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-ticket-open
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenTicketRequest'
+      responses:
+        '201':
+          description: Support ticket opened
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/support/tickets/{ticket_id}:
+    get:
+      operationId: support_ticket_status
+      summary: Get ticket status
+      description: 'Get status and details of a support ticket.
+
+
+        Service Scope: SUPPORT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:support-ticket-status
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Ticket ID
+      responses:
+        '200':
+          description: Ticket status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

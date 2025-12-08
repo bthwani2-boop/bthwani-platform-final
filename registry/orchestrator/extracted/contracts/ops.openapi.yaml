@@ -1,0 +1,380 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - OPS Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/ops/dls/audit/logs:
+    get:
+      operationId: ops_dls_audit_logs_list
+      description: Lists delivery operations audit logs filtered via cursor pagination.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: list_audit_logs
+      x-guards: PASS(Allowlist,Problem,Pagination,Audit-Immutable)
+      x-rbac-role: ops_audit
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/ops/dls/disputes:
+    get:
+      operationId: ops_dls_disputes_list
+      description: Retrieves active delivery disputes requiring operations review.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisputeList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: list_disputes
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: ops_support
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/ops/dls/inbound/messages:
+    post:
+      operationId: ops_dls_inbound_messages_webhook
+      description: Accepts inbound message webhooks from delivery partners with HMAC
+        validation.
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - DASH-OPS
+      x-action-id: ingest_inbound
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundMessageWebhook'
+  /api/ops/dls/orders:
+    get:
+      operationId: ops_dls_orders_list
+      description: Lists live delivery orders with dispatch status for operations
+        staff.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: list_live_orders
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: ops_dispatch
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/ops/dls/orders/{order_id}:
+    get:
+      operationId: ops_dls_orders_get
+      description: Retrieves detailed information for a specific delivery order.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: load_order
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: ops_dispatch
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/ops/dls/orders/{order_id}/dispatch/assign:
+    post:
+      operationId: ops_dls_dispatch_assign
+      description: Assigns or reassigns a delivery captain to the targeted order.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: assign_captain
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: ops_dispatch
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignCaptainRequest'
+  /api/ops/dls/partners/onboarding:
+    get:
+      operationId: ops_dls_partners_onboarding_list
+      description: Lists partner onboarding cases pending action by delivery operations.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerOnboardingList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: list_partner_onboarding
+      x-guards: PASS(Allowlist,Problem,Pagination,Audit-Immutable)
+      x-rbac-role: ops_partner_ops
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/ops/dls/partners/{partner_id}/notifications:
+    post:
+      operationId: ops_dls_partner_notifications_dispatch
+      description: Sends an operational notification payload to the specified partner.
+      responses:
+        '200':
+          description: Success
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: dispatch_partner_notify
+      x-guards: PASS(Idem,RateLimit,Audit-Immutable,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: ops_partner_ops
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerNotifyRequest'
+  /api/ops/dls/sla/breaches:
+    get:
+      operationId: ops_dls_sla_breaches_list
+      description: Lists recent SLA breach events for monitoring and remediation.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SLABreachList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: list_sla_breaches
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: ops_dispatch
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/ops/dls/slots/{slot_id}:
+    patch:
+      operationId: ops_dls_slots_update
+      description: Updates the configuration of an existing delivery slot, such as
+        capacity or timing.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slot'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-OPS
+      x-action-id: update_slot
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: ops_darkstore
+      parameters:
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SlotUpdateRequest'

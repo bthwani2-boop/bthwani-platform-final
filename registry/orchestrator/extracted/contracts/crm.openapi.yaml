@@ -1,0 +1,914 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - CRM Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/crm/customers:
+    get:
+      operationId: crm_customers_search
+      responses:
+        '200':
+          description: Search customers, masked PII, cursor pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Search customers, masked PII, cursor pagination.
+      x-action-id: search
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Allowlist,Problem,Pagination,Masking)
+      x-rbac-role: support
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/crm/customers/{customer_id}:
+    get:
+      operationId: crm_customer_get
+      responses:
+        '200':
+          description: Customer profile with masking and role-based reveal.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Customer profile with masking and role-based reveal.
+      x-action-id: details
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Allowlist,Problem,PathParam,Masking)
+      x-rbac-role: support
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/crm/customers/{customer_id}/unmask-request:
+    post:
+      operationId: crm_customer_unmask_request
+      responses:
+        '200':
+          description: Create controlled unmask request; requires Step-Up and auditing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnmaskTicket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Create controlled unmask request; requires Step-Up and auditing.
+      x-action-id: request_unmask
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up,Audit-Immutable)
+      x-rbac-role: support
+      parameters:
+      - name: customer_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnmaskRequest'
+  /api/crm/exports/masked:
+    post:
+      operationId: crm_export_masked
+      responses:
+        '201':
+          description: Start masked export; Privacy-Export enforced.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportTask'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Start masked export; Privacy-Export enforced.
+      x-action-id: export_masked
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export)
+      x-rbac-role: support
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+  /api/crm/exports/unmasked/dry-run:
+    post:
+      operationId: crm_export_unmasked_dryrun
+      responses:
+        '201':
+          description: Dry-run only unmasked export; blocked in Sensitive Mode.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportDryRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Dry-run only unmasked export; blocked in Sensitive Mode.
+      x-action-id: export_unmasked_dryrun
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,Step-Up,OPA-Guard)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+  /api/crm/inbound/messages:
+    post:
+      operationId: crm_inbound_webhook
+      responses:
+        '200':
+          description: Inbound provider messages; signature + anti-replay enforced.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - DASH-CRM
+      summary: Inbound provider messages; signature + anti-replay enforced.
+      x-action-id: inbound_webhook
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundMessage'
+  /api/crm/reports:
+    get:
+      operationId: crm_reports_list
+      responses:
+        '200':
+          description: List available CRM reports.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: List available CRM reports.
+      x-action-id: list
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: support
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: crm_reports_generate
+      responses:
+        '201':
+          description: Generate a report; background job id returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Generate a report; background job id returned.
+      x-action-id: generate
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: support
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportGenRequest'
+  /api/crm/tickets:
+    get:
+      operationId: crm_tickets_list
+      responses:
+        '200':
+          description: List tickets with cursor pagination; masked PII.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: List tickets with cursor pagination; masked PII.
+      x-action-id: load_inbox
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Allowlist,Problem,Pagination,Masking)
+      x-rbac-role: support
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/crm/tickets/{ticket_id}:
+    get:
+      operationId: crm_ticket_get
+      responses:
+        '200':
+          description: Get ticket details and timeline.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Get ticket details and timeline.
+      x-action-id: open_ticket
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Allowlist,Problem,PathParam,Masking)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/crm/tickets/{ticket_id}/assign:
+    post:
+      operationId: crm_ticket_assign
+      responses:
+        '200':
+          description: Assign ticket to agent; step-up may be required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Assign ticket to agent; step-up may be required.
+      x-action-id: assign_owner
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRequest'
+  /api/crm/tickets/{ticket_id}/messages:
+    post:
+      operationId: crm_ticket_reply
+      responses:
+        '200':
+          description: Post a masked reply; AES-GCM field encryption; audit log.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Post a masked reply; AES-GCM field encryption; audit log.
+      x-action-id: reply
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking,Audit-Immutable)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrmReplyRequest'
+  /api/crm/tickets/{ticket_id}/read-ack:
+    post:
+      operationId: crm_ticket_read_ack
+      responses:
+        '200':
+          description: Acknowledge messages as read.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Acknowledge messages as read.
+      x-action-id: ack_read
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatReadAckRequest'
+  /api/crm/tickets/{ticket_id}/tags:
+    patch:
+      operationId: crm_ticket_tags_update
+      responses:
+        '200':
+          description: Update tags.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Update tags.
+      x-action-id: update_tags
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagsUpdateRequest'
+  /api/crm/unmask/{request_id}/approve:
+    post:
+      operationId: crm_customer_unmask_approve
+      responses:
+        '200':
+          description: Approve unmask after dual control.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnmaskTicket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Approve unmask after dual control.
+      x-action-id: approve_unmask
+      x-entity-code: DASH-CRM
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnmaskApproval'
+  /crm/support/export/masked:
+    post:
+      operationId: crm_support_export_masked
+      responses:
+        '201':
+          description: Export masked dataset only
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportJob'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Export masked dataset only
+      x-action-id: export_masked
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Idem,Allowlist,Problem,Privacy-Export,Step-Up)
+      x-rbac-role: support_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+  /crm/support/inbound/events:
+    post:
+      operationId: crm_support_inbound_webhook
+      responses:
+        '200':
+          description: Inbound provider webhook events
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - DASH-SUPPORT
+      summary: Inbound provider webhook events
+      x-action-id: inbound_events
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundSupportEvent'
+  /crm/support/tickets:
+    get:
+      operationId: crm_support_tickets_list
+      responses:
+        '200':
+          description: List tickets with filters and pagination
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: List tickets with filters and pagination
+      x-action-id: search_tickets
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: support
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /crm/support/tickets/{ticket_id}:
+    get:
+      operationId: crm_support_ticket_get
+      responses:
+        '200':
+          description: Get ticket details and timeline
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Get ticket details and timeline
+      x-action-id: load_ticket
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /crm/support/tickets/{ticket_id}/assign:
+    post:
+      operationId: crm_support_ticket_assign
+      responses:
+        '200':
+          description: Assign or reassign ticket owner
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Assign or reassign ticket owner
+      x-action-id: assign_owner
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable)
+      x-rbac-role: support_manager
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignOwnerRequest'
+  /crm/support/tickets/{ticket_id}/attachments:
+    post:
+      operationId: crm_support_ticket_attachment_upload
+      responses:
+        '200':
+          description: Upload attachment with antivirus scan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attachment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Upload attachment with antivirus scan
+      x-action-id: upload_attachment
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Scan-AV)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttachmentUploadRequest'
+  /crm/support/tickets/{ticket_id}/chat/redact:
+    post:
+      operationId: crm_support_chat_redact
+      responses:
+        '200':
+          description: Redact PII from chat transcript
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatRedactResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Redact PII from chat transcript
+      x-action-id: redact_chat
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Privacy-Export,Audit-Immutable)
+      x-rbac-role: support_privacy
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRedactRequest'
+  /crm/support/tickets/{ticket_id}/notes:
+    get:
+      operationId: crm_support_ticket_notes_list
+      responses:
+        '200':
+          description: List ticket notes with cursor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoteList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: List ticket notes with cursor
+      x-action-id: list_notes
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: crm_support_ticket_notes_create
+      responses:
+        '201':
+          description: Add encrypted internal note
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Add encrypted internal note
+      x-action-id: add_note
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Privacy-Export)
+      x-rbac-role: support
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteCreateRequest'
+  /crm/support/tickets/{ticket_id}/status:
+    patch:
+      operationId: crm_support_ticket_status_update
+      responses:
+        '200':
+          description: Update ticket status with Step-Up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-SUPPORT
+      summary: Update ticket status with Step-Up
+      x-action-id: update_status
+      x-entity-code: DASH-SUPPORT
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up,Audit-Immutable)
+      x-rbac-role: support_manager
+      parameters:
+      - name: ticket_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketStatusUpdate'

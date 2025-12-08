@@ -1,0 +1,488 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - ADMIN Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /admin/decisions:
+    get:
+      operationId: admin_decisions_list
+      responses:
+        '200':
+          description: List governance decisions and statuses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecisionList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.decisions
+      summary: List governance decisions and statuses.
+      x-action-id: list_decisions
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /admin/feature-flags:
+    get:
+      operationId: admin_feature_flags_list
+      responses:
+        '200':
+          description: List feature flags with environment and scope.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlagList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.feature_flags
+      summary: List feature flags with environment and scope.
+      x-action-id: list_feature_flags
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /admin/feature-flags/{flag}/toggle:
+    post:
+      operationId: admin_feature_flag_toggle
+      responses:
+        '200':
+          description: Toggle a feature flag on/off for a scope.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.feature_flags
+      summary: Toggle a feature flag on/off for a scope.
+      x-action-id: toggle_feature_flag
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: flag
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeatureFlagToggleRequest'
+  /admin/partners/{partner_id}:
+    get:
+      operationId: admin_partner_get
+      responses:
+        '200':
+          description: Load partner details including policies/zones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminPartner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.partners
+      summary: Load partner details including policies/zones.
+      x-action-id: load_partner
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: admin
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: dash_admin_partners_update
+      responses:
+        '200':
+          description: Update partner profile and policies
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Partner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Update partner profile and policies
+      x-action-id: update_partner
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,PathParam)
+      x-rbac-role: admin
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerUpdateRequest'
+  /admin/partners/{partner_id}/approve:
+    post:
+      operationId: admin_partner_approve
+      responses:
+        '200':
+          description: Approve partner after KYC review.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminPartner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.partners
+      summary: Approve partner after KYC review.
+      x-action-id: approve_partner
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminPartnerApproveRequest'
+  /admin/partners/{partner_id}/reject:
+    post:
+      operationId: admin_partner_reject
+      responses:
+        '200':
+          description: Reject partner application with reason.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminPartner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.partners
+      summary: Reject partner application with reason.
+      x-action-id: reject_partner
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminPartnerRejectRequest'
+  /admin/runtime/vars:
+    get:
+      operationId: admin_runtime_vars_list
+      responses:
+        '200':
+          description: List runtime variables with scope precedence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVarList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.runtime_vars
+      summary: List runtime variables with scope precedence.
+      x-action-id: list_runtime_vars
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    patch:
+      operationId: dash_admin_runtime_vars_update
+      responses:
+        '200':
+          description: Update runtime VAR_* with audit and previews
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVars'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Update runtime VAR_* with audit and previews
+      x-action-id: update_vars
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,Audit-Immutable)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuntimeVarsPatch'
+  /admin/runtime/vars/{key}:
+    put:
+      operationId: admin_runtime_var_upsert
+      responses:
+        '200':
+          description: Create or update a runtime variable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVar'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.runtime_vars
+      summary: Create or update a runtime variable.
+      x-action-id: upsert_runtime_var
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuntimeVarUpsertRequest'
+    delete:
+      operationId: admin_runtime_var_delete
+      responses:
+        '204':
+          description: Delete a runtime variable.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.runtime_vars
+      summary: Delete a runtime variable.
+      x-action-id: delete_runtime_var
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /admin/users:
+    get:
+      operationId: admin_users_list
+      responses:
+        '200':
+          description: List users with roles and status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.users
+      summary: List users with roles and status.
+      x-action-id: list_users
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /admin/users/{user_id}/roles:
+    post:
+      operationId: admin_user_role_assign
+      responses:
+        '200':
+          description: Assign or update user roles with step-up.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.users
+      summary: Assign or update user roles with step-up.
+      x-action-id: assign_role
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Audit-Immutable,Step-Up)
+      x-rbac-role: admin
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRoleRequest'

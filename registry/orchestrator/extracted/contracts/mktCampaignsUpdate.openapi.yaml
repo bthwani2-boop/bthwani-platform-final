@@ -1,0 +1,99 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - MKTCAMPAIGNSUPDATE Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/mkt/campaigns/{campaign_id}:
+    get:
+      operationId: mktCampaignsGet
+      description: Retrieves the full definition and current status of a marketing
+        campaign.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-MKT
+      x-action-id: get_campaign
+      x-entity-code: DASH-MKT
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: marketing_analyst
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: mktCampaignsUpdate
+      description: Updates targeting or content for an existing marketing campaign.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-MKT
+      x-action-id: update_campaign
+      x-entity-code: DASH-MKT
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Security)
+      x-rbac-role: marketing_owner
+      parameters:
+      - name: campaign_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CampaignUpdateRequest'

@@ -1,0 +1,490 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - FLEET Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/fleet/captains/{captain_id}:
+    get:
+      operationId: fleet_captain_review_get
+      responses:
+        '200':
+          description: Load captain profile for review
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Load captain profile for review
+      x-action-id: review_captain
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/fleet/captains/{captain_id}/approve:
+    post:
+      operationId: fleet_captain_approve
+      responses:
+        '200':
+          description: Approve captain after KYC and vehicle check
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Approve captain after KYC and vehicle check
+      x-action-id: approve_captain
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainApprovalRequest'
+  /api/fleet/captains/{captain_id}/force-offline:
+    post:
+      operationId: fleet_captain_force_offline
+      responses:
+        '200':
+          description: Force captain offline with reason and TTL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainStatus'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Force captain offline with reason and TTL
+      x-action-id: force_offline
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForceOfflineRequest'
+  /api/fleet/captains/{captain_id}/reject:
+    post:
+      operationId: fleet_captain_reject
+      responses:
+        '200':
+          description: Reject captain with reason
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainProfile'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Reject captain with reason
+      x-action-id: reject_captain
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: captain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainRejectionRequest'
+  /api/fleet/dispatch/orders/{order_id}/assign:
+    post:
+      operationId: fleet_assign_order
+      responses:
+        '200':
+          description: Assign order to captain manually
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Assign order to captain manually
+      x-action-id: assign_order
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignOrderRequest'
+  /api/fleet/dispatch/orders/{order_id}/reassign:
+    post:
+      operationId: fleet_reassign_order
+      responses:
+        '200':
+          description: Reassign order to another captain
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Reassign order to another captain
+      x-action-id: reassign_order
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReassignOrderRequest'
+  /api/fleet/dispatch/unassigned:
+    get:
+      operationId: fleet_unassigned_orders_list
+      responses:
+        '200':
+          description: List unassigned delivery orders
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DispatchOrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: List unassigned delivery orders
+      x-action-id: list_unassigned
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/fleet/inbound/location:
+    post:
+      operationId: fleet_inbound_location_webhook
+      responses:
+        '200':
+          description: Inbound location webhook with HMAC
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - DASH-FLEET
+      summary: Inbound location webhook with HMAC
+      x-action-id: inbound_location_webhook
+      x-guards: PASS(Webhook-HMAC,Anti-Replay?300s,Allowlist,Problem)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationWebhook'
+  /api/fleet/incidents:
+    post:
+      operationId: fleet_incident_create
+      responses:
+        '201':
+          description: Log operational or safety incident
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Log operational or safety incident
+      x-action-id: create_incident
+      x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: fleet_ops
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncidentCreateRequest'
+    get:
+      operationId: fleet_incidents_list
+      responses:
+        '200':
+          description: List incidents with filters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: List incidents with filters
+      x-action-id: list_incidents
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/fleet/live/locations:
+    get:
+      operationId: fleet_live_locations_list
+      responses:
+        '200':
+          description: Query live captain locations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainLocationList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Query live captain locations
+      x-action-id: list_locations
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: city
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: radius_km
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+  /api/fleet/shifts/{shift_id}/assign:
+    post:
+      operationId: fleet_shift_assign
+      responses:
+        '200':
+          description: Assign captain(s) to shift
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shift'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Assign captain(s) to shift
+      x-action-id: assign_shift
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: shift_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShiftAssignRequest'
+  /api/fleet/shifts:
+    get:
+      operationId: fleet_shifts_list
+      responses:
+        '200':
+          description: List active and planned shifts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShiftList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: List active and planned shifts
+      x-action-id: list_shifts
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: fleet_ops
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200

@@ -1,0 +1,4327 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - DLS Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/dls/cancel-reasons:
+    get:
+      operationId: dls_cancel_reasons_list
+      responses:
+        '200':
+          description: List allowed cancel reasons.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CancelReasonList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: List allowed cancel reasons.
+      x-action-id: dls_cancel_reasons_list
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+  /api/dls/captain/status:
+    post:
+      operationId: dls_captain_status_toggle
+      responses:
+        '200':
+          description: Toggle captain status (on-duty/off-duty).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  is_on_duty:
+                    type: boolean
+                  status:
+                    type: string
+                    enum:
+                    - on_duty
+                    - off_duty
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Toggle captain status (on-duty/off-duty).
+      x-action-id: toggle_status
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: captain
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_on_duty:
+                  type: boolean
+  /api/dls/captain/availability:
+    post:
+      operationId: dls_cap_availability_set
+      responses:
+        '200':
+          description: Set on-duty/off-duty and service zones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainAvailability'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Set on-duty/off-duty and service zones.
+      x-action-id: set_availability
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: captain
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainAvailability'
+  /api/dls/captain/earnings:
+    get:
+      operationId: dls_cap_earnings_get
+      responses:
+        '200':
+          description: Captain earnings summary.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainEarnings'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Captain earnings summary.
+      x-action-id: load_earnings
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: captain
+  /api/dls/captain/cod-balance:
+    get:
+      operationId: dls_captain_cod_balance
+      responses:
+        '200':
+          description: Get captain COD (Cash on Delivery) balance.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cod_balance:
+                    type: number
+                    format: float
+                    description: Current COD balance
+                  pending_collections:
+                    type: number
+                    format: float
+                    description: Pending collections
+                  currency:
+                    type: string
+                    description: Currency code
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Get captain COD (Cash on Delivery) balance.
+      x-action-id: get_cod_balance
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: captain
+  /api/dls/captain/location:
+    post:
+      operationId: dls_cap_location_update
+      responses:
+        '200':
+          description: Periodic captain location heartbeat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationAck'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Periodic captain location heartbeat.
+      x-action-id: update_location
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: captain
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainLocationUpdate'
+  /api/dls/captain/orders:
+    get:
+      operationId: dls_cap_orders_list
+      responses:
+        '200':
+          description: List assigned/available orders for captain (cursor/limit).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: List assigned/available orders for captain (cursor/limit).
+      x-action-id: list_orders
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: captain
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/dls/captain/orders/{order_id}:
+    get:
+      operationId: dls_cap_orders_get
+      responses:
+        '200':
+          description: Get order details and current state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Get order details and current state.
+      x-action-id: load_order
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/captain/orders/{order_id}/accept:
+    post:
+      operationId: dls_cap_orders_accept
+      responses:
+        '200':
+          description: Accept an available order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Accept an available order.
+      x-action-id: accept_order
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainAcceptRequest'
+  /api/dls/captain/orders/{order_id}/arrived-customer:
+    post:
+      operationId: dls_cap_orders_arrived_customer
+      responses:
+        '200':
+          description: Mark arrived at customer location.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Mark arrived at customer location.
+      x-action-id: arrived_customer
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainArrivedCustomer'
+  /api/dls/captain/orders/{order_id}/arrived-store:
+    post:
+      operationId: dls_cap_orders_arrived_store
+      responses:
+        '200':
+          description: Mark arrived at store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Mark arrived at store.
+      x-action-id: arrived_store
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainArrivedStore'
+  /api/dls/captain/orders/{order_id}/chat/messages:
+    get:
+      operationId: dls_cap_chat_list
+      responses:
+        '200':
+          description: Chat history with masking and pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Chat history with masking and pagination.
+      x-action-id: list_messages
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Masking)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_cap_chat_send
+      responses:
+        '200':
+          description: Send chat message with phone/links masking.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Send chat message with phone/links masking.
+      x-action-id: send_message
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatSendRequest'
+  /api/dls/captain/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: dls_cap_chat_read_ack
+      responses:
+        '200':
+          description: Mark chat messages as read.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Mark chat messages as read.
+      x-action-id: ack_read
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Masking)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatReadAckRequest'
+  /api/dls/captain/orders/{order_id}/delivered:
+    post:
+      operationId: dls_cap_orders_delivered
+      responses:
+        '200':
+          description: Close order with PoD code when required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Close order with PoD code when required.
+      x-action-id: delivered_pod
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainDeliveredRequest'
+  /api/dls/captain/orders/{order_id}/picked-up:
+    post:
+      operationId: dls_cap_orders_picked_up
+      responses:
+        '200':
+          description: Confirm items picked up.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Confirm items picked up.
+      x-action-id: picked_up
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainPickedUp'
+  /api/dls/captain/orders/{order_id}/reject:
+    post:
+      operationId: dls_cap_orders_reject
+      responses:
+        '200':
+          description: Reject an offered order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptainOrder'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: Reject an offered order.
+      x-action-id: reject_order
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptainRejectRequest'
+  /api/dls/captain/orders/{order_id}/timeline:
+    get:
+      operationId: dls_cap_orders_timeline_get
+      responses:
+        '200':
+          description: View order event timeline.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderTimeline'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-CAPTAIN
+      summary: View order event timeline.
+      x-action-id: view_timeline
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: captain
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/inbound/messages:
+    post:
+      operationId: dls_inbound_messages_webhook
+      responses:
+        '200':
+          description: Inbound provider messages webhook.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - SYSTEM
+      - APP-USER
+      summary: Inbound provider messages webhook.
+      x-action-id: inbound_msg_webhook
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundMessageWebhook'
+  /api/dls/orders:
+    get:
+      operationId: dls_orders_list
+      responses:
+        '200':
+          description: 'List user active DSH orders (pending, accepted, ontheway).
+
+            Use status=active for active orders, status=history for completed/cancelled.
+
+
+            Service Scope: DSH
+
+            Finance Impact: low
+
+            Privacy Impact: medium
+
+            Surface: app-user:dls/orders-active, web-app:dls/orders-active
+
+            Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: List user orders with pagination.
+      x-action-id: dls_orders_list
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_orders_create
+      responses:
+        '201':
+          description: 'Create DSH order from cart with Idempotency-Key and reserve
+            amount or COD exposure.
+
+
+            Service Scope: DSH+WLT
+
+            Finance Impact: high
+
+            Privacy Impact: medium
+
+            Surface: app-user:dls/checkout, web-app:dls/checkout
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Create order according to channel and payment.
+      x-action-id: dls_orders_create
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+  /api/dls/orders/{order_id}:
+    get:
+      operationId: dls_orders_get
+      responses:
+        '200':
+          description: 'Get full details for a single DSH order (items, store, captain,
+            status).
+
+
+            Service Scope: DSH
+
+            Finance Impact: medium
+
+            Privacy Impact: medium
+
+            Surface: app-user:dls/order-details, web-app:dls/order-details
+
+            Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get order details including state history.
+      x-action-id: dls_orders_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: dls_orders_update
+      responses:
+        '200':
+          description: Confirm Dark-Store slot or update order minor fields.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Confirm Dark-Store slot or update order minor fields.
+      x-action-id: dls_orders_update
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderUpdateRequest'
+  /api/dls/orders/{order_id}/cancel:
+    post:
+      operationId: dls_orders_cancel
+      responses:
+        '200':
+          description: Cancel order within free window if allowed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Cancel order within free window if allowed.
+      x-action-id: dls_orders_cancel
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+  /api/dls/orders/{order_id}/chat/messages:
+    get:
+      operationId: dls_chat_list
+      description: '? PLANNED: Customer-facing chat messages feature scheduled for
+        future implementation.'
+      responses:
+        '200':
+          description: List chat messages with cursor pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: List chat messages with cursor pagination..
+      x-action-id: dls_chat_list
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_chat_send
+      description: '? PLANNED: Customer-facing chat send feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Send chat message with masking and field encryption.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Send chat message with masking and field encryption..
+      x-action-id: dls_chat_send
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatSendRequest'
+  /api/dls/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: dls_chat_read_ack
+      description: '? PLANNED: Customer-facing chat read acknowledgment feature scheduled
+        for future implementation.'
+      responses:
+        '200':
+          description: Acknowledge chat messages as read.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Acknowledge chat messages as read..
+      x-action-id: dls_chat_read_ack
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatReadAckRequest'
+  /api/dls/orders/{order_id}/eta:
+    get:
+      operationId: dls_orders_eta_get
+      responses:
+        '200':
+          description: Get ETA independent of tracking UI.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Eta'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get ETA independent of tracking UI..
+      x-action-id: dls_orders_eta_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/orders/{order_id}/feedback:
+    post:
+      operationId: dls_feedback_create
+      description: '? PLANNED: Order feedback feature scheduled for future implementation.'
+      responses:
+        '201':
+          description: Submit feedback for order/store/captain.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Submit feedback for order/store/captain..
+      x-action-id: dls_feedback_create
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+  /api/dls/orders/{order_id}/notes:
+    get:
+      operationId: dls_order_notes_list
+      description: '? PLANNED: Customer-facing order notes list feature scheduled
+        for future implementation.'
+      responses:
+        '200':
+          description: List order notes with pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoteList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: List order notes with pagination..
+      x-action-id: dls_order_notes_list
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_order_notes_create
+      description: '? PLANNED: Customer-facing order notes create feature scheduled
+        for future implementation.'
+      responses:
+        '201':
+          description: Add short encrypted note to order timeline.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Add short encrypted note to order timeline..
+      x-action-id: dls_order_notes_create
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteCreateRequest'
+  /api/dls/orders/{order_id}/pickup/close:
+    post:
+      operationId: dls_pickup_close
+      description: '? PLANNED: Pickup close feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Close pickup using 6-digit code.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Close pickup using 6-digit code..
+      x-action-id: dls_pickup_close
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PickupCloseRequest'
+  /api/dls/orders/{order_id}/pod/verify:
+    post:
+      operationId: dls_pod_verify
+      description: '? PLANNED: Proof of delivery verification feature scheduled for
+        future implementation.'
+      responses:
+        '200':
+          description: Verify proof of delivery for platform channel.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Verify proof of delivery for platform channel..
+      x-action-id: dls_pod_verify
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PodVerifyRequest'
+  /api/dls/orders/{order_id}/receipt:
+    get:
+      operationId: dls_receipt_get
+      description: '? PLANNED: Order receipt feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Get final receipt for the order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get final receipt for the order..
+      x-action-id: dls_receipt_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/orders/{order_id}/reorder:
+    post:
+      operationId: dls_orders_reorder
+      responses:
+        '200':
+          description: 'Create new cart from previous order lines with new pricing
+            check.
+
+
+            Service Scope: DSH
+
+            Finance Impact: medium
+
+            Privacy Impact: medium
+
+            Surface: app-user:dls/orders-history, web-app:dls/orders-history
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Reorder quickly from a previous order..
+      x-action-id: dls_orders_reorder
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderRequest'
+  /api/dls/orders/{order_id}/timeline:
+    get:
+      operationId: dls_orders_timeline_get
+      responses:
+        '200':
+          description: Get order timeline with timestamps and notes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderTimeline'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get order timeline with timestamps and notes..
+      x-action-id: dls_orders_timeline_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/orders/{order_id}/tracking:
+    get:
+      operationId: dls_tracking_get
+      description: '? PLANNED: Order tracking feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Get delivery tracking info.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackingInfo'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get delivery tracking info..
+      x-action-id: dls_tracking_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/partner/store:
+    get:
+      operationId: dls_partner_store_get
+      responses:
+        '200':
+          description: 'Load DSH store profile for current partner account.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: medium
+
+            Surface: app-partner:dls/store-profile, web-partner:dls/store-profile
+
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Get current partner store profile.
+      x-action-id: get_store_profile
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: dls_partner_store_update
+      responses:
+        '200':
+          description: 'Update contact info, hours, delivery options and status.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: high
+
+            Surface: app-partner:dls/store-profile-edit, web-partner:dls/store-profile-edit
+
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Update current partner store profile.
+      x-action-id: update_store_profile
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreUpdate'
+  /api/dls/partner/store/toggle-open:
+    post:
+      operationId: dls_partner_store_toggle_open
+      responses:
+        '200':
+          description: 'Switch DSH store availability for receiving orders.
+
+
+            Service Scope: DSH
+
+            Finance Impact: medium
+
+            Privacy Impact: low
+
+            Surface: app-partner:dls/store-dashboard, web-partner:dls/store-dashboard
+
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Toggle store open/closed status.
+      x-action-id: toggle_store_open
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_open:
+                  type: boolean
+  /api/dls/partner/menu/items:
+    get:
+      operationId: dls_partner_menu_items_list
+      responses:
+        '200':
+          description: 'List all menu items for partner DSH store.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: low
+
+            Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+            List all menu items for partner DSH store.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: low
+
+            Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: List menu items for current partner store.
+      x-action-id: list_menu_items
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_partner_menu_items_create
+      responses:
+        '201':
+          description: 'Create or update item name, price, availability and options.
+
+
+            Service Scope: DSH
+
+            Finance Impact: medium
+
+            Privacy Impact: medium
+
+            Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Create new menu item.
+      x-action-id: create_menu_item
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemUpsert'
+    patch:
+      operationId: dls_partner_menu_items_update
+      responses:
+        '200':
+          description: 'Create or update item name, price, availability and options.
+
+
+            Service Scope: DSH
+
+            Finance Impact: medium
+
+            Privacy Impact: medium
+
+            Surface: app-partner:dls/menu-item-edit, web-partner:dls/menu-item-edit
+
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Update menu item.
+      x-action-id: update_menu_item
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemUpsert'
+  /api/dls/partner/menu/items/{itemId}/toggle-availability:
+    post:
+      operationId: dls_partner_menu_items_toggle_availability
+      responses:
+        '200':
+          description: 'Quick toggle availability for specific item.
+
+
+            Service Scope: DSH
+
+            Finance Impact: low
+
+            Privacy Impact: low
+
+            Surface: app-partner:dls/menu-list, web-partner:dls/menu-list
+
+            Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Toggle menu item availability.
+      x-action-id: toggle_item_availability
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                is_available:
+                  type: boolean
+  /api/dls/partner/finance/summary:
+    get:
+      operationId: dls_partner_finance_summary
+      responses:
+        '200':
+          description: 'View store earnings, settlements and COD exposure for DSH.
+
+
+            Service Scope: DSH+FIN+WLT
+
+            Finance Impact: high
+
+            Privacy Impact: medium
+
+            Surface: app-partner:dls/finance-summary, web-partner:dls/finance-summary
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_earnings:
+                    type: number
+                    format: float
+                  pending_settlements:
+                    type: number
+                    format: float
+                  completed_settlements:
+                    type: number
+                    format: float
+                  currency:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Get partner finance summary.
+      x-action-id: get_finance_summary
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+  /api/dls/partner/inbound/status:
+    post:
+      operationId: dls_partner_inbound_status_webhook
+      responses:
+        '200':
+          description: Inbound status webhook from external partner middleware.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - SYSTEM
+      summary: Inbound status webhook from external partner middleware..
+      x-action-id: inbound_status_webhook
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerStatusWebhook'
+  /api/dls/partner/orders:
+    get:
+      operationId: dls_partner_orders_list
+      responses:
+        '200':
+          description: List partner orders with cursor/limit and filters.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: List partner orders with cursor/limit and filters..
+      x-action-id: list_orders
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/dls/partner/orders/{order_id}:
+    get:
+      operationId: dls_partner_orders_get
+      responses:
+        '200':
+          description: Get order details including items and timeline pointer.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Get order details including items and timeline pointer..
+      x-action-id: load_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/partner/orders/{order_id}/accept:
+    post:
+      operationId: dls_partner_orders_accept
+      responses:
+        '200':
+          description: Accept order for fulfillment (partner or pickup modes).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Accept order for fulfillment (partner or pickup modes)..
+      x-action-id: accept_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcceptOrderRequest'
+  /api/dls/partner/orders/{order_id}/preparing:
+    post:
+      operationId: dls_partner_orders_preparing
+      responses:
+        '200':
+          description: 'Mark order as preparing or being packed.
+
+
+            Service Scope: DSH
+
+            Finance Impact: low
+
+            Privacy Impact: medium
+
+            Surface: app-partner:dls/order-details, web-partner:dls/order-details
+
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Mark order as preparing.
+      x-action-id: mark_preparing
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dls/partner/orders/{order_id}/chat/messages:
+    get:
+      operationId: dls_partner_chat_list
+      responses:
+        '200':
+          description: List chat messages with pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: List chat messages with pagination..
+      x-action-id: list_messages
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination,Masking)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_partner_chat_send
+      responses:
+        '200':
+          description: Send chat message with masking and AES-GCM field encryption.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessage'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Send chat message with masking and AES-GCM field encryption..
+      x-action-id: send_message
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Masking,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatSendRequest'
+  /api/dls/partner/orders/{order_id}/chat/read-ack:
+    post:
+      operationId: dls_partner_chat_read_ack
+      responses:
+        '200':
+          description: Acknowledge chat read status.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Acknowledge chat read status..
+      x-action-id: ack_read
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Masking,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatReadAckRequest'
+  /api/dls/partner/orders/{order_id}/handoff:
+    post:
+      operationId: dls_partner_orders_handoff
+      responses:
+        '200':
+          description: Confirm handoff to platform captain with PoD token scan if
+            applicable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Confirm handoff to platform captain with PoD token scan if applicable..
+      x-action-id: handoff_to_captain
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoffRequest'
+  /api/dls/partner/orders/{order_id}/notes:
+    get:
+      operationId: dls_partner_order_notes_list
+      responses:
+        '200':
+          description: List order notes with pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoteList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: List order notes with pagination..
+      x-action-id: list_notes
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_partner_order_notes_create
+      responses:
+        '201':
+          description: Create encrypted short note visible to staff and user as policy
+            allows.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Create encrypted short note visible to staff and user as policy allows.
+      x-action-id: create_note
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Privacy-Export,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteCreateRequest'
+  /api/dls/partner/orders/{order_id}/pickup/close:
+    post:
+      operationId: dls_partner_pickup_close
+      responses:
+        '200':
+          description: Close pickup by verifying 6-digit code from customer.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Close pickup by verifying 6-digit code from customer..
+      x-action-id: submit_pickup_code
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PickupCloseRequest'
+  /api/dls/partner/orders/{order_id}/ready:
+    post:
+      operationId: dls_partner_orders_ready
+      responses:
+        '200':
+          description: Mark order as ready for pickup/hand-off.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Mark order as ready for pickup/hand-off..
+      x-action-id: mark_ready
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkReadyRequest'
+  /api/dls/partner/orders/{order_id}/receipt/issue:
+    post:
+      operationId: dls_partner_receipt_issue
+      description: '? PLANNED: Feature scheduled for future implementation.'
+      responses:
+        '201':
+          description: Issue final receipt payload after fulfillment review.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Issue final receipt payload after fulfillment review..
+      x-action-id: issue_receipt
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReceiptIssueRequest'
+  /api/dls/partner/orders/{order_id}/reject:
+    post:
+      operationId: dls_partner_orders_reject
+      responses:
+        '200':
+          description: Reject order with a standard reason catalog.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Reject order with a standard reason catalog..
+      x-action-id: reject_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectOrderRequest'
+  /api/dls/partner/orders/{order_id}/timeline:
+    get:
+      operationId: dls_partner_orders_timeline_get
+      responses:
+        '200':
+          description: View order timeline for auditing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderTimeline'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: View order timeline for auditing..
+      x-action-id: view_timeline
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/field/stores/prospects:
+    post:
+      operationId: dls_field_store_prospect_create
+      responses:
+        '201':
+          description: 'Create new potential DSH store with basic info and geo.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: high
+
+            Surface: app-field:dls/store-prospect-form
+
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                    enum:
+                    - prospect
+                    - pending_review
+                    - active
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Create store prospect for field agent.
+      x-action-id: create_store_prospect
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - location
+              properties:
+                name:
+                  type: string
+                location:
+                  type: object
+                  properties:
+                    latitude:
+                      type: number
+                      format: float
+                    longitude:
+                      type: number
+                      format: float
+                contact_info:
+                  type: object
+  /api/dls/field/stores/{storeId}/visits:
+    post:
+      operationId: dls_field_store_visit_log
+      responses:
+        '201':
+          description: 'Log a visit to prospect or active store with notes and photos.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: high
+
+            Surface: app-field:dls/store-visit
+
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit_id:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Log field visit to store.
+      x-action-id: log_store_visit
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                visit_type:
+                  type: string
+                  enum:
+                  - inspection
+                  - follow_up
+                  - activation
+                notes:
+                  type: string
+                photos:
+                  type: array
+                  items:
+                    type: string
+  /api/dls/field/stores/{storeId}/geo:
+    post:
+      operationId: dls_field_store_geo_pin
+      responses:
+        '200':
+          description: 'Pin or adjust store geo-location for delivery accuracy.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: high
+
+            Surface: app-field:dls/store-geo
+
+            Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  location:
+                    type: object
+                    properties:
+                      latitude:
+                        type: number
+                        format: float
+                      longitude:
+                        type: number
+                        format: float
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Pin/update store geo location.
+      x-action-id: pin_store_geo
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - latitude
+              - longitude
+              properties:
+                latitude:
+                  type: number
+                  format: float
+                longitude:
+                  type: number
+                  format: float
+                accuracy:
+                  type: number
+                  format: float
+  /api/dls/field/stores/{storeId}/activation-request:
+    post:
+      operationId: dls_field_store_activation_request
+      responses:
+        '201':
+          description: 'Submit store for activation in DSH after verification.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: medium
+
+            Surface: app-field:dls/store-activation
+
+            Guard Tags: G-TRACE=1.0, G-NO-SECRETS
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  request_id:
+                    type: string
+                  status:
+                    type: string
+                    enum:
+                    - pending
+                    - approved
+                    - rejected
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Request store activation.
+      x-action-id: request_store_activation
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                supporting_docs:
+                  type: array
+                  items:
+                    type: string
+  /api/dls/partners/intake:
+    post:
+      operationId: dls_partner_intake_start
+      description: '? PLANNED: Partner intake feature scheduled for future implementation.'
+      responses:
+        '201':
+          description: Start partner intake case and create a provisional partner
+            record.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerIntake'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Start partner intake case and create a provisional partner record..
+      x-action-id: start_intake
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: field_agent
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerIntakeStart'
+  /api/dls/admin/orders/{orderId}/force-reassign:
+    post:
+      operationId: dls_admin_order_force_reassign
+      responses:
+        '200':
+          description: 'Force reassign DSH order to different captain (manual intervention).
+
+
+            Service Scope: DSH
+
+            Finance Impact: medium
+
+            Privacy Impact: medium
+
+            Surface: dash-ops:dls/order-details
+
+            Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Force reassign order to different captain.
+      x-action-id: force_reassign_order
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: admin
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - captain_id
+              properties:
+                captain_id:
+                  type: string
+                reason:
+                  type: string
+  /api/dls/admin/pricing/profiles:
+    get:
+      operationId: dls_admin_pricing_profiles_list
+      responses:
+        '200':
+          description: 'View DSH pricing profiles by zone and category.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: medium
+
+            Surface: dash-admin:dls/pricing-profiles
+
+            Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: List pricing profiles.
+      x-action-id: list_pricing_profiles
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/dls/admin/pricing/profiles/{profileId}:
+    patch:
+      operationId: dls_admin_pricing_profiles_update
+      responses:
+        '200':
+          description: 'Update base and zone pricing parameters for DSH subject to
+            guards.
+
+
+            Service Scope: DSH
+
+            Finance Impact: high
+
+            Privacy Impact: medium
+
+            Surface: dash-admin:dls/pricing-profiles-edit
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Update pricing profile.
+      x-action-id: update_pricing_profile
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: admin
+      parameters:
+      - name: profileId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dls/fin/settlements/batches:
+    get:
+      operationId: dls_fin_settlements_batches_list
+      responses:
+        '200':
+          description: 'View vendor and captain settlement batches generated from
+            DSH ledger.
+
+
+            Service Scope: DSH+FIN+WLT
+
+            Finance Impact: high
+
+            Privacy Impact: medium
+
+            Surface: dash-fin:dls/settlements
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batches:
+                    type: array
+                    items:
+                      type: object
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: List settlement batches.
+      x-action-id: list_settlement_batches
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: fin_admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/dls/fin/settlements/batches/run:
+    post:
+      operationId: dls_fin_settlements_batches_run
+      responses:
+        '201':
+          description: 'Trigger settlement batch run for DSH vendors or captains above
+            thresholds.
+
+
+            Service Scope: DSH+FIN+WLT
+
+            Finance Impact: high
+
+            Privacy Impact: medium
+
+            Surface: dash-fin:dls/settlements
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batch_id:
+                    type: string
+                  status:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Run settlement batch.
+      x-action-id: run_settlement_batch
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: fin_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                partner_ids:
+                  type: array
+                  items:
+                    type: string
+                date_from:
+                  type: string
+                  format: date
+                date_to:
+                  type: string
+                  format: date
+  /api/dls/crm/cases/{caseId}:
+    get:
+      operationId: dls_crm_cases_get
+      responses:
+        '200':
+          description: 'CRM agent views support case linked to DSH order.
+
+
+            Service Scope: DSH+SND+ARB
+
+            Finance Impact: medium
+
+            Privacy Impact: high
+
+            Surface: dash-crm:dls/case-details
+
+            Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  case_id:
+                    type: string
+                  status:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-CRM
+      summary: Get CRM case details.
+      x-action-id: get_crm_case
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: crm_admin
+      parameters:
+      - name: caseId
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/fin/adjustments:
+    post:
+      operationId: dls_fin_adjustments_create
+      responses:
+        '201':
+          description: 'CRM or Fin issues financial adjustment or refund for DSH order
+            via WLT or ARB.
+
+
+            Service Scope: DSH+FIN+WLT+ARB
+
+            Finance Impact: high
+
+            Privacy Impact: high
+
+            Surface: dash-fin:dls/adjustments
+
+            Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-STEPUP-GUARD, G-PRIVACY-EXPORT,
+            G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  adjustment_id:
+                    type: string
+                  status:
+                    type: string
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FIN
+      summary: Issue financial adjustment.
+      x-action-id: issue_adjustment
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: fin_admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - amount
+              - reason
+              properties:
+                amount:
+                  type: number
+                  format: float
+                reason:
+                  type: string
+                partner_id:
+                  type: string
+                order_id:
+                  type: string
+  /api/dls/fleet/captains/map:
+    get:
+      operationId: dls_fleet_captains_map
+      responses:
+        '200':
+          description: 'View live captains locations and order heatmap per zone for
+            DSH.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: medium
+
+            Surface: dash-fleet:dls/map
+
+            Guard Tags: G-PRIVACY-EXPORT, G-BAR-A11Y, G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  captains:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        captain_id:
+                          type: string
+                        location:
+                          type: object
+                          properties:
+                            latitude:
+                              type: number
+                              format: float
+                            longitude:
+                              type: number
+                              format: float
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-FLEET
+      summary: Get fleet captains map view.
+      x-action-id: get_captains_map
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: fleet_admin
+      parameters:
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+  /api/dls/bi/kpis:
+    get:
+      operationId: dls_bi_kpis_get
+      responses:
+        '200':
+          description: 'BI dashboard KPIs: orders per day, cancellation rate, average
+            ETA, and so on.
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: medium
+
+            Surface: dash-bi:dls/kpis
+
+            Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
+
+            '
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  kpis:
+                    type: object
+                    properties:
+                      total_orders:
+                        type: integer
+                      active_orders:
+                        type: integer
+                      completed_orders:
+                        type: integer
+                      revenue:
+                        type: number
+                        format: float
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-BI
+      summary: Get DSH KPIs.
+      x-action-id: get_dsh_kpis
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: bi_admin
+      parameters:
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+  /api/dls/partners/me/inventory/adjust:
+    post:
+      operationId: dls_partner_inventory_adjust
+      x-status: planned
+      description: '? PLANNED: Partner inventory adjustment feature scheduled for
+        future implementation.'
+      responses:
+        '200':
+          description: Adjust stock/count for specific SKUs (optional profile).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryAdjustResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Adjust stock/count for specific SKUs (optional profile)..
+      x-action-id: adjust_inventory
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryAdjustRequest'
+  /api/dls/partners/me/policies:
+    get:
+      operationId: dls_partner_policies_me_get
+      x-status: planned
+      description: '? PLANNED: Partner policies management feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Get active delivery modes/platform-partner-pickup policy toggles.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerPolicies'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Get active delivery modes/platform-partner-pickup policy toggles..
+      x-action-id: load_partner_policies
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: dls_partner_policies_update
+      x-status: planned
+      description: '? PLANNED: Partner policies update feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Update partner policy toggles subject to admin approval gates.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerPolicies'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Update partner policy toggles subject to admin approval gates..
+      x-action-id: update_partner_policies
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerPoliciesUpdate'
+  /api/dls/partners/me/slots:
+    get:
+      operationId: dls_partner_slots_list
+      x-status: planned
+      description: '? PLANNED: Partner slots management feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: List partner-defined pickup/delivery time slots for dark-store
+            mode.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlotList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: List partner-defined pickup/delivery time slots for dark-store mode.
+      x-action-id: list_slots
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: partner
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: dls_partner_slots_upsert
+      x-status: planned
+      description: '? PLANNED: Partner slots upsert feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Create or update a time slot definition.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slot'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Create or update a time slot definition..
+      x-action-id: upsert_slot
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SlotUpsertRequest'
+  /api/dls/partners/me/slots/{slot_id}:
+    delete:
+      operationId: dls_partner_slots_delete
+      x-status: planned
+      description: '? PLANNED: Partner slot deletion feature scheduled for future
+        implementation.'
+      responses:
+        '204':
+          description: Delete an existing time slot definition.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Delete an existing time slot definition..
+      x-action-id: delete_slot
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: partner
+      parameters:
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+  /api/dls/partners/me/zones:
+    get:
+      operationId: dls_partner_zones_me_get
+      x-status: planned
+      description: '? PLANNED: Partner zones management feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Get coverage zones of the store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerZones'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Get coverage zones of the store..
+      x-action-id: load_partner_zones
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem)
+      x-rbac-role: partner
+    patch:
+      operationId: dls_partner_zones_update
+      x-status: planned
+      description: '? PLANNED: Partner zones update feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Update coverage zones subject to review/approval if flagged.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerZones'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-PARTNER
+      summary: Update coverage zones subject to review/approval if flagged..
+      x-action-id: update_partner_zones
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: partner
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerZonesUpdate'
+  /api/dls/partners/pending:
+    get:
+      operationId: dls_partner_pending_list
+      x-status: planned
+      description: '? PLANNED: Pending partners list feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: List pending partner intakes with pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerPendingList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: List pending partner intakes with pagination..
+      x-action-id: list_pending
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: field_agent
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/dls/partners/{partner_id}:
+    get:
+      operationId: dls_partner_get
+      x-status: planned
+      description: '? PLANNED: Partner details feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Get partner details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Partner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Get partner details..
+      x-action-id: get_partner
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/partners/{partner_id}/approve:
+    post:
+      operationId: dls_partner_approve
+      x-status: planned
+      description: '? PLANNED: Partner approval feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Approve partner; requires step-up; writes immutable audit.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Partner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Approve partner; requires step-up; writes immutable audit..
+      x-action-id: approve
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveRequest'
+  /api/dls/partners/{partner_id}/bank:
+    put:
+      operationId: dls_partner_bank_set
+      x-status: planned
+      description: '? PLANNED: Partner bank details feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Set payout bank details with step-up verification.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankInfo'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Set payout bank details with step-up verification..
+      x-action-id: set_bank
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Privacy-Export,Allowlist,Problem,Step-Up)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BankInfo'
+  /api/dls/partners/{partner_id}/documents:
+    post:
+      operationId: dls_partner_doc_upload
+      x-status: planned
+      description: '? PLANNED: Partner document upload feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Upload KYC/permit documents with AV scan and immutable audit
+            trail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Upload KYC/permit documents with AV scan and immutable audit trail..
+      x-action-id: upload_doc
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Anti-Virus,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentUpload'
+  /api/dls/partners/{partner_id}/identity:
+    post:
+      operationId: dls_partner_identity_submit
+      x-status: planned
+      description: '? PLANNED: Partner identity submission feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Submit legal name, CRN, tax id, owner info. Sensitive fields
+            masked on export.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Partner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Submit legal name, CRN, tax id, owner info. Sensitive fields masked
+        on export.
+      x-action-id: submit_identity
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Privacy-Export,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerIdentity'
+  /api/dls/partners/{partner_id}/notifications:
+    post:
+      operationId: dls_partner_notifications_dispatch
+      x-status: planned
+      x-internal: true
+      description: '? PLANNED: Partner notifications dispatch feature scheduled for
+        future implementation.'
+      responses:
+        '200':
+          description: Dispatch SMS/WhatsApp notification to partner.
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
+      tags:
+      - SYSTEM
+      - APP-USER
+      summary: Dispatch SMS/WhatsApp notification to partner..
+      x-action-id: dispatch_partner_notify
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,RateLimit,Audit-Immutable,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: system
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerNotifyRequest'
+  /api/dls/partners/{partner_id}/policies:
+    get:
+      operationId: dls_partner_policies_get
+      x-status: planned
+      description: '? PLANNED: Partner policies retrieval feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Get partner policies for platform/partner/pickup modes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerPolicies'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get partner policies for platform/partner/pickup modes..
+      x-action-id: dls_partner_policies_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/partners/{partner_id}/reject:
+    post:
+      operationId: dls_partner_reject
+      x-status: planned
+      description: '? PLANNED: Partner rejection feature scheduled for future implementation.'
+      responses:
+        '200':
+          description: Reject with reason; ticket remains for follow up.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTicket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Reject with reason; ticket remains for follow up..
+      x-action-id: reject
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectRequest'
+  /api/dls/partners/{partner_id}/stores:
+    post:
+      operationId: dls_store_create
+      responses:
+        '201':
+          description: Create a store under the partner.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Create a store under the partner..
+      x-action-id: create_store
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreCreate'
+  /api/dls/partners/{partner_id}/submit-review:
+    post:
+      operationId: dls_partner_submit_review
+      x-status: planned
+      description: '? PLANNED: Partner review submission feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Submit partner onboarding package for Ops review.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTicket'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Submit partner onboarding package for Ops review..
+      x-action-id: submit_for_review
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitReview'
+  /api/dls/partners/{partner_id}/users/invite:
+    post:
+      operationId: dls_partner_manager_invite
+      x-status: planned
+      description: '? PLANNED: Partner manager invitation feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Invite partner manager to Partner App.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInviteResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Invite partner manager to Partner App..
+      x-action-id: invite_manager
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInvite'
+  /api/dls/partners/{partner_id}/zones:
+    get:
+      operationId: dls_partner_zones_get
+      x-status: planned
+      description: '? PLANNED: Partner zones retrieval feature scheduled for future
+        implementation.'
+      responses:
+        '200':
+          description: Get partner coverage zones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerZones'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Get partner coverage zones..
+      x-action-id: dls_partner_zones_get
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/dls/quotes:
+    post:
+      operationId: dls_quotes_create
+      responses:
+        '201':
+          description: Create preliminary quote or slot for Dark-Store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteResponse'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: Create preliminary quote or slot for Dark-Store..
+      x-action-id: dls_quotes_create
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+  /api/dls/slots:
+    get:
+      operationId: dls_slots_list
+      responses:
+        '200':
+          description: List general Dark-Store delivery/pickup slots.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlotList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-USER
+      summary: List general Dark-Store delivery/pickup slots..
+      x-action-id: dls_slots_list
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS
+      x-rbac-role: user
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /api/dls/stores/{store_id}:
+    get:
+      operationId: dls_store_get
+      responses:
+        '200':
+          description: 'Load full store profile (name, hours, fees, rating, tags).
+
+
+            Service Scope: DSH
+
+            Finance Impact: none
+
+            Privacy Impact: low
+
+            Surface: app-user:dls/store-details, web-app:dls/store-details
+
+            Guard Tags: G-TRACE=1.0
+
+            '
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Get store details..
+      x-action-id: get_store
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: field_agent
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: dls_store_update
+      responses:
+        '200':
+          description: Update store profile, hours, contacts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Update store profile, hours, contacts..
+      x-action-id: update_store
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreUpdate'
+  /api/dls/stores/{store_id}/commission:
+    put:
+      operationId: dls_store_commission_set
+      responses:
+        '200':
+          description: Set sales commission policy; write to audit logs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommissionPolicy'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Set sales commission policy; write to audit logs..
+      x-action-id: set_commission
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem,Audit-Immutable)
+      x-rbac-role: field_agent
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommissionPolicy'
+  /api/dls/stores/{store_id}/delivery-modes:
+    put:
+      operationId: dls_store_modes_set
+      responses:
+        '200':
+          description: Enable platform/partner/pickup modes as agreed with the partner.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryModes'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Enable platform/partner/pickup modes as agreed with the partner..
+      x-action-id: set_modes
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeliveryModesSet'
+  /api/dls/stores/{store_id}/zones:
+    put:
+      operationId: dls_store_zones_set
+      responses:
+        '200':
+          description: Define delivery coverage zones for the store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoreZones'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - APP-FIELD
+      summary: Define delivery coverage zones for the store..
+      x-action-id: set_zones
+      x-entity-code: SRV-DSH-01
+      x-guards: PASS(Idem,PathParam,Allowlist,Problem)
+      x-rbac-role: field_agent
+      parameters:
+      - name: store_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreZonesSet'
+  /api/dls/partners/me/analytics/heatmap:
+    get:
+      operationId: dls_partner_analytics_heatmap
+      summary: Get partner analytics heatmap
+      description: 'Get delivery analytics heatmap for partner performance.
+
+
+        Service Scope: DLS
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-partner:dls/analytics-heatmap
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-PARTNER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: period
+        in: query
+        schema:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          default: daily
+        description: Time period for heatmap
+      - name: zone_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+        description: Filter by specific zone
+      responses:
+        '200':
+          description: Analytics heatmap data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsHeatmap'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

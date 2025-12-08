@@ -19,6 +19,37 @@
 4. **تصنيف شامل**: ACTIVE, LEGACY_CANDIDATE, TO_BE_REMOVED_CANDIDATE
 5. **تقارير مفصلة**: لكل خدمة، سطح، وdashboard hub
 
+### تصنيف الخدمات (Services Classification)
+
+#### الخدمات الرأسية (Vertical Customer-Facing Services) - 8 خدمات
+الخدمات التي تظهر للعميل/الشريك/الكابتن كمنتج رئيسي:
+- **AMN** - Safe Taxi (Passenger Transport)
+- **ARB** - Escrow & Bookings
+- **DSH** - Delivery & Shopping
+- **ESF** - Blood Donation (Emergency)
+- **KNZ** - Marketplace
+- **KWD** - Jobs Platform
+- **MRF** - Lost & Found
+- **SND** - On-demand Services (Shipping)
+
+#### الخدمات الهجينة (Hybrid Services) - 1 خدمة
+الخدمات التي لديها جزء رأسي (customer-facing) وجزء أفقي (infrastructure):
+- **WLT** - Wallet & Ledger
+  - **الجزء الرأسي**: Wallet operations (Balance, Transactions, Payment Methods, Payment Intents) - تظهر في APP-USER, APP-PARTNER, APP-CAPTAIN
+  - **الجزء الأفقي**: Ledger operations (Settlements, Config, Exports, Support) - للبنية التحتية المالية في DASH-FINANCE, DASH-SSOT
+
+#### الخدمات الأفقية الأساسية (Horizontal Core Platform) - 2 خدمة
+- **CONTROLPLANE** - Control Plane (Runtime Vars, Feature Flags)
+- **SHARED** - Shared Infrastructure
+
+#### الخدمات الأفقية الداعمة (Horizontal Support Ops) - 4 خدمات
+- **FIN** - Financial Accounting
+- **HR** - Human Resources
+- **ASSETS** - Fixed Assets Management
+- **PARTNER** - Partner Service (TBD)
+
+**المجموع: 15 خدمة** (8 رأسية + 1 هجينة + 2 أفقية أساسية + 4 أفقية داعمة)
+
 ---
 
 ## Phase 0: الإعداد والتهيئة (Pre-Execution Setup)
@@ -970,7 +1001,11 @@
 - **Per-Dashboard Coverage**: 100% لكل hub (17 hub)
 
 ### Component Coverage Checklist
-- ✅ **جميع** الخدمات (15 خدمة): AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT, SHARED, PARTNER
+- ✅ **جميع** الخدمات (15 خدمة):
+  - **8 رأسية**: AMN, ARB, DSH, ESF, KNZ, KWD, MRF, SND
+  - **1 هجينة**: WLT (جزء رأسي: Wallet operations + جزء أفقي: Ledger operations)
+  - **2 أفقية أساسية**: CONTROLPLANE, SHARED
+  - **4 أفقية داعمة**: FIN, HR, ASSETS, PARTNER
 - ✅ **جميع** التطبيقات (4 تطبيقات): app-user, app-partner, app-field, app-captain
 - ✅ **جميع** الويب (3 أسطح): webapp, website, dashboards
 - ✅ **جميع** لوحات التحكم (17 hub): admin, bi, finance, fleet, hr, marketing, observability, ops, partner, platform, products, repository, security, services, ssot, support, tech-xp

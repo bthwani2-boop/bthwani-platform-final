@@ -1,0 +1,490 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - DASH Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /admin/audit/logs:
+    get:
+      operationId: dash_admin_audit_search
+      responses:
+        '200':
+          description: Search audit logs by entity/action/date
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Search audit logs by entity/action/date
+      x-action-id: search_audit
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Allowlist,Problem,Pagination,Auth)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+      x-alternate-operations:
+      - operationId: admin_audit_logs_list
+        summary: List audit logs with filters.
+        description: List audit logs with filters.
+        surface: admin.audit
+        rbac_role: admin
+        guards: PASS(Allowlist,Problem,Pagination)
+        action_id: list_audit
+        entity_code: ''
+  /admin/dls/orders:
+    get:
+      operationId: dash_admin_orders_list
+      responses:
+        '200':
+          description: List platform orders with filters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminOrderList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: List platform orders with filters
+      x-action-id: list_orders
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Allowlist,Problem,Pagination,Auth)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+  /admin/dls/orders/{order_id}:
+    get:
+      operationId: dash_admin_orders_get
+      responses:
+        '200':
+          description: Get order details with audit trail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderAdminView'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Get order details with audit trail
+      x-action-id: get_order
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Allowlist,Problem,PathParam,Auth)
+      x-rbac-role: admin
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+  /admin/fin/settlements:
+    post:
+      operationId: dash_admin_fin_settlement_create
+      responses:
+        '201':
+          description: Create vendor settlement batch (dual-sign required)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementBatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Create vendor settlement batch (dual-sign required)
+      x-action-id: create_batch
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,Step-Up)
+      x-rbac-role: finance
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementCreateRequest'
+  /admin/fin/settlements/{batch_id}/approve:
+    post:
+      operationId: dash_admin_fin_settlement_approve
+      responses:
+        '200':
+          description: Approve settlement batch (dual-sign)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementBatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Approve settlement batch (dual-sign)
+      x-action-id: approve_batch
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,Step-Up,Audit-Immutable)
+      x-rbac-role: finance
+      parameters:
+      - name: batch_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementApproveRequest'
+  /admin/metrics:
+    get:
+      operationId: dash_admin_metrics_get
+      responses:
+        '200':
+          description: Admin overview metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardMetrics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Admin overview metrics
+      x-action-id: load_metrics
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Allowlist,Problem,Auth)
+      x-rbac-role: admin
+  /admin/partners:
+    get:
+      operationId: dash_admin_partners_list
+      responses:
+        '200':
+          description: List partners with filters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: List partners with filters
+      x-action-id: list_partners
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Allowlist,Problem,Pagination,Auth)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+      x-alternate-operations:
+      - operationId: admin_partners_list
+        summary: List partners with filters and pagination.
+        description: List partners with filters and pagination.
+        surface: admin.partners
+        rbac_role: admin
+        guards: PASS(Allowlist,Problem,Pagination)
+        action_id: list_partners
+        entity_code: ''
+    post:
+      operationId: dash_admin_partners_create
+      responses:
+        '201':
+          description: Create partner account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Partner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Create partner account
+      x-action-id: create_partner
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerCreateRequest'
+  /admin/partners/{partner_id}:
+    get:
+      operationId: admin_partner_get
+      responses:
+        '200':
+          description: Load partner details including policies/zones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminPartner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.partners
+      summary: Load partner details including policies/zones.
+      x-action-id: load_partner
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: admin
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: dash_admin_partners_update
+      responses:
+        '200':
+          description: Update partner profile and policies
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Partner'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Update partner profile and policies
+      x-action-id: update_partner
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,PathParam)
+      x-rbac-role: admin
+      parameters:
+      - name: partner_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerUpdateRequest'
+  /admin/runtime/vars:
+    get:
+      operationId: admin_runtime_vars_list
+      responses:
+        '200':
+          description: List runtime variables with scope precedence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVarList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - admin.runtime_vars
+      summary: List runtime variables with scope precedence.
+      x-action-id: list_runtime_vars
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: admin
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    patch:
+      operationId: dash_admin_runtime_vars_update
+      responses:
+        '200':
+          description: Update runtime VAR_* with audit and previews
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeVars'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Update runtime VAR_* with audit and previews
+      x-action-id: update_vars
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,Audit-Immutable)
+      x-rbac-role: admin
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuntimeVarsPatch'
+  /admin/security/rotate-keys:
+    post:
+      operationId: dash_admin_security_rotate_keys
+      responses:
+        '200':
+          description: Rotate keys; enforce vault storage; record audit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeyRotationResult'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-ADMIN
+      summary: Rotate keys; enforce vault storage; record audit
+      x-action-id: rotate_keys
+      x-entity-code: DASH-ADMIN
+      x-guards: PASS(Idem,Allowlist,Problem,Auth,Step-Up,Audit-Immutable)
+      x-rbac-role: security
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KeyRotationRequest'

@@ -1,0 +1,2361 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - WLT Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/wlt/intents:
+    post:
+      tags:
+      - PaymentIntents
+      operationId: wlt_intents_create
+      summary: إنشاء نية دفع جديدة لطلب تابع لخدمة DSH أو خدمة أخرى.
+      description: 'Creates a new wallet payment intent for an upstream order while
+        enforcing idempotency.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:checkout.payment
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      x-surface: APP-USER
+      x-screen: app_user.checkout.payment
+      x-action: create_payment_intent
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentIntentCreateRequest'
+      responses:
+        '201':
+          description: تم إنشاء نية الدفع.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /api/wlt/intents/{intent_id}:
+    get:
+      tags:
+      - PaymentIntents
+      operationId: wlt_intents_get
+      summary: استعلام حالة نية الدفع الحالية.
+      description: 'Retrieves the latest state of an existing wallet payment intent.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:checkout.payment
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-USER
+      x-screen: app_user.checkout.payment
+      x-action: poll_payment_intent
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/IntentId'
+      responses:
+        '200':
+          description: بيانات نية الدفع الحالية.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /api/wlt/intents/{intent_id}/confirm:
+    post:
+      tags:
+      - PaymentConfirmations
+      operationId: wlt_intents_confirm
+      summary: تأكيد نية الدفع بعد رد مزود الدفع.
+      description: 'Confirms a wallet payment intent using the PSP callback payload.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:checkout.payment
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-PRIVACY-EXPORT, G-IDEMPOTENCY
+
+        '
+      x-surface: APP-USER
+      x-screen: app_user.checkout.payment
+      x-action: confirm_payment
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - $ref: '#/components/parameters/IntentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentConfirmationRequest'
+      responses:
+        '200':
+          description: تم تأكيد نية الدفع.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /api/wlt/intents/{intent_id}/capture-adjust:
+    post:
+      tags:
+      - Settlements
+      operationId: wlt_capture_adjust
+      summary: تعديل قيمة الالتقاط بعد تغييرات في الطلب (مثل الاستبدال أو الإرجاع).
+      description: 'Applies a capture delta to align wallet settlement amounts with
+        downstream order changes.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: system:settlements.capture
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.settlements.capture
+      x-action: dsh_capture_adjust
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - $ref: '#/components/parameters/IntentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaptureAdjustRequest'
+      responses:
+        '200':
+          description: تم تعديل قيمة الالتقاط.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /api/wlt/inbound/refunds:
+    post:
+      tags:
+      - WalletWebhooks
+      operationId: wlt_refunds_inbound
+      summary: Webhook لاستلام أحداث الاسترداد أو الـ chargeback من مزود الدفع.
+      description: 'Ingests signed refund or chargeback events emitted by the PSP
+        for wallet reconciliation.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: system:webhooks.refunds
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.webhooks.refunds
+      x-action: wlt_refund_webhook
+      security:
+      - webhookHmac: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WltRefundWebhook'
+      responses:
+        '204':
+          description: تم قبول الحدث.
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/accounts/{account_id}/balance:
+    get:
+      tags:
+      - Accounts
+      operationId: wlt_accounts_balance
+      summary: استعلام رصيد حساب محفظة محدد.
+      description: 'Retrieves the current balance for a specific wallet account.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:wlt.wallet
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-USER
+      x-screen: app_user.wlt.wallet
+      x-action: get_account_balance
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200':
+          description: تم استرجاع الرصيد بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceResponse'
+        '404':
+          description: الحساب غير موجود.
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/accounts/{account_id}/transactions:
+    get:
+      tags:
+      - Accounts
+      operationId: wlt_accounts_transactions
+      summary: قائمة المعاملات المالية للحساب.
+      description: 'Lists ledger transactions for a wallet account with cursor pagination.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-user:wlt.wallet
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+
+        '
+      x-surface: APP-USER
+      x-screen: app_user.wlt.wallet
+      x-action: list_account_transactions
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/AccountId'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - PAYMENT
+          - SETTLEMENT
+          - HOLD
+          - TRANSFER
+          - CHARGE
+          - REFUND
+          - COMMISSION
+        description: تصنيف المعاملة للفلترة.
+      - name: service_ref
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: مرجع الخدمة للفلترة (DSH/ARB/AMN).
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        description: تاريخ البداية للفلترة.
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        description: تاريخ النهاية للفلترة.
+      responses:
+        '200':
+          description: تم استرجاع المعاملات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionsResponse'
+        '404':
+          description: الحساب غير موجود.
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/transfers:
+    post:
+      tags:
+      - Transfers
+      operationId: wlt_transfers_create
+      summary: تحويل داخلي بين حسابات المحفظة.
+      description: 'Executes an internal transfer between two wallet accounts.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: high
+
+        Surface: system:transfers
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.transfers
+      x-action: internal_transfer
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalTransferRequest'
+      responses:
+        '201':
+          description: تم التحويل بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/holds:
+    post:
+      tags:
+      - Holds
+      operationId: wlt_holds_create
+      summary: إنشاء حجز (escrow/hold) على حساب.
+      description: 'Creates an escrow hold on a customer account for an order/booking/trip.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: system:holds
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.holds
+      x-action: create_hold
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateHoldRequest'
+      responses:
+        '201':
+          description: تم إنشاء الحجز بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/status:
+    get:
+      tags:
+      - Subscriptions
+      operationId: wlt_subscriptions_status
+      summary: حالة الاشتراك الحالية للشريك
+      description: 'Gets current subscription status for partner.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: low
+
+        Surface: app-partner:subscriptions.status
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.status
+      x-action: get_subscription_status
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: حالة الاشتراك
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plan_code:
+                    type: string
+                  plan_name:
+                    type: string
+                  status:
+                    type: string
+                  start_date:
+                    type: string
+                    format: date
+                  end_date:
+                    type: string
+                    format: date
+                    nullable: true
+                  commission_effect:
+                    type: string
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/plans:
+    get:
+      tags:
+      - Subscriptions
+      operationId: wlt_subscriptions_plans
+      summary: قائمة خطط الاشتراك المتاحة
+      description: 'Gets available subscription plans (Free, Pro, Pro+).
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: low
+
+        Surface: app-partner:subscriptions.plans
+
+        Guard Tags: G-TRACE=1.0
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.plans
+      x-action: list_subscription_plans
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: قائمة الخطط
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plans:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        code:
+                          type: string
+                        name:
+                          type: string
+                        name_ar:
+                          type: string
+                        price:
+                          type: number
+                        billing_cycle:
+                          type: string
+                        benefits:
+                          type: array
+                        commission_discount_pct:
+                          type: number
+                        base_commission_pct:
+                          type: number
+                        default_commission_pct_without_plan:
+                          type: number
+                        listing_rank_boost:
+                          type: number
+                        featured_badge:
+                          type: boolean
+                        access_to_shared_coupons:
+                          type: boolean
+                        access_to_marketing_tools:
+                          type: boolean
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/checkout:
+    post:
+      tags:
+      - Subscriptions
+      operationId: wlt_subscriptions_checkout
+      summary: إتمام شراء اشتراك
+      description: 'Checks out subscription with payment via wallet balance or settlement
+        deduction.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-partner:subscriptions.checkout
+
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.checkout
+      x-action: checkout_subscription
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - plan_code
+              - billing_cycle
+              properties:
+                plan_code:
+                  type: string
+                billing_cycle:
+                  type: string
+                  enum:
+                  - monthly
+                  - quarterly
+                  - yearly
+                payment_method:
+                  type: string
+                  enum:
+                  - settlement_deduction
+                  - wallet_balance
+      responses:
+        '200':
+          description: تم شراء الاشتراك بنجاح
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plan_code:
+                    type: string
+                  plan_name:
+                    type: string
+                  status:
+                    type: string
+                  start_date:
+                    type: string
+                    format: date
+                  end_date:
+                    type: string
+                    format: date
+                    nullable: true
+                  commission_effect:
+                    type: string
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/invoices:
+    get:
+      tags:
+      - Subscriptions
+      operationId: wlt_subscriptions_invoices_list
+      summary: قائمة فواتير الاشتراك
+      description: 'List partner subscription invoices.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: low
+
+        Surface: app-partner:subscriptions.invoices
+
+        Guard Tags: G-TRACE=1.0, G-PAGINATION
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.invoices
+      x-action: list_subscription_invoices
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: قائمة الفواتير
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: string
+                    nullable: true
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/invoices/{invoice_id}:
+    get:
+      tags:
+      - Subscriptions
+      operationId: wlt_subscriptions_invoice_get
+      summary: تفاصيل فاتورة الاشتراك
+      description: 'Get subscription invoice details.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: low
+
+        Surface: app-partner:subscriptions.invoice
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.invoice
+      x-action: get_subscription_invoice
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: invoice_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: تفاصيل الفاتورة
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /subscriptions/cancel:
+    post:
+      tags:
+      - Subscriptions
+      operationId: wlt_subscriptions_cancel
+      summary: إلغاء الاشتراك
+      description: 'Cancel subscription.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-partner:subscriptions.cancel
+
+        Guard Tags: G-TRACE=1.0, G-IDEMPOTENCY
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.subscriptions.cancel
+      x-action: cancel_subscription
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                cancel_at_period_end:
+                  type: boolean
+      responses:
+        '200':
+          description: تم إلغاء الاشتراك
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  plan_code:
+                    type: string
+                  plan_name:
+                    type: string
+                  status:
+                    type: string
+                  cancelled_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+                  cancellation_reason:
+                    type: string
+                    nullable: true
+                  end_date:
+                    type: string
+                    format: date
+                    nullable: true
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/holds/{hold_id}/release:
+    post:
+      tags:
+      - Holds
+      operationId: wlt_holds_release
+      summary: إطلاق حجز إلى الرصيد أو حساب مستهدف.
+      description: 'Releases a hold to balance or target accounts.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: system:holds
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-TRACE=1.0, G-IDEMPOTENCY
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.holds
+      x-action: release_hold
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - $ref: '#/components/parameters/HoldId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleaseHoldRequest'
+      responses:
+        '200':
+          description: تم إطلاق الحجز بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /pay/providers/{provider_code}/charge:
+    post:
+      tags:
+      - Payments
+      operationId: wlt_providers_charge
+      summary: شحن عبر مقدم خدمة الدفع الخارجي.
+      description: 'Charges via external payment provider and maps to wallet.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: system:payments.charge
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.payments.charge
+      x-action: provider_charge
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - $ref: '#/components/parameters/ProviderCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderChargeRequest'
+      responses:
+        '201':
+          description: تم بدء الشحن بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderChargeResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /pay/providers/{provider_code}/webhook:
+    post:
+      tags:
+      - Payments
+      operationId: wlt_providers_webhook
+      summary: Webhook لإشعارات مقدم الخدمة.
+      description: 'Webhook endpoint for payment provider notifications with HMAC
+        verification.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: system:webhooks.provider
+
+        Guard Tags: G-TRACE=1.0, G-WEBHOOK-HMAC<=300s
+
+        '
+      x-surface: SYSTEM
+      x-screen: system.webhooks.provider
+      x-action: provider_webhook
+      security:
+      - webhookHmac: []
+      parameters:
+      - $ref: '#/components/parameters/ProviderCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderWebhookPayload'
+      responses:
+        '204':
+          description: تم معالجة Webhook بنجاح.
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/settlements:
+    get:
+      tags:
+      - Settlements
+      operationId: wlt_settlements_list
+      summary: قائمة دفعات التسوية.
+      description: 'Lists settlement batches with cursor pagination.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: dash-finance:settlements
+
+        Guard Tags: G-TRACE=1.0, G-PAGINATION, G-PRIVACY-EXPORT
+
+        '
+      x-surface: DASH-FINANCE
+      x-screen: finance.settlements
+      x-action: list_settlements
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - draft
+          - pending_approval
+          - approved
+          - exported
+          - reconciled
+        description: حالة الدفعة للفلترة.
+      - name: partner_id
+        in: query
+        required: false
+        schema:
+          type: string
+        description: معرف الشريك للفلترة.
+      responses:
+        '200':
+          description: تم استرجاع الدفعات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementsResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+    post:
+      tags:
+      - Settlements
+      operationId: wlt_settlements_create
+      summary: إنشاء دفعة تسوية جديدة.
+      description: 'Creates a new settlement batch per criteria with Step-Up authentication
+        required.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: high
+
+        Surface: dash-finance:settlements
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-LEDGER-INVARIANTS
+
+        '
+      x-surface: DASH-FINANCE
+      x-screen: finance.settlements
+      x-action: create_settlement
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSettlementRequest'
+      responses:
+        '201':
+          description: تم إنشاء الدفعة بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementBatch'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/settlements/{batch_id}/approve:
+    post:
+      tags:
+      - Settlements
+      operationId: wlt_settlements_approve
+      summary: الموافقة على دفعة تسوية (dual-sign).
+      description: 'Approves a settlement batch with dual-sign requirement. Step-Up
+        authentication required.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: high
+
+        Surface: dash-finance:settlements
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-LEDGER-INVARIANTS, G-BAR-RBAC/ABAC
+
+        '
+      x-surface: DASH-FINANCE
+      x-screen: finance.settlements
+      x-action: approve_settlement
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      - $ref: '#/components/parameters/BatchId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveSettlementRequest'
+      responses:
+        '200':
+          description: تمت الموافقة بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettlementBatch'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/exports/statements:
+    post:
+      tags:
+      - Exports
+      operationId: wlt_exports_statements
+      summary: تصدير بيانات مالية.
+      description: 'Generates finance/HR statement export with privacy levels. Step-Up
+        authentication required.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: high
+
+        Surface: dash-finance:exports
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-PRIVACY-EXPORT
+
+        '
+      x-surface: DASH-FINANCE
+      x-screen: finance.exports
+      x-action: export_statements
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportStatementRequest'
+      responses:
+        '201':
+          description: تم إنشاء التصدير بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/finance/overview:
+    get:
+      tags:
+      - PartnerFinance
+      operationId: wlt_partner_finance_overview
+      summary: نظرة عامة على الوضع المالي للشريك.
+      description: 'Gets partner finance overview including total sales, commissions,
+        net payable, and pending balance.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-partner:partner.finance.overview
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.finance.overview
+      x-action: partner_finance_overview
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerFinanceOverview'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/ledger:
+    get:
+      tags:
+      - PartnerFinance
+      operationId: wlt_partner_ledger
+      summary: دفتر الأستاذ للشريك.
+      description: 'Gets partner ledger transactions with Chart of Accounts (CoA)
+        mapping. Read-only, masked.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-partner:partner.ledger
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.ledger
+      x-action: partner_ledger
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: service
+        in: query
+        required: false
+        schema:
+          type: string
+        description: فلترة حسب الخدمة (DSH/ARB).
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+        description: فلترة حسب التصنيف.
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        description: تاريخ البداية.
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+        description: تاريخ النهاية.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerLedgerResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/settlements:
+    get:
+      tags:
+      - PartnerFinance
+      operationId: wlt_partner_settlements_list
+      summary: قائمة تسويات الشريك.
+      description: 'Lists partner settlements. Read-only, masked.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-partner:partner.settlements
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-PAGINATION
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.settlements
+      x-action: partner_settlements_list
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+        description: فلترة حسب الحالة.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSettlementsResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/settlements/{settlement_id}:
+    get:
+      tags:
+      - PartnerFinance
+      operationId: wlt_partner_settlements_get
+      summary: تفاصيل تسوية شريك محدد.
+      description: 'Gets settlement details for a partner. Read-only, masked.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-partner:partner.settlements
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.settlements
+      x-action: partner_settlement_details
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: settlement_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: معرف التسوية.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PartnerSettlementDetails'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/partner/exports:
+    post:
+      tags:
+      - PartnerFinance
+      operationId: wlt_partner_exports
+      summary: تصدير تقرير مالي للشريك.
+      description: 'Exports finance report for partner. Always masked.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: high
+
+        Surface: app-partner:partner.finance.overview
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-PARTNER
+      x-screen: partner.finance.overview
+      x-action: partner_export
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerExportRequest'
+      responses:
+        '202':
+          description: تم بدء التصدير بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/cod/captains/{captain_id}/limits:
+    get:
+      tags:
+      - COD
+      operationId: wlt_cod_captains_limits
+      summary: حدود COD للكابتن.
+      description: 'Gets COD float/exposure limits for a captain.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-captain:captain.cod.limits
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT
+
+        '
+      x-surface: APP-CAPTAIN
+      x-screen: captain.cod.limits
+      x-action: cod_limits
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/CaptainId'
+      - name: city_id
+        in: query
+        required: false
+        schema:
+          type: string
+        description: معرف المدينة للفلترة.
+      - name: service_ref
+        in: query
+        required: false
+        schema:
+          type: string
+        description: مرجع الخدمة للفلترة.
+      responses:
+        '200':
+          description: تم استرجاع البيانات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CodLimitsResponse'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/admin/config:
+    get:
+      tags:
+      - Config
+      operationId: wlt_config_get
+      summary: استرجاع إعدادات WLT.
+      description: 'Gets WLT runtime config (scoped VARs).
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:admin.wallet.config
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: get_config
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: key
+        in: query
+        required: true
+        schema:
+          type: string
+        description: مفتاح المتغير.
+      - name: scope
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - global
+          - region
+          - city
+          - service
+        description: النطاق (global/region/city/service).
+      - name: scope_value
+        in: query
+        required: false
+        schema:
+          type: string
+        description: قيمة النطاق.
+      responses:
+        '200':
+          description: تم استرجاع الإعدادات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+    patch:
+      tags:
+      - Config
+      operationId: wlt_config_update
+      summary: تحديث إعدادات WLT.
+      description: 'Updates WLT runtime config via preview/publish. Step-Up authentication
+        required.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:admin.wallet.config
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+
+        '
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: update_config
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateConfigRequest'
+      responses:
+        '200':
+          description: تم تحديث الإعدادات بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/admin/config/publish:
+    post:
+      tags:
+      - Config
+      operationId: wlt_config_publish
+      summary: نشر إعدادات مسودة.
+      description: 'Publishes draft config. Step-Up authentication required.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:admin.wallet.config
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+
+        '
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: publish_config
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishConfigRequest'
+      responses:
+        '200':
+          description: تم النشر بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/admin/config/rollback:
+    post:
+      tags:
+      - Config
+      operationId: wlt_config_rollback
+      summary: التراجع عن إعدادات منشورة.
+      description: 'Rollbacks published config. Step-Up authentication required.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:admin.wallet.config
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-IDEMPOTENCY, G-BAR-RBAC/ABAC
+
+        '
+      x-surface: DASH-ADMIN
+      x-screen: admin.wallet.config
+      x-action: rollback_config
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RollbackConfigRequest'
+      responses:
+        '200':
+          description: تم التراجع بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeConfig'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /wallet/support/accounts/{account_id}/snapshot:
+    get:
+      tags:
+      - Support
+      operationId: wlt_support_account_snapshot
+      summary: لقطة محجوبة للحساب للتشخيص.
+      description: 'Gets masked snapshot for support diagnostics.
+
+
+        Service Scope: WLT
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-support:support.wallet.snapshot
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC
+
+        '
+      x-surface: DASH-SUPPORT
+      x-screen: support.wallet.snapshot
+      x-action: account_snapshot
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/AccountId'
+      responses:
+        '200':
+          description: تم استرجاع اللقطة بنجاح.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountSnapshot'
+        '404':
+          description: الحساب غير موجود.
+          $ref: '#/components/responses/StandardError'
+        default:
+          $ref: '#/components/responses/StandardError'
+  /api/wlt/accounts:
+    get:
+      operationId: wlt_accounts_list
+      summary: List user accounts
+      description: 'List wallet accounts for the authenticated user.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-accounts
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - active
+          - suspended
+          - closed
+        description: Filter by account status
+      responses:
+        '200':
+          description: List of accounts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WalletAccount'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: wlt_account_create
+      summary: Create wallet account
+      description: 'Create a new wallet account for the authenticated user.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-user:wallet-accounts
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAccountRequest'
+      responses:
+        '201':
+          description: Account created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletAccount'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/accounts/{account_id}/balance:
+    get:
+      operationId: wlt_balance_get
+      summary: Get account balance
+      description: 'Get current balance for a specific wallet account.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-balance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Account ID
+      responses:
+        '200':
+          description: Account balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountBalance'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/accounts/{account_id}/status:
+    get:
+      operationId: wlt_account_status
+      summary: Get account status
+      description: 'Get status and details for a specific wallet account.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-status
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Account ID
+      responses:
+        '200':
+          description: Account status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/accounts/{account_id}/limits:
+    get:
+      operationId: wlt_account_limits
+      summary: Get account limits
+      description: 'Get spending limits for a specific wallet account.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-limits
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Account ID
+      responses:
+        '200':
+          description: Account limits
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountLimits'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/accounts/{account_id}/statements:
+    get:
+      operationId: wlt_account_statements
+      summary: Get account statements
+      description: 'Get financial statements for a specific wallet account.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-statements
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Account ID
+      - name: period
+        in: query
+        schema:
+          type: string
+          enum:
+          - monthly
+          - quarterly
+          - yearly
+        description: Statement period
+      - name: year
+        in: query
+        schema:
+          type: integer
+        description: Year for statements
+      responses:
+        '200':
+          description: Account statements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AccountStatement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/accounts/{account_id}/transactions:
+    get:
+      operationId: wlt_transactions_list
+      summary: Get account transactions
+      description: 'Get transaction history for a specific wallet account.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-transactions
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Account ID
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum:
+          - credit
+          - debit
+          - transfer
+          - payment
+          - refund
+          - fee
+        description: Filter by transaction type
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: Account transactions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transaction'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/transactions:
+    get:
+      operationId: wlt_transactions_list
+      summary: List user transactions
+      description: 'List all transactions for the authenticated user across all accounts.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-transactions
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: account_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+        description: Filter by specific account
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum:
+          - credit
+          - debit
+          - transfer
+          - payment
+          - refund
+          - fee
+        description: Filter by transaction type
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: User transactions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transaction'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/transactions/{transaction_id}:
+    get:
+      operationId: wlt_transaction_detail
+      summary: Get transaction details
+      description: 'Get detailed information about a specific transaction.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-transactions
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: transaction_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Transaction ID
+      responses:
+        '200':
+          description: Transaction details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/transfers:
+    post:
+      operationId: wlt_transfer_create
+      summary: Create transfer
+      description: 'Create a new transfer between accounts.
+
+
+        Service Scope: WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-transfers
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransferRequest'
+      responses:
+        '201':
+          description: Transfer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transfer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/transfers/{transfer_id}:
+    get:
+      operationId: wlt_transfer_status
+      summary: Get transfer status
+      description: 'Get status and details of a specific transfer.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-transfers
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: transfer_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Transfer ID
+      responses:
+        '200':
+          description: Transfer details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transfer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/transfers/fees:
+    get:
+      operationId: wlt_transfer_fee
+      summary: Get transfer fees
+      description: 'Get current transfer fees and limits.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: low
+
+        Surface: app-user:wallet-transfer-fees
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Transfer fees and limits
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferFees'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/kyc:
+    get:
+      operationId: wlt_kyc_status
+      summary: Get KYC status
+      description: 'Get Know Your Customer verification status.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: high
+
+        Surface: app-user:wallet-kyc
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: KYC status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KYCStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/vouchers:
+    get:
+      operationId: wlt_vouchers_list
+      summary: List user vouchers
+      description: 'List available vouchers for the authenticated user.
+
+
+        Service Scope: WLT
+
+        Finance Impact: low
+
+        Privacy Impact: low
+
+        Surface: app-user:wallet-vouchers
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - available
+          - used
+          - expired
+        description: Filter by voucher status
+      responses:
+        '200':
+          description: List of vouchers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Voucher'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/vouchers/{voucher_id}/claim:
+    post:
+      operationId: wlt_voucher_claim
+      summary: Claim voucher
+      description: 'Claim and redeem a voucher.
+
+
+        Service Scope: WLT
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:wallet-vouchers
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: voucher_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Voucher ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimVoucherRequest'
+      responses:
+        '200':
+          description: Voucher claimed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoucherClaim'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/wlt/shortcuts:
+    get:
+      operationId: wlt_shortcuts
+      summary: Get wallet shortcuts
+      description: 'Get quick action shortcuts for wallet operations.
+
+
+        Service Scope: WLT
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:wallet-shortcuts
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Wallet shortcuts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shortcuts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WalletShortcut'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

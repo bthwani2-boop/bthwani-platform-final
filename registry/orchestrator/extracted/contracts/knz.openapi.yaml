@@ -1,0 +1,2530 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - KNZ Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /knz/home-feed:
+    get:
+      operationId: knz_get_home_feed
+      tags:
+      - KNZ Public Browse
+      summary: Get home feed (categories and featured listings)
+      description: 'Returns categories and featured/recent listings for marketplace
+        home page.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:knz/home, web-app:knz/home
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security: []
+      parameters:
+      - name: city_code
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Home feed retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomeFeedResponse'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/search:
+    get:
+      operationId: knz_search_listings
+      tags:
+      - KNZ Public Browse
+      summary: Search listings
+      description: 'Search and filter marketplace listings.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:knz/search, web-app:knz/search
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security: []
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+      - name: category_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: city_code
+        in: query
+        schema:
+          type: string
+      - name: min_price
+        in: query
+        schema:
+          type: number
+          minimum: 0
+      - name: max_price
+        in: query
+        schema:
+          type: number
+          minimum: 0
+      - name: sort
+        in: query
+        schema:
+          type: string
+          enum:
+          - relevance
+          - price_asc
+          - price_desc
+          - newest
+          - oldest
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Listings retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchListingsResponse'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/categories:
+    get:
+      operationId: knz_get_categories
+      tags:
+      - KNZ Public Browse
+      summary: List categories
+      description: 'Get list of active categories.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:knz/categories, web-app:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-BAR-PERF<=150ms
+
+        '
+      security: []
+      parameters:
+      - name: parent_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/listings/{listing_id}:
+    post:
+      operationId: knz_toggle_favorite
+      tags:
+      - KNZ Public Listings
+      summary: Toggle favorite (alternative path)
+      description: 'Add or remove a listing from user favorites (alternative path).
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Favorite toggled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteToggleResponse'
+    get:
+      operationId: knz_get_listing
+      tags:
+      - KNZ Public Listings
+      summary: Get listing by ID
+      description: 'Retrieve a single listing by ID.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+
+        Guard Tags: G-TRACE=1.0
+
+        '
+      security: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Listing retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+    patch:
+      operationId: knz_listing_update
+      tags:
+      - KNZ Public Listings
+      summary: Update listing
+      description: 'Update a marketplace listing.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-update
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateListingRequest'
+      responses:
+        '200':
+          description: Listing updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      operationId: knz_listing_delete
+      tags:
+      - KNZ Public Listings
+      summary: Delete listing
+      description: 'Delete a marketplace listing.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-delete
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: Listing deleted successfully
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /knz/listings/{listing_id}/favorite:
+    post:
+      operationId: knz_toggle_favorite
+      tags:
+      - KNZ Public Listings
+      summary: Toggle favorite for a listing
+      description: 'Add or remove a listing from user favorites.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Favorite toggled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteToggleResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/listings/favorites:
+    get:
+      operationId: knz_get_favorites
+      tags:
+      - KNZ Public Listings
+      summary: List user favorites
+      description: 'Get list of user''s favorite listings.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/favorites, web-app:knz/favorites
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      responses:
+        '200':
+          description: Favorites retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoritesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/orders:
+    post:
+      operationId: knz_create_order
+      tags:
+      - KNZ Public Orders
+      summary: Create a new KNZ order
+      description: 'Create a new order for a marketplace listing. Requires Idempotency-Key
+        header.
+
+
+        Service Scope: KNZ+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '201':
+          description: Order created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzOrder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+    get:
+      operationId: knz_list_orders
+      tags:
+      - KNZ Public Orders
+      summary: List orders
+      description: 'Get list of user orders (as buyer or seller).
+
+
+        Service Scope: KNZ
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/orders, web-app:knz/orders
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/OrderStatus'
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: as_buyer
+        in: query
+        schema:
+          type: boolean
+      - name: as_seller
+        in: query
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Orders retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/orders/{id}:
+    post:
+      operationId: knz_fund_escrow
+      tags:
+      - KNZ Public Orders
+      summary: Fund escrow (alternative path)
+      description: 'Fund escrow for marketplace order (alternative path).
+
+
+        Service Scope: KNZ+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Escrow funded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzOrder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+    get:
+      operationId: knz_get_order
+      tags:
+      - KNZ Public Orders
+      summary: Get order by ID
+      description: 'Retrieve a single order by ID.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzOrder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/orders/{id}/pay:
+    post:
+      operationId: knz_fund_escrow
+      tags:
+      - KNZ Public Orders
+      summary: Fund escrow for an order
+      description: 'Create escrow hold for order payment. Requires Idempotency-Key
+        header.
+
+
+        Service Scope: KNZ+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Escrow funded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzOrder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/orders/{id}/dispatch-dls:
+    post:
+      operationId: knz_dispatch_dls
+      tags:
+      - KNZ Public Orders
+      summary: Dispatch order to DLS for delivery
+      description: 'Create DLS delivery job for order. Requires Idempotency-Key header.
+
+
+        Service Scope: KNZ+DSH
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Order dispatched successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DispatchDlsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/orders/{id}/cancel:
+    post:
+      operationId: knz_cancel_order
+      tags:
+      - KNZ Public Orders
+      summary: Cancel an order
+      description: 'Cancel an order (buyer only).
+
+
+        Service Scope: KNZ+WLT
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-details, web-app:knz/order-details
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-IDEMPOTENCY, G-TRACE=1.0, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzOrder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/listings/{listing_id}/chat/messages:
+    get:
+      operationId: knz_list_chat_messages
+      tags:
+      - KNZ Public Chat
+      summary: List chat messages for a listing
+      description: 'Get chat messages between buyer and seller for a listing.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Messages retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessagesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+    post:
+      operationId: knz_send_chat_message
+      tags:
+      - KNZ Public Chat
+      summary: Send a chat message
+      description: 'Send a message in listing chat thread.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateChatMessageRequest'
+      responses:
+        '201':
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzChatMessage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/listings/{listing_id}/chat/messages/read:
+    put:
+      operationId: knz_mark_messages_read
+      tags:
+      - KNZ Public Chat
+      summary: Mark messages as read
+      description: 'Mark chat messages as read.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-chat, web-app:knz/listing-chat
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Messages marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reports:
+    post:
+      operationId: knz_create_abuse_report
+      tags:
+      - KNZ Public Reporting
+      summary: Report abuse for a listing
+      description: 'Create an abuse report for a listing.
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: app-user:knz/listing-details, web-app:knz/listing-details
+
+        Guard Tags: G-PRIVACY-EXPORT, G-NO-SECRETS, G-TRACE=1.0
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAbuseReportRequest'
+      responses:
+        '201':
+          description: Report created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/categories:
+    post:
+      operationId: knz_admin_create_category
+      tags:
+      - KNZ Categories Admin
+      summary: Create a new category
+      description: 'Create a new marketplace category. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: dash-admin:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCategoryRequest'
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '201':
+          description: Category created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+    get:
+      operationId: knz_admin_list_categories
+      tags:
+      - KNZ Categories Admin
+      summary: List categories
+      description: 'Get list of categories with filtering.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: dash-admin:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/CategoryStatus'
+      - name: parent_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: is_sensitive
+        in: query
+        schema:
+          type: boolean
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/categories/{category_id}:
+    get:
+      operationId: knz_admin_get_category
+      tags:
+      - KNZ Categories Admin
+      summary: Get category by ID
+      description: 'Retrieve a single category by ID.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: dash-admin:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: category_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Category retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+    put:
+      operationId: knz_admin_update_category
+      tags:
+      - KNZ Categories Admin
+      summary: Update a category
+      description: 'Update an existing category. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: dash-admin:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: category_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCategoryRequest'
+      responses:
+        '200':
+          description: Category updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/categories/{category_id}/enable:
+    post:
+      operationId: knz_admin_enable_category
+      tags:
+      - KNZ Categories Admin
+      summary: Enable a category
+      description: 'Enable a category. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: dash-admin:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: category_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Category enabled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/categories/{category_id}/disable:
+    post:
+      operationId: knz_admin_disable_category
+      tags:
+      - KNZ Categories Admin
+      summary: Disable a category
+      description: 'Disable a category. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: dash-admin:knz/categories
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: category_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '200':
+          description: Category disabled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/fees:
+    post:
+      operationId: knz_admin_create_fee_profile
+      tags:
+      - KNZ Fees Admin
+      summary: Create a new fee profile
+      description: 'Create a new fee profile. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:knz/fees
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFeeProfileRequest'
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '201':
+          description: Fee profile created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/schemas/Problem'
+    get:
+      operationId: knz_admin_list_fee_profiles
+      tags:
+      - KNZ Fees Admin
+      summary: List fee profiles
+      description: 'Get list of fee profiles with filtering.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:knz/fees
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/FeeProfileStatus'
+      - name: scope
+        in: query
+        schema:
+          $ref: '#/components/schemas/FeeProfileScope'
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Fee profiles retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/fees/{id}:
+    get:
+      operationId: knz_admin_get_fee_profile
+      tags:
+      - KNZ Fees Admin
+      summary: Get fee profile by ID
+      description: 'Retrieve a single fee profile by ID.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:knz/fees
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Fee profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+    put:
+      operationId: knz_admin_update_fee_profile
+      tags:
+      - KNZ Fees Admin
+      summary: Update a fee profile
+      description: 'Update an existing fee profile. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: high
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:knz/fees
+
+        Guard Tags: G-LEDGER-INVARIANTS, G-STEPUP-GUARD, G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFeeProfileRequest'
+      responses:
+        '200':
+          description: Fee profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/fees/scope/{scope}:
+    get:
+      operationId: knz_admin_find_fee_profiles_by_scope
+      tags:
+      - KNZ Fees Admin
+      summary: Find fee profiles by scope
+      description: 'Find fee profiles matching a specific scope.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-admin:knz/fees
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: scope
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/FeeProfileScope'
+      - name: region_code
+        in: query
+        schema:
+          type: string
+      - name: category_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: subcategory_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/FeeProfileStatus'
+      responses:
+        '200':
+          description: Fee profiles retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeeProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/abuse/reports:
+    get:
+      operationId: knz_admin_list_abuse_reports
+      tags:
+      - KNZ Abuse Moderation
+      summary: List abuse reports
+      description: 'Get list of abuse reports with filtering.
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-ops:knz/abuse-reports
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/AbuseReportStatus'
+      - name: listing_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Abuse reports retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReportsListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/abuse/reports/{id}:
+    get:
+      operationId: knz_admin_get_abuse_report
+      tags:
+      - KNZ Abuse Moderation
+      summary: Get abuse report by ID
+      description: 'Retrieve a single abuse report by ID.
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-ops:knz/abuse-reports
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Abuse report retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/abuse/reports/{id}/resolve:
+    put:
+      operationId: knz_admin_resolve_abuse_report
+      tags:
+      - KNZ Abuse Moderation
+      summary: Resolve an abuse report
+      description: 'Resolve an abuse report with action (dismiss, resolve, escalate).
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-ops:knz/abuse-reports
+
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveReportRequest'
+      responses:
+        '200':
+          description: Abuse report resolved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/abuse/listings/{id}/moderate:
+    post:
+      operationId: knz_admin_moderate_listing
+      tags:
+      - KNZ Abuse Moderation
+      summary: Moderate a listing
+      description: 'Apply moderation action to a listing (warn, hide, soft_block,
+        hard_block, escalate).
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: dash-ops:knz/listings
+
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerateListingRequest'
+      responses:
+        '200':
+          description: Listing moderated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/listings:
+    get:
+      operationId: knz_reporting_list_listings
+      tags:
+      - KNZ Reporting
+      summary: List listings with filtering
+      description: 'Get list of listings for reporting/analytics.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-bi:knz/listings
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/ListingStatus'
+      - name: seller_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: category_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Listings retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingsListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/listings/{id}:
+    get:
+      operationId: knz_reporting_get_listing
+      tags:
+      - KNZ Reporting
+      summary: Get listing by ID
+      description: 'Retrieve a single listing by ID for reporting.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-bi:knz/listings
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Listing retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/orders:
+    get:
+      operationId: knz_reporting_list_orders
+      tags:
+      - KNZ Reporting
+      summary: List orders with filtering
+      description: 'Get list of orders for reporting/analytics.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-bi:knz/orders
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/OrderStatus'
+      - name: buyer_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: seller_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: listing_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Orders retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrdersListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/orders/{id}:
+    get:
+      operationId: knz_reporting_get_order
+      tags:
+      - KNZ Reporting
+      summary: Get order by ID
+      description: 'Retrieve a single order by ID for reporting.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-bi:knz/orders
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzOrder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/abuse-reports:
+    get:
+      operationId: knz_reporting_list_abuse_reports
+      tags:
+      - KNZ Reporting
+      summary: List abuse reports with filtering
+      description: 'Get list of abuse reports for reporting/analytics.
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-bi:knz/abuse-reports
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/AbuseReportStatus'
+      - name: listing_id
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Abuse reports retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReportsListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/abuse-reports/{id}:
+    get:
+      operationId: knz_reporting_get_abuse_report
+      tags:
+      - KNZ Reporting
+      summary: Get abuse report by ID
+      description: 'Retrieve a single abuse report by ID for reporting.
+
+
+        Service Scope: KNZ+MRF
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-bi:knz/abuse-reports
+
+        Guard Tags: G-PRIVACY-EXPORT, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Abuse report retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AbuseReport'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/reporting/metrics:
+    get:
+      operationId: knz_reporting_get_metrics
+      tags:
+      - KNZ Reporting
+      summary: Get KNZ metrics and KPIs
+      description: 'Get marketplace metrics and KPIs.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-bi:knz/metrics
+
+        Guard Tags: G-TRACE=1.0, G-BAR-A11Y, G-BAR-PERF<=150ms
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: start_date
+        in: query
+        schema:
+          type: string
+          format: date-time
+      - name: end_date
+        in: query
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          description: Metrics retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/export:
+    post:
+      operationId: knz_export_data
+      tags:
+      - KNZ Export
+      summary: Export KNZ data (masked)
+      description: 'Export listings, orders, abuse reports, or metrics. All exports
+        are masked (G-PRIVACY-EXPORT guard enforced).
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: high
+
+        Surface: dash-admin:knz/export
+
+        Guard Tags: G-PRIVACY-EXPORT, G-STEPUP-GUARD, G-BAR-RBAC/ABAC, G-TRACE=1.0
+
+        '
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportDataRequest'
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      responses:
+        '202':
+          description: Export request accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnzExportResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/ssot/decisions:
+    get:
+      operationId: knz_ssot_get_decisions
+      tags:
+      - KNZ SSOT Bridge
+      summary: Get KNZ-related SSOT decisions
+      description: 'Get SSOT decisions related to KNZ service.
+
+
+        Service Scope: KNZ+SSOT
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-ssot:knz/decisions
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: type
+        in: query
+        schema:
+          type: string
+      - name: status
+        in: query
+        schema:
+          type: string
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Decisions retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/ssot/parity/{artifact_type}/{artifact_id}:
+    get:
+      operationId: knz_ssot_get_parity
+      tags:
+      - KNZ SSOT Bridge
+      summary: Get parity/trace/gaps for KNZ artifacts
+      description: 'Get parity, traceability, and gap information for KNZ artifacts.
+
+
+        Service Scope: KNZ+SSOT
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-ssot:knz/parity
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: artifact_type
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: artifact_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Parity information retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/ssot/guards:
+    get:
+      operationId: knz_ssot_get_guard_statuses
+      tags:
+      - KNZ SSOT Bridge
+      summary: Get guard statuses for KNZ
+      description: 'Get status of all guards for KNZ service.
+
+
+        Service Scope: KNZ+SSOT
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-ssot:knz/guards
+
+        Guard Tags: G-TRACE=1.0, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Guard statuses retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/admin/ssot/decisions/{id}/approve:
+    post:
+      operationId: knz_ssot_approve_decision
+      tags:
+      - KNZ SSOT Bridge
+      summary: Approve an SSOT decision
+      description: 'Approve an SSOT decision. Requires Step-Up authentication.
+
+
+        Service Scope: KNZ+SSOT
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: dash-ssot:knz/decisions
+
+        Guard Tags: G-TRACE=1.0, G-STEPUP-GUARD, G-BAR-RBAC/ABAC
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - reason
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Decision approved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/schemas/Problem'
+  /knz/listings:
+    post:
+      operationId: knz_listing_create
+      tags:
+      - KNZ Public Listings
+      summary: Create listing
+      description: 'Create a new marketplace listing.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/create-listing
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateListingRequest'
+      responses:
+        '201':
+          description: Listing created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /knz/listings/{listing_id}/reviews:
+    get:
+      operationId: knz_listing_reviews_list
+      tags:
+      - KNZ Public Listings
+      summary: List listing reviews
+      description: 'Get reviews for a marketplace listing.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: low
+
+        Surface: app-user:knz/listing-reviews
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of reviews
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Review'
+                  nextCursor:
+                    type: string
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: knz_listing_review_create
+      tags:
+      - KNZ Public Listings
+      summary: Create listing review
+      description: 'Create a review for a marketplace listing.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: none
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/listing-review-create
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: listing_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReviewRequest'
+      responses:
+        '201':
+          description: Review created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /knz/orders/{id}/payment:
+    get:
+      operationId: knz_order_payment_status
+      tags:
+      - KNZ Public Orders
+      summary: Get order payment status
+      description: 'Get payment status for an order.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-payment-status
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Payment status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /knz/orders/{id}/receipt:
+    get:
+      operationId: knz_order_receipt_get
+      tags:
+      - KNZ Public Orders
+      summary: Get order receipt
+      description: 'Get receipt for an order.
+
+
+        Service Scope: KNZ
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:knz/order-receipt
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Order receipt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderReceipt'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

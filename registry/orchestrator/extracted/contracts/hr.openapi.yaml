@@ -1,0 +1,2284 @@
+components:
+  parameters: {}
+  responses: {}
+  schemas: {}
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
+    webhookHmac:
+      in: header
+      name: X-Signature
+      type: apiKey
+info:
+  contact:
+    email: support@bthwani.com
+    name: BThwani Support
+  description: Aggregated OpenAPI specification for all BThwani Platform services.
+    This is the single source of truth for API contracts across all services.
+  title: BThwani Platform - HR Service
+  version: 2.0.0
+openapi: 3.0.3
+servers:
+- description: Dev
+  url: https://api-dev.bthwani.com
+- description: Stage
+  url: https://api-stage.bthwani.com
+- description: Prod
+  url: https://api.bthwani.com
+paths:
+  /api/hr/attendance/{employee_id}/adjust:
+    post:
+      operationId: hr_attendance_adjust
+      summary: Adjust attendance record
+      description: Adjust attendance record with audit
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: employee_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceAdjustRequest'
+      responses:
+        '200':
+          description: Attendance adjusted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRecord'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: adjust_attendance
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem,Audit-Immutable)
+      x-rbac-role: admin
+  /api/hr/attendance:
+    get:
+      operationId: hr_attendance_range_get
+      summary: Get attendance range
+      description: Attendance window summary
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Attendance range summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRange'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_attendance
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/hr/benefits:
+    get:
+      operationId: hr_benefits_list
+      summary: List benefits
+      description: List all benefits
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Benefits list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BenefitList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_benefits
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+  /api/hr/benefits/{benefit_id}:
+    patch:
+      operationId: hr_benefit_update
+      summary: Update benefit
+      description: Update a benefit
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: benefit_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BenefitUpdateRequest'
+      responses:
+        '200':
+          description: Benefit updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Benefit'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_benefit
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/contracts:
+    get:
+      operationId: hr_contracts_list
+      summary: List contracts
+      description: List all employment contracts
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Contracts list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_contracts
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+    post:
+      operationId: hr_contract_create
+      summary: Create contract
+      description: Create a new employment contract
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContractCreateRequest'
+      responses:
+        '201':
+          description: Contract created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_contract
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/contracts/{contract_id}:
+    patch:
+      operationId: hr_contract_update
+      summary: Update contract
+      description: Update an employment contract
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: contract_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContractUpdateRequest'
+      responses:
+        '200':
+          description: Contract updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: update_contract
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/dsh/hr/employees:
+    get:
+      operationId: hr_employees_list
+      responses:
+        '200':
+          description: List employees with pagination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: List employees with pagination..
+      x-action-id: list_employees
+      x-entity-code: DASH-HR
+      x-guards: PASS(Allowlist,Problem,Pagination)
+      x-rbac-role: hr_manager
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+    post:
+      operationId: hr_employee_create
+      responses:
+        '201':
+          description: Create employee.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Create employee..
+      x-action-id: create_employee
+      x-entity-code: DASH-HR
+      x-guards: PASS(Idem,Allowlist,Problem)
+      x-rbac-role: hr_manager
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreateRequest'
+  /api/dsh/hr/employees/{employee_id}:
+    get:
+      operationId: hr_employee_get
+      responses:
+        '200':
+          description: Get employee profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Get employee profile..
+      x-action-id: load_employee
+      x-entity-code: DASH-HR
+      x-guards: PASS(Allowlist,Problem,PathParam)
+      x-rbac-role: hr_manager
+      parameters:
+      - name: employee_id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: hr_employee_update
+      responses:
+        '200':
+          description: Update employee.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Update employee..
+      x-action-id: update_employee
+      x-entity-code: DASH-HR
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: hr_manager
+      parameters:
+      - name: employee_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeUpdateRequest'
+  /api/dsh/hr/employees/{employee_id}/deactivate:
+    post:
+      operationId: hr_employee_deactivate
+      responses:
+        '200':
+          description: Deactivate employee (requires Step-Up).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Deactivate employee (requires Step-Up)..
+      x-action-id: deactivate_employee
+      x-entity-code: DASH-HR
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: hr_manager
+      parameters:
+      - name: employee_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeDeactivateRequest'
+  /api/hr/holidays:
+    get:
+      operationId: hr_holidays_list
+      summary: List holidays
+      description: List holidays calendar
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Holidays list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_holidays
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+    post:
+      operationId: hr_holiday_create
+      summary: Create holiday
+      description: Create a new holiday
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HolidayCreateRequest'
+      responses:
+        '201':
+          description: Holiday created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Holiday'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_holiday
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/inbound/payroll-status:
+    post:
+      operationId: hr_payroll_status_webhook
+      summary: Payroll status webhook
+      description: Inbound payroll processing status webhook
+      tags:
+      - SYSTEM
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayrollStatusWebhook'
+      responses:
+        '200':
+          description: Webhook processed successfully
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: payroll_status_webhook
+      x-entity-code: HR
+      x-guards: PASS(Webhook-HMAC,Anti-Replay=300s,Problem,Audit-Immutable)
+      x-rbac-role: system
+  /api/hr/incentives/configure:
+    post:
+      operationId: hr_incentives_configure
+      summary: Configure incentives
+      description: Configure incentive pool and rules
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncentivesConfigRequest'
+      responses:
+        '200':
+          description: Incentives configured successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncentivesConfig'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: configure_incentives
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up)
+      x-rbac-role: admin
+  /api/hr/leaves:
+    get:
+      operationId: hr_leaves_list
+      summary: List leave requests
+      description: List all leave requests
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Leave requests list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_leaves
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+    post:
+      operationId: hr_leave_create
+      summary: Create leave request
+      description: 'Create a new leave request.
+
+
+        Service Scope: HR
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-leaves
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLeaveRequest'
+      responses:
+        '201':
+          description: Leave request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/leaves/{leave_id}/approve:
+    post:
+      operationId: hr_leave_approve
+      responses:
+        '200':
+          description: Approve leave.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Leave'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Approve leave..
+      x-action-id: approve_leave
+      x-entity-code: DASH-HR
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam)
+      x-rbac-role: hr_manager
+      parameters:
+      - name: leave_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveDecisionRequest'
+  /api/hr/leaves/{leave_id}/reject:
+    post:
+      operationId: hr_leave_reject
+      summary: Reject leave request
+      description: Reject a leave request
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: leave_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveDecisionRequest'
+      responses:
+        '200':
+          description: Leave request rejected successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: reject_leave
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/metrics:
+    get:
+      operationId: hr_metrics_get
+      summary: Get HR metrics
+      description: Load HR KPIs summary
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: HR metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HrMetrics'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: load_metrics
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/build:
+    post:
+      operationId: hr_payroll_build
+      summary: Build payroll
+      description: Build payroll draft for a period
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayrollBuildRequest'
+      responses:
+        '201':
+          description: Payroll built successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HrPayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: build_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up)
+      x-rbac-role: admin
+  /api/hr/payroll/runs:
+    get:
+      operationId: hr_payroll_runs_list
+      summary: List payroll runs
+      description: List all payroll runs
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Payroll runs list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayrollRunList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_runs
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+  /api/hr/payroll/runs/{run_id}/approve:
+    post:
+      operationId: hr_payroll_approve
+      responses:
+        '200':
+          description: Approve payroll run.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Approve payroll run..
+      x-action-id: approve_payroll
+      x-entity-code: DASH-HR
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: hr_payroll_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayrollApproveRequest'
+  /api/hr/payroll/runs/{run_id}/export:
+    post:
+      operationId: hr_payroll_export
+      summary: Export payroll
+      description: Export masked payroll for bank file
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayrollExportRequest'
+      responses:
+        '201':
+          description: Payroll exported successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportReceipt'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: export_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem,PrivacyExport)
+      x-rbac-role: admin
+  /api/hr/payroll/runs/{run_id}/lock:
+    post:
+      operationId: hr_payroll_lock
+      responses:
+        '200':
+          description: Lock payroll run (no further edits).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - bearerAuth: []
+      tags:
+      - DASH-HR
+      summary: Lock payroll run (no further edits)..
+      x-action-id: lock_payroll
+      x-entity-code: DASH-HR
+      x-guards: PASS(Idem,Allowlist,Problem,PathParam,Step-Up)
+      x-rbac-role: hr_payroll_manager
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayrollLockRequest'
+  /api/hr/payroll/runs/{run_id}/payouts/queue:
+    post:
+      operationId: hr_payroll_payouts_queue
+      summary: Queue payroll payouts
+      description: Queue bank payouts batch with dual-sign policy
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayoutsQueueRequest'
+      responses:
+        '201':
+          description: Payouts queued successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayoutsBatch'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: queue_payouts
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem,Step-Up,Audit-Immutable)
+      x-rbac-role: admin
+  /api/hr/shifts:
+    get:
+      operationId: hr_shifts_list
+      summary: List shifts
+      description: List all shifts
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Shifts list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShiftList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_shifts
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+  /api/hr/shifts/{shift_id}/assign:
+    post:
+      operationId: hr_shift_assign
+      summary: Assign shift
+      description: Assign shift to employee
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: shift_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShiftAssignRequest'
+      responses:
+        '200':
+          description: Shift assigned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShiftAssignment'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: assign_shift
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/timesheets:
+    get:
+      operationId: hr_timesheets_list
+      summary: List timesheets
+      description: List all timesheets
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+      responses:
+        '200':
+          description: Timesheets list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimesheetList'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_timesheets
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+  /api/hr/timesheets/{timesheet_id}/approve:
+    post:
+      operationId: hr_timesheet_approve
+      summary: Approve timesheet
+      description: Approve a timesheet
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: timesheet_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TimesheetDecisionRequest'
+      responses:
+        '200':
+          description: Timesheet approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Timesheet'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_timesheet
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/employees:
+    post:
+      operationId: hr_create_employee
+      summary: Create employee
+      description: Create a new employee record
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEmployeeRequest'
+      responses:
+        '201':
+          description: Employee created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_employee
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+    get:
+      operationId: hr_list_employees
+      summary: List employees
+      description: List all employees
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+      responses:
+        '200':
+          description: Employees list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: list_employees
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem,Pagination)
+      x-rbac-role: admin
+  /api/hr/employees/{id}:
+    get:
+      operationId: hr_get_employee
+      summary: Get employee by ID
+      description: Get employee details by ID
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Employee found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          description: Employee not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_employee
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/hr/attendance/record:
+    post:
+      operationId: hr_record_attendance
+      summary: Record attendance
+      description: Record employee attendance
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecordAttendanceRequest'
+      responses:
+        '201':
+          description: Attendance recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRecord'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: record_attendance
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/attendance/summary/{employeeId}:
+    get:
+      operationId: hr_get_attendance_summary
+      summary: Get attendance summary
+      description: Get attendance summary for employee
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: employeeId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: start_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: end_date
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Attendance summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceSummary'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: get_attendance_summary
+      x-entity-code: HR
+      x-guards: PASS(RBAC,PrivacyExport,Problem)
+      x-rbac-role: admin
+  /api/hr/leaves/request:
+    post:
+      operationId: hr_create_leave_request
+      summary: Create leave request
+      description: Create a new leave request
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLeaveRequest'
+      responses:
+        '201':
+          description: Leave request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: create_leave_request
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/leaves/request/{id}/approve:
+    post:
+      operationId: hr_approve_leave_request
+      summary: Approve leave request
+      description: Approve a leave request
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Leave request approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_leave_request
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/calculate:
+    post:
+      operationId: hr_calculate_payroll
+      summary: Calculate payroll
+      description: Calculate payroll for employees
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                period:
+                  type: string
+                  format: date
+                employee_ids:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Payroll calculated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HrPayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: calculate_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/{id}/approve:
+    post:
+      operationId: hr_approve_payroll
+      summary: Approve payroll
+      description: Approve a payroll run
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Payroll approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HrPayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: approve_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/payroll/{id}/lock:
+    post:
+      operationId: hr_lock_payroll
+      summary: Lock payroll
+      description: Lock a payroll run
+      tags:
+      - DASH-HR
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Payroll locked successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HrPayrollRun'
+        default:
+          description: Error response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      x-action-id: lock_payroll
+      x-entity-code: HR
+      x-guards: PASS(Idempotency,RBAC,Problem)
+      x-rbac-role: admin
+  /api/hr/leaves/requests:
+    get:
+      operationId: hr_leave_requests
+      summary: List leave requests
+      description: 'List leave requests for the authenticated user.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-leaves
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - cancelled
+        description: Filter by leave status
+      responses:
+        '200':
+          description: List of leave requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LeaveRequest'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: hr_leave_create
+      summary: Create leave request
+      description: 'Create a new leave request.
+
+
+        Service Scope: HR
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-leaves
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLeaveRequest'
+      responses:
+        '201':
+          description: Leave request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/leaves/requests/{request_id}:
+    get:
+      operationId: hr_leave_status
+      summary: Get leave request status
+      description: 'Get detailed status of a specific leave request.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-leaves
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Leave request ID
+      responses:
+        '200':
+          description: Leave request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/attendance/{employee_id}:
+    get:
+      operationId: hr_attendance_get
+      summary: Get employee attendance
+      description: 'Get attendance records for a specific employee.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-attendance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: employee_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Employee ID
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: Start date (inclusive)
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+        description: End date (inclusive)
+      responses:
+        '200':
+          description: Employee attendance records
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  records:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AttendanceRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/performance/user:
+    get:
+      operationId: hr_performance_summary
+      summary: Get user performance summary
+      description: 'Get performance summary for the authenticated user.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-performance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Performance summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/performance/goals:
+    get:
+      operationId: hr_performance_goals
+      summary: Get performance goals
+      description: 'Get performance goals for the authenticated user.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-performance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Performance goals
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  goals:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PerformanceGoal'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/performance/feedback:
+    post:
+      operationId: hr_performance_feedback
+      summary: Submit performance feedback
+      description: 'Submit performance feedback.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-performance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PerformanceFeedbackRequest'
+      responses:
+        '201':
+          description: Feedback submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceFeedback'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/health/user:
+    get:
+      operationId: hr_health_check
+      summary: Get user health status
+      description: 'Get health and wellness status for the authenticated user.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: high
+
+        Surface: app-user:hr-health
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      operationId: hr_health_update
+      summary: Update health information
+      description: 'Update health and wellness information.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: high
+
+        Surface: app-user:hr-health
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateHealthRequest'
+      responses:
+        '200':
+          description: Health information updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/jobs:
+    get:
+      operationId: hr_jobs_list
+      summary: List available jobs
+      description: 'List job opportunities available to employees.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: low
+
+        Surface: app-user:hr-jobs
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - name: department
+        in: query
+        schema:
+          type: string
+        description: Filter by department
+      - name: location
+        in: query
+        schema:
+          type: string
+        description: Filter by location
+      responses:
+        '200':
+          description: List of jobs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/JobPosting'
+                  nextCursor:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/jobs/{job_id}/apply:
+    post:
+      operationId: hr_job_apply
+      summary: Apply for job
+      description: 'Apply for a job position.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-jobs
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Job ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobApplicationRequest'
+      responses:
+        '201':
+          description: Job application submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/applications/{application_id}:
+    get:
+      operationId: hr_application_status
+      summary: Get job application status
+      description: 'Get status of a job application.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-jobs
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: application_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Application ID
+      responses:
+        '200':
+          description: Application status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/payroll/slips:
+    get:
+      operationId: hr_payroll_slips
+      summary: Get payroll slips
+      description: 'Get payroll slips for the authenticated user.
+
+
+        Service Scope: HR
+
+        Finance Impact: medium
+
+        Privacy Impact: high
+
+        Surface: app-user:hr-payroll
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: year
+        in: query
+        schema:
+          type: integer
+        description: Year for payroll slips
+      - name: month
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 12
+        description: Month for payroll slips
+      responses:
+        '200':
+          description: Payroll slips
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  slips:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PayrollSlip'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/leaves/submit:
+    post:
+      operationId: hr_leave_create
+      summary: Create leave request (alternative)
+      description: 'Create a new leave request (alternative endpoint).
+
+
+        Service Scope: HR
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-leaves
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLeaveRequest'
+      responses:
+        '201':
+          description: Leave request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/leaves/{leave_id}/cancel:
+    post:
+      operationId: hr_leave_cancel
+      summary: Cancel leave request
+      description: 'Cancel a pending leave request.
+
+
+        Service Scope: HR
+
+        Finance Impact: medium
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-leaves
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: leave_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: Leave request ID
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelLeaveRequest'
+      responses:
+        '200':
+          description: Leave request cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/attendance/checkin:
+    post:
+      operationId: hr_attendance_checkin
+      summary: Check in attendance
+      description: 'Record check-in for attendance.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-attendance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInRequest'
+      responses:
+        '200':
+          description: Check-in recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/hr/attendance/checkout:
+    post:
+      operationId: hr_attendance_checkout
+      summary: Check out attendance
+      description: 'Record check-out for attendance.
+
+
+        Service Scope: HR
+
+        Finance Impact: low
+
+        Privacy Impact: medium
+
+        Surface: app-user:hr-attendance
+
+        Guard Tags: G-TRACE=1.0, G-PRIVACY-EXPORT, G-NO-SECRETS
+
+        '
+      tags:
+      - APP-USER
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/Idempotency-Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckOutRequest'
+      responses:
+        '200':
+          description: Check-out recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'

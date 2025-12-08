@@ -1,0 +1,6204 @@
+[
+  {
+    "path": "/api/amn/quotes",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_quote_create"
+    ]
+  },
+  {
+    "path": "/api/amn/trips",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_create",
+      "amn_trips_list"
+    ]
+  },
+  {
+    "path": "/api/amn/trips/{trip_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_trip_get"
+    ]
+  },
+  {
+    "path": "/api/amn/trips/{trip_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_cancel"
+    ]
+  },
+  {
+    "path": "/api/amn/trips/{trip_id}/rating",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_rate"
+    ]
+  },
+  {
+    "path": "/api/amn/trips/{trip_id}/sos",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_sos"
+    ]
+  },
+  {
+    "path": "/api/amn/trips/{trip_id}/offers",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_offer_create"
+    ]
+  },
+  {
+    "path": "/api/amn/trips/{trip_id}/offers/{offer_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_offer_accept"
+    ]
+  },
+  {
+    "path": "/api/amn/places/suggestions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_places_autocomplete"
+    ]
+  },
+  {
+    "path": "/api/amn/driver/trips/{trip_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_trip_get_assigned"
+    ]
+  },
+  {
+    "path": "/api/amn/driver/trips/{trip_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_accept"
+    ]
+  },
+  {
+    "path": "/api/amn/driver/trips/{trip_id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_update_status"
+    ]
+  },
+  {
+    "path": "/api/amn/driver/trips/{trip_id}/payment-confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_confirm_payment"
+    ]
+  },
+  {
+    "path": "/api/amn/driver/trips/{trip_id}/sos",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_sos_driver"
+    ]
+  },
+  {
+    "path": "/api/amn/driver/trips/{trip_id}/offers/{offer_id}/respond",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_offer_respond"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/offers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_captain_offers_list"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/offers/{offer_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_captain_offer_accept"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_captain_trips_list"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips/{trip_id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_captain_trip_update_status"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips/{trip_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_captain_trip_get"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips/{trip_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_accept"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips/{trip_id}/payment-confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_confirm_payment"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips/{trip_id}/sos",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_sos_driver"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/trips/{trip_id}/offers/{offer_id}/respond",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_trip_offer_respond"
+    ]
+  },
+  {
+    "path": "/api/amn/negotiations",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_negotiation_start"
+    ]
+  },
+  {
+    "path": "/api/amn/negotiations/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_negotiation_get"
+    ]
+  },
+  {
+    "path": "/api/amn/negotiations/{id}/propose",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_negotiation_propose_next"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/negotiations/{id}/respond",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "amn_captain_negotiation_respond"
+    ]
+  },
+  {
+    "path": "/api/amn/captain/negotiations",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "amn_captain_negotiations_list"
+    ]
+  },
+  {
+    "path": "/api/arb/offers",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_offers_create",
+      "arb_offers_search"
+    ]
+  },
+  {
+    "path": "/api/arb/offers/{offer_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "arb_offers_get",
+      "arb_offers_update"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_bookings_create",
+      "arb_bookings_list"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_bookings_get",
+      "arb_bookings_update_status"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_bookings_update_status_via_path"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_bookings_confirm"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_bookings_reject"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_chat_messages_create",
+      "arb_chat_messages_list"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/chat/escalate",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_chat_escalate"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/chat/audit",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_chat_audit_get"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/amendments",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_amendments_create",
+      "arb_amendments_list"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_amendments_accept"
+    ]
+  },
+  {
+    "path": "/api/arb/bookings/{booking_id}/amendments/{amendment_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_amendments_reject"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/bookings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_partner_bookings_list"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/bookings/{booking_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_partner_bookings_get"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/bookings/{booking_id}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_partner_bookings_confirm"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/bookings/{booking_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_partner_bookings_reject"
+    ]
+  },
+  {
+    "path": "/api/arb/admin/config",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "arb_admin_config_get",
+      "arb_admin_config_update"
+    ]
+  },
+  {
+    "path": "/api/arb/admin/kpis",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_admin_kpis_get"
+    ]
+  },
+  {
+    "path": "/api/arb/support/disputes",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_support_disputes_list"
+    ]
+  },
+  {
+    "path": "/api/arb/support/bookings/{booking_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_support_bookings_get"
+    ]
+  },
+  {
+    "path": "/api/arb/support/resolutions",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_support_resolutions_apply"
+    ]
+  },
+  {
+    "path": "/api/arb/disputes/{dispute_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_dispute_message_send",
+      "arb_dispute_messages_list"
+    ]
+  },
+  {
+    "path": "/api/arb/disputes/{dispute_id}/escalate",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "arb_dispute_escalate"
+    ]
+  },
+  {
+    "path": "/api/arb/vouchers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_vouchers_list"
+    ]
+  },
+  {
+    "path": "/api/arb/personal/offers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_personal_offers_list"
+    ]
+  },
+  {
+    "path": "/api/arb/personal/offers/{offer_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "arb_personal_offer_update"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/personal/offers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_partner_personal_offers_list"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/finance/overview",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_partner_finance_overview"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/finance/ledger",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "arb_partner_finance_ledger"
+    ]
+  },
+  {
+    "path": "/api/arb/partner/bookings/{booking_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "arb_partner_chat_messages_create",
+      "arb_partner_chat_messages_list"
+    ]
+  },
+  {
+    "path": "/assets/assets",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "assets_create_asset",
+      "assets_list_assets"
+    ]
+  },
+  {
+    "path": "/assets/assets/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "assets_get_asset"
+    ]
+  },
+  {
+    "path": "/assets/depreciation/calculate",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "assets_calculate_depreciation"
+    ]
+  },
+  {
+    "path": "/api/bi/widgets/{widget_id}/chart",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "bi_widget_chart"
+    ]
+  },
+  {
+    "path": "/admin/audit/logs",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dash_admin_audit_search"
+    ]
+  },
+  {
+    "path": "/admin/decisions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "admin_decisions_list"
+    ]
+  },
+  {
+    "path": "/admin/dls/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dash_admin_orders_list"
+    ]
+  },
+  {
+    "path": "/admin/dls/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dash_admin_orders_get"
+    ]
+  },
+  {
+    "path": "/admin/feature-flags",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "admin_feature_flags_list"
+    ]
+  },
+  {
+    "path": "/admin/feature-flags/{flag}/toggle",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "admin_feature_flag_toggle"
+    ]
+  },
+  {
+    "path": "/admin/fin/settlements",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dash_admin_fin_settlement_create"
+    ]
+  },
+  {
+    "path": "/admin/fin/settlements/{batch_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dash_admin_fin_settlement_approve"
+    ]
+  },
+  {
+    "path": "/admin/metrics",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dash_admin_metrics_get"
+    ]
+  },
+  {
+    "path": "/admin/partners",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dash_admin_partners_create",
+      "dash_admin_partners_list"
+    ]
+  },
+  {
+    "path": "/admin/partners/{partner_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "admin_partner_get",
+      "dash_admin_partners_update"
+    ]
+  },
+  {
+    "path": "/admin/partners/{partner_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "admin_partner_approve"
+    ]
+  },
+  {
+    "path": "/admin/partners/{partner_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "admin_partner_reject"
+    ]
+  },
+  {
+    "path": "/admin/runtime/vars",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "admin_runtime_vars_list",
+      "dash_admin_runtime_vars_update"
+    ]
+  },
+  {
+    "path": "/admin/runtime/vars/{key}",
+    "methods": [
+      "DELETE",
+      "PUT"
+    ],
+    "operations": [
+      "admin_runtime_var_delete",
+      "admin_runtime_var_upsert"
+    ]
+  },
+  {
+    "path": "/admin/security/rotate-keys",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dash_admin_security_rotate_keys"
+    ]
+  },
+  {
+    "path": "/admin/users",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "admin_users_list"
+    ]
+  },
+  {
+    "path": "/admin/users/{user_id}/roles",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "admin_user_role_assign"
+    ]
+  },
+  {
+    "path": "/api/bi/alerts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "bi_alerts_create",
+      "bi_alerts_list"
+    ]
+  },
+  {
+    "path": "/api/bi/alerts/{id}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "bi_alerts_update"
+    ]
+  },
+  {
+    "path": "/api/bi/dashboards",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "bi_dashboards_list"
+    ]
+  },
+  {
+    "path": "/api/bi/dashboards/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "bi_dashboards_get"
+    ]
+  },
+  {
+    "path": "/api/bi/exports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "bi_exports_create"
+    ]
+  },
+  {
+    "path": "/api/bi/exports/{job_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "bi_exports_get"
+    ]
+  },
+  {
+    "path": "/api/bi/metrics",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "bi_metrics_list"
+    ]
+  },
+  {
+    "path": "/api/bi/queries",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "bi_queries_list"
+    ]
+  },
+  {
+    "path": "/api/bi/queries/run",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "bi_query_run"
+    ]
+  },
+  {
+    "path": "/api/bi/reports",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "bi_reports_create",
+      "bi_reports_list"
+    ]
+  },
+  {
+    "path": "/api/crm/customers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "crm_customers_search"
+    ]
+  },
+  {
+    "path": "/api/crm/customers/{customer_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "crm_customer_get"
+    ]
+  },
+  {
+    "path": "/api/crm/customers/{customer_id}/unmask-request",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_customer_unmask_request"
+    ]
+  },
+  {
+    "path": "/api/crm/exports/masked",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_export_masked"
+    ]
+  },
+  {
+    "path": "/api/crm/exports/unmasked/dry-run",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_export_unmasked_dryrun"
+    ]
+  },
+  {
+    "path": "/api/crm/inbound/messages",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_inbound_webhook"
+    ]
+  },
+  {
+    "path": "/api/crm/reports",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "crm_reports_generate",
+      "crm_reports_list"
+    ]
+  },
+  {
+    "path": "/api/crm/tickets",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "crm_tickets_list"
+    ]
+  },
+  {
+    "path": "/api/crm/tickets/{ticket_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "crm_ticket_get"
+    ]
+  },
+  {
+    "path": "/api/crm/tickets/{ticket_id}/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_ticket_assign"
+    ]
+  },
+  {
+    "path": "/api/crm/tickets/{ticket_id}/messages",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_ticket_reply"
+    ]
+  },
+  {
+    "path": "/api/crm/tickets/{ticket_id}/read-ack",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_ticket_read_ack"
+    ]
+  },
+  {
+    "path": "/api/crm/tickets/{ticket_id}/tags",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "crm_ticket_tags_update"
+    ]
+  },
+  {
+    "path": "/api/crm/unmask/{request_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_customer_unmask_approve"
+    ]
+  },
+  {
+    "path": "/api/dls/cancel-reasons",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_cancel_reasons_list"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_captain_status_toggle"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/availability",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_availability_set"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/earnings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_cap_earnings_get"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/cod-balance",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_captain_cod_balance"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/location",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_location_update"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_cap_orders_list"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_cap_orders_get"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_orders_accept"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/arrived-customer",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_orders_arrived_customer"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/arrived-store",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_orders_arrived_store"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_chat_list",
+      "dls_cap_chat_send"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/chat/read-ack",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_chat_read_ack"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/delivered",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_orders_delivered"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/picked-up",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_orders_picked_up"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_cap_orders_reject"
+    ]
+  },
+  {
+    "path": "/api/dls/captain/orders/{order_id}/timeline",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_cap_orders_timeline_get"
+    ]
+  },
+  {
+    "path": "/api/dls/inbound/messages",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_inbound_messages_webhook"
+    ]
+  },
+  {
+    "path": "/api/dls/home",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_home_load"
+    ]
+  },
+  {
+    "path": "/api/dls/home/banners",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_home_banners_list"
+    ]
+  },
+  {
+    "path": "/api/dls/zone/select",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_zone_change"
+    ]
+  },
+  {
+    "path": "/api/dls/stores",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_stores_list"
+    ]
+  },
+  {
+    "path": "/api/dls/stores/{store_id}/items",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_store_items_list"
+    ]
+  },
+  {
+    "path": "/api/dls/search",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_search_items"
+    ]
+  },
+  {
+    "path": "/api/dls/cart/init",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_cart_init"
+    ]
+  },
+  {
+    "path": "/api/dls/cart/{cart_id}/items",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_cart_item_add"
+    ]
+  },
+  {
+    "path": "/api/dls/cart/{cart_id}/items/{item_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_cart_item_update"
+    ]
+  },
+  {
+    "path": "/api/dls/cart/{cart_id}/pricing",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_cart_price"
+    ]
+  },
+  {
+    "path": "/api/dls/cart/{cart_id}/coupon/apply",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_cart_coupon_apply"
+    ]
+  },
+  {
+    "path": "/api/dls/checkout/payment-method",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_checkout_payment_method_select"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/chat",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_order_chat_open"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/disputes",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_order_dispute_open"
+    ]
+  },
+  {
+    "path": "/api/dls/orders",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_orders_create",
+      "dls_orders_list"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dls_orders_get",
+      "dls_orders_update"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_orders_cancel"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_chat_list",
+      "dls_chat_send"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/chat/read-ack",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_chat_read_ack"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/eta",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_orders_eta_get"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/feedback",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_feedback_create"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/notes",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_order_notes_create",
+      "dls_order_notes_list"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/pickup/close",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_pickup_close"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/pod/verify",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_pod_verify"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/receipt",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_receipt_get"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/reorder",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_orders_reorder"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/timeline",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_orders_timeline_get"
+    ]
+  },
+  {
+    "path": "/api/dls/orders/{order_id}/tracking",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_tracking_get"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/store",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dls_partner_store_get",
+      "dls_partner_store_update"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/store/toggle-open",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_store_toggle_open"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/menu/items",
+    "methods": [
+      "GET",
+      "PATCH",
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_menu_items_create",
+      "dls_partner_menu_items_list",
+      "dls_partner_menu_items_update"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/menu/items/{itemId}/toggle-availability",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_menu_items_toggle_availability"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/finance/summary",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_finance_summary"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/inbound/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_inbound_status_webhook"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_orders_list"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_orders_get"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_orders_accept"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/preparing",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_orders_preparing"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_chat_list",
+      "dls_partner_chat_send"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/chat/read-ack",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_chat_read_ack"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/handoff",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_orders_handoff"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/notes",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_order_notes_create",
+      "dls_partner_order_notes_list"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/pickup/close",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_pickup_close"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/ready",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_orders_ready"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/receipt/issue",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_receipt_issue"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_orders_reject"
+    ]
+  },
+  {
+    "path": "/api/dls/partner/orders/{order_id}/timeline",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_orders_timeline_get"
+    ]
+  },
+  {
+    "path": "/api/dls/field/stores/prospects",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_field_store_prospect_create"
+    ]
+  },
+  {
+    "path": "/api/dls/field/stores/{storeId}/visits",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_field_store_visit_log"
+    ]
+  },
+  {
+    "path": "/api/dls/field/stores/{storeId}/geo",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_field_store_geo_pin"
+    ]
+  },
+  {
+    "path": "/api/dls/field/stores/{storeId}/activation-request",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_field_store_activation_request"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/intake",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_intake_start"
+    ]
+  },
+  {
+    "path": "/api/dls/admin/orders/{orderId}/force-reassign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_admin_order_force_reassign"
+    ]
+  },
+  {
+    "path": "/api/dls/admin/pricing/profiles",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_admin_pricing_profiles_list"
+    ]
+  },
+  {
+    "path": "/api/dls/admin/pricing/profiles/{profileId}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dls_admin_pricing_profiles_update"
+    ]
+  },
+  {
+    "path": "/api/dls/fin/settlements/batches",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_fin_settlements_batches_list"
+    ]
+  },
+  {
+    "path": "/api/dls/fin/settlements/batches/run",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_fin_settlements_batches_run"
+    ]
+  },
+  {
+    "path": "/api/dls/crm/cases/{caseId}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_crm_cases_get"
+    ]
+  },
+  {
+    "path": "/api/dls/fin/adjustments",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_fin_adjustments_create"
+    ]
+  },
+  {
+    "path": "/api/dls/fleet/captains/map",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_fleet_captains_map"
+    ]
+  },
+  {
+    "path": "/api/dls/bi/kpis",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_bi_kpis_get"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/me/inventory/adjust",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_inventory_adjust"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/me/policies",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dls_partner_policies_me_get",
+      "dls_partner_policies_update"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/me/slots",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_slots_list",
+      "dls_partner_slots_upsert"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/me/slots/{slot_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "operations": [
+      "dls_partner_slots_delete"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/me/zones",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dls_partner_zones_me_get",
+      "dls_partner_zones_update"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/pending",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_pending_list"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_get"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_approve"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/bank",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "dls_partner_bank_set"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/documents",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_doc_upload"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/identity",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_identity_submit"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/notifications",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_notifications_dispatch"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/policies",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_policies_get"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_reject"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/stores",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_store_create"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/submit-review",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_submit_review"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/users/invite",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_partner_manager_invite"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/{partner_id}/zones",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_zones_get"
+    ]
+  },
+  {
+    "path": "/api/dls/quotes",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dls_quotes_create"
+    ]
+  },
+  {
+    "path": "/api/dls/slots",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_slots_list"
+    ]
+  },
+  {
+    "path": "/api/dls/stores/{store_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dls_store_get",
+      "dls_store_update"
+    ]
+  },
+  {
+    "path": "/api/dls/stores/{store_id}/commission",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "dls_store_commission_set"
+    ]
+  },
+  {
+    "path": "/api/dls/stores/{store_id}/delivery-modes",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "dls_store_modes_set"
+    ]
+  },
+  {
+    "path": "/api/dls/stores/{store_id}/zones",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "dls_store_zones_set"
+    ]
+  },
+  {
+    "path": "/api/fin/settlements/requests",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_payout_request"
+    ]
+  },
+  {
+    "path": "/api/fin/settlements/{settlement_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_settlement_get"
+    ]
+  },
+  {
+    "path": "/api/fin/settlements",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_settlement_create",
+      "partner_settlements_list"
+    ]
+  },
+  {
+    "path": "/api/fleet/captains/{captain_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fleet_captain_review_get"
+    ]
+  },
+  {
+    "path": "/api/fleet/captains/{captain_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_captain_approve"
+    ]
+  },
+  {
+    "path": "/api/fleet/captains/{captain_id}/force-offline",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_captain_force_offline"
+    ]
+  },
+  {
+    "path": "/api/fleet/captains/{captain_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_captain_reject"
+    ]
+  },
+  {
+    "path": "/api/fleet/dispatch/orders/{order_id}/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_assign_order"
+    ]
+  },
+  {
+    "path": "/api/fleet/dispatch/orders/{order_id}/reassign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_reassign_order"
+    ]
+  },
+  {
+    "path": "/api/fleet/dispatch/unassigned",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fleet_unassigned_orders_list"
+    ]
+  },
+  {
+    "path": "/api/fleet/inbound/location",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_inbound_location_webhook"
+    ]
+  },
+  {
+    "path": "/api/fleet/incidents",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fleet_incident_create",
+      "fleet_incidents_list"
+    ]
+  },
+  {
+    "path": "/api/fleet/live/locations",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fleet_live_locations_list"
+    ]
+  },
+  {
+    "path": "/api/fleet/shifts/{shift_id}/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fleet_shift_assign"
+    ]
+  },
+  {
+    "path": "/api/fleet/shifts",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fleet_shifts_list"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance/{employee_id}/adjust",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_attendance_adjust"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_attendance_range_get"
+    ]
+  },
+  {
+    "path": "/api/hr/benefits",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_benefits_list"
+    ]
+  },
+  {
+    "path": "/api/hr/benefits/{benefit_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "hr_benefit_update"
+    ]
+  },
+  {
+    "path": "/api/hr/contracts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_contract_create",
+      "hr_contracts_list"
+    ]
+  },
+  {
+    "path": "/api/hr/contracts/{contract_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "hr_contract_update"
+    ]
+  },
+  {
+    "path": "/api/dsh/hr/employees",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_employee_create",
+      "hr_employees_list"
+    ]
+  },
+  {
+    "path": "/api/dsh/hr/employees/{employee_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "hr_employee_get",
+      "hr_employee_update"
+    ]
+  },
+  {
+    "path": "/api/dsh/hr/employees/{employee_id}/deactivate",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_employee_deactivate"
+    ]
+  },
+  {
+    "path": "/api/hr/holidays",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_holiday_create",
+      "hr_holidays_list"
+    ]
+  },
+  {
+    "path": "/api/hr/inbound/payroll-status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_payroll_status_webhook"
+    ]
+  },
+  {
+    "path": "/api/hr/incentives/configure",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_incentives_configure"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_leave_create",
+      "hr_leaves_list"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/{leave_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_leave_approve"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/{leave_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_leave_reject"
+    ]
+  },
+  {
+    "path": "/api/hr/metrics",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_metrics_get"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/build",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_payroll_build"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/runs",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_payroll_runs_list"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/runs/{run_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_payroll_approve"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/runs/{run_id}/export",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_payroll_export"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/runs/{run_id}/lock",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_payroll_lock"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/runs/{run_id}/payouts/queue",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_payroll_payouts_queue"
+    ]
+  },
+  {
+    "path": "/api/hr/shifts",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_shifts_list"
+    ]
+  },
+  {
+    "path": "/api/hr/shifts/{shift_id}/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_shift_assign"
+    ]
+  },
+  {
+    "path": "/api/hr/timesheets",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_timesheets_list"
+    ]
+  },
+  {
+    "path": "/api/hr/timesheets/{timesheet_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_timesheet_approve"
+    ]
+  },
+  {
+    "path": "/api/mkt/campaigns",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "mktCampaignsCreate",
+      "mktCampaignsList"
+    ]
+  },
+  {
+    "path": "/api/mkt/campaigns/{campaign_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "mktCampaignsGet",
+      "mktCampaignsUpdate"
+    ]
+  },
+  {
+    "path": "/api/mkt/campaigns/{campaign_id}/send",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktCampaignsSend"
+    ]
+  },
+  {
+    "path": "/api/mkt/channels/sms/test",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktChannelsSmsTest"
+    ]
+  },
+  {
+    "path": "/api/mkt/channels/whatsapp/test",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktChannelsWaTest"
+    ]
+  },
+  {
+    "path": "/api/mkt/consent/opt-in",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktConsentOptIn"
+    ]
+  },
+  {
+    "path": "/api/mkt/consent/opt-out",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktConsentOptOut"
+    ]
+  },
+  {
+    "path": "/api/mkt/subscribers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mktSubscribersList"
+    ]
+  },
+  {
+    "path": "/api/mkt/subscribers/import",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktSubscribersImport"
+    ]
+  },
+  {
+    "path": "/api/mkt/webhooks/inbound/sms",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktInboundSmsWebhook"
+    ]
+  },
+  {
+    "path": "/api/mkt/webhooks/inbound/whatsapp",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mktInboundWaWebhook"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/audit/logs",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ops_dls_audit_logs_list"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/disputes",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ops_dls_disputes_list"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/inbound/messages",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ops_dls_inbound_messages_webhook"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ops_dls_orders_list"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ops_dls_orders_get"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/orders/{order_id}/dispatch/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ops_dls_dispatch_assign"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/partners/onboarding",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ops_dls_partners_onboarding_list"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/partners/{partner_id}/notifications",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ops_dls_partner_notifications_dispatch"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/sla/breaches",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ops_dls_sla_breaches_list"
+    ]
+  },
+  {
+    "path": "/api/ops/dls/slots/{slot_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "ops_dls_slots_update"
+    ]
+  },
+  {
+    "path": "/api/partner/inbound/messages",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_inbound_messages_webhook"
+    ]
+  },
+  {
+    "path": "/api/partner/media/signed-url",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_media_signed_url_create"
+    ]
+  },
+  {
+    "path": "/api/partner/overview",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_overview_get"
+    ]
+  },
+  {
+    "path": "/api/partner/stores",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_stores_list"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "partner_store_get",
+      "partner_store_update"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/availability",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_store_availability_toggle"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/chat/threads",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_chat_threads_list"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/chat/threads/{thread_id}/messages",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_chat_messages_send"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/coupons",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_coupons_create",
+      "partner_coupons_list"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/delivery-modes",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "partner_delivery_modes_set"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/hours",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "partner_store_hours_update"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/inventory/bulk",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_inventory_bulk_update"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/menus",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_menus_create",
+      "partner_menus_list"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/menus/{menu_id}/items",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_menu_items_list"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/menus/{menu_id}/items/{item_id}",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "partner_menu_items_upsert"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_orders_list"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_order_get"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/orders/{order_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_order_accept"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/orders/{order_id}/ready",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_order_ready"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/orders/{order_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_order_reject"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/pricing-profiles",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "partner_pricing_profiles_upsert"
+    ]
+  },
+  {
+    "path": "/api/partner/stores/{store_id}/promotions",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_promotions_create",
+      "partner_promotions_list"
+    ]
+  },
+  {
+    "path": "/api/ssot/decisions",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "ssot_decisions_create",
+      "ssot_decisions_list"
+    ]
+  },
+  {
+    "path": "/api/ssot/guards/report",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ssot_guards_report_get"
+    ]
+  },
+  {
+    "path": "/api/ssot/guards/run",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ssot_guards_run"
+    ]
+  },
+  {
+    "path": "/api/ssot/inbound",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ssot_inbound_webhook"
+    ]
+  },
+  {
+    "path": "/api/ssot/index",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "operations": [
+      "ssot_index_get",
+      "ssot_index_put"
+    ]
+  },
+  {
+    "path": "/api/ssot/registry/chats",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "ssot_registry_chats_list"
+    ]
+  },
+  {
+    "path": "/api/ssot/registry/patch",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ssot_registry_patch"
+    ]
+  },
+  {
+    "path": "/api/ssot/snapshots",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "ssot_snapshots_create"
+    ]
+  },
+  {
+    "path": "/crm/support/export/masked",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_support_export_masked"
+    ]
+  },
+  {
+    "path": "/crm/support/inbound/events",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_support_inbound_webhook"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "crm_support_tickets_list"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets/{ticket_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "crm_support_ticket_get"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets/{ticket_id}/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_support_ticket_assign"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets/{ticket_id}/attachments",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_support_ticket_attachment_upload"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets/{ticket_id}/chat/redact",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "crm_support_chat_redact"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets/{ticket_id}/notes",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "crm_support_ticket_notes_create",
+      "crm_support_ticket_notes_list"
+    ]
+  },
+  {
+    "path": "/crm/support/tickets/{ticket_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "crm_support_ticket_status_update"
+    ]
+  },
+  {
+    "path": "/dash/qa/policies",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "qa_policies_update"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "qa_runs_create",
+      "qa_runs_list"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs/history",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "qa_runs_history"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs/{run_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "qa_runs_get"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs/{run_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "qa_runs_approve"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs/{run_id}/execute",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "qa_runs_execute"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs/{run_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "qa_runs_reject"
+    ]
+  },
+  {
+    "path": "/dash/qa/runs/{run_id}/report",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "qa_runs_report_download"
+    ]
+  },
+  {
+    "path": "/dash/qa/webhooks/ci",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "qa_ci_webhook_receive"
+    ]
+  },
+  {
+    "path": "/fin/cod/controls",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "fin_cod_controls_update"
+    ]
+  },
+  {
+    "path": "/fin/exports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_export_create"
+    ]
+  },
+  {
+    "path": "/fin/exports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_export_get"
+    ]
+  },
+  {
+    "path": "/fin/ledger/entries",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_ledger_entries_list"
+    ]
+  },
+  {
+    "path": "/fin/ledger/journal",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_journal_post"
+    ]
+  },
+  {
+    "path": "/fin/payouts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_payout_create",
+      "fin_payouts_list"
+    ]
+  },
+  {
+    "path": "/fin/payouts/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_payout_get"
+    ]
+  },
+  {
+    "path": "/fin/reconcile/run",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_reconcile_run"
+    ]
+  },
+  {
+    "path": "/fin/reports/kpis",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_reports_kpis"
+    ]
+  },
+  {
+    "path": "/fin/settlements",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_settlement_create",
+      "fin_settlements_list"
+    ]
+  },
+  {
+    "path": "/fin/settlements/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_settlement_get"
+    ]
+  },
+  {
+    "path": "/fin/settlements/{id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_settlement_approve"
+    ]
+  },
+  {
+    "path": "/pay/confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "pay_confirm"
+    ]
+  },
+  {
+    "path": "/wallet/captures/adjust",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wallet_capture_adjust"
+    ]
+  },
+  {
+    "path": "/wallet/intents",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wallet_intents_create"
+    ]
+  },
+  {
+    "path": "/wallet/intents/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wallet_intents_get"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/requests",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_request_create",
+      "dsh_thwani_request_list"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_thwani_request_get"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/requests/{request_id}/close",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_request_close"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/requests/{request_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_request_message_create",
+      "dsh_thwani_request_messages_list"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/captain/requests",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_thwani_captain_requests_list"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/captain/requests/{request_id}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_captain_request_accept",
+      "dsh_thwani_captain_request_get"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/captain/requests/{request_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_captain_request_accept_path"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/captain/requests/{request_id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_captain_request_status_update"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/captain/requests/{request_id}/close-code",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_captain_request_close_code_generate"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/captain/requests/{request_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_captain_request_message_create",
+      "dsh_thwani_captain_request_messages_list"
+    ]
+  },
+  {
+    "path": "/api/dls/shein/requests",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_shein_request_create",
+      "dsh_shein_request_list"
+    ]
+  },
+  {
+    "path": "/api/dls/shein/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_shein_request_get"
+    ]
+  },
+  {
+    "path": "/api/dls/shein/requests/{request_id}/confirm",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_shein_request_confirm"
+    ]
+  },
+  {
+    "path": "/api/dls/shein/requests/{request_id}/cancel",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_shein_request_cancel"
+    ]
+  },
+  {
+    "path": "/dls/partner/profile",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_partner_profile_get"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_partner_orders_list"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_accept",
+      "dsh_partner_order_get"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_reject"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/prepare",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_prepare"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/ready",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_ready"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/handoff",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_handoff"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/notes",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_note_create",
+      "dsh_partner_order_notes_list"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_chat_message_create",
+      "dsh_partner_order_chat_messages_list"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/chat/read-ack",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_chat_read_ack"
+    ]
+  },
+  {
+    "path": "/api/dls/categories",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_categories_list"
+    ]
+  },
+  {
+    "path": "/api/dls/categories/featured",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_categories_featured_list"
+    ]
+  },
+  {
+    "path": "/api/dls/categories/{code}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_category_get"
+    ]
+  },
+  {
+    "path": "/dls/customers/me",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_customer_profile_get",
+      "dsh_customer_profile_update"
+    ]
+  },
+  {
+    "path": "/dls/customers/addresses",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_customer_addresses_list"
+    ]
+  },
+  {
+    "path": "/dls/customers/preferences",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_customer_preferences_get"
+    ]
+  },
+  {
+    "path": "/dls/captains/me",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_captain_profile_get"
+    ]
+  },
+  {
+    "path": "/dls/captains/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_captain_orders_list"
+    ]
+  },
+  {
+    "path": "/dls/captains/orders/{order_id}",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_captain_order_accept",
+      "dsh_captain_order_get"
+    ]
+  },
+  {
+    "path": "/dls/captains/orders/{order_id}/pickup",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_captain_order_pickup"
+    ]
+  },
+  {
+    "path": "/dls/captains/orders/{order_id}/deliver",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_captain_order_deliver"
+    ]
+  },
+  {
+    "path": "/dls/captains/orders/{order_id}/change-wallet",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_captain_order_change_wallet"
+    ]
+  },
+  {
+    "path": "/dls/orders",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "dsh_orders_create",
+      "dsh_orders_list"
+    ]
+  },
+  {
+    "path": "/dls/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dsh_order_get"
+    ]
+  },
+  {
+    "path": "/dls/partner/orders/{order_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_partner_order_accept_alt"
+    ]
+  },
+  {
+    "path": "/dls/captains/orders/{order_id}/accept",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "dsh_captain_order_accept_alt"
+    ]
+  },
+  {
+    "path": "/api/dls/thwani/requests/{request_id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "dsh_thwani_request_status_update"
+    ]
+  },
+  {
+    "path": "/api/dls/partners/me/analytics/heatmap",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "dls_partner_analytics_heatmap"
+    ]
+  },
+  {
+    "path": "/esf/health",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_health"
+    ]
+  },
+  {
+    "path": "/esf/requests",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "esf_request_create",
+      "esf_requests_list"
+    ]
+  },
+  {
+    "path": "/esf/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_request_get"
+    ]
+  },
+  {
+    "path": "/esf/matches/inbox",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_donor_matches_inbox"
+    ]
+  },
+  {
+    "path": "/esf/me/availability",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "esf_donor_availability_update"
+    ]
+  },
+  {
+    "path": "/esf/me/profile",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_me_profile_get"
+    ]
+  },
+  {
+    "path": "/esf/requests/{request_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "esf_request_message_create",
+      "esf_request_messages_list"
+    ]
+  },
+  {
+    "path": "/esf/matches/{match_id}/accept",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "esf_match_accept"
+    ]
+  },
+  {
+    "path": "/esf/matches/{match_id}/decline",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "esf_match_decline"
+    ]
+  },
+  {
+    "path": "/esf/admin/requests",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_admin_requests_search"
+    ]
+  },
+  {
+    "path": "/esf/admin/config",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "esf_admin_config_get",
+      "esf_admin_config_update"
+    ]
+  },
+  {
+    "path": "/esf/admin/metrics",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_admin_metrics_get"
+    ]
+  },
+  {
+    "path": "/esf/admin/alerts",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_admin_alerts_get"
+    ]
+  },
+  {
+    "path": "/esf/support/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_support_request_detail"
+    ]
+  },
+  {
+    "path": "/esf/support/requests/{request_id}/messages",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "esf_support_messages_list"
+    ]
+  },
+  {
+    "path": "/esf/support/actions",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "esf_support_action_apply"
+    ]
+  },
+  {
+    "path": "/fin/ledger/accounts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_create_ledger_account",
+      "fin_list_ledger_accounts"
+    ]
+  },
+  {
+    "path": "/fin/ledger/accounts/tree",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_get_chart_of_accounts_tree"
+    ]
+  },
+  {
+    "path": "/fin/ledger/accounts/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_get_ledger_account"
+    ]
+  },
+  {
+    "path": "/fin/journal",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_create_journal_entry"
+    ]
+  },
+  {
+    "path": "/fin/journal/{id}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_get_journal_entry",
+      "fin_post_journal_entry"
+    ]
+  },
+  {
+    "path": "/fin/journal/{id}/reverse",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_reverse_journal_entry"
+    ]
+  },
+  {
+    "path": "/fin/parties",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_create_party",
+      "fin_list_parties"
+    ]
+  },
+  {
+    "path": "/fin/parties/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_get_party"
+    ]
+  },
+  {
+    "path": "/fin/export/payroll",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_export_payroll"
+    ]
+  },
+  {
+    "path": "/fin/export/settlement",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_export_settlement"
+    ]
+  },
+  {
+    "path": "/api/fin/admin/settlements",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_settlements_list"
+    ]
+  },
+  {
+    "path": "/api/fin/cod/controls",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "fin_cod_controls_update"
+    ]
+  },
+  {
+    "path": "/api/fin/exports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_export_create"
+    ]
+  },
+  {
+    "path": "/api/fin/exports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_export_get"
+    ]
+  },
+  {
+    "path": "/api/fin/ledger/entries",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_ledger_entries_list"
+    ]
+  },
+  {
+    "path": "/api/fin/ledger/journal",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_journal_post"
+    ]
+  },
+  {
+    "path": "/api/fin/payouts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_payout_create",
+      "fin_payouts_list"
+    ]
+  },
+  {
+    "path": "/api/fin/payouts/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_payout_get"
+    ]
+  },
+  {
+    "path": "/api/fin/reconcile/run",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_reconcile_run"
+    ]
+  },
+  {
+    "path": "/api/fin/reports/kpis",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_reports_kpis"
+    ]
+  },
+  {
+    "path": "/api/fin/settlements/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_settlement_get"
+    ]
+  },
+  {
+    "path": "/api/fin/settlements/{id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_settlement_approve"
+    ]
+  },
+  {
+    "path": "/api/finance/reports",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_report_create",
+      "fin_reports_list"
+    ]
+  },
+  {
+    "path": "/api/finance/reports/{report_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_report_status"
+    ]
+  },
+  {
+    "path": "/api/finance/settlements/requests",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_settlement_requests"
+    ]
+  },
+  {
+    "path": "/api/finance/settlements/{settlement_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_settlement_accept"
+    ]
+  },
+  {
+    "path": "/api/finance/settlements/{settlement_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_settlement_cancel"
+    ]
+  },
+  {
+    "path": "/api/finance/budgets/user",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "fin_budget_monitor",
+      "fin_budget_update"
+    ]
+  },
+  {
+    "path": "/api/finance/payments",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_payment_request",
+      "fin_payments_list"
+    ]
+  },
+  {
+    "path": "/api/finance/payments/{payment_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_payment_get"
+    ]
+  },
+  {
+    "path": "/api/finance/payments/{payment_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_payment_cancel"
+    ]
+  },
+  {
+    "path": "/api/finance/refunds",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_refund_list",
+      "fin_refund_request"
+    ]
+  },
+  {
+    "path": "/api/finance/refunds/{refund_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_refund_detail"
+    ]
+  },
+  {
+    "path": "/api/finance/refunds/{refund_id}/cod",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "fin_refund_cod"
+    ]
+  },
+  {
+    "path": "/api/finance/statements",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_statements_list"
+    ]
+  },
+  {
+    "path": "/api/finance/statements/{statement_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_statement_detail"
+    ]
+  },
+  {
+    "path": "/api/finance/payment-methods",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_payment_method_add",
+      "fin_payment_methods_list"
+    ]
+  },
+  {
+    "path": "/api/finance/subscriptions/{subscription_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_subscription_status"
+    ]
+  },
+  {
+    "path": "/api/finance/payouts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "fin_payout_create",
+      "fin_payouts_list"
+    ]
+  },
+  {
+    "path": "/api/finance/payouts/{payout_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "fin_payout_status"
+    ]
+  },
+  {
+    "path": "/api/hr/employees",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_create_employee",
+      "hr_list_employees"
+    ]
+  },
+  {
+    "path": "/api/hr/employees/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_get_employee"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance/record",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_record_attendance"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance/summary/{employeeId}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_get_attendance_summary"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/request",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_create_leave_request"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/request/{id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_approve_leave_request"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/calculate",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_calculate_payroll"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/{id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_approve_payroll"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/{id}/lock",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_lock_payroll"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/requests",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_leave_create",
+      "hr_leave_requests"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_leave_status"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance/{employee_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_attendance_get"
+    ]
+  },
+  {
+    "path": "/api/hr/performance/user",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_performance_summary"
+    ]
+  },
+  {
+    "path": "/api/hr/performance/goals",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_performance_goals"
+    ]
+  },
+  {
+    "path": "/api/hr/performance/feedback",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_performance_feedback"
+    ]
+  },
+  {
+    "path": "/api/hr/health/user",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "hr_health_check",
+      "hr_health_update"
+    ]
+  },
+  {
+    "path": "/api/hr/jobs",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_jobs_list"
+    ]
+  },
+  {
+    "path": "/api/hr/jobs/{job_id}/apply",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_job_apply"
+    ]
+  },
+  {
+    "path": "/api/hr/applications/{application_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_application_status"
+    ]
+  },
+  {
+    "path": "/api/hr/payroll/slips",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "hr_payroll_slips"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/submit",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_leave_create"
+    ]
+  },
+  {
+    "path": "/api/hr/leaves/{leave_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_leave_cancel"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance/checkin",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_attendance_checkin"
+    ]
+  },
+  {
+    "path": "/api/hr/attendance/checkout",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "hr_attendance_checkout"
+    ]
+  },
+  {
+    "path": "/knz/home-feed",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_get_home_feed"
+    ]
+  },
+  {
+    "path": "/knz/search",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_search_listings"
+    ]
+  },
+  {
+    "path": "/knz/categories",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_get_categories"
+    ]
+  },
+  {
+    "path": "/knz/listings/{listing_id}",
+    "methods": [
+      "DELETE",
+      "GET",
+      "PATCH",
+      "POST"
+    ],
+    "operations": [
+      "knz_get_listing",
+      "knz_listing_delete",
+      "knz_listing_update",
+      "knz_toggle_favorite"
+    ]
+  },
+  {
+    "path": "/knz/listings/{listing_id}/favorite",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_toggle_favorite"
+    ]
+  },
+  {
+    "path": "/knz/listings/favorites",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_get_favorites"
+    ]
+  },
+  {
+    "path": "/knz/orders",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "knz_create_order",
+      "knz_list_orders"
+    ]
+  },
+  {
+    "path": "/knz/orders/{id}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "knz_fund_escrow",
+      "knz_get_order"
+    ]
+  },
+  {
+    "path": "/knz/orders/{id}/pay",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_fund_escrow"
+    ]
+  },
+  {
+    "path": "/knz/orders/{id}/dispatch-dls",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_dispatch_dls"
+    ]
+  },
+  {
+    "path": "/knz/orders/{id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_cancel_order"
+    ]
+  },
+  {
+    "path": "/knz/listings/{listing_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "knz_list_chat_messages",
+      "knz_send_chat_message"
+    ]
+  },
+  {
+    "path": "/knz/listings/{listing_id}/chat/messages/read",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "knz_mark_messages_read"
+    ]
+  },
+  {
+    "path": "/knz/reports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_create_abuse_report"
+    ]
+  },
+  {
+    "path": "/knz/admin/categories",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "knz_admin_create_category",
+      "knz_admin_list_categories"
+    ]
+  },
+  {
+    "path": "/knz/admin/categories/{category_id}",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "operations": [
+      "knz_admin_get_category",
+      "knz_admin_update_category"
+    ]
+  },
+  {
+    "path": "/knz/admin/categories/{category_id}/enable",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_admin_enable_category"
+    ]
+  },
+  {
+    "path": "/knz/admin/categories/{category_id}/disable",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_admin_disable_category"
+    ]
+  },
+  {
+    "path": "/knz/admin/fees",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "knz_admin_create_fee_profile",
+      "knz_admin_list_fee_profiles"
+    ]
+  },
+  {
+    "path": "/knz/admin/fees/{id}",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "operations": [
+      "knz_admin_get_fee_profile",
+      "knz_admin_update_fee_profile"
+    ]
+  },
+  {
+    "path": "/knz/admin/fees/scope/{scope}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_admin_find_fee_profiles_by_scope"
+    ]
+  },
+  {
+    "path": "/knz/admin/abuse/reports",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_admin_list_abuse_reports"
+    ]
+  },
+  {
+    "path": "/knz/admin/abuse/reports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_admin_get_abuse_report"
+    ]
+  },
+  {
+    "path": "/knz/admin/abuse/reports/{id}/resolve",
+    "methods": [
+      "PUT"
+    ],
+    "operations": [
+      "knz_admin_resolve_abuse_report"
+    ]
+  },
+  {
+    "path": "/knz/admin/abuse/listings/{id}/moderate",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_admin_moderate_listing"
+    ]
+  },
+  {
+    "path": "/knz/reporting/listings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_list_listings"
+    ]
+  },
+  {
+    "path": "/knz/reporting/listings/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_get_listing"
+    ]
+  },
+  {
+    "path": "/knz/reporting/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_list_orders"
+    ]
+  },
+  {
+    "path": "/knz/reporting/orders/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_get_order"
+    ]
+  },
+  {
+    "path": "/knz/reporting/abuse-reports",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_list_abuse_reports"
+    ]
+  },
+  {
+    "path": "/knz/reporting/abuse-reports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_get_abuse_report"
+    ]
+  },
+  {
+    "path": "/knz/reporting/metrics",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_reporting_get_metrics"
+    ]
+  },
+  {
+    "path": "/knz/export",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_export_data"
+    ]
+  },
+  {
+    "path": "/knz/admin/ssot/decisions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_ssot_get_decisions"
+    ]
+  },
+  {
+    "path": "/knz/admin/ssot/parity/{artifact_type}/{artifact_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_ssot_get_parity"
+    ]
+  },
+  {
+    "path": "/knz/admin/ssot/guards",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_ssot_get_guard_statuses"
+    ]
+  },
+  {
+    "path": "/knz/admin/ssot/decisions/{id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_ssot_approve_decision"
+    ]
+  },
+  {
+    "path": "/knz/listings",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "knz_listing_create"
+    ]
+  },
+  {
+    "path": "/knz/listings/{listing_id}/reviews",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "knz_listing_review_create",
+      "knz_listing_reviews_list"
+    ]
+  },
+  {
+    "path": "/knz/orders/{id}/payment",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_order_payment_status"
+    ]
+  },
+  {
+    "path": "/knz/orders/{id}/receipt",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "knz_order_receipt_get"
+    ]
+  },
+  {
+    "path": "/api/kawader/search",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "kwd_listings_search"
+    ]
+  },
+  {
+    "path": "/api/kawader/{id}",
+    "methods": [
+      "DELETE",
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "kwd_listing_delete",
+      "kwd_listing_get",
+      "kwd_listing_update"
+    ]
+  },
+  {
+    "path": "/api/kawader",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "kwd_listing_create"
+    ]
+  },
+  {
+    "path": "/api/kawader/{id}/report",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "kwd_listing_report"
+    ]
+  },
+  {
+    "path": "/api/kawader/admin/listings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "kwd_admin_listings_review"
+    ]
+  },
+  {
+    "path": "/api/kawader/admin/listings/{id}/decision",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "kwd_admin_listing_decision"
+    ]
+  },
+  {
+    "path": "/api/kawader/admin/catalog/skills",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "kwd_admin_catalog",
+      "kwd_admin_catalog_update"
+    ]
+  },
+  {
+    "path": "/api/kawader/admin/ranking/config",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "kwd_admin_ranking_config",
+      "kwd_admin_ranking_update"
+    ]
+  },
+  {
+    "path": "/api/kawader/support/reports",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "kwd_support_reports_inbox"
+    ]
+  },
+  {
+    "path": "/api/kawader/support/listings/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "kwd_support_listing_detail"
+    ]
+  },
+  {
+    "path": "/api/kawader/support/actions",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "kwd_support_action_apply"
+    ]
+  },
+  {
+    "path": "/api/kawader/applications",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "kwd_application_create",
+      "kwd_application_list"
+    ]
+  },
+  {
+    "path": "/api/kawader/applications/{application_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "kwd_application_status"
+    ]
+  },
+  {
+    "path": "/api/kawader/favorites",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "kwd_favorites_list"
+    ]
+  },
+  {
+    "path": "/api/kawader/{id}/favorite",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "kwd_favorite_toggle"
+    ]
+  },
+  {
+    "path": "/api/mrf/health",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_health"
+    ]
+  },
+  {
+    "path": "/api/mrf/reports",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "mrf_report_create",
+      "mrf_reports_list"
+    ]
+  },
+  {
+    "path": "/api/mrf/reports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_report_get"
+    ]
+  },
+  {
+    "path": "/api/mrf/reports/{id}/matches",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_report_matches_list"
+    ]
+  },
+  {
+    "path": "/api/mrf/matches/{id}/respond",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mrf_match_respond"
+    ]
+  },
+  {
+    "path": "/api/mrf/matches/{id}/claims",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mrf_claim_create"
+    ]
+  },
+  {
+    "path": "/api/mrf/matches/{id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "mrf_message_create",
+      "mrf_messages_list"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/reports",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_admin_reports_list"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/reports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_admin_report_get"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/reports/{id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mrf_admin_report_status_update"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/claims",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_admin_claims_list"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/claims/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_admin_claim_get"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/claims/{id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mrf_admin_claim_approve"
+    ]
+  },
+  {
+    "path": "/api/mrf/admin/claims/{id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "mrf_admin_claim_reject"
+    ]
+  },
+  {
+    "path": "/api/mrf/support/reports",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_support_reports_list"
+    ]
+  },
+  {
+    "path": "/api/mrf/support/reports/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_support_report_get"
+    ]
+  },
+  {
+    "path": "/api/mrf/support/matches/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_support_match_get"
+    ]
+  },
+  {
+    "path": "/api/mrf/support/claims/{id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "mrf_support_claim_get"
+    ]
+  },
+  {
+    "path": "/api/notif/preference",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "notif_preferences_get",
+      "notif_preferences_update"
+    ]
+  },
+  {
+    "path": "/api/notif/settings",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "notif_setting_get",
+      "notif_setting_update"
+    ]
+  },
+  {
+    "path": "/partner/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_auth_login"
+    ]
+  },
+  {
+    "path": "/partner/auth/refresh",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_auth_refresh"
+    ]
+  },
+  {
+    "path": "/partner/profile",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_profile_get"
+    ]
+  },
+  {
+    "path": "/partner/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_orders_list"
+    ]
+  },
+  {
+    "path": "/partner/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_orders_get"
+    ]
+  },
+  {
+    "path": "/partner/orders/{order_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_orders_accept"
+    ]
+  },
+  {
+    "path": "/partner/orders/{order_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_orders_reject"
+    ]
+  },
+  {
+    "path": "/partner/orders/{order_id}/ready",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_orders_ready"
+    ]
+  },
+  {
+    "path": "/partner/orders/{order_id}/handoff",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_orders_handoff"
+    ]
+  },
+  {
+    "path": "/partner/orders/{order_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_chat_messages_create",
+      "partner_chat_messages_list"
+    ]
+  },
+  {
+    "path": "/partner/bookings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_bookings_list"
+    ]
+  },
+  {
+    "path": "/partner/bookings/{booking_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_bookings_get"
+    ]
+  },
+  {
+    "path": "/partner/bookings/{booking_id}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_bookings_confirm"
+    ]
+  },
+  {
+    "path": "/partner/bookings/{booking_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_bookings_reject"
+    ]
+  },
+  {
+    "path": "/partner/bookings/{booking_id}/chat/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_booking_chat_messages_create",
+      "partner_booking_chat_messages_list"
+    ]
+  },
+  {
+    "path": "/partner/wallet/ledger",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_wallet_ledger"
+    ]
+  },
+  {
+    "path": "/partner/wallet/settlements",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_wallet_settlements"
+    ]
+  },
+  {
+    "path": "/partner/wallet/settlements/{settlement_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_wallet_settlement_get"
+    ]
+  },
+  {
+    "path": "/partner/wallet/exports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_wallet_exports"
+    ]
+  },
+  {
+    "path": "/partner/wallet/finance/overview",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_wallet_finance_overview"
+    ]
+  },
+  {
+    "path": "/partner/subscriptions/status",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_subscriptions_status"
+    ]
+  },
+  {
+    "path": "/partner/subscriptions/plans",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_subscriptions_plans"
+    ]
+  },
+  {
+    "path": "/partner/subscriptions/checkout",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_subscriptions_checkout"
+    ]
+  },
+  {
+    "path": "/partner/store/toggle",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_store_toggle"
+    ]
+  },
+  {
+    "path": "/partner/branches",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_branches_list"
+    ]
+  },
+  {
+    "path": "/partner/portal/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_dashboard_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/orders",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_orders_list"
+    ]
+  },
+  {
+    "path": "/partner/portal/orders/{order_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_orders_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/orders/{order_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_orders_accept"
+    ]
+  },
+  {
+    "path": "/partner/portal/orders/{order_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_orders_reject"
+    ]
+  },
+  {
+    "path": "/partner/portal/orders/{order_id}/ready",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_orders_ready"
+    ]
+  },
+  {
+    "path": "/partner/portal/orders/{order_id}/handoff",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_orders_handoff"
+    ]
+  },
+  {
+    "path": "/partner/portal/bookings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_bookings_list"
+    ]
+  },
+  {
+    "path": "/partner/portal/bookings/{booking_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_bookings_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/bookings/{booking_id}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_bookings_confirm"
+    ]
+  },
+  {
+    "path": "/partner/portal/bookings/{booking_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_bookings_reject"
+    ]
+  },
+  {
+    "path": "/partner/portal/finance/overview",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_finance_overview_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/finance/ledger",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_finance_ledger_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/finance/settlements",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_finance_settlements_list"
+    ]
+  },
+  {
+    "path": "/partner/portal/finance/exports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_finance_exports_post"
+    ]
+  },
+  {
+    "path": "/partner/portal/subscriptions/status",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_subscriptions_status_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/subscriptions/plans",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_subscriptions_plans_get"
+    ]
+  },
+  {
+    "path": "/partner/portal/subscriptions/checkout",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_subscriptions_checkout_post"
+    ]
+  },
+  {
+    "path": "/partner/portal/store/toggle",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_portal_store_toggle_post"
+    ]
+  },
+  {
+    "path": "/partner/portal/branches",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_portal_branches_list"
+    ]
+  },
+  {
+    "path": "/api/partner/kyc/user",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_kyc_status",
+      "partner_kyc_update"
+    ]
+  },
+  {
+    "path": "/api/partner/drivers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_drivers_list"
+    ]
+  },
+  {
+    "path": "/api/partner/finance/balance",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_finance_balance"
+    ]
+  },
+  {
+    "path": "/api/partner/finance/reports",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "partner_finance_reports"
+    ]
+  },
+  {
+    "path": "/api/partner/finance/payments",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_finance_payment"
+    ]
+  },
+  {
+    "path": "/api/partner/operations/alerts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "partner_ops_alerts",
+      "partner_ops_create_alert"
+    ]
+  },
+  {
+    "path": "/api/partner/operations/alerts/{alert_id}/ack",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "partner_ops_acknowledge"
+    ]
+  },
+  {
+    "path": "/api/privacy/consent",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "privacy_consent_get",
+      "privacy_consent_update"
+    ]
+  },
+  {
+    "path": "/api/privacy/sessions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "privacy_sessions_list"
+    ]
+  },
+  {
+    "path": "/api/privacy/sessions/{session_id}/revoke",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "privacy_session_revoke"
+    ]
+  },
+  {
+    "path": "/api/privacy/settings",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "privacy_get",
+      "privacy_update"
+    ]
+  },
+  {
+    "path": "/api/snd/requests/{request_id}/close",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_close_with_code"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "snd_provider_dashboard"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/earnings",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "snd_provider_earnings"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/payouts",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_provider_payout_request"
+    ]
+  },
+  {
+    "path": "/api/snd/requests/{request_id}/assign",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_assign"
+    ]
+  },
+  {
+    "path": "/api/snd/requests/{request_id}/complete",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_complete"
+    ]
+  },
+  {
+    "path": "/api/snd/requests/{request_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_cancel"
+    ]
+  },
+  {
+    "path": "/api/snd/requests",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "snd_requests_create",
+      "snd_requests_list"
+    ]
+  },
+  {
+    "path": "/api/snd/requests/{request_id}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "snd_request_get_user",
+      "snd_request_status_update"
+    ]
+  },
+  {
+    "path": "/api/snd/requests/{request_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "snd_message_create",
+      "snd_messages_list"
+    ]
+  },
+  {
+    "path": "/api/snd/captain/requests",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "snd_requests_list_captain"
+    ]
+  },
+  {
+    "path": "/api/snd/captain/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "snd_request_get_captain"
+    ]
+  },
+  {
+    "path": "/api/snd/captain/requests/{request_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_accept_captain"
+    ]
+  },
+  {
+    "path": "/api/snd/captain/requests/{request_id}/close-code",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_generate_close_code"
+    ]
+  },
+  {
+    "path": "/api/snd/captain/requests/{request_id}/status",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_request_status_update_captain"
+    ]
+  },
+  {
+    "path": "/api/snd/captain/requests/{request_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "snd_message_create_captain",
+      "snd_messages_list_captain"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/requests",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "snd_provider_requests_list"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/requests/{request_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "snd_provider_request_get"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/requests/{request_id}/accept",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_provider_request_accept"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/requests/{request_id}/status",
+    "methods": [
+      "PATCH"
+    ],
+    "operations": [
+      "snd_provider_request_status_update"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/requests/{request_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "snd_provider_message_create",
+      "snd_provider_messages_list"
+    ]
+  },
+  {
+    "path": "/api/snd/provider/requests/{request_id}/complete",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "snd_provider_request_complete"
+    ]
+  },
+  {
+    "path": "/api/support/faqs",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "support_faq_list"
+    ]
+  },
+  {
+    "path": "/api/support/chats",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "support_chat_init"
+    ]
+  },
+  {
+    "path": "/api/support/chats/{chat_id}/messages",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "support_chat_messages",
+      "support_chat_reply"
+    ]
+  },
+  {
+    "path": "/api/support/calls",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "support_call_list"
+    ]
+  },
+  {
+    "path": "/api/support/calls/{call_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "support_call_detail"
+    ]
+  },
+  {
+    "path": "/api/support/tickets",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "support_ticket_open"
+    ]
+  },
+  {
+    "path": "/api/support/tickets/{ticket_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "support_ticket_status"
+    ]
+  },
+  {
+    "path": "/api/wlt/intents",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_intents_create"
+    ]
+  },
+  {
+    "path": "/api/wlt/intents/{intent_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_intents_get"
+    ]
+  },
+  {
+    "path": "/api/wlt/intents/{intent_id}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_intents_confirm"
+    ]
+  },
+  {
+    "path": "/api/wlt/intents/{intent_id}/capture-adjust",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_capture_adjust"
+    ]
+  },
+  {
+    "path": "/api/wlt/inbound/refunds",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_refunds_inbound"
+    ]
+  },
+  {
+    "path": "/wallet/accounts/{account_id}/balance",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_accounts_balance"
+    ]
+  },
+  {
+    "path": "/wallet/accounts/{account_id}/transactions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_accounts_transactions"
+    ]
+  },
+  {
+    "path": "/wallet/transfers",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_transfers_create"
+    ]
+  },
+  {
+    "path": "/wallet/holds",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_holds_create"
+    ]
+  },
+  {
+    "path": "/subscriptions/status",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_subscriptions_status"
+    ]
+  },
+  {
+    "path": "/subscriptions/plans",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_subscriptions_plans"
+    ]
+  },
+  {
+    "path": "/subscriptions/checkout",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_subscriptions_checkout"
+    ]
+  },
+  {
+    "path": "/subscriptions/invoices",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_subscriptions_invoices_list"
+    ]
+  },
+  {
+    "path": "/subscriptions/invoices/{invoice_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_subscriptions_invoice_get"
+    ]
+  },
+  {
+    "path": "/subscriptions/cancel",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_subscriptions_cancel"
+    ]
+  },
+  {
+    "path": "/wallet/holds/{hold_id}/release",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_holds_release"
+    ]
+  },
+  {
+    "path": "/pay/providers/{provider_code}/charge",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_providers_charge"
+    ]
+  },
+  {
+    "path": "/pay/providers/{provider_code}/webhook",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_providers_webhook"
+    ]
+  },
+  {
+    "path": "/wallet/settlements",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "wlt_settlements_create",
+      "wlt_settlements_list"
+    ]
+  },
+  {
+    "path": "/wallet/settlements/{batch_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_settlements_approve"
+    ]
+  },
+  {
+    "path": "/wallet/exports/statements",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_exports_statements"
+    ]
+  },
+  {
+    "path": "/wallet/partner/finance/overview",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_partner_finance_overview"
+    ]
+  },
+  {
+    "path": "/wallet/partner/ledger",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_partner_ledger"
+    ]
+  },
+  {
+    "path": "/wallet/partner/settlements",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_partner_settlements_list"
+    ]
+  },
+  {
+    "path": "/wallet/partner/settlements/{settlement_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_partner_settlements_get"
+    ]
+  },
+  {
+    "path": "/wallet/partner/exports",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_partner_exports"
+    ]
+  },
+  {
+    "path": "/wallet/cod/captains/{captain_id}/limits",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_cod_captains_limits"
+    ]
+  },
+  {
+    "path": "/wallet/admin/config",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "operations": [
+      "wlt_config_get",
+      "wlt_config_update"
+    ]
+  },
+  {
+    "path": "/wallet/admin/config/publish",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_config_publish"
+    ]
+  },
+  {
+    "path": "/wallet/admin/config/rollback",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_config_rollback"
+    ]
+  },
+  {
+    "path": "/wallet/support/accounts/{account_id}/snapshot",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_support_account_snapshot"
+    ]
+  },
+  {
+    "path": "/api/wlt/accounts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "operations": [
+      "wlt_account_create",
+      "wlt_accounts_list"
+    ]
+  },
+  {
+    "path": "/api/wlt/accounts/{account_id}/balance",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_balance_get"
+    ]
+  },
+  {
+    "path": "/api/wlt/accounts/{account_id}/status",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_account_status"
+    ]
+  },
+  {
+    "path": "/api/wlt/accounts/{account_id}/limits",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_account_limits"
+    ]
+  },
+  {
+    "path": "/api/wlt/accounts/{account_id}/statements",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_account_statements"
+    ]
+  },
+  {
+    "path": "/api/wlt/accounts/{account_id}/transactions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_transactions_list"
+    ]
+  },
+  {
+    "path": "/api/wlt/transactions",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_transactions_list"
+    ]
+  },
+  {
+    "path": "/api/wlt/transactions/{transaction_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_transaction_detail"
+    ]
+  },
+  {
+    "path": "/api/wlt/transfers",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_transfer_create"
+    ]
+  },
+  {
+    "path": "/api/wlt/transfers/{transfer_id}",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_transfer_status"
+    ]
+  },
+  {
+    "path": "/api/wlt/transfers/fees",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_transfer_fee"
+    ]
+  },
+  {
+    "path": "/api/wlt/kyc",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_kyc_status"
+    ]
+  },
+  {
+    "path": "/api/wlt/vouchers",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_vouchers_list"
+    ]
+  },
+  {
+    "path": "/api/wlt/vouchers/{voucher_id}/claim",
+    "methods": [
+      "POST"
+    ],
+    "operations": [
+      "wlt_voucher_claim"
+    ]
+  },
+  {
+    "path": "/api/wlt/shortcuts",
+    "methods": [
+      "GET"
+    ],
+    "operations": [
+      "wlt_shortcuts"
+    ]
+  }
+]
