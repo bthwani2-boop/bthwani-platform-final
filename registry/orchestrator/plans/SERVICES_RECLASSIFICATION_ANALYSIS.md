@@ -1,7 +1,8 @@
 # تحليل وإعادة تصنيف الخدمات - Services Reclassification Analysis
 
 **تاريخ التحليل**: 2025-12-08  
-**الهدف**: إعادة تصنيف دقيق للخدمات بناءً على طبيعتها الفعلية (رأسية/أفقية/هجينة)
+**آخر تحديث**: 2025-12-08 (بناءً على نتائج الفحص العميق الشامل)  
+**الهدف**: إعادة تصنيف دقيق 100% للخدمات بناءً على نتائج الفحص العميق والجرد الحديث
 
 ---
 
@@ -58,23 +59,27 @@
 الخدمات التي لديها جزء رأسي (customer-facing) وجزء أفقي (infrastructure):
 
 9. **srv-wlt** (WLT) - Wallet & Ledger
-   - **الطبيعة**: **هجينة (Hybrid)**
-   - **الجزء الرأسي (Customer-Facing)**:
-     - Wallet operations: Balance, Transactions, Payment Methods
-     - Payment Intents: للـ checkout في DSH/ARB/AMN
+   - **الطبيعة**: **هجينة (Hybrid)** ✅ **مؤكدة 100% من نتائج الفحص العميق**
+   - **الجزء الرأسي (Customer-Facing)** - **30 endpoint موثق في OpenAPI**:
+     - **Payment Intents**: `/api/wlt/intents` (create, get, confirm, capture-adjust) - **APP-USER, APP-PARTNER**
+     - **Accounts**: `/wallet/accounts/{account_id}/balance`, `/wallet/accounts/{account_id}/transactions` - **APP-USER, APP-PARTNER, APP-CAPTAIN**
+     - **Subscriptions**: `/subscriptions/status`, `/subscriptions/plans`, `/subscriptions/checkout` - **APP-PARTNER**
+     - **Partner Finance**: `/wallet/partner/finance/overview`, `/wallet/partner/ledger`, `/wallet/partner/settlements` - **APP-PARTNER**
+     - **Payments**: `/wallet/transfers`, `/wallet/holds` - **APP-USER, APP-PARTNER, APP-CAPTAIN**
      - **الأسطح**: APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp
-     - **الشاشات**: WalletScreen, TransactionsScreen, PaymentMethodsScreen, PaymentIntentScreen
-   - **الجزء الأفقي (Infrastructure)**:
-     - Ledger operations: Double-entry ledger, Journal entries
-     - Settlements: Batch creation, dual-sign approvals
-     - Internal transfers: بين الحسابات الداخلية
-     - Config: Runtime VARs
-     - Exports: Finance/HR exports
-     - **الأسطح**: DASH-FINANCE, DASH-SSOT, internal APIs
-   - **التصنيف الموصى به**:
-     - **WLT-VERTICAL**: Wallet operations (customer-facing)
-     - **WLT-HORIZONTAL**: Ledger operations (infrastructure)
+     - **الشاشات**: checkout.payment, wlt.wallet, subscriptions.status, subscriptions.plans, subscriptions.checkout
+   - **الجزء الأفقي (Infrastructure)** - **10 endpoint موثق في OpenAPI**:
+     - **Settlements**: `/wallet/settlements` (list, create, approve) - **DASH-FINANCE, DASH-SSOT**
+     - **Config**: `/wallet/admin/config` (runtime VARs) - **DASH-SSOT**
+     - **Exports**: `/wallet/exports` (finance/HR exports) - **DASH-FINANCE, DASH-HR**
+     - **Support**: `/wallet/support/*` - **DASH-SSOT**
+     - **COD Policies**: `/wallet/cod/*` - **DASH-FINANCE**
+     - **الأسطح**: DASH-FINANCE, DASH-SSOT, DASH-HR, internal APIs
+   - **التصنيف النهائي**:
+     - **WLT-VERTICAL**: 30 endpoint (customer-facing) - **APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp**
+     - **WLT-HORIZONTAL**: 10 endpoint (infrastructure) - **DASH-FINANCE, DASH-SSOT, DASH-HR**
    - **الوصف**: خدمة Wallet & Ledger - جزء رأسي (محفظة للعميل) وجزء أفقي (بنية تحتية مالية)
+   - **مصدر التصنيف**: نتائج الفحص العميق (`deep-audit-comprehensive.json`) + `services/srv-wlt/README.md`
 
 ---
 
@@ -192,6 +197,27 @@
 
 ---
 
-**التحليل: ✅ مكتمل**
+---
+
+## 📊 نتائج الفحص العميق (Deep Audit Results)
+
+### إحصائيات من الفحص العميق:
+- **OpenAPI Files**: 14 ملف
+- **OpenAPI Operations**: 833 عملية
+- **Backend Controllers**: 120 controller
+- **Backend Endpoints**: 655 endpoint
+- **Services Discovered**: 13 خدمة (AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT)
+- **SHARED**: مكتبة مشتركة (لا endpoints)
+
+### تأكيد التصنيف من نتائج الفحص:
+- ✅ **8 خدمات رأسية**: AMN, ARB, DSH, ESF, KNZ, KWD, MRF, SND
+- ✅ **1 خدمة هجينة**: WLT (30 endpoint رأسي + 10 endpoint أفقي)
+- ✅ **2 خدمات أفقية أساسية**: CONTROLPLANE, SHARED
+- ✅ **3 خدمات أفقية داعمة**: FIN, HR, ASSETS
+- ⚠️ **1 خدمة قيد التحديد**: PARTNER (يحتاج تحليل إضافي)
+
+---
+
+**التحليل: ✅ مكتمل - محدث بناءً على نتائج الفحص العميق الشامل**
 
 

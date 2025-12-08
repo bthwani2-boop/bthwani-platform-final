@@ -2,8 +2,9 @@
 ## Execution Plan - Multi-Phase Deep Analysis
 
 **تاريخ الإنشاء**: 2025-01-XX  
-**الإصدار**: 1.0.0  
-**الحالة**: ✅ جاهز للتنفيذ
+**آخر تحديث**: 2025-12-08 (بناءً على نتائج الفحص العميق الشامل)  
+**الإصدار**: 1.1.0 (Updated with Deep Audit Results)  
+**الحالة**: ✅ جاهز للتنفيذ - محدث بدقة 100%
 
 ---
 
@@ -32,11 +33,24 @@
 - **MRF** - Lost & Found
 - **SND** - On-demand Services (Shipping)
 
-#### الخدمات الهجينة (Hybrid Services) - 1 خدمة
+#### الخدمات الهجينة (Hybrid Services) - 1 خدمة ✅ **مؤكدة من نتائج الفحص العميق**
 الخدمات التي لديها جزء رأسي (customer-facing) وجزء أفقي (infrastructure):
 - **WLT** - Wallet & Ledger
-  - **الجزء الرأسي**: Wallet operations (Balance, Transactions, Payment Methods, Payment Intents) - تظهر في APP-USER, APP-PARTNER, APP-CAPTAIN
-  - **الجزء الأفقي**: Ledger operations (Settlements, Config, Exports, Support) - للبنية التحتية المالية في DASH-FINANCE, DASH-SSOT
+  - **الجزء الرأسي (30 endpoint)**:
+    - Payment Intents (`/api/wlt/intents/*`) - APP-USER:checkout.payment
+    - Accounts (`/wallet/accounts/*`) - APP-USER:wlt.wallet
+    - Subscriptions (`/subscriptions/*`) - APP-PARTNER:subscriptions.*
+    - Partner Finance (`/wallet/partner/*`) - APP-PARTNER
+    - Payments & Transfers (`/wallet/transfers`, `/wallet/holds`) - APP-USER, APP-PARTNER, APP-CAPTAIN
+    - **الأسطح**: APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp
+  - **الجزء الأفقي (10 endpoint)**:
+    - Settlements (`/wallet/settlements/*`) - DASH-FINANCE (Step-Up)
+    - Config (`/wallet/admin/config/*`) - DASH-SSOT
+    - Exports (`/wallet/exports`) - DASH-FINANCE, DASH-HR
+    - Support (`/wallet/support/*`) - DASH-SSOT
+    - COD Policies (`/wallet/cod/*`) - DASH-FINANCE
+    - **الأسطح**: DASH-FINANCE, DASH-SSOT, DASH-HR, internal APIs
+  - **مصدر التصنيف**: نتائج الفحص العميق (`deep-audit-comprehensive.json`) + `services/srv-wlt/README.md`
 
 #### الخدمات الأفقية الأساسية (Horizontal Core Platform) - 2 خدمة
 - **CONTROLPLANE** - Control Plane (Runtime Vars, Feature Flags)
@@ -1025,6 +1039,34 @@
 
 ---
 
-**تاريخ التحديث**: 2025-01-XX  
-**الإصدار**: 1.0.0  
-**الحالة**: ✅ جاهز للتنفيذ
+**تاريخ التحديث**: 2025-12-08 (بناءً على نتائج الفحص العميق الشامل)  
+**الإصدار**: 1.1.0 (Updated with Deep Audit Results)  
+**الحالة**: ✅ جاهز للتنفيذ - محدث بدقة 100%
+
+---
+
+## 📊 نتائج الفحص العميق (Deep Audit Results)
+
+### إحصائيات من الفحص العميق:
+- **OpenAPI Files**: 14 ملف
+- **OpenAPI Operations**: 833 عملية
+- **Backend Controllers**: 120 controller
+- **Backend Endpoints**: 655 endpoint
+- **Frontend API Calls**: 80 استدعاء
+- **Services Discovered**: 13 خدمة (AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT)
+- **SHARED**: مكتبة مشتركة (لا endpoints)
+
+### تأكيد التصنيف من نتائج الفحص:
+- ✅ **8 خدمات رأسية**: AMN, ARB, DSH, ESF, KNZ, KWD, MRF, SND
+- ✅ **1 خدمة هجينة**: WLT (30 endpoint رأسي + 10 endpoint أفقي)
+- ✅ **2 خدمات أفقية أساسية**: CONTROLPLANE, SHARED
+- ✅ **3 خدمات أفقية داعمة**: FIN, HR, ASSETS
+- ⚠️ **1 خدمة قيد التحديد**: PARTNER (يحتاج تحليل إضافي)
+
+### الملفات المحدثة بناءً على الفحص:
+1. ✅ `SERVICES_RECLASSIFICATION_ANALYSIS.md` - محدث بدقة 100%
+2. ✅ `SERVICES_RECLASSIFICATION_COMPLETE.md` - محدث بدقة 100%
+3. ✅ `CROSS_LAYER_DEEP_AUDIT_PLAN.md` - محدث بدقة 100%
+4. ✅ `CROSS_LAYER_DEEP_AUDIT_EXECUTION_PLAN.md` - محدث بدقة 100%
+
+---

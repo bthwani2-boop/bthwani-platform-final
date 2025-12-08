@@ -1,0 +1,39 @@
+========================================
+تحديث الجرد والتحقق من الدقة 100%
+Update Inventory & Verify 100% Accuracy
+========================================
+
+📋 الأمر الكامل (تحديث + تحقق):
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\generate-complete-file-inventory.ps1 && Start-Sleep -Seconds 2 && pwsh -ExecutionPolicy Bypass -File scripts\check-inventory-100-percent.ps1
+
+
+📋 تحديث الجرد فقط:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\generate-complete-file-inventory.ps1
+
+
+📋 التحقق من الدقة فقط:
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\check-inventory-100-percent.ps1
+
+
+📋 الإصلاح التلقائي (تحديث + تحقق):
+----------------------------------------
+
+cd c:\Users\b\Documents\GitHub\bthwani-platform && pwsh -ExecutionPolicy Bypass -File scripts\fix-inventory-100-percent.ps1
+
+========================================
+الوضع الحالي:
+========================================
+
+Git tracked:  3,263 ملف
+JSON inventory: 3,187 ملف (ناقص 76)
+TXT inventory:  3,187 ملف (ناقص 76)
+
+⚠️  يحتاج تحديث - 76 ملف مفقود
+
+========================================

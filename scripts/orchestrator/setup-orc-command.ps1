@@ -75,25 +75,26 @@ if ($existingContent -match "function ORC") {
 
 # Get repo root (assume we're running from repo root)
 $repoRoot = $PWD
-if (-not (Test-Path (Join-Path $repoRoot "scripts\orchestrator\orc-health.ps1"))) {
-    Write-Host "Warning: orc-health.ps1 not found in current directory." -ForegroundColor Yellow
+if (-not (Test-Path (Join-Path $repoRoot "scripts\orchestrator\monitoring\orc-pulse.ps1"))) {
+    Write-Host "Warning: orc-pulse.ps1 not found in current directory." -ForegroundColor Yellow
     $repoRoot = Read-Host "Enter repository root path (or press Enter to use: $repoRoot)"
     if ([string]::IsNullOrWhiteSpace($repoRoot)) {
         $repoRoot = $PWD
     }
 }
 
-$orcHealthPath = Join-Path $repoRoot "scripts\orchestrator\orc-health.ps1"
+$orcPulsePath = Join-Path $repoRoot "scripts\orchestrator\monitoring\orc-pulse.ps1"
+$orchestratorPath = Join-Path $repoRoot "scripts\orchestrator\universal-agent-orchestrator.ps1"
 
-if (-not (Test-Path $orcHealthPath)) {
-    Write-Host "Error: orc-health.ps1 not found at: $orcHealthPath" -ForegroundColor Red
+if (-not (Test-Path $orcPulsePath)) {
+    Write-Host "Error: orc-pulse.ps1 not found at: $orcPulsePath" -ForegroundColor Red
     exit 1
 }
 
 # Add ORC function to profile
 $orcFunction = @"
 
-# --- ORC shortcut for orchestrator health check ---
+# --- ORC shortcut for Orchestrator Pulse View ---
 function ORC {
     param(
         [Parameter(Mandatory = `$false)]
@@ -101,13 +102,18 @@ function ORC {
     )
 
     try {
-        Write-Host ""
-        Write-Host "[ORC] Running orchestrator health check..." -ForegroundColor Cyan
-        & "$orcHealthPath" -RepoRoot `$RepoRoot
+        # Load orc-pulse module
+        . "$orcPulsePath"
+        
+        # Display Pulse View
+        Invoke-OrchestratorPulseView -RepoRoot `$RepoRoot
     }
     catch {
-        Write-Host "[ORC] FAILED to run health check." -ForegroundColor Red
+        Write-Host "[ORC] FAILED to display pulse view." -ForegroundColor Red
         Write-Warning `$_
+        Write-Host ""
+        Write-Host "Alternative: Run via orchestrator:" -ForegroundColor Yellow
+        Write-Host "  pwsh $orchestratorPath -Task `"orc`" -Mode `"analyze`"" -ForegroundColor Gray
     }
 }
 

@@ -30,6 +30,33 @@
         SHOW PLAN <PlanId>          - Display plan details
         SHOW LAST PLAN              - Display the most recent plan
         RESTORE ORCHESTRATOR TO <SnapshotId> - Restore orchestrator to a previous state
+        ORC / PULSE                 - Display Orchestrator Pulse View (real-time heartbeat)
+    
+    Execution Phases:
+        Phase 0.0: Control Commands (Early Exit)
+        Phase 0.1: Orchestrator Activation Check
+        Phase 0.2: Rule G.1 - Global Guards (First Entry Point)
+        Phase 0.3: Rule 0 - Repo State Assessment & Mode Selection
+        Phase 0.4: Self-Healing Pre-Execution Check
+        Phase 0.5: HIIL - Human Input Interpretation Layer
+        Phase 0.6: Session Initialization
+        Phase 1: Pre-Flight & Enforcement
+        Phase 2: Full-Root Deep Analysis
+        Phase 3: Layer-by-Layer Analysis
+        Phase 4: Progress Update & Next-Step Calculation
+        Phase 5: Plan Creation & Unified Active Report
+        Phase 6: Human Decision Panel
+        Phase 7: Apply Operations
+        Phase 8: Post-Flight & Health
+    
+    Orchestrator Pulse System:
+        The orchestrator includes a built-in pulse monitoring system that provides
+        real-time heartbeat status of all components. Use 'orc' command to view:
+        
+        pwsh scripts/orchestrator/universal-agent-orchestrator.ps1 -Task "orc" -Mode "analyze"
+        
+        This displays instant status of guards, rules, layers, and all internal units
+        without historical accumulation or long logs.
 #>
 
 [CmdletBinding(SupportsShouldProcess)]
@@ -84,6 +111,10 @@ $corePath = Join-Path $ScriptDir "core"
 . (Join-Path $corePath "hiil.ps1")
 . (Join-Path $corePath "task-organizer.ps1")
 . (Join-Path $corePath "plan-manager.ps1")
+# Core Orchestration Contract - Rule 0, Rule 1 & Rule G
+. (Join-Path $corePath "repo-state-assessor.ps1")
+. (Join-Path $corePath "execution-first-enforcer.ps1")
+. (Join-Path $corePath "global-guards.ps1")
 
 # Layer 2: SSoT
 $ssotPath = Join-Path $ScriptDir "ssot"
@@ -156,6 +187,7 @@ $enforcementPath = Join-Path $ScriptDir "enforcement"
 $monitoringPath = Join-Path $ScriptDir "monitoring"
 if (Test-Path $monitoringPath) {
     . (Join-Path $monitoringPath "metrics-dashboard.ps1")
+    # orc-pulse.ps1 will be loaded when needed (for orc command) or in Phase 0.6
 }
 
 # Integration
@@ -199,13 +231,22 @@ foreach ($d in $dirsToEnsure) {
 }
 
 # ======================================================
-# Phase 0: Startup & Activation Check (Layer 12)
+# Phase 0: Startup & Initialization
 # ======================================================
 
 Write-Info "=== Universal Agent Orchestrator Starting ==="
 Write-Info "Task: $Task, Mode: $Mode"
 
-# Check if Task is a Control Command
+# ======================================================
+# Phase 0.0: Control Commands (Early Exit)
+# ======================================================
+# Handle control commands that may exit early (before guards/activation)
+
+# Ensure PlansDir is defined (needed for Process-ControlCommand)
+if (-not $PlansDir) {
+    $PlansDir = Join-Path $OrchestratorRegistryDir "plans"
+}
+
 $controlCommand = Process-ControlCommand -Command $Task -PlansDir $PlansDir
 if ($controlCommand.valid) {
     Write-Info "Processing Control Command: $($controlCommand.action)"
@@ -254,26 +295,120 @@ if ($controlCommand.valid) {
                 exit 1
             }
         }
+        "orc" {
+            # Orchestrator Pulse View
+            # Load orc-pulse module if not already loaded
+            $orcPulsePath = Join-Path $ScriptDir "monitoring\orc-pulse.ps1"
+            if (Test-Path $orcPulsePath) {
+                . $orcPulsePath
+                Invoke-OrchestratorPulseView -RepoRoot $RepoRoot
+            } else {
+                Write-Fatal "orc-pulse.ps1 not found at: $orcPulsePath"
+            }
+            exit 0
+        }
     }
 }
+
+# ======================================================
+# Phase 0.1: Orchestrator Activation Check (Layer 12)
+# ======================================================
 
 # Check orchestrator activation (Layer 12)
 $orchestratorState = Get-OrchestratorState -StatePath $OrchestratorStatePath
 if (-not (Test-OrchestratorActive -State $orchestratorState)) {
+    Update-OrcPulse -Component "OrchestratorCore" -Status "ERROR" -Result "FAIL" -RepoRoot $RepoRoot
     Write-Fatal "Orchestrator is not active. Activation required before any operation."
+    exit 1
 }
+
+# Update pulse: OrchestratorCore (active)
+Update-OrcPulse -Component "OrchestratorCore" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 
 # Check orchestrator immutable lock
 $lockStatus = Test-OrchestratorLocked -RepoRoot $RepoRoot
 if ($lockStatus.locked) {
     Write-Info "Orchestrator is LOCKED (Immutable Mode). Modifications to orchestrator files are blocked."
+    Update-OrcPulse -Component "ImmutableLock" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 }
 
 # ======================================================
-# Self-Healing: Pre-Execution Self-Check & Auto-Repair
+# Phase 0.2: Rule G.1 - Global Guards (First Entry Point)
 # ======================================================
 
-Write-Info "Phase 0.5: Self-Healing Pre-Execution Check"
+Write-Info "Phase 0.2: Rule G.1 - Global Guards (First Entry Point)"
+
+# Load config early for guards
+$ConfigRoot = Join-Path $RepoRoot "config"
+$OrchestratorConfig = Load-OrchestratorConfig -RepoRoot $RepoRoot -ConfigRoot $ConfigRoot
+
+# Invoke central guard routine BEFORE any analysis
+$guardResult = Invoke-OrchestratorGuardsCore -RepoRoot $RepoRoot -Task $Task -Mode $Mode -OrchestratorConfig $OrchestratorConfig
+
+if (-not $guardResult.passed) {
+    Update-OrcPulse -Component "GlobalGuards" -Status "ERROR" -Result "FAIL" -RepoRoot $RepoRoot
+    Write-Fatal "Rule G.1: Global Guards validation failed. Orchestrator cannot proceed."
+    if ($guardResult.errors.Count -gt 0) {
+        foreach ($err in $guardResult.errors) {
+            Write-Fatal "  - $err"
+        }
+    }
+    exit 1
+}
+
+# Update pulse: Global Guards (passed)
+Update-OrcPulse -Component "GlobalGuards" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
+# ======================================================
+# Phase 0.3: Rule 0 - Repo State Assessment & Mode Selection
+# ======================================================
+
+Write-Info "Phase 0.3: Rule 0 - Repo State Assessment & Mode Selection"
+
+# Select orchestrator mode based on repo state
+$modeSelection = Select-OrchestratorMode -RepoRoot $RepoRoot -OrchestratorConfig $OrchestratorConfig
+$selectedModeStrategy = $modeSelection.strategy
+
+Write-Info "Selected Mode: $($modeSelection.mode) ($($selectedModeStrategy.name))"
+Write-Info "Reason: $($modeSelection.reason)"
+Write-Info "Allowed Actions: $($selectedModeStrategy.allowedActions -join ', ')"
+
+# Enforce Mode B restrictions if applicable (Rule G.2)
+if ($selectedModeStrategy.mode -eq "B") {
+    Write-Warn "Mode B (CHAOTIC) Active - CHAOTIC_ANALYZE_ONLY Profile enforced"
+    Write-Warn "  - APPLY operations are BLOCKED"
+    Write-Warn "  - ZERO IGNORING / ZERO DUPLICATION / ZERO GUESSING enforced (Rule G.2)"
+    
+    # Test CHAOTIC_ANALYZE_ONLY constraint
+    $chaoticCheck = Test-ChaoticAnalyzeOnlyConstraint -Action "APPLY" -ModeStrategy $selectedModeStrategy
+    if (-not $chaoticCheck.allowed) {
+        Write-Fatal "Rule G.2: $($chaoticCheck.reason)"
+    }
+    
+    # Override Mode parameter if user requested apply in Mode B
+    if ($Mode -eq "apply") {
+        Write-Fatal "Mode B does not allow APPLY operations. Repository state requires ANALYZE ONLY mode."
+    }
+    
+    # Display CHAOTIC_ANALYZE_ONLY contract
+    Write-Info "Rule G.2: CHAOTIC_ANALYZE_ONLY_AGENT_CONTRACT active"
+}
+
+# Store mode strategy for later use
+$script:OrchestratorModeStrategy = $selectedModeStrategy
+$script:OrchestratorModeSelection = $modeSelection
+
+# Update pulse: Mode Selection
+Update-OrcPulse -Component "ModeSelector" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+if ($selectedModeStrategy.mode -eq "B") {
+    Update-OrcPulse -Component "CHAOTIC_ANALYZE_ONLY" -Status "ENFORCED" -Result "PASS" -RepoRoot $RepoRoot
+}
+
+# ======================================================
+# Phase 0.4: Self-Healing Pre-Execution Check
+# ======================================================
+
+Write-Info "Phase 0.4: Self-Healing Pre-Execution Check"
 
 # Load plan if provided
 $planData = $null
@@ -287,6 +422,13 @@ if ($PlanPath -and (Test-Path $PlanPath)) {
 
 # Invoke self-healing workflow
 $selfHealingResult = Invoke-SelfHealingWorkflow -RepoRoot $RepoRoot -Task $Task -Mode $Mode -Plan $planData
+
+# Update pulse: Self-Healing
+if ($selfHealingResult.degraded) {
+    Update-OrcPulse -Component "SelfHealingWorkflow" -Status "DEGRADED" -Result "WARN" -RepoRoot $RepoRoot
+} else {
+    Update-OrcPulse -Component "SelfHealingWorkflow" -Status "READY" -Result "PASS" -RepoRoot $RepoRoot
+}
 
 # Handle degradation
 if ($selfHealingResult.degraded) {
@@ -313,11 +455,11 @@ if ($selfHealingResult.degraded) {
 }
 
 # ======================================================
-# Phase 0.25: HIIL - Human Input Interpretation Layer
+# Phase 0.5: HIIL - Human Input Interpretation Layer
 # ======================================================
 
 if ($Mode -eq "analyze") {
-    Write-Info "Phase 0.25: HIIL - Human Input Interpretation Layer"
+    Write-Info "Phase 0.5: HIIL - Human Input Interpretation Layer"
     
     # Get git branch info
     $gitInfo = Get-RepoGitInfo -RepoRoot $RepoRoot
@@ -332,7 +474,14 @@ if ($Mode -eq "analyze") {
     
     # Use normalized NTS for further processing
     $Task = $normalizedTask.nts
+    
+    # Update pulse: HIIL
+    Update-OrcPulse -Component "HIIL" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 }
+
+# ======================================================
+# Phase 0.6: Session Initialization
+# ======================================================
 
 # Create session
 $Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
@@ -352,9 +501,15 @@ Set-OrchestratorActive -StatePath $OrchestratorStatePath -SessionId $SessionId -
 # Pre-hook: Session start (AuditDir already defined above)
 Record-AuditEvent -EventType "session_start" -SessionId $SessionId -Action "orchestrator_started" -Details "Task: $Task, Mode: $Mode" -AuditDir $AuditDir
 
+# Update pulse: Audit Trail
+Update-OrcPulse -Component "AuditTrailWriter" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
 # Pre-hook: Invoke pre-session hook
 if (Get-Command Invoke-PreHook -ErrorAction SilentlyContinue) {
     Invoke-PreHook -HookType "session" -SessionId $SessionId -Context @{ Task = $Task; Mode = $Mode }
+    Update-OrcPulse -Component "PreSessionHook" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+} else {
+    Update-OrcPulse -Component "PreSessionHook" -Status "IDLE" -Result "SKIP" -ReasonIdle "Not configured" -RepoRoot $RepoRoot
 }
 
 # ======================================================
@@ -363,8 +518,18 @@ if (Get-Command Invoke-PreHook -ErrorAction SilentlyContinue) {
 
 Write-Info "Phase 1: Pre-Flight & Enforcement"
 
-# Load config (Layer 1)
+# Rule 1.2: Continuous Task Enforcement
+Write-Info "Rule 1.2: Activating Continuous Task Enforcement..."
+$enforcementResult = Invoke-ContinuousTaskEnforcement -SessionId $SessionId -Mode $Mode -RepoRoot $RepoRoot
+Write-Info "Activated $($enforcementResult.rulesActivated.Count) permanent rules"
+
+# Update pulse: Continuous Enforcement
+Update-OrcPulse -Component "ContinuousTaskEnforcement" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
+# Load config (Layer 1) - already loaded in Phase 0.0, but ensure it's available
+if (-not $OrchestratorConfig) {
 $OrchestratorConfig = Load-OrchestratorConfig -RepoRoot $RepoRoot -ConfigRoot $ConfigRoot
+}
 
 # Test governance rules (Layer 0)
 Test-OrchestratorIsSingleSource -OperationType $Task
@@ -381,7 +546,10 @@ if ($gitInfo) {
     
     # Branch protection (Layer 11)
     if (-not (Test-BranchProtection -Branch $gitInfo.branch -Mode $Mode)) {
+        Update-OrcPulse -Component "GitSafeGuard" -Status "ERROR" -Result "FAIL" -RepoRoot $RepoRoot
         Write-Fatal "Apply cancelled. Use a feature branch."
+    } else {
+        Update-OrcPulse -Component "GitSafeGuard" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
     }
 }
 
@@ -390,6 +558,18 @@ if ($gitInfo) {
 # ======================================================
 
 Write-Info "Phase 2: Full-Root Deep Analysis (Mandatory)"
+
+# Rule 1.6: Anti-Skip Mechanism - Track required steps
+$script:ExecutionResults = @{
+    "Backend" = $false
+    "OpenAPI" = $false
+    "Frontend" = $false
+    "Dashboards" = $false
+    "SSOT" = $false
+    "Inventory" = $false
+    "Traceability" = $false
+}
+$script:RequiredSteps = @("Backend", "OpenAPI", "Frontend", "Dashboards", "SSOT", "Inventory", "Traceability")
 
 # Always run full-root analysis (with timing)
 Start-ExecutionTimer -TaskName "full-root-analysis"
@@ -416,6 +596,15 @@ if (-not $nameIndex) {
 
 Write-Info "Phase 3: Layer-by-Layer Analysis"
 
+# Rule G.2: Multi-Phase Analyze Flow (if Mode B)
+if ($script:OrchestratorModeStrategy.mode -eq "B") {
+    Write-Info "Rule G.2: Starting Multi-Phase Analyze Flow (CHAOTIC_ANALYZE_ONLY)"
+    $multiPhaseResult = Invoke-MultiPhaseAnalyzeFlow -RepoRoot $RepoRoot -OrchestratorConfig $OrchestratorConfig
+    if ($multiPhaseResult.completed) {
+        Write-Info "Rule G.2: Multi-Phase Analyze Flow completed"
+    }
+}
+
 $activeReport = [PSCustomObject]@{
     version = "1.0"
     task = $Task
@@ -424,6 +613,17 @@ $activeReport = [PSCustomObject]@{
     data = @{
         fullRootAnalysis = $fullRootAnalysis
         layerResults = @{}
+        # Rule 0: Mode Selection Information
+        modeSelection = @{
+            mode = $script:OrchestratorModeSelection.mode
+            strategy = @{
+                name = $script:OrchestratorModeStrategy.name
+                allowedActions = $script:OrchestratorModeStrategy.allowedActions
+                ssoTTrustLevel = $script:OrchestratorModeStrategy.ssoTTrustLevel
+            }
+            detectionResult = $script:OrchestratorModeSelection.detectionResult
+            reason = $script:OrchestratorModeSelection.reason
+        }
     }
 }
 
@@ -432,6 +632,11 @@ Write-Info "  - Layer 2: SSoT Validation"
 Start-ExecutionTimer -TaskName "ssot-validation"
 $ssotPresence = Test-SSoTPresence -CanonicalFiles $OrchestratorConfig.canonicalSSoTFiles -RepoRoot $RepoRoot
 $ssotIntegrity = Test-SSoTIntegrity -SSoTIndexPath $SSoTIndexPath -CanonicalFiles $OrchestratorConfig.canonicalSSoTFiles -RepoRoot $RepoRoot
+
+# Rule G.2: ZERO GUESSING - Ensure metrics are from live repo
+if ($script:OrchestratorModeStrategy.mode -eq "B") {
+    Write-Info "  Rule G.2: ZERO GUESSING enforcement active"
+}
 
 # Calculate SSoT Coverage Metrics (Point 28)
 # Load data if not already loaded
@@ -451,6 +656,68 @@ $activeReport.data.layerResults.ssot = @{
     presence = $ssotPresence
     integrity = $ssotIntegrity
     coverage = $ssotCoverage
+}
+# Rule 1.6: Track SSOT layer execution
+$script:ExecutionResults["SSOT"] = $true
+
+# Rule G.2: ZERO rules enforcement (if Mode B)
+if ($script:OrchestratorModeStrategy.mode -eq "B") {
+    Write-Info "  Rule G.2: Enforcing ZERO IGNORING / DUPLICATION / GUESSING"
+    
+    # ZERO GUESSING: Check for placeholder metrics
+    $metrics = @{
+        "ssotCoverage" = $ssotCoverage
+        "operationsCount" = if ($operationsUniverse) { $operationsUniverse.Count } else { 0 }
+    }
+    $guessingCheck = Invoke-ZeroGuessingEnforcement -Metrics $metrics -RepoRoot $RepoRoot
+    if (-not $guessingCheck.allValid) {
+        Write-Warn "  Rule G.2: ZERO GUESSING violations detected - metrics must be recomputed"
+    }
+    
+    # ZERO DUPLICATION: Check for duplicate operations across sources
+    if ($operationsUniverse -and $openAPI) {
+        # Collect operations from different sources
+        $allOperations = @()
+        
+        # From operationsUniverse
+        if ($operationsUniverse -is [Array]) {
+            foreach ($op in $operationsUniverse) {
+                if ($op.path_or_route -and $op.http_method) {
+                    $allOperations += [PSCustomObject]@{
+                        path = $op.path_or_route
+                        method = $op.http_method
+                        source = "OperationsUniverse"
+                    }
+                }
+            }
+        }
+        
+        # From OpenAPI (if available)
+        if ($openAPI.paths) {
+            foreach ($path in $openAPI.paths.PSObject.Properties) {
+                foreach ($method in $path.Value.PSObject.Properties) {
+                    if ($method.Name -in @("get", "post", "put", "delete", "patch")) {
+                        $allOperations += [PSCustomObject]@{
+                            path = $path.Name
+                            method = $method.Name.ToUpper()
+                            source = "OpenAPI"
+                        }
+                    }
+                }
+            }
+        }
+        
+        # Apply ZERO DUPLICATION enforcement
+        if ($allOperations.Count -gt 0) {
+            $duplicationCheck = Invoke-ZeroDuplicationEnforcement -Operations $allOperations -Sources @("OperationsUniverse", "OpenAPI", "Backend", "Frontend")
+            if (-not $duplicationCheck.unified) {
+                Write-Warn "  Rule G.2: ZERO DUPLICATION - Found $($duplicationCheck.duplicates.Count) duplicate operations"
+                Write-Warn "    - Unified into $($duplicationCheck.canonical.Count) canonical entries"
+                # Store in active report
+                $activeReport.data.layerResults.zeroDuplication = $duplicationCheck
+            }
+        }
+    }
 }
 
 # Layer 3: Naming & Lifecycle
@@ -475,6 +742,14 @@ if ($Mode -eq "apply" -and $conflicts.hasCriticalConflicts) {
     Write-Fatal "Critical dependency conflicts detected. Resolve conflicts before Apply."
 }
 
+# Rule 1.7: State-Locked Execution - Verify mode allows APPLY
+if ($Mode -eq "apply") {
+    $stateLockCheck = Test-StateLockedExecution -ModeStrategy $script:OrchestratorModeStrategy -RequestedAction "APPLY"
+    if (-not $stateLockCheck.allowed) {
+        Write-Fatal "Rule 1.7: State-Locked Execution - $($stateLockCheck.reason)"
+    }
+}
+
 # Layer 5: Reverse-Logical-Technical Analysis
 Write-Info "  - Layer 5: Reverse-Logical-Technical Analysis"
 $ssoTIndexData = if (Test-Path $SSoTIndexPath) { (Get-Content $SSoTIndexPath -Raw | ConvertFrom-Json) } else { $null }
@@ -483,6 +758,8 @@ $reverseAnalysis = Invoke-ReverseLogicalTechnicalAnalysis `
     -KeyDirs $OrchestratorConfig.keyDirs `
     -SSoTIndex $ssoTIndexData
 $activeReport.data.layerResults.reverseAnalysis = $reverseAnalysis
+# Rule 1.6: Track Backend layer execution (reverse analysis covers backend)
+$script:ExecutionResults["Backend"] = $true
 
 # Layer 6: Business Logic (if applicable)
 if ($Task -match "business-logic|blol") {
@@ -647,6 +924,27 @@ Save-Progress -Progress $progress -ProgressPath $ProgressPath
 
 Write-Info "Phase 5: Plan Creation & Unified Active Report"
 
+# Rule G.3: Report Minimization - Check before generating
+$reportMinCheck = Test-ReportMinimization -ReportsDir $ReportsDir -SessionId $SessionId
+if (-not $reportMinCheck.compliant) {
+    Write-Warn "Rule G.3: Report minimization violations detected:"
+    foreach ($violation in $reportMinCheck.violations) {
+        Write-Warn "  - $($violation.type): $($violation.recommendation)"
+    }
+}
+
+# Rule 1.4: Script Pack Preparation
+Write-Info "Rule 1.4: Preparing Script Pack for manual execution..."
+$scriptPack = New-ScriptPack -Task $Task -RepoRoot $RepoRoot -SessionId $SessionId -OrchestratorConfig $OrchestratorConfig
+$scriptPackPaths = Save-ScriptPack -ScriptPack $scriptPack -RepoRoot $RepoRoot
+Write-Info "Script Pack saved:"
+Write-Info "  - JSON: $($scriptPackPaths.jsonPath)"
+Write-Info "  - Markdown: $($scriptPackPaths.markdownPath)"
+Write-Info "  - Commands ready for manual execution: $($scriptPack.commands.Count)"
+
+# Update pulse: Script Pack Generator
+Update-OrcPulse -Component "ScriptPackGenerator" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
 # If analyze mode, create a formal plan
 $planData = $null
 if ($Mode -eq "analyze" -and (Get-Variable -Name "normalizedTask" -ErrorAction SilentlyContinue)) {
@@ -680,6 +978,22 @@ if ($Mode -eq "analyze" -and (Get-Variable -Name "normalizedTask" -ErrorAction S
     Write-Info "Plan created: $($planData.planId)"
 }
 
+# Rule G.2: ZERO IGNORING - Final check before saving report
+if ($script:OrchestratorModeStrategy.mode -eq "B") {
+    $requiredSurfaces = @("apps", "web", "dashboards", "admin", "ops", "finance", "hr")
+    $requiredLayers = @("Backend", "OpenAPI", "Frontend", "Dashboards", "SSOT", "Inventory", "Traceability")
+    
+    $ignoringCheck = Invoke-ZeroIgnoringEnforcement `
+        -AnalysisResults $activeReport.data.layerResults `
+        -RequiredSurfaces $requiredSurfaces `
+        -RequiredLayers $requiredLayers
+    
+    if (-not $ignoringCheck.allCovered) {
+        Write-Warn "Rule G.2: ZERO IGNORING - $($ignoringCheck.gaps.Count) gaps detected"
+        $activeReport.data.zeroIgnoringGaps = $ignoringCheck.gaps
+    }
+}
+
 $activeReportPath = Save-ActiveReport `
     -ReportData $activeReport.data `
     -ReportsDir $ReportsDir `
@@ -688,10 +1002,19 @@ $activeReportPath = Save-ActiveReport `
 
 Write-Info "Active report saved: $activeReportPath"
 
-# Purge old reports (Layer 8)
+# Update pulse: Active Report Writer
+Update-OrcPulse -Component "ActiveReportWriter" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
+# Purge old reports (Layer 8) + Rule G.3: Report Minimization
 $purgedCount = Invoke-ReportPurge -ReportsDir $ReportsDir -RepoRoot $RepoRoot -MaxAgeHours 48 -NameIndexPath $NameIndexPath
 if ($purgedCount -gt 0) {
     Write-Info "Purged $purgedCount old reports to ToBeRemoved/"
+}
+
+# Rule G.3: Apply report minimization
+$minResult = Invoke-ReportMinimization -ReportsDir $ReportsDir -MaxAgeDays 7
+if ($minResult.purged -gt 0) {
+    Write-Info "Rule G.3: Minimized reports - Purged $($minResult.purged) old reports"
 }
 
 # ======================================================
@@ -752,6 +1075,19 @@ if ($Mode -eq "analyze") {
 
 if ($Mode -eq "apply") {
     Write-Info "Phase 7: Apply Operations"
+    
+    # Rule 1.7: State-Locked Execution - Verify mode allows APPLY
+    $stateLockCheck = Test-StateLockedExecution -ModeStrategy $script:OrchestratorModeStrategy -RequestedAction "APPLY"
+    if (-not $stateLockCheck.allowed) {
+        Write-Fatal "Rule 1.7: State-Locked Execution - $($stateLockCheck.reason)"
+    }
+    
+    # Rule 1.8: Human-in-Control Guarantee
+    $humanControlCheck = Test-HumanInControl -Operation "apply" -ModeStrategy $script:OrchestratorModeStrategy
+    if ($humanControlCheck.requiresHumanApproval -and $humanControlCheck.blockedOperations.Count -gt 0) {
+        Write-Warn "Rule 1.8: Blocked operations detected: $($humanControlCheck.blockedOperations -join ', ')"
+    }
+    
     Start-ExecutionTimer -TaskName "apply-operations"
     
     # Load plan
@@ -864,6 +1200,31 @@ if ($Mode -eq "apply") {
 
 Write-Info "Phase 8: Post-Flight & Health"
 
+# Rule 1.3: 100% Reliability Requirement - Final check
+if ($script:ExecutionResults) {
+    $reliabilityCheck = Test-OrchestrationReliability -ExecutionResults $script:ExecutionResults -RequiredLayers $script:RequiredSteps
+    if (-not $reliabilityCheck.is100Percent) {
+        Write-Warn "Rule 1.3: Effectiveness is $([Math]::Round($reliabilityCheck.effectiveness, 2))%"
+        Write-Warn "Missing layers: $($reliabilityCheck.missingLayers -join ', ')"
+        
+        # Attempt to re-run missing parts
+        $rerunResult = Invoke-MissingPartsRerun -MissingLayers $reliabilityCheck.missingLayers -RepoRoot $RepoRoot -OrchestratorConfig $OrchestratorConfig
+        if ($rerunResult.requiresHumanIntervention) {
+            Write-Warn "Rule 1.3: Human intervention required for missing layers"
+        }
+    } else {
+        Write-Info "Rule 1.3: Effectiveness is 100% - All required layers executed"
+    }
+}
+
+# Rule 1.6: Anti-Skip Mechanism - Final verification
+if ($script:ExecutionResults -and $script:RequiredSteps) {
+    $skipCheck = Test-RequiredStepsCompleted -ExecutionResults $script:ExecutionResults -RequiredSteps $script:RequiredSteps
+    if (-not $skipCheck.allCompleted) {
+        Write-Warn "Rule 1.6: Anti-Skip - Skipped steps detected: $($skipCheck.skippedSteps -join ', ')"
+    }
+}
+
 # Save execution timings (Point 68)
 $timingsPath = Save-ExecutionTimings -SessionId $SessionId -ReportsDir $ReportsDir
 $activeReport.data.executionTimings = Get-ExecutionTimings
@@ -892,12 +1253,39 @@ foreach ($cmd in $terminalCommands) {
 }
 Write-Host ""
 
+# Rule 1.4 & 1.5: Script Pack & Verification Commands
+if ($scriptPack) {
+    Write-Host "=== Script Pack Commands (Rule 1.4) ===" -ForegroundColor Cyan
+    Write-Host "Script Pack JSON: $($scriptPackPaths.jsonPath)" -ForegroundColor Gray
+    Write-Host "Script Pack Markdown: $($scriptPackPaths.markdownPath)" -ForegroundColor Gray
+    Write-Host ""
+    Write-Host "Ready-to-use commands:" -ForegroundColor Yellow
+    foreach ($cmd in $scriptPack.commands) {
+        Write-Host "  $cmd" -ForegroundColor Gray
+    }
+    Write-Host ""
+    
+    if ($scriptPack.verificationCommands.Count -gt 0) {
+        Write-Host "=== Verification Commands (Rule 1.5) ===" -ForegroundColor Cyan
+        foreach ($cmd in $scriptPack.verificationCommands) {
+            Write-Host "  $cmd" -ForegroundColor Gray
+        }
+        Write-Host ""
+    }
+}
+
 # Post-hook: Session end
 Record-AuditEvent -EventType "session_end" -SessionId $SessionId -Action "orchestrator_completed" -Details "Task: $Task completed successfully" -AuditDir $AuditDir
+
+# Update pulse: Audit Trail (session end)
+Update-OrcPulse -Component "AuditTrailWriter" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 
 # Post-hook: Invoke post-session hook
 if (Get-Command Invoke-PostHook -ErrorAction SilentlyContinue) {
     Invoke-PostHook -HookType "session" -SessionId $SessionId -Context @{ Task = $Task; Mode = $Mode; ReportPath = $activeReportPath }
+    Update-OrcPulse -Component "PostSessionHook" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+} else {
+    Update-OrcPulse -Component "PostSessionHook" -Status "IDLE" -Result "SKIP" -ReasonIdle "Not configured" -RepoRoot $RepoRoot
 }
 
 # Generate executive summary
@@ -919,6 +1307,10 @@ if (Get-Command Generate-ExecutiveSummary -ErrorAction SilentlyContinue) {
         }
         Write-Host ""
     }
+    # Update pulse: Executive Summary Builder
+    Update-OrcPulse -Component "ExecutiveSummaryBuilder" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+} else {
+    Update-OrcPulse -Component "ExecutiveSummaryBuilder" -Status "IDLE" -Result "SKIP" -ReasonIdle "Only triggered for full analyze sessions" -RepoRoot $RepoRoot
 }
 
 # Optimize cache

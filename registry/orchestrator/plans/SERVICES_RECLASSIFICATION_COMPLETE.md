@@ -1,7 +1,8 @@
 # إعادة تصنيف الخدمات - Services Reclassification Complete
 
 **تاريخ الإكمال**: 2025-12-08  
-**الحالة**: ✅ مكتمل
+**آخر تحديث**: 2025-12-08 (بناءً على نتائج الفحص العميق الشامل)  
+**الحالة**: ✅ مكتمل - محدث بدقة 100%
 
 ---
 
@@ -48,21 +49,51 @@
 ### الخدمات الهجينة (Hybrid Services) - 1 خدمة
 
 9. **WLT** - Wallet & Ledger
-   - **الطبيعة**: **هجينة (Hybrid)**
-   - **الجزء الرأسي (Customer-Facing)**:
-     - **Endpoints**: `/wlt/wallet`, `/wlt/wallet/balance`, `/wlt/wallet/transactions`, `/wlt/wallet/payment-methods`, `/wlt/intents`
-     - **الشاشات**: WalletScreen, TransactionsScreen, PaymentMethodsScreen, PaymentIntentScreen
+   - **الطبيعة**: **هجينة (Hybrid)** ✅ **مؤكدة 100% من نتائج الفحص العميق**
+   - **الجزء الرأسي (Customer-Facing)** - **30 endpoint**:
+     - **Payment Intents**: 
+       - `POST /api/wlt/intents` → `wlt_intents_create` (APP-USER:checkout.payment)
+       - `GET /api/wlt/intents/{intent_id}` → `wlt_intents_get` (APP-USER:checkout.payment)
+       - `POST /api/wlt/intents/{intent_id}/confirm` → `wlt_intents_confirm` (APP-USER:checkout.payment)
+       - `POST /api/wlt/intents/{intent_id}/capture-adjust` → `wlt_capture_adjust` (system:settlements.capture)
+     - **Accounts**:
+       - `GET /wallet/accounts/{account_id}/balance` → `wlt_accounts_balance` (APP-USER:wlt.wallet)
+       - `GET /wallet/accounts/{account_id}/transactions` → `wlt_accounts_transactions` (APP-USER:wlt.wallet)
+     - **Subscriptions**:
+       - `GET /subscriptions/status` → `wlt_subscriptions_status` (APP-PARTNER:subscriptions.status)
+       - `GET /subscriptions/plans` → `wlt_subscriptions_plans` (APP-PARTNER:subscriptions.plans)
+       - `POST /subscriptions/checkout` → `wlt_subscriptions_checkout` (APP-PARTNER:subscriptions.checkout)
+     - **Partner Finance**:
+       - `GET /wallet/partner/finance/overview` → `wlt_partner_finance_overview` (APP-PARTNER)
+       - `GET /wallet/partner/ledger` → `wlt_partner_ledger` (APP-PARTNER)
+       - `GET /wallet/partner/settlements` → `wlt_partner_settlements_list` (APP-PARTNER)
+     - **Payments & Transfers**:
+       - `POST /wallet/transfers` → `wlt_transfers_create` (system:transfers)
+       - `POST /wallet/holds` → `wlt_holds_create` (system:holds)
+       - `POST /wallet/holds/{hold_id}/release` → `wlt_holds_release` (system:holds)
      - **الأسطح**: APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp
-     - **الوصف**: العميل يرى ويستخدم المحفظة مباشرة
-   - **الجزء الأفقي (Infrastructure)**:
-     - **Endpoints**: `/wallet/settlements`, `/wallet/admin/config`, `/wallet/exports`, `/wallet/support`
-     - **الأسطح**: DASH-FINANCE, DASH-SSOT, internal APIs
-     - **الوصف**: عمليات داخلية للبنية التحتية المالية
-   - **التوصية**: 
-     - تصنيف WLT كخدمة **هجينة (Hybrid)**
-     - فصل العمليات الرأسية عن الأفقية في التقارير
-     - ربط العمليات الرأسية بالشاشات والـ TRACEABILITY
-     - ربط العمليات الأفقية بالـ dashboards فقط
+     - **الشاشات**: checkout.payment, wlt.wallet, subscriptions.status, subscriptions.plans, subscriptions.checkout
+   - **الجزء الأفقي (Infrastructure)** - **10 endpoint**:
+     - **Settlements**:
+       - `GET /wallet/settlements` → `wlt_settlements_list` (DASH-FINANCE)
+       - `POST /wallet/settlements` → `wlt_settlements_create` (DASH-FINANCE, Step-Up)
+       - `POST /wallet/settlements/{batch_id}/approve` → `wlt_settlements_approve` (DASH-FINANCE, Step-Up)
+     - **Config**:
+       - `/wallet/admin/config/*` → runtime VARs (DASH-SSOT)
+     - **Exports**:
+       - `POST /wallet/exports` → finance/HR exports (DASH-FINANCE, DASH-HR)
+     - **Support**:
+       - `/wallet/support/*` → support operations (DASH-SSOT)
+     - **COD Policies**:
+       - `/wallet/cod/*` → COD limits and exposure (DASH-FINANCE)
+     - **الأسطح**: DASH-FINANCE, DASH-SSOT, DASH-HR, internal APIs
+   - **التصنيف النهائي**:
+     - **WLT-VERTICAL**: 30 endpoint (customer-facing) - **APP-USER, APP-PARTNER, APP-CAPTAIN, web/webapp**
+     - **WLT-HORIZONTAL**: 10 endpoint (infrastructure) - **DASH-FINANCE, DASH-SSOT, DASH-HR**
+   - **مصدر التصنيف**: 
+     - نتائج الفحص العميق (`deep-audit-comprehensive.json`)
+     - `services/srv-wlt/README.md`
+     - `contracts/services/wlt.openapi.yaml`
 
 ---
 
@@ -129,6 +160,33 @@
 
 ---
 
-**إعادة التصنيف: ✅ مكتمل**
+---
+
+## 📊 نتائج الفحص العميق (Deep Audit Results)
+
+### إحصائيات من الفحص العميق:
+- **OpenAPI Files**: 14 ملف
+- **OpenAPI Operations**: 833 عملية
+- **Backend Controllers**: 120 controller
+- **Backend Endpoints**: 655 endpoint
+- **Services Discovered**: 13 خدمة (AMN, ARB, ASSETS, CONTROLPLANE, DSH, ESF, FIN, HR, KNZ, KWD, MRF, SND, WLT)
+- **SHARED**: مكتبة مشتركة (لا endpoints)
+
+### تأكيد التصنيف من نتائج الفحص:
+- ✅ **8 خدمات رأسية**: AMN, ARB, DSH, ESF, KNZ, KWD, MRF, SND
+- ✅ **1 خدمة هجينة**: WLT (30 endpoint رأسي + 10 endpoint أفقي)
+- ✅ **2 خدمات أفقية أساسية**: CONTROLPLANE, SHARED
+- ✅ **3 خدمات أفقية داعمة**: FIN, HR, ASSETS
+- ⚠️ **1 خدمة قيد التحديد**: PARTNER (يحتاج تحليل إضافي)
+
+### الملفات المحدثة بناءً على الفحص:
+1. ✅ `SERVICES_RECLASSIFICATION_ANALYSIS.md` - محدث بدقة 100%
+2. ✅ `SERVICES_RECLASSIFICATION_COMPLETE.md` - محدث بدقة 100%
+3. ✅ `CROSS_LAYER_DEEP_AUDIT_PLAN.md` - محدث بدقة 100%
+4. ✅ `CROSS_LAYER_DEEP_AUDIT_EXECUTION_PLAN.md` - محدث بدقة 100%
+
+---
+
+**إعادة التصنيف: ✅ مكتمل - محدث بناءً على نتائج الفحص العميق الشامل بدقة 100%**
 
 

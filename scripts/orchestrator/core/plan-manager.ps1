@@ -300,6 +300,14 @@ function Process-ControlCommand {
         }
     }
     
+    # ORC (Orchestrator Pulse View)
+    if ($commandUpper -eq "ORC" -or $commandUpper -eq "PULSE") {
+        return [PSCustomObject]@{
+            action = "orc"
+            valid = $true
+        }
+    }
+    
     return [PSCustomObject]@{
         action = "unknown"
         valid = $false

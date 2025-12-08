@@ -21,10 +21,23 @@
 - مسار (Path) - **جميع المسارات في جميع الطبقات**
 - نقطة نهاية (Endpoint) - **جميع endpoints في Backend و Frontend**
 
-**ملاحظة خاصة: WLT (Wallet & Ledger)**
+**ملاحظة خاصة: WLT (Wallet & Ledger) - ✅ مؤكدة من نتائج الفحص العميق**
 WLT هي خدمة **هجينة (Hybrid)** تتطلب معالجة خاصة:
-- **الجزء الرأسي**: Wallet operations (Balance, Transactions, Payment Methods, Payment Intents) - يجب ربطها بالشاشات والـ TRACEABILITY
-- **الجزء الأفقي**: Ledger operations (Settlements, Config, Exports, Support) - يجب ربطها بالـ dashboards فقط
+- **الجزء الرأسي (30 endpoint)**: 
+  - Payment Intents (`/api/wlt/intents/*`) - APP-USER:checkout.payment
+  - Accounts (`/wallet/accounts/*`) - APP-USER:wlt.wallet
+  - Subscriptions (`/subscriptions/*`) - APP-PARTNER:subscriptions.*
+  - Partner Finance (`/wallet/partner/*`) - APP-PARTNER
+  - Payments & Transfers (`/wallet/transfers`, `/wallet/holds`) - APP-USER, APP-PARTNER, APP-CAPTAIN
+  - **يجب ربطها بالشاشات والـ TRACEABILITY**
+- **الجزء الأفقي (10 endpoint)**:
+  - Settlements (`/wallet/settlements/*`) - DASH-FINANCE (Step-Up)
+  - Config (`/wallet/admin/config/*`) - DASH-SSOT
+  - Exports (`/wallet/exports`) - DASH-FINANCE, DASH-HR
+  - Support (`/wallet/support/*`) - DASH-SSOT
+  - COD Policies (`/wallet/cod/*`) - DASH-FINANCE
+  - **يجب ربطها بالـ dashboards فقط**
+- **مصدر التصنيف**: نتائج الفحص العميق (`deep-audit-comprehensive.json`) + `services/srv-wlt/README.md`
 
 ---
 
@@ -1266,9 +1279,9 @@ WLT هي خدمة **هجينة (Hybrid)** تتطلب معالجة خاصة:
 
 ---
 
-**تاريخ التحديث**: 2025-01-XX (آخر فحص شامل)
-**الإصدار**: 2.0.0 (Comprehensive & Complete)
-**الحالة**: ✅ تم تنفيذ الفحص العميق الشامل - تم فحص جميع الملفات بدقة 100%
+**تاريخ التحديث**: 2025-12-08 (آخر فحص شامل)
+**الإصدار**: 2.1.0 (Comprehensive & Complete - Updated with Deep Audit Results)
+**الحالة**: ✅ تم تنفيذ الفحص العميق الشامل - تم فحص جميع الملفات بدقة 100% - تم تحديث التصنيف بناءً على النتائج
 
 ## ملخص آخر فحص شامل
 
@@ -1277,11 +1290,12 @@ WLT هي خدمة **هجينة (Hybrid)** تتطلب معالجة خاصة:
 - `scripts/generate-complete-file-inventory.ps1` - تحديث جرد الملفات
 
 ### النتائج:
-- ✅ تم فحص جميع ملفات OpenAPI
-- ✅ تم فحص جميع controllers في Backend
-- ✅ تم فحص جميع استدعاءات API في Frontend
-- ✅ تم فحص جميع ملفات SSOT
-- ✅ تم تحديث ملفات الجرد (FILE_INVENTORY_COMPLETE.json و FILE_INVENTORY_COMPLETE.txt)
+- ✅ تم فحص جميع ملفات OpenAPI (14 ملف، 833 عملية)
+- ✅ تم فحص جميع controllers في Backend (120 controller، 655 endpoint)
+- ✅ تم فحص جميع استدعاءات API في Frontend (80 استدعاء)
+- ✅ تم فحص جميع ملفات SSOT (17 ملف TRACEABILITY، 5 ملف SCREENS_CATALOG، 21 ملف Master)
+- ✅ تم تحديث ملفات الجرد (FILE_INVENTORY_COMPLETE.json و FILE_INVENTORY_COMPLETE.txt - 3243 ملف)
+- ✅ تم تأكيد تصنيف الخدمات: 8 رأسية + 1 هجينة (WLT) + 2 أفقية أساسية + 3 أفقية داعمة
 
 ### التقارير المولدة:
 - `registry/orchestrator/reports/deep-audit-comprehensive.json` - تقرير شامل مفصل

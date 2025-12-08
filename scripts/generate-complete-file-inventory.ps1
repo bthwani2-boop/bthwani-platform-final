@@ -78,8 +78,30 @@ foreach ($file in $TrackedFiles) {
     }
     
     $FullPath = Join-Path $RepoRoot $file
-    if (-not (Test-Path $FullPath)) {
-        if ($Verbose) { Write-Warning "File not found: $file" }
+    $fileExists = Test-Path $FullPath
+    
+    if (-not $fileExists) {
+        # File is in Git but not on disk - still include it in inventory
+        $fileName = Split-Path $file -Leaf
+        $fileDir = Split-Path $file -Parent
+        $fileExt = [System.IO.Path]::GetExtension($file)
+        
+        $FileData = New-Object PSObject -Property @{
+            path = $file
+            name = $fileName
+            extension = if ($fileExt) { $fileExt } else { '' }
+            size = 0
+            sizeKB = 0
+            sizeMB = 0
+            created = $null
+            modified = $null
+            directory = if ($fileDir) { $fileDir.Replace('\', '/') } else { '' }
+            tracked = $true
+            existsOnDisk = $false
+        }
+        
+        $Files += $FileData
+        if ($Verbose) { Write-Warning "File in Git but not on disk: $file" }
         continue
     }
     
@@ -107,6 +129,7 @@ foreach ($file in $TrackedFiles) {
             modified = $FileInfo.LastWriteTimeUtc.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
             directory = $DirPath
             tracked = $true
+            existsOnDisk = $true
         }
         
         # Try to get line count for text files

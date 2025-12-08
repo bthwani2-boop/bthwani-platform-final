@@ -51,10 +51,12 @@ function Get-ChangedFiles {
     if ($changedFiles.Count -eq 0 -and $SinceTime -ne [DateTime]::MinValue) {
         $allFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -ErrorAction SilentlyContinue |
             Where-Object {
-                $_.LastWriteTime -gt $SinceTime -and
-                $rel = $_.FullName.Replace($RepoRoot, "").TrimStart('\','/')
-                $top = ($rel -split '[\\/]', 2)[0]
-                $top -notin @("node_modules", "dist", "build", ".git", "legacy", "ToBeRemoved")
+                if ($_.LastWriteTime -gt $SinceTime) {
+                    $rel = $_.FullName.Replace($RepoRoot, "").TrimStart('\','/')
+                    $top = ($rel -split '[\\/]', 2)[0]
+                    return ($top -notin @("node_modules", "dist", "build", ".git", "legacy", "ToBeRemoved"))
+                }
+                return $false
             }
         
         $changedFiles = $allFiles | ForEach-Object { $_.FullName.Replace($RepoRoot, "").TrimStart('\','/') }
