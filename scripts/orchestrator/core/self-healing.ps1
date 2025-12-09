@@ -285,7 +285,7 @@ function Invoke-AutoRepairLoop {
         if (-not ($repairLog | Get-Member -Name "remainingErrors" -ErrorAction SilentlyContinue)) {
             Add-Member -InputObject $repairLog -MemberType NoteProperty -Name "remainingErrors" -Value $currentErrors
         } else {
-            $repairLog.remainingErrors = $currentErrors
+        $repairLog.remainingErrors = $currentErrors
         }
     }
     

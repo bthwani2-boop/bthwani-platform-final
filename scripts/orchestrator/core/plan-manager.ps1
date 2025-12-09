@@ -308,11 +308,14 @@ function Process-ControlCommand {
         }
     }
     
-    # ORCR (Orchestrator Full Re-Activation Run)
+    # ORCR (Deprecated - kept for backward compatibility)
+    # Note: Use full-analysis task directly instead
     if ($commandUpper -eq "ORCR" -or $commandUpper -eq "REACTIVATE") {
         return [PSCustomObject]@{
             action = "orcr"
             valid = $true
+            deprecated = $true
+            suggestion = "Use 'full-analysis' task directly instead"
         }
     }
     

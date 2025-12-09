@@ -90,29 +90,120 @@ if ($hasOrc -or $hasOrcr) {
     Write-Host "Old ORC/ORCR functions removed." -ForegroundColor Green
 }
 
-# Add new ORC and ORCR functions
+# Add new ORC function (Read-Only Status Console)
 $orcFunctions = @"
 
 # ======================================================
-# ORCHESTRATOR CONTROL COMMANDS
+# ORCHESTRATOR STATUS CONSOLE (ORC)
 # ======================================================
-# ORC  = Universal Orchestrator Control & Health Report (Pulse View)
-# ORCR = Universal Orchestrator Full Re-Activation Run
+# ORC = Universal Orchestrator Status & Pulse Monitor
+# ======================================================
+# NOTE: Orchestrator is Always-On (Governance & Guards)
+# ORC is a Read-Only Status Console, not an activation command
 # ======================================================
 
-# --- ORC: Orchestrator Pulse View (Instant Health Report) ---
+# --- ORC: Orchestrator Status & Pulse Monitor (Read-Only) ---
 function ORC {
     param(
         [Parameter(Mandatory = `$false)]
-        [string]`$RepoRoot = "$repoRoot"
+        [string]`$RepoRoot = "$repoRoot",
+        
+        [Parameter(Mandatory = `$false)]
+        [switch]`$FullAnalysis,
+        
+        [Parameter(Mandatory = `$false)]
+        [switch]`$Reactivate
     )
 
     try {
         # Load orc-pulse module
         . "$orcPulsePath"
         
-        # Display Pulse View
+        # If -Reactivate switch is provided, run full reactivation cycle
+        if (`$Reactivate) {
+            Write-Host ""
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host " ORCHESTRATOR REACTIVATION MODE" -ForegroundColor Cyan
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host ""
+            Write-Host "This will perform a complete orchestrator reactivation:" -ForegroundColor White
+            Write-Host "  • Run ALL guards, rules, and components (ANALYZE ONLY)" -ForegroundColor Gray
+            Write-Host "  • Execute Rule 0 (Repo State Assessment & Mode Selection)" -ForegroundColor Gray
+            Write-Host "  • Run Full-Root Deep Analysis + SSoT Validation" -ForegroundColor Gray
+            Write-Host "  • Run Reverse Analysis to discover orchestrator issues" -ForegroundColor Gray
+            Write-Host "  • Update Heartbeat and health indicators with REAL results" -ForegroundColor Gray
+            Write-Host "  • Generate Script Pack + Active Report + Next Step" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "Digital Honesty:" -ForegroundColor Yellow
+            Write-Host "  • Components that actually run → ACTIVE with real results" -ForegroundColor Gray
+            Write-Host "  • Components waiting for events → READY/IDLE with explicit reason" -ForegroundColor Gray
+            Write-Host "  • Components with errors → DEGRADED/ERROR with accurate description" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "No code modifications allowed. Only state/report files in registry/orchestrator will be updated." -ForegroundColor Green
+            Write-Host ""
+            
+            `$confirm = Read-Host "Continue with reactivation? (y/N)"
+            if (`$confirm -ne "y" -and `$confirm -ne "Y") {
+                Write-Host "Reactivation cancelled." -ForegroundColor Yellow
+                return
+            }
+            
+            Write-Host ""
+            Write-Host "Starting orchestrator reactivation..." -ForegroundColor Cyan
+            Write-Host ""
+            
+            try {
+                Push-Location `$RepoRoot
+                & pwsh $orchestratorPath -Task "full-analysis" -Mode "analyze"
+                Pop-Location
+                
+                Write-Host ""
+                Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+                Write-Host " REACTIVATION COMPLETED" -ForegroundColor Green
+                Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+                Write-Host ""
+                Write-Host "All orchestrator components have been reactivated." -ForegroundColor Green
+                Write-Host "Pulse data updated with real execution results." -ForegroundColor Green
+                Write-Host ""
+                Write-Host "Displaying updated pulse view..." -ForegroundColor Cyan
+                Write-Host ""
+            }
+            catch {
+                Write-Host "[ORC] FAILED to run reactivation." -ForegroundColor Red
+                Write-Warning `$_
+                Pop-Location -ErrorAction SilentlyContinue
+                return
+            }
+        }
+        
+        # Display Pulse View (Read-Only Status)
         Invoke-OrchestratorPulseView -RepoRoot `$RepoRoot
+        
+        # If -FullAnalysis switch is provided, suggest running full-analysis task
+        if (`$FullAnalysis -and -not `$Reactivate) {
+            Write-Host ""
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host " FULL ANALYSIS TASK SUGGESTION" -ForegroundColor Cyan
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host ""
+            Write-Host "To run a complete deep analysis cycle:" -ForegroundColor White
+            Write-Host "  pwsh $orchestratorPath -Task `"full-analysis`" -Mode `"analyze`"" -ForegroundColor Yellow
+            Write-Host ""
+            Write-Host "Or use reactivation mode for complete refresh:" -ForegroundColor White
+            Write-Host "  ORC -Reactivate" -ForegroundColor Yellow
+            Write-Host ""
+            Write-Host "This will:" -ForegroundColor Gray
+            Write-Host "  • Run Global Guards (Rule G.1)" -ForegroundColor Gray
+            Write-Host "  • Run Mode Selection & CHAOTIC Profiles (Rule 0 / G.2)" -ForegroundColor Gray
+            Write-Host "  • Run Self-Healing Pre-Check" -ForegroundColor Gray
+            Write-Host "  • Run Full-Root Deep Analysis" -ForegroundColor Gray
+            Write-Host "  • Run Layer-by-Layer Analysis" -ForegroundColor Gray
+            Write-Host "  • Generate Script Pack + Active Report + Next Step" -ForegroundColor Gray
+            Write-Host "  • Run Reliability / Anti-Skip / Executive Summary" -ForegroundColor Gray
+            Write-Host ""
+            Write-Host "No Git operations will be performed automatically." -ForegroundColor Green
+            Write-Host ""
+        }
     }
     catch {
         Write-Host "[ORC] FAILED to display pulse view." -ForegroundColor Red
@@ -120,66 +211,6 @@ function ORC {
         Write-Host ""
         Write-Host "Alternative: Run via orchestrator:" -ForegroundColor Yellow
         Write-Host "  pwsh $orchestratorPath -Task `"orc`" -Mode `"analyze`"" -ForegroundColor Gray
-    }
-}
-
-# --- ORCR: Full Re-Activation Run (Complete Orchestrator Refresh) ---
-function ORCR {
-    param(
-        [Parameter(Mandatory = `$false)]
-        [string]`$RepoRoot = "$repoRoot"
-    )
-
-    Write-Host ""
-    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
-    Write-Host " ORCHESTRATOR FULL RE-ACTIVATION RUN (ORCR)" -ForegroundColor Cyan
-    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
-    Write-Host ""
-    Write-Host "This will perform a complete orchestrator refresh:" -ForegroundColor White
-    Write-Host "  • Global Guards validation (Rule G.1)" -ForegroundColor Gray
-    Write-Host "  • Mode Selection & CHAOTIC Profiles (Rule 0 / G.2)" -ForegroundColor Gray
-    Write-Host "  • Self-Healing Pre-Check" -ForegroundColor Gray
-    Write-Host "  • Full-Root Deep Analysis" -ForegroundColor Gray
-    Write-Host "  • Layer-by-Layer Analysis" -ForegroundColor Gray
-    Write-Host "  • Script Pack + Active Report + Next Step" -ForegroundColor Gray
-    Write-Host "  • Reliability / Anti-Skip / Executive Summary" -ForegroundColor Gray
-    Write-Host ""
-    Write-Host "This will update all state files and pulse data." -ForegroundColor Yellow
-    Write-Host "No Git operations will be performed automatically." -ForegroundColor Green
-    Write-Host ""
-    
-    `$confirm = Read-Host "Continue? (y/N)"
-    if (`$confirm -ne "y" -and `$confirm -ne "Y") {
-        Write-Host "ORCR cancelled." -ForegroundColor Yellow
-        return
-    }
-    
-    Write-Host ""
-    Write-Host "Starting full re-activation run..." -ForegroundColor Cyan
-    Write-Host ""
-    
-    try {
-        # Run orchestrator with full-analysis task
-        # Change to repo root directory first
-        Push-Location `$RepoRoot
-        & pwsh $orchestratorPath -Task "full-analysis" -Mode "analyze"
-        Pop-Location
-        
-        Write-Host ""
-        Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
-        Write-Host " ORCR COMPLETED" -ForegroundColor Green
-        Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
-        Write-Host ""
-        Write-Host "All orchestrator components have been refreshed." -ForegroundColor Green
-        Write-Host "Run 'ORC' to view the updated pulse status." -ForegroundColor Cyan
-        Write-Host ""
-    }
-    catch {
-        Write-Host "[ORCR] FAILED to run full re-activation." -ForegroundColor Red
-        Write-Warning `$_
-        Write-Host ""
-        Write-Host "Manual alternative:" -ForegroundColor Yellow
-        Write-Host "  pwsh $orchestratorPath -Task `"full-analysis`" -Mode `"analyze`"" -ForegroundColor Gray
     }
 }
 
@@ -195,16 +226,30 @@ $newContent += $orcFunctions
 # Write to profile
 try {
     $newContent | Out-File -FilePath $profilePath -Encoding UTF8 -Force
-    Write-Host "✅ ORC and ORCR functions updated in PowerShell profile!" -ForegroundColor Green
+    Write-Host "✅ ORC function updated in PowerShell profile!" -ForegroundColor Green
     Write-Host ""
     Write-Host "Available commands:" -ForegroundColor Cyan
-    Write-Host "  • ORC  - Orchestrator Pulse View (instant health report)" -ForegroundColor White
-    Write-Host "  • ORCR - Full Re-Activation Run (complete refresh)" -ForegroundColor White
+    Write-Host "  • ORC                 - Orchestrator Status & Pulse Monitor (Read-Only)" -ForegroundColor White
+    Write-Host "  • ORC -FullAnalysis   - Show status + suggest full-analysis task command" -ForegroundColor White
+    Write-Host "  • ORC -Reactivate     - Full Orchestrator Reactivation (ANALYZE ONLY)" -ForegroundColor White
+    Write-Host ""
+    Write-Host "NOTE: Orchestrator is Always-On (Governance & Guards)" -ForegroundColor Yellow
+    Write-Host "      ORC is a Read-Only Status Console by default" -ForegroundColor Yellow
+    Write-Host "      ORC -Reactivate runs full cycle with digital honesty" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "⚠️  IMPORTANT: You must reload your profile to use the updated ORC function!" -ForegroundColor Yellow
     Write-Host ""
     Write-Host "Next steps:" -ForegroundColor Cyan
-    Write-Host "  1. Reload profile: . `$PROFILE" -ForegroundColor White
-    Write-Host "  2. Run: ORC  (to view pulse status)" -ForegroundColor White
-    Write-Host "  3. Run: ORCR (for full re-activation if needed)" -ForegroundColor White
+    Write-Host "  1. Reload profile in your current terminal:" -ForegroundColor White
+    Write-Host "     . `$PROFILE" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "  2. Or run the reload script:" -ForegroundColor White
+    Write-Host "     pwsh scripts/orchestrator/reload-orc-profile.ps1" -ForegroundColor Yellow
+    Write-Host ""
+    Write-Host "  3. Then test:" -ForegroundColor White
+    Write-Host "     ORC                 (to view orchestrator status)" -ForegroundColor Gray
+    Write-Host "     ORC -FullAnalysis   (to see full-analysis suggestion)" -ForegroundColor Gray
+    Write-Host "     ORC -Reactivate     (for complete reactivation)" -ForegroundColor Gray
     Write-Host ""
 } catch {
     Write-Host "Error writing to profile: $_" -ForegroundColor Red

@@ -36,7 +36,9 @@ function Set-OrchestratorActive {
         [Parameter(Mandatory = $true)]
         [string]$SessionId,
         [Parameter(Mandatory = $true)]
-        [string]$Mode
+        [string]$Mode,
+        [Parameter(Mandatory = $false)]
+        [psobject]$ModeSelection = $null  # Optional: Mode Selection result from Rule 0
     )
     
     $state = [PSCustomObject]@{
@@ -45,6 +47,15 @@ function Set-OrchestratorActive {
         last_session_id = $SessionId
         approved_mode = $Mode
         protection_level = "strict"
+    }
+    
+    # Add Mode Selection if provided (from Rule 0)
+    if ($ModeSelection) {
+        Add-Member -InputObject $state -MemberType NoteProperty -Name "mode" -Value $ModeSelection.mode
+        Add-Member -InputObject $state -MemberType NoteProperty -Name "modeSelection" -Value @{
+            mode = $ModeSelection.mode
+            reason = $ModeSelection.reason
+        }
     }
     
     if (Get-Command Save-Json -ErrorAction SilentlyContinue) {

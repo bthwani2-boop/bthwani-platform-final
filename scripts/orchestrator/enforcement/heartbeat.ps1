@@ -17,6 +17,14 @@ function Update-OrchestratorHeartbeat {
         return $false
     }
     
+    # Ensure property exists (bugfix for missing property error)
+    if (-not ($state.PSObject.Properties.Name -contains 'last_heartbeat')) {
+        $state | Add-Member -NotePropertyName 'last_heartbeat' -NotePropertyValue $null -Force
+    }
+    if (-not ($state.PSObject.Properties.Name -contains 'last_session_id')) {
+        $state | Add-Member -NotePropertyName 'last_session_id' -NotePropertyValue $null -Force
+    }
+    
     $state.last_heartbeat = (Get-Date).ToString("o")
     $state.last_session_id = $SessionId
     

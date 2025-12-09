@@ -1,0 +1,978 @@
+{
+  "reportName": "Platform Deep Diagnostic Report (PDDR)",
+  "version": "1.0",
+  "meta": {
+    "snapshotId": "PDDR-20251209-054750-d70a9bcb",
+    "createdAt": "2025-12-09T05:47:50.4435765+03:00",
+    "createdBy": "PDDR Engine",
+    "branch": "clean03",
+    "commitHash": "45ff8860169a5e8caf258806f78cce6b1f67fcc0",
+    "environment": "local",
+    "constraints": [],
+    "assumptions": [],
+    "overallStatus": "DEGRADED",
+    "globalProgressScore": 63.50,
+    "confidenceLevel": "High",
+    "riskIndex": 0,
+    "maturityIndex": 0,
+    "stabilityIndex": 0,
+    "benchmarkBaselineRef": "PDDR-20251209-054727-6139df74",
+    "snapshotHash": "931BBD3D15C06F77B60B3B7E3196AB62C4ACBCE2781DD516F992C8BCBC406D54"
+  },
+  "sections": [
+    {
+      "sectionId": 0,
+      "sectionName": "Meta & Source",
+      "sectionScore": 10,
+      "status": "OK",
+      "summary": "PDDR metadata and source information",
+      "metrics": {
+        "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+        "snapshotId": "PDDR-20251209-054750-d70a9bcb",
+        "commitHash": "45ff8860169a5e8caf258806f78cce6b1f67fcc0",
+        "branch": "clean03"
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 1,
+      "sectionName": "Executive Summary",
+      "sectionScore": 6.02,
+      "status": "DEGRADED",
+      "summary": "Platform diagnostic summary: Average score 6.02/10, 2 critical issues, 20 warnings",
+      "metrics": {
+        "averageScore": 6.02,
+        "criticalIssues": 2,
+        "totalSections": 18,
+        "warnings": 20
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 2,
+      "sectionName": "Methodology",
+      "sectionScore": 10,
+      "status": "OK",
+      "summary": "Cross-Layer Deep Audit Framework with Zero-Omission Protocol",
+      "methodology": {
+        "framework": "Cross-Layer Deep Audit",
+        "dataSources": [
+          "Live repository code (Git-tracked)",
+          "Master_Operations_Universe",
+          "Master_TRACEABILITY",
+          "Screens Catalog",
+          "SSOT_INDEX",
+          "Runtime Vars Catalog",
+          "OpenAPI Files",
+          "CI logs / Coverage reports",
+          "DB migrations",
+          "Dashboard definitions"
+        ],
+        "protocol": "Zero-Omission",
+        "techniques": [
+          "Scenario-based Diagnostics",
+          "Reverse Logic Reasoning",
+          "Failure Injection Scenarios",
+          "Error Propagation Tracking",
+          "Data Confidence Matrix"
+        ]
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 3,
+      "sectionName": "Layer Scores Overview",
+      "sectionScore": 6.33,
+      "status": "OK",
+      "summary": "Overview of all layer scores",
+      "layers": [
+        {
+          "layerName": "Repository Structure & Inventory Diagnostics",
+          "sectionScore": 10.0,
+          "status": "OK"
+        },
+        {
+          "layerName": "OpenAPI & Operations Diagnostics",
+          "sectionScore": 3.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Backend Service Diagnostics",
+          "sectionScore": 7.0,
+          "status": "DEGRADED"
+        },
+        {
+          "layerName": "Frontend Apps Diagnostics",
+          "sectionScore": 7.0,
+          "status": "DEGRADED"
+        },
+        {
+          "layerName": "Web Surfaces Diagnostics",
+          "sectionScore": 10.0,
+          "status": "OK"
+        },
+        {
+          "layerName": "Traceability Diagnostics",
+          "sectionScore": 0.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Governance & Runtime Diagnostics",
+          "sectionScore": 8.0,
+          "status": "OK"
+        },
+        {
+          "layerName": "Infrastructure Diagnostics",
+          "sectionScore": 5.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Tests & Quality Diagnostics",
+          "sectionScore": 7.0,
+          "status": "DEGRADED"
+        }
+      ],
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 4,
+      "sectionName": "Repository Structure & Inventory Diagnostics",
+      "sectionScore": 10.0,
+      "status": "OK",
+      "summary": "Repository structure analysis: 3266 Git files, Inventory parity: 99%, Missing SSoT artifacts: 2",
+      "metrics": {
+        "inventoryParityScore": 99.0,
+        "missingSSoTArtifacts": [
+          "Master_TRACEABILITY",
+          "Screens_Catalog"
+        ],
+        "repoTreeAlignment": 100,
+        "totalFilesGit": 3266,
+        "totalFilesInventoryTXT": 3243,
+        "totalFilesInventoryJSON": 3243
+      },
+      "issues": [
+        {
+          "id": "SSOT-001",
+          "title": "SSoT artifact missing: Master_TRACEABILITY",
+          "description": "File not found: C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_TRACEABILITY.csv",
+          "severityLevel": "High",
+          "impactRadius": "SSoT",
+          "affectedLayers": [
+            "SSoT",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "SSOT-001",
+          "title": "SSoT artifact missing: Screens_Catalog",
+          "description": "File not found: C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_SCREENS.csv",
+          "severityLevel": "High",
+          "impactRadius": "SSoT",
+          "affectedLayers": [
+            "SSoT",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": []
+    },
+    {
+      "sectionId": 5,
+      "sectionName": "OpenAPI & Operations Diagnostics",
+      "sectionScore": 3.0,
+      "status": "BROKEN",
+      "summary": "OpenAPI analysis: 0 operations in Master OpenAPI, 3425 operations in Universe, 0 without serviceCode",
+      "metrics": {
+        "openapiDiscoveryCompleteness": 0,
+        "operationsWithoutServiceCode": 0,
+        "totalOperations": 0,
+        "operationsInUniverse": 3425
+      },
+      "issues": [
+        {
+          "id": "OAS-002",
+          "title": "Master OpenAPI missing",
+          "description": "Master_OpenAPI.yaml not found",
+          "severityLevel": "Critical",
+          "impactRadius": "OpenAPI",
+          "affectedLayers": [
+            "OpenAPI",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": []
+    },
+    {
+      "sectionId": 6,
+      "sectionName": "Backend Service Diagnostics",
+      "sectionScore": 7.0,
+      "status": "DEGRADED",
+      "summary": "Backend analysis: 14 services found, 13 with controllers, Routes coverage: 92.86%",
+      "metrics": {
+        "services": [
+          {
+            "name": "srv-amn",
+            "path": "services\\srv-amn",
+            "controllers": 3,
+            "services": 9,
+            "modules": 1,
+            "entities": 8,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-arb",
+            "path": "services\\srv-arb",
+            "controllers": 6,
+            "services": 9,
+            "modules": 1,
+            "entities": 6,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-assets",
+            "path": "services\\srv-assets",
+            "controllers": 4,
+            "services": 4,
+            "modules": 1,
+            "entities": 3,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-controlplane",
+            "path": "services\\srv-controlplane",
+            "controllers": 6,
+            "services": 5,
+            "modules": 1,
+            "entities": 5,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-dsh",
+            "path": "services\\srv-dsh",
+            "controllers": 25,
+            "services": 26,
+            "modules": 2,
+            "entities": 28,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-esf",
+            "path": "services\\srv-esf",
+            "controllers": 4,
+            "services": 8,
+            "modules": 1,
+            "entities": 6,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-fin",
+            "path": "services\\srv-fin",
+            "controllers": 4,
+            "services": 5,
+            "modules": 2,
+            "entities": 5,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-hr",
+            "path": "services\\srv-hr",
+            "controllers": 12,
+            "services": 4,
+            "modules": 1,
+            "entities": 12,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-knz",
+            "path": "services\\srv-knz",
+            "controllers": 11,
+            "services": 15,
+            "modules": 1,
+            "entities": 8,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-kwd",
+            "path": "services\\srv-kwd",
+            "controllers": 3,
+            "services": 6,
+            "modules": 1,
+            "entities": 6,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-mrf",
+            "path": "services\\srv-mrf",
+            "controllers": 4,
+            "services": 7,
+            "modules": 1,
+            "entities": 5,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-shared",
+            "path": "services\\srv-shared",
+            "controllers": 0,
+            "services": 4,
+            "modules": 0,
+            "entities": 1,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-snd",
+            "path": "services\\srv-snd",
+            "controllers": 4,
+            "services": 10,
+            "modules": 1,
+            "entities": 12,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-wlt",
+            "path": "services\\srv-wlt",
+            "controllers": 10,
+            "services": 19,
+            "modules": 1,
+            "entities": 10,
+            "hasMainModule": false,
+            "hasMainService": false
+          }
+        ],
+        "totalServices": 14,
+        "backendRoutesCoverage": 92.86,
+        "servicesWithControllers": 13
+      },
+      "issues": [
+        {
+          "id": "BE-srv-amn-002",
+          "title": "Main module missing in srv-amn",
+          "description": "Expected srv-amn.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-amn"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-arb-002",
+          "title": "Main module missing in srv-arb",
+          "description": "Expected srv-arb.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-arb"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-assets-002",
+          "title": "Main module missing in srv-assets",
+          "description": "Expected srv-assets.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-assets"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-controlplane-002",
+          "title": "Main module missing in srv-controlplane",
+          "description": "Expected srv-controlplane.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-controlplane"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-dsh-002",
+          "title": "Main module missing in srv-dsh",
+          "description": "Expected srv-dsh.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-dsh"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-esf-002",
+          "title": "Main module missing in srv-esf",
+          "description": "Expected srv-esf.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-esf"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-fin-002",
+          "title": "Main module missing in srv-fin",
+          "description": "Expected srv-fin.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-fin"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-hr-002",
+          "title": "Main module missing in srv-hr",
+          "description": "Expected srv-hr.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-hr"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-knz-002",
+          "title": "Main module missing in srv-knz",
+          "description": "Expected srv-knz.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-knz"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-kwd-002",
+          "title": "Main module missing in srv-kwd",
+          "description": "Expected srv-kwd.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-kwd"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-mrf-002",
+          "title": "Main module missing in srv-mrf",
+          "description": "Expected srv-mrf.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-mrf"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-shared-001",
+          "title": "No controllers found in srv-shared",
+          "description": "Service srv-shared has no controller files",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-shared"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-shared-002",
+          "title": "Main module missing in srv-shared",
+          "description": "Expected srv-shared.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-shared"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-snd-002",
+          "title": "Main module missing in srv-snd",
+          "description": "Expected srv-snd.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-snd"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-wlt-002",
+          "title": "Main module missing in srv-wlt",
+          "description": "Expected srv-wlt.module.ts not found",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-wlt"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": []
+    },
+    {
+      "sectionId": 7,
+      "sectionName": "Frontend Apps Diagnostics",
+      "sectionScore": 7.0,
+      "status": "DEGRADED",
+      "summary": "Frontend analysis: 4 apps found, 154 total screens, Trace linked ratio: 100%",
+      "metrics": {
+        "totalApps": 4,
+        "totalScreens": 154.0,
+        "screensTraceLinkedRatio": 100.0,
+        "appsWithScreens": 4,
+        "apps": [
+          {
+            "name": "app-captain",
+            "path": "apps\\app-captain",
+            "hasAppJson": false,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 24
+          },
+          {
+            "name": "app-field",
+            "path": "apps\\app-field",
+            "hasAppJson": false,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 18
+          },
+          {
+            "name": "app-partner",
+            "path": "apps\\app-partner",
+            "hasAppJson": false,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 33
+          },
+          {
+            "name": "app-user",
+            "path": "apps\\app-user",
+            "hasAppJson": true,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 79
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": "FE-app-captain-001",
+          "title": "app.json missing in app-captain",
+          "description": "app.json not found in app-captain",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-captain"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-field-001",
+          "title": "app.json missing in app-field",
+          "description": "app.json not found in app-field",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-field"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-partner-001",
+          "title": "app.json missing in app-partner",
+          "description": "app.json not found in app-partner",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-partner"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": []
+    },
+    {
+      "sectionId": 8,
+      "sectionName": "Web Surfaces Diagnostics",
+      "sectionScore": 10.0,
+      "status": "OK",
+      "summary": "Web surfaces analysis: 4 web surfaces, 17 dashboards, Total: 21",
+      "metrics": {
+        "surfaces": [
+          {
+            "name": "dashboards",
+            "path": "web\\dashboards",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 3,
+            "componentsCount": 35
+          },
+          {
+            "name": "examples",
+            "path": "web\\examples",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 1,
+            "componentsCount": 2
+          },
+          {
+            "name": "webapp",
+            "path": "web\\webapp",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 11,
+            "componentsCount": 27
+          },
+          {
+            "name": "website",
+            "path": "web\\website",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 16,
+            "componentsCount": 25
+          }
+        ],
+        "totalSurfaces": 21,
+        "dashboards": [
+          {
+            "name": "admin",
+            "path": "dashboards\\admin"
+          },
+          {
+            "name": "bi",
+            "path": "dashboards\\bi"
+          },
+          {
+            "name": "finance",
+            "path": "dashboards\\finance"
+          },
+          {
+            "name": "fleet",
+            "path": "dashboards\\fleet"
+          },
+          {
+            "name": "hr",
+            "path": "dashboards\\hr"
+          },
+          {
+            "name": "Marketing",
+            "path": "dashboards\\Marketing"
+          },
+          {
+            "name": "observability",
+            "path": "dashboards\\observability"
+          },
+          {
+            "name": "operation",
+            "path": "dashboards\\operation"
+          },
+          {
+            "name": "partner",
+            "path": "dashboards\\partner"
+          },
+          {
+            "name": "platform",
+            "path": "dashboards\\platform"
+          },
+          {
+            "name": "products",
+            "path": "dashboards\\products"
+          },
+          {
+            "name": "repository",
+            "path": "dashboards\\repository"
+          },
+          {
+            "name": "security",
+            "path": "dashboards\\security"
+          },
+          {
+            "name": "services",
+            "path": "dashboards\\services"
+          },
+          {
+            "name": "ssot",
+            "path": "dashboards\\ssot"
+          },
+          {
+            "name": "support",
+            "path": "dashboards\\support"
+          },
+          {
+            "name": "tech-xp",
+            "path": "dashboards\\tech-xp"
+          }
+        ],
+        "webSurfacesCount": 4,
+        "dashboardsCount": 17
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 9,
+      "sectionName": "Traceability Diagnostics",
+      "sectionScore": 0.0,
+      "status": "BROKEN",
+      "summary": "Traceability analysis: 0 total traces, 0 operations with screens, 0 unique screens, Accuracy: 0%",
+      "metrics": {
+        "operationsWithScreens": 0,
+        "totalTraces": 0,
+        "screensWithOperations": 0,
+        "traceAccuracyScore": 0
+      },
+      "issues": [
+        {
+          "id": "TRACE-002",
+          "title": "Traceability file missing",
+          "description": "Master_TRACEABILITY.csv not found",
+          "severityLevel": "Critical",
+          "impactRadius": "Traceability",
+          "affectedLayers": [
+            "Traceability"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": [
+        {
+          "id": "NA-TRACE-001",
+          "title": "Improve traceability coverage",
+          "description": "Link more operations to screens in Master_TRACEABILITY.csv",
+          "priority": "High",
+          "waveHint": "Wave 1",
+          "ownerRole": "Engineer",
+          "expectedImpact": "Improves section score and platform health"
+        }
+      ]
+    },
+    {
+      "sectionId": 10,
+      "sectionName": "Governance & Runtime Diagnostics",
+      "sectionScore": 8.0,
+      "status": "OK",
+      "summary": "Governance analysis: Guards present: True, SSoT Index: True, Runtime vars: 0",
+      "metrics": {
+        "ssotIndexPresent": true,
+        "runtimeVarsAlignmentScore": 0,
+        "guardsPresent": true,
+        "runtimeVarsCount": 0
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 11,
+      "sectionName": "Infrastructure Diagnostics",
+      "sectionScore": 5.0,
+      "status": "BROKEN",
+      "summary": "Infrastructure analysis: 0 migrations, 8 CI workflows, 0 env templates",
+      "metrics": {
+        "envTemplatesCount": 0,
+        "migrationsCount": 0,
+        "dbMigrationsCompletenessScore": 50,
+        "ciWorkflowsCount": 8,
+        "ciCoverageScore": 100
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 12,
+      "sectionName": "Tests & Quality Diagnostics",
+      "sectionScore": 7.0,
+      "status": "DEGRADED",
+      "summary": "Tests analysis: 140 test files (37 .test.ts, 103 .spec.ts), Coverage present: False",
+      "metrics": {
+        "testFilesCount": 37,
+        "totalTestFiles": 140,
+        "testsCoverageApprox": 14.0,
+        "coveragePresent": false,
+        "specFilesCount": 103,
+        "testQualityIndex": 7.0
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 13,
+      "sectionName": "Cross-Layer Consistency & Drift",
+      "sectionScore": 0.0,
+      "status": "BROKEN",
+      "summary": "Cross-layer analysis: Consistency score: 0%, API-Backend: 0%, API-Frontend: 0%, Traceability: 0%",
+      "metrics": {
+        "traceabilityConsistency": 0,
+        "openAPIOps": 0,
+        "apiBackendConsistency": 0,
+        "backendServices": 14,
+        "frontendScreens": 154.0,
+        "crossLayerConsistencyScore": 0.0,
+        "traceabilityOps": 0,
+        "apiFrontendConsistency": 0
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 14,
+      "sectionName": "Red Flags Report",
+      "sectionScore": 9,
+      "status": "BROKEN",
+      "summary": "Critical issues found: 2",
+      "metrics": {
+        "criticalIssuesCount": 2
+      },
+      "redFlags": [
+        {
+          "id": "OAS-002",
+          "title": "Master OpenAPI missing",
+          "description": "Master_OpenAPI.yaml not found",
+          "severityLevel": "Critical",
+          "impactRadius": "OpenAPI",
+          "affectedLayers": [
+            "OpenAPI",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "TRACE-002",
+          "title": "Traceability file missing",
+          "description": "Master_TRACEABILITY.csv not found",
+          "severityLevel": "Critical",
+          "impactRadius": "Traceability",
+          "affectedLayers": [
+            "Traceability"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 15,
+      "sectionName": "Readiness Scores & Waves",
+      "sectionScore": 5.95,
+      "status": "BROKEN",
+      "summary": "Readiness analysis: Weighted score: 5.95/10, Last completed: Wave 0, Current: Wave 1, Next: Wave 2",
+      "metrics": {
+        "weightedScore": 5.95,
+        "currentWave": "Wave 1",
+        "lastCompletedWave": "Wave 0",
+        "recommendedNextWave": "Wave 2",
+        "readinessScores": {
+          "Traceability": 0.0,
+          "Infrastructure": 5.0,
+          "OpenAPI & Operations": 3.0,
+          "Tests & Quality": 7.0,
+          "Web Surfaces": 10.0,
+          "Governance & Runtime": 8.0,
+          "Backend Service": 7.0,
+          "Repository Structure & Inventory": 10.0,
+          "Frontend Apps": 7.0
+        }
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 16,
+      "sectionName": "Final Snapshot",
+      "sectionScore": 0,
+      "status": "UNKNOWN",
+      "summary": "Final snapshot: Global score 0/100, 2 critical issues, 17 high issues, 1 next actions",
+      "metrics": {
+        "highIssues": 17,
+        "workingWell": [
+          "Meta & Source",
+          "Methodology",
+          "Repository Structure & Inventory Diagnostics",
+          "Web Surfaces Diagnostics",
+          "Governance & Runtime Diagnostics",
+          "Red Flags Report"
+        ],
+        "needsWork": [
+          "Executive Summary",
+          "Layer Scores Overview",
+          "OpenAPI & Operations Diagnostics",
+          "Traceability Diagnostics",
+          "Infrastructure Diagnostics",
+          "Cross-Layer Consistency & Drift",
+          "Readiness Scores & Waves"
+        ],
+        "overallStatus": "UNKNOWN",
+        "confidenceLevel": "Low",
+        "globalProgressScore": 0,
+        "totalIssues": 22,
+        "totalNextActions": 1,
+        "criticalIssues": 2
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 17,
+      "sectionName": "Appendices",
+      "sectionScore": 10,
+      "status": "OK",
+      "summary": "Appendices section - see CSV exports and detailed data files",
+      "metrics": {
+        "rawDataFiles": [
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Section_Scores.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_All_Issues.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Next_Actions.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Layer_Metrics.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Backend_Services.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Frontend_Apps.csv"
+        ],
+        "csvExportsGenerated": 6
+      },
+      "issues": [],
+      "nextActions": []
+    }
+  ]
+}

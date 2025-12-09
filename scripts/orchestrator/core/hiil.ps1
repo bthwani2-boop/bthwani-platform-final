@@ -178,6 +178,9 @@ function Classify-TaskType {
     elseif ($combined -match "(?:orchestrator|orchestra|orc|maintenance|أوركسترا)") {
         return "orchestrator_maintenance"
     }
+    elseif ($combined -match "(?:pdd|pddr|platform.*deep.*diagnostic|تشخيص.*عميق|تقرير.*تشخيص)") {
+        return "platform_deep_diagnostic"
+    }
     else {
         return "general_analysis"
     }

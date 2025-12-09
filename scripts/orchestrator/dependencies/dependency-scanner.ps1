@@ -10,12 +10,37 @@ function Scan-AllDependencies {
         [string]$RepoRoot
     )
     
+    # Update Pulse: DependencyScanner is running
+    if (Get-Command Update-OrcPulse -ErrorAction SilentlyContinue) {
+        Update-OrcPulse -Component "DependencyScanner" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+    }
+    
+    # Use ArrayList for unified to ensure += works correctly (bugfix for null array error)
+    $unifiedList = New-Object System.Collections.ArrayList
+    $conflictsList = New-Object System.Collections.ArrayList
+    
+    # Ensure lists are initialized (defensive check)
+    if ($null -eq $unifiedList) {
+        $unifiedList = New-Object System.Collections.ArrayList
+    }
+    if ($null -eq $conflictsList) {
+        $conflictsList = New-Object System.Collections.ArrayList
+    }
+    
     $dependencyMap = [PSCustomObject]@{
         version = "1.0"
         scannedAt = (Get-Date).ToString("o")
         packages = @{}
-        conflicts = @()
-        unified = @()
+        conflicts = $conflictsList
+        unified = $unifiedList
+    }
+    
+    # Additional defensive check before using .Add()
+    if (-not $dependencyMap.unified) {
+        $dependencyMap.unified = New-Object System.Collections.ArrayList
+    }
+    if (-not $dependencyMap.conflicts) {
+        $dependencyMap.conflicts = New-Object System.Collections.ArrayList
     }
     
     # Core libraries to check (from Charter)
@@ -79,22 +104,46 @@ function Scan-AllDependencies {
     }
     
     # Detect conflicts
+    # Ensure lists are still valid before adding (defensive check)
+    if (-not $dependencyMap.unified) {
+        $dependencyMap.unified = New-Object System.Collections.ArrayList
+    }
+    if (-not $dependencyMap.conflicts) {
+        $dependencyMap.conflicts = New-Object System.Collections.ArrayList
+    }
+    
     foreach ($lib in $dependencyMap.packages.PSObject.Properties.Name) {
         $versions = $dependencyMap.packages[$lib].versions.PSObject.Properties.Name
         if ($versions.Count -gt 1) {
-            $dependencyMap.conflicts += [PSCustomObject]@{
-                library = $lib
-                versions = $versions
-                locations = $dependencyMap.packages[$lib].locations
-                severity = if ($lib -in @("react", "react-native", "@nestjs/core", "typescript")) { "high" } else { "medium" }
+            try {
+                $null = $dependencyMap.conflicts.Add([PSCustomObject]@{
+                    library = $lib
+                    versions = $versions
+                    locations = $dependencyMap.packages[$lib].locations
+                    severity = if ($lib -in @("react", "react-native", "@nestjs/core", "typescript")) { "high" } else { "medium" }
+                })
+            } catch {
+                Write-Warn "Failed to add conflict for $lib : $_"
             }
         } else {
-            $dependencyMap.unified += [PSCustomObject]@{
-                library = $lib
-                version = $versions[0]
-                locations = $dependencyMap.packages[$lib].locations.Count
+            try {
+                $null = $dependencyMap.unified.Add([PSCustomObject]@{
+                    library = $lib
+                    version = $versions[0]
+                    locations = $dependencyMap.packages[$lib].locations.Count
+                })
+            } catch {
+                Write-Warn "Failed to add unified for $lib : $_"
             }
         }
+    }
+    
+    # Convert ArrayList back to array for JSON serialization
+    if ($dependencyMap.conflicts -is [System.Collections.ArrayList]) {
+        $dependencyMap.conflicts = @($dependencyMap.conflicts)
+    }
+    if ($dependencyMap.unified -is [System.Collections.ArrayList]) {
+        $dependencyMap.unified = @($dependencyMap.unified)
     }
     
     return $dependencyMap

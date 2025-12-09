@@ -1,0 +1,61 @@
+{
+  "task": "Analyze repository structure and dependencies and generate an ANALYZE plan first (no direct APPLY yet)",
+  "sessionId": "ORCH-SESSION-20251209-043725-7cd1a74f",
+  "generatedAt": "2025-12-09T04:37:40.0587353+03:00",
+  "scripts": [
+    {
+      "category": "scan",
+      "name": "scan-external-folder.ps1",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\intake\\scan-external-folder.ps1",
+      "relativePath": "./scripts/intake/scan-external-folder.ps1",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/intake/scan-external-folder.ps1\"",
+      "description": "Structure, files, inventory scanning"
+    },
+    {
+      "category": "validate",
+      "name": "validate-operationid-consistency.ps1",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\analysis\\validate-operationid-consistency.ps1",
+      "relativePath": "./scripts/orchestrator/analysis/validate-operationid-consistency.ps1",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/validate-operationid-consistency.ps1\"",
+      "description": "OpenAPI, SSoT, schema validation"
+    },
+    {
+      "category": "map",
+      "name": "map-backend-frontend.ps1",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\analysis\\map-backend-frontend.ps1",
+      "relativePath": "./scripts/orchestrator/analysis/map-backend-frontend.ps1",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/map-backend-frontend.ps1\"",
+      "description": "Cross-layer mapping (OpenAPI ↔ Backend ↔ Frontend ↔ Dashboards ↔ SSOT)"
+    },
+    {
+      "category": "map",
+      "name": "map-frontend-ssot.ps1",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\analysis\\map-frontend-ssot.ps1",
+      "relativePath": "./scripts/orchestrator/analysis/map-frontend-ssot.ps1",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/map-frontend-ssot.ps1\"",
+      "description": "Cross-layer mapping (OpenAPI ↔ Backend ↔ Frontend ↔ Dashboards ↔ SSOT)"
+    },
+    {
+      "category": "map",
+      "name": "map-openapi-backend.ps1",
+      "path": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\scripts\\orchestrator\\analysis\\map-openapi-backend.ps1",
+      "relativePath": "./scripts/orchestrator/analysis/map-openapi-backend.ps1",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/map-openapi-backend.ps1\"",
+      "description": "Cross-layer mapping (OpenAPI ↔ Backend ↔ Frontend ↔ Dashboards ↔ SSOT)"
+    }
+  ],
+  "commands": [
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/intake/scan-external-folder.ps1\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/validate-operationid-consistency.ps1\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/map-backend-frontend.ps1\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/map-frontend-ssot.ps1\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/analysis/map-openapi-backend.ps1\""
+  ],
+  "verificationCommands": [
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/verify-script-results.ps1\" -SessionId \"ORCH-SESSION-20251209-043725-7cd1a74f\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/verify-diff-master.ps1\" -SessionId \"ORCH-SESSION-20251209-043725-7cd1a74f\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/verify-classification.ps1\" -SessionId \"ORCH-SESSION-20251209-043725-7cd1a74f\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/verify-rules-compliance.ps1\" -SessionId \"ORCH-SESSION-20251209-043725-7cd1a74f\"",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File \"./scripts/orchestrator/verify-no-placeholders.ps1\" -SessionId \"ORCH-SESSION-20251209-043725-7cd1a74f\""
+  ]
+}

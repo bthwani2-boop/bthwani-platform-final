@@ -91,7 +91,12 @@ function Invoke-OrchestratorGuardsCore {
     
     # 4. Activate all permanent rules (Rule G.1.1)
     $permanentRulesActivated = Invoke-PermanentRulesActivation -RepoRoot $RepoRoot -Mode $Mode
-    $guardResult.permanentRules = $permanentRulesActivated
+    # Safely add permanentRules property if it doesn't exist
+    if (-not ($guardResult | Get-Member -Name "permanentRules" -ErrorAction SilentlyContinue)) {
+        Add-Member -InputObject $guardResult -MemberType NoteProperty -Name "permanentRules" -Value $permanentRulesActivated
+    } else {
+        $guardResult.permanentRules = $permanentRulesActivated
+    }
     
     # 5. Validate Mode (Rule 0 must have run)
     if (-not (Get-Variable -Name "OrchestratorModeStrategy" -Scope Script -ErrorAction SilentlyContinue)) {
@@ -442,9 +447,9 @@ function Invoke-MultiPhaseAnalyzeFlow {
     param(
         [Parameter(Mandatory = $true)]
         [string]$RepoRoot,
-        
+
         [Parameter(Mandatory = $false)]
-        [hashtable]$OrchestratorConfig
+        [psobject]$OrchestratorConfig
     )
     
     Write-Info "Rule G.2: Multi-Phase Analyze Flow - Starting..."

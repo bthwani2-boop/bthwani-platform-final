@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDDR - PDDR-20251209-054750-d70a9bcb</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: #f5f5f5; 
+            line-height: 1.6;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+        }
+        h1 { 
+            color: #2c3e50; 
+            border-bottom: 4px solid #3498db; 
+            padding-bottom: 15px; 
+            margin-bottom: 30px;
+        }
+        h2 { 
+            color: #34495e; 
+            margin-top: 40px; 
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 30px;
+        }
+        .meta { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px; 
+            border-radius: 8px; 
+            margin: 20px 0; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .meta p { margin: 8px 0; }
+        .meta strong { font-weight: 600; }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .summary-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .summary-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .section { 
+            margin: 30px 0; 
+            padding: 25px; 
+            border-left: 5px solid #3498db; 
+            background: #f8f9fa; 
+            border-radius: 5px;
+            transition: box-shadow 0.3s;
+        }
+        .section:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .score { 
+            font-size: 28px; 
+            font-weight: bold; 
+            margin: 10px 0;
+        }
+        .score-ok { color: #27ae60; }
+        .score-degraded { color: #f39c12; }
+        .score-broken { color: #e74c3c; }
+        .status { 
+            display: inline-block; 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-ok { background: #27ae60; color: white; }
+        .status-degraded { background: #f39c12; color: white; }
+        .status-broken { background: #e74c3c; color: white; }
+        .status-pending { background: #95a5a6; color: white; }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0; 
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #ddd; 
+        }
+        th { 
+            background: #34495e; 
+            color: white; 
+            font-weight: 600;
+        }
+        tr:hover { background: #f8f9fa; }
+        .issue {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #e74c3c;
+            border-radius: 4px;
+        }
+        .issue-critical { border-left-color: #e74c3c; }
+        .issue-high { border-left-color: #f39c12; }
+        .issue-medium { border-left-color: #f1c40f; }
+        .issue-low { border-left-color: #27ae60; }
+        .issue-id {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .action {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+        }
+        .badge-critical { background: #e74c3c; color: white; }
+        .badge-high { background: #f39c12; color: white; }
+        .badge-medium { background: #f1c40f; color: #2c3e50; }
+        .badge-low { background: #27ae60; color: white; }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .metric-card {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        .metric-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        code {
+            background: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Platform Deep Diagnostic Report (PDDR)</h1>
+        
+        <div class="meta">
+            <p><strong>Report Version:</strong> 1.0</p>
+            <p><strong>Snapshot ID:</strong> <code>PDDR-20251209-054750-d70a9bcb</code></p>
+            <p><strong>Generated:</strong> 2025-12-09T05:47:50.4435765+03:00</p>
+            <p><strong>Created By:</strong> PDDR Engine</p>
+            <p><strong>Branch:</strong> clean03</p>
+            <p><strong>Commit:</strong> <code>45ff8860169a5e8caf258806f78cce6b1f67fcc0</code></p>
+            <p><strong>Environment:</strong> local</p>
+        </div>
+        
+        <h2>Executive Summary</h2>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h4>Global Progress Score</h4>
+                <div class="value score score-degraded">63.50/100</div>
+            </div>
+            <div class="summary-card">
+                <h4>Overall Status</h4>
+                <div><span class="status status-degraded">DEGRADED</span></div>
+            </div>
+            <div class="summary-card">
+                <h4>Confidence Level</h4>
+                <div class="value">High</div>
+            </div>
+            <div class="summary-card">
+                <h4>Critical Issues</h4>
+                <div class="value" style="color: #e74c3c;">2</div>
+            </div>
+        </div>
+        
+        <h2>Sections Overview</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Section</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Summary</th>
+                </tr>
+            </thead>
+            <tbody>                <tr>
+                    <td><strong>0</strong></td>
+                    <td>Meta & Source</td>
+                    <td><span class="score score-ok">10/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>PDDR metadata and source information</td>
+                </tr>                <tr>
+                    <td><strong>1</strong></td>
+                    <td>Executive Summary</td>
+                    <td><span class="score score-degraded">6.02/10</span></td>
+                    <td><span class="status status-degraded">DEGRADED</span></td>
+                    <td>Platform diagnostic summary: Average score 6.02/10, 2 critical issues, 20 warnings</td>
+                </tr>                <tr>
+                    <td><strong>2</strong></td>
+                    <td>Methodology</td>
+                    <td><span class="score score-ok">10/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>Cross-Layer Deep Audit Framework with Zero-Omission Protocol</td>
+                </tr>                <tr>
+                    <td><strong>3</strong></td>
+                    <td>Layer Scores Overview</td>
+                    <td><span class="score score-degraded">6.33/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>Overview of all layer scores</td>
+                </tr>                <tr>
+                    <td><strong>4</strong></td>
+                    <td>Repository Structure & Inventory Diagnostics</td>
+                    <td><span class="score score-ok">10/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>Repository structure analysis: 3266 Git files, Inventory parity: 99%, Missing SSoT artifacts: 2</td>
+                </tr>                <tr>
+                    <td><strong>5</strong></td>
+                    <td>OpenAPI & Operations Diagnostics</td>
+                    <td><span class="score score-broken">3/10</span></td>
+                    <td><span class="status status-broken">BROKEN</span></td>
+                    <td>OpenAPI analysis: 0 operations in Master OpenAPI, 3425 operations in Universe, 0 without serviceCode</td>
+                </tr>                <tr>
+                    <td><strong>6</strong></td>
+                    <td>Backend Service Diagnostics</td>
+                    <td><span class="score score-degraded">7/10</span></td>
+                    <td><span class="status status-degraded">DEGRADED</span></td>
+                    <td>Backend analysis: 14 services found, 13 with controllers, Routes coverage: 92.86%</td>
+                </tr>                <tr>
+                    <td><strong>7</strong></td>
+                    <td>Frontend Apps Diagnostics</td>
+                    <td><span class="score score-degraded">7/10</span></td>
+                    <td><span class="status status-degraded">DEGRADED</span></td>
+                    <td>Frontend analysis: 4 apps found, 154 total screens, Trace linked ratio: 100%</td>
+                </tr>                <tr>
+                    <td><strong>8</strong></td>
+                    <td>Web Surfaces Diagnostics</td>
+                    <td><span class="score score-ok">10/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>Web surfaces analysis: 4 web surfaces, 17 dashboards, Total: 21</td>
+                </tr>                <tr>
+                    <td><strong>9</strong></td>
+                    <td>Traceability Diagnostics</td>
+                    <td><span class="score score-broken">0/10</span></td>
+                    <td><span class="status status-broken">BROKEN</span></td>
+                    <td>Traceability analysis: 0 total traces, 0 operations with screens, 0 unique screens, Accuracy: 0%</td>
+                </tr>                <tr>
+                    <td><strong>10</strong></td>
+                    <td>Governance & Runtime Diagnostics</td>
+                    <td><span class="score score-ok">8/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>Governance analysis: Guards present: True, SSoT Index: True, Runtime vars: 0</td>
+                </tr>                <tr>
+                    <td><strong>11</strong></td>
+                    <td>Infrastructure Diagnostics</td>
+                    <td><span class="score score-broken">5/10</span></td>
+                    <td><span class="status status-broken">BROKEN</span></td>
+                    <td>Infrastructure analysis: 0 migrations, 8 CI workflows, 0 env templates</td>
+                </tr>                <tr>
+                    <td><strong>12</strong></td>
+                    <td>Tests & Quality Diagnostics</td>
+                    <td><span class="score score-degraded">7/10</span></td>
+                    <td><span class="status status-degraded">DEGRADED</span></td>
+                    <td>Tests analysis: 140 test files (37 .test.ts, 103 .spec.ts), Coverage present: False</td>
+                </tr>                <tr>
+                    <td><strong>13</strong></td>
+                    <td>Cross-Layer Consistency & Drift</td>
+                    <td><span class="score score-broken">0/10</span></td>
+                    <td><span class="status status-broken">BROKEN</span></td>
+                    <td>Cross-layer analysis: Consistency score: 0%, API-Backend: 0%, API-Frontend: 0%, Traceability: 0%</td>
+                </tr>                <tr>
+                    <td><strong>14</strong></td>
+                    <td>Red Flags Report</td>
+                    <td><span class="score score-ok">9/10</span></td>
+                    <td><span class="status status-broken">BROKEN</span></td>
+                    <td>Critical issues found: 2</td>
+                </tr>                <tr>
+                    <td><strong>15</strong></td>
+                    <td>Readiness Scores & Waves</td>
+                    <td><span class="score score-broken">5.95/10</span></td>
+                    <td><span class="status status-broken">BROKEN</span></td>
+                    <td>Readiness analysis: Weighted score: 5.95/10, Last completed: Wave 0, Current: Wave 1, Next: Wave 2</td>
+                </tr>                <tr>
+                    <td><strong>16</strong></td>
+                    <td>Final Snapshot</td>
+                    <td><span class="score score-broken">0/10</span></td>
+                    <td><span class="status status-unknown">UNKNOWN</span></td>
+                    <td>Final snapshot: Global score 0/100, 2 critical issues, 17 high issues, 1 next actions</td>
+                </tr>                <tr>
+                    <td><strong>17</strong></td>
+                    <td>Appendices</td>
+                    <td><span class="score score-ok">10/10</span></td>
+                    <td><span class="status status-ok">OK</span></td>
+                    <td>Appendices section - see CSV exports and detailed data files</td>
+                </tr>            </tbody>
+        </table>
+        
+        <h2>Detailed Sections</h2>        <div class="section">
+            <div class="section-header">
+                <h3>Section 0: Meta & Source</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-ok">Score: 10/10</p>
+            <p><strong>Summary:</strong> PDDR metadata and source information</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">repoRoot</div>
+                    <div class="metric-value">C:\Users\b\Documents\GitHub\bthwani-platform</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">snapshotId</div>
+                    <div class="metric-value">PDDR-20251209-054750-d70a9bcb</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">commitHash</div>
+                    <div class="metric-value">45ff8860169a5e8caf258806f78cce6b1f67fcc0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">branch</div>
+                    <div class="metric-value">clean03</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 1: Executive Summary</h3>
+                <span class="status status-degraded">DEGRADED</span>
+            </div>
+            <p class="score score-degraded">Score: 6.02/10</p>
+            <p><strong>Summary:</strong> Platform diagnostic summary: Average score 6.02/10, 2 critical issues, 20 warnings</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">averageScore</div>
+                    <div class="metric-value">6.02</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">criticalIssues</div>
+                    <div class="metric-value">2</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalSections</div>
+                    <div class="metric-value">18</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">warnings</div>
+                    <div class="metric-value">20</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 2: Methodology</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-ok">Score: 10/10</p>
+            <p><strong>Summary:</strong> Cross-Layer Deep Audit Framework with Zero-Omission Protocol</p>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 3: Layer Scores Overview</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-degraded">Score: 6.33/10</p>
+            <p><strong>Summary:</strong> Overview of all layer scores</p>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 4: Repository Structure & Inventory Diagnostics</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-ok">Score: 10/10</p>
+            <p><strong>Summary:</strong> Repository structure analysis: 3266 Git files, Inventory parity: 99%, Missing SSoT artifacts: 2</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">inventoryParityScore</div>
+                    <div class="metric-value">99</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">missingSSoTArtifacts</div>
+                    <div class="metric-value">2 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">repoTreeAlignment</div>
+                    <div class="metric-value">100</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalFilesGit</div>
+                    <div class="metric-value">3266</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalFilesInventoryTXT</div>
+                    <div class="metric-value">3243</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalFilesInventoryJSON</div>
+                    <div class="metric-value">3243</div>
+                </div>            </div>            <h4>Issues (2)</h4>            <div class="issue issue-high">
+                <div class="issue-id">SSOT-001</div>
+                <h5>SSoT artifact missing: Master_TRACEABILITY <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> File not found: C:\Users\b\Documents\GitHub\bthwani-platform\registry\master\Master_TRACEABILITY.csv</p>
+                <p><strong>Impact:</strong> SSoT</p>
+                <p><strong>Affected Layers:</strong> SSoT, Operations</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">SSOT-001</div>
+                <h5>SSoT artifact missing: Screens_Catalog <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> File not found: C:\Users\b\Documents\GitHub\bthwani-platform\registry\master\Master_SCREENS.csv</p>
+                <p><strong>Impact:</strong> SSoT</p>
+                <p><strong>Affected Layers:</strong> SSoT, Operations</p>
+            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 5: OpenAPI & Operations Diagnostics</h3>
+                <span class="status status-broken">BROKEN</span>
+            </div>
+            <p class="score score-broken">Score: 3/10</p>
+            <p><strong>Summary:</strong> OpenAPI analysis: 0 operations in Master OpenAPI, 3425 operations in Universe, 0 without serviceCode</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">openapiDiscoveryCompleteness</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">operationsWithoutServiceCode</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalOperations</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">operationsInUniverse</div>
+                    <div class="metric-value">3425</div>
+                </div>            </div>            <h4>Issues (1)</h4>            <div class="issue issue-critical">
+                <div class="issue-id">OAS-002</div>
+                <h5>Master OpenAPI missing <span class="badge badge-critical">Critical</span></h5>
+                <p><strong>Description:</strong> Master_OpenAPI.yaml not found</p>
+                <p><strong>Impact:</strong> OpenAPI</p>
+                <p><strong>Affected Layers:</strong> OpenAPI, Operations</p>
+            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 6: Backend Service Diagnostics</h3>
+                <span class="status status-degraded">DEGRADED</span>
+            </div>
+            <p class="score score-degraded">Score: 7/10</p>
+            <p><strong>Summary:</strong> Backend analysis: 14 services found, 13 with controllers, Routes coverage: 92.86%</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">services</div>
+                    <div class="metric-value">14 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalServices</div>
+                    <div class="metric-value">14</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">backendRoutesCoverage</div>
+                    <div class="metric-value">92.86</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">servicesWithControllers</div>
+                    <div class="metric-value">13</div>
+                </div>            </div>            <h4>Issues (15)</h4>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-amn-002</div>
+                <h5>Main module missing in srv-amn <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-amn.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-amn</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-arb-002</div>
+                <h5>Main module missing in srv-arb <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-arb.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-arb</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-assets-002</div>
+                <h5>Main module missing in srv-assets <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-assets.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-assets</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-controlplane-002</div>
+                <h5>Main module missing in srv-controlplane <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-controlplane.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-controlplane</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-dsh-002</div>
+                <h5>Main module missing in srv-dsh <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-dsh.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-dsh</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-esf-002</div>
+                <h5>Main module missing in srv-esf <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-esf.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-esf</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-fin-002</div>
+                <h5>Main module missing in srv-fin <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-fin.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-fin</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-hr-002</div>
+                <h5>Main module missing in srv-hr <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-hr.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-hr</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-knz-002</div>
+                <h5>Main module missing in srv-knz <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-knz.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-knz</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-kwd-002</div>
+                <h5>Main module missing in srv-kwd <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-kwd.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-kwd</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-mrf-002</div>
+                <h5>Main module missing in srv-mrf <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-mrf.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-mrf</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-shared-001</div>
+                <h5>No controllers found in srv-shared <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Service srv-shared has no controller files</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-shared</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-shared-002</div>
+                <h5>Main module missing in srv-shared <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-shared.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-shared</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-snd-002</div>
+                <h5>Main module missing in srv-snd <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-snd.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-snd</p>
+            </div>            <div class="issue issue-high">
+                <div class="issue-id">BE-srv-wlt-002</div>
+                <h5>Main module missing in srv-wlt <span class="badge badge-high">High</span></h5>
+                <p><strong>Description:</strong> Expected srv-wlt.module.ts not found</p>
+                <p><strong>Impact:</strong> Service</p>
+                <p><strong>Affected Layers:</strong> Backend, srv-wlt</p>
+            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 7: Frontend Apps Diagnostics</h3>
+                <span class="status status-degraded">DEGRADED</span>
+            </div>
+            <p class="score score-degraded">Score: 7/10</p>
+            <p><strong>Summary:</strong> Frontend analysis: 4 apps found, 154 total screens, Trace linked ratio: 100%</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">totalApps</div>
+                    <div class="metric-value">4</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalScreens</div>
+                    <div class="metric-value">154</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">screensTraceLinkedRatio</div>
+                    <div class="metric-value">100</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">appsWithScreens</div>
+                    <div class="metric-value">4</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">apps</div>
+                    <div class="metric-value">4 items</div>
+                </div>            </div>            <h4>Issues (3)</h4>            <div class="issue issue-medium">
+                <div class="issue-id">FE-app-captain-001</div>
+                <h5>app.json missing in app-captain <span class="badge badge-medium">Medium</span></h5>
+                <p><strong>Description:</strong> app.json not found in app-captain</p>
+                <p><strong>Impact:</strong> App</p>
+                <p><strong>Affected Layers:</strong> Frontend, app-captain</p>
+            </div>            <div class="issue issue-medium">
+                <div class="issue-id">FE-app-field-001</div>
+                <h5>app.json missing in app-field <span class="badge badge-medium">Medium</span></h5>
+                <p><strong>Description:</strong> app.json not found in app-field</p>
+                <p><strong>Impact:</strong> App</p>
+                <p><strong>Affected Layers:</strong> Frontend, app-field</p>
+            </div>            <div class="issue issue-medium">
+                <div class="issue-id">FE-app-partner-001</div>
+                <h5>app.json missing in app-partner <span class="badge badge-medium">Medium</span></h5>
+                <p><strong>Description:</strong> app.json not found in app-partner</p>
+                <p><strong>Impact:</strong> App</p>
+                <p><strong>Affected Layers:</strong> Frontend, app-partner</p>
+            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 8: Web Surfaces Diagnostics</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-ok">Score: 10/10</p>
+            <p><strong>Summary:</strong> Web surfaces analysis: 4 web surfaces, 17 dashboards, Total: 21</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">surfaces</div>
+                    <div class="metric-value">4 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalSurfaces</div>
+                    <div class="metric-value">21</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">dashboards</div>
+                    <div class="metric-value">17 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">webSurfacesCount</div>
+                    <div class="metric-value">4</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">dashboardsCount</div>
+                    <div class="metric-value">17</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 9: Traceability Diagnostics</h3>
+                <span class="status status-broken">BROKEN</span>
+            </div>
+            <p class="score score-broken">Score: 0/10</p>
+            <p><strong>Summary:</strong> Traceability analysis: 0 total traces, 0 operations with screens, 0 unique screens, Accuracy: 0%</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">operationsWithScreens</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalTraces</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">screensWithOperations</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">traceAccuracyScore</div>
+                    <div class="metric-value">0</div>
+                </div>            </div>            <h4>Issues (1)</h4>            <div class="issue issue-critical">
+                <div class="issue-id">TRACE-002</div>
+                <h5>Traceability file missing <span class="badge badge-critical">Critical</span></h5>
+                <p><strong>Description:</strong> Master_TRACEABILITY.csv not found</p>
+                <p><strong>Impact:</strong> Traceability</p>
+                <p><strong>Affected Layers:</strong> Traceability</p>
+            </div>            <h4>Next Actions (1)</h4>            <div class="action">
+                <div class="issue-id">NA-TRACE-001</div>
+                <h5>Improve traceability coverage</h5>
+                <p><strong>Description:</strong> Link more operations to screens in Master_TRACEABILITY.csv</p>
+                <p><strong>Priority:</strong> High | <strong>Wave:</strong> Wave 1 | <strong>Owner:</strong> Engineer</p>
+            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 10: Governance & Runtime Diagnostics</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-ok">Score: 8/10</p>
+            <p><strong>Summary:</strong> Governance analysis: Guards present: True, SSoT Index: True, Runtime vars: 0</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">ssotIndexPresent</div>
+                    <div class="metric-value">True</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">runtimeVarsAlignmentScore</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">guardsPresent</div>
+                    <div class="metric-value">True</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">runtimeVarsCount</div>
+                    <div class="metric-value">0</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 11: Infrastructure Diagnostics</h3>
+                <span class="status status-broken">BROKEN</span>
+            </div>
+            <p class="score score-broken">Score: 5/10</p>
+            <p><strong>Summary:</strong> Infrastructure analysis: 0 migrations, 8 CI workflows, 0 env templates</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">envTemplatesCount</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">migrationsCount</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">dbMigrationsCompletenessScore</div>
+                    <div class="metric-value">50</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">ciWorkflowsCount</div>
+                    <div class="metric-value">8</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">ciCoverageScore</div>
+                    <div class="metric-value">100</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 12: Tests & Quality Diagnostics</h3>
+                <span class="status status-degraded">DEGRADED</span>
+            </div>
+            <p class="score score-degraded">Score: 7/10</p>
+            <p><strong>Summary:</strong> Tests analysis: 140 test files (37 .test.ts, 103 .spec.ts), Coverage present: False</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">testFilesCount</div>
+                    <div class="metric-value">37</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalTestFiles</div>
+                    <div class="metric-value">140</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">testsCoverageApprox</div>
+                    <div class="metric-value">14</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">coveragePresent</div>
+                    <div class="metric-value">False</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">specFilesCount</div>
+                    <div class="metric-value">103</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">testQualityIndex</div>
+                    <div class="metric-value">7</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 13: Cross-Layer Consistency & Drift</h3>
+                <span class="status status-broken">BROKEN</span>
+            </div>
+            <p class="score score-broken">Score: 0/10</p>
+            <p><strong>Summary:</strong> Cross-layer analysis: Consistency score: 0%, API-Backend: 0%, API-Frontend: 0%, Traceability: 0%</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">traceabilityConsistency</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">openAPIOps</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">apiBackendConsistency</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">backendServices</div>
+                    <div class="metric-value">14</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">frontendScreens</div>
+                    <div class="metric-value">154</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">crossLayerConsistencyScore</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">traceabilityOps</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">apiFrontendConsistency</div>
+                    <div class="metric-value">0</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 14: Red Flags Report</h3>
+                <span class="status status-broken">BROKEN</span>
+            </div>
+            <p class="score score-ok">Score: 9/10</p>
+            <p><strong>Summary:</strong> Critical issues found: 2</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">criticalIssuesCount</div>
+                    <div class="metric-value">2</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 15: Readiness Scores & Waves</h3>
+                <span class="status status-broken">BROKEN</span>
+            </div>
+            <p class="score score-broken">Score: 5.95/10</p>
+            <p><strong>Summary:</strong> Readiness analysis: Weighted score: 5.95/10, Last completed: Wave 0, Current: Wave 1, Next: Wave 2</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">weightedScore</div>
+                    <div class="metric-value">5.95</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">currentWave</div>
+                    <div class="metric-value">Wave 1</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">lastCompletedWave</div>
+                    <div class="metric-value">Wave 0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">recommendedNextWave</div>
+                    <div class="metric-value">Wave 2</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">readinessScores</div>
+                    <div class="metric-value">System.Collections.Hashtable</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 16: Final Snapshot</h3>
+                <span class="status status-unknown">UNKNOWN</span>
+            </div>
+            <p class="score score-broken">Score: 0/10</p>
+            <p><strong>Summary:</strong> Final snapshot: Global score 0/100, 2 critical issues, 17 high issues, 1 next actions</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">highIssues</div>
+                    <div class="metric-value">17</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">workingWell</div>
+                    <div class="metric-value">6 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">needsWork</div>
+                    <div class="metric-value">7 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">overallStatus</div>
+                    <div class="metric-value">UNKNOWN</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">confidenceLevel</div>
+                    <div class="metric-value">Low</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">globalProgressScore</div>
+                    <div class="metric-value">0</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalIssues</div>
+                    <div class="metric-value">22</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">totalNextActions</div>
+                    <div class="metric-value">1</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">criticalIssues</div>
+                    <div class="metric-value">2</div>
+                </div>            </div>        </div>        <div class="section">
+            <div class="section-header">
+                <h3>Section 17: Appendices</h3>
+                <span class="status status-ok">OK</span>
+            </div>
+            <p class="score score-ok">Score: 10/10</p>
+            <p><strong>Summary:</strong> Appendices section - see CSV exports and detailed data files</p>            <h4>Metrics</h4>
+            <div class="metrics-grid">                <div class="metric-card">
+                    <div class="metric-label">rawDataFiles</div>
+                    <div class="metric-value">6 items</div>
+                </div>                <div class="metric-card">
+                    <div class="metric-label">csvExportsGenerated</div>
+                    <div class="metric-value">6</div>
+                </div>            </div>        </div>        <div class="footer">
+            <p><strong>Report Hash:</strong> <code>931BBD3D15C06F77B60B3B7E3196AB62C4ACBCE2781DD516F992C8BCBC406D54</code></p>
+            <p>Generated by PDDR Engine v1.0</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -93,7 +93,25 @@
       },
       "infra": {
         "description": "Infrastructure and deployment",
-        "subfolders": ["docker", "k8s", "migrations"]
+        "subfolders": ["docker", "k8s", "migrations"],
+        "docker": {
+          "_type": "folder",
+          "_purpose": "container_infra"
+        },
+        "migrations": {
+          "_type": "folder",
+          "_purpose": "db_migrations_global"
+        }
+      },
+      "monitoring": {
+        "description": "Monitoring and alerts",
+        "_type": "folder",
+        "_purpose": "monitoring_and_alerts"
+      },
+      "commands": {
+        "description": "CLI commands and utilities",
+        "_type": "folder",
+        "_purpose": "cli_commands_and_utilities"
       },
       "legacy": {
         "description": "Archived old/duplicate/backup content",
@@ -102,6 +120,44 @@
       "tools": {
         "description": "Extra development tools",
         "subfolders": ["meta-guards", "dev-scripts"]
+      },
+      "dev-scripts": {
+        "description": "Development utility scripts",
+        "_type": "folder",
+        "_purpose": "development_utilities"
+      },
+      "gitleaks": {
+        "description": "GitLeaks security scanning configuration",
+        "_type": "folder",
+        "_purpose": "security_scans"
+      },
+      ".github": {
+        "description": "GitHub workflows, CI/CD, and repository configuration",
+        "_type": "folder",
+        "_purpose": "ci_cd_and_repo_config",
+        "workflows": {
+          "_type": "folder",
+          "_purpose": "github_actions_workflows"
+        },
+        "CODEOWNERS": {
+          "_type": "file",
+          "_purpose": "code_ownership_rules"
+        }
+      },
+      "Cursor": {
+        "description": "Cursor IDE project files",
+        "_type": "folder",
+        "_purpose": "cursor_project_files"
+      },
+      "LICENSE": {
+        "description": "Project license file",
+        "_type": "file",
+        "_purpose": "project_license"
+      },
+      "oasdiff.exe": {
+        "description": "OpenAPI diff tool binary",
+        "_type": "file",
+        "_purpose": "openapi_diff_tool_binary"
       }
     }
   },

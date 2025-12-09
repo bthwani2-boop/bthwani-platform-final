@@ -39,9 +39,9 @@ function Invoke-RepoStateDetection {
     param(
         [Parameter(Mandatory = $true)]
         [string]$RepoRoot,
-        
+
         [Parameter(Mandatory = $false)]
-        [hashtable]$OrchestratorConfig
+        [psobject]$OrchestratorConfig
     )
     
     Write-Info "Rule 0.1: Repo State Detection - Starting read-only analysis..."
@@ -153,7 +153,7 @@ function Test-InventoryVsGit {
 function Test-SSoTArtifactsPresence {
     param(
         [string]$RepoRoot,
-        [hashtable]$OrchestratorConfig
+        [psobject]$OrchestratorConfig
     )
     
     $result = [PSCustomObject]@{
@@ -286,7 +286,7 @@ function Test-OrchestratorHealthSignals {
 function Test-ChaosIndicators {
     param(
         [string]$RepoRoot,
-        [hashtable]$OrchestratorConfig
+        [psobject]$OrchestratorConfig
     )
     
     $result = [PSCustomObject]@{
@@ -451,7 +451,7 @@ function Select-OrchestratorMode {
         [string]$RepoRoot,
         
         [Parameter(Mandatory = $false)]
-        [hashtable]$OrchestratorConfig,
+        [psobject]$OrchestratorConfig,
         
         [Parameter(Mandatory = $false)]
         [string]$ForcedMode = $null  # Allow manual override for testing

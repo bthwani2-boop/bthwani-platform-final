@@ -30,7 +30,10 @@
         SHOW PLAN <PlanId>          - Display plan details
         SHOW LAST PLAN              - Display the most recent plan
         RESTORE ORCHESTRATOR TO <SnapshotId> - Restore orchestrator to a previous state
-        ORC / PULSE                 - Display Orchestrator Pulse View (real-time heartbeat)
+        ORC / PULSE                 - Display Orchestrator Status & Pulse Monitor (Read-Only)
+        
+    NOTE: Orchestrator is Always-On (Governance & Guards)
+          ORC is a Read-Only Status Console, not an activation command
     
     Execution Phases:
         Phase 0.0: Control Commands (Early Exit)
@@ -311,29 +314,36 @@ if ($controlCommand.valid) {
             }
             exit 0
         }
+        "pdd" {
+            # Platform Deep Diagnostic Report (PDDR)
+            # Redirect to PDDR generator
+            $pddScriptPath = Join-Path $ScriptDir "run-pdd.ps1"
+            if (Test-Path $pddScriptPath) {
+                Write-Info "Invoking Platform Deep Diagnostic Report (PDDR)..."
+                & $pddScriptPath
+                exit $LASTEXITCODE
+            } else {
+                Write-Fatal "PDD script not found at: $pddScriptPath"
+                exit 1
+            }
+        }
+        # Note: orcr is deprecated - use full-analysis task directly
+        # Keeping for backward compatibility, but redirecting to full-analysis
         "orcr" {
-            # Orchestrator Full Re-Activation Run
             Write-Host ""
-            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
-            Write-Host " ORCHESTRATOR FULL RE-ACTIVATION RUN (ORCR)" -ForegroundColor Cyan
-            Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Yellow
+            Write-Host " NOTE: ORCR is deprecated" -ForegroundColor Yellow
+            Write-Host "══════════════════════════════════════════════" -ForegroundColor Yellow
             Write-Host ""
-            Write-Host "Performing complete orchestrator refresh..." -ForegroundColor White
-            Write-Host "This will:" -ForegroundColor Yellow
-            Write-Host "  • Run Global Guards (Rule G.1)" -ForegroundColor Gray
-            Write-Host "  • Run Mode Selection & CHAOTIC Profiles (Rule 0 / G.2)" -ForegroundColor Gray
-            Write-Host "  • Run Self-Healing Pre-Check" -ForegroundColor Gray
-            Write-Host "  • Run Full-Root Deep Analysis" -ForegroundColor Gray
-            Write-Host "  • Run Layer-by-Layer Analysis" -ForegroundColor Gray
-            Write-Host "  • Generate Script Pack + Active Report + Next Step" -ForegroundColor Gray
-            Write-Host "  • Run Reliability / Anti-Skip / Executive Summary" -ForegroundColor Gray
+            Write-Host "Use 'full-analysis' task directly instead:" -ForegroundColor White
+            Write-Host "  pwsh scripts/orchestrator/universal-agent-orchestrator.ps1 -Task 'full-analysis' -Mode 'analyze'" -ForegroundColor Cyan
             Write-Host ""
-            Write-Host "No Git operations will be performed automatically." -ForegroundColor Green
+            Write-Host "Redirecting to full-analysis task..." -ForegroundColor Gray
             Write-Host ""
             
             # Change task to full-analysis and continue with normal flow
             $Task = "full-analysis"
-            Write-Info "ORCR: Switching to full-analysis task for complete refresh"
+            Write-Info "ORCR (deprecated): Redirecting to full-analysis task"
             # Continue with normal orchestrator flow (don't exit)
         }
     }
@@ -369,7 +379,30 @@ Write-Info "Phase 0.2: Rule G.1 - Global Guards (First Entry Point)"
 
 # Load config early for guards
 $ConfigRoot = Join-Path $RepoRoot "config"
+Update-OrcPulse -Component "ConfigLoader" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 $OrchestratorConfig = Load-OrchestratorConfig -RepoRoot $RepoRoot -ConfigRoot $ConfigRoot
+
+# Helper function: Convert PSCustomObject to Hashtable (bugfix for type mismatch)
+function Convert-ToHashtable {
+    param(
+        [Parameter(Mandatory = $true)]
+        [object]$InputObject
+    )
+    if ($InputObject -is [hashtable]) {
+        return $InputObject
+    }
+    if ($InputObject -is [pscustomobject]) {
+        $ht = @{}
+        $InputObject.PSObject.Properties | ForEach-Object {
+            $ht[$_.Name] = $_.Value
+        }
+        return $ht
+    }
+    return @{}
+}
+
+# Convert OrchestratorConfig to Hashtable once (for all functions that expect Hashtable)
+$orcConfigHash = Convert-ToHashtable -InputObject $OrchestratorConfig
 
 # Invoke central guard routine BEFORE any analysis
 $guardResult = Invoke-OrchestratorGuardsCore -RepoRoot $RepoRoot -Task $Task -Mode $Mode -OrchestratorConfig $OrchestratorConfig
@@ -395,6 +428,9 @@ Update-OrcPulse -Component "GlobalGuards" -Status "ACTIVE" -Result "PASS" -RepoR
 Write-Info "Phase 0.3: Rule 0 - Repo State Assessment & Mode Selection"
 
 # Select orchestrator mode based on repo state
+# Update pulse: RepoStateAssessor (Rule 0)
+Update-OrcPulse -Component "RepoStateAssessor" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
 $modeSelection = Select-OrchestratorMode -RepoRoot $RepoRoot -OrchestratorConfig $OrchestratorConfig
 $selectedModeStrategy = $modeSelection.strategy
 
@@ -408,15 +444,17 @@ if ($selectedModeStrategy.mode -eq "B") {
     Write-Warn "  - APPLY operations are BLOCKED"
     Write-Warn "  - ZERO IGNORING / ZERO DUPLICATION / ZERO GUESSING enforced (Rule G.2)"
     
-    # Test CHAOTIC_ANALYZE_ONLY constraint
-    $chaoticCheck = Test-ChaoticAnalyzeOnlyConstraint -Action "APPLY" -ModeStrategy $selectedModeStrategy
-    if (-not $chaoticCheck.allowed) {
-        Write-Fatal "Rule G.2: $($chaoticCheck.reason)"
-    }
-    
-    # Override Mode parameter if user requested apply in Mode B
+    # Test CHAOTIC_ANALYZE_ONLY constraint (only block APPLY, not ANALYZE)
+    # In ANALYZE ONLY mode, we just warn but don't block execution
     if ($Mode -eq "apply") {
+        $chaoticCheck = Test-ChaoticAnalyzeOnlyConstraint -Action "APPLY" -ModeStrategy $selectedModeStrategy
+        if (-not $chaoticCheck.allowed) {
+            Write-Fatal "Rule G.2: $($chaoticCheck.reason)"
+        }
         Write-Fatal "Mode B does not allow APPLY operations. Repository state requires ANALYZE ONLY mode."
+    } else {
+        # In ANALYZE mode, just log that APPLY would be blocked (but don't block ANALYZE)
+        Write-Info "Rule G.2: APPLY operations are blocked in CHAOTIC_ANALYZE_ONLY profile (Mode B). Current mode is ANALYZE ONLY - proceeding."
     }
     
     # Display CHAOTIC_ANALYZE_ONLY contract
@@ -431,6 +469,29 @@ $script:OrchestratorModeSelection = $modeSelection
 Update-OrcPulse -Component "ModeSelector" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 if ($selectedModeStrategy.mode -eq "B") {
     Update-OrcPulse -Component "CHAOTIC_ANALYZE_ONLY" -Status "ENFORCED" -Result "PASS" -RepoRoot $RepoRoot
+}
+
+# Update orchestrator state with Mode Selection (Rule 0 result)
+# This ensures Mode is saved in orchestrator-state.json for ORC to read
+# Note: SessionId will be created in Phase 0.6, so we update state file directly here
+if (Test-Path $OrchestratorStatePath) {
+    try {
+        $currentState = Get-Content $OrchestratorStatePath -Raw | ConvertFrom-Json
+        $currentState | Add-Member -MemberType NoteProperty -Name "mode" -Value $modeSelection.mode -Force
+        $currentState | Add-Member -MemberType NoteProperty -Name "modeSelection" -Value @{
+            mode = $modeSelection.mode
+            reason = $modeSelection.reason
+        } -Force
+        
+        if (Get-Command Save-Json -ErrorAction SilentlyContinue) {
+            Save-Json -Data $currentState -Path $OrchestratorStatePath | Out-Null
+        } else {
+            $json = $currentState | ConvertTo-Json -Depth 20
+            $json | Out-File -FilePath $OrchestratorStatePath -Encoding UTF8 -Force
+        }
+    } catch {
+        Write-Warn "Failed to update orchestrator state with Mode Selection: $_"
+    }
 }
 
 # ======================================================
@@ -450,13 +511,15 @@ if ($PlanPath -and (Test-Path $PlanPath)) {
 }
 
 # Invoke self-healing workflow
+# Note: Use $Task here (before HIIL normalizes it in Phase 0.5)
 $selfHealingResult = Invoke-SelfHealingWorkflow -RepoRoot $RepoRoot -Task $Task -Mode $Mode -Plan $planData
 
 # Update pulse: Self-Healing
+Update-OrcPulse -Component "SelfHealing" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 if ($selfHealingResult.degraded) {
     Update-OrcPulse -Component "SelfHealingWorkflow" -Status "DEGRADED" -Result "WARN" -RepoRoot $RepoRoot
 } else {
-    Update-OrcPulse -Component "SelfHealingWorkflow" -Status "READY" -Result "PASS" -RepoRoot $RepoRoot
+    Update-OrcPulse -Component "SelfHealingWorkflow" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 }
 
 # Handle degradation
@@ -501,8 +564,14 @@ if ($Mode -eq "analyze") {
     $taskOrgConfig = Invoke-TaskOrganizer -TaskType $normalizedTask.taskType -Mode $Mode
     Write-Info "Task Organizer: Always-On layers: $($taskOrgConfig.alwaysOn.layers.Count), Per-Task layers: $($taskOrgConfig.perTask.layers.Count)"
     
-    # Use normalized NTS for further processing
-    $Task = $normalizedTask.nts
+    # Update pulse: TaskOrganizer
+    Update-OrcPulse -Component "TaskOrganizer" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+    
+    # Keep original Task for governance checks (use taskType or rawInput, not NTS)
+    # NTS is for display/logging only, not for operation type validation
+    $originalTaskForValidation = $Task  # Store original for governance
+    $TaskForProcessing = $normalizedTask.nts  # Use NTS for processing/display
+    $Task = $TaskForProcessing  # Update $Task for rest of orchestrator (display/logging)
     
     # Update pulse: HIIL
     Update-OrcPulse -Component "HIIL" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
@@ -525,7 +594,9 @@ try {
 }
 
 # Update orchestrator state
-Set-OrchestratorActive -StatePath $OrchestratorStatePath -SessionId $SessionId -Mode $Mode
+Update-OrcPulse -Component "ActivationManager" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+# Set orchestrator active (Mode Selection was already added in Phase 0.3)
+Set-OrchestratorActive -StatePath $OrchestratorStatePath -SessionId $SessionId -Mode $Mode -ModeSelection $script:OrchestratorModeSelection
 
 # Pre-hook: Session start (AuditDir already defined above)
 Record-AuditEvent -EventType "session_start" -SessionId $SessionId -Action "orchestrator_started" -Details "Task: $Task, Mode: $Mode" -AuditDir $AuditDir
@@ -549,6 +620,7 @@ Write-Info "Phase 1: Pre-Flight & Enforcement"
 
 # Rule 1.2: Continuous Task Enforcement
 Write-Info "Rule 1.2: Activating Continuous Task Enforcement..."
+Update-OrcPulse -Component "ExecutionFirstEnforcer" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 $enforcementResult = Invoke-ContinuousTaskEnforcement -SessionId $SessionId -Mode $Mode -RepoRoot $RepoRoot
 Write-Info "Activated $($enforcementResult.rulesActivated.Count) permanent rules"
 
@@ -557,11 +629,16 @@ Update-OrcPulse -Component "ContinuousTaskEnforcement" -Status "ACTIVE" -Result 
 
 # Load config (Layer 1) - already loaded in Phase 0.0, but ensure it's available
 if (-not $OrchestratorConfig) {
+    Update-OrcPulse -Component "ConfigLoader" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 $OrchestratorConfig = Load-OrchestratorConfig -RepoRoot $RepoRoot -ConfigRoot $ConfigRoot
+} else {
+    Update-OrcPulse -Component "ConfigLoader" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 }
 
 # Test governance rules (Layer 0)
-Test-OrchestratorIsSingleSource -OperationType $Task
+# Use original task or taskType for governance validation, not NTS
+$operationTypeForValidation = if ($normalizedTask.taskType) { $normalizedTask.taskType } elseif ($originalTaskForValidation) { $originalTaskForValidation } else { $Task }
+Test-OrchestratorIsSingleSource -OperationType $operationTypeForValidation
 Test-ConfigDriven -Config $OrchestratorConfig
 
 # Load tree definition
@@ -610,6 +687,9 @@ $fullRootAnalysis = Invoke-FullRootDeepAnalysis `
     -SkipDirs @("node_modules", "dist", ".nx", "build", ".git", "legacy", "ToBeRemoved")
 Stop-ExecutionTimer -TaskName "full-root-analysis"
 
+# Update pulse: FullRootAnalysis
+Update-OrcPulse -Component "FullRootAnalysis" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
+
 # Update PATH_INDEX (Layer 11)
 $pathIndex = Update-PathIndex -PathIndexPath $PathIndexPath -RepoRoot $RepoRoot -OrchestratorConfig $OrchestratorConfig
 
@@ -628,7 +708,7 @@ Write-Info "Phase 3: Layer-by-Layer Analysis"
 # Rule G.2: Multi-Phase Analyze Flow (if Mode B)
 if ($script:OrchestratorModeStrategy.mode -eq "B") {
     Write-Info "Rule G.2: Starting Multi-Phase Analyze Flow (CHAOTIC_ANALYZE_ONLY)"
-    $multiPhaseResult = Invoke-MultiPhaseAnalyzeFlow -RepoRoot $RepoRoot -OrchestratorConfig $OrchestratorConfig
+    $multiPhaseResult = Invoke-MultiPhaseAnalyzeFlow -RepoRoot $RepoRoot -OrchestratorConfig $orcConfigHash
     if ($multiPhaseResult.completed) {
         Write-Info "Rule G.2: Multi-Phase Analyze Flow completed"
     }
@@ -964,11 +1044,15 @@ if (-not $reportMinCheck.compliant) {
 
 # Rule 1.4: Script Pack Preparation
 Write-Info "Rule 1.4: Preparing Script Pack for manual execution..."
-$scriptPack = New-ScriptPack -Task $Task -RepoRoot $RepoRoot -SessionId $SessionId -OrchestratorConfig $OrchestratorConfig
+# Use already-converted $orcConfigHash (converted earlier in Phase 0.2)
+$scriptPack = New-ScriptPack -Task $Task -RepoRoot $RepoRoot -SessionId $SessionId -OrchestratorConfig $orcConfigHash
 $scriptPackPaths = Save-ScriptPack -ScriptPack $scriptPack -RepoRoot $RepoRoot
 Write-Info "Script Pack saved:"
 Write-Info "  - JSON: $($scriptPackPaths.jsonPath)"
 Write-Info "  - Markdown: $($scriptPackPaths.markdownPath)"
+
+# Update pulse: ScriptPackGenerator
+Update-OrcPulse -Component "ScriptPackGenerator" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 Write-Info "  - Commands ready for manual execution: $($scriptPack.commands.Count)"
 
 # Update pulse: Script Pack Generator
@@ -996,6 +1080,9 @@ if ($Mode -eq "analyze" -and (Get-Variable -Name "normalizedTask" -ErrorAction S
     
     $planData = $planResult.plan
     $planPath = $planResult.planPath
+    
+    # Update pulse: PlanManager
+    Update-OrcPulse -Component "PlanManager" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
     
     # Add plan reference to active report
     $activeReport.data.plan = @{
@@ -1028,6 +1115,9 @@ $activeReportPath = Save-ActiveReport `
     -ReportsDir $ReportsDir `
     -Task $Task `
     -SessionId $SessionId
+
+# Update pulse: ActiveReportWriter
+Update-OrcPulse -Component "ActiveReportWriter" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 
 Write-Info "Active report saved: $activeReportPath"
 
@@ -1262,6 +1352,7 @@ $activeReport.data.executionTimings = Get-ExecutionTimings
 $orchestratorState.last_session_id = $SessionId
 $orchestratorState.last_activated_at = (Get-Date).ToString("o")
 Update-OrchestratorHeartbeat -StatePath $OrchestratorStatePath -SessionId $SessionId
+Update-OrcPulse -Component "Heartbeat" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 Save-Json -Data $orchestratorState -Path $OrchestratorStatePath
 
 # Show next recommended step
@@ -1307,6 +1398,7 @@ if ($scriptPack) {
 Record-AuditEvent -EventType "session_end" -SessionId $SessionId -Action "orchestrator_completed" -Details "Task: $Task completed successfully" -AuditDir $AuditDir
 
 # Update pulse: Audit Trail (session end)
+Update-OrcPulse -Component "AuditTrail" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 Update-OrcPulse -Component "AuditTrailWriter" -Status "ACTIVE" -Result "PASS" -RepoRoot $RepoRoot
 
 # Post-hook: Invoke post-session hook

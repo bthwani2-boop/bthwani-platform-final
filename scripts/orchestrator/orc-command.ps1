@@ -1,38 +1,31 @@
-#!/usr/bin/env pwsh
-<#
-    orc-command.ps1
-    Direct ORC command for Orchestrator Pulse View
-    Can be called directly or via orchestrator control command
-#>
+# ======================================================
+# ORC Command - Universal Orchestrator Full Run
+# ======================================================
+# This function makes 'orc' = Full Orchestrator Run (ANALYZE ONLY)
+# ======================================================
 
-param(
-    [Parameter(Mandatory = $false)]
-    [string]$RepoRoot = $null
-)
-
-if (-not $RepoRoot) {
-    $RepoRoot = (Get-Location).ProviderPath
-}
-
-# Load orc-pulse module
-$orcPulsePath = Join-Path $RepoRoot "scripts\orchestrator\monitoring\orc-pulse.ps1"
-
-if (-not (Test-Path $orcPulsePath)) {
-    Write-Host "Error: orc-pulse.ps1 not found at: $orcPulsePath" -ForegroundColor Red
-    exit 1
-}
-
-try {
-    . $orcPulsePath
+function orc {
+    param(
+        [string]$Task = "full-analysis"
+    )
     
-    # Display Pulse View
-    Invoke-OrchestratorPulseView -RepoRoot $RepoRoot
-} catch {
-    Write-Host "[ORC] FAILED to display pulse view." -ForegroundColor Red
-    Write-Warning $_
+    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+    Write-Host " UNIVERSAL ORCHESTRATOR (ANALYZE ONLY) - orc " -ForegroundColor Cyan
+    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
     Write-Host ""
-    Write-Host "Alternative: Run via orchestrator:" -ForegroundColor Yellow
-    $orchestratorPath = Join-Path $RepoRoot "scripts\orchestrator\universal-agent-orchestrator.ps1"
-    Write-Host "  pwsh $orchestratorPath -Task `"orc`" -Mode `"analyze`"" -ForegroundColor Gray
-    exit 1
+    
+    # Ensure we're in the correct repo root
+    $repoRoot = "C:\Users\b\Documents\GitHub\bthwani-platform"
+    Set-Location $repoRoot
+    
+    # Run full reactivation in ANALYZE ONLY mode
+    # This will:
+    # - Run ALL guards, rules, and components (ANALYZE ONLY)
+    # - Execute Rule 0 (Repo State Assessment & Mode Selection)
+    # - Run Full-Root Deep Analysis + SSoT Validation
+    # - Run Reverse Analysis to discover orchestrator issues
+    # - Update Heartbeat and health indicators with REAL results
+    # - Generate Script Pack + Active Report + Next Step
+    # - Display Decision Panel (a/b/c/d) at the end
+    ORC -Reactivate
 }

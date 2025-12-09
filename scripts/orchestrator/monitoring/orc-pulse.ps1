@@ -15,12 +15,19 @@
     - Single pulse state file (orc-pulse.json)
     - Instant pulse view via 'orc' command
     - No historical data, no counters, no long logs
+    - Auto-discovery of new components (extensible system)
 
     Each operational unit (Guard, Rule, Layer, Analysis, Protection) sends a "Pulse"
     when executed, recording only:
     - Last execution time
     - Execution result
     - Current activity status
+    
+    NEW COMPONENTS ARE AUTOMATICALLY DISCOVERED:
+    - The system scans all .ps1 files in scripts/orchestrator
+    - Finds all Update-OrcPulse calls with -Component parameter
+    - Extracts component names and descriptions from code
+    - New components appear in Pulse View automatically without manual configuration
 #>
 
 # ======================================================
@@ -59,7 +66,7 @@ function Update-OrcPulse {
         [string]$Component,
         
         [Parameter(Mandatory = $true)]
-        [ValidateSet("ACTIVE", "IDLE", "ERROR", "NEVER_RUN")]
+        [ValidateSet("ACTIVE", "IDLE", "ERROR", "NEVER_RUN", "READY", "DEGRADED", "ENFORCED")]
         [string]$Status,
         
         [Parameter(Mandatory = $false)]
@@ -120,6 +127,128 @@ function Update-OrcPulse {
 }
 
 # ======================================================
+# Auto-Discovery of Components
+# ======================================================
+
+function Get-AutoDiscoveredComponents {
+    <#
+    .SYNOPSIS
+        Automatically discovers orchestrator components by scanning codebase
+        This makes the Pulse System extensible - new components are detected automatically
+        
+    .DESCRIPTION
+        Scans all .ps1 files in scripts/orchestrator to find Update-OrcPulse calls
+        and extracts component names. Also checks existing pulse data for components.
+        This ensures that any new component added to the orchestrator will automatically
+        appear in the Pulse View without manual configuration.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$RepoRoot
+    )
+    
+    $discoveredComponents = @{}
+    
+    # 1. Discover components from Update-OrcPulse calls in codebase
+    $orchestratorDir = Join-Path $RepoRoot "scripts\orchestrator"
+    if (Test-Path $orchestratorDir) {
+        $ps1Files = Get-ChildItem -Path $orchestratorDir -Filter "*.ps1" -Recurse -ErrorAction SilentlyContinue
+        
+        foreach ($file in $ps1Files) {
+            try {
+                $content = Get-Content $file.FullName -Raw -ErrorAction SilentlyContinue
+                if ($content) {
+                    # Find all Update-OrcPulse calls with -Component parameter
+                    # Pattern: Update-OrcPulse ... -Component "ComponentName" ...
+                    $pattern = 'Update-OrcPulse\s+(?:[^`n]*-Component\s+["'']([^"'']+)["'']|["'']([^"'']+)["'']\s+[^`n]*-Component)'
+                    $matches = [regex]::Matches($content, $pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+                    
+                    foreach ($match in $matches) {
+                        # Try both capture groups (Component can be before or after -Component)
+                        $componentName = if ($match.Groups[1].Success) { $match.Groups[1].Value } else { $match.Groups[2].Value }
+                        
+                        if ($componentName -and -not $discoveredComponents.ContainsKey($componentName)) {
+                            # Try to extract description from nearby comments
+                            $description = "Auto-discovered component"
+                            
+                            # Look for comment before the Update-OrcPulse call (within 10 lines)
+                            $beforeMatch = $content.Substring([Math]::Max(0, $match.Index - 1000), [Math]::Min(1000, $match.Index))
+                            $lines = $beforeMatch -split "`r?`n"
+                            
+                            # Search backwards from Update-OrcPulse call for comment lines
+                            $foundDescription = $false
+                            for ($i = $lines.Count - 1; $i -ge [Math]::Max(0, $lines.Count - 10); $i--) {
+                                $line = $lines[$i].Trim()
+                                
+                                # Skip empty lines and code lines
+                                if ([string]::IsNullOrWhiteSpace($line) -or $line -notmatch '^#') {
+                                    continue
+                                }
+                                
+                                # Pattern 1: # Update pulse: ComponentName description
+                                if ($line -match '^#\s*Update\s+pulse[:\s]+(?:' + [regex]::Escape($componentName) + '[:\s]+)?(.+)$') {
+                                    $desc = $matches[1].Trim()
+                                    # Filter out code snippets
+                                    if ($desc -and $desc.Length -gt 3 -and 
+                                        $desc -notmatch '^\$|^if\s*\(|^function\s+|^Write-|^\s*\{|^\s*\[|^\s*\)|^\s*\}|\s*=\s*\$') {
+                                        $description = $desc
+                                        $foundDescription = $true
+                                        break
+                                    }
+                                }
+                                
+                                # Pattern 2: # ComponentName: description (if Pattern 1 didn't work)
+                                if (-not $foundDescription -and $line -match '^#\s*(?:' + [regex]::Escape($componentName) + '[:\s]+)?(.+)$') {
+                                    $desc = $matches[1].Trim()
+                                    # Filter out code snippets
+                                    if ($desc -and $desc.Length -gt 5 -and 
+                                        $desc -notmatch '^\$|^if\s*\(|^function\s+|^Write-|^\s*\{|^\s*\[|^\s*\)|^\s*\}|\s*=\s*\$') {
+                                        $description = $desc
+                                        $foundDescription = $true
+                                        break
+                                    }
+                                }
+                            }
+                            
+                            # If no good description found, try to infer from component name
+                            if ($description -eq "Auto-discovered component") {
+                                # Convert PascalCase to readable description
+                                $readableName = $componentName -replace '([A-Z])', ' $1' -replace '^ ', ''
+                                $description = "$readableName component"
+                            }
+                            
+                            $discoveredComponents[$componentName] = $description
+                        }
+                    }
+                }
+            } catch {
+                # Ignore errors in file reading
+            }
+        }
+    }
+    
+    # 2. Discover components from existing pulse data
+    $pulsePath = Get-OrcPulsePath -RepoRoot $RepoRoot
+    if (Test-Path $pulsePath) {
+        try {
+            $pulseState = Get-Content $pulsePath -Raw | ConvertFrom-Json
+            if ($pulseState -and $pulseState.components) {
+                foreach ($componentName in $pulseState.components.PSObject.Properties.Name) {
+                    if (-not $discoveredComponents.ContainsKey($componentName)) {
+                        # Component exists in pulse data but not in code - mark as discovered from data
+                        $discoveredComponents[$componentName] = "Component with pulse data (auto-discovered)"
+                    }
+                }
+            }
+        } catch {
+            # Ignore errors in pulse file reading
+        }
+    }
+    
+    return $discoveredComponents
+}
+
+# ======================================================
 # Pulse View - Display
 # ======================================================
 
@@ -149,9 +278,9 @@ function Invoke-OrchestratorPulseView {
         }
     }
     
-    # Get expected components list (even if no pulse data yet)
+    # Get base expected components list (manually defined)
     # Organized by orchestrator layers and components
-    $expectedComponents = @{
+    $baseExpectedComponents = @{
         # === CORE LAYER (Layer 1) ===
         "OrchestratorCore" = "Core orchestrator activation and state"
         "ImmutableLock" = "Orchestrator immutable lock status"
@@ -248,6 +377,24 @@ function Invoke-OrchestratorPulseView {
         "MetricsDashboard" = "Metrics dashboard"
     }
     
+    # Auto-discover additional components from codebase
+    # This makes the Pulse System extensible - new components are automatically detected
+    $autoDiscoveredComponents = Get-AutoDiscoveredComponents -RepoRoot $RepoRoot
+    
+    # Merge base expected components with auto-discovered ones
+    # Auto-discovered components override base ones if they exist (to update descriptions)
+    $expectedComponents = $baseExpectedComponents.Clone()
+    foreach ($componentName in $autoDiscoveredComponents.Keys) {
+        if (-not $expectedComponents.ContainsKey($componentName)) {
+            # New component discovered - add it automatically
+            $expectedComponents[$componentName] = $autoDiscoveredComponents[$componentName]
+        } elseif ($autoDiscoveredComponents[$componentName] -notlike "*auto-discovered*" -and 
+                  $autoDiscoveredComponents[$componentName] -notlike "*pulse data*") {
+            # Update description if we found a better one from code (not just from pulse data)
+            $expectedComponents[$componentName] = $autoDiscoveredComponents[$componentName]
+        }
+    }
+    
     # If no pulse data, show expected components as NEVER_RUN
     if (-not $pulseState -or -not $pulseState.components) {
         Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
@@ -288,7 +435,18 @@ function Invoke-OrchestratorPulseView {
         try {
             $state = Get-Content $orchestratorStatePath -Raw | ConvertFrom-Json
             $currentSession = $state.last_session_id
-            $currentMode = if ($state.mode) { $state.mode } else { "UNKNOWN" }
+            # Try multiple possible fields for mode
+            if ($state.modeSelection -and $state.modeSelection.mode) {
+                $currentMode = $state.modeSelection.mode
+            } elseif ($state.mode) {
+                $currentMode = $state.mode
+            } elseif ($state.approved_mode) {
+                # approved_mode is the execution mode (analyze/apply), not the detected mode (A/B)
+                # For display, we want the detected mode if available
+                $currentMode = $state.approved_mode
+            } else {
+                $currentMode = "UNKNOWN"
+            }
         } catch {
             # Ignore
         }
@@ -327,29 +485,89 @@ function Invoke-OrchestratorPulseView {
         }
     }
     
+    # Group components by category
+    # Handle both hashtable and PSCustomObject formats
+    $components = @()
+    if ($pulseState -and $pulseState.components) {
+        if ($pulseState.components -is [hashtable]) {
+            foreach ($key in $pulseState.components.Keys) {
+                $components += [PSCustomObject]@{
+                    Name = $key
+                    Value = $pulseState.components[$key]
+                }
+            }
+        } elseif ($pulseState.components -is [PSCustomObject]) {
+            $components = $pulseState.components.PSObject.Properties | ForEach-Object {
+                [PSCustomObject]@{
+                    Name = $_.Name
+                    Value = $_.Value
+                }
+            }
+        } else {
+            # Fallback: try to enumerate
+            $components = $pulseState.components | Get-Member -MemberType NoteProperty | ForEach-Object {
+                [PSCustomObject]@{
+                    Name = $_.Name
+                    Value = $pulseState.components.$($_.Name)
+                }
+            }
+        }
+    }
+    
+    # Calculate statistics for all expected components (including those without pulse data)
+    $totalComponents = $expectedComponents.Count
+    $stats = @{
+        ACTIVE = 0
+        IDLE = 0
+        ERROR = 0
+        NEVER_RUN = 0
+        ENFORCED = 0
+        DEGRADED = 0
+    }
+    
+    # Count components by status
+    foreach ($componentName in $expectedComponents.Keys) {
+        $componentData = $null
+        if ($components) {
+            $componentObj = $components | Where-Object { $_.Name -eq $componentName } | Select-Object -First 1
+            if ($componentObj) {
+                $componentData = if ($componentObj.Value -is [PSCustomObject]) { $componentObj.Value } else { $componentObj.Value }
+            }
+        }
+        
+        $status = if ($componentData -and $componentData.status) { $componentData.status } else { "NEVER_RUN" }
+        
+        if ($stats.ContainsKey($status)) {
+            $stats[$status]++
+        } else {
+            $stats["NEVER_RUN"]++
+        }
+    }
+    
+    # Calculate percentages
+    $activePercent = if ($totalComponents -gt 0) { [Math]::Round(($stats.ACTIVE / $totalComponents) * 100, 1) } else { 0 }
+    $idlePercent = if ($totalComponents -gt 0) { [Math]::Round(($stats.IDLE / $totalComponents) * 100, 1) } else { 0 }
+    $errorPercent = if ($totalComponents -gt 0) { [Math]::Round(($stats.ERROR / $totalComponents) * 100, 1) } else { 0 }
+    $neverRunPercent = if ($totalComponents -gt 0) { [Math]::Round(($stats.NEVER_RUN / $totalComponents) * 100, 1) } else { 0 }
+    $enforcedPercent = if ($totalComponents -gt 0) { [Math]::Round(($stats.ENFORCED / $totalComponents) * 100, 1) } else { 0 }
+    
     # Determine overall status
     $overallStatus = "STABLE"
     $statusColor = "Green"
     $statusSymbol = "♥"
     
-    if ($components.Count -gt 0) {
-        $errorComponents = $components | Where-Object { 
-            $data = if ($_.Value -is [PSCustomObject]) { $_.Value } else { $_.Value }
-            $data.status -eq "ERROR" 
-        }
-        if ($errorComponents.Count -gt 0) {
-            $overallStatus = "DEGRADED"
-            $statusColor = "Red"
-            $statusSymbol = "!"
-        } elseif ($components.Count -lt 5) {
-            $overallStatus = "INITIALIZING"
-            $statusColor = "Yellow"
-            $statusSymbol = "◯"
-        }
-    } else {
+    if ($stats.ERROR -gt 0) {
+        $overallStatus = "DEGRADED"
+        $statusColor = "Red"
+        $statusSymbol = "!"
+    } elseif ($stats.ACTIVE -eq 0 -and $stats.NEVER_RUN -eq $totalComponents) {
         $overallStatus = "NO DATA"
         $statusColor = "Yellow"
         $statusSymbol = "?"
+    } elseif ($stats.ACTIVE -lt ($totalComponents * 0.5)) {
+        $overallStatus = "INITIALIZING"
+        $statusColor = "Yellow"
+        $statusSymbol = "◯"
     }
     
     # Display header
@@ -365,32 +583,27 @@ function Invoke-OrchestratorPulseView {
     Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
     Write-Host ""
     
-    # Group components by category
-    # Handle both hashtable and PSCustomObject formats
-    $components = @()
-    if ($pulseState.components -is [hashtable]) {
-        foreach ($key in $pulseState.components.Keys) {
-            $components += [PSCustomObject]@{
-                Name = $key
-                Value = $pulseState.components[$key]
-            }
-        }
-    } elseif ($pulseState.components -is [PSCustomObject]) {
-        $components = $pulseState.components.PSObject.Properties | ForEach-Object {
-            [PSCustomObject]@{
-                Name = $_.Name
-                Value = $_.Value
-            }
-        }
-    } else {
-        # Fallback: try to enumerate
-        $components = $pulseState.components | Get-Member -MemberType NoteProperty | ForEach-Object {
-            [PSCustomObject]@{
-                Name = $_.Name
-                Value = $pulseState.components.$($_.Name)
-            }
-        }
+    # Display Executive Summary (خلاصة تنفيذية)
+    Write-Host "[EXECUTIVE SUMMARY]" -ForegroundColor Cyan
+    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+    Write-Host "Total Components    : $totalComponents" -ForegroundColor White
+    Write-Host ""
+    Write-Host "Component Status:" -ForegroundColor Yellow
+    Write-Host "  ♥ ACTIVE          : $($stats.ACTIVE) ($activePercent%)" -ForegroundColor Green
+    if ($stats.ENFORCED -gt 0) {
+        Write-Host "  ✓ ENFORCED        : $($stats.ENFORCED) ($enforcedPercent%)" -ForegroundColor Cyan
     }
+    Write-Host "  ◯ IDLE            : $($stats.IDLE) ($idlePercent%)" -ForegroundColor Yellow
+    Write-Host "  ! ERROR           : $($stats.ERROR) ($errorPercent%)" -ForegroundColor $(if ($stats.ERROR -gt 0) { "Red" } else { "Gray" })
+    Write-Host "  ? NEVER_RUN       : $($stats.NEVER_RUN) ($neverRunPercent%)" -ForegroundColor $(if ($stats.NEVER_RUN -gt 0) { "Yellow" } else { "Gray" })
+    Write-Host ""
+    
+    # Health indicator
+    $healthPercent = $activePercent + $enforcedPercent
+    $healthColor = if ($healthPercent -ge 80) { "Green" } elseif ($healthPercent -ge 50) { "Yellow" } else { "Red" }
+    Write-Host "Overall Health      : $healthPercent% active/enforced" -ForegroundColor $healthColor
+    Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan
+    Write-Host ""
     
     # Helper function to display component
     function Display-Component {
@@ -550,44 +763,29 @@ function Invoke-OrchestratorPulseView {
         -Components $components `
         -ExpectedComponents $expectedComponents
     
-    # 7. Summary
+    # 7. Summary (using pre-calculated statistics)
     Write-Host "[SUMMARY]" -ForegroundColor Yellow
-    $activeCount = ($components | Where-Object { 
-        $data = if ($_.Value -is [PSCustomObject]) { $_.Value } else { $_.Value }
-        $data.status -eq "ACTIVE" 
-    }).Count
-    $idleCount = ($components | Where-Object { 
-        $data = if ($_.Value -is [PSCustomObject]) { $_.Value } else { $_.Value }
-        $data.status -eq "IDLE" 
-    }).Count
-    $errorCount = ($components | Where-Object { 
-        $data = if ($_.Value -is [PSCustomObject]) { $_.Value } else { $_.Value }
-        $data.status -eq "ERROR" 
-    }).Count
-    $neverRunCount = ($components | Where-Object { 
-        $data = if ($_.Value -is [PSCustomObject]) { $_.Value } else { $_.Value }
-        $data.status -eq "NEVER_RUN" 
-    }).Count
+    Write-Host "  Orchestrator Status : $statusSymbol $overallStatus" -ForegroundColor $statusColor
+    Write-Host "  Total Components    : $totalComponents" -ForegroundColor White
+    Write-Host "  Active/Enforced     : $($stats.ACTIVE + $stats.ENFORCED) ($healthPercent%)" -ForegroundColor Green
+    Write-Host "  Idle                : $($stats.IDLE) ($idlePercent%)" -ForegroundColor $(if ($stats.IDLE -gt 0) { "Yellow" } else { "Gray" })
+    Write-Host "  Error               : $($stats.ERROR) ($errorPercent%)" -ForegroundColor $(if ($stats.ERROR -gt 0) { "Red" } else { "Gray" })
+    Write-Host "  Never Run           : $($stats.NEVER_RUN) ($neverRunPercent%)" -ForegroundColor $(if ($stats.NEVER_RUN -gt 0) { "Yellow" } else { "Gray" })
     
-    # Determine summary status
-    $summaryStatus = if ($errorCount -gt 0) { "DEGRADED" } elseif ($activeCount -gt 0) { "HEALTHY" } else { "NO DATA" }
-    $summarySymbol = if ($errorCount -gt 0) { "!" } elseif ($activeCount -gt 0) { "♥" } else { "?" }
-    $summaryColor = if ($errorCount -gt 0) { "Red" } elseif ($activeCount -gt 0) { "Green" } else { "Yellow" }
-    
-    Write-Host "  Orchestrator Status : $summarySymbol $summaryStatus" -ForegroundColor $summaryColor
-    Write-Host "  Components          : $activeCount ACTIVE, $idleCount IDLE, $errorCount ERROR, $neverRunCount NEVER_RUN" -ForegroundColor White
+    # Self-Healing status
     if ($components.Count -gt 0) {
         $healingComponents = $components | Where-Object { $_.Name -match "SelfHealing" }
         if ($healingComponents.Count -gt 0) {
             $healingData = if ($healingComponents[0].Value -is [PSCustomObject]) { $healingComponents[0].Value } else { $healingComponents[0].Value }
             $healingStatus = if ($healingData.status) { $healingData.status } else { "UNKNOWN" }
-            Write-Host "  Self-Healing        : $healingStatus" -ForegroundColor $(if ($healingStatus -eq "READY" -or $healingStatus -eq "HEALTHY") { "Green" } else { "Yellow" })
+            Write-Host "  Self-Healing        : $healingStatus" -ForegroundColor $(if ($healingStatus -eq "ACTIVE" -or $healingStatus -eq "READY") { "Green" } else { "Yellow" })
         } else {
             Write-Host "  Self-Healing        : NEVER_RUN" -ForegroundColor Yellow
         }
     } else {
         Write-Host "  Self-Healing        : NO DATA" -ForegroundColor Yellow
     }
+    
     Write-Host "  Mode                : $currentMode" -ForegroundColor White
     Write-Host "  Human Risk          : NO auto-commit, NO auto-apply" -ForegroundColor Green
     Write-Host "══════════════════════════════════════════════" -ForegroundColor Cyan

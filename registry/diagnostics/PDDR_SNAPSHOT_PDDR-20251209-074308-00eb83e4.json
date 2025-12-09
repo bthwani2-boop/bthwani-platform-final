@@ -1,0 +1,2307 @@
+{
+  "reportName": "Platform Deep Diagnostic Report (PDDR)",
+  "version": "1.0",
+  "meta": {
+    "snapshotId": "PDDR-20251209-074308-00eb83e4",
+    "createdAt": "2025-12-09T07:43:08.4254605+03:00",
+    "createdBy": "PDDR Engine",
+    "branch": "clean03",
+    "commitHash": "45ff8860169a5e8caf258806f78cce6b1f67fcc0",
+    "environment": "local",
+    "constraints": [],
+    "assumptions": [],
+    "overallStatus": "BROKEN",
+    "globalProgressScore": 59.07,
+    "confidenceLevel": "High",
+    "riskIndex": 0,
+    "maturityIndex": 0,
+    "stabilityIndex": 0,
+    "benchmarkBaselineRef": "PDDR-20251209-073510-a5f1d11b",
+    "snapshotHash": "20751E4666353774F2BF43C9F9DF5654EC9BCADEE6FB4E789BAC038F64C78471"
+  },
+  "sections": [
+    {
+      "sectionId": 0,
+      "sectionName": "Meta & Source",
+      "sectionScore": 10,
+      "status": "OK",
+      "summary": "PDDR metadata and source information",
+      "metrics": {
+        "repoRoot": "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform",
+        "snapshotId": "PDDR-20251209-074308-00eb83e4",
+        "commitHash": "45ff8860169a5e8caf258806f78cce6b1f67fcc0",
+        "branch": "clean03"
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 1,
+      "sectionName": "Executive Summary",
+      "sectionScore": 5.60,
+      "status": "BROKEN",
+      "summary": "Platform diagnostic summary: Average score 5.60/10, 2 critical issues, 25 warnings",
+      "metrics": {
+        "criticalIssues": 2,
+        "globalCoverageSnapshot": {
+          "servicesCount": 14,
+          "servicesCoverage": 92.86,
+          "appsCount": 4,
+          "appsCoverage": 0,
+          "surfacesCount": 21,
+          "surfacesCoverage": 0,
+          "totalOperations": 0,
+          "operationsParity": 0,
+          "traceabilityScore": 0,
+          "testsCoverage": 14.0
+        },
+        "highIssues": 17,
+        "warnings": 25,
+        "lowIssues": 0,
+        "top5Gaps": [
+          {
+            "id": "OAS-002",
+            "title": "Master OpenAPI missing",
+            "description": "Master_OpenAPI.yaml not found",
+            "severityLevel": "Critical",
+            "impactRadius": "OpenAPI",
+            "affectedLayers": [
+              "OpenAPI",
+              "Operations"
+            ],
+            "evidenceRefs": []
+          },
+          {
+            "id": "TRACE-002",
+            "title": "Traceability file missing",
+            "description": "Master_TRACEABILITY.csv not found",
+            "severityLevel": "Critical",
+            "impactRadius": "Traceability",
+            "affectedLayers": [
+              "Traceability"
+            ],
+            "evidenceRefs": []
+          },
+          {
+            "id": "BE-srv-amn-002",
+            "title": "Main module missing in srv-amn",
+            "description": "Expected srv-amn.module.ts not found. This is required for NestJS module registration.",
+            "severityLevel": "High",
+            "impactRadius": "Service",
+            "affectedLayers": [
+              "Backend",
+              "srv-amn"
+            ],
+            "evidenceRefs": []
+          },
+          {
+            "id": "BE-srv-arb-002",
+            "title": "Main module missing in srv-arb",
+            "description": "Expected srv-arb.module.ts not found. This is required for NestJS module registration.",
+            "severityLevel": "High",
+            "impactRadius": "Service",
+            "affectedLayers": [
+              "Backend",
+              "srv-arb"
+            ],
+            "evidenceRefs": []
+          },
+          {
+            "id": "BE-srv-assets-002",
+            "title": "Main module missing in srv-assets",
+            "description": "Expected srv-assets.module.ts not found. This is required for NestJS module registration.",
+            "severityLevel": "High",
+            "impactRadius": "Service",
+            "affectedLayers": [
+              "Backend",
+              "srv-assets"
+            ],
+            "evidenceRefs": []
+          }
+        ],
+        "totalSections": 18,
+        "mediumIssues": 8,
+        "averageScore": 5.60,
+        "top3Scenarios": [
+          {
+            "title": "Master OpenAPI missing",
+            "description": "Master_OpenAPI.yaml not found",
+            "severity": "Critical",
+            "affectedLayers": "OpenAPI, Operations",
+            "impact": null
+          },
+          {
+            "title": "Main module missing in srv-amn",
+            "description": "Expected srv-amn.module.ts not found. This is required for NestJS module registration.",
+            "severity": "High",
+            "affectedLayers": "Backend, srv-amn",
+            "impact": null
+          },
+          {
+            "title": "Main module missing in srv-arb",
+            "description": "Expected srv-arb.module.ts not found. This is required for NestJS module registration.",
+            "severity": "High",
+            "affectedLayers": "Backend, srv-arb",
+            "impact": null
+          }
+        ],
+        "top5Strengths": [
+          {
+            "sectionId": 0,
+            "sectionName": "Meta & Source",
+            "score": 10,
+            "status": "OK"
+          },
+          {
+            "sectionId": 2,
+            "sectionName": "Methodology",
+            "score": 10,
+            "status": "OK"
+          },
+          {
+            "sectionId": 4,
+            "sectionName": "Repository Structure & Inventory Diagnostics",
+            "score": 10.0,
+            "status": "OK"
+          },
+          {
+            "sectionId": 8,
+            "sectionName": "Web Surfaces Diagnostics",
+            "score": 10.0,
+            "status": "OK"
+          },
+          {
+            "sectionId": 17,
+            "sectionName": "Appendices",
+            "score": 10,
+            "status": "OK"
+          }
+        ]
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 2,
+      "sectionName": "Methodology",
+      "sectionScore": 10,
+      "status": "OK",
+      "summary": "Cross-Layer Deep Audit Framework with Zero-Omission Protocol",
+      "methodology": {
+        "techniques": [
+          "Scenario-based Diagnostics",
+          "Reverse Logic Reasoning",
+          "Failure Injection Scenarios",
+          "Error Propagation Tracking",
+          "Data Confidence Matrix"
+        ],
+        "protocol": "Zero-Omission",
+        "dataSources": [
+          "Live repository code (Git-tracked)",
+          "Master_Operations_Universe",
+          "Master_TRACEABILITY",
+          "Screens Catalog",
+          "SSOT_INDEX",
+          "Runtime Vars Catalog",
+          "OpenAPI Files",
+          "CI logs / Coverage reports",
+          "DB migrations",
+          "Dashboard definitions"
+        ],
+        "framework": "Cross-Layer Deep Audit"
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 3,
+      "sectionName": "Layer Scores Overview",
+      "sectionScore": 5.67,
+      "status": "OK",
+      "summary": "Overview of all layer scores",
+      "layers": [
+        {
+          "layerName": "Repository Structure & Inventory Diagnostics",
+          "sectionScore": 10.0,
+          "status": "OK"
+        },
+        {
+          "layerName": "OpenAPI & Operations Diagnostics",
+          "sectionScore": 0.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Backend Service Diagnostics",
+          "sectionScore": 5.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Frontend Apps Diagnostics",
+          "sectionScore": 6.0,
+          "status": "DEGRADED"
+        },
+        {
+          "layerName": "Web Surfaces Diagnostics",
+          "sectionScore": 10.0,
+          "status": "OK"
+        },
+        {
+          "layerName": "Traceability Diagnostics",
+          "sectionScore": 0.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Governance & Runtime Diagnostics",
+          "sectionScore": 8.0,
+          "status": "OK"
+        },
+        {
+          "layerName": "Infrastructure Diagnostics",
+          "sectionScore": 5.0,
+          "status": "BROKEN"
+        },
+        {
+          "layerName": "Tests & Quality Diagnostics",
+          "sectionScore": 7.0,
+          "status": "DEGRADED"
+        }
+      ],
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 4,
+      "sectionName": "Repository Structure & Inventory Diagnostics",
+      "sectionScore": 10.0,
+      "status": "OK",
+      "summary": "Repository structure analysis: 3266 Git files, Inventory parity: 99%, Missing SSoT artifacts: 2",
+      "metrics": {
+        "repoTreeAlignment": 100,
+        "totalFilesInventoryTXT": 3243,
+        "totalFilesInventoryJSON": 3243,
+        "missingSSoTArtifacts": [
+          "Master_TRACEABILITY",
+          "Screens_Catalog"
+        ],
+        "totalFilesGit": 3266,
+        "inventoryParityScore": 99.0
+      },
+      "issues": [
+        {
+          "id": "SSOT-001",
+          "title": "SSoT artifact missing: Master_TRACEABILITY",
+          "description": "File not found: C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_TRACEABILITY.csv",
+          "severityLevel": "High",
+          "impactRadius": "SSoT",
+          "affectedLayers": [
+            "SSoT",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "SSOT-001",
+          "title": "SSoT artifact missing: Screens_Catalog",
+          "description": "File not found: C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\master\\Master_SCREENS.csv",
+          "severityLevel": "High",
+          "impactRadius": "SSoT",
+          "affectedLayers": [
+            "SSoT",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": []
+    },
+    {
+      "sectionId": 5,
+      "sectionName": "OpenAPI & Operations Diagnostics",
+      "sectionScore": 0.0,
+      "status": "BROKEN",
+      "summary": "OpenAPI analysis: 0 operations in Master OpenAPI, 3425 operations in Universe, 0 without serviceCode, Average parity: 0%, Operations only in OpenAPI: 0, Operations only in Backend: 0",
+      "metrics": {
+        "totalOpsOnlyInOpenAPI": 0,
+        "operationsWithoutServiceCode": 0,
+        "totalOperations": 0,
+        "perServiceAnalysis": null,
+        "averageParityPercentage": 0,
+        "operationsInUniverse": 3425,
+        "openapiDiscoveryCompleteness": 0,
+        "totalOpsOnlyInBackend": 0,
+        "totalOpsUnused": 0
+      },
+      "issues": [
+        {
+          "id": "OAS-002",
+          "title": "Master OpenAPI missing",
+          "description": "Master_OpenAPI.yaml not found",
+          "severityLevel": "Critical",
+          "impactRadius": "OpenAPI",
+          "affectedLayers": [
+            "OpenAPI",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": []
+    },
+    {
+      "sectionId": 6,
+      "sectionName": "Backend Service Diagnostics",
+      "sectionScore": 5.0,
+      "status": "BROKEN",
+      "summary": "Backend analysis: 14 services found, 13 with controllers, Routes coverage: 92.86%, Average OpenAPI parity: 0%",
+      "metrics": {
+        "services": [
+          {
+            "name": "srv-amn",
+            "path": "services\\srv-amn",
+            "controllers": 3,
+            "services": 9,
+            "modules": 1,
+            "entities": 8,
+            "dtos": 17,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-arb",
+            "path": "services\\srv-arb",
+            "controllers": 6,
+            "services": 9,
+            "modules": 1,
+            "entities": 6,
+            "dtos": 15,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-assets",
+            "path": "services\\srv-assets",
+            "controllers": 4,
+            "services": 4,
+            "modules": 1,
+            "entities": 3,
+            "dtos": 3,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-controlplane",
+            "path": "services\\srv-controlplane",
+            "controllers": 6,
+            "services": 5,
+            "modules": 1,
+            "entities": 5,
+            "dtos": 4,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-dsh",
+            "path": "services\\srv-dsh",
+            "controllers": 25,
+            "services": 26,
+            "modules": 2,
+            "entities": 28,
+            "dtos": 17,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-esf",
+            "path": "services\\srv-esf",
+            "controllers": 4,
+            "services": 8,
+            "modules": 1,
+            "entities": 6,
+            "dtos": 11,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-fin",
+            "path": "services\\srv-fin",
+            "controllers": 4,
+            "services": 5,
+            "modules": 2,
+            "entities": 5,
+            "dtos": 6,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-hr",
+            "path": "services\\srv-hr",
+            "controllers": 12,
+            "services": 4,
+            "modules": 1,
+            "entities": 12,
+            "dtos": 18,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-knz",
+            "path": "services\\srv-knz",
+            "controllers": 11,
+            "services": 15,
+            "modules": 1,
+            "entities": 8,
+            "dtos": 30,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-kwd",
+            "path": "services\\srv-kwd",
+            "controllers": 3,
+            "services": 6,
+            "modules": 1,
+            "entities": 6,
+            "dtos": 13,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-mrf",
+            "path": "services\\srv-mrf",
+            "controllers": 4,
+            "services": 7,
+            "modules": 1,
+            "entities": 5,
+            "dtos": 11,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-shared",
+            "path": "services\\srv-shared",
+            "controllers": 0,
+            "services": 4,
+            "modules": 0,
+            "entities": 1,
+            "dtos": 0,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-snd",
+            "path": "services\\srv-snd",
+            "controllers": 4,
+            "services": 10,
+            "modules": 1,
+            "entities": 12,
+            "dtos": 15,
+            "hasMainModule": false,
+            "hasMainService": false
+          },
+          {
+            "name": "srv-wlt",
+            "path": "services\\srv-wlt",
+            "controllers": 10,
+            "services": 19,
+            "modules": 1,
+            "entities": 10,
+            "dtos": 10,
+            "hasMainModule": false,
+            "hasMainService": false
+          }
+        ],
+        "servicesWithControllers": 13,
+        "averageOpenAPIParity": 0.0,
+        "backendRoutesCoverage": 92.86,
+        "detailedServices": [
+          {
+            "serviceCode": "AMN",
+            "serviceName": "srv-amn",
+            "path": "services\\srv-amn",
+            "controllersCount": 3,
+            "servicesCount": 9,
+            "modulesCount": 1,
+            "entitiesCount": 8,
+            "dtoCount": 17,
+            "routesCount": 25.0,
+            "guardedRoutesCount": 25,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 25.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 25,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "ARB",
+            "serviceName": "srv-arb",
+            "path": "services\\srv-arb",
+            "controllersCount": 6,
+            "servicesCount": 9,
+            "modulesCount": 1,
+            "entitiesCount": 6,
+            "dtoCount": 15,
+            "routesCount": 26.0,
+            "guardedRoutesCount": 26,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 26.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 26,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "ASSETS",
+            "serviceName": "srv-assets",
+            "path": "services\\srv-assets",
+            "controllersCount": 4,
+            "servicesCount": 4,
+            "modulesCount": 1,
+            "entitiesCount": 3,
+            "dtoCount": 3,
+            "routesCount": 16.0,
+            "guardedRoutesCount": 14,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 16.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 16,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "CONTROLPLANE",
+            "serviceName": "srv-controlplane",
+            "path": "services\\srv-controlplane",
+            "controllersCount": 6,
+            "servicesCount": 5,
+            "modulesCount": 1,
+            "entitiesCount": 5,
+            "dtoCount": 4,
+            "routesCount": 30.0,
+            "guardedRoutesCount": 11,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 30.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 30,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "DSH",
+            "serviceName": "srv-dsh",
+            "path": "services\\srv-dsh",
+            "controllersCount": 25,
+            "servicesCount": 26,
+            "modulesCount": 2,
+            "entitiesCount": 28,
+            "dtoCount": 17,
+            "routesCount": 199.0,
+            "guardedRoutesCount": 175,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 199.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 199,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "ESF",
+            "serviceName": "srv-esf",
+            "path": "services\\srv-esf",
+            "controllersCount": 4,
+            "servicesCount": 8,
+            "modulesCount": 1,
+            "entitiesCount": 6,
+            "dtoCount": 11,
+            "routesCount": 19.0,
+            "guardedRoutesCount": 0,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 19.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 19,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "FIN",
+            "serviceName": "srv-fin",
+            "path": "services\\srv-fin",
+            "controllersCount": 4,
+            "servicesCount": 5,
+            "modulesCount": 2,
+            "entitiesCount": 5,
+            "dtoCount": 6,
+            "routesCount": 13.0,
+            "guardedRoutesCount": 0,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 13.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 13,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "HR",
+            "serviceName": "srv-hr",
+            "path": "services\\srv-hr",
+            "controllersCount": 12,
+            "servicesCount": 4,
+            "modulesCount": 1,
+            "entitiesCount": 12,
+            "dtoCount": 18,
+            "routesCount": 32.0,
+            "guardedRoutesCount": 31,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 32.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 32,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "KNZ",
+            "serviceName": "srv-knz",
+            "path": "services\\srv-knz",
+            "controllersCount": 11,
+            "servicesCount": 15,
+            "modulesCount": 1,
+            "entitiesCount": 8,
+            "dtoCount": 30,
+            "routesCount": 43.0,
+            "guardedRoutesCount": 0,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 43.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 43,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "KWD",
+            "serviceName": "srv-kwd",
+            "path": "services\\srv-kwd",
+            "controllersCount": 3,
+            "servicesCount": 6,
+            "modulesCount": 1,
+            "entitiesCount": 6,
+            "dtoCount": 13,
+            "routesCount": 15.0,
+            "guardedRoutesCount": 0,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 15.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 15,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "MRF",
+            "serviceName": "srv-mrf",
+            "path": "services\\srv-mrf",
+            "controllersCount": 4,
+            "servicesCount": 7,
+            "modulesCount": 1,
+            "entitiesCount": 5,
+            "dtoCount": 11,
+            "routesCount": 20.0,
+            "guardedRoutesCount": 19,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 20.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 20,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "SHARED",
+            "serviceName": "srv-shared",
+            "path": "services\\srv-shared",
+            "controllersCount": 0,
+            "servicesCount": 4,
+            "modulesCount": 0,
+            "entitiesCount": 1,
+            "dtoCount": 0,
+            "routesCount": 0.0,
+            "guardedRoutesCount": 0,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 0.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 0,
+            "parityOpsBackendVsOpenAPI": 0,
+            "serviceScore": 3.0,
+            "serviceStatus": "BROKEN"
+          },
+          {
+            "serviceCode": "SND",
+            "serviceName": "srv-snd",
+            "path": "services\\srv-snd",
+            "controllersCount": 4,
+            "servicesCount": 10,
+            "modulesCount": 1,
+            "entitiesCount": 12,
+            "dtoCount": 15,
+            "routesCount": 19.0,
+            "guardedRoutesCount": 19,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 19.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 19,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          },
+          {
+            "serviceCode": "WLT",
+            "serviceName": "srv-wlt",
+            "path": "services\\srv-wlt",
+            "controllersCount": 10,
+            "servicesCount": 19,
+            "modulesCount": 1,
+            "entitiesCount": 10,
+            "dtoCount": 10,
+            "routesCount": 33.0,
+            "guardedRoutesCount": 33,
+            "openapiOpsCount": 0,
+            "opsImplementedInBackend": 33.0,
+            "opsMatched": 0,
+            "opsOnlyInOpenAPI": 0,
+            "opsOnlyInCode": 33,
+            "parityOpsBackendVsOpenAPI": 0.0,
+            "serviceScore": 7.0,
+            "serviceStatus": "DEGRADED"
+          }
+        ],
+        "totalServices": 14
+      },
+      "issues": [
+        {
+          "id": "BE-srv-amn-002",
+          "title": "Main module missing in srv-amn",
+          "description": "Expected srv-amn.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-amn"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-arb-002",
+          "title": "Main module missing in srv-arb",
+          "description": "Expected srv-arb.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-arb"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-assets-002",
+          "title": "Main module missing in srv-assets",
+          "description": "Expected srv-assets.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-assets"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-controlplane-002",
+          "title": "Main module missing in srv-controlplane",
+          "description": "Expected srv-controlplane.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-controlplane"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-dsh-002",
+          "title": "Main module missing in srv-dsh",
+          "description": "Expected srv-dsh.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-dsh"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-esf-002",
+          "title": "Main module missing in srv-esf",
+          "description": "Expected srv-esf.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-esf"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-fin-002",
+          "title": "Main module missing in srv-fin",
+          "description": "Expected srv-fin.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-fin"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-hr-002",
+          "title": "Main module missing in srv-hr",
+          "description": "Expected srv-hr.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-hr"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-knz-002",
+          "title": "Main module missing in srv-knz",
+          "description": "Expected srv-knz.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-knz"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-kwd-002",
+          "title": "Main module missing in srv-kwd",
+          "description": "Expected srv-kwd.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-kwd"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-mrf-002",
+          "title": "Main module missing in srv-mrf",
+          "description": "Expected srv-mrf.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-mrf"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-shared-001",
+          "title": "No controllers found in srv-shared",
+          "description": "Service srv-shared has no controller files. Expected at least one controller to expose API endpoints.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-shared"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-shared-002",
+          "title": "Main module missing in srv-shared",
+          "description": "Expected srv-shared.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-shared"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-shared-004",
+          "title": "No DTOs found in srv-shared",
+          "description": "Service srv-shared has no DTO files. DTOs are recommended for API request/response validation.",
+          "severityLevel": "Medium",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-shared"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-snd-002",
+          "title": "Main module missing in srv-snd",
+          "description": "Expected srv-snd.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-snd"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "BE-srv-wlt-002",
+          "title": "Main module missing in srv-wlt",
+          "description": "Expected srv-wlt.module.ts not found. This is required for NestJS module registration.",
+          "severityLevel": "High",
+          "impactRadius": "Service",
+          "affectedLayers": [
+            "Backend",
+            "srv-wlt"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": [
+        {
+          "id": "NA-BE-srv-amn-002",
+          "title": "Create main module for srv-amn",
+          "description": "Create srv-amn.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-amn"
+        },
+        {
+          "id": "NA-BE-srv-arb-002",
+          "title": "Create main module for srv-arb",
+          "description": "Create srv-arb.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-arb"
+        },
+        {
+          "id": "NA-BE-srv-assets-002",
+          "title": "Create main module for srv-assets",
+          "description": "Create srv-assets.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-assets"
+        },
+        {
+          "id": "NA-BE-srv-controlplane-002",
+          "title": "Create main module for srv-controlplane",
+          "description": "Create srv-controlplane.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-controlplane"
+        },
+        {
+          "id": "NA-BE-srv-dsh-002",
+          "title": "Create main module for srv-dsh",
+          "description": "Create srv-dsh.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-dsh"
+        },
+        {
+          "id": "NA-BE-srv-esf-002",
+          "title": "Create main module for srv-esf",
+          "description": "Create srv-esf.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-esf"
+        },
+        {
+          "id": "NA-BE-srv-fin-002",
+          "title": "Create main module for srv-fin",
+          "description": "Create srv-fin.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-fin"
+        },
+        {
+          "id": "NA-BE-srv-hr-002",
+          "title": "Create main module for srv-hr",
+          "description": "Create srv-hr.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-hr"
+        },
+        {
+          "id": "NA-BE-srv-knz-002",
+          "title": "Create main module for srv-knz",
+          "description": "Create srv-knz.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-knz"
+        },
+        {
+          "id": "NA-BE-srv-kwd-002",
+          "title": "Create main module for srv-kwd",
+          "description": "Create srv-kwd.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-kwd"
+        },
+        {
+          "id": "NA-BE-srv-mrf-002",
+          "title": "Create main module for srv-mrf",
+          "description": "Create srv-mrf.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-mrf"
+        },
+        {
+          "id": "NA-BE-srv-shared-001",
+          "title": "Add controllers to srv-shared",
+          "description": "Create at least one controller file (*.controller.ts) in srv-shared to expose API endpoints",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables API endpoints for srv-shared, improves routes coverage"
+        },
+        {
+          "id": "NA-BE-srv-shared-002",
+          "title": "Create main module for srv-shared",
+          "description": "Create srv-shared.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-shared"
+        },
+        {
+          "id": "NA-BE-srv-snd-002",
+          "title": "Create main module for srv-snd",
+          "description": "Create srv-snd.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-snd"
+        },
+        {
+          "id": "NA-BE-srv-wlt-002",
+          "title": "Create main module for srv-wlt",
+          "description": "Create srv-wlt.module.ts with proper NestJS module structure",
+          "priority": "High",
+          "waveHint": "Wave 0",
+          "ownerRole": "Backend Developer",
+          "expectedImpact": "Enables proper NestJS module registration for srv-wlt"
+        }
+      ]
+    },
+    {
+      "sectionId": 7,
+      "sectionName": "Frontend Apps Diagnostics",
+      "sectionScore": 6.0,
+      "status": "DEGRADED",
+      "summary": "Frontend analysis: 4 apps found, 308 total screens, 524 API calls, 0 routes, Average screen-to-operation coverage: 0%, Average i18n readiness: 59.31%",
+      "metrics": {
+        "totalApiCalls": 524.0,
+        "averageScreenToOperationCoverage": 0.0,
+        "totalScreens": 308.0,
+        "screensTraceLinkedRatio": 100.0,
+        "totalApps": 4,
+        "detailedApps": [
+          {
+            "appId": "captain",
+            "appName": "app-captain",
+            "path": "apps\\app-captain",
+            "totalScreens": 48,
+            "screensWithAPICalls": 0,
+            "screensWithoutAPICalls": 48,
+            "apiCallsCount": 0,
+            "uniqueOperationsUsed": 0,
+            "routesCount": 0,
+            "screenToOperationLinkCoverage": 0,
+            "navigationCompletenessScore": 0,
+            "errorHandlingPresence": true,
+            "i18nReadinessIndex": 45.83,
+            "appScore": 4.0,
+            "appStatus": "BROKEN"
+          },
+          {
+            "appId": "field",
+            "appName": "app-field",
+            "path": "apps\\app-field",
+            "totalScreens": 36,
+            "screensWithAPICalls": 0,
+            "screensWithoutAPICalls": 36,
+            "apiCallsCount": 0,
+            "uniqueOperationsUsed": 0,
+            "routesCount": 0,
+            "screenToOperationLinkCoverage": 0,
+            "navigationCompletenessScore": 0,
+            "errorHandlingPresence": true,
+            "i18nReadinessIndex": 66.67,
+            "appScore": 5.0,
+            "appStatus": "BROKEN"
+          },
+          {
+            "appId": "partner",
+            "appName": "app-partner",
+            "path": "apps\\app-partner",
+            "totalScreens": 66,
+            "screensWithAPICalls": 0,
+            "screensWithoutAPICalls": 66,
+            "apiCallsCount": 0,
+            "uniqueOperationsUsed": 0,
+            "routesCount": 0,
+            "screenToOperationLinkCoverage": 0,
+            "navigationCompletenessScore": 0,
+            "errorHandlingPresence": true,
+            "i18nReadinessIndex": 27.27,
+            "appScore": 4.0,
+            "appStatus": "BROKEN"
+          },
+          {
+            "appId": "user",
+            "appName": "app-user",
+            "path": "apps\\app-user",
+            "totalScreens": 158,
+            "screensWithAPICalls": 118,
+            "screensWithoutAPICalls": 40,
+            "apiCallsCount": 524,
+            "uniqueOperationsUsed": 0,
+            "routesCount": 0,
+            "screenToOperationLinkCoverage": 0,
+            "navigationCompletenessScore": 0,
+            "errorHandlingPresence": true,
+            "i18nReadinessIndex": 97.47,
+            "appScore": 7.0,
+            "appStatus": "DEGRADED"
+          }
+        ],
+        "totalRoutes": 0.0,
+        "appsWithScreens": 4,
+        "apps": [
+          {
+            "name": "app-captain",
+            "path": "apps\\app-captain",
+            "hasAppJson": false,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 48
+          },
+          {
+            "name": "app-field",
+            "path": "apps\\app-field",
+            "hasAppJson": false,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 36
+          },
+          {
+            "name": "app-partner",
+            "path": "apps\\app-partner",
+            "hasAppJson": false,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 66
+          },
+          {
+            "name": "app-user",
+            "path": "apps\\app-user",
+            "hasAppJson": true,
+            "hasPackageJson": true,
+            "hasNavigation": false,
+            "screensCount": 158
+          }
+        ],
+        "averageI18nReadiness": 59.31
+      },
+      "issues": [
+        {
+          "id": "FE-app-captain-001",
+          "title": "app.json missing in app-captain",
+          "description": "app.json not found in app-captain. This file is required for Expo/React Native app configuration.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-captain"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-captain-003",
+          "title": "Navigation not found in app-captain",
+          "description": "No navigation files found in app-captain. Navigation is required for screen routing.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-captain"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-field-001",
+          "title": "app.json missing in app-field",
+          "description": "app.json not found in app-field. This file is required for Expo/React Native app configuration.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-field"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-field-003",
+          "title": "Navigation not found in app-field",
+          "description": "No navigation files found in app-field. Navigation is required for screen routing.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-field"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-partner-001",
+          "title": "app.json missing in app-partner",
+          "description": "app.json not found in app-partner. This file is required for Expo/React Native app configuration.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-partner"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-partner-003",
+          "title": "Navigation not found in app-partner",
+          "description": "No navigation files found in app-partner. Navigation is required for screen routing.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-partner"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "FE-app-user-003",
+          "title": "Navigation not found in app-user",
+          "description": "No navigation files found in app-user. Navigation is required for screen routing.",
+          "severityLevel": "Medium",
+          "impactRadius": "App",
+          "affectedLayers": [
+            "Frontend",
+            "app-user"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": [
+        {
+          "id": "NA-FE-app-captain-001",
+          "title": "Add app.json to app-captain",
+          "description": "Create app.json file with proper Expo/React Native configuration for app-captain",
+          "priority": "Medium",
+          "waveHint": "Wave 1",
+          "ownerRole": "Frontend Developer",
+          "expectedImpact": "Enables proper app configuration for app-captain"
+        },
+        {
+          "id": "NA-FE-app-field-001",
+          "title": "Add app.json to app-field",
+          "description": "Create app.json file with proper Expo/React Native configuration for app-field",
+          "priority": "Medium",
+          "waveHint": "Wave 1",
+          "ownerRole": "Frontend Developer",
+          "expectedImpact": "Enables proper app configuration for app-field"
+        },
+        {
+          "id": "NA-FE-app-partner-001",
+          "title": "Add app.json to app-partner",
+          "description": "Create app.json file with proper Expo/React Native configuration for app-partner",
+          "priority": "Medium",
+          "waveHint": "Wave 1",
+          "ownerRole": "Frontend Developer",
+          "expectedImpact": "Enables proper app configuration for app-partner"
+        }
+      ]
+    },
+    {
+      "sectionId": 8,
+      "sectionName": "Web Surfaces Diagnostics",
+      "sectionScore": 10.0,
+      "status": "OK",
+      "summary": "Web surfaces analysis: 4 web surfaces, 17 dashboards, Total: 21",
+      "metrics": {
+        "dashboards": [
+          {
+            "name": "admin",
+            "path": "dashboards\\admin"
+          },
+          {
+            "name": "bi",
+            "path": "dashboards\\bi"
+          },
+          {
+            "name": "finance",
+            "path": "dashboards\\finance"
+          },
+          {
+            "name": "fleet",
+            "path": "dashboards\\fleet"
+          },
+          {
+            "name": "hr",
+            "path": "dashboards\\hr"
+          },
+          {
+            "name": "Marketing",
+            "path": "dashboards\\Marketing"
+          },
+          {
+            "name": "observability",
+            "path": "dashboards\\observability"
+          },
+          {
+            "name": "operation",
+            "path": "dashboards\\operation"
+          },
+          {
+            "name": "partner",
+            "path": "dashboards\\partner"
+          },
+          {
+            "name": "platform",
+            "path": "dashboards\\platform"
+          },
+          {
+            "name": "products",
+            "path": "dashboards\\products"
+          },
+          {
+            "name": "repository",
+            "path": "dashboards\\repository"
+          },
+          {
+            "name": "security",
+            "path": "dashboards\\security"
+          },
+          {
+            "name": "services",
+            "path": "dashboards\\services"
+          },
+          {
+            "name": "ssot",
+            "path": "dashboards\\ssot"
+          },
+          {
+            "name": "support",
+            "path": "dashboards\\support"
+          },
+          {
+            "name": "tech-xp",
+            "path": "dashboards\\tech-xp"
+          }
+        ],
+        "totalSurfaces": 21,
+        "dashboardsCount": 17,
+        "surfaces": [
+          {
+            "name": "dashboards",
+            "path": "web\\dashboards",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 3,
+            "componentsCount": 35
+          },
+          {
+            "name": "examples",
+            "path": "web\\examples",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 1,
+            "componentsCount": 2
+          },
+          {
+            "name": "webapp",
+            "path": "web\\webapp",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 11,
+            "componentsCount": 27
+          },
+          {
+            "name": "website",
+            "path": "web\\website",
+            "hasPackageJson": true,
+            "hasNextConfig": true,
+            "pagesCount": 16,
+            "componentsCount": 25
+          }
+        ],
+        "webSurfacesCount": 4
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 9,
+      "sectionName": "Traceability Diagnostics",
+      "sectionScore": 0.0,
+      "status": "BROKEN",
+      "summary": "Traceability analysis: 0 total traces, 0 operations with screens, 0 unique screens, Accuracy: 0%",
+      "metrics": {
+        "totalTraces": 0,
+        "operationsWithScreens": 0,
+        "traceAccuracyScore": 0,
+        "screensWithOperations": 0
+      },
+      "issues": [
+        {
+          "id": "TRACE-002",
+          "title": "Traceability file missing",
+          "description": "Master_TRACEABILITY.csv not found",
+          "severityLevel": "Critical",
+          "impactRadius": "Traceability",
+          "affectedLayers": [
+            "Traceability"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "nextActions": [
+        {
+          "id": "NA-TRACE-001",
+          "title": "Improve traceability coverage",
+          "description": "Link more operations to screens in Master_TRACEABILITY.csv",
+          "priority": "High",
+          "waveHint": "Wave 1",
+          "ownerRole": "Engineer",
+          "expectedImpact": "Improves section score and platform health"
+        }
+      ]
+    },
+    {
+      "sectionId": 10,
+      "sectionName": "Governance & Runtime Diagnostics",
+      "sectionScore": 8.0,
+      "status": "OK",
+      "summary": "Governance analysis: Guards present: True, SSoT Index: True, Runtime vars: 0",
+      "metrics": {
+        "runtimeVarsAlignmentScore": 0,
+        "guardsPresent": true,
+        "runtimeVarsCount": 0,
+        "ssotIndexPresent": true
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 11,
+      "sectionName": "Infrastructure Diagnostics",
+      "sectionScore": 5.0,
+      "status": "BROKEN",
+      "summary": "Infrastructure analysis: 0 migrations, 8 CI workflows, 0 env templates",
+      "metrics": {
+        "migrationsCount": 0,
+        "ciCoverageScore": 100,
+        "envTemplatesCount": 0,
+        "ciWorkflowsCount": 8,
+        "dbMigrationsCompletenessScore": 50
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 12,
+      "sectionName": "Tests & Quality Diagnostics",
+      "sectionScore": 7.0,
+      "status": "DEGRADED",
+      "summary": "Tests analysis: 140 test files (37 .test.ts, 103 .spec.ts), Coverage present: False",
+      "metrics": {
+        "testQualityIndex": 7.0,
+        "totalTestFiles": 140,
+        "testsCoverageApprox": 14.0,
+        "coveragePresent": false,
+        "testFilesCount": 37,
+        "specFilesCount": 103
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 13,
+      "sectionName": "Cross-Layer Consistency & Drift",
+      "sectionScore": 0.0,
+      "status": "BROKEN",
+      "summary": "Cross-layer analysis: Consistency score: 0%, API-Backend: 0%, API-Frontend: 0%, Traceability: 0%",
+      "metrics": {
+        "openAPIOps": 0,
+        "apiBackendConsistency": 0,
+        "apiFrontendConsistency": 0,
+        "frontendScreens": 308.0,
+        "crossLayerConsistencyScore": 0.0,
+        "backendServices": 14,
+        "traceabilityConsistency": 0,
+        "traceabilityOps": 0
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 14,
+      "sectionName": "Red Flags Report",
+      "sectionScore": 9,
+      "status": "BROKEN",
+      "summary": "Critical issues found: 2",
+      "metrics": {
+        "criticalIssuesCount": 2
+      },
+      "redFlags": [
+        {
+          "id": "OAS-002",
+          "title": "Master OpenAPI missing",
+          "description": "Master_OpenAPI.yaml not found",
+          "severityLevel": "Critical",
+          "impactRadius": "OpenAPI",
+          "affectedLayers": [
+            "OpenAPI",
+            "Operations"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "id": "TRACE-002",
+          "title": "Traceability file missing",
+          "description": "Master_TRACEABILITY.csv not found",
+          "severityLevel": "Critical",
+          "impactRadius": "Traceability",
+          "affectedLayers": [
+            "Traceability"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 15,
+      "sectionName": "Readiness Scores & Waves",
+      "sectionScore": 5.05,
+      "status": "BROKEN",
+      "summary": "Readiness analysis: Weighted score: 5.05/10, Last completed: Wave 0, Current: Wave 1, Next: Wave 2",
+      "metrics": {
+        "recommendedNextWave": "Wave 2",
+        "readinessScores": {
+          "Traceability": 0.0,
+          "Tests & Quality": 7.0,
+          "Repository Structure & Inventory": 10.0,
+          "Governance & Runtime": 8.0,
+          "Frontend Apps": 6.0,
+          "Infrastructure": 5.0,
+          "Backend Service": 5.0,
+          "OpenAPI & Operations": 0.0,
+          "Web Surfaces": 10.0
+        },
+        "weightedScore": 5.05,
+        "currentWave": "Wave 1",
+        "lastCompletedWave": "Wave 0"
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 16,
+      "sectionName": "Final Snapshot & Execution Plan",
+      "sectionScore": 0,
+      "status": "UNKNOWN",
+      "summary": "Final snapshot: Global score 0/100, 2 critical issues, 17 high issues, 19 next actions. Projected score after fixes: 0/100",
+      "metrics": {
+        "broken": [
+          {
+            "sectionName": "Executive Summary",
+            "score": 0,
+            "status": "PENDING",
+            "criticalIssues": 0
+          },
+          {
+            "sectionName": "Layer Scores Overview",
+            "score": 0,
+            "status": "PENDING",
+            "criticalIssues": 0
+          },
+          {
+            "sectionName": "OpenAPI & Operations Diagnostics",
+            "score": 0.0,
+            "status": "BROKEN",
+            "criticalIssues": 1
+          },
+          {
+            "sectionName": "Backend Service Diagnostics",
+            "score": 5.0,
+            "status": "BROKEN",
+            "criticalIssues": 0
+          },
+          {
+            "sectionName": "Traceability Diagnostics",
+            "score": 0.0,
+            "status": "BROKEN",
+            "criticalIssues": 1
+          },
+          {
+            "sectionName": "Infrastructure Diagnostics",
+            "score": 5.0,
+            "status": "BROKEN",
+            "criticalIssues": 0
+          },
+          {
+            "sectionName": "Cross-Layer Consistency & Drift",
+            "score": 0.0,
+            "status": "BROKEN",
+            "criticalIssues": 0
+          },
+          {
+            "sectionName": "Readiness Scores & Waves",
+            "score": 5.05,
+            "status": "BROKEN",
+            "criticalIssues": 0
+          }
+        ],
+        "globalProgressScore": 0,
+        "top10Actions": [
+          {
+            "id": "NA-BE-srv-amn-002",
+            "title": "Create main module for srv-amn",
+            "description": "Create srv-amn.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-amn"
+          },
+          {
+            "id": "NA-BE-srv-wlt-002",
+            "title": "Create main module for srv-wlt",
+            "description": "Create srv-wlt.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-wlt"
+          },
+          {
+            "id": "NA-BE-srv-snd-002",
+            "title": "Create main module for srv-snd",
+            "description": "Create srv-snd.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-snd"
+          },
+          {
+            "id": "NA-BE-srv-shared-002",
+            "title": "Create main module for srv-shared",
+            "description": "Create srv-shared.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-shared"
+          },
+          {
+            "id": "NA-BE-srv-shared-001",
+            "title": "Add controllers to srv-shared",
+            "description": "Create at least one controller file (*.controller.ts) in srv-shared to expose API endpoints",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables API endpoints for srv-shared, improves routes coverage"
+          },
+          {
+            "id": "NA-BE-srv-mrf-002",
+            "title": "Create main module for srv-mrf",
+            "description": "Create srv-mrf.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-mrf"
+          },
+          {
+            "id": "NA-BE-srv-knz-002",
+            "title": "Create main module for srv-knz",
+            "description": "Create srv-knz.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-knz"
+          },
+          {
+            "id": "NA-BE-srv-kwd-002",
+            "title": "Create main module for srv-kwd",
+            "description": "Create srv-kwd.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-kwd"
+          },
+          {
+            "id": "NA-BE-srv-fin-002",
+            "title": "Create main module for srv-fin",
+            "description": "Create srv-fin.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-fin"
+          },
+          {
+            "id": "NA-BE-srv-esf-002",
+            "title": "Create main module for srv-esf",
+            "description": "Create srv-esf.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "sectionId": 6,
+            "sectionName": "Backend Service Diagnostics",
+            "expectedImpact": "Enables proper NestJS module registration for srv-esf"
+          }
+        ],
+        "criticalIssues": 2,
+        "projectedGlobalScore": 0,
+        "mediumIssues": 8,
+        "confidenceLevel": "Low",
+        "mediumTermActions": [
+          {
+            "id": "NA-FE-app-captain-001",
+            "title": "Add app.json to app-captain",
+            "description": "Create app.json file with proper Expo/React Native configuration for app-captain",
+            "priority": "Medium",
+            "waveHint": "Wave 1",
+            "ownerRole": "Frontend Developer",
+            "expectedImpact": "Enables proper app configuration for app-captain"
+          },
+          {
+            "id": "NA-FE-app-field-001",
+            "title": "Add app.json to app-field",
+            "description": "Create app.json file with proper Expo/React Native configuration for app-field",
+            "priority": "Medium",
+            "waveHint": "Wave 1",
+            "ownerRole": "Frontend Developer",
+            "expectedImpact": "Enables proper app configuration for app-field"
+          },
+          {
+            "id": "NA-FE-app-partner-001",
+            "title": "Add app.json to app-partner",
+            "description": "Create app.json file with proper Expo/React Native configuration for app-partner",
+            "priority": "Medium",
+            "waveHint": "Wave 1",
+            "ownerRole": "Frontend Developer",
+            "expectedImpact": "Enables proper app configuration for app-partner"
+          }
+        ],
+        "lowIssues": 0,
+        "workingWell": [
+          {
+            "sectionName": "Meta & Source",
+            "score": 10,
+            "status": "OK"
+          },
+          {
+            "sectionName": "Methodology",
+            "score": 10,
+            "status": "OK"
+          },
+          {
+            "sectionName": "Repository Structure & Inventory Diagnostics",
+            "score": 10.0,
+            "status": "OK"
+          },
+          {
+            "sectionName": "Web Surfaces Diagnostics",
+            "score": 10.0,
+            "status": "OK"
+          },
+          {
+            "sectionName": "Governance & Runtime Diagnostics",
+            "score": 8.0,
+            "status": "OK"
+          },
+          {
+            "sectionName": "Red Flags Report",
+            "score": 9,
+            "status": "BROKEN"
+          }
+        ],
+        "shortTermActions": [
+          {
+            "id": "NA-BE-srv-amn-002",
+            "title": "Create main module for srv-amn",
+            "description": "Create srv-amn.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-amn"
+          },
+          {
+            "id": "NA-BE-srv-arb-002",
+            "title": "Create main module for srv-arb",
+            "description": "Create srv-arb.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-arb"
+          },
+          {
+            "id": "NA-BE-srv-assets-002",
+            "title": "Create main module for srv-assets",
+            "description": "Create srv-assets.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-assets"
+          },
+          {
+            "id": "NA-BE-srv-controlplane-002",
+            "title": "Create main module for srv-controlplane",
+            "description": "Create srv-controlplane.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-controlplane"
+          },
+          {
+            "id": "NA-BE-srv-dsh-002",
+            "title": "Create main module for srv-dsh",
+            "description": "Create srv-dsh.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-dsh"
+          },
+          {
+            "id": "NA-BE-srv-esf-002",
+            "title": "Create main module for srv-esf",
+            "description": "Create srv-esf.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-esf"
+          },
+          {
+            "id": "NA-BE-srv-fin-002",
+            "title": "Create main module for srv-fin",
+            "description": "Create srv-fin.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-fin"
+          },
+          {
+            "id": "NA-BE-srv-hr-002",
+            "title": "Create main module for srv-hr",
+            "description": "Create srv-hr.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-hr"
+          },
+          {
+            "id": "NA-BE-srv-knz-002",
+            "title": "Create main module for srv-knz",
+            "description": "Create srv-knz.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-knz"
+          },
+          {
+            "id": "NA-BE-srv-kwd-002",
+            "title": "Create main module for srv-kwd",
+            "description": "Create srv-kwd.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-kwd"
+          }
+        ],
+        "sectionsToImprove": [
+          {
+            "sectionName": "Backend Service Diagnostics",
+            "currentScore": 5.0,
+            "currentStatus": "BROKEN",
+            "actionsCount": 15,
+            "projectedScore": 7,
+            "projectedStatus": "DEGRADED"
+          },
+          {
+            "sectionName": "Frontend Apps Diagnostics",
+            "currentScore": 6.0,
+            "currentStatus": "DEGRADED",
+            "actionsCount": 3,
+            "projectedScore": 8,
+            "projectedStatus": "OK"
+          },
+          {
+            "sectionName": "Traceability Diagnostics",
+            "currentScore": 0.0,
+            "currentStatus": "BROKEN",
+            "actionsCount": 1,
+            "projectedScore": 2,
+            "projectedStatus": "BROKEN"
+          }
+        ],
+        "totalIssues": 27,
+        "waveDistribution": {
+          "wave0Count": 15,
+          "wave1Count": 4,
+          "wave2Count": 0,
+          "wave3Count": 0,
+          "unassignedCount": 0,
+          "totalActions": 19.0,
+          "distribution": {
+            "Wave 1": [
+              {
+                "id": "NA-FE-app-captain-001",
+                "title": "Add app.json to app-captain",
+                "description": "Create app.json file with proper Expo/React Native configuration for app-captain",
+                "priority": "Medium",
+                "waveHint": "Wave 1",
+                "ownerRole": "Frontend Developer",
+                "expectedImpact": "Enables proper app configuration for app-captain"
+              },
+              {
+                "id": "NA-FE-app-field-001",
+                "title": "Add app.json to app-field",
+                "description": "Create app.json file with proper Expo/React Native configuration for app-field",
+                "priority": "Medium",
+                "waveHint": "Wave 1",
+                "ownerRole": "Frontend Developer",
+                "expectedImpact": "Enables proper app configuration for app-field"
+              },
+              {
+                "id": "NA-FE-app-partner-001",
+                "title": "Add app.json to app-partner",
+                "description": "Create app.json file with proper Expo/React Native configuration for app-partner",
+                "priority": "Medium",
+                "waveHint": "Wave 1",
+                "ownerRole": "Frontend Developer",
+                "expectedImpact": "Enables proper app configuration for app-partner"
+              },
+              {
+                "id": "NA-TRACE-001",
+                "title": "Improve traceability coverage",
+                "description": "Link more operations to screens in Master_TRACEABILITY.csv",
+                "priority": "High",
+                "waveHint": "Wave 1",
+                "ownerRole": "Engineer",
+                "expectedImpact": "Improves section score and platform health"
+              }
+            ],
+            "Unassigned": [],
+            "Wave 3": [],
+            "Wave 2": [],
+            "Wave 0": [
+              {
+                "id": "NA-BE-srv-amn-002",
+                "title": "Create main module for srv-amn",
+                "description": "Create srv-amn.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-amn"
+              },
+              {
+                "id": "NA-BE-srv-arb-002",
+                "title": "Create main module for srv-arb",
+                "description": "Create srv-arb.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-arb"
+              },
+              {
+                "id": "NA-BE-srv-assets-002",
+                "title": "Create main module for srv-assets",
+                "description": "Create srv-assets.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-assets"
+              },
+              {
+                "id": "NA-BE-srv-controlplane-002",
+                "title": "Create main module for srv-controlplane",
+                "description": "Create srv-controlplane.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-controlplane"
+              },
+              {
+                "id": "NA-BE-srv-dsh-002",
+                "title": "Create main module for srv-dsh",
+                "description": "Create srv-dsh.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-dsh"
+              },
+              {
+                "id": "NA-BE-srv-esf-002",
+                "title": "Create main module for srv-esf",
+                "description": "Create srv-esf.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-esf"
+              },
+              {
+                "id": "NA-BE-srv-fin-002",
+                "title": "Create main module for srv-fin",
+                "description": "Create srv-fin.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-fin"
+              },
+              {
+                "id": "NA-BE-srv-hr-002",
+                "title": "Create main module for srv-hr",
+                "description": "Create srv-hr.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-hr"
+              },
+              {
+                "id": "NA-BE-srv-knz-002",
+                "title": "Create main module for srv-knz",
+                "description": "Create srv-knz.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-knz"
+              },
+              {
+                "id": "NA-BE-srv-kwd-002",
+                "title": "Create main module for srv-kwd",
+                "description": "Create srv-kwd.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-kwd"
+              },
+              {
+                "id": "NA-BE-srv-mrf-002",
+                "title": "Create main module for srv-mrf",
+                "description": "Create srv-mrf.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-mrf"
+              },
+              {
+                "id": "NA-BE-srv-shared-001",
+                "title": "Add controllers to srv-shared",
+                "description": "Create at least one controller file (*.controller.ts) in srv-shared to expose API endpoints",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables API endpoints for srv-shared, improves routes coverage"
+              },
+              {
+                "id": "NA-BE-srv-shared-002",
+                "title": "Create main module for srv-shared",
+                "description": "Create srv-shared.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-shared"
+              },
+              {
+                "id": "NA-BE-srv-snd-002",
+                "title": "Create main module for srv-snd",
+                "description": "Create srv-snd.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-snd"
+              },
+              {
+                "id": "NA-BE-srv-wlt-002",
+                "title": "Create main module for srv-wlt",
+                "description": "Create srv-wlt.module.ts with proper NestJS module structure",
+                "priority": "High",
+                "waveHint": "Wave 0",
+                "ownerRole": "Backend Developer",
+                "expectedImpact": "Enables proper NestJS module registration for srv-wlt"
+              }
+            ]
+          }
+        },
+        "totalNextActions": 19,
+        "highIssues": 17,
+        "overallStatus": "UNKNOWN",
+        "needsWork": [
+          {
+            "sectionName": "Executive Summary",
+            "score": 0,
+            "status": "PENDING"
+          },
+          {
+            "sectionName": "Layer Scores Overview",
+            "score": 0,
+            "status": "PENDING"
+          },
+          {
+            "sectionName": "OpenAPI & Operations Diagnostics",
+            "score": 0.0,
+            "status": "BROKEN"
+          },
+          {
+            "sectionName": "Backend Service Diagnostics",
+            "score": 5.0,
+            "status": "BROKEN"
+          },
+          {
+            "sectionName": "Traceability Diagnostics",
+            "score": 0.0,
+            "status": "BROKEN"
+          },
+          {
+            "sectionName": "Infrastructure Diagnostics",
+            "score": 5.0,
+            "status": "BROKEN"
+          },
+          {
+            "sectionName": "Cross-Layer Consistency & Drift",
+            "score": 0.0,
+            "status": "BROKEN"
+          },
+          {
+            "sectionName": "Readiness Scores & Waves",
+            "score": 5.05,
+            "status": "BROKEN"
+          }
+        ],
+        "immediateActions": [
+          {
+            "id": "NA-BE-srv-amn-002",
+            "title": "Create main module for srv-amn",
+            "description": "Create srv-amn.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-amn"
+          },
+          {
+            "id": "NA-BE-srv-arb-002",
+            "title": "Create main module for srv-arb",
+            "description": "Create srv-arb.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-arb"
+          },
+          {
+            "id": "NA-BE-srv-assets-002",
+            "title": "Create main module for srv-assets",
+            "description": "Create srv-assets.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-assets"
+          },
+          {
+            "id": "NA-BE-srv-controlplane-002",
+            "title": "Create main module for srv-controlplane",
+            "description": "Create srv-controlplane.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-controlplane"
+          },
+          {
+            "id": "NA-BE-srv-dsh-002",
+            "title": "Create main module for srv-dsh",
+            "description": "Create srv-dsh.module.ts with proper NestJS module structure",
+            "priority": "High",
+            "waveHint": "Wave 0",
+            "ownerRole": "Backend Developer",
+            "expectedImpact": "Enables proper NestJS module registration for srv-dsh"
+          }
+        ]
+      },
+      "issues": [],
+      "nextActions": []
+    },
+    {
+      "sectionId": 17,
+      "sectionName": "Appendices",
+      "sectionScore": 10,
+      "status": "OK",
+      "summary": "Appendices section - see CSV exports and detailed data files",
+      "metrics": {
+        "csvExportsGenerated": 10,
+        "rawDataFiles": [
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Section_Scores.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_All_Issues.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Next_Actions.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Layer_Metrics.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Backend_Services.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_Frontend_Apps.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_BackendServices_Detailed.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_FrontendApps_Detailed.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_TopActions_PlatformWide.csv",
+          "C:\\Users\\b\\Documents\\GitHub\\bthwani-platform\\registry\\diagnostics\\PDDR_WaveDistribution.csv"
+        ]
+      },
+      "issues": [],
+      "nextActions": []
+    }
+  ]
+}
